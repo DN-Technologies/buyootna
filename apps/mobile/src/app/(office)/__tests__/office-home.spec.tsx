@@ -204,7 +204,7 @@ describe('OfficeHomeScreen (Figma 4494:140318 and its states)', () => {
     const { getByText } = await render(<OfficeHomeScreen />);
 
     await fireEvent.press(getByText('ابدأ بإضافة أول إعلان لك'));
-    expect(router.push).toHaveBeenCalledWith('/(office)/add');
+    expect(router.push).toHaveBeenCalledWith('/(office)/(listing)/office-add-listing');
   });
 
   it("shows the office's services with their open requests", async () => {

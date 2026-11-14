@@ -209,7 +209,7 @@ export function useOfficeAddListing() {
         { text: 'تعديل', style: 'cancel' },
         {
           text: 'معاينة كاملة',
-          onPress: () => router.push('/(office)/preview'),
+          onPress: () => router.push('/(office)/(listing)/office-ad-preview'),
         },
         {
           text: 'تأكيد ونشر',

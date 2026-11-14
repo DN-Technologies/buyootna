@@ -168,7 +168,7 @@ export default function OfficeHomeScreen() {
                     <OfficeAdsUpsellCard
                       variant={canPublish ? 'start' : 'buy'}
                       onPress={() =>
-                        router.push(canPublish ? '/(office)/add' : '/plans')
+                        router.push(canPublish ? '/(office)/(listing)/office-add-listing' : '/plans')
                       }
                     />
                   </ContentContainer>

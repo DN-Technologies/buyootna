@@ -24,7 +24,12 @@ export default function OfficeAddListingScreen() {
   const office = useOfficeAddListing();
 
   return (
+    // The form was laid out left to right (each row's children in that
+    // order); with the app forced RTL it showed mirrored: المحافظة on the
+    // left, بيع last, labels on the left (owner). Its tree stays LTR; Arabic
+    // text still reads right to left
     <SafeAreaView className="flex-1 bg-white" testID="office-add-screen">
+      <View testID="office-add-form" style={{ flex: 1, direction: 'ltr' }}>
       <OfficeAddTopBar
         onBack={office.goBack}
         onMapPress={office.showMapInfoAlert}
@@ -82,6 +87,7 @@ export default function OfficeAddListingScreen() {
         onSelect={office.selectPickerItem}
         onClose={() => office.setActivePicker(null)}
       />
+      </View>
     </SafeAreaView>
   );
 }

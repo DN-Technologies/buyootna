@@ -51,11 +51,9 @@ export default function OfficeAdPreviewScreen() {
       )}
 
       {/* --- 1. Header matching Figma 4494:142685 --- */}
+      {/* Back on the right (the app lays out RTL: the first child is the
+          right one), the title, a blank on the left */}
       <View className="h-[52px] w-full flex-row items-center justify-between border-b border-[#ECECEC] px-4 py-1.5">
-        <View className="w-8" />
-        <Text className="font-cairo-semibold text-lg text-[#111111]">
-          معاينة الاعلان
-        </Text>
         <TouchableOpacity
           onPress={() => router.back()}
           className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]"
@@ -65,6 +63,10 @@ export default function OfficeAdPreviewScreen() {
         >
           <Feather name="arrow-right" size={20} color="#111111" />
         </TouchableOpacity>
+        <Text className="font-cairo-semibold text-lg text-[#111111]">
+          معاينة الاعلان
+        </Text>
+        <View className="w-8" />
       </View>
 
       <ScrollView
@@ -75,7 +77,7 @@ export default function OfficeAdPreviewScreen() {
         <View className="px-4 pt-3">
           {/* Subtitle matching Figma 4494:142685 */}
           <Text
-            className="mb-4 text-right font-cairo-medium text-[13px] text-[#8C8C8C]"
+            className="mb-4 font-cairo-medium text-[13px] text-[#8C8C8C]"
             style={{ writingDirection: 'rtl' }}
           >
             هذه معاينة لكيف سيظهر إعلانك للمستخدمين

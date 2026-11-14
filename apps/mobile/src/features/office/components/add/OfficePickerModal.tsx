@@ -35,7 +35,12 @@ export default function OfficePickerModal({
         onPress={onClose}
         className="flex-1 items-center justify-center bg-black/40 px-6"
       >
-        <View className="max-h-[400px] w-full rounded-2xl bg-white p-4">
+        {/* LTR like the form it opens from, so text-right stays right (a
+            Modal is its own root and doesn't inherit the form's direction) */}
+        <View
+          className="max-h-[400px] w-full rounded-2xl bg-white p-4"
+          style={{ direction: 'ltr' }}
+        >
           <Text className="mb-3 text-center font-cairo-bold text-base text-[#111111]">
             {title}
           </Text>

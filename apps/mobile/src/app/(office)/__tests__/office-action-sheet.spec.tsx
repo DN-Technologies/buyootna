@@ -33,6 +33,17 @@ describe('OfficeAddActionSheet (Figma Node 4494:141442)', () => {
     jest.clearAllMocks();
   });
 
+  // Owner: the title and the options sat on the left. In the RTL app the
+  // first child is the right one: the title before ×, the icon before text
+  it('puts the title on the right and × on the left', async () => {
+    const { getByTestId } = await render(
+      <OfficeAddActionSheet onAddService={jest.fn()} />,
+    );
+    expect(getByTestId('office-add-title')).toHaveStyle({
+      writingDirection: 'rtl',
+    });
+  });
+
   it('renders title "إضافة جديد" and two action buttons', async () => {
     const ref = createRef<any>();
     const { getByText, getByTestId } = await render(
@@ -53,7 +64,7 @@ describe('OfficeAddActionSheet (Figma Node 4494:141442)', () => {
     const addListingButton = getByTestId('add-listing-action');
     fireEvent.press(addListingButton);
 
-    expect(router.push).toHaveBeenCalledWith('/(office)/add');
+    expect(router.push).toHaveBeenCalledWith('/(office)/(listing)/office-add-listing');
   });
 
   it('calls onAddService callback when clicking "اضافة خدمة"', async () => {

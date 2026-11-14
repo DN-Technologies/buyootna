@@ -143,6 +143,36 @@ describe('CompanyRequestDetailsScreen (real data)', () => {
     expect(getByText('قيد الانتظار')).toBeTruthy();
   });
 
+  // QA: opened from a notification it was a blank white page
+  it('while loading: the header with back, and a loader', async () => {
+    mockUseCompanyRequestDetails.mockReturnValue({
+      data: undefined,
+      isLoading: true,
+      error: null,
+      refetch: jest.fn(),
+    });
+    const { getByTestId } = await render(<CompanyRequestDetailsScreen />);
+
+    expect(getByTestId('company-request-loading')).toBeTruthy();
+    await fireEvent.press(getByTestId('request-details-back-button'));
+    expect(mockBack).toHaveBeenCalled();
+  });
+
+  it("when it can't be read: why, and a retry", async () => {
+    const refetch = jest.fn();
+    mockUseCompanyRequestDetails.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      error: 'الطلب غير موجود',
+      refetch,
+    });
+    const { getByTestId } = await render(<CompanyRequestDetailsScreen />);
+
+    expect(getByTestId('company-request-error')).toHaveTextContent('الطلب غير موجود');
+    await fireEvent.press(getByTestId('company-request-retry'));
+    expect(refetch).toHaveBeenCalled();
+  });
+
   // Owner: «الموقع» shows the area only; «الفروانية - …» ran into الميزانية
   it('«الموقع» shows only the area of «المحافظة - المنطقة»', async () => {
     mockDetails({ location: 'الفروانية - جنوب عبدالله المبارك' });
