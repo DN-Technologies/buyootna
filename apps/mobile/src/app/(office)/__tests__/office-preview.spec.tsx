@@ -1,7 +1,7 @@
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
-import OfficeAdPreviewScreen from '../preview';
+import OfficeAdPreviewScreen from '../(listing)/office-ad-preview';
 
 const mockHandleSubmit = jest.fn();
 const mockHandleSaveDraft = jest.fn();

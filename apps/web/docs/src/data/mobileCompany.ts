@@ -1407,5 +1407,26 @@ export const mobileCompany: DocSection = {
       },
       updatedIn: "fix/request-details-area-only",
     },
+    {
+      id: "mobile-company-request-from-notification-never-blank",
+      title: {
+        en: "A request opened from a notification is never a blank page; «تم إرسال طلبك بنجاح» shows whole",
+        ar: "الطلب المفتوح من إشعار لا يظهر صفحة بيضاء؛ و«تم إرسال طلبك بنجاح» يظهر كاملاً",
+      },
+      priority: "P1",
+      story: {
+        en: "Tapping a «طلب عرض سعر جديد» notification opens the request as that company. While it loads, «تفاصيل الطلب» shows its header (with back) and a loader. If the request can't be read, the reason shows with «إعادة المحاولة». Before this fix, the screen stayed white with no way back. The request is re-read for the profile in use, so switching to the company from a notification reads it as the company. Separately, after sending «طلب التوثيق», the success sheet's title «تم إرسال طلبك بنجاح» shows whole; its tops were cut.",
+        ar: "الضغط على إشعار «طلب عرض سعر جديد» يفتح الطلب باسم تلك الشركة. وأثناء التحميل تظهر «تفاصيل الطلب» برأسها (مع الرجوع) ومؤشر تحميل، وإن تعذّرت قراءة الطلب يظهر السبب مع «إعادة المحاولة». وقبل هذا الإصلاح كانت الشاشة تبقى بيضاء بلا رجوع. ويُقرأ الطلب للملف المستخدم، فالانتقال إلى الشركة من إشعار يقرؤه باسم الشركة. ومن جهة أخرى، بعد إرسال «طلب التوثيق» يظهر عنوان «تم إرسال طلبك بنجاح» كاملاً، وكان أعلاه مقصوصاً.",
+      },
+      acceptanceCriteria: {
+        en: ["From a notification, the request page shows its header and back while loading.", "A request that can't be opened shows why and «إعادة المحاولة».", "«تم إرسال طلبك بنجاح» is not cut at the top."],
+        ar: ["من الإشعار تظهر صفحة الطلب برأسها والرجوع أثناء التحميل.", "الطلب الذي لا يمكن فتحه يعرض السبب و«إعادة المحاولة».", "«تم إرسال طلبك بنجاح» غير مقصوص من الأعلى."],
+      },
+      testScenarios: {
+        en: ["As a person with a company profile, send a public «طلب عرض سعر»; on the company's phone tap the notification.", "Send «طلب التوثيق» and read the success sheet."],
+        ar: ["كشخص لديه ملف شركة أرسل «طلب عرض سعر» عاماً، وعلى هاتف الشركة اضغط الإشعار.", "أرسل «طلب التوثيق» واقرأ نافذة النجاح."],
+      },
+      updatedIn: "fix/office-ui-batch",
+    },
   ],
 };

@@ -51,7 +51,7 @@ export default function OfficePropertiesScreen() {
   });
 
   const summaries = useMemo(() => governorateSummaries(data.ads), [data.ads]);
-  const addAd = () => router.push('/(office)/add');
+  const addAd = () => router.push('/(office)/(listing)/office-add-listing');
 
   const ask = (
     confirm: Parameters<OfficeAdSheetsHandle['confirm']>[0],

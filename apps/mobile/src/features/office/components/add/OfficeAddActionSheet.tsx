@@ -44,7 +44,7 @@ export const OfficeAddActionSheet = forwardRef<
     if (onAddListing) {
       onAddListing();
     } else {
-      router.push('/(office)/add');
+      router.push('/(office)/(listing)/office-add-listing');
     }
   };
 
@@ -76,8 +76,18 @@ export const OfficeAddActionSheet = forwardRef<
     >
       <SafeBottomSheetView>
         <View className="bg-white px-4 pb-10 pt-2" testID="office-add-action-sheet">
-          {/* Header */}
+          {/* Header: the title on the right, × on the left. The app lays out
+              right to left, so the first child is the right one (the title
+              and the options sat on the left: owner) */}
           <View className="flex-row items-center justify-between py-1.5 pl-2.5 pr-4">
+            <Text
+              testID="office-add-title"
+              className="flex-1 font-cairo-semibold text-lg text-[#111111]"
+              style={{ writingDirection: 'rtl' }}
+            >
+              إضافة جديد
+            </Text>
+
             <TouchableOpacity
               onPress={handleClose}
               className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]"
@@ -86,12 +96,6 @@ export const OfficeAddActionSheet = forwardRef<
             >
               <Feather name="x" size={18} color="#111111" />
             </TouchableOpacity>
-
-            <View className="flex-1 items-end">
-              <Text className="font-cairo-semibold text-lg text-[#111111]">
-                إضافة جديد
-              </Text>
-            </View>
           </View>
 
           {/* Action Buttons */}
@@ -100,16 +104,16 @@ export const OfficeAddActionSheet = forwardRef<
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={handleAddListing}
-              className="w-full flex-row items-center justify-end rounded-lg border border-[#15304D] bg-[#15304D] px-4 py-3"
+              className="w-full flex-row items-center justify-start rounded-lg border border-[#15304D] bg-[#15304D] px-4 py-3"
               testID="add-listing-action"
             >
               <View className="flex-row items-center justify-center gap-2">
-                <Text className="font-cairo-medium text-base text-white">
-                  اضافة اعلان
-                </Text>
                 <View className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]">
                   <Ionicons name="home-outline" size={18} color="#15304D" />
                 </View>
+                <Text className="font-cairo-medium text-base text-white">
+                  اضافة اعلان
+                </Text>
               </View>
             </TouchableOpacity>
 
@@ -117,13 +121,10 @@ export const OfficeAddActionSheet = forwardRef<
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={handleAddService}
-              className="w-full flex-row items-center justify-end rounded-lg border border-[#D7D7D7] bg-white px-4 py-3"
+              className="w-full flex-row items-center justify-start rounded-lg border border-[#D7D7D7] bg-white px-4 py-3"
               testID="add-service-action"
             >
               <View className="flex-row items-center justify-center gap-2">
-                <Text className="font-cairo-medium text-base text-[#111111]">
-                  اضافة خدمة
-                </Text>
                 <View className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]">
                   <MaterialCommunityIcons
                     name="briefcase-outline"
@@ -131,6 +132,9 @@ export const OfficeAddActionSheet = forwardRef<
                     color="#15304D"
                   />
                 </View>
+                <Text className="font-cairo-medium text-base text-[#111111]">
+                  اضافة خدمة
+                </Text>
               </View>
             </TouchableOpacity>
           </View>

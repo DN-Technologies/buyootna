@@ -2,7 +2,14 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, ScrollView } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { WarningTriangleIcon } from '@/assets/icons/activity';
@@ -39,7 +46,8 @@ export default function CompanyRequestDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
 
-  const { data: request, isLoading, refetch } = useCompanyRequestDetails(id);
+  const { data: request, isLoading, error, refetch } =
+    useCompanyRequestDetails(id);
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -119,8 +127,40 @@ export default function CompanyRequestDetailsScreen() {
     Alert.alert('معاينة الصورة', `عرض الصورة رقم ${index + 1} بالحجم الكامل`);
   };
 
+  // Never a blank page: opened from a notification it showed only white
+  // while loading, and stayed white when the request couldn't be read (QA)
   if (isLoading || !request) {
-    return <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']} />;
+    return (
+      <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
+        <RequestDetailsHeader title="تفاصيل الطلب" onBackPress={handleBack} />
+        {isLoading ? (
+          <ActivityIndicator
+            testID="company-request-loading"
+            className="mt-10"
+            color="#15304D"
+          />
+        ) : (
+          <View className="flex-1 items-center justify-center gap-4 px-6">
+            <Text
+              testID="company-request-error"
+              className="text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
+            >
+              {error ?? 'الطلب غير موجود'}
+            </Text>
+            <TouchableOpacity
+              testID="company-request-retry"
+              accessibilityRole="button"
+              onPress={() => void refetch()}
+              className="h-10 items-center justify-center rounded-[24px] bg-[#15304D] px-6"
+            >
+              <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
+                إعادة المحاولة
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      </SafeAreaView>
+    );
   }
 
   return (

@@ -73,7 +73,11 @@ const VerificationResultSheet = forwardRef<BottomSheetModal, Props>(
               <VerifiedSealIcon />
             )}
             <View className="w-full items-center gap-3">
-              <Text className="w-full text-center font-cairo-semibold text-[20px] leading-[22px] text-[#111111]">
+              {/* Cairo needs ~1.5× its size: at 22px the title's tops were cut (owner) */}
+              <Text
+                testID="verification-result-title"
+                className="w-full text-center font-cairo-semibold text-[20px] leading-[32px] text-[#111111]"
+              >
                 {content.title}
               </Text>
               <Text className="w-full text-center font-cairo-medium text-[14px] leading-[21px] text-[#6B6A6A]">

@@ -298,7 +298,7 @@ export default function OfficeGovernorateAdsScreen() {
             <TouchableOpacity
               testID="governorate-add-ad"
               activeOpacity={0.85}
-              onPress={() => router.push('/(office)/add')}
+              onPress={() => router.push('/(office)/(listing)/office-add-listing')}
               className="h-12 items-center justify-center rounded-3xl bg-[#15304D] px-5"
             >
               <Text className="font-cairo-semibold text-[14px] text-white">اضافة اعلان</Text>
