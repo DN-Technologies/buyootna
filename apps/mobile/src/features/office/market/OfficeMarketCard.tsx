@@ -75,13 +75,13 @@ export default function OfficeMarketCard({
     >
       <View className="gap-1.5">
         {/* The price on the right, «مميز» on the left */}
-        <View className="h-5 flex-row items-center justify-between">
+        <View className="min-h-5 flex-row items-center justify-between">
           {price !== null && price !== undefined ? (
-            <View className="flex-row items-end gap-0.5">
-              <Text className="font-cairo-semibold text-[22px] leading-[24px] text-[#15304D]">
+            <View className="flex-row items-baseline gap-1">
+              <Text className="font-cairo-semibold text-[22px] leading-[30px] text-[#15304D]">
                 {formatNumber(price)}
               </Text>
-              <Text className="font-cairo-bold text-[12px] leading-[15px] text-[#15304D]">
+              <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
                 د.ك
               </Text>
             </View>
@@ -161,11 +161,11 @@ export default function OfficeMarketCard({
             >
               مدخول العقار
             </Text>
-            <View className="flex-row items-end gap-0.5">
-              <Text className="font-cairo-bold text-[16px] leading-[20px] text-[#018B1B]">
+            <View className="flex-row items-baseline gap-1">
+              <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
                 {formatNumber(income)}
               </Text>
-              <Text className="font-cairo-semibold text-[12px] leading-[15px] text-[#018B1B]">
+              <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
                 د.ك
               </Text>
             </View>

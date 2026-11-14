@@ -13,7 +13,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProfileBottomSheet from '@/features/auth/components/ProfileBottomSheet';
-import HomeConversationCard from '@/features/company/components/home/HomeConversationCard';
 import {
   MarketPropertyCard,
   OfficeAdsUpsellCard,
@@ -219,24 +218,6 @@ export default function OfficeHomeScreen() {
 
                 <OfficeBusinessSectors ownIdentityId={home.identityId} />
 
-                {home.conversations.length > 0 && (
-                  <>
-                    <ContentContainer className="mt-6 px-4">
-                      <OfficeSectionHeader
-                        title="أحدث المحادثات"
-                        onPressAction={() => router.push('/(office)/office-chats')}
-                      />
-                    </ContentContainer>
-                    <CardRow>
-                      {home.conversations.map((conversation) => (
-                        <HomeConversationCard
-                          key={conversation.id}
-                          conversation={conversation}
-                        />
-                      ))}
-                    </CardRow>
-                  </>
-                )}
               </>
             )}
           </ScrollView>
