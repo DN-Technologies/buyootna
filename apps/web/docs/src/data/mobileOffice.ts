@@ -513,5 +513,26 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "feat/office-market-suggest",
     },
+    {
+      id: "mobile-office-home-market-card-no-chats",
+      title: {
+        en: "Office home: the market cards' price and «تفاصيل» read cleanly; no «أحدث المحادثات»",
+        ar: "الرئيسية للمكتب: سعر بطاقات السوق و«تفاصيل» يظهران كاملين؛ دون «أحدث المحادثات»",
+      },
+      priority: "P2",
+      story: {
+        en: "On the office home's «عقارات السوق» cards (and the market screen's), «د.ك» sits on the same line as the price, and a sale's «مدخول العقار» likewise; before, «د.ك» dropped below the number. «تفاصيل» at the bottom of the home card shows whole (it was cut at the bottom). The office home no longer shows «أحدث المحادثات»: chats are in the المحادثات tab.",
+        ar: "في بطاقات «عقارات السوق» بالصفحة الرئيسية للمكتب (وشاشة السوق)، تظهر «د.ك» على سطر السعر نفسه، وكذلك «مدخول العقار» للبيع، وكانت «د.ك» تنزل تحت الرقم. وتظهر «تفاصيل» أسفل البطاقة كاملة (كانت مقصوصة من الأسفل). ولم تعد الرئيسية للمكتب تعرض «أحدث المحادثات»، فالمحادثات في تبويب المحادثات.",
+      },
+      acceptanceCriteria: {
+        en: ["«950 د.ك» reads on one line, «د.ك» level with the number.", "«تفاصيل» is not cut.", "There is no «أحدث المحادثات» section on the office home."],
+        ar: ["«950 د.ك» على سطر واحد، و«د.ك» بمستوى الرقم.", "«تفاصيل» غير مقصوصة.", "لا يوجد قسم «أحدث المحادثات» في الرئيسية للمكتب."],
+      },
+      testScenarios: {
+        en: ["As an office, open home and look at the «عقارات السوق» cards and the bottom of the page."],
+        ar: ["كمكتب افتح الرئيسية وانظر إلى بطاقات «عقارات السوق» وأسفل الصفحة."],
+      },
+      updatedIn: "fix/office-home-market-card",
+    },
   ],
 };
