@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import { feedService } from '@/features/individual/services/feed.service';
-import { showAlert } from '@/shared/utils/alert';
+import { presentSheet } from '@/shared/utils/presentSheet';
 
 import OfficeMarketScreen from '../office-market';
 
@@ -21,8 +21,11 @@ jest.mock('@/shared/store/useAuthStore', () => ({
   useAuthStore: (sel: (s: object) => unknown) =>
     sel({ activeIdentity: { id: 'office-me', type: 'OFFICE' } }),
 }));
-jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 jest.mock('@/shared/utils/presentSheet', () => ({ presentSheet: jest.fn() }));
+jest.mock('@/features/office/market/SuggestPropertySheet', () => {
+  const { forwardRef } = jest.requireActual('react');
+  return forwardRef(() => null);
+});
 // The sheets' own content is tested elsewhere
 jest.mock('@/features/individual/components/home/filter/HomeFilterSheet', () => {
   const { forwardRef } = jest.requireActual('react');
@@ -137,15 +140,16 @@ describe('عقارات السوق (office)', () => {
     );
   });
 
-  it('«عرض تفاصيل» opens the ad; «اقتراح لعميل» says it is coming', async () => {
+  it('«عرض تفاصيل» opens the ad; «اقتراح لعميل» opens its sheet', async () => {
     const { findByTestId, getByTestId } = await renderScreen();
     await findByTestId('office-market-card-a1');
 
     await fireEvent.press(getByTestId('office-market-details-a1'));
     expect(mockPush).toHaveBeenCalledWith('/property/a1');
 
+    (presentSheet as jest.Mock).mockClear();
     await fireEvent.press(getByTestId('office-market-suggest-a1'));
-    expect(showAlert).toHaveBeenCalledWith('قريباً', expect.any(String));
+    expect(presentSheet).toHaveBeenCalledTimes(1);
   });
 
   it('the header goes back', async () => {
