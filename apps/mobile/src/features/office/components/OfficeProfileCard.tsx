@@ -88,10 +88,12 @@ export default function OfficeProfileCard({
           </TouchableOpacity>
         </View>
 
-        {/* License Number Row (RTL) */}
+        {/* License Number Row (RTL). writingDirection alone: with the app
+            forced RTL, iOS swaps textAlign 'right' to the left (owner) */}
         <Text
+          testID="office-profile-license"
           className="mt-1 font-cairo-medium text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl', textAlign: 'right' }}
+          style={{ writingDirection: 'rtl' }}
         >
           {licenseNumber ? `الرخصة: ${licenseNumber}` : 'الرخصة: 2454685'}
         </Text>
@@ -99,8 +101,9 @@ export default function OfficeProfileCard({
         {/* Description / Bio Text (Right-aligned in RTL) */}
         {description ? (
           <Text
+            testID="office-profile-description"
             className="mt-1.5 font-cairo-regular text-[13.5px] leading-[20px] text-[#A0A0A0]"
-            style={{ writingDirection: 'rtl', textAlign: 'right' }}
+            style={{ writingDirection: 'rtl' }}
           >
             {description}
           </Text>

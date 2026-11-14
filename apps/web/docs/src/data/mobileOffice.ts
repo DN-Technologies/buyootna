@@ -534,5 +534,26 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-market-card-text",
     },
+    {
+      id: "mobile-office-profile-card-rtl",
+      title: {
+        en: "Office «المزيد»: the profile card's licence and description start on the right",
+        ar: "«المزيد» للمكتب: الرخصة والنبذة في بطاقة الملف تبدآن من اليمين",
+      },
+      priority: "P2",
+      story: {
+        en: "In the office's المزيد, the profile card's «الرخصة: …» line and the office's description start on the right and wrap from the right, under the name, like the location line. Before this fix they sat on the left.",
+        ar: "في «المزيد» للمكتب، يبدأ سطر «الرخصة: …» ونبذة المكتب في بطاقة الملف من اليمين ويلتفّان من اليمين تحت الاسم، مثل سطر الموقع. وكانا قبل هذا الإصلاح على اليسار.",
+      },
+      acceptanceCriteria: {
+        en: ["«الرخصة: …» starts at the card's right edge.", "A description of two lines starts both lines on the right."],
+        ar: ["«الرخصة: …» يبدأ من الحافة اليمنى للبطاقة.", "النبذة ذات السطرين يبدأ سطراها من اليمين."],
+      },
+      testScenarios: {
+        en: ["As an office with a description, open المزيد and look at the profile card."],
+        ar: ["كمكتب له نبذة افتح المزيد وانظر إلى بطاقة الملف."],
+      },
+      updatedIn: "fix/office-profile-card-rtl",
+    },
   ],
 };
