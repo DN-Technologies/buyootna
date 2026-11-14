@@ -521,8 +521,8 @@ export const mobileOffice: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "On the office home's «عقارات السوق» cards (and the market screen's), «د.ك» sits on the same line as the price, and a sale's «مدخول العقار» likewise; before, «د.ك» dropped below the number. «تفاصيل» at the bottom of the home card shows whole (it was cut at the bottom). The office home no longer shows «أحدث المحادثات»: chats are in the المحادثات tab.",
-        ar: "في بطاقات «عقارات السوق» بالصفحة الرئيسية للمكتب (وشاشة السوق)، تظهر «د.ك» على سطر السعر نفسه، وكذلك «مدخول العقار» للبيع، وكانت «د.ك» تنزل تحت الرقم. وتظهر «تفاصيل» أسفل البطاقة كاملة (كانت مقصوصة من الأسفل). ولم تعد الرئيسية للمكتب تعرض «أحدث المحادثات»، فالمحادثات في تبويب المحادثات.",
+        en: "On the office home's «عقارات السوق» cards (and the market screen's), «د.ك» sits on the same line as the price, and a sale's «مدخول العقار» likewise; before, «د.ك» dropped below the number. «تفاصيل» at the bottom of the home card shows whole (it was cut at the bottom). On the market screen's cards, the price is no longer cut at the top, and «عرض تفاصيل» / «اقتراح لعميل» (and the category, place and size) show whole. The office home no longer shows «أحدث المحادثات»: chats are in the المحادثات tab.",
+        ar: "في بطاقات «عقارات السوق» بالصفحة الرئيسية للمكتب (وشاشة السوق)، تظهر «د.ك» على سطر السعر نفسه، وكذلك «مدخول العقار» للبيع، وكانت «د.ك» تنزل تحت الرقم. وتظهر «تفاصيل» أسفل البطاقة كاملة (كانت مقصوصة من الأسفل). وفي بطاقات شاشة السوق لم يعد السعر مقصوصاً من الأعلى، وتظهر «عرض تفاصيل» و«اقتراح لعميل» (والفئة والموقع والمساحة) كاملة. ولم تعد الرئيسية للمكتب تعرض «أحدث المحادثات»، فالمحادثات في تبويب المحادثات.",
       },
       acceptanceCriteria: {
         en: ["«950 د.ك» reads on one line, «د.ك» level with the number.", "«تفاصيل» is not cut.", "There is no «أحدث المحادثات» section on the office home."],
@@ -532,7 +532,7 @@ export const mobileOffice: DocSection = {
         en: ["As an office, open home and look at the «عقارات السوق» cards and the bottom of the page."],
         ar: ["كمكتب افتح الرئيسية وانظر إلى بطاقات «عقارات السوق» وأسفل الصفحة."],
       },
-      updatedIn: "fix/office-home-market-card",
+      updatedIn: "fix/office-market-card-text",
     },
   ],
 };

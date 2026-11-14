@@ -87,7 +87,7 @@ export default function OfficeMarketCard({
             </View>
           ) : (
             <Text
-              className="font-cairo-semibold text-[18px] leading-[22px] text-[#15304D]"
+              className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
               style={rtl}
             >
               السعر غير معلن
@@ -119,7 +119,7 @@ export default function OfficeMarketCard({
                 />
               </View>
               <Text
-                className="font-cairo-semibold text-[14px] leading-[18px] text-[#111111]"
+                className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]"
                 style={rtl}
               >
                 {category}
@@ -129,7 +129,7 @@ export default function OfficeMarketCard({
           <View className="shrink flex-row items-center gap-0.5">
             <LocationIcon size={14} color="#111111" />
             <Text
-              className="shrink font-cairo text-[14px] leading-[18px] text-[#111111]"
+              className="shrink font-cairo text-[14px] leading-[22px] text-[#111111]"
               style={rtl}
               numberOfLines={1}
             >
@@ -140,7 +140,7 @@ export default function OfficeMarketCard({
             <View className="flex-row items-center gap-0.5">
               <AreaIcon size={16} color="#111111" />
               <Text
-                className="font-cairo text-[14px] leading-[18px] text-[#111111]"
+                className="font-cairo text-[14px] leading-[22px] text-[#111111]"
                 style={rtl}
               >
                 {`${formatNumber(property.area)} م2`}
@@ -156,7 +156,7 @@ export default function OfficeMarketCard({
             className="flex-row items-center gap-1.5 pt-[5px]"
           >
             <Text
-              className="font-cairo text-[14px] leading-[18px] text-[#111111]"
+              className="font-cairo text-[14px] leading-[22px] text-[#111111]"
               style={rtl}
             >
               مدخول العقار
@@ -190,16 +190,17 @@ export default function OfficeMarketCard({
         )}
       </View>
 
-      {/* «عرض تفاصيل» on the right, then «اقتراح لعميل», share, the heart */}
+      {/* «عرض تفاصيل» on the right, then «اقتراح لعميل», share, the heart.
+          Cairo needs a 22px line at 14px: at 18px the words were cut (owner) */}
       <View className="flex-row items-center pt-1" style={{ gap: 10 }}>
         <TouchableOpacity
           testID={`office-market-details-${property.id}`}
           accessibilityRole="button"
           activeOpacity={0.8}
           onPress={onPress}
-          className="h-8 flex-1 items-center justify-center rounded-[14px] bg-[#15304D] px-4"
+          className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#15304D] px-4"
         >
-          <Text className="font-cairo-semibold text-[14px] leading-[18px] text-white">
+          <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
             عرض تفاصيل
           </Text>
         </TouchableOpacity>
@@ -208,9 +209,9 @@ export default function OfficeMarketCard({
           accessibilityRole="button"
           activeOpacity={0.8}
           onPress={onSuggest}
-          className="h-8 flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4"
+          className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4"
         >
-          <Text className="font-cairo-semibold text-[14px] leading-[18px] text-[#15304D]">
+          <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]">
             اقتراح لعميل
           </Text>
         </TouchableOpacity>
