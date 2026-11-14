@@ -555,5 +555,26 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-profile-card-rtl",
     },
+    {
+      id: "mobile-office-add-ad-rtl-full-screen",
+      title: {
+        en: "Office: «إضافة جديد» and «إضافة إعلان» read right to left; the form opens full screen",
+        ar: "المكتب: «إضافة جديد» و«إضافة إعلان» من اليمين إلى اليسار، والنموذج يفتح بملء الشاشة",
+      },
+      priority: "P1",
+      story: {
+        en: "From the office's «+», «إضافة جديد» shows its title on the right and × on the left, and each option starts on the right with its icon. «اضافة اعلان» opens «إضافة إعلان» full screen, without the bottom tab bar, as does its «معاينة الاعلان». The form reads right to left: back on the right and the map on the left, «بيع» first on the right, «المحافظة» to the right of «المنطقة», and the labels on the right. Before this fix it showed mirrored, under the tab bar.",
+        ar: "من «+» للمكتب، تعرض «إضافة جديد» عنوانها على اليمين و× على اليسار، ويبدأ كل خيار من اليمين بأيقونته. ويفتح «اضافة اعلان» شاشة «إضافة إعلان» بملء الشاشة دون شريط التنقل السفلي، وكذلك «معاينة الاعلان». ويُقرأ النموذج من اليمين إلى اليسار: الرجوع على اليمين والخريطة على اليسار، و«بيع» أولاً على اليمين، و«المحافظة» يمين «المنطقة»، والعناوين على اليمين. وكان قبل هذا الإصلاح معكوساً وتحت شريط التنقل.",
+      },
+      acceptanceCriteria: {
+        en: ["«إضافة جديد»: the title on the right, × on the left, options starting on the right.", "«إضافة إعلان» and «معاينة الاعلان» show no bottom tab bar.", "«بيع» is the right-most type; «المحافظة» is right of «المنطقة»; labels sit on the right.", "The pickers (المحافظة, فئة العقار…) list their options on the right."],
+        ar: ["«إضافة جديد»: العنوان على اليمين و× على اليسار، والخيارات تبدأ من اليمين.", "لا يظهر شريط التنقل السفلي في «إضافة إعلان» و«معاينة الاعلان».", "«بيع» أقصى اليمين، و«المحافظة» يمين «المنطقة»، والعناوين على اليمين.", "القوائم (المحافظة، فئة العقار…) تعرض خياراتها على اليمين."],
+      },
+      testScenarios: {
+        en: ["As an office, tap «+» › «اضافة اعلان»; fill the form and open «معاينة».", "Open it also from عقارات المكتب › + and from the home's «ابدأ بإضافة أول إعلان لك»."],
+        ar: ["كمكتب اضغط «+» › «اضافة اعلان» واملأ النموذج وافتح «معاينة».", "افتحه أيضاً من عقارات المكتب › + ومن «ابدأ بإضافة أول إعلان لك» في الرئيسية."],
+      },
+      updatedIn: "fix/office-ui-batch",
+    },
   ],
 };

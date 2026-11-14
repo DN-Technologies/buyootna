@@ -182,7 +182,10 @@ export default function OfficePropertyInfoSection({ office }: SectionProps) {
       <CountSteppers office={office} />
 
       {/* What the category adds (the same block as the individual form) */}
-      <CategoryDetailsFields />
+      {/* Shared with the individual form, which is laid out RTL */}
+      <View style={{ direction: 'rtl' }}>
+        <CategoryDetailsFields />
+      </View>
 
       {/* Frontage / Orientation Dropdown (Figma 4494:141814 & 4494:142357) */}
       <View className="w-full">

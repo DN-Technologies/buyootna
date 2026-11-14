@@ -5,7 +5,7 @@ import { Alert } from 'react-native';
 
 import { plansService } from '@/shared/api/plans.service';
 
-import OfficeAddScreen from '../add';
+import OfficeAddScreen from '../(listing)/office-add-listing';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn() },
@@ -88,6 +88,13 @@ describe('OfficeAddScreen (All 10 Figma States & Features)', () => {
     jest.clearAllMocks();
     jest.spyOn(Alert, 'alert');
     mockWallet();
+  });
+
+  // Owner: the form showed mirrored (المحافظة left, بيع last). It was laid
+  // out left to right, so its tree stays LTR inside the RTL app
+  it('lays the form out left to right, as it was built', async () => {
+    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByTestId('office-add-form')).toHaveStyle({ direction: 'ltr' });
   });
 
   it('renders top bar with title "إضافة إعلان" and action buttons', async () => {

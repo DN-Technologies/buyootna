@@ -57,7 +57,7 @@ export default function OfficeLayout() {
       {/* Bottom sheets mounted outside Tabs so the backdrop covers the entire screen */}
       <OfficeAddActionSheet
         ref={plusSheetRef}
-        onAddListing={() => router.push('/(office)/add')}
+        onAddListing={() => router.push('/(office)/(listing)/office-add-listing')}
       />
 
       <QuotaExhaustedSheet

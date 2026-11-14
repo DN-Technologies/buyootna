@@ -5,9 +5,12 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export function useCompanyRequestDetails(id: string | undefined) {
   const { token } = useAuthStore();
+  // The profile it's read as: a notification switches to the company first,
+  // and a read made as the other profile must not stand in for it (QA)
+  const identityId = useAuthStore((s) => s.activeIdentity?.id);
 
   const query = useQuery({
-    queryKey: ['companyRequest', id],
+    queryKey: ['companyRequest', id, identityId],
     queryFn: () => companyRequestsService.getById(id as string),
     enabled: !!token && !!id,
   });
