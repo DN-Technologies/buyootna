@@ -25,6 +25,7 @@ import {
   type HomeSort,
 } from '@/features/individual/components/home/homeSort';
 import OfficeMarketCard from '@/features/office/market/OfficeMarketCard';
+import SuggestPropertySheet from '@/features/office/market/SuggestPropertySheet';
 import {
   type MarketTab,
   useOfficeMarket,
@@ -35,10 +36,10 @@ import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet
 import PropertyCard from '@/shared/components/property/PropertyCard';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
 import { useAuthStore } from '@/shared/store/useAuthStore';
-import { showAlert } from '@/shared/utils/alert';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { shareProperty } from '@/shared/utils/helpers/property';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import type { PropertyDto } from '@/types/feed';
 
 const TABS: { id: MarketTab; label: string }[] = [
   { id: 'sale', label: 'بيع' },
@@ -169,9 +170,13 @@ export default function OfficeMarketScreen() {
       [tab]: { ...prev[tab], governorateId, areaId },
     }));
 
-  // «اقتراح لعميل»: its flow isn't designed yet (owner: show it for now)
-  const suggest = () =>
-    showAlert('قريباً', 'سيتوفر اقتراح العقار لعميل قريباً.');
+  // «اقتراح لعميل»: pick clients from the office's chats (Figma 4494:150036)
+  const suggestSheetRef = useRef<BottomSheetModal>(null);
+  const [suggesting, setSuggesting] = useState<PropertyDto | null>(null);
+  const suggest = (property: PropertyDto) => {
+    setSuggesting(property);
+    presentSheet(suggestSheetRef);
+  };
 
   const header = (
     <View>
@@ -304,7 +309,7 @@ export default function OfficeMarketScreen() {
                 onPress={() => router.push(`/property/${item.id}`)}
                 onFavorite={() => void toggleFavorite(item.id)}
                 onShare={() => void shareProperty(item)}
-                onSuggest={suggest}
+                onSuggest={() => suggest(item)}
               />
             ) : (
               <PropertyCard
@@ -375,6 +380,11 @@ export default function OfficeMarketScreen() {
         options={HOME_SORT_OPTIONS}
         selectedValue={sort}
         onSelect={(value) => setSort(value as HomeSort)}
+      />
+      <SuggestPropertySheet
+        ref={suggestSheetRef}
+        property={suggesting}
+        onDone={() => setSuggesting(null)}
       />
       <HomeFilterSheet
         ref={filterSheetRef}
