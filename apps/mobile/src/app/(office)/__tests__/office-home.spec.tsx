@@ -127,18 +127,6 @@ const MARKET = [
   },
 ];
 
-const CONVERSATION = {
-  id: 'c1',
-  otherUser: { name: 'عبد العزيز الرشيدي', avatarUrl: null },
-  propertyContext: null,
-  lastMessage: {
-    content: 'هل متاح معاينة الشقة؟',
-    createdAt: '2026-10-29T10:00:00Z',
-  },
-  unreadCount: 3,
-  updatedAt: '2026-10-29T10:00:00Z',
-};
-
 function homeWith(overrides: Record<string, unknown> = {}) {
   return {
     identityId: 'off-1',
@@ -147,7 +135,6 @@ function homeWith(overrides: Record<string, unknown> = {}) {
     dashboardError: null,
     market: MARKET,
     isMarketLoading: false,
-    conversations: [CONVERSATION],
     refetch: jest.fn().mockResolvedValue(undefined),
     ...overrides,
   };
@@ -247,17 +234,20 @@ describe('OfficeHomeScreen (Figma 4494:140318 and its states)', () => {
     expect(getByText('طلب 2021')).toBeTruthy();
   });
 
-  it('shows the latest chats and no group activity section', async () => {
-    const { getByText, getByLabelText, queryByText } = await render(
-      <OfficeHomeScreen />,
-    );
+  // Owner: no «أحدث المحادثات» on the office home (chats have their tab)
+  it('shows no latest chats and no group activity section', async () => {
+    const { queryByText } = await render(<OfficeHomeScreen />);
 
-    expect(getByText('أحدث المحادثات')).toBeTruthy();
-    expect(getByText('عبد العزيز الرشيدي')).toBeTruthy();
+    expect(queryByText('أحدث المحادثات')).toBeNull();
+    expect(queryByText('عبد العزيز الرشيدي')).toBeNull();
     expect(queryByText('نشاط المجموعات')).toBeNull();
+  });
 
-    await fireEvent.press(getByLabelText('عرض الكل أحدث المحادثات'));
-    expect(router.push).toHaveBeenCalledWith('/(office)/office-chats');
+  it("«عرض الكل» on عقارات السوق opens the market screen", async () => {
+    const { getByLabelText } = await render(<OfficeHomeScreen />);
+
+    await fireEvent.press(getByLabelText('عرض الكل عقارات السوق'));
+    expect(router.push).toHaveBeenCalledWith('/office-market');
   });
 
   it('offers a retry when the dashboard fails to load', async () => {

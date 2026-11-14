@@ -79,13 +79,14 @@ export default function MarketPropertyCard({
             ) : null}
           </View>
 
-          <View className="flex-row items-end gap-0.5">
+          {/* On one baseline: «د.ك» sat below the number (owner) */}
+          <View className="flex-row items-baseline gap-1">
             {price !== null && price !== undefined ? (
               <>
-                <Text className="font-cairo-semibold text-[22px] leading-[26px] text-[#15304D]">
+                <Text className="font-cairo-semibold text-[22px] leading-[30px] text-[#15304D]">
                   {formatNumber(price)}
                 </Text>
-                <Text className="font-cairo-bold text-[12px] text-[#15304D]">
+                <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
                   د.ك
                 </Text>
               </>
@@ -143,11 +144,11 @@ export default function MarketPropertyCard({
               >
                 مدخول العقار
               </Text>
-              <View className="flex-row items-end gap-0.5">
-                <Text className="font-cairo-bold text-[16px] text-[#018B1B]">
+              <View className="flex-row items-baseline gap-1">
+                <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
                   {formatNumber(income)}
                 </Text>
-                <Text className="font-cairo-semibold text-[12px] text-[#018B1B]">
+                <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
                   د.ك
                 </Text>
               </View>
@@ -156,9 +157,10 @@ export default function MarketPropertyCard({
         )}
       </View>
 
-      <View className="h-6 w-full items-center justify-center rounded-[4px] bg-[#F5F7F9]">
+      {/* Tall enough for Cairo's line: «تفاصيل» was cut at the bottom */}
+      <View className="h-8 w-full items-center justify-center rounded-[4px] bg-[#F5F7F9]">
         <Text
-          className="font-cairo-semibold text-[14px] text-[#15304D]"
+          className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]"
           style={{ writingDirection: 'rtl' }}
         >
           تفاصيل

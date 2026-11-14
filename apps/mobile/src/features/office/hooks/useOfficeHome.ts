@@ -1,15 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { feedService } from '@/features/individual/services/feed.service';
-import { chatService } from '@/shared/api/chat.service';
 import { officeService } from '@/shared/api/office.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { PropertyDto } from '@/types/feed';
 
 // عقارات السوق: up to this many market ads, mixed across deal types
 const MARKET_LIMIT = 8;
-// أحدث المحادثات
-const CHATS_LIMIT = 5;
 
 // sale, rent, exchange, sale, rent ... so one deal type doesn't fill the row
 export function interleaveMarket(
@@ -36,7 +33,7 @@ function errorMessage(error: unknown): string | null {
   );
 }
 
-/** Everything the office home shows, one query per section. */
+/** Everything the office home shows, one query per section (no «أحدث المحادثات»: owner). */
 export function useOfficeHome() {
   const token = useAuthStore((s) => s.token);
   const identityId = useAuthStore((s) => s.activeIdentity?.id);
@@ -58,18 +55,11 @@ export function useOfficeHome() {
     },
     enabled,
   });
-  const conversations = useQuery({
-    queryKey: ['officeHome', 'conversations', identityId],
-    queryFn: async () =>
-      (await chatService.getConversations(1, CHATS_LIMIT)).data,
-    enabled,
-  });
 
   const refetch = () =>
     Promise.all([
       dashboard.refetch(),
       market.refetch(),
-      conversations.refetch(),
     ]);
 
   return {
@@ -79,7 +69,6 @@ export function useOfficeHome() {
     dashboardError: errorMessage(dashboard.error),
     market: market.data ?? [],
     isMarketLoading: market.isLoading,
-    conversations: conversations.data ?? [],
     refetch,
   };
 }
