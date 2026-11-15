@@ -1,5 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { useGovArea } from '@/shared/components/forms/GovAreaFields';
@@ -18,6 +18,11 @@ export interface ServiceItem {
 
 const MAX_ATTACHMENTS = 10;
 
+export interface QuotePreselect {
+  serviceId: string;
+  at: number;
+}
+
 interface Options {
   companyName: string;
   // The company's / office's own services (their request types)
@@ -29,6 +34,9 @@ interface Options {
   // when it has no services, and the request's category
   companySpecialty?: string | null;
   targetIdentityId?: string;
+  // A service tapped on the profile: «نوع الطلب» starts on it (a new `at`
+  // picks it again after the sheet was closed and reset)
+  preselect?: QuotePreselect | null;
   // Called after a successful send (the sheet closes itself)
   onSent: () => void;
 }
@@ -43,6 +51,7 @@ export function useQuoteRequestForm({
   catalogFallback = false,
   companySpecialty,
   targetIdentityId,
+  preselect,
   onSent,
 }: Options) {
   const fixedSpecialty = companySpecialty?.trim() || '';
@@ -67,6 +76,13 @@ export function useQuoteRequestForm({
     : services.length
       ? services.map((svc) => ({ id: svc.id, label: svc.title }))
       : [{ id: OTHER_TYPE, label: OTHER_TYPE }];
+
+  // Opened from a service card: that service is the request type
+  useEffect(() => {
+    if (preselect && services.some((svc) => svc.id === preselect.serviceId)) {
+      setServiceId(preselect.serviceId);
+    }
+  }, [preselect, services]);
 
   // Another specialty has another list of request types
   const setSpecialtyId = (id: string) => {

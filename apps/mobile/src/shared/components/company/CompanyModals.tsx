@@ -1,6 +1,7 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 import { CompanyServiceItemData } from '@/shared/components/company/CompanyServicesTab';
+import type { QuotePreselect } from '@/shared/components/company/quote-request/useQuoteRequestForm';
 import QuoteRequestModal from '@/shared/components/company/QuoteRequestModal';
 import AddReviewSheet from '@/shared/components/profile/AddReviewSheet';
 import { SortBottomSheet } from '@/shared/components/profile/ProfileFilterSheet';
@@ -20,6 +21,8 @@ interface CompanyModalsProps {
   // The company's «التخصص», shown fixed on the quote sheet
   companySpecialty?: string | null;
   targetIdentityId?: string;
+  // A service tapped in «الخدمات»: the quote sheet starts on it
+  quotePreselect?: QuotePreselect | null;
   reviewSort: string;
   onSelectSort: (value: string) => void;
   onAddReview: (comment: string, rating: number) => Promise<void>;
@@ -39,6 +42,7 @@ export default function CompanyModals({
   servicesLoading,
   companySpecialty,
   targetIdentityId,
+  quotePreselect,
   reviewSort,
   onSelectSort,
   onAddReview,
@@ -64,6 +68,7 @@ export default function CompanyModals({
         catalogFallback
         companySpecialty={companySpecialty}
         targetIdentityId={targetIdentityId}
+        preselect={quotePreselect}
         onRequestSubmitted={onRequestSubmitted ?? (() => {})}
       />
       <ReportReasonSheet ref={reportSheetRef} onSubmit={onSubmitReport} />

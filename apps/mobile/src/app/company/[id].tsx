@@ -18,6 +18,7 @@ import CompanyServicesTab from '@/shared/components/company/CompanyServicesTab';
 import CompanyTabsSwitcher, {
   CompanyTab,
 } from '@/shared/components/company/CompanyTabsSwitcher';
+import type { QuotePreselect } from '@/shared/components/company/quote-request/useQuoteRequestForm';
 import CompanyDetailSkeleton from '@/shared/components/skeletons/CompanyDetailSkeleton';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import { useAuthGuard } from '@/shared/hooks/auth/useAuthGuard';
@@ -70,6 +71,20 @@ export default function CompanyProfileScreen() {
       : undefined;
   // The account's own company: its quote button doesn't respond
   const currentUserId = useAuthStore((state) => state.user?.id);
+  const isOwnCompany = !!currentUserId && company?.userId === currentUserId;
+  // Without a subscription, or blocked, it can't be sent a request
+  const takesRequests = company?.acceptsRequests !== false && !blockedByMe;
+
+  // «طلب عرض سعر», or a service card with that service chosen (owner).
+  // A guest is asked to sign in first (QA): the form needs an account
+  const [quotePreselect, setQuotePreselect] = useState<QuotePreselect | null>(
+    null,
+  );
+  const openQuote = (serviceId?: string) =>
+    guardAction(() => {
+      setQuotePreselect(serviceId ? { serviceId, at: Date.now() } : null);
+      quoteModalRef.current?.present();
+    });
 
   const {
     reviewSummary,
@@ -149,7 +164,12 @@ export default function CompanyProfileScreen() {
               )}
 
               {activeTab === 'services' && (
-                <CompanyServicesTab services={services} />
+                <CompanyServicesTab
+                  services={services}
+                  onSelectService={
+                    takesRequests && !isOwnCompany ? openQuote : undefined
+                  }
+                />
               )}
 
               {activeTab === 'gallery' && (
@@ -161,13 +181,10 @@ export default function CompanyProfileScreen() {
 
         {/* Fixed Bottom Quote Request Action Bar; a company without an
             active subscription can't receive requests */}
-        {company?.acceptsRequests !== false && !blockedByMe && (
+        {takesRequests && (
           <CompanyBottomBar
-            // A guest is asked to sign in first (QA): the form needs an account
-            onRequestQuote={() =>
-              guardAction(() => quoteModalRef.current?.present())
-            }
-            disabled={!!currentUserId && company?.userId === currentUserId}
+            onRequestQuote={() => openQuote()}
+            disabled={isOwnCompany}
           />
         )}
 
@@ -184,6 +201,7 @@ export default function CompanyProfileScreen() {
           servicesLoading={isLoading}
           companySpecialty={company?.specialty}
           targetIdentityId={company?.id}
+          quotePreselect={quotePreselect}
           reviewSort={reviewSort}
           onSelectSort={setReviewSort}
           onAddReview={handleAddReview}

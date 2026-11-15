@@ -22,6 +22,7 @@ const onSent = jest.fn();
 let mockServices = [{ id: 's1', title: 'تشطيب' }];
 let mockCatalogFallback = false;
 let mockSpecialty: string | null = null;
+let mockPreselect: { serviceId: string; at: number } | null = null;
 
 function Harness() {
   hookRef.current = useQuoteRequestForm({
@@ -30,6 +31,7 @@ function Harness() {
     catalogFallback: mockCatalogFallback,
     companySpecialty: mockSpecialty,
     targetIdentityId: 'company-1',
+    preselect: mockPreselect,
     onSent,
   });
   return null;
@@ -50,6 +52,7 @@ describe('useQuoteRequestForm (company profile sheet)', () => {
     mockServices = [{ id: 's1', title: 'تشطيب' }];
     mockCatalogFallback = false;
     mockSpecialty = null;
+    mockPreselect = null;
   });
   afterEach(() => cleanup());
 
@@ -245,5 +248,39 @@ describe('useQuoteRequestForm (company profile sheet)', () => {
     expect(companyRequestsService.create).toHaveBeenCalledWith(
       expect.objectContaining({ category: 'مقاول عام' }),
     );
+  });
+
+  // Owner: a service tapped on the profile is the request type
+  describe('opened from a service card', () => {
+    beforeEach(() => {
+      mockServices = [
+        { id: 's1', title: 'تشطيب' },
+        { id: 's2', title: 'تصميم الواجهات' },
+      ];
+    });
+
+    it('starts on that service, and the customer can change it', async () => {
+      mockPreselect = { serviceId: 's2', at: 1 };
+      await render(<Harness />);
+      expect(hookRef.current.serviceId).toBe('s2');
+      await act(async () => hookRef.current.setServiceId('s1'));
+      expect(hookRef.current.serviceId).toBe('s1');
+    });
+
+    it('picks it again after the sheet was closed', async () => {
+      mockPreselect = { serviceId: 's2', at: 1 };
+      const screen = await render(<Harness />);
+      await act(async () => hookRef.current.reset());
+      expect(hookRef.current.serviceId).toBe('');
+      mockPreselect = { serviceId: 's2', at: 2 };
+      await screen.rerender(<Harness />);
+      expect(hookRef.current.serviceId).toBe('s2');
+    });
+
+    it("ignores a service the company doesn't have", async () => {
+      mockPreselect = { serviceId: 'gone', at: 1 };
+      await render(<Harness />);
+      expect(hookRef.current.serviceId).toBe('');
+    });
   });
 });
