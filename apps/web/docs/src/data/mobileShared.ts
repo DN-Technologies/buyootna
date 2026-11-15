@@ -3991,5 +3991,46 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "fix/launch-animation-2-5s",
     },
+    {
+      id: "mobile-company-service-card-quote",
+      title: {
+        en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",
+        ar: "ملف الشركة: الضغط على خدمة يفتح «طلب عرض سعر» وهي مختارة",
+      },
+      priority: "P1",
+      story: {
+        en: "On a company's profile, each card in «الخدمات» can be tapped and shows «اطلب عرض سعر ‹». Tapping it opens the quote sheet with «نوع الطلب» already set to that service; the customer can still change it. «طلب عرض سعر» at the bottom still opens the sheet with nothing chosen. A guest is asked to sign in first. On the account's own company, or one that can't take requests (blocked, no subscription), the cards are only shown.",
+        ar: "في ملف الشركة يمكن الضغط على كل خدمة في «الخدمات» ويظهر عليها «اطلب عرض سعر ‹». الضغط عليها يفتح نافذة طلب عرض السعر و«نوع الطلب» مختار عليها، ويمكن للعميل تغييره. وزر «طلب عرض سعر» في الأسفل يفتح النافذة دون اختيار كما كان. ويُطلب من الزائر تسجيل الدخول أولاً. وفي ملف شركة المستخدم نفسه أو شركة لا تستقبل الطلبات (محظورة أو دون اشتراك) تُعرض الخدمات فقط دون ضغط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping a service opens the quote sheet with that service as «نوع الطلب».",
+          "The service can be changed in the sheet, and the request is sent with the chosen one.",
+          "Closing the sheet and tapping another service chooses the new one.",
+          "The bottom «طلب عرض سعر» opens the sheet with no service chosen.",
+          "A guest gets the sign-in sheet; the own company and a company that takes no requests have no tappable cards.",
+        ],
+        ar: [
+          "الضغط على خدمة يفتح نافذة طلب السعر وهي مختارة في «نوع الطلب».",
+          "يمكن تغيير الخدمة في النافذة، ويُرسل الطلب بالخدمة المختارة.",
+          "بعد إغلاق النافذة والضغط على خدمة أخرى تُختار الخدمة الجديدة.",
+          "زر «طلب عرض سعر» في الأسفل يفتح النافذة دون خدمة مختارة.",
+          "الزائر تظهر له نافذة تسجيل الدخول، ولا يمكن الضغط على الخدمات في ملف الشركة نفسها أو شركة لا تستقبل الطلبات.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a signed-in individual, open a company with services › الخدمات, tap «تصميم الواجهات», check «نوع الطلب», send the request and find it in the company's requests.",
+          "Close the sheet, tap another service, then use the bottom button.",
+          "Repeat as a guest, and as the company viewing its own profile.",
+        ],
+        ar: [
+          "كمستخدم مسجّل افتح شركة لها خدمات › الخدمات واضغط «تصميم الواجهات»، وتحقق من «نوع الطلب»، ثم أرسل الطلب وابحث عنه في طلبات الشركة.",
+          "أغلق النافذة واضغط خدمة أخرى، ثم جرّب الزر السفلي.",
+          "كرّر كزائر، وكالشركة وهي تعرض ملفها.",
+        ],
+      },
+      updatedIn: "feat/service-card-quote",
+    },
   ],
 };

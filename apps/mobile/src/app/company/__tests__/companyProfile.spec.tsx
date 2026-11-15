@@ -40,8 +40,11 @@ jest.mock('@/shared/components/auth/AuthGuardSheet', () => {
   });
 });
 
+// The sheets aren't rendered: what the quote sheet is opened with is kept
+let mockModalsProps: { quotePreselect?: { serviceId: string } | null } = {};
 jest.mock('@/shared/components/company/CompanyModals', () => {
-  return function MockCompanyModals() {
+  return function MockCompanyModals(props: typeof mockModalsProps) {
+    mockModalsProps = props;
     return null;
   };
 });
@@ -306,6 +309,79 @@ describe('CompanyProfileScreen', () => {
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByText('طلب عرض سعر'));
       expect(mockAuthPresent).not.toHaveBeenCalled();
+    });
+  });
+
+  // Owner: a tap on a service opens «طلب عرض سعر» with it chosen
+  describe('a service card', () => {
+    const company = {
+      id: 'comp-ident-1',
+      name: 'شركة أركان',
+      userId: 'user-1',
+      services: [],
+      projects: [],
+    };
+    const services = [
+      { id: 'svc-1', title: 'مخطط معماري', description: 'خدمات مخطط معماري' },
+      { id: 'svc-2', title: 'تصميم الواجهات', description: 'خدمات تصميم الواجهات' },
+    ];
+    const openServices = async (over: Record<string, unknown> = {}) => {
+      mockUseCompanyDetails.mockReturnValue({
+        company: { ...company, ...over },
+        isLoading: false,
+        services,
+        projects: [],
+        targetUserId: 'user-1',
+      });
+      const screen = await render(<CompanyProfileScreen />);
+      await fireEvent.press(screen.getAllByText('الخدمات')[1]);
+      return screen;
+    };
+    afterEach(() => {
+      useAuthStore.setState({ token: null, user: null });
+      mockModalsProps = {};
+    });
+
+    it('opens the quote sheet on that service', async () => {
+      useAuthStore.setState({ token: 't' });
+      const screen = await openServices();
+      expect(screen.getAllByText('اطلب عرض سعر')).toHaveLength(2);
+      await fireEvent.press(screen.getByTestId('company-service-svc-2'));
+      expect(mockAuthPresent).not.toHaveBeenCalled();
+      expect(mockModalsProps.quotePreselect?.serviceId).toBe('svc-2');
+    });
+
+    it('«طلب عرض سعر» below still opens it with nothing chosen', async () => {
+      useAuthStore.setState({ token: 't' });
+      const screen = await openServices();
+      await fireEvent.press(screen.getByTestId('company-service-svc-1'));
+      await fireEvent.press(screen.getByText('طلب عرض سعر'));
+      expect(mockModalsProps.quotePreselect).toBeNull();
+    });
+
+    it('asks a guest to sign in first', async () => {
+      useAuthStore.setState({ token: null });
+      const screen = await openServices();
+      await fireEvent.press(screen.getByTestId('company-service-svc-1'));
+      expect(mockAuthPresent).toHaveBeenCalledTimes(1);
+      expect(mockModalsProps.quotePreselect ?? null).toBeNull();
+    });
+
+    it("can't be tapped on the account's own company", async () => {
+      useAuthStore.setState({
+        token: 't',
+        user: { id: 'user-1' } as never,
+      });
+      const screen = await openServices();
+      expect(screen.queryByTestId('company-service-svc-1')).toBeNull();
+      expect(screen.getByText('مخطط معماري')).toBeTruthy();
+    });
+
+    it("can't be tapped when the company takes no requests", async () => {
+      useAuthStore.setState({ token: 't' });
+      const screen = await openServices({ acceptsRequests: false });
+      expect(screen.queryByTestId('company-service-svc-1')).toBeNull();
+      expect(screen.queryByText('اطلب عرض سعر')).toBeNull();
     });
   });
 
