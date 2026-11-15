@@ -10,20 +10,20 @@ export const LAUNCH_NAVY = '#0B2239';
 // 60 fps). Its out point is trimmed to 336: the export ran to 393, the last
 // second empty. The full logo holds from 251, then shrinks away by 336.
 const LAST_FRAME = 336;
-// About 30% shorter than the export (owner): 5.6 s plays in ~3.9 s
-export const LAUNCH_SPEED = 1 / 0.7;
-// Reduce Motion: this frame (the full logo), still, for 30% less as well
+// About 2.5 s (owner): the export's 5.6 s (336 frames at 60 fps) sped up
+export const LAUNCH_SPEED = 5.6 / 2.5;
+// Reduce Motion: this frame (the full logo), still, shortened as well
 const STILL_FRAME = 280;
-export const STILL_MS = 420;
+export const STILL_MS = 270;
 // Plays even if the native "loaded" event never comes
 const LOAD_GRACE_MS = 500;
-// Never hold launch: the full play is now ~3.9 s
+// Never hold launch: the full play is now ~2.5 s
 const MAX_MS = 8000;
 
 type Mode = 'full' | 'still';
 
 /**
- * The app-opening animation on navy, in full (~3.9 s at LAUNCH_SPEED) on every open, or
+ * The app-opening animation on navy, in full (~2.5 s at LAUNCH_SPEED) on every open, or
  * the full logo still with Reduce Motion. Calls `onDone` once, when it has
  * played (or failed, or taken too long).
  *
