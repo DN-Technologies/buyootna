@@ -10,18 +10,20 @@ export const LAUNCH_NAVY = '#0B2239';
 // 60 fps). Its out point is trimmed to 336: the export ran to 393, the last
 // second empty. The full logo holds from 251, then shrinks away by 336.
 const LAST_FRAME = 336;
-// Reduce Motion: this frame (the full logo), still
+// About 30% shorter than the export (owner): 5.6 s plays in ~3.9 s
+export const LAUNCH_SPEED = 1 / 0.7;
+// Reduce Motion: this frame (the full logo), still, for 30% less as well
 const STILL_FRAME = 280;
-const STILL_MS = 600;
+export const STILL_MS = 420;
 // Plays even if the native "loaded" event never comes
 const LOAD_GRACE_MS = 500;
-// Never hold launch: the full play is 5.6 s
+// Never hold launch: the full play is now ~3.9 s
 const MAX_MS = 8000;
 
 type Mode = 'full' | 'still';
 
 /**
- * The app-opening animation on navy, in full (5.6 s) on every open, or
+ * The app-opening animation on navy, in full (~3.9 s at LAUNCH_SPEED) on every open, or
  * the full logo still with Reduce Motion. Calls `onDone` once, when it has
  * played (or failed, or taken too long).
  *
@@ -87,6 +89,7 @@ export default function LaunchAnimation({ onDone }: { onDone: () => void }) {
         source={require('@/assets/animations/launch.json')}
         autoPlay={false}
         loop={false}
+        speed={LAUNCH_SPEED}
         resizeMode="contain"
         progress={mode === 'still' ? STILL_FRAME / LAST_FRAME : 0}
         onAnimationLoaded={() => setLoaded(true)}
