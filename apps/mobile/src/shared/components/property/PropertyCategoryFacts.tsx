@@ -74,7 +74,12 @@ export default function PropertyCategoryFacts({
           style={{ gap: 6 }}
         >
           <Feather name="check-circle" size={14} color="#15304D" />
-          <Text className="font-cairo-semibold text-xs text-[#15304D]">
+          {/* A 22px line: the badge's text sat cramped (owner) */}
+          <Text
+            testID="property-owner-badge-text"
+            className="font-cairo-semibold text-xs text-[#15304D]"
+            style={{ lineHeight: 22 }}
+          >
             المعلن هو المالك
           </Text>
         </View>
