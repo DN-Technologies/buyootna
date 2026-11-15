@@ -8,7 +8,13 @@ import HighlightCircle from './HighlightCircle';
  * A company's or office's highlights (المميزة) on its profile, each opening
  * in the stories viewer. Nothing when it has none.
  */
-export default function ProfileHighlights({ authorId }: { authorId?: string }) {
+export default function ProfileHighlights({
+  authorId,
+  className = 'mt-4',
+}: {
+  authorId?: string;
+  className?: string;
+}) {
   const router = useRouter();
   const { data } = useAuthorHighlights(authorId);
   const highlights = data?.highlights ?? [];
@@ -19,7 +25,7 @@ export default function ProfileHighlights({ authorId }: { authorId?: string }) {
       testID="profile-highlights"
       horizontal
       showsHorizontalScrollIndicator={false}
-      className="mt-4"
+      className={className}
       contentContainerStyle={{ gap: 12 }}
     >
       {highlights.map((highlight) => (

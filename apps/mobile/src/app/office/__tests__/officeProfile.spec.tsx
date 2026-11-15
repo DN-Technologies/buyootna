@@ -72,10 +72,16 @@ jest.mock('@/shared/hooks/providers/useOfficeReport', () => ({
 
 const mockUseOfficeDetails = useOfficeDetails as jest.Mock;
 // The highlights row has its own spec
-jest.mock('@/features/stories/components/ProfileHighlights', () => ({
-  __esModule: true,
-  default: () => null,
-}));
+// The highlights row has its own spec; here, where it sits
+jest.mock('@/features/stories/components/ProfileHighlights', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: ({ authorId }: { authorId?: string }) => (
+      <Text>{`highlights-of-${authorId}`}</Text>
+    ),
+  };
+});
 // The story ring has its own spec (useProviderStoryRing)
 // Blocking has its own spec (useBlocks); here, what the menu offers
 const mockAskToBlock = jest.fn();
@@ -519,5 +525,28 @@ describe('OfficeProfileScreen', () => {
         ?.onPress?.();
       expect(mockAskToUnblock).toHaveBeenCalledWith('user-off-1', expect.any(String));
     });
+  });
+
+  // Owner: المميزة inside the header card, under the rating and bio,
+  // above the numbers
+  it('shows the highlights inside the header card, above its numbers', async () => {
+    mockUseOfficeDetails.mockReturnValue({
+      office: {
+        id: 'off-1', name: 'مكتب الرواد العقاري', bio: 'خدمات عقارية متكاملة',
+        rating: 0, reviewsCount: 0, servicesCount: 1, listingsCount: 1, userId: 'user-off-1',
+      },
+      isLoading: false,
+      isError: false,
+      services: [],
+      properties: [],
+      workingHours: [],
+      targetUserId: 'user-off-1',
+    });
+    const screen = await render(<OfficeProfileScreen />);
+    const tree = JSON.stringify(screen.toJSON());
+    const at = tree.indexOf('highlights-of-off-1');
+    expect(at).toBeGreaterThan(tree.indexOf('خدمات عقارية متكاملة'));
+    expect(at).toBeLessThan(tree.indexOf('الاعلانات'));
+    expect(screen.getByText('لا توجد تقييمات بعد')).toBeTruthy();
   });
 });

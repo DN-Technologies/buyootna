@@ -69,10 +69,16 @@ jest.mock('@/shared/hooks/providers/useCompanyReport', () => ({
 
 const mockUseCompanyDetails = useCompanyDetails as jest.Mock;
 // The highlights row has its own spec
-jest.mock('@/features/stories/components/ProfileHighlights', () => ({
-  __esModule: true,
-  default: () => null,
-}));
+// The highlights row has its own spec; here, where it sits
+jest.mock('@/features/stories/components/ProfileHighlights', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: ({ authorId }: { authorId?: string }) => (
+      <Text>{`highlights-of-${authorId}`}</Text>
+    ),
+  };
+});
 // The story ring has its own spec (useProviderStoryRing)
 // Blocking has its own spec (useBlocks); here, what the menu offers
 const mockAskToBlock = jest.fn();
@@ -480,5 +486,26 @@ describe('CompanyProfileScreen', () => {
         ?.onPress?.();
       expect(mockAskToUnblock).toHaveBeenCalledWith('user-1', expect.any(String));
     });
+  });
+
+  // Owner: المميزة inside the header card, under the rating and bio,
+  // above the numbers
+  it('shows the highlights inside the header card, above its numbers', async () => {
+    mockUseCompanyDetails.mockReturnValue({
+      company: {
+        id: 'comp-1', name: 'شركة البناء الحديث', bio: 'أفضل خدمات المقاولات',
+        rating: 0, reviewsCount: 0, servicesCount: 1, projectsCount: 1, userId: 'user-1',
+      },
+      isLoading: false,
+      services: [],
+      projects: [],
+      targetUserId: 'user-1',
+    });
+    const screen = await render(<CompanyProfileScreen />);
+    const tree = JSON.stringify(screen.toJSON());
+    const at = tree.indexOf('highlights-of-comp-1');
+    expect(at).toBeGreaterThan(tree.indexOf('أفضل خدمات المقاولات'));
+    expect(at).toBeLessThan(tree.indexOf('الأعمال'));
+    expect(screen.getByText('لا توجد تقييمات بعد')).toBeTruthy();
   });
 });

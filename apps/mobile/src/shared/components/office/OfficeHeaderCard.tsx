@@ -1,5 +1,6 @@
 import { Feather, FontAwesome, Ionicons } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
+import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { LocationIcon } from '@/assets/icons/home/cards';
@@ -14,11 +15,14 @@ interface OfficeHeaderCardProps {
   office: OfficeHeaderData;
   // Live stories: the logo gets a ring (gold while unseen) and opens them
   logoRing?: { hasUnseen: boolean; onPress: () => void } | null;
+  // المميزة: the highlights row, between the rating and the numbers (owner)
+  highlights?: ReactNode;
 }
 
 export default function OfficeHeaderCard({
   office,
   logoRing,
+  highlights,
 }: OfficeHeaderCardProps) {
   const activity = formatPresence({
     isOnline: !!office.isActiveNow,
@@ -111,12 +115,18 @@ export default function OfficeHeaderCard({
               <Text className="font-cairo-bold text-sm leading-[22px] text-[#111111]">
                 {office.rating.toFixed(1)}
               </Text>
-              <Text className="font-cairo-regular text-xs text-[#A0A0A0]">
+              <Text
+                className="font-cairo-regular text-xs text-[#A0A0A0]"
+                style={{ lineHeight: 20 }}
+              >
                 ({office.reviewsCount} تقييم)
               </Text>
             </>
           ) : (
-            <Text className="font-cairo-regular text-xs text-[#A0A0A0]">
+            <Text
+              className="font-cairo-regular text-xs text-[#A0A0A0]"
+              style={{ lineHeight: 20 }}
+            >
               لا توجد تقييمات بعد
             </Text>
           )}
@@ -141,6 +151,8 @@ export default function OfficeHeaderCard({
             </Text>
           </View>
         )}
+
+        {highlights}
 
         {/* ── 3. Three-Column Metrics Bar ── */}
         <View className="mb-4 flex-row items-center rounded-2xl bg-[#F8FAFC] px-2 py-3">
