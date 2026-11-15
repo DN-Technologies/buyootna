@@ -46,6 +46,12 @@ const KNOWN_TAB_ROUTE_NAMES = new Set([
   'add',
 ]);
 
+// Screens inside a tab group that keep the bar, drawn on their tab:
+// عقارات السوق is reached from the office home (owner: it showed no bar)
+export const TAB_OF_SCREEN: Record<string, string> = {
+  'office-market': 'office-home',
+};
+
 export default function CustomTabBar({
   state,
   descriptors,
@@ -61,7 +67,8 @@ export default function CustomTabBar({
 
   // See KNOWN_TAB_ROUTE_NAMES above for why this check exists at all.
   const activeRouteName = state.routes[state.index]?.name;
-  if (!KNOWN_TAB_ROUTE_NAMES.has(activeRouteName)) {
+  const activeTab = TAB_OF_SCREEN[activeRouteName] ?? activeRouteName;
+  if (!KNOWN_TAB_ROUTE_NAMES.has(activeTab)) {
     return null;
   }
 
@@ -129,19 +136,22 @@ export default function CustomTabBar({
       >
         {state.routes.map((route: any, index: number) => {
           const itemWidth = (barWidth - 70) / 4;
+          // Only the tabs: never a screen like عقارات السوق
+          if (!KNOWN_TAB_ROUTE_NAMES.has(route.name)) return null;
 
           if (route.name === 'add') {
             return <View key={route.key} style={{ width: 70, height: '100%' }} />;
           }
 
-          const isFocused = state.index === index;
+          // On عقارات السوق, الرئيسية is lit and a tap goes back to it
+          const isFocused = route.name === activeTab;
           const onPress = () => {
             const event = navigation.emit({
               type: 'tabPress',
               target: route.key,
               canPreventDefault: true,
             });
-            if (!isFocused && !event.defaultPrevented) {
+            if (state.index !== index && !event.defaultPrevented) {
               navigation.navigate(route.name);
             }
           };
