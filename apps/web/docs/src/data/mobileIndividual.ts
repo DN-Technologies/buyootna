@@ -2788,6 +2788,27 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/ad-preview-sheet-safe-area",
     },
     {
+      id: "mobile-ad-owner-badge-line-height",
+      title: {
+        en: "Ad page: «المعلن هو المالك» has room in its badge",
+        ar: "صفحة الإعلان: «المعلن هو المالك» واضحة داخل شارتها",
+      },
+      priority: "P3",
+      story: {
+        en: "On an ad whose advertiser declared they own it, the «المعلن هو المالك» badge gives its text a 22px line, so the words sit centred with room above and below instead of cramped against the badge's edges.",
+        ar: "في الإعلان الذي أقرّ معلنه بملكيته، تعطي شارة «المعلن هو المالك» نصها سطراً بارتفاع 22 بكسل، فتظهر الكلمات في المنتصف مع مساحة أعلاها وأسفلها بدلاً من أن تكون ملاصقة لحواف الشارة.",
+      },
+      acceptanceCriteria: {
+        en: ["The badge's text is fully visible and centred vertically."],
+        ar: ["نص الشارة ظاهر كاملاً ومتوسط عمودياً."],
+      },
+      testScenarios: {
+        en: ["Open an ad published with «أنا مالك العقار» ticked and look at the badge."],
+        ar: ["افتح إعلاناً نُشر مع تحديد «أنا مالك العقار» وانظر إلى الشارة."],
+      },
+      updatedIn: "fix/owner-badge-line-height",
+    },
+    {
       id: "mobile-plus-sheet-opens-without-pause",
       title: {
         en: "«+» opens its sheet on every tap, without a pause",
