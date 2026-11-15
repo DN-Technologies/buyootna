@@ -688,7 +688,7 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Company and office homes have «الرئيسية / الاستوديو» beside the pill (the same switch as the individual home's «الرئيسية / القصص»); the header stays while the two fade. The studio: الآن (a «قصة جديدة» tile, then the live stories with their views and hours left, each opening the viewer), المميزة («جديدة», then each highlight's cover and title; a tap plays it, a long press offers تعديل and حذف المميزة; with two or more, «ترتيب» shows arrows under each to move it earlier or later, saved on «تم»), and الأرشيف (the last 30 days, three to a row with the day; a tap plays it; «تحديد» picks stories in order and «إضافة إلى المميزة» opens a sheet listing the highlights with their covers («موجودة فيها» when one has them all) to add them at its end, or «مميزة جديدة»). The highlight form: name (20 letters), stories in the order picked (the archive, plus older ones it already keeps), and its cover; editing also deletes. In the viewer, the author's options on its own story are a sheet inside the viewer: إضافة إلى المميزة (then the highlights with their covers, «موجودة فيها» when it's there already, or «مميزة جديدة»), or إزالة من المميزة when playing one of its highlights, and حذف القصة (with its confirmation). Company and office profiles show their highlights under the header; a tap plays one. The + on the logo is gone. The «يحدث الآن» quick view now appears at once, without the fade that showed the home through it.",
+        en: "Company and office homes have «الرئيسية / الاستوديو» beside the pill (the same switch as the individual home's «الرئيسية / القصص»); the header stays while the two fade. The studio: الآن (a «قصة جديدة» tile, then the live stories with their views and hours left, each opening the viewer), المميزة («جديدة», then each highlight's cover and title; a tap plays it, a long press offers تعديل and حذف المميزة; with two or more, «ترتيب» shows arrows under each to move it earlier or later, saved on «تم»), and الأرشيف (the last 30 days, three to a row with the day; a tap plays it; «تحديد» picks stories in order and «إضافة إلى المميزة» opens a sheet listing the highlights with their covers («موجودة فيها» when one has them all) to add them at its end, or «مميزة جديدة»). The highlight form: name (20 letters), stories in the order picked (the archive, plus older ones it already keeps), and its cover; editing also deletes. In the viewer, the author's options on its own story are a sheet inside the viewer: إضافة إلى المميزة (then the highlights with their covers, «موجودة فيها» when it's there already, or «مميزة جديدة»), or إزالة من المميزة when playing one of its highlights, and حذف القصة (with its confirmation). Company and office profiles show their highlights inside the header card, under the rating and bio, above its numbers; a tap plays one. The + on the logo is gone. The «يحدث الآن» quick view now appears at once, without the fade that showed the home through it.",
         ar: "في رئيسية الشركة والمكتب «الرئيسية / الاستوديو» بجانب الكبسولة (المبدّل نفسه في رئيسية الأفراد «الرئيسية / القصص»)؛ ويبقى الرأس ثابتاً أثناء التبديل. الاستوديو: الآن (بطاقة «قصة جديدة» ثم القصص الحية بمشاهداتها وساعاتها المتبقية، وكل منها يفتح العارض)، والمميزة («جديدة» ثم غلاف كل مميزة واسمها؛ الضغط يعرضها، والضغط المطول يعرض تعديل وحذف المميزة؛ ومع اثنتين أو أكثر يُظهر «ترتيب» أسهماً تحت كل منها لتقديمها أو تأخيرها، ويُحفظ عند «تم»)، والأرشيف (آخر 30 يوماً، ثلاثة في الصف مع اليوم؛ الضغط يعرض القصة؛ و«تحديد» يختار القصص بالترتيب و«إضافة إلى المميزة» يفتح نافذة بالمميزات وأغلفتها («موجودة فيها» إن كانت تحويها كلها) لإضافتها في آخرها، أو «مميزة جديدة»). نموذج المميزة: الاسم (20 حرفاً)، والقصص بترتيب اختيارها (من الأرشيف، ومعها الأقدم المحفوظة فيها أصلاً)، والغلاف؛ والتعديل يتيح الحذف أيضاً. وفي العارض خيارات صاحب القصة نافذة داخل العارض: إضافة إلى المميزة (ثم المميزات بأغلفتها، و«موجودة فيها» إن كانت فيها، أو «مميزة جديدة»)، أو إزالة من المميزة عند عرض إحدى مميزاته، وحذف القصة (مع التأكيد). وتعرض ملفات الشركات والمكاتب مميزاتها تحت الرأس؛ والضغط يعرضها. وأزيلت علامة + من الشعار. ويظهر العرض السريع «يحدث الآن» فوراً، دون التلاشي الذي كان يُظهر الرئيسية من خلاله.",
       },
       acceptanceCriteria: {
@@ -3990,6 +3990,43 @@ export const mobileShared: DocSection = {
         ar: ["أغلق التطبيق تماماً وافتحه وقِس مدة الحركة."],
       },
       updatedIn: "fix/launch-animation-3s",
+    },
+    {
+      id: "mobile-profile-highlights-in-header",
+      title: {
+        en: "Company and office profiles: highlights inside the header card",
+        ar: "ملف الشركة والمكتب: المميزة داخل بطاقة الملف",
+      },
+      priority: "P2",
+      story: {
+        en: "On a company's or an office's profile, the highlights (المميزة) are a row of circles inside the header card, under the name, rating and bio and above الخدمات / الأعمال (الاعلانات for an office), instead of below the card. The row scrolls sideways and a tap plays the highlight. With no highlights, the card is as before. «لا توجد تقييمات بعد» and «(N تقييم)» get a taller line, so they're no longer cut.",
+        ar: "في ملف الشركة أو المكتب تظهر المميزة كصف دوائر داخل بطاقة الملف، تحت الاسم والتقييم والنبذة وفوق الخدمات / الأعمال (الاعلانات للمكتب)، بدلاً من أسفل البطاقة. يمكن تمرير الصف أفقياً، والضغط على دائرة يشغّلها. ومن دون مميزة تبقى البطاقة كما كانت. كما أصبح لـ«لا توجد تقييمات بعد» و«(N تقييم)» ارتفاع سطر أكبر فلا يُقصّ النص.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The highlights show inside the header card, between the rating/bio and the numbers, on company and office profiles.",
+          "A tap on a highlight plays it in the stories viewer.",
+          "A profile without highlights shows the card as before, with no gap.",
+          "«لا توجد تقييمات بعد» is shown in full.",
+        ],
+        ar: [
+          "تظهر المميزة داخل بطاقة الملف بين التقييم/النبذة والأرقام في ملف الشركة والمكتب.",
+          "الضغط على مميزة يشغّلها في عارض القصص.",
+          "الملف دون مميزة تظهر بطاقته كما كانت دون فراغ.",
+          "يظهر «لا توجد تقييمات بعد» كاملاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company with highlights and an office with highlights; check the row's place and tap one.",
+          "Open a company without highlights or reviews; check the card and «لا توجد تقييمات بعد».",
+        ],
+        ar: [
+          "افتح شركة لها مميزة ومكتباً له مميزة، وتحقق من مكان الصف واضغط إحداها.",
+          "افتح شركة دون مميزة أو تقييمات، وتحقق من البطاقة و«لا توجد تقييمات بعد».",
+        ],
+      },
+      updatedIn: "feat/highlights-in-header",
     },
     {
       id: "mobile-company-service-card-quote",

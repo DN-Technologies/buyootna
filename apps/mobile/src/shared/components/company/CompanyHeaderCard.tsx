@@ -1,5 +1,6 @@
 import { Feather, FontAwesome, Ionicons } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
+import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { LocationIcon } from '@/assets/icons/home/cards';
@@ -38,11 +39,14 @@ interface CompanyHeaderCardProps {
   company: CompanyHeaderData;
   // Live stories: the logo gets a ring (gold while unseen) and opens them
   logoRing?: { hasUnseen: boolean; onPress: () => void } | null;
+  // المميزة: the highlights row, between the rating and the numbers (owner)
+  highlights?: ReactNode;
 }
 
 export default function CompanyHeaderCard({
   company,
   logoRing,
+  highlights,
 }: CompanyHeaderCardProps) {
   const activity = formatPresence({
     isOnline: !!company.isActiveNow,
@@ -138,12 +142,18 @@ export default function CompanyHeaderCard({
               <Text className="font-cairo-bold text-sm leading-[22px] text-[#111111]">
                 {company.rating.toFixed(1)}
               </Text>
-              <Text className="font-cairo-regular text-xs text-[#A0A0A0]">
+              <Text
+                className="font-cairo-regular text-xs text-[#A0A0A0]"
+                style={{ lineHeight: 20 }}
+              >
                 ({company.reviewsCount} تقييم)
               </Text>
             </>
           ) : (
-            <Text className="font-cairo-regular text-xs text-[#A0A0A0]">
+            <Text
+              className="font-cairo-regular text-xs text-[#A0A0A0]"
+              style={{ lineHeight: 20 }}
+            >
               لا توجد تقييمات بعد
             </Text>
           )}
@@ -167,6 +177,8 @@ export default function CompanyHeaderCard({
             </Text>
           </View>
         )}
+
+        {highlights}
 
         {/* ── 3. Three-Column Metrics Bar ── */}
         <View className="mb-4 flex-row items-center rounded-2xl bg-[#F8FAFC] py-3 px-2">

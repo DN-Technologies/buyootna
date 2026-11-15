@@ -145,9 +145,15 @@ export default function OfficeProfileScreen() {
           >
             <View className="px-5 pt-4">
               {/* Header Info Card */}
-              <OfficeHeaderCard office={office} logoRing={storyRing} />
-              {/* المميزة: its highlights, kept past their 24 hours */}
-              <ProfileHighlights authorId={office?.id} />
+              {/* المميزة (kept past their 24 hours) inside the card, under
+                  the rating: seen at once, as on other apps (owner) */}
+              <OfficeHeaderCard
+                office={office}
+                logoRing={storyRing}
+                highlights={
+                  <ProfileHighlights authorId={office?.id} className="mb-4" />
+                }
+              />
               <ProfileReels authorId={office?.id} />
 
               {/* Tab Navigation Switcher */}
