@@ -29,6 +29,7 @@ import {
 } from './quote-request/QuoteSheetFields';
 import QuoteSubmitFooter from './quote-request/QuoteSubmitFooter';
 import {
+  type QuotePreselect,
   type ServiceItem,
   useQuoteRequestForm,
 } from './quote-request/useQuoteRequestForm';
@@ -54,6 +55,8 @@ interface QuoteRequestModalProps {
    * the request would be public — the profile modals always have one.
    */
   targetIdentityId?: string;
+  // A service tapped on the profile: «نوع الطلب» starts on it
+  preselect?: QuotePreselect | null;
 }
 
 /**
@@ -73,6 +76,7 @@ const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
       companySpecialty,
       onRequestSubmitted,
       targetIdentityId,
+      preselect,
     },
     ref,
   ) => {
@@ -87,6 +91,7 @@ const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
       catalogFallback,
       companySpecialty,
       targetIdentityId,
+      preselect,
       onSent: () => {
         internalRef.current?.dismiss();
         onRequestSubmitted?.();
