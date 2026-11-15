@@ -201,7 +201,7 @@ export default function OfficeHomeScreen() {
                       <OfficeSectionHeader
                         title="عقارات السوق"
                         // The whole market, by deal type (Figma 4494:147645)
-                        onPressAction={() => router.push('/office-market')}
+                        onPressAction={() => router.push('/(office)/office-market')}
                       />
                     </ContentContainer>
                     <CardRow>
