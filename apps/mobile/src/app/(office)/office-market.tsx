@@ -34,6 +34,7 @@ import UnderlineTabs from '@/features/office/properties/components/UnderlineTabs
 import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSheet';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 import PropertyCard from '@/shared/components/property/PropertyCard';
+import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
@@ -131,7 +132,7 @@ function RoundIconButton({
 }
 
 /**
- * عقارات السوق for an office (Figma 4494:147645 بيع, 4494:147837 ايجار,
+ * عقارات السوق for an office, in its tabs (the bar shows: owner) (Figma 4494:147645 بيع, 4494:147837 ايجار,
  * 4494:147888 بدل): every other advertiser's ads by deal type, filtered by
  * المحافظة / المنطقة and تصفية البحث, as a list or with photos.
  */
@@ -139,6 +140,8 @@ export default function OfficeMarketScreen() {
   const router = useRouter();
   const ownIdentityId = useAuthStore((s) => s.activeIdentity?.id);
   const { favoritedIds, toggleFavorite } = useFavorites();
+  // In the office tabs: the bar floats over the list's end
+  const { scrollContentBottomPadding } = useTabBarHeight();
 
   const [tab, setTab] = useState<MarketTab>('sale');
   const [viewMode, setViewMode] = useState<ViewMode>('list');
@@ -284,7 +287,7 @@ export default function OfficeMarketScreen() {
         data={market.properties}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={header}
-        contentContainerStyle={{ paddingBottom: 32 }}
+        contentContainerStyle={{ paddingBottom: scrollContentBottomPadding }}
         ItemSeparatorComponent={() => <View className="h-4" />}
         onEndReachedThreshold={0.4}
         onEndReached={() => {

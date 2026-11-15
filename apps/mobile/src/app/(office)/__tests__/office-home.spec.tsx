@@ -247,7 +247,7 @@ describe('OfficeHomeScreen (Figma 4494:140318 and its states)', () => {
     const { getByLabelText } = await render(<OfficeHomeScreen />);
 
     await fireEvent.press(getByLabelText('عرض الكل عقارات السوق'));
-    expect(router.push).toHaveBeenCalledWith('/office-market');
+    expect(router.push).toHaveBeenCalledWith('/(office)/office-market');
   });
 
   it('offers a retry when the dashboard fails to load', async () => {
