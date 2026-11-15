@@ -3973,23 +3973,23 @@ export const mobileShared: DocSection = {
     {
       id: "mobile-launch-animation-faster",
       title: {
-        en: "Opening the app: the logo animation plays in about 2.5 seconds",
-        ar: "فتح التطبيق: حركة الشعار في نحو 2.5 ثانية",
+        en: "Opening the app: the logo animation plays in about 3 seconds",
+        ar: "فتح التطبيق: حركة الشعار في نحو 3 ثوانٍ",
       },
       priority: "P2",
       story: {
-        en: "When the app opens, the navy logo animation plays in about 2.5 seconds instead of 5.6, then fades to the home screen as before. With iOS Reduce Motion on, the still logo shows for 0.27 s instead of 0.6 s.",
-        ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 2.5 ثانية بدلاً من 5.6، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.27 ثانية بدلاً من 0.6.",
+        en: "When the app opens, the navy logo animation plays in about 3 seconds instead of 5.6, then fades to the home screen as before. With iOS Reduce Motion on, the still logo shows for 0.32 s instead of 0.6 s.",
+        ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 3 ثوانٍ بدلاً من 5.6، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.32 ثانية بدلاً من 0.6.",
       },
       acceptanceCriteria: {
-        en: ["From a cold start, the logo animation ends in about 2.5 seconds.", "It still plays in full, without being cut, and fades to home."],
-        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 2.5 ثانية.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
+        en: ["From a cold start, the logo animation ends in about 3 seconds.", "It still plays in full, without being cut, and fades to home."],
+        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
       },
       testScenarios: {
         en: ["Close the app fully, open it, and time the animation."],
         ar: ["أغلق التطبيق تماماً وافتحه وقِس مدة الحركة."],
       },
-      updatedIn: "fix/launch-animation-2-5s",
+      updatedIn: "fix/launch-animation-3s",
     },
     {
       id: "mobile-company-service-card-quote",
