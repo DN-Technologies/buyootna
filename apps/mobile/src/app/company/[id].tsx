@@ -134,9 +134,15 @@ export default function CompanyProfileScreen() {
           >
             <View className="px-5 pt-4">
               {/* Header Info Card */}
-              <CompanyHeaderCard company={company} logoRing={storyRing} />
-              {/* المميزة: its highlights, kept past their 24 hours */}
-              <ProfileHighlights authorId={company?.id} />
+              {/* المميزة (kept past their 24 hours) inside the card, under
+                  the rating: seen at once, as on other apps (owner) */}
+              <CompanyHeaderCard
+                company={company}
+                logoRing={storyRing}
+                highlights={
+                  <ProfileHighlights authorId={company?.id} className="mb-4" />
+                }
+              />
               <ProfileReels authorId={company?.id} />
 
               {/* Tab Navigation Switcher */}
