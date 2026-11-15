@@ -3970,5 +3970,26 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "feat/story-camera",
     },
+    {
+      id: "mobile-launch-animation-faster",
+      title: {
+        en: "Opening the app: the logo animation plays about 30% faster",
+        ar: "فتح التطبيق: حركة الشعار أسرع بنحو 30%",
+      },
+      priority: "P2",
+      story: {
+        en: "When the app opens, the navy logo animation plays in about 3.9 seconds instead of 5.6 (about 30% faster), then fades to the home screen as before. With iOS Reduce Motion on, the still logo shows for 0.42 s instead of 0.6 s.",
+        ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 3.9 ثانية بدلاً من 5.6 (أسرع بنحو 30%)، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.42 ثانية بدلاً من 0.6.",
+      },
+      acceptanceCriteria: {
+        en: ["From a cold start, the logo animation ends in about 4 seconds.", "It still plays in full, without being cut, and fades to home."],
+        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 4 ثوانٍ.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
+      },
+      testScenarios: {
+        en: ["Close the app fully, open it, and time the animation."],
+        ar: ["أغلق التطبيق تماماً وافتحه وقِس مدة الحركة."],
+      },
+      updatedIn: "fix/faster-launch-animation",
+    },
   ],
 };

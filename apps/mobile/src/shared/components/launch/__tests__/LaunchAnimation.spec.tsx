@@ -5,6 +5,7 @@ import LaunchAnimation from '../LaunchAnimation';
 const mockPlay = jest.fn();
 let mockLottieProps: {
   progress?: number;
+  speed?: number;
   onAnimationFinish?: (isCancelled: boolean) => void;
   onAnimationFailure?: (error: string) => void;
 } = {};
@@ -85,10 +86,19 @@ describe('LaunchAnimation', () => {
       expect(mockLottieProps.progress).toBeCloseTo(280 / 336),
     );
     await act(async () => {
-      jest.advanceTimersByTime(600);
+      jest.advanceTimersByTime(420);
     });
     expect(onDone).toHaveBeenCalledTimes(1);
     expect(mockPlay).not.toHaveBeenCalled();
+  });
+
+  // Owner: the opening animation ~30% shorter
+  it('plays about 30% faster than the export', async () => {
+    mockReducedMotion = false;
+    await render(<LaunchAnimation onDone={jest.fn()} />);
+    expect(mockLottieProps.speed).toBeCloseTo(1 / 0.7);
+    // 336 frames at 60 fps, sped up: under 4 s
+    expect(336 / 60 / (mockLottieProps.speed as number)).toBeLessThan(4);
   });
 
   it('never holds launch: a failure or 8 s still finish, once', async () => {
