@@ -2559,23 +2559,23 @@ export const mobileIndividual: DocSection = {
     {
       id: "mobile-add-ad-clear-price-owner",
       title: {
-        en: "Add ad: a clear price, and the individual confirms they own the property",
-        ar: "إضافة إعلان: سعر واضح، والفرد يؤكد ملكيته للعقار",
+        en: "Add ad: a clear price (the owner box is gone)",
+        ar: "إضافة إعلان: سعر واضح (أُزيلت خانة المالك)",
       },
       priority: "P0",
       story: {
-        en: "Per the Ministry of Commerce decision (December 2024) an advertised price must be clear and fixed. Publishing an ad whose تفاصيل الاعلان qualifies the price with «حد», «سوم» or «مراجعة» stops with «السعر غير واضح» and the rule; the server refuses it too. An individual's preview has a «أنا مالك العقار» box (I declare I own this property and the price is clear); publishing without it ticked stops with «أكّد ملكية العقار». The published ad's page shows «المعلن هو المالك». Saving a draft is not blocked by either.",
-        ar: "وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر المعلن واضحاً ومحدداً. نشر إعلان في تفاصيله «حد» أو «سوم» أو «مراجعة» بجانب السعر يتوقف برسالة «السعر غير واضح» ونص القاعدة؛ والخادم يرفضه أيضاً. وفي معاينة الفرد خانة «أنا مالك العقار» (أقرّ بأنني مالك العقار وأن السعر واضح)؛ والنشر دون تحديدها يتوقف برسالة «أكّد ملكية العقار». وصفحة الإعلان المنشور تعرض «المعلن هو المالك». وحفظ المسودة لا يمنعه أيٌّ منهما.",
+        en: "Per the Ministry of Commerce decision (December 2024) an advertised price must be clear and fixed. Publishing an ad whose تفاصيل الاعلان qualifies the price with «حد», «سوم» or «مراجعة» stops with «السعر غير واضح» and the rule; the server refuses it too. The individual's preview no longer has the «أنا مالك العقار» box (removed by the owner), and publishing doesn't ask about ownership. Ads published with it before keep «المعلن هو المالك» on their page. Saving a draft is not blocked by the price check.",
+        ar: "وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر المعلن واضحاً ومحدداً. نشر إعلان في تفاصيله «حد» أو «سوم» أو «مراجعة» بجانب السعر يتوقف برسالة «السعر غير واضح» ونص القاعدة؛ والخادم يرفضه أيضاً. ولم تعد في معاينة الفرد خانة «أنا مالك العقار» (أزالها المالك)، ولا يسأل النشر عن الملكية. والإعلانات التي نُشرت بها من قبل تبقى صفحتها تعرض «المعلن هو المالك». وحفظ المسودة لا يمنعه فحص السعر.",
       },
       acceptanceCriteria: {
-        en: ["«السعر على السوم» in the details blocks publishing with the rule's message; «الحد الشمالي شارع» does not.", "Without the owner box ticked, publishing shows «أكّد ملكية العقار»; ticked, it publishes and the ad shows «المعلن هو المالك».", "حفظ كمسودة works with neither."],
-        ar: ["«السعر على السوم» في التفاصيل يمنع النشر برسالة القاعدة؛ و«الحد الشمالي شارع» لا يمنعه.", "دون تحديد خانة المالك يظهر «أكّد ملكية العقار» عند النشر؛ ومع تحديدها يُنشر ويعرض الإعلان «المعلن هو المالك».", "حفظ كمسودة يعمل دون أيٍّ منهما."],
+        en: ["«السعر على السوم» in the details blocks publishing with the rule's message; «الحد الشمالي شارع» does not.", "The preview has no «أنا مالك العقار» box, and an individual's ad publishes without «أكّد ملكية العقار».", "حفظ كمسودة works with an unclear price."],
+        ar: ["«السعر على السوم» في التفاصيل يمنع النشر برسالة القاعدة؛ و«الحد الشمالي شارع» لا يمنعه.", "لا توجد خانة «أنا مالك العقار» في المعاينة، ويُنشر إعلان الفرد دون رسالة «أكّد ملكية العقار».", "حفظ كمسودة يعمل مع سعر غير واضح."],
       },
       testScenarios: {
-        en: ["Write «السعر حد 120 ألف» in the details and press نشر: refused with the message.", "Remove it, leave the owner box empty, press نشر: «أكّد ملكية العقار»; tick it and publish."],
-        ar: ["اكتب «السعر حد 120 ألف» في التفاصيل واضغط نشر: يُرفض مع الرسالة.", "احذفها واترك خانة المالك فارغة واضغط نشر: «أكّد ملكية العقار»؛ حدّدها وانشر."],
+        en: ["Write «السعر حد 120 ألف» in the details and press نشر: refused with the message.", "Remove it and press نشر: it publishes, with no owner box or ownership question."],
+        ar: ["اكتب «السعر حد 120 ألف» في التفاصيل واضغط نشر: يُرفض مع الرسالة.", "احذفها واضغط نشر: يُنشر دون خانة المالك أو سؤال عن الملكية."],
       },
-      updatedIn: "feat/add-ad-category-fields",
+      updatedIn: "fix/remove-owner-checkbox",
     },
     {
       id: "mobile-ad-contact-methods-respected",
@@ -2803,8 +2803,8 @@ export const mobileIndividual: DocSection = {
         ar: ["نص الشارة ظاهر كاملاً ومتوسط عمودياً."],
       },
       testScenarios: {
-        en: ["Open an ad published with «أنا مالك العقار» ticked and look at the badge."],
-        ar: ["افتح إعلاناً نُشر مع تحديد «أنا مالك العقار» وانظر إلى الشارة."],
+        en: ["Open an older ad published with «أنا مالك العقار» ticked (the box is gone for new ads) and look at the badge."],
+        ar: ["افتح إعلاناً قديماً نُشر مع تحديد «أنا مالك العقار» (أُزيلت الخانة للإعلانات الجديدة) وانظر إلى الشارة."],
       },
       updatedIn: "fix/owner-badge-line-height",
     },
