@@ -4029,6 +4029,43 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/highlights-in-header",
     },
     {
+      id: "mobile-publish-same-package-once",
+      title: {
+        en: "Publishing: the same package bought several times is one choice",
+        ar: "النشر: الباقة نفسها المشتراة أكثر من مرة تظهر خياراً واحداً",
+      },
+      priority: "P1",
+      story: {
+        en: "Buying the same package several times gives one slot per purchase. «اختر الباقة لنشر الإعلان» (and the republish sheet) listed each one, e.g. «باقة الذهبية · متبقي لديك 1 إعلان» five times. Now slots of the same plan, benefits and end date are one row with their ads added up («متبقي لديك 5 إعلان في هذه الباقة»). With only one kind of package left, نشر publishes from it straight away, without the sheet. Different packages, the free ad, and slots ending on different days still show apart.",
+        ar: "شراء الباقة نفسها أكثر من مرة يعطي رصيداً لكل عملية شراء. وكانت «اختر الباقة لنشر الإعلان» (ونافذة إعادة النشر) تعرض كلاً منها، مثل «باقة الذهبية · متبقي لديك 1 إعلان» خمس مرات. والآن تظهر أرصدة الباقة نفسها بالمزايا وتاريخ الانتهاء نفسيهما صفاً واحداً مع جمع إعلاناتها («متبقي لديك 5 إعلان في هذه الباقة»). وإذا لم يبقَ إلا نوع واحد من الباقات يُنشر الإعلان منها مباشرة دون النافذة. أما الباقات المختلفة والإعلان المجاني والأرصدة التي تنتهي في أيام مختلفة فتظهر منفصلة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Five purchases of the same package show as one row with 5 ads.",
+          "With only that package, نشر publishes without asking which package.",
+          "A free ad plus a package, or two different packages, still open the sheet with one row each.",
+          "Publishing uses up one ad; the row then shows one fewer.",
+        ],
+        ar: [
+          "خمس عمليات شراء للباقة نفسها تظهر صفاً واحداً بخمسة إعلانات.",
+          "مع هذه الباقة وحدها يُنشر الإعلان دون سؤال عن الباقة.",
+          "الإعلان المجاني مع باقة، أو باقتان مختلفتان، تفتح النافذة بصف لكل منها.",
+          "النشر يستهلك إعلاناً واحداً، ثم يُظهر الصف إعلاناً أقل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "With an account holding the same package several times, add an ad and press إضافة الاعلان.",
+          "Buy a different package, add another ad, and check the sheet's rows.",
+        ],
+        ar: [
+          "بحساب لديه الباقة نفسها عدة مرات أضف إعلاناً واضغط إضافة الاعلان.",
+          "اشترِ باقة مختلفة وأضف إعلاناً آخر وتحقق من صفوف النافذة.",
+        ],
+      },
+      updatedIn: "fix/group-same-packages",
+    },
+    {
       id: "mobile-company-service-card-quote",
       title: {
         en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",
