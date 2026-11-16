@@ -168,19 +168,12 @@ export function useSubmitListing() {
 
   const handleSubmit = async () => {
     if (publishingRef.current) return;
-    // Ministry of Commerce (December 2024): a clear, fixed price, and an
-    // owner who says so. Checked here so it's heard before anything is
-    // spent; the server checks again
-    const { adDetails, isOwner } = useListingStore.getState();
+    // Ministry of Commerce (December 2024): a clear, fixed price. Checked
+    // here so it's heard before anything is spent; the server checks again.
+    // «أنا مالك العقار» is no longer asked (owner)
+    const { adDetails } = useListingStore.getState();
     if (qualifiesPrice(adDetails)) {
       showAlert('السعر غير واضح', PRICE_QUALIFIER_MESSAGE);
-      return;
-    }
-    if (activeIdentity?.type === 'INDIVIDUAL' && !isOwner) {
-      showAlert(
-        'أكّد ملكية العقار',
-        'يرجى تأكيد أنك مالك العقار قبل النشر، وفق قرار وزارة التجارة.',
-      );
       return;
     }
     publishingRef.current = true;

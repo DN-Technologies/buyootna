@@ -221,18 +221,15 @@ describe('useSubmitListing clear price and owner', () => {
     expect(mockCreate).not.toHaveBeenCalled();
   });
 
-  it('asks an individual to declare they own the property', async () => {
+  // Owner: «أنا مالك العقار» is gone from the preview
+  it("publishes an individual's ad without asking about ownership", async () => {
     useAuthStore.setState({ activeIdentity: { id: 'i1', type: 'INDIVIDUAL' } });
     const { result } = await setup();
 
     await act(() => result.current.handleSubmit());
-    expect(mockAlert).toHaveBeenCalledWith('أكّد ملكية العقار', expect.any(String));
-    expect(mockCreate).not.toHaveBeenCalled();
-
-    useListingStore.setState({ isOwner: true });
-    await act(() => result.current.handleSubmit());
+    expect(mockAlert).not.toHaveBeenCalledWith('أكّد ملكية العقار', expect.anything());
     expect(mockCreate).toHaveBeenCalledTimes(1);
-    expect(mockCreate.mock.calls[0][0]).toMatchObject({ isOwner: true });
+    expect(mockCreate.mock.calls[0][0].isOwner).toBeUndefined();
   });
 
   it('does not ask an office for the owner declaration', async () => {
