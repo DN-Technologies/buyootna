@@ -1,54 +1,70 @@
 // Native gesture-handler module stand-ins for Jest
 import 'react-native-gesture-handler/jestSetup';
 
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { Text, TouchableOpacity } from 'react-native';
 
 import ImageViewer, { useImageViewer } from '../ImageViewer';
 
 // The gesture/zoom layer needs native Reanimated; its maths is covered in
 // zoom.spec.ts. Here each photo is a plain element.
-const mockPhotoMounts = { count: 0 };
 jest.mock('../ZoomableImage', () => {
   const { Text: RNText } = jest.requireActual('react-native');
-  const { useEffect } = jest.requireActual('react');
   return function MockZoomableImage({ uri }: { uri: string }) {
-    useEffect(() => {
-      mockPhotoMounts.count += 1;
-    }, []);
     return <RNText testID="zoomable-photo">{uri}</RNText>;
   };
 });
 
 const images = ['https://cdn/a.jpg', 'https://cdn/b.jpg', 'https://cdn/c.jpg'];
 
-describe('ImageViewer', () => {
-  beforeEach(() => {
-    mockPhotoMounts.count = 0;
-  });
+// The modal is fully on screen: the pager is built
+const shown = async (screen: { getByTestId: (id: string) => unknown }) =>
+  fireEvent(screen.getByTestId('image-viewer-modal') as never, 'show');
 
+describe('ImageViewer', () => {
   it('shows every photo with an "n / total" counter from the tapped one', async () => {
-    const { getAllByTestId, getByTestId } = await render(
+    const screen = await render(
       <ImageViewer images={images} initialIndex={1} visible onClose={jest.fn()} />,
     );
+    const { getAllByTestId, getByTestId } = screen;
+    await shown(screen);
 
     expect(getAllByTestId('zoomable-photo').length).toBeGreaterThan(0);
     expect(getByTestId('image-viewer-counter').props.children).toBe('2 / 3');
   });
 
-  // QA (iOS): opened black until the page was drawn again by a swipe
-  it('draws the photos afresh once the modal is fully on screen', async () => {
-    const { getByTestId, getAllByTestId } = await render(
-      <ImageViewer images={images} initialIndex={0} visible onClose={jest.fn()} />,
+  // QA (iOS): opened black until a swipe. While the modal comes in, the
+  // tapped photo is drawn on its own; the pager comes once it's shown
+  it('shows the tapped photo at once, then the pager once on screen', async () => {
+    const screen = await render(
+      <ImageViewer images={images} initialIndex={2} visible onClose={jest.fn()} />,
     );
-    const firstDraw = mockPhotoMounts.count;
-    expect(firstDraw).toBeGreaterThan(0);
+    const opening = screen.getByTestId('image-viewer-opening');
+    expect(JSON.stringify(opening)).toContain('https://cdn/c.jpg');
+    expect(screen.queryAllByTestId('zoomable-photo')).toHaveLength(0);
+    expect(screen.getByTestId('image-viewer-counter').props.children).toBe('3 / 3');
 
-    await fireEvent(getByTestId('image-viewer-modal'), 'show');
+    await shown(screen);
 
-    expect(mockPhotoMounts.count).toBe(firstDraw * 2);
-    expect(getAllByTestId('zoomable-photo').length).toBeGreaterThan(0);
-    expect(getByTestId('image-viewer-counter').props.children).toBe('1 / 3');
+    expect(screen.queryByTestId('image-viewer-opening')).toBeNull();
+    expect(screen.getAllByTestId('zoomable-photo').length).toBeGreaterThan(0);
+    expect(screen.getByTestId('image-viewer-counter').props.children).toBe('3 / 3');
+  });
+
+  it('builds the pager even if the modal never says it is shown', async () => {
+    jest.useFakeTimers();
+    try {
+      const screen = await render(
+        <ImageViewer images={images} initialIndex={0} visible onClose={jest.fn()} />,
+      );
+      expect(screen.queryAllByTestId('zoomable-photo')).toHaveLength(0);
+      await act(async () => {
+        jest.advanceTimersByTime(600);
+      });
+      expect(screen.getAllByTestId('zoomable-photo').length).toBeGreaterThan(0);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('closes with ✕', async () => {
