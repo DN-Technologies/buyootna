@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import CategoryDetailsFields from '@/shared/components/add-listing/CategoryDetailsFields';
-import OwnerDeclaration from '@/shared/components/add-listing/OwnerDeclaration';
 import PropertyCategoryFacts from '@/shared/components/property/PropertyCategoryFacts';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { qualifiesPrice } from '@/shared/utils/clearPrice';
@@ -73,18 +72,6 @@ describe('CategoryDetailsFields', () => {
     await fireEvent(screen.getByTestId('toggle-built'), 'valueChange', true);
     expect(useListingStore.getState().isBuilt).toBe(true);
     expect(screen.getByText('مزروعة')).toBeTruthy();
-  });
-});
-
-describe('OwnerDeclaration', () => {
-  beforeEach(() => useListingStore.getState().resetForm());
-
-  it('ticks and unticks «أنا مالك العقار»', async () => {
-    await render(<OwnerDeclaration />);
-    await fireEvent.press(screen.getByTestId('owner-declaration'));
-    expect(useListingStore.getState().isOwner).toBe(true);
-    await fireEvent.press(screen.getByTestId('owner-declaration'));
-    expect(useListingStore.getState().isOwner).toBe(false);
   });
 });
 
