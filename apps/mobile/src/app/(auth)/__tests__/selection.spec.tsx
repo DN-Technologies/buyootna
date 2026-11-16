@@ -4,7 +4,12 @@ import { router } from 'expo-router';
 import AccountTypeSelectionScreen from '../selection';
 
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() },
+  router: {
+    push: jest.fn(),
+    back: jest.fn(),
+    replace: jest.fn(),
+    canGoBack: jest.fn(() => true),
+  },
 }));
 
 describe('«إنشاء حساب» › account type', () => {
@@ -31,5 +36,21 @@ describe('«إنشاء حساب» › account type', () => {
       pathname: '/(auth)/individual-auth',
       params: { mode: 'signup' },
     });
+  });
+
+  // QA: «إنشاء حساب» then continuing as guest, repeated
+  it('«تخطي والمتابعة كزائر» goes back where the guest came from', async () => {
+    const { getByText } = await render(<AccountTypeSelectionScreen />);
+    await fireEvent.press(getByText('تخطي والمتابعة كزائر'));
+    expect(router.back).toHaveBeenCalledTimes(1);
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  it('as the first screen, it opens the guest home', async () => {
+    (router.canGoBack as jest.Mock).mockReturnValueOnce(false);
+    const { getByText } = await render(<AccountTypeSelectionScreen />);
+    await fireEvent.press(getByText('تخطي والمتابعة كزائر'));
+    expect(router.replace).toHaveBeenCalledWith('/(individual)/home');
+    expect(router.back).not.toHaveBeenCalled();
   });
 });
