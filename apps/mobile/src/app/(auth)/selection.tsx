@@ -27,6 +27,18 @@ export default function AccountTypeSelectionScreen() {
     }
   };
 
+  // Back where the guest came from (e.g. المزيد); the guest home when this
+  // is the first screen. A replace from here added one more copy of the
+  // tabs on every visit, under the visible one (QA: «إنشاء حساب» then
+  // «المتابعة كزائر», repeated)
+  const continueAsGuest = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace(getIdentityHomeRoute(null));
+    }
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-white">
       {/* Header Back Button */}
@@ -96,7 +108,7 @@ export default function AccountTypeSelectionScreen() {
         </TouchableOpacity>
         <TouchableOpacity
           activeOpacity={0.7}
-          onPress={() => router.replace(getIdentityHomeRoute(null))} // Sends them straight to the app!
+          onPress={continueAsGuest}
           className="mt-2 w-full items-center justify-center py-4"
         >
           <Text className="font-cairo-bold text-base text-[#6B6A6A] underline">

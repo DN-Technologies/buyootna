@@ -2381,18 +2381,18 @@ export const mobileIndividual: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Signed out, المزيد had إنشاء حساب in the welcome card at the top and تسجيل الدخول as a separate full-width button at the very bottom, under every menu section. Both now sit side by side in the welcome card: إنشاء حساب (filled, opens the account-type selection) on the right and تسجيل الدخول (outlined, opens the individual sign-in) on the left. The bottom button is gone.",
-        ar: "عند تسجيل الخروج كان في المزيد زر إنشاء حساب في بطاقة الترحيب أعلى الشاشة، وزر تسجيل الدخول منفصلاً بعرض كامل في أسفلها تحت كل أقسام القائمة. الآن الزران متجاوران في بطاقة الترحيب: إنشاء حساب (ممتلئ، يفتح اختيار نوع الحساب) على اليمين، وتسجيل الدخول (بإطار، يفتح دخول الفرد) على اليسار. وأُزيل الزر السفلي.",
+        en: "Signed out, المزيد had إنشاء حساب in the welcome card at the top and تسجيل الدخول as a separate full-width button at the very bottom, under every menu section. Both now sit side by side in the welcome card: إنشاء حساب (filled, opens the account-type selection) on the right and تسجيل الدخول (outlined, opens the individual sign-in) on the left. The bottom button is gone. «تخطي والمتابعة كزائر» on the account-type screen goes back where the guest came from (المزيد here), or to the guest home when the app opened on it; it no longer adds another copy of the tabs each time.",
+        ar: "عند تسجيل الخروج كان في المزيد زر إنشاء حساب في بطاقة الترحيب أعلى الشاشة، وزر تسجيل الدخول منفصلاً بعرض كامل في أسفلها تحت كل أقسام القائمة. الآن الزران متجاوران في بطاقة الترحيب: إنشاء حساب (ممتلئ، يفتح اختيار نوع الحساب) على اليمين، وتسجيل الدخول (بإطار، يفتح دخول الفرد) على اليسار. وأُزيل الزر السفلي. و«تخطي والمتابعة كزائر» في شاشة نوع الحساب يعود إلى حيث كان الزائر (المزيد هنا)، أو إلى رئيسية الزائر إذا فُتح التطبيق عليها؛ ولم يعد يضيف نسخة أخرى من التبويبات في كل مرة.",
       },
       acceptanceCriteria: {
-        en: ["Signed out, the welcome card shows إنشاء حساب and تسجيل الدخول in one row.", "There is no تسجيل الدخول button at the bottom of المزيد.", "Each button opens the same screen as before.", "إنشاء حساب keeps working after تخطي والمتابعة كزائر or a swipe back: it opens the account screen every time."],
-        ar: ["عند تسجيل الخروج تعرض بطاقة الترحيب إنشاء حساب وتسجيل الدخول في صف واحد.", "لا يوجد زر تسجيل الدخول في أسفل المزيد.", "كل زر يفتح الشاشة نفسها كما كان.", "إنشاء حساب يبقى يعمل بعد تخطي والمتابعة كزائر أو السحب للرجوع: يفتح شاشة الحساب في كل مرة."],
+        en: ["Signed out, the welcome card shows إنشاء حساب and تسجيل الدخول in one row.", "There is no تسجيل الدخول button at the bottom of المزيد.", "Each button opens the same screen as before.", "إنشاء حساب keeps working after تخطي والمتابعة كزائر or a swipe back: it opens the account screen every time.", "تخطي والمتابعة كزائر returns to المزيد, repeated as often as wanted."],
+        ar: ["عند تسجيل الخروج تعرض بطاقة الترحيب إنشاء حساب وتسجيل الدخول في صف واحد.", "لا يوجد زر تسجيل الدخول في أسفل المزيد.", "كل زر يفتح الشاشة نفسها كما كان.", "إنشاء حساب يبقى يعمل بعد تخطي والمتابعة كزائر أو السحب للرجوع: يفتح شاشة الحساب في كل مرة.", "تخطي والمتابعة كزائر يعود إلى المزيد، مهما تكرر."],
       },
       testScenarios: {
-        en: ["Sign out and open المزيد: both buttons in the card; tap each and check where it goes.", "Tap إنشاء حساب › تخطي والمتابعة كزائر, back on المزيد tap إنشاء حساب again: it opens. Repeat leaving with a swipe back."],
-        ar: ["سجّل الخروج وافتح المزيد: الزران في البطاقة؛ اضغط كلاً منهما وتحقق من وجهته.", "اضغط إنشاء حساب › تخطي والمتابعة كزائر، ثم في المزيد اضغط إنشاء حساب مرة أخرى: تُفتح. كرّر مع الرجوع بالسحب."],
+        en: ["Sign out and open المزيد: both buttons in the card; tap each and check where it goes.", "Tap إنشاء حساب › تخطي والمتابعة كزائر, back on المزيد tap إنشاء حساب again: it opens. Do it five times, then repeat leaving with a swipe back.", "Check المزيد › عن التطبيق shows the latest update (1.7.0); the 1.6.1 app does not get this fix."],
+        ar: ["سجّل الخروج وافتح المزيد: الزران في البطاقة؛ اضغط كلاً منهما وتحقق من وجهته.", "اضغط إنشاء حساب › تخطي والمتابعة كزائر، ثم في المزيد اضغط إنشاء حساب مرة أخرى: تُفتح. كرّر خمس مرات، ثم كرّر مع الرجوع بالسحب.", "تحقق أن المزيد › عن التطبيق يعرض آخر تحديث (1.7.0)؛ نسخة 1.6.1 لا يصلها هذا الإصلاح."],
       },
-      updatedIn: "fix/create-account-dead-tap",
+      updatedIn: "fix/guest-create-account-again",
     },
     {
       id: "mobile-company-office-logout",
