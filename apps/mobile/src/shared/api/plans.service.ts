@@ -94,6 +94,48 @@ export interface PlansPromo {
   value: number;
 }
 
+/**
+ * One row per kind of package: buying the same package several times gave
+ * a slot each, so «اختر الباقة» listed «باقة الذهبية · متبقي 1» five times
+ * and asked to pick between identical ones (owner). Slots of the same plan,
+ * benefits and expiry merge into one, with their ads added up; it publishes
+ * from the first of them (the server uses up one slot at a time).
+ */
+export function groupPublishOptions(options: PublishOption[]): PublishOption[] {
+  const groups = new Map<string, PublishOption>();
+  for (const option of options) {
+    if (option.type !== 'PLAN_SLOT') {
+      groups.set(`${option.type}:${option.slotId}`, option);
+      continue;
+    }
+    // «· صالحة حتى …»: slots that end on different days stay apart
+    const until = option.subtitle.split(' · ').slice(1).join(' · ');
+    const key = [
+      option.title,
+      option.planName,
+      option.durationDays,
+      option.maxImagesPerAd,
+      option.featuredDays,
+      option.prioritySearch,
+      until,
+    ].join('|');
+    const seen = groups.get(key);
+    if (!seen) {
+      groups.set(key, option);
+      continue;
+    }
+    const adsRemaining = seen.adsRemaining + option.adsRemaining;
+    groups.set(key, {
+      ...seen,
+      adsRemaining,
+      subtitle: `متبقي لديك ${adsRemaining} إعلان في هذه الباقة${
+        until ? ` · ${until}` : ''
+      }`,
+    });
+  }
+  return [...groups.values()];
+}
+
 export const plansService = {
   // null when none is advertised, or from an API that predates it
   getPromo: async (
@@ -127,6 +169,9 @@ export const plansService = {
     const response = await apiClient.get<PublishOptionsResponse>(
       '/plans/wallet/publish-options',
     );
-    return response.data;
+    return {
+      ...response.data,
+      options: groupPublishOptions(response.data.options ?? []),
+    };
   },
 };
