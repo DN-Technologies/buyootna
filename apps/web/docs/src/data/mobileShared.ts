@@ -4066,6 +4066,27 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/group-same-packages",
     },
     {
+      id: "mobile-ad-success-badge",
+      title: {
+        en: "Ad published: the green badge shows whole",
+        ar: "نشر الإعلان: الشارة الخضراء تظهر كاملة",
+      },
+      priority: "P2",
+      story: {
+        en: "After publishing an ad, «تم إضافة الاعلان بنجاح!» shows the green verified badge with its check. Its left and right edges were cut off (a hand-drawn copy ran past its box); it is now the app's success icon, the same one other success sheets use, at 74×75.",
+        ar: "بعد نشر الإعلان تظهر «تم إضافة الاعلان بنجاح!» مع الشارة الخضراء وعلامة الصح. وكانت حافتاها اليمنى واليسرى مقصوصتين (نسخة مرسومة يدوياً تتجاوز إطارها)؛ وهي الآن أيقونة النجاح في التطبيق، نفسها في نوافذ النجاح الأخرى، بمقاس 74×75.",
+      },
+      acceptanceCriteria: {
+        en: ["The badge's scalloped edge is round all the way, with nothing cut on either side.", "It matches the badge on the other success sheets."],
+        ar: ["حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.", "تطابق الشارة في نوافذ النجاح الأخرى."],
+      },
+      testScenarios: {
+        en: ["Publish an ad and look at the badge on the success sheet."],
+        ar: ["انشر إعلاناً وانظر إلى الشارة في نافذة النجاح."],
+      },
+      updatedIn: "fix/ad-success-badge",
+    },
+    {
       id: "mobile-company-service-card-quote",
       title: {
         en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",
