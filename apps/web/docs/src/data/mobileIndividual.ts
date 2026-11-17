@@ -2395,6 +2395,45 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/guest-create-account-again",
     },
     {
+      id: "mobile-selection-back-after-logout",
+      title: {
+        en: "After تسجيل خروج, «اختيار نوع الحساب» back works",
+        ar: "بعد تسجيل الخروج يعمل الرجوع في «اختيار نوع الحساب»",
+      },
+      priority: "P1",
+      story: {
+        en: "The add-ad, add-alert and request-quote forms send a guest to «اختيار نوع الحساب». The tabs keep a visited form open in the background, and on تسجيل خروج those forms replaced whatever screen was open (المزيد) with «اختيار نوع الحساب». Its back arrow then had nowhere to go, or led to the same screen again. Now a form sends a guest there only while the form itself is open. And the back arrow, with nothing under it, opens the guest home instead of doing nothing.",
+        ar: "نماذج إضافة إعلان وإضافة تنبيه وطلب عرض سعر ترسل الزائر إلى «اختيار نوع الحساب». وكانت التبويبات تُبقي النموذج الذي زاره المستخدم مفتوحاً في الخلفية، فعند تسجيل الخروج تستبدل هذه النماذج الشاشة المفتوحة (المزيد) بـ«اختيار نوع الحساب»، فلا يجد زر الرجوع مكاناً يعود إليه أو يعود إلى الشاشة نفسها. والآن يرسل النموذج الزائر إليها فقط وهو مفتوح أمامه، وزر الرجوع إذا لم يكن تحته شيء يفتح رئيسية الزائر بدلاً من ألا يفعل شيئاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After تسجيل خروج, the app stays on المزيد; «اختيار نوع الحساب» doesn't open by itself.",
+          "From المزيد, «إنشاء حساب» opens «اختيار نوع الحساب», and back returns to المزيد.",
+          "A guest opening إضافة إعلان (or إضافة تنبيه, طلب عرض سعر) still gets «اختيار نوع الحساب», and back returns.",
+          "The back arrow is never a dead tap.",
+        ],
+        ar: [
+          "بعد تسجيل الخروج يبقى التطبيق على المزيد، ولا تُفتح «اختيار نوع الحساب» من تلقاء نفسها.",
+          "من المزيد يفتح «إنشاء حساب» شاشة «اختيار نوع الحساب»، والرجوع يعود إلى المزيد.",
+          "الزائر الذي يفتح إضافة إعلان (أو إضافة تنبيه، طلب عرض سعر) ما زال يصل إلى «اختيار نوع الحساب»، والرجوع يعود.",
+          "زر الرجوع لا يكون معطلاً أبداً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Signed in as an individual, open + › إضافة إعلان, then add an alert, then go to المزيد and tap تسجيل خروج.",
+          "On المزيد tap «إنشاء حساب», then the back arrow: back on المزيد. Repeat a few times.",
+          "As the guest, tap + › إضافة إعلان: «اختيار نوع الحساب»; tap back.",
+        ],
+        ar: [
+          "بحساب فرد افتح + › إضافة إعلان، ثم أضف تنبيهاً، ثم اذهب إلى المزيد واضغط تسجيل خروج.",
+          "في المزيد اضغط «إنشاء حساب» ثم زر الرجوع: تعود إلى المزيد. كرّر عدة مرات.",
+          "كزائر اضغط + › إضافة إعلان: «اختيار نوع الحساب»؛ اضغط رجوع.",
+        ],
+      },
+      updatedIn: "fix/selection-back-after-logout",
+    },
+    {
       id: "mobile-company-office-logout",
       title: {
         en: "Signing out of a company or office account leaves for the guest home",

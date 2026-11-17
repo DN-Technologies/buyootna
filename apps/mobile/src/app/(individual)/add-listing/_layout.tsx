@@ -1,21 +1,13 @@
-import { router, Stack } from 'expo-router';
-import { useEffect } from 'react';
+import { Stack } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 
-import { useAuthStore } from '@/shared/store/useAuthStore';
+import { useGuestRedirect } from '@/shared/hooks/auth/useGuestRedirect';
 
 export default function AddListingLayout() {
-  const token = useAuthStore((state) => state.token);
-  const isLoading = useAuthStore((state) => state.isLoading);
+  // A guest goes to «اختيار نوع الحساب», only while this form is in front
+  const signedIn = useGuestRedirect();
 
-  useEffect(() => {
-    if (!isLoading && !token) {
-      // If auth load finished and no token is present, redirect to selection screen
-      router.replace('/(auth)/selection');
-    }
-  }, [token, isLoading]);
-
-  if (isLoading || !token) {
+  if (!signedIn) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator size="large" color="#15304D" />
