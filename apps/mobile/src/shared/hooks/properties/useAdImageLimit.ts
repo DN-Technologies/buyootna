@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { plansService, type PublishOption } from '@/shared/api/plans.service';
-import type { AdLevel } from '@/shared/store/useListingStore';
+import { type AdLevel, useListingStore } from '@/shared/store/useListingStore';
 
 // The packages' limits when the user's options aren't known (or none of
 // that level): الاساسية 5 photos, الذهبية 15
@@ -33,5 +33,8 @@ export function useAdImageLimit(level: AdLevel): number {
     queryFn: () => plansService.getPublishOptions(),
     staleTime: 0,
   });
+  // The package chosen at «اضافة اعلان» sets it
+  const planMaxImages = useListingStore((s) => s.planMaxImages);
+  if (planMaxImages) return planMaxImages;
   return imageLimitFor(level, data?.options);
 }

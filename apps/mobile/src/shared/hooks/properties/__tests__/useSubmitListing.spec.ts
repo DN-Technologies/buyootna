@@ -295,3 +295,49 @@ describe('photo limit by ad type', () => {
     expect(mockCreate).toHaveBeenCalledTimes(1);
   });
 });
+
+// QA: the package is chosen at «اضافة اعلان»; «نشر» uses it
+describe('useSubmitListing with the package chosen at the start', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    useListingStore.getState().resetForm();
+    mockCreate.mockResolvedValue({ property: { id: 'prop-1' } });
+  });
+
+  it('publishes from the chosen package without asking', async () => {
+    useListingStore.setState({ planSlotId: 'slot-b', planMaxImages: 10 });
+    mockGetOptions.mockResolvedValue({
+      canPublish: true,
+      options: [option('slot-a'), option('slot-b')],
+    });
+    const { result, picker } = await setup();
+
+    await act(() => result.current.handleSubmit());
+
+    expect(picker.present).not.toHaveBeenCalled();
+    expect(mockCreate).toHaveBeenCalledTimes(1);
+    expect(mockCreate.mock.calls[0][0]).toMatchObject({ planSlotId: 'slot-b' });
+  });
+
+  it('says so and asks again when the chosen package ran out', async () => {
+    useListingStore.setState({ planSlotId: 'slot-gone', planMaxImages: 10 });
+    mockGetOptions.mockResolvedValue({
+      canPublish: true,
+      options: [option('slot-a')],
+    });
+    const { result, picker } = await setup();
+
+    await act(() => result.current.handleSubmit());
+
+    expect(mockCreate).not.toHaveBeenCalled();
+    expect(mockAlert).toHaveBeenCalledWith('الباقة لم تعد متاحة', expect.any(String));
+    expect(picker.present).toHaveBeenCalledTimes(1);
+    expect(useListingStore.getState().planSlotId).toBeNull();
+  });
+
+  it('a draft keeps the chosen package', async () => {
+    useListingStore.setState({ planSlotId: 'slot-b' });
+    const payload = useListingStore.getState().buildApiPayload(true, []);
+    expect(payload.planSlotId).toBe('slot-b');
+  });
+});

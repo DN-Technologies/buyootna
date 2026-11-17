@@ -6,6 +6,7 @@ import { OfficeAddActionSheet } from '@/features/office/components/add';
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import AuthGuardSheet from '@/shared/components/auth/AuthGuardSheet';
 import CustomTabBar from '@/shared/components/navigation/CustomTabBar';
+import { useStartNewAd } from '@/shared/hooks/properties/useStartNewAd';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { presentSheet } from '@/shared/utils/presentSheet';
 
@@ -27,6 +28,12 @@ export default function OfficeLayout() {
   const handleOpenQuotaSheet = () => {
     presentSheet(quotaSheetRef);
   };
+
+  // «إضافة إعلان»: which package first, then the form (see useStartNewAd)
+  const newAd = useStartNewAd({
+    openForm: () => router.push('/(office)/(listing)/office-add-listing'),
+    onNoPackage: handleOpenQuotaSheet,
+  });
 
   return (
     <>
@@ -57,7 +64,7 @@ export default function OfficeLayout() {
       {/* Bottom sheets mounted outside Tabs so the backdrop covers the entire screen */}
       <OfficeAddActionSheet
         ref={plusSheetRef}
-        onAddListing={() => router.push('/(office)/(listing)/office-add-listing')}
+        onAddListing={() => void newAd.start()}
       />
 
       <QuotaExhaustedSheet
@@ -65,6 +72,7 @@ export default function OfficeLayout() {
         onBrowsePackages={() => router.push('/plans')}
       />
       <AuthGuardSheet ref={authGuardSheetRef} />
+      {newAd.sheets}
     </>
   );
 }

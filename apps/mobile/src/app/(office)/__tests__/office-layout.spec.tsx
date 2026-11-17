@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react-native';
 
 import OfficeLayout from '../_layout';
@@ -27,7 +28,11 @@ jest.mock('@/shared/store/useAuthStore', () => ({
 
 describe('OfficeLayout', () => {
   it('renders office tab navigator without crashing when enabled', async () => {
-    const component = await render(<OfficeLayout />);
+    const component = await render(
+      <QueryClientProvider client={new QueryClient()}>
+        <OfficeLayout />
+      </QueryClientProvider>,
+    );
     expect(component).toBeTruthy();
   });
 });
