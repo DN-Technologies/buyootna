@@ -3,7 +3,7 @@ import {
   BottomSheetBackdrop,
   BottomSheetModal,
 } from '@gorhom/bottom-sheet';
-import { forwardRef, useCallback, useMemo, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { PublishOption } from '@/shared/api/plans.service';
@@ -22,6 +22,13 @@ const PlanSlotPickerSheet = forwardRef<
   const [selectedSlotId, setSelectedSlotId] = useState<string>(
     options[0]?.slotId || '',
   );
+  // The options arrive after the sheet mounts: keep a choice that's on the
+  // list, the first one otherwise, so «تأكيد» is never a dead tap
+  useEffect(() => {
+    if (!options.some((option) => option.slotId === selectedSlotId)) {
+      setSelectedSlotId(options[0]?.slotId || '');
+    }
+  }, [options, selectedSlotId]);
 
   const snapPoints = useMemo(() => ['55%'], []);
 
