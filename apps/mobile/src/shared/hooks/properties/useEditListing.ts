@@ -1,6 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import type { NavigationAction } from '@react-navigation/native';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -11,6 +11,7 @@ import {
 } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
 import { hasListingChanges } from '@/shared/utils/listingChanges';
+import { refreshEditedAd } from '@/shared/utils/refreshEditedAd';
 
 const isRemoteUrl = (uri: string) =>
   uri.startsWith('http://') || uri.startsWith('https://');
@@ -22,6 +23,7 @@ const isRemoteUrl = (uri: string) =>
 export function useEditListing(id: string | undefined) {
   const router = useRouter();
   const navigation = useNavigation();
+  const queryClient = useQueryClient();
   const form = useListingStore();
   const { populateFromProperty, resetForm, buildApiPayload, images } = form;
 
@@ -114,6 +116,9 @@ export function useEditListing(id: string | undefined) {
       ]);
 
       await propertiesService.updateProperty(id, payload);
+      // The ad's page and every list show the edit (QA: «اتصال» kept the
+      // old number)
+      refreshEditedAd(queryClient, id);
 
       isSavedRef.current = true;
       loadedIdRef.current = null;
