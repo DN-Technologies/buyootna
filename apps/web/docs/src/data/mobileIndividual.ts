@@ -2553,6 +2553,41 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/edited-ad-fresh-everywhere",
     },
     {
+      id: "mobile-ad-publisher-opens-its-profile",
+      title: {
+        en: "An ad's publisher opens its own profile: an office's ad opens the office",
+        ar: "ناشر الإعلان يفتح ملفه الصحيح: إعلان المكتب يفتح ملف المكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "On an ad's page, tapping the publisher (name or logo) of an office's ad opened the company profile, which can't load an office: «تعذر تحميل بيانات الشركة» and an empty page. Now an office's ad opens the office profile (its details, contact and other ads), a company's ad the company profile, and an individual's ad their profile.",
+        ar: "في صفحة الإعلان كان الضغط على الناشر (الاسم أو الشعار) في إعلان مكتب يفتح ملف الشركة الذي لا يستطيع تحميل مكتب: «تعذر تحميل بيانات الشركة» وصفحة فارغة. والآن إعلان المكتب يفتح ملف المكتب (بياناته وتواصله وإعلاناته الأخرى)، وإعلان الشركة يفتح ملف الشركة، وإعلان الفرد يفتح ملفه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An office's ad › the publisher opens the office profile with its details and ads, with no error.",
+          "A company's ad › the publisher opens the company profile.",
+          "An individual's ad › the publisher opens their profile.",
+        ],
+        ar: [
+          "إعلان مكتب › الناشر يفتح ملف المكتب ببياناته وإعلاناته دون خطأ.",
+          "إعلان شركة › الناشر يفتح ملف الشركة.",
+          "إعلان فرد › الناشر يفتح ملفه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an office's ad from the home feed, scroll to the publisher, tap its name: the office profile.",
+          "Repeat with an individual's ad.",
+        ],
+        ar: [
+          "افتح إعلان مكتب من الرئيسية، انزل إلى الناشر واضغط اسمه: ملف المكتب.",
+          "كرّر مع إعلان فرد.",
+        ],
+      },
+      updatedIn: "fix/office-ad-publisher-profile",
+    },
+    {
       id: "mobile-company-office-logout",
       title: {
         en: "Signing out of a company or office account leaves for the guest home",
