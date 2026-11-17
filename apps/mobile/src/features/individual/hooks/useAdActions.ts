@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 
 import apiClient from '@/shared/api/api';
+import { useDraftPublish } from '@/shared/hooks/properties/useDraftPublish';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -264,16 +265,25 @@ export function useAdActions({
     setPropertyToDelete(null);
   };
 
-  const handlePublishDraftAction = async (propertyId: string) => {
-    try {
-      await apiClient.patch(`/properties/${propertyId}`, { isDraft: false });
+  // «نشر» on a draft goes through the package step (see useDraftPublish)
+  const draftPublish = useDraftPublish({
+    onPublished: () => {
       triggerToast('تم نشر الإعلان بنجاح.');
       refetch();
-    } catch (err: any) {
-      console.error('Error publishing draft:', err);
-      const msg = err.response?.data?.message || 'فشل في نشر الإعلان';
-      showAlert('خطأ', msg);
-    }
+    },
+  });
+  const handlePublishDraftAction = async (propertyId: string) => {
+    const draft =
+      selectedDraft?.id === propertyId
+        ? selectedDraft
+        : listedAds.find((ad) => ad.id === propertyId);
+    await draftPublish.publish({
+      id: propertyId,
+      images: draft?.images,
+      planSlotId: (draft as { planSlotId?: string | null } | undefined)
+        ?.planSlotId,
+      premium: draft?.isPremium,
+    });
   };
 
   const handlePromoAction = () => {
@@ -311,6 +321,8 @@ export function useAdActions({
     handleConfirmDelete,
     handleCancelDelete,
     handlePublishDraftAction,
+    // The package sheets of «نشر» on a draft; render with the ad sheets
+    draftPublishSheets: draftPublish.sheets,
     handlePromoAction,
   };
 }

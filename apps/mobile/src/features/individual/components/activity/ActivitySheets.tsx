@@ -63,6 +63,7 @@ export default function ActivitySheets({
         onPublishPress={adActions.handlePublishDraftAction}
         onEditPress={() => {}}
       />
+      {adActions.draftPublishSheets}
 
       {/* --- Active / hidden ad: details, edit, feature, delete --- */}
       <AdPreviewSheet
