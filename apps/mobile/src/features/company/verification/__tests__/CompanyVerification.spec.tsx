@@ -30,9 +30,14 @@ jest.mock('expo-document-picker', () => ({
   }),
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+// The company's registered «التخصص» (null: an older company without one)
+let mockSpecialty: string | null = null;
 jest.mock('@/shared/store/useAuthStore', () => ({
   useAuthStore: (select: (state: object) => unknown) =>
-    select({ refreshProfile: jest.fn() }),
+    select({
+      refreshProfile: jest.fn(),
+      activeIdentity: { companyData: { specialty: mockSpecialty } },
+    }),
 }));
 jest.mock('../verification.service', () => ({
   verificationService: {
@@ -191,6 +196,43 @@ describe('«تقديم طلب توثيق»', () => {
       licenseExpiry: undefined,
       file: expect.objectContaining({ uri: 'file://license.jpg' }),
     });
+  });
+});
+
+// QA: a company could ask to be verified under another specialty
+describe('«تقديم طلب توثيق» with a registered specialty', () => {
+  afterEach(() => {
+    mockSpecialty = null;
+  });
+
+  it('shows it fixed, with no list to pick from, and sends it', async () => {
+    mockSpecialty = 'مقاولات';
+    const onSent = jest.fn();
+    const { getByTestId, queryByTestId, getByText } = await render(
+      <SubmitVerificationSheet identityId="company-1" onSent={onSent} />,
+    );
+
+    expect(getByTestId('verification-specialty-locked')).toBeTruthy();
+    expect(getByText('مقاولات')).toBeTruthy();
+    expect(queryByTestId('verification-activity')).toBeNull();
+
+    await fireEvent.changeText(
+      getByTestId('verification-license-number'),
+      '6743963845',
+    );
+    await fireEvent.press(getByTestId('verification-license-file'));
+    await waitFor(() =>
+      expect(getByTestId('verification-license-file')).toHaveTextContent(
+        /license\.jpg/,
+      ),
+    );
+    await fireEvent.press(getByTestId('verification-submit'));
+
+    await waitFor(() => expect(onSent).toHaveBeenCalled());
+    expect(verificationService.submit).toHaveBeenLastCalledWith(
+      'company-1',
+      expect.objectContaining({ licenseActivity: 'مقاولات' }),
+    );
   });
 });
 
