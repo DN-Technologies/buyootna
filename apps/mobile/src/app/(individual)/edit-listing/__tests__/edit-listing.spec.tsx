@@ -7,6 +7,9 @@ import { useListingStore } from '@/shared/store/useListingStore';
 import EditListingScreen from '../[id]';
 
 jest.mock('expo-router', () => ({
+  // Focus effects run as plain effects here
+  useFocusEffect: (effect: () => void) =>
+    jest.requireActual('react').useEffect(effect, [effect]),
   useLocalSearchParams: () => ({ id: 'prop-1' }),
   useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: jest.fn() }),
   useNavigation: () => ({

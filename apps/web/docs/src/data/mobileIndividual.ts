@@ -2477,6 +2477,47 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/draft-publish-package",
     },
     {
+      id: "mobile-add-ad-clean-after-edit",
+      title: {
+        en: "«إضافة إعلان» always starts on an empty form, even after editing an ad",
+        ar: "«إضافة إعلان» يبدأ دائماً بنموذج فارغ، حتى بعد تعديل إعلان",
+      },
+      priority: "P0",
+      story: {
+        en: "Adding an ad and editing one share the same form. The edit screen stays open in the background once left, so after editing an ad (saved, or left with back), «إضافة إعلان» opened on that ad's details, photos and choices until the app was restarted. A refresh of the ad in the background could also fill the form again. Now a new ad (individual or office) never starts on an ad that was being edited, and the edit screen fills the form only while it's on screen, once per ad, so it doesn't overwrite your changes either. A new ad you were writing and left is still kept.",
+        ar: "إضافة إعلان وتعديله يشتركان في النموذج نفسه. وكانت شاشة التعديل تبقى مفتوحة في الخلفية بعد مغادرتها، فبعد تعديل إعلان (بالحفظ أو بالرجوع) كانت «إضافة إعلان» تفتح على تفاصيل ذلك الإعلان وصوره واختياراته حتى إعادة تشغيل التطبيق، وقد يملأ تحديثُ الإعلان في الخلفية النموذجَ من جديد. والآن لا يبدأ الإعلان الجديد (للفرد أو المكتب) أبداً على إعلان كان قيد التعديل، وشاشة التعديل لا تملأ النموذج إلا وهي ظاهرة ومرة واحدة لكل إعلان فلا تمحو تعديلاتك. أما إعلان جديد بدأته وتركته فيبقى كما هو.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After editing an ad and saving, + › إضافة إعلان opens an empty form.",
+          "After opening an ad's تعديل and leaving with back, the same.",
+          "The same for an office's إضافة إعلان.",
+          "Editing an ad still shows its data, and leaving to pick a location and coming back keeps the changes.",
+          "A new ad started and left (not an edit) is kept when you come back to it.",
+        ],
+        ar: [
+          "بعد تعديل إعلان وحفظه يفتح + › إضافة إعلان نموذجاً فارغاً.",
+          "بعد فتح تعديل إعلان والرجوع دون حفظ، الأمر نفسه.",
+          "وكذلك إضافة إعلان للمكتب.",
+          "تعديل الإعلان ما زال يعرض بياناته، والذهاب لاختيار الموقع ثم العودة يحفظ التعديلات.",
+          "الإعلان الجديد الذي بدأته وتركته (لا التعديل) يبقى عند العودة إليه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "نشاطي › an ad › تعديل › change the price › حفظ; then + › إضافة إعلان: empty, no photos.",
+          "نشاطي › an ad › تعديل › back; then + › إضافة إعلان: empty.",
+          "As an office, edit an ad, then إضافة إعلان: empty.",
+        ],
+        ar: [
+          "نشاطي › إعلان › تعديل › غيّر السعر › حفظ؛ ثم + › إضافة إعلان: فارغ دون صور.",
+          "نشاطي › إعلان › تعديل › رجوع؛ ثم + › إضافة إعلان: فارغ.",
+          "كمكتب، عدّل إعلاناً ثم إضافة إعلان: فارغ.",
+        ],
+      },
+      updatedIn: "fix/add-ad-clean-after-edit",
+    },
+    {
       id: "mobile-company-office-logout",
       title: {
         en: "Signing out of a company or office account leaves for the guest home",
