@@ -4089,6 +4089,41 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/ad-success-badge",
     },
     {
+      id: "mobile-payment-no-signin-prompt",
+      title: {
+        en: "Paying: no «Wants to Use … to Sign In» prompt before Tap",
+        ar: "الدفع: لا تظهر رسالة «Wants to Use … to Sign In» قبل Tap",
+      },
+      priority: "P1",
+      story: {
+        en: "On iPhone, paying for a package («الدفع») or for featuring an ad first showed iOS's «"Buyootna" Wants to Use "checkout.tap.company" to Sign In», which reads like a login and puts people off paying. The Tap page now opens in a private session, so it opens straight away without that prompt. Paying, coming back to the app and the result are unchanged; a page closed early is still checked with the server.",
+        ar: "على iPhone كان الدفع لباقة («الدفع») أو لتمييز إعلان يُظهر أولاً رسالة iOS «"Buyootna" Wants to Use "checkout.tap.company" to Sign In» التي تبدو كتسجيل دخول وتُنفّر من الدفع. والآن تُفتح صفحة Tap في جلسة خاصة فتظهر مباشرة دون هذه الرسالة. أما الدفع والعودة إلى التطبيق والنتيجة فكما كانت، والصفحة المغلقة مبكراً ما زال يُتحقق منها لدى الخادم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping pay on «الدفع» opens Tap's page directly, with no «Wants to Use … to Sign In» alert.",
+          "The same when paying to feature an ad.",
+          "A successful payment comes back to the app and shows success; a cancelled one doesn't charge.",
+        ],
+        ar: [
+          "الضغط على الدفع في «الدفع» يفتح صفحة Tap مباشرة دون تنبيه «Wants to Use … to Sign In».",
+          "وكذلك عند الدفع لتمييز إعلان.",
+          "الدفع الناجح يعود إلى التطبيق ويظهر النجاح؛ والملغى لا يخصم شيئاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "iPhone: الباقات › a package › الدفع › pay: Tap opens at once; pay with a test card and check the success screen.",
+          "iPhone: نشاطي › an ad › تمييز › pay: same.",
+        ],
+        ar: [
+          "iPhone: الباقات › باقة › الدفع › ادفع: تفتح Tap مباشرة؛ ادفع ببطاقة اختبار وتحقق من شاشة النجاح.",
+          "iPhone: نشاطي › إعلان › تمييز › ادفع: الأمر نفسه.",
+        ],
+      },
+      updatedIn: "fix/payment-no-signin-prompt",
+    },
+    {
       id: "mobile-company-service-card-quote",
       title: {
         en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",

@@ -1,6 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Platform } from 'react-native';
 
@@ -13,6 +12,7 @@ import {
 } from '@/shared/api/payments.service';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { openPaymentPage } from '@/shared/utils/openPaymentPage';
 
 import { checkoutSession } from './checkoutSession';
 import { methodsForPlatform, successMessage } from './checkoutText';
@@ -158,7 +158,7 @@ export function useCheckout(params: CheckoutParams) {
         throw new Error('لم يتم استلام رابط الدفع من بوابة الدفع.');
       }
 
-      const session = await WebBrowser.openAuthSessionAsync(
+      const session = await openPaymentPage(
         created.checkoutUrl,
         redirectUrl(),
       );
