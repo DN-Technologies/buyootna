@@ -1,9 +1,9 @@
 import { Feather } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   FlatList,
   Modal,
-  Platform,
   StatusBar,
   Text,
   TouchableOpacity,
@@ -14,7 +14,13 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { cachedImageSource } from '@/shared/utils/chatMediaCache';
+
 import ZoomableImage from './ZoomableImage';
+
+// If the modal never reports it's on screen, build the pager anyway
+const SHOW_FALLBACK_MS = 600;
 
 export interface ImageViewerProps {
   images: string[];
@@ -40,12 +46,19 @@ export default function ImageViewer({
   const [zoomed, setZoomed] = useState(false);
   const [chromeVisible, setChromeVisible] = useState(true);
   const [backdrop, setBackdrop] = useState(1);
-  // QA (iOS): the viewer opened black and the photo only appeared after
-  // swiping away and back, i.e. once the page was drawn again. The photos
-  // are drawn afresh as soon as the modal is fully on screen.
+  // QA (iOS): the viewer opened black and the photo only appeared after a
+  // swipe. Built while the modal was still coming in, the pager could land
+  // with no page on screen (a redraw of the photos didn't help: the page
+  // itself wasn't there). Until the modal is fully shown the tapped photo
+  // is drawn on its own; then the pager is built, starting at it.
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    if (!visible) setShown(false);
+    if (!visible) {
+      setShown(false);
+      return;
+    }
+    const timer = setTimeout(() => setShown(true), SHOW_FALLBACK_MS);
+    return () => clearTimeout(timer);
   }, [visible]);
 
   // Each time it opens, start at the tapped photo (the viewer stays mounted,
@@ -87,37 +100,55 @@ export default function ImageViewer({
         style={{ flex: 1, backgroundColor: `rgba(0,0,0,${backdrop})` }}
         testID="image-viewer"
       >
-        <FlatList
-          data={images}
-          horizontal
-          pagingEnabled
-          // Fixed left-to-right paging: offsets and the start page behave
-          // the same on iOS and Android in the RTL app
-          style={{ direction: 'ltr' }}
-          scrollEnabled={!zoomed}
-          initialScrollIndex={initialIndex}
-          getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
-          keyExtractor={(uri, i) => `${i}-${uri}`}
-          showsHorizontalScrollIndicator={false}
-          extraData={shown}
-          onViewableItemsChanged={onViewableItemsChanged}
-          viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
-          renderItem={({ item, index: i }) => (
-            <View style={{ width, height }} className="items-center justify-center">
-              <ZoomableImage
-                key={Platform.OS === 'ios' && shown ? 'shown' : 'opening'}
-                uri={item}
-                width={width}
-                height={height}
-                isActive={i === index}
-                onZoomChange={setZoomed}
-                onSingleTap={() => setChromeVisible((v) => !v)}
-                onDismissProgress={(p) => setBackdrop(1 - p * 0.8)}
-                onDismiss={close}
-              />
-            </View>
-          )}
-        />
+        {!shown ? (
+          <View
+            testID="image-viewer-opening"
+            style={{ width, height }}
+            className="items-center justify-center"
+          >
+            <ActivityIndicator
+              size="large"
+              color="#FFFFFF"
+              style={{ position: 'absolute' }}
+            />
+            <SafeImage
+              source={cachedImageSource(images[initialIndex] ?? images[0])}
+              style={{ width, height }}
+              contentFit="contain"
+              accessibilityIgnoresInvertColors
+            />
+          </View>
+        ) : (
+          <FlatList
+            data={images}
+            horizontal
+            pagingEnabled
+            // Fixed left-to-right paging: offsets and the start page behave
+            // the same on iOS and Android in the RTL app
+            style={{ direction: 'ltr' }}
+            scrollEnabled={!zoomed}
+            initialScrollIndex={initialIndex}
+            getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
+            keyExtractor={(uri, i) => `${i}-${uri}`}
+            showsHorizontalScrollIndicator={false}
+            onViewableItemsChanged={onViewableItemsChanged}
+            viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
+            renderItem={({ item, index: i }) => (
+              <View style={{ width, height }} className="items-center justify-center">
+                <ZoomableImage
+                  uri={item}
+                  width={width}
+                  height={height}
+                  isActive={i === index}
+                  onZoomChange={setZoomed}
+                  onSingleTap={() => setChromeVisible((v) => !v)}
+                  onDismissProgress={(p) => setBackdrop(1 - p * 0.8)}
+                  onDismiss={close}
+                />
+              </View>
+            )}
+          />
+        )}
 
         {chromeVisible && (
           <View
