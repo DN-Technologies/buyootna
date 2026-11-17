@@ -2518,6 +2518,41 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/add-ad-clean-after-edit",
     },
     {
+      id: "mobile-edited-ad-fresh-everywhere",
+      title: {
+        en: "An edited ad shows its new details everywhere, and «اتصال» dials the new number",
+        ar: "الإعلان المعدّل يظهر ببياناته الجديدة في كل مكان، و«اتصال» يتصل بالرقم الجديد",
+      },
+      priority: "P0",
+      story: {
+        en: "After an ad was edited and saved, nothing in the app was refreshed. Its page and its cards kept the old details, and «اتصال» dialled the old phone number, although the server already had the new one. Now saving an edit reloads the ad's page (the old details are never shown again) and every list that shows ads: home and its sale, rent and exchange tabs, نشاطي, عقارات السوق, favorites and profiles.",
+        ar: "بعد تعديل الإعلان وحفظه لم يكن التطبيق يحدّث شيئاً، فبقيت صفحة الإعلان وبطاقاته على البيانات القديمة، وكان «اتصال» يتصل بالرقم القديم مع أن الخادم لديه الرقم الجديد. والآن حفظ التعديل يعيد تحميل صفحة الإعلان (فلا تظهر البيانات القديمة مجدداً) وكل قائمة تعرض الإعلانات: الرئيسية وتبويبات البيع والإيجار والبدل، ونشاطي، وعقارات السوق، والمفضلة، والملفات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After changing an ad's phone and saving, its page's «اتصال» dials the new number.",
+          "The same from the home card's details sheet.",
+          "A changed price or description shows on the ad page and the cards straight away.",
+        ],
+        ar: [
+          "بعد تغيير رقم هاتف الإعلان وحفظه يتصل «اتصال» في صفحته بالرقم الجديد.",
+          "وكذلك من نافذة تفاصيل البطاقة في الرئيسية.",
+          "السعر أو الوصف المعدّل يظهر في صفحة الإعلان والبطاقات مباشرة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an ad of yours and note its number; نشاطي › the ad › تعديل › change رقم الهاتف › حفظ; open the ad again and tap «اتصال»: the new number.",
+          "From the home feed, open the same ad's details and tap «اتصال».",
+        ],
+        ar: [
+          "افتح إعلاناً لك ولاحظ رقمه؛ نشاطي › الإعلان › تعديل › غيّر رقم الهاتف › حفظ؛ افتح الإعلان مجدداً واضغط «اتصال»: الرقم الجديد.",
+          "من الرئيسية افتح تفاصيل الإعلان نفسه واضغط «اتصال».",
+        ],
+      },
+      updatedIn: "fix/edited-ad-fresh-everywhere",
+    },
+    {
       id: "mobile-company-office-logout",
       title: {
         en: "Signing out of a company or office account leaves for the guest home",
