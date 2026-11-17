@@ -92,7 +92,12 @@ export interface ListingStateData {
   // returns the ad already created instead of spending the package again
   submissionKey: string | null;
 
-  // 7. Edit State
+  // The package chosen at «اضافة اعلان» (before the form): «نشر» publishes
+  // from it, a draft keeps it, and it sets عادي/مميز and the photo limit.
+  // null when none was chosen (then «نشر» asks)
+  planSlotId: string | null;
+  planMaxImages: number | null;
+
   // 7. Edit State
   isEdit: boolean;
 
@@ -189,6 +194,8 @@ const initialState: Omit<ListingStateData, 'listingType'> = {
   isSubmitting: false,
   submissionError: null,
   submissionKey: null,
+  planSlotId: null,
+  planMaxImages: null,
   isEdit: false,
   backendFeatures: null,
 };
@@ -378,7 +385,8 @@ export const useListingStore = create<ListingStore>((set, get) => ({
       description: state.adDetails,
       images: uploadedImageUrls,
       isFeatured: state.adLevel === 'premium',
-      planSlotId,
+      // The package chosen at the start, unless «نشر» picked another
+      planSlotId: planSlotId ?? state.planSlotId ?? undefined,
     };
     // Only a publish spends a package; a draft save never sends the key
     if (!isDraft && state.submissionKey) {

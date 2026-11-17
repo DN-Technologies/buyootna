@@ -182,6 +182,24 @@ export function useSubmitListing() {
       const eligibleOptions = await loadEligibleOptions();
       if (!eligibleOptions) return;
 
+      // The package chosen at «اضافة اعلان»: publish from it. Used up (or
+      // gone) meanwhile: say so and ask again, even with one left
+      const chosen = useListingStore.getState().planSlotId;
+      if (chosen) {
+        if (eligibleOptions.some((option) => option.slotId === chosen)) {
+          await publishFrom(chosen);
+          return;
+        }
+        useListingStore.setState({ planSlotId: null, planMaxImages: null });
+        showAlert(
+          'الباقة لم تعد متاحة',
+          'الباقة التي اخترتها لم تعد متاحة لهذا الإعلان. اختر باقة أخرى للنشر.',
+        );
+        setPublishOptions(eligibleOptions);
+        slotPickerRef.current?.present();
+        return;
+      }
+
       if (eligibleOptions.length === 1) {
         await publishFrom(eligibleOptions[0].slotId);
         return;

@@ -3,9 +3,9 @@ import {
   BottomSheetBackdrop,
   BottomSheetModal,
 } from '@gorhom/bottom-sheet';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback } from 'react';
 import {
   ActivityIndicator,
   Text,
@@ -18,13 +18,10 @@ import {
   AlarmIcon,
   RequestPriceIcon,
 } from '@/assets/icons/add-listing';
-import {
-  plansService,
-  type PublishOptionsResponse,
-} from '@/shared/api/plans.service';
+import { plansService } from '@/shared/api/plans.service';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { useStartNewAd } from '@/shared/hooks/properties/useStartNewAd';
 import { useAuthStore } from '@/shared/store/useAuthStore';
-import { showAlert } from '@/shared/utils/alert';
 
 export interface PlusActionsSheetProps {
   onClose?: () => void;
@@ -34,9 +31,7 @@ export interface PlusActionsSheetProps {
 const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
   ({ onClose, onQuotaExhausted }, ref) => {
     const router = useRouter();
-    const queryClient = useQueryClient();
     const token = useAuthStore((state) => state.token);
-    const [isCheckingQuota, setIsCheckingQuota] = useState(false);
 
     // Whether the user can publish, fetched ahead (this sheet is mounted
     // with the tabs), so اضافة اعلان opens the form at once instead of
@@ -65,54 +60,23 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
       if (onClose) onClose();
     };
 
-    const openForm = () => {
-      handleClose();
-      router.push('/add-listing');
-    };
-
-    const handleAddAd = async () => {
-      if (isCheckingQuota) return;
-
-      const known = queryClient.getQueryData<PublishOptionsResponse>([
-        'publishOptions',
-      ]);
-      // Known to have credit, or not known yet: open right away and refresh
-      // the answer in the background
-      if (known?.canPublish !== false) {
-        openForm();
-        queryClient.invalidateQueries({ queryKey: ['publishOptions'] });
-        return;
-      }
-
-      // Known to be out of credit: confirm first (a plan may have just been
-      // bought) before showing the quota sheet
-      try {
-        setIsCheckingQuota(true);
-        const publishOptions = await queryClient.fetchQuery({
-          queryKey: ['publishOptions'],
-          queryFn: () => plansService.getPublishOptions(),
-          staleTime: 0,
-        });
-        setIsCheckingQuota(false);
-
-        if (!publishOptions.canPublish) {
-          handleClose();
-          onQuotaExhausted();
-        } else {
-          openForm();
-        }
-      } catch (error) {
-        setIsCheckingQuota(false);
-        console.error('Error checking quota:', error);
-        showAlert(
-          'خطأ في الاتصال',
-          'فشل في التحقق من الإعلانات المتاحة. تأكد من اتصالك بالشبكة.',
-          [{ text: 'حسناً' }],
-        );
-      }
-    };
+    // Which package first, then the form (see useStartNewAd)
+    const newAd = useStartNewAd({
+      openForm: () => {
+        handleClose();
+        router.push('/add-listing');
+      },
+      onNoPackage: () => {
+        handleClose();
+        onQuotaExhausted();
+      },
+      beforeAsking: handleClose,
+    });
+    const isCheckingQuota = newAd.checking;
+    const handleAddAd = () => void newAd.start();
 
     return (
+      <>
       <BottomSheetModal
         ref={ref}
         index={0}
@@ -196,6 +160,8 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
           </View>
         </SafeBottomSheetView>
       </BottomSheetModal>
+      {newAd.sheets}
+      </>
     );
   },
 );
