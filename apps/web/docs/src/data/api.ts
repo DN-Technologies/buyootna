@@ -2188,5 +2188,44 @@ export const api: DocSection = {
       },
       updatedIn: "feat/landing-home-figma",
     },
+    {
+      id: "api-public-request-claimed",
+      title: {
+        en: "A public request accepted by one company is closed to every other company",
+        ar: "الطلب العام الذي قبلته شركة يُغلق أمام كل الشركات الأخرى",
+      },
+      priority: "P0",
+      story: {
+        en: "A public request (طلب عام) works as a claim. Once a company accepts it, other companies no longer see it in any list (الطلبات العامة, الكل, المحفوظة), and opening it by id (a notification, a saved link, a list loaded before) returns «الطلب غير موجود». So they get no «اصدار فاتورة» or «انهاء الطلب». The same applies to accepting, replying to, saving and ending it. The company that accepted it, and the client who posted it, still open it as before. Issuing an invoice and ending the request were already refused to any company but the one that accepted it.",
+        ar: "الطلب العام يعمل كحجز: عندما تقبله شركة لا تراه الشركات الأخرى في أي قائمة (الطلبات العامة، الكل، المحفوظة)، وفتحه برابط مباشر (إشعار، رابط محفوظ، قائمة محمّلة سابقاً) يعيد «الطلب غير موجود»، فلا يظهر لها «اصدار فاتورة» ولا «انهاء الطلب». وينطبق ذلك على القبول والرد والحفظ والإنهاء. أما الشركة التي قبلته والعميل الذي نشره فيفتحانه كما كان. وكان إصدار الفاتورة وإنهاء الطلب مرفوضين أصلاً لغير الشركة التي قبلته.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After company A accepts a public request, company B's lists don't show it.",
+          "Company B opening it by id gets «الطلب غير موجود»: no details, no «اصدار فاتورة» or «انهاء الطلب».",
+          "Company B can't accept, reply to, save or end it (not found).",
+          "Company A and the client still open it; A can issue its invoice and end it.",
+        ],
+        ar: [
+          "بعد أن تقبل الشركة أ طلباً عاماً لا يظهر في قوائم الشركة ب.",
+          "فتح الشركة ب له برابط مباشر يعيد «الطلب غير موجود»: لا تفاصيل، ولا «اصدار فاتورة» ولا «انهاء الطلب».",
+          "لا تستطيع الشركة ب قبوله أو الرد عليه أو حفظه أو إنهاءه (غير موجود).",
+          "الشركة أ والعميل يفتحانه كما كان، وتستطيع أ إصدار فاتورته وإنهاءه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Two company accounts of the same specialty and a client: the client posts a public request; both companies see it. Company A accepts it.",
+          "Company B: pull to refresh الطلبات العامة and الكل; it's gone. Open it from its notification: «الطلب غير موجود».",
+          "Company A: open it, issue an invoice, end the request.",
+        ],
+        ar: [
+          "حسابا شركة بالتخصص نفسه وعميل: ينشر العميل طلباً عاماً فتراه الشركتان. تقبله الشركة أ.",
+          "الشركة ب: حدّث الطلبات العامة والكل؛ اختفى. افتحه من إشعاره: «الطلب غير موجود».",
+          "الشركة أ: افتحه وأصدر فاتورة وأنهِ الطلب.",
+        ],
+      },
+      updatedIn: "fix/claimed-public-request",
+    },
   ],
 };

@@ -157,6 +157,50 @@ describe('CompanyRequestsService: a company accepts, rejects and responds', () =
       );
     });
 
+    // QA (Critical): another company's accepted public request opened, with
+    // «اصدار فاتورة» and «انهاء الطلب»
+    it('hides a public request accepted by another company, from every action', async () => {
+      prisma.companyRequest.findUnique.mockResolvedValue({
+        ...baseRequest,
+        targetIdentityId: null,
+        status: 'ACCEPTED',
+        acceptedByIdentityId: 'company-a',
+      });
+
+      await expect(service.findOne('req-1', 'company-b')).rejects.toThrow(
+        NotFoundException,
+      );
+      await expect(service.accept('req-1', 'company-b')).rejects.toThrow(
+        NotFoundException,
+      );
+      await expect(
+        service.complete('req-1', 'company-b', 'in_app'),
+      ).rejects.toThrow(NotFoundException);
+      await expect(
+        service.respond('req-1', 'company-b', { notes: 'x' }),
+      ).rejects.toThrow(NotFoundException);
+      await expect(service.bookmark('req-1', 'company-b')).rejects.toThrow(
+        NotFoundException,
+      );
+    });
+
+    it('still opens for the company that accepted it, and for the client', async () => {
+      prisma.companyRequest.findUnique.mockResolvedValue({
+        ...baseRequest,
+        targetIdentityId: null,
+        status: 'ACCEPTED',
+        acceptedByIdentityId: 'company-a',
+        offers: [],
+      });
+
+      await expect(
+        service.findOne('req-1', 'company-a'),
+      ).resolves.toMatchObject({
+        status: 'accepted',
+      });
+      await expect(service.findOne('req-1', 'client-1')).resolves.toBeDefined();
+    });
+
     it('is visible when the request is public', async () => {
       prisma.companyRequest.findUnique.mockResolvedValue({
         ...baseRequest,
