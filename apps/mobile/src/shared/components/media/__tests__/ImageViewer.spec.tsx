@@ -1,7 +1,7 @@
 // Native gesture-handler module stand-ins for Jest
 import 'react-native-gesture-handler/jestSetup';
 
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Text, TouchableOpacity } from 'react-native';
 
 import ImageViewer, { useImageViewer } from '../ImageViewer';
@@ -51,20 +51,17 @@ describe('ImageViewer', () => {
     expect(screen.getByTestId('image-viewer-counter').props.children).toBe('3 / 3');
   });
 
+  // Real timers: fake ones also fake the ticks render waits on, and the
+  // file hung in CI (Linux) until the job was cancelled
   it('builds the pager even if the modal never says it is shown', async () => {
-    jest.useFakeTimers();
-    try {
-      const screen = await render(
-        <ImageViewer images={images} initialIndex={0} visible onClose={jest.fn()} />,
-      );
-      expect(screen.queryAllByTestId('zoomable-photo')).toHaveLength(0);
-      await act(async () => {
-        jest.advanceTimersByTime(600);
-      });
-      expect(screen.getAllByTestId('zoomable-photo').length).toBeGreaterThan(0);
-    } finally {
-      jest.useRealTimers();
-    }
+    const screen = await render(
+      <ImageViewer images={images} initialIndex={0} visible onClose={jest.fn()} />,
+    );
+    expect(screen.queryAllByTestId('zoomable-photo')).toHaveLength(0);
+    await waitFor(
+      () => expect(screen.getAllByTestId('zoomable-photo').length).toBeGreaterThan(0),
+      { timeout: 2000 },
+    );
   });
 
   it('closes with ✕', async () => {
