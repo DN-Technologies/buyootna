@@ -35,7 +35,34 @@ export interface OfficeDetailsResponse extends OfficeHeaderData {
   properties: PropertyDto[];
 }
 
+/** «اختر نوع الخدمة» (Figma 4494:142347); the API accepts these only. */
+export const OFFICE_SERVICE_TYPES = [
+  'البحث عن عقار للايجار',
+  'البحث عن عقار للشراء',
+  'البحث عن طلبات للبدل',
+] as const;
+
+export interface OfficeServiceInput {
+  type: string;
+  title: string;
+  description: string;
+}
+
+export interface OfficeService extends OfficeServiceInput {
+  id: string;
+  createdAt: string;
+}
+
 export const officeService = {
+  /** «إضافة خدمة»: one service for the signed-in office. */
+  createService: async (input: OfficeServiceInput): Promise<OfficeService> => {
+    const response = await apiClient.post<{ service: OfficeService }>(
+      '/offices/me/services',
+      input,
+    );
+    return response.data.service;
+  },
+
   /**
    * The signed-in office's home: stats, ad-package state, its active ads
    * and its services (403 for any other persona).

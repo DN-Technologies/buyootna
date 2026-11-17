@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { IdentitiesModule } from '../identities/identities.module';
 import { OfficeIdentityController } from './office-identity.controller';
 import { OfficesController } from './offices.controller';
+import { OfficeServicesService } from './office-services.service';
 import { OfficesService } from './offices.service';
 
 // OfficeController (the `/users`-prefixed office endpoints) is declared in
@@ -13,6 +14,6 @@ import { OfficesService } from './offices.service';
 @Module({
   imports: [IdentitiesModule],
   controllers: [OfficeIdentityController, OfficesController],
-  providers: [OfficesService],
+  providers: [OfficesService, OfficeServicesService],
 })
 export class OfficeModule {}
