@@ -4096,8 +4096,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "On iPhone, paying for a package («الدفع») or for featuring an ad first showed iOS's «"Buyootna" Wants to Use "checkout.tap.company" to Sign In», which reads like a login and puts people off paying. The Tap page now opens in a private session, so it opens straight away without that prompt. Paying, coming back to the app and the result are unchanged; a page closed early is still checked with the server.",
-        ar: "على iPhone كان الدفع لباقة («الدفع») أو لتمييز إعلان يُظهر أولاً رسالة iOS «"Buyootna" Wants to Use "checkout.tap.company" to Sign In» التي تبدو كتسجيل دخول وتُنفّر من الدفع. والآن تُفتح صفحة Tap في جلسة خاصة فتظهر مباشرة دون هذه الرسالة. أما الدفع والعودة إلى التطبيق والنتيجة فكما كانت، والصفحة المغلقة مبكراً ما زال يُتحقق منها لدى الخادم.",
+        en: "On iPhone, paying for a package («الدفع») or for featuring an ad first showed iOS's «“Buyootna” Wants to Use “checkout.tap.company” to Sign In», which reads like a login and puts people off paying. The Tap page now opens in a private session, so it opens straight away without that prompt. Paying, coming back to the app and the result are unchanged; a page closed early is still checked with the server.",
+        ar: "على iPhone كان الدفع لباقة («الدفع») أو لتمييز إعلان يُظهر أولاً رسالة iOS «“Buyootna” Wants to Use “checkout.tap.company” to Sign In» التي تبدو كتسجيل دخول وتُنفّر من الدفع. والآن تُفتح صفحة Tap في جلسة خاصة فتظهر مباشرة دون هذه الرسالة. أما الدفع والعودة إلى التطبيق والنتيجة فكما كانت، والصفحة المغلقة مبكراً ما زال يُتحقق منها لدى الخادم.",
       },
       acceptanceCriteria: {
         en: [
