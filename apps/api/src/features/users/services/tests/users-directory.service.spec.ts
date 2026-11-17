@@ -24,6 +24,7 @@ describe('UsersDirectoryService', () => {
   let service: UsersDirectoryService;
   const prisma = {
     identity: { findMany: jest.fn(), count: jest.fn(), findFirst: jest.fn() },
+    companyService: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const identityStats = {
     getOne: jest.fn().mockResolvedValue({
@@ -256,6 +257,31 @@ describe('UsersDirectoryService', () => {
         services: null,
       },
       properties,
+    });
+
+    // «إضافة خدمة»: the office's own description, not a made-up one
+    it("shows a service's own description", async () => {
+      prisma.identity.findFirst.mockResolvedValue({
+        ...office([]),
+        officeData: { ...office([]).officeData, services: 'طلب تبادل، تقييم' },
+      });
+      prisma.companyService.findMany.mockResolvedValueOnce([
+        { title: 'طلب تبادل', description: 'نطابق طلبات البدل' },
+      ]);
+
+      const res = await service.findOfficeDetails('office-1');
+
+      expect(res.services).toEqual([
+        expect.objectContaining({
+          title: 'طلب تبادل',
+          description: 'نطابق طلبات البدل',
+        }),
+        expect.objectContaining({
+          title: 'تقييم',
+          description: 'خدمات تقييم المقدمة من المنار',
+        }),
+      ]);
+      expect(res.servicesCount).toBe(2);
     });
 
     it('asks only for live ads, newest first', async () => {
