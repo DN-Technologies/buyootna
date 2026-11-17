@@ -25,6 +25,7 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import CompanyFormHeader from '../components/CompanyFormHeader';
 import { formatExpiryDate, formatSubmittedAt } from './format';
 import { CheckLargeIcon } from './icons';
+import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { pickLicenseFile } from './SubmitVerificationSheet';
 import { useCompanyVerification } from './useCompanyVerification';
 import {
@@ -111,6 +112,8 @@ export default function CompleteVerificationScreen() {
   const [file, setFile] = useState<LicenseFile | null>(null);
   const [licenseNumber, setLicenseNumber] = useState('');
   const [activity, setActivity] = useState('');
+  // The registered specialty is what gets verified: shown fixed
+  const specialty = useRegisteredSpecialty();
   const [expiry, setExpiry] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -139,7 +142,7 @@ export default function CompleteVerificationScreen() {
       showAlert('تنبيه', 'يرجى ادخال رقم الرخصة');
       return;
     }
-    if (issues.licenseActivity && !activity) {
+    if (issues.licenseActivity && !specialty && !activity) {
       showAlert('تنبيه', 'يرجى اختيار النشاط');
       return;
     }
@@ -151,7 +154,9 @@ export default function CompleteVerificationScreen() {
     try {
       await verificationService.resubmit(identityId, {
         licenseNumber: issues.licenseNumber ? licenseNumber.trim() : undefined,
-        licenseActivity: issues.licenseActivity ? activity : undefined,
+        licenseActivity: issues.licenseActivity
+          ? (specialty ?? activity)
+          : undefined,
         licenseExpiry: issues.licenseExpiry ? expiry : undefined,
         file: issues.licenseFile ? file : undefined,
       });
@@ -279,6 +284,12 @@ export default function CompleteVerificationScreen() {
                   <IssueBox>
                     <IssueText>{issues.licenseActivity}</IssueText>
                   </IssueBox>
+                  {specialty ? (
+                    <View className="w-full gap-3">
+                      <InputLabel text="التخصص" />
+                      <LockedSpecialty specialty={specialty} />
+                    </View>
+                  ) : (
                   <View className="w-full gap-3">
                     <InputLabel text="اختر النشاط" />
                     <TouchableOpacity
@@ -299,6 +310,7 @@ export default function CompleteVerificationScreen() {
                       <Feather name="chevron-down" size={18} color="#111111" />
                     </TouchableOpacity>
                   </View>
+                  )}
                 </FieldCard>
               ) : null}
 

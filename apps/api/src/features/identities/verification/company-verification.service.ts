@@ -111,13 +111,28 @@ export class CompanyVerificationService {
   private async companyOf(userId: string, identityId: string) {
     const identity = await this.prisma.identity.findFirst({
       where: { id: identityId, userId },
-      include: { companyData: { select: { isVerified: true } } },
+      include: {
+        companyData: { select: { isVerified: true, specialty: true } },
+      },
     });
     if (!identity) throw new NotFoundException('الحساب غير موجود');
     if (identity.type !== IdentityType.COMPANY || !identity.companyData) {
       throw new BadRequestException('طلب التوثيق متاح للشركات فقط');
     }
     return identity;
+  }
+
+  /**
+   * النشاط on a request: the company's registered specialty («التخصص» at
+   * sign-up), never another one (QA: a company registered for one could be
+   * verified under another). Only a company without one (older accounts)
+   * names it.
+   */
+  private activityOf(
+    identity: { companyData: { specialty: string | null } | null },
+    sent: string | undefined,
+  ): string | null {
+    return identity.companyData?.specialty?.trim() || sent?.trim() || null;
   }
 
   private latest(identityId: string) {
@@ -176,7 +191,7 @@ export class CompanyVerificationService {
         data: {
           identityId,
           licenseNumber,
-          licenseActivity: dto.licenseActivity?.trim() || null,
+          licenseActivity: this.activityOf(identity, dto.licenseActivity),
           licenseExpiry: dto.licenseExpiry?.trim() || null,
           licenseFileUrl,
           ...fileMeta(file),
@@ -196,7 +211,7 @@ export class CompanyVerificationService {
     dto: SubmitVerificationDto,
     file?: Express.Multer.File,
   ) {
-    await this.companyOf(userId, identityId);
+    const identity = await this.companyOf(userId, identityId);
     const request = await this.openRequest(
       identityId,
       VerificationStatus.CHANGES_REQUESTED,
@@ -214,7 +229,7 @@ export class CompanyVerificationService {
       data.licenseNumber = licenseNumber;
     }
     if (issues.licenseActivity) {
-      const activity = dto.licenseActivity?.trim();
+      const activity = this.activityOf(identity, dto.licenseActivity);
       if (!activity) throw new BadRequestException('النشاط مطلوب');
       data.licenseActivity = activity;
     }

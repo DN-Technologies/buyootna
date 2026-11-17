@@ -1428,5 +1428,44 @@ export const mobileCompany: DocSection = {
       },
       updatedIn: "fix/office-ui-batch",
     },
+    {
+      id: "mobile-company-verification-specialty-locked",
+      title: {
+        en: "Verification is for the company's registered specialty only",
+        ar: "التوثيق يكون للتخصص المسجّل للشركة فقط",
+      },
+      priority: "P0",
+      story: {
+        en: "«تقديم طلب توثيق» let a company pick any activity from the list, so a company registered for one specialty could be verified under another; approval puts that activity on the company. Now the form shows «التخصص» filled in from the company's profile, fixed (with a lock and «لتغييره عدّل التخصص من تعديل الملف»), and the server always records the registered specialty, whatever the app sends. The same when the admin sends النشاط back («استكمال بيانات طلب التوثيق»). Only an older company with no specialty yet still picks one.",
+        ar: "كانت «تقديم طلب توثيق» تسمح للشركة باختيار أي نشاط من القائمة، فيمكن لشركة مسجلة بتخصص أن تُوثَّق بآخر، والموافقة تضع ذلك النشاط على الشركة. والآن يعرض النموذج «التخصص» من ملف الشركة ثابتاً (مع قفل و«لتغييره عدّل التخصص من تعديل الملف»)، والخادم يسجّل دائماً التخصص المسجّل مهما أرسل التطبيق. وكذلك عندما يعيد المشرف النشاط («استكمال بيانات طلب التوثيق»). أما الشركة القديمة دون تخصص فما زالت تختاره.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company with a specialty sees it fixed on «تقديم طلب توثيق»: no list to pick from.",
+          "The request (and the company after approval) carries the registered specialty.",
+          "Sent back for النشاط, «استكمال بيانات طلب التوثيق» shows the specialty fixed too.",
+          "A request sent with another activity (an old app, the API) still records the registered specialty.",
+          "A company without a specialty still picks النشاط.",
+        ],
+        ar: [
+          "الشركة ذات التخصص تراه ثابتاً في «تقديم طلب توثيق» دون قائمة اختيار.",
+          "الطلب (والشركة بعد الموافقة) يحمل التخصص المسجّل.",
+          "عند إعادة النشاط، تعرض «استكمال بيانات طلب التوثيق» التخصص ثابتاً أيضاً.",
+          "الطلب المرسل بنشاط آخر (تطبيق قديم أو الواجهة البرمجية) يسجّل التخصص المسجّل.",
+          "الشركة دون تخصص ما زالت تختار النشاط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company registered for مقاولات: المزيد › طلب التوثيق: «التخصص» shows مقاولات, locked; submit; in the admin, the request shows مقاولات.",
+          "Admin: send النشاط back; the company's «استكمال» shows it locked; resubmit.",
+        ],
+        ar: [
+          "كشركة مسجلة بتخصص مقاولات: المزيد › طلب التوثيق: «التخصص» يعرض مقاولات مقفلاً؛ أرسل؛ في لوحة الإدارة يظهر الطلب بمقاولات.",
+          "المشرف: أعد النشاط؛ «استكمال» الشركة يعرضه مقفلاً؛ أعد الإرسال.",
+        ],
+      },
+      updatedIn: "fix/verification-specialty-locked",
+    },
   ],
 };
