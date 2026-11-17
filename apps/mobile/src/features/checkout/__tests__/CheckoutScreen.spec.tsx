@@ -171,9 +171,11 @@ describe('«الدفع»', () => {
       { method: 'knet', discountCode: undefined },
       undefined,
     );
+    // A private session: no «Wants to Use … to Sign In» first (owner)
     expect(openAuth).toHaveBeenCalledWith(
       'https://tap/checkout',
       'buyootna://payment-callback',
+      { preferEphemeralSession: true },
     );
     expect(getByTestId('checkout-result-message')).toHaveTextContent(
       'تمت عملية الدفع بنجاح، وتم تفعيل الباقة الذهبية على حسابك.',
