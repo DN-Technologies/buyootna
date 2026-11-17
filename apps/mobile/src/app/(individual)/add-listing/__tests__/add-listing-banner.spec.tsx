@@ -2,10 +2,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react-native';
 
 import { plansService } from '@/shared/api/plans.service';
+import { useListingStore } from '@/shared/store/useListingStore';
 
 import CreateListingScreen from '../index';
 
 jest.mock('expo-router', () => ({
+  // Focus effects run as plain effects here
+  useFocusEffect: (effect: () => void) =>
+    jest.requireActual('react').useEffect(effect, [effect]),
   useRouter: () => ({
     push: jest.fn(),
     replace: jest.fn(),
@@ -110,5 +114,36 @@ describe('CreateListingScreen — free ad banner', () => {
     const { queryByText } = await renderScreen();
 
     expect(queryByText('لديك إعلان مجاني واحد')).toBeNull();
+  });
+});
+
+// QA (High): after editing an ad, «إضافة إعلان» opened on that ad's data
+describe('CreateListingScreen — a new ad starts clean', () => {
+  beforeEach(() => {
+    mockGetWallet.mockResolvedValue({ freeAdsRemaining: 0 });
+  });
+  afterEach(() => useListingStore.getState().resetForm());
+
+  it('clears an ad that was being edited', async () => {
+    useListingStore.setState({
+      isEdit: true,
+      adDetails: 'بيت بموقع مميز',
+      images: ['https://cdn/a.jpg'],
+      price: '650000',
+    });
+
+    await renderScreen();
+
+    const form = useListingStore.getState();
+    expect(form.isEdit).toBe(false);
+    expect(form.adDetails).toBe('');
+    expect(form.images).toEqual([]);
+    expect(form.price).toBe('');
+  });
+
+  it('keeps a new ad in progress', async () => {
+    useListingStore.setState({ isEdit: false, adDetails: 'مسودة جديدة' });
+    await renderScreen();
+    expect(useListingStore.getState().adDetails).toBe('مسودة جديدة');
   });
 });

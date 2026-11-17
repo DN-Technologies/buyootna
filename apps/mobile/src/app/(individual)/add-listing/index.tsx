@@ -25,6 +25,7 @@ import ImageUploadZone from '@/shared/components/add-listing/ImageUploadZone';
 import ListingTypeRadios from '@/shared/components/add-listing/ListingTypeRadios';
 import { useContactPhonePrefill } from '@/shared/hooks/auth/useContactPhonePrefill';
 import { useAdLevelChoice } from '@/shared/hooks/properties/useAdLevelChoice';
+import { useFreshListingForm } from '@/shared/hooks/properties/useFreshListingForm';
 import {
   isListingFormValid,
   useListingStore,
@@ -59,6 +60,9 @@ export default function CreateListingScreen() {
   useEffect(() => {
     fetchFeatures();
   }, [fetchFeatures]);
+
+  // A new ad starts clean: never on an ad that was being edited (QA)
+  useFreshListingForm();
 
   const handlePreview = () => {
     router.push('/add-listing/preview');

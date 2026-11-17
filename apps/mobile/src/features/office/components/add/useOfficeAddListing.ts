@@ -8,6 +8,7 @@ import { groupWalletSlots } from '@/features/individual/utils/planWallet';
 import { OfficeListingType } from '@/features/office/types';
 import { plansService } from '@/shared/api/plans.service';
 import { useContactPhonePrefill } from '@/shared/hooks/auth/useContactPhonePrefill';
+import { useFreshListingForm } from '@/shared/hooks/properties/useFreshListingForm';
 import { useListingStore } from '@/shared/store/useListingStore';
 import {
   categoryOptionsFor,
@@ -41,6 +42,8 @@ export function useOfficeAddListing() {
   const resetCategoryDetails = useListingStore(
     (state) => state.resetCategoryDetails,
   );
+  // Never on an ad that was being edited (QA)
+  useFreshListingForm();
   useEffect(() => {
     resetCategoryDetails();
   }, [resetCategoryDetails]);
