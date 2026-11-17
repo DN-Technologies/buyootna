@@ -2477,6 +2477,51 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/draft-publish-package",
     },
     {
+      id: "mobile-add-ad-package-first",
+      title: {
+        en: "Adding an ad asks which package first, then opens the form",
+        ar: "إضافة إعلان تسأل عن الباقة أولاً ثم تفتح النموذج",
+      },
+      priority: "P0",
+      story: {
+        en: "The package (the free ad or a bought package) used to be asked only at «نشر», after the whole form was filled. Now «+» › «اضافة اعلان» (and the office's «إضافة جديد» › إضافة إعلان) asks first. With more than one kind of package, «اختر الباقة لنشر الإعلان» opens and the form opens on the chosen one. With one it opens straight away, and with none the packages sheet opens. The package decides عادي/مميز (so the form no longer asks «عادي / مميز») and how many photos the ad may have. «نشر» publishes from it with no sheet, and «حفظ كمسودة» keeps it. If it ran out meanwhile, «نشر» says «الباقة لم تعد متاحة» and asks again. Reaching the form another way, without choosing, it asks at «نشر» as before.",
+        ar: "كانت الباقة (الإعلان المجاني أو باقة مشتراة) تُسأل فقط عند «نشر» بعد تعبئة النموذج كاملاً. والآن يسأل «+» › «اضافة اعلان» (و«إضافة جديد» › إضافة إعلان للمكتب) أولاً: مع أكثر من نوع باقة تفتح «اختر الباقة لنشر الإعلان» ثم يُفتح النموذج على الباقة المختارة، ومع باقة واحدة يفتح مباشرة، ودون باقة تفتح نافذة الباقات. والباقة تحدد عادي/مميز (فلم يعد النموذج يسأل «عادي / مميز») وعدد الصور المسموح. و«نشر» ينشر منها دون نافذة، و«حفظ كمسودة» يحتفظ بها. وإذا نفدت أثناء ذلك يقول «نشر» «الباقة لم تعد متاحة» ويسأل مجدداً. وإذا وصل المستخدم إلى النموذج بطريق آخر دون اختيار، يسأل عند «نشر» كما كان.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the free ad and a package: «اضافة اعلان» opens «اختر الباقة» before the form.",
+          "With one package: the form opens directly. With none: the packages sheet, no form.",
+          "After choosing, the form has no «عادي / مميز», and the photo limit is the package's.",
+          "«نشر» publishes from the chosen package without a sheet; that package has one ad fewer.",
+          "If the chosen package ran out meanwhile, «نشر» says so and asks again.",
+          "The same for an office's إضافة إعلان.",
+        ],
+        ar: [
+          "مع الإعلان المجاني وباقة: يفتح «اضافة اعلان» نافذة «اختر الباقة» قبل النموذج.",
+          "مع باقة واحدة: يفتح النموذج مباشرة. ودون باقة: نافذة الباقات دون نموذج.",
+          "بعد الاختيار لا يظهر «عادي / مميز» في النموذج، وحد الصور هو حد الباقة.",
+          "«نشر» ينشر من الباقة المختارة دون نافذة، وينقص منها إعلان.",
+          "إذا نفدت الباقة المختارة أثناء ذلك يخبر «نشر» بذلك ويسأل مجدداً.",
+          "وكذلك إضافة إعلان للمكتب.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Account with the free ad and a featured package: + › اضافة اعلان: pick the featured package; fill the form (up to its photos); نشر: published as مميز, no sheet.",
+          "Same account: pick the free ad; the form allows 5 photos; publish.",
+          "Account with one package: + › اضافة اعلان opens the form at once.",
+          "Office: إضافة جديد › إضافة إعلان with two packages.",
+        ],
+        ar: [
+          "حساب لديه الإعلان المجاني وباقة مميزة: + › اضافة اعلان: اختر الباقة المميزة؛ عبّئ النموذج (حتى عدد صورها)؛ نشر: يُنشر مميزاً دون نافذة.",
+          "الحساب نفسه: اختر الإعلان المجاني؛ يسمح النموذج بخمس صور؛ انشر.",
+          "حساب بباقة واحدة: + › اضافة اعلان يفتح النموذج مباشرة.",
+          "مكتب: إضافة جديد › إضافة إعلان مع باقتين.",
+        ],
+      },
+      updatedIn: "feat/package-first-add-ad",
+    },
+    {
       id: "mobile-add-ad-clean-after-edit",
       title: {
         en: "«إضافة إعلان» always starts on an empty form, even after editing an ad",

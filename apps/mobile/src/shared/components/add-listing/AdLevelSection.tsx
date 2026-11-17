@@ -16,8 +16,10 @@ export default function AdLevelSection() {
   const adLevelChosen = useListingStore((s) => s.adLevelChosen);
   const updateField = useListingStore((s) => s.updateField);
   const choice = useAdLevelChoice();
+  // Chosen with the package at «اضافة اعلان»: nothing to ask here
+  const packageChosen = useListingStore((s) => !!s.planSlotId);
 
-  if (!choice.shown) return null;
+  if (!choice.shown || packageChosen) return null;
 
   return (
     <>
