@@ -38,6 +38,9 @@ export default function AccountTypeSelectionScreen() {
       router.replace(getIdentityHomeRoute(null));
     }
   };
+  // The back arrow too: with nothing under this screen it opens the guest
+  // home, never a dead tap (QA: after تسجيل خروج)
+  const goBack = continueAsGuest;
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -45,7 +48,7 @@ export default function AccountTypeSelectionScreen() {
       <View className="px-6 pt-2">
         <TouchableOpacity
           activeOpacity={0.7}
-          onPress={() => router.back()}
+          onPress={goBack}
           className="mr-auto p-2 -ml-2"
           testID="selection-back-button"
         >

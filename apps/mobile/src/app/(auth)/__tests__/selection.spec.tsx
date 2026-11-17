@@ -53,4 +53,14 @@ describe('«إنشاء حساب» › account type', () => {
     expect(router.replace).toHaveBeenCalledWith('/(individual)/home');
     expect(router.back).not.toHaveBeenCalled();
   });
+
+  it('the back arrow goes back, or to the guest home with nothing under it', async () => {
+    const { getByTestId } = await render(<AccountTypeSelectionScreen />);
+    await fireEvent.press(getByTestId('selection-back-button'));
+    expect(router.back).toHaveBeenCalledTimes(1);
+
+    (router.canGoBack as jest.Mock).mockReturnValueOnce(false);
+    await fireEvent.press(getByTestId('selection-back-button'));
+    expect(router.replace).toHaveBeenCalledWith('/(individual)/home');
+  });
 });
