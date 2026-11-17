@@ -164,6 +164,64 @@ describe('CompanyVerificationService («طلب التوثيق»)', () => {
     });
   });
 
+  // QA: a company registered for one specialty was verified under another
+  describe('النشاط is the registered specialty', () => {
+    const created = () =>
+      (
+        prisma.companyVerificationRequest.create.mock.calls[0] as [
+          { data: Record<string, unknown> },
+        ]
+      )[0].data;
+
+    it('takes the specialty, whatever the app sends', async () => {
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'company-1',
+        type: 'COMPANY',
+        companyData: { isVerified: false, specialty: 'مقاولات' },
+      });
+      await service.submit(
+        'user-1',
+        'company-1',
+        { licenseNumber: '1', licenseActivity: 'وساطة عقارية' },
+        file,
+      );
+      expect(created().licenseActivity).toBe('مقاولات');
+    });
+
+    it('a company without a specialty (older accounts) names it', async () => {
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'company-1',
+        type: 'COMPANY',
+        companyData: { isVerified: false, specialty: null },
+      });
+      await service.submit(
+        'user-1',
+        'company-1',
+        { licenseNumber: '1', licenseActivity: 'مقاول عام' },
+        file,
+      );
+      expect(created().licenseActivity).toBe('مقاول عام');
+    });
+
+    it('sent back for النشاط, the resubmit takes the specialty too', async () => {
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'company-1',
+        type: 'COMPANY',
+        companyData: { isVerified: false, specialty: 'مقاولات' },
+      });
+      prisma.companyVerificationRequest.findFirst.mockResolvedValue(
+        request({
+          status: 'CHANGES_REQUESTED',
+          issues: { licenseActivity: 'غير مطابق' },
+        }),
+      );
+      await service.resubmit('user-1', 'company-1', {
+        licenseActivity: 'وساطة عقارية',
+      });
+      expect(updated().licenseActivity).toBe('مقاولات');
+    });
+  });
+
   describe('resubmit («اعادة ارسال الطلب»)', () => {
     it('changes only the fields sent back, then waits for review again', async () => {
       prisma.companyVerificationRequest.findFirst.mockResolvedValue(

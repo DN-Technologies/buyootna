@@ -23,6 +23,7 @@ import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import { formatExpiryDate } from './format';
+import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { LicenseFile, verificationService } from './verification.service';
 import {
   renderSheetBackdrop,
@@ -127,6 +128,8 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
     const { bottom } = useSafeAreaInsets();
 
     const [activity, setActivity] = useState('');
+    // The registered specialty is what gets verified: shown fixed
+    const specialty = useRegisteredSpecialty();
     const [licenseNumber, setLicenseNumber] = useState('');
     const [expiry, setExpiry] = useState('');
     const [showDatePicker, setShowDatePicker] = useState(false);
@@ -160,7 +163,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       try {
         await verificationService.submit(identityId, {
           licenseNumber: licenseNumber.trim(),
-          licenseActivity: activity || undefined,
+          licenseActivity: specialty ?? (activity || undefined),
           licenseExpiry: expiry || undefined,
           file,
         });
@@ -194,7 +197,13 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
             </View>
 
             <View className="gap-4 px-4 pt-4">
-              {/* النشاط */}
+              {/* التخصص (registered, fixed) or, without one, النشاط */}
+              {specialty ? (
+                <View className="w-full gap-3">
+                  <FieldLabel text="التخصص" />
+                  <LockedSpecialty specialty={specialty} />
+                </View>
+              ) : (
               <View className="w-full gap-3">
                 <FieldLabel text="النشاط" />
                 <TouchableOpacity
@@ -215,6 +224,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                   <Feather name="chevron-down" size={18} color="#111111" />
                 </TouchableOpacity>
               </View>
+              )}
 
               {/* رقم الرخصة* */}
               <View className="w-full gap-3">
