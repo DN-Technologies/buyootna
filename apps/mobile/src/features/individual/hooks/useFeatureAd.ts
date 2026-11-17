@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 
 import { type FeaturePackage, paymentsService } from '@/shared/api/payments.service';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { openPaymentPage } from '@/shared/utils/openPaymentPage';
 
 // 'error': the request itself failed and an alert was already shown
 export type FeatureCheckoutResult = 'success' | 'failed' | 'cancelled' | 'error';
@@ -68,7 +68,7 @@ export function useFeatureAd(propertyId?: string) {
         throw new Error('لم يتم استلام رابط الدفع من بوابة الدفع.');
       }
 
-      const session = await WebBrowser.openAuthSessionAsync(
+      const session = await openPaymentPage(
         charge.checkoutUrl,
         appRedirectUrl,
       );
