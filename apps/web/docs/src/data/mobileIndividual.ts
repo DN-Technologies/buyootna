@@ -2434,6 +2434,49 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/selection-back-after-logout",
     },
     {
+      id: "mobile-draft-publish-package",
+      title: {
+        en: "Publishing a draft asks which package, like a new ad",
+        ar: "نشر المسودة يسأل عن الباقة كما في الإعلان الجديد",
+      },
+      priority: "P1",
+      story: {
+        en: "«نشر» on a draft (نشاطي › مسودات, and the office's drafts) sent no package. With more than one package the server refused with «لديك أكثر من باقة…», and there was no way to choose one. Now it goes through the same package step as a new ad. With one package it publishes from it at once. With several, «اختر الباقة لنشر الإعلان» opens (one row per kind of package) and it publishes from the chosen one. With none, the packages sheet opens. A «مميز» draft is offered only packages with featured ads, or told it has none. A draft with more photos than any package allows is told how many to remove. The package sheet now always has a package selected, so «تأكيد» works straight away.",
+        ar: "كان «نشر» على المسودة (نشاطي › مسودات، ومسودات المكتب) لا يرسل الباقة، فإذا كان لدى المستخدم أكثر من باقة يرفض الخادم برسالة «لديك أكثر من باقة…» دون وسيلة لاختيارها. والآن يمر بخطوة الباقة نفسها كالإعلان الجديد: مع باقة واحدة يُنشر منها مباشرة، ومع عدة باقات تفتح «اختر الباقة لنشر الإعلان» (صف لكل نوع باقة) ويُنشر من المختارة، ودون باقة تفتح نافذة الباقات. والمسودة «المميزة» تُعرض عليها الباقات التي تشمل الإعلانات المميزة فقط أو تُبلَّغ بعدم وجودها، والمسودة التي صورها أكثر مما تسمح به أي باقة تُبلَّغ بعدد الصور المطلوب حذفها. ونافذة الباقات فيها دائماً باقة مختارة، فيعمل «تأكيد» مباشرة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With two or more packages, «نشر» on a draft opens «اختر الباقة لنشر الإعلان», and the chosen package publishes it.",
+          "With one package, it publishes at once from it.",
+          "With no package, the packages sheet opens; nothing is published.",
+          "A «مميز» draft only offers packages with featured ads.",
+          "The ad shows under النشطة, and the chosen package has one ad fewer.",
+        ],
+        ar: [
+          "مع باقتين أو أكثر يفتح «نشر» على المسودة نافذة «اختر الباقة لنشر الإعلان»، وتنشرها الباقة المختارة.",
+          "مع باقة واحدة يُنشر منها مباشرة.",
+          "دون باقة تفتح نافذة الباقات ولا يُنشر شيء.",
+          "المسودة «المميزة» لا تُعرض عليها إلا الباقات التي تشمل الإعلانات المميزة.",
+          "يظهر الإعلان ضمن النشطة، وينقص إعلان من الباقة المختارة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "With two different packages: add an ad, حفظ كمسودة, then نشاطي › مسودات › the draft › نشر: pick a package, check it publishes and that package's count drops.",
+          "Repeat with one package left: it publishes without asking.",
+          "Save a «مميز» draft with no featured package: نشر says there's no featured package.",
+          "As an office, publish a draft from its ads.",
+        ],
+        ar: [
+          "بباقتين مختلفتين: أضف إعلاناً واحفظه كمسودة، ثم نشاطي › مسودات › المسودة › نشر: اختر باقة وتحقق من النشر ونقص رصيدها.",
+          "كرّر مع باقة واحدة متبقية: يُنشر دون سؤال.",
+          "احفظ مسودة «مميزة» دون باقة مميزة: يخبرك النشر بعدم وجود باقة مميزة.",
+          "كمكتب، انشر مسودة من إعلاناته.",
+        ],
+      },
+      updatedIn: "fix/draft-publish-package",
+    },
+    {
       id: "mobile-company-office-logout",
       title: {
         en: "Signing out of a company or office account leaves for the guest home",

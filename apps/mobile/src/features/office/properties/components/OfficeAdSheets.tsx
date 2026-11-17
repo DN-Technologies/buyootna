@@ -146,6 +146,7 @@ const OfficeAdSheets = forwardRef<
         onPublishPress={adActions.handlePublishDraftAction}
         onEditPress={() => {}}
       />
+      {adActions.draftPublishSheets}
       <AdPreviewSheet
         ref={adActions.adSheetRef}
         variant="active"

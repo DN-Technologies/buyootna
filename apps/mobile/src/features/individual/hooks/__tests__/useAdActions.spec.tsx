@@ -17,6 +17,11 @@ jest.mock('@/shared/api/api', () => ({
   __esModule: true,
   default: { patch: jest.fn(), delete: jest.fn() },
 }));
+// «نشر» on a draft has its own spec (useDraftPublish)
+const mockPublishDraft = jest.fn();
+jest.mock('@/shared/hooks/properties/useDraftPublish', () => ({
+  useDraftPublish: () => ({ publish: mockPublishDraft, sheets: null }),
+}));
 
 jest.mock('@/shared/utils/alert', () => ({
   showAlert: jest.fn(),
