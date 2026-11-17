@@ -4,10 +4,14 @@ import { router } from 'expo-router';
 import { Alert } from 'react-native';
 
 import { plansService } from '@/shared/api/plans.service';
+import { useListingStore } from '@/shared/store/useListingStore';
 
 import OfficeAddScreen from '../(listing)/office-add-listing';
 
 jest.mock('expo-router', () => ({
+  // Focus effects run as plain effects here
+  useFocusEffect: (effect: () => void) =>
+    jest.requireActual('react').useEffect(effect, [effect]),
   router: { push: jest.fn(), back: jest.fn() },
   useRouter: () => jest.requireMock('expo-router').router,
 }));
@@ -395,5 +399,19 @@ describe('OfficeAddScreen (All 10 Figma States & Features)', () => {
       expect.stringContaining('تم حفظ بيانات الإعلان بنجاح'),
       expect.any(Array),
     );
+  });
+
+  // QA (High): after editing an ad, «إضافة إعلان» opened on its data
+  it('starts clean after an ad was being edited', async () => {
+    useListingStore.setState({
+      isEdit: true,
+      adDetails: 'بيت بموقع مميز',
+      images: ['https://cdn/a.jpg'],
+    });
+    await renderWithClient(<OfficeAddScreen />);
+    const form = useListingStore.getState();
+    expect(form.isEdit).toBe(false);
+    expect(form.adDetails).toBe('');
+    expect(form.images).toEqual([]);
   });
 });

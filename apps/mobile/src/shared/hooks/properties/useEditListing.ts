@@ -1,8 +1,8 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import type { NavigationAction } from '@react-navigation/native';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigation, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { propertiesService } from '@/shared/api/properties.service';
 import {
@@ -42,9 +42,22 @@ export function useEditListing(id: string | undefined) {
     enabled: !!id,
   });
 
-  useEffect(() => {
-    if (initialProperty) populateFromProperty(initialProperty);
-  }, [initialProperty, populateFromProperty]);
+  // Fill the form once per ad, and only while this screen is in front. The
+  // tabs keep it mounted after it's left: a refresh of the ad in the
+  // background refilled the shared form, and «إضافة إعلان» then opened on
+  // the ad just edited (QA). Filled again only if the form was cleared since
+  // (a new ad was started meanwhile).
+  const loadedIdRef = useRef<string | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      if (!initialProperty || !id) return;
+      const formIsThisAd =
+        loadedIdRef.current === id && useListingStore.getState().isEdit;
+      if (formIsThisAd) return;
+      populateFromProperty(initialProperty);
+      loadedIdRef.current = id;
+    }, [initialProperty, id, populateFromProperty]),
+  );
 
   useEffect(() => {
     if (loadError) {
@@ -103,6 +116,7 @@ export function useEditListing(id: string | undefined) {
       await propertiesService.updateProperty(id, payload);
 
       isSavedRef.current = true;
+      loadedIdRef.current = null;
       resetForm();
       router.replace({
         pathname: '/activity',
