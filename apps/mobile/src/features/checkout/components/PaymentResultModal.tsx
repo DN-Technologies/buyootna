@@ -48,14 +48,20 @@ export default function PaymentResultModal({ result, onClose, onRetry }: Payment
           <View className="w-full" style={{ gap: 8 }}>
             <Text
               className="text-center font-cairo-bold text-[16px]"
-              style={{ color: success ? '#111111' : '#9C1E28', ...RTL }}
+              style={{
+                color: success ? '#111111' : '#9C1E28',
+                lineHeight: 26,
+                ...RTL,
+              }}
             >
               {success ? 'تم الدفع بنجاح' : 'تعذر إتمام الدفع'}
             </Text>
             <Text
               testID="checkout-result-message"
-              className="text-center font-cairo-medium text-[14px] leading-[21px] tracking-[-0.408px] text-[#111111]"
-              style={RTL}
+              className="text-center font-cairo-medium text-[14px] text-[#111111]"
+              // Cairo needs a 24px line at 14px, and Arabic no letter
+              // spacing: the two lines ran into each other (owner)
+              style={{ lineHeight: 24, ...RTL }}
             >
               {success
                 ? result.message

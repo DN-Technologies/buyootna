@@ -237,6 +237,11 @@ describe('«الدفع»', () => {
     await fireEvent.press(getByTestId('checkout-pay'));
 
     expect(await findByTestId('checkout-result-failed')).toBeTruthy();
+    // Owner: its two lines ran into each other; Cairo needs 24px at 14px,
+    // and Arabic no letter spacing
+    const message = getByTestId('checkout-result-message');
+    expect(message.props.style).toMatchObject({ lineHeight: 24 });
+    expect(message.props.className).not.toMatch(/tracking-|leading-/);
     await fireEvent.press(getByTestId('checkout-retry'));
     await waitFor(() => expect(api.createCharge).toHaveBeenCalledTimes(2));
   });

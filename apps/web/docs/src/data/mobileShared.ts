@@ -4124,6 +4124,27 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/payment-no-signin-prompt",
     },
     {
+      id: "mobile-payment-result-text",
+      title: {
+        en: "Payment result: the message lines no longer run into each other",
+        ar: "نتيجة الدفع: لم تعد أسطر الرسالة تتداخل",
+      },
+      priority: "P2",
+      story: {
+        en: "On «تعذر إتمام الدفع», the two lines of «لم نتمكن من إتمام عملية الدفع…» overlapped: a 21px line and a negative letter spacing that breaks Arabic letters. The message now has a 24px line and no letter spacing, and the title a 26px line; the success message gets the same.",
+        ar: "في «تعذر إتمام الدفع» كان سطرا «لم نتمكن من إتمام عملية الدفع…» يتداخلان: ارتفاع سطر 21 بكسل وتباعد حروف سالب يكسر الحروف العربية. والآن للرسالة ارتفاع سطر 24 بكسل دون تباعد حروف، وللعنوان 26 بكسل، وكذلك رسالة النجاح.",
+      },
+      acceptanceCriteria: {
+        en: ["The failed payment message shows two clear lines, nothing overlapping or cut.", "The success message reads the same way."],
+        ar: ["رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.", "وكذلك رسالة النجاح."],
+      },
+      testScenarios: {
+        en: ["Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message."],
+        ar: ["ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح."],
+      },
+      updatedIn: "fix/payment-failed-text",
+    },
+    {
       id: "mobile-company-service-card-quote",
       title: {
         en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",
