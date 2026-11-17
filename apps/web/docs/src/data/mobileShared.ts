@@ -4145,6 +4145,41 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/payment-failed-text",
     },
     {
+      id: "mobile-ad-placeholder-buyootna",
+      title: {
+        en: "An ad without photos shows the Buyootna image (Figma 5979:198246)",
+        ar: "الإعلان دون صور يعرض صورة بيوتنا (فيجما 5979:198246)",
+      },
+      priority: "P2",
+      story: {
+        en: "Ads with no photos showed a grey «لا توجد صوره» picture. They now show the Buyootna logo on the navy and gold gradient from Figma (5979:198246), wherever an ad's photo would be: home and the market's photo cards, the ad page, the details sheet, نشاطي and archived ads, the ad preview, and property cards in chat.",
+        ar: "كانت الإعلانات دون صور تعرض صورة رمادية «لا توجد صوره». والآن تعرض شعار بيوتنا على التدرج الكحلي والذهبي من فيجما (5979:198246) أينما تظهر صورة الإعلان: بطاقات الرئيسية وصور السوق، وصفحة الإعلان، ونافذة التفاصيل، ونشاطي والإعلانات المؤرشفة، ومعاينة الإعلان، وبطاقات العقار في المحادثة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An ad with no photos shows the Buyootna image, not «لا توجد صوره», everywhere its photo would be.",
+          "The image fills its place with no white edge.",
+          "Ads with photos are unchanged.",
+        ],
+        ar: [
+          "الإعلان دون صور يعرض صورة بيوتنا لا «لا توجد صوره» أينما تظهر صورته.",
+          "تملأ الصورة مكانها دون حافة بيضاء.",
+          "الإعلانات ذات الصور كما هي.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Publish an ad without photos; find it on the home feed, open it, open its details sheet, and check نشاطي.",
+          "Share it in a chat as a property card.",
+        ],
+        ar: [
+          "انشر إعلاناً دون صور؛ ابحث عنه في الرئيسية وافتحه وافتح نافذة تفاصيله وتحقق من نشاطي.",
+          "شاركه في محادثة كبطاقة عقار.",
+        ],
+      },
+      updatedIn: "feat/ad-placeholder-figma",
+    },
+    {
       id: "mobile-company-service-card-quote",
       title: {
         en: "Company profile: tapping a service opens «طلب عرض سعر» with that service chosen",
