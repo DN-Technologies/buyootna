@@ -107,10 +107,13 @@ export function usePropertyActions({
   const handleHostPress = () => {
     const hostId = property?.host?.id;
     if (!hostId) return;
-    if (
-      property?.host?.role === 'COMPANY' ||
-      property?.host?.role === 'OFFICE'
-    ) {
+    // Each account type has its own profile. An office's ad opened the
+    // company profile, which can't load an office: «تعذر تحميل بيانات
+    // الشركة» (QA)
+    const role = property?.host?.role;
+    if (role === 'OFFICE') {
+      router.push(`/office/${hostId}`);
+    } else if (role === 'COMPANY') {
       router.push(`/company/${hostId}`);
     } else {
       router.push(`/profile/${hostId}`);

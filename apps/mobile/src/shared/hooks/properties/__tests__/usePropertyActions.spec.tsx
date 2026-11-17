@@ -227,6 +227,19 @@ describe('usePropertyActions', () => {
       expect(mockRouterPush).toHaveBeenCalledWith('/company/comp-10');
     });
 
+    // QA: an office's ad opened the company profile: «تعذر تحميل بيانات الشركة»
+    it('navigates to the office profile when the host is an office', async () => {
+      const officeProperty = {
+        ...baseProperty,
+        host: { ...baseProperty.host!, id: 'office-7', role: 'OFFICE' as const },
+      };
+      const { press } = await renderActions(officeProperty);
+      await press('btn-host');
+
+      expect(mockRouterPush).toHaveBeenCalledWith('/office/office-7');
+      expect(mockRouterPush).not.toHaveBeenCalledWith('/company/office-7');
+    });
+
     it('navigates to profile screen when host is an individual', async () => {
       const { press } = await renderActions(baseProperty);
       await press('btn-host');
