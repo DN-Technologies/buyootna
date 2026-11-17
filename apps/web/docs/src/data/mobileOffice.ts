@@ -576,5 +576,44 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-ui-batch",
     },
+    {
+      id: "mobile-office-add-service",
+      title: {
+        en: "Office: «إضافة خدمة» adds a service to its profile (Figma 4494:142055)",
+        ar: "المكتب: «إضافة خدمة» تضيف خدمة إلى ملفه (فيجما 4494:142055)",
+      },
+      priority: "P1",
+      story: {
+        en: "In the office's «إضافة جديد» sheet, «اضافة خدمة» did nothing. It now opens «إضافة خدمة» full screen with: «اختر نوع الخدمة», a list under the field (البحث عن عقار للايجار / للشراء / طلبات للبدل); «عنوان الخدمة»; and «وصف الخدمة», up to 100 letters («يجب أن لا يتخطى الوصف 100 حرف»). All three are required, and «اضافة الخدمة» stays grey until they're filled. It opens «معاينة الخدمة» («هذه معاينة لكيف ستظهر خدمتك للمستخدمين», then type, title and description), and its «إضافة الخدمة» adds the service and shows «تمت إضافة الخدمة بنجاح!». «عرض الخدمة» opens the office's profile, and «العودة للرئيسية» the office home. The service shows in the profile's «الخدمات» with its own description, and the home's «خدمات نشطة» counts it. A service the office already has is refused.",
+        ar: "في نافذة «إضافة جديد» للمكتب كان «اضافة خدمة» لا يفعل شيئاً. والآن يفتح «إضافة خدمة» بملء الشاشة: «اختر نوع الخدمة» بقائمة تحت الحقل (البحث عن عقار للايجار / للشراء / طلبات للبدل)، و«عنوان الخدمة»، و«وصف الخدمة» حتى 100 حرف («يجب أن لا يتخطى الوصف 100 حرف»). والثلاثة مطلوبة، ويبقى «اضافة الخدمة» رمادياً حتى تُعبّأ. ويفتح «معاينة الخدمة» («هذه معاينة لكيف ستظهر خدمتك للمستخدمين» ثم النوع والعنوان والوصف)، و«إضافة الخدمة» فيها تضيف الخدمة وتعرض «تمت إضافة الخدمة بنجاح!»؛ «عرض الخدمة» يفتح ملف المكتب و«العودة للرئيسية» رئيسية المكتب. وتظهر الخدمة في «الخدمات» بالملف بوصفها، وتُحسب في «خدمات نشطة» بالرئيسية. والخدمة الموجودة مسبقاً تُرفض.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "«إضافة جديد» › «اضافة خدمة» opens «إضافة خدمة» full screen, with no tab bar.",
+          "The type list has the three types; «اضافة الخدمة» is grey until the type, title and description are filled; the description stops at 100 letters.",
+          "«اضافة الخدمة» opens «معاينة الخدمة» with what was entered; «إضافة الخدمة» adds it and shows the success sheet.",
+          "«عرض الخدمة» opens the office profile, with the service and its description under «الخدمات»; «العودة للرئيسية» goes to the office home, where «خدمات نشطة» went up by one.",
+          "Adding a service with the same title again shows «هذه الخدمة مضافة مسبقاً».",
+        ],
+        ar: [
+          "«إضافة جديد» › «اضافة خدمة» يفتح «إضافة خدمة» بملء الشاشة دون شريط التبويبات.",
+          "قائمة النوع فيها الأنواع الثلاثة؛ و«اضافة الخدمة» رمادي حتى تعبئة النوع والعنوان والوصف؛ والوصف يتوقف عند 100 حرف.",
+          "«اضافة الخدمة» يفتح «معاينة الخدمة» بما أُدخل؛ و«إضافة الخدمة» تضيفها وتعرض نافذة النجاح.",
+          "«عرض الخدمة» يفتح ملف المكتب والخدمة بوصفها تحت «الخدمات»؛ و«العودة للرئيسية» تذهب لرئيسية المكتب وقد زادت «خدمات نشطة» واحدة.",
+          "إضافة خدمة بالعنوان نفسه مجدداً تعرض «هذه الخدمة مضافة مسبقاً».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an approved office: + › اضافة خدمة; pick «البحث عن طلبات للبدل», a title and a description; اضافة الخدمة; check the preview; إضافة الخدمة; عرض الخدمة.",
+          "Repeat with the same title: refused. Then العودة للرئيسية and check «خدمات نشطة».",
+        ],
+        ar: [
+          "كمكتب معتمد: + › اضافة خدمة؛ اختر «البحث عن طلبات للبدل» وعنواناً ووصفاً؛ اضافة الخدمة؛ تحقق من المعاينة؛ إضافة الخدمة؛ عرض الخدمة.",
+          "كرّر بالعنوان نفسه: يُرفض. ثم العودة للرئيسية وتحقق من «خدمات نشطة».",
+        ],
+      },
+      updatedIn: "feat/office-add-service",
+    },
   ],
 };

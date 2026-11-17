@@ -65,6 +65,8 @@ export default function OfficeLayout() {
       <OfficeAddActionSheet
         ref={plusSheetRef}
         onAddListing={() => void newAd.start()}
+        // «إضافة خدمة» (Figma 4494:142055), full screen
+        onAddService={() => router.push('/(office)/(listing)/office-add-service')}
       />
 
       <QuotaExhaustedSheet

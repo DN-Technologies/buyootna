@@ -355,10 +355,23 @@ export class UsersDirectoryService {
       this.identityStats.getResponseTime(identity.id),
     ]);
 
+    // «إضافة خدمة» rows carry the office's own description
+    const serviceRows = await this.prisma.companyService.findMany({
+      where: { identityId: identity.id, isHidden: false },
+      select: { title: true, description: true },
+    });
+    const described = new Map(
+      serviceRows
+        .filter((row) => row.title && row.description)
+        .map((row) => [row.title!, row.description!]),
+    );
     const formattedServices = formatServiceList(
       officeData.services,
       officeData.name,
-    );
+    ).map((service) => ({
+      ...service,
+      description: described.get(service.title) ?? service.description,
+    }));
 
     return {
       id: identity.id,

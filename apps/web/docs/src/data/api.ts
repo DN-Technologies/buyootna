@@ -2227,5 +2227,34 @@ export const api: DocSection = {
       },
       updatedIn: "fix/claimed-public-request",
     },
+    {
+      id: "api-office-services",
+      title: {
+        en: "Offices add services: POST /offices/me/services",
+        ar: "المكاتب تضيف خدمات: POST /offices/me/services",
+      },
+      priority: "P1",
+      story: {
+        en: "POST /offices/me/services (an approved office) takes a type (one of البحث عن عقار للايجار / للشراء / طلبات للبدل), a title (1–60) and a description (1–100). It stores a row in the services table under the specialty «عقاري», and appends the title to the office's services text, so search, cards, the profile and the dashboard read it. A second service with the same title is refused («هذه الخدمة مضافة مسبقاً»). GET /offices/me/services lists them, newest first. GET /users/office/:id shows each service's own description.",
+        ar: "POST /offices/me/services (مكتب معتمد) يأخذ نوعاً (أحد: البحث عن عقار للايجار / للشراء / طلبات للبدل) وعنواناً (1–60) ووصفاً (1–100)، ويخزن صفاً في جدول الخدمات بتخصص «عقاري»، ويضيف العنوان إلى نص خدمات المكتب فيقرؤه البحث والبطاقات والملف ولوحة الرئيسية. والخدمة الثانية بالعنوان نفسه تُرفض («هذه الخدمة مضافة مسبقاً»). وGET /offices/me/services يعرضها الأحدث أولاً، وGET /users/office/:id يعرض وصف كل خدمة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An approved office adds a service; a company, an individual or a pending office are refused (403).",
+          "An unknown type, an empty title or a description over 100 letters is refused (400).",
+          "The office profile and the dashboard's activeServices include it.",
+        ],
+        ar: [
+          "المكتب المعتمد يضيف خدمة؛ والشركة والفرد والمكتب قيد المراجعة يُرفضون (403).",
+          "النوع غير المعروف أو العنوان الفارغ أو الوصف فوق 100 حرف يُرفض (400).",
+          "ملف المكتب وactiveServices في لوحته يتضمنانها.",
+        ],
+      },
+      testScenarios: {
+        en: ["As an office token: POST /offices/me/services, then GET /users/office/:id and GET /offices/me/dashboard."],
+        ar: ["برمز مكتب: POST /offices/me/services ثم GET /users/office/:id وGET /offices/me/dashboard."],
+      },
+      updatedIn: "feat/office-add-service",
+    },
   ],
 };
