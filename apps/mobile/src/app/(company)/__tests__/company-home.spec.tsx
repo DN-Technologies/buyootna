@@ -242,6 +242,21 @@ describe('CompanyHomeScreen', () => {
     expect(queryByTestId('home-request-card-g-no')).toBeNull();
   });
 
+  // Owner: a request card shows only the area, not «المحافظة - المنطقة»
+  it('a request card shows only its area', async () => {
+    const { getByText, queryByText } = await setup({
+      publicRequests: [
+        request({
+          id: 'g-area',
+          scope: 'public',
+          location: 'الفروانية - جنوب عبدالله المبارك',
+        }),
+      ],
+    });
+    expect(getByText('جنوب عبدالله المبارك')).toBeTruthy();
+    expect(queryByText('الفروانية - جنوب عبدالله المبارك')).toBeNull();
+  });
+
   it('hides "طلبات خاصة بالشركة" and shows 0 when nobody has written to the company', async () => {
     const { getByTestId, getByText, queryByText } = await setup({
       privateRequests: [],

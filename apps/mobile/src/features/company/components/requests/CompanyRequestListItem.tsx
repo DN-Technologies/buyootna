@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { TrashIcon } from '@/assets/icons/company-add';
+import { areaOfLocation } from '@/shared/utils/location';
 
 import { ClientChatIcon } from './details/icons';
 import {
@@ -123,7 +124,7 @@ export default function CompanyRequestListItem({
               className="font-cairo-medium text-[12px] text-[#6B6A6A]"
               style={{ writingDirection: 'rtl' }}
             >
-              {request.location}
+              {areaOfLocation(request.location)}
             </Text>
           </View>
 

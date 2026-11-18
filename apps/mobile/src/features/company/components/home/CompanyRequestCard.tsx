@@ -5,6 +5,7 @@ import {
   CardPinIcon,
   CardWalletIcon,
 } from '@/assets/icons/company-home';
+import { areaOfLocation } from '@/shared/utils/location';
 
 import type {
   CompanyRequestItem,
@@ -130,7 +131,7 @@ export default function CompanyRequestCard({
                 style={{ writingDirection: 'rtl' }}
                 numberOfLines={1}
               >
-                {request.location}
+                {areaOfLocation(request.location)}
               </Text>
             </View>
             <View className="flex-1 flex-row items-center gap-[5px] py-[2px]">
