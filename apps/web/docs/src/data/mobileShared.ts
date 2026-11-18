@@ -3887,6 +3887,47 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/no-placeholder-images",
     },
     {
+      id: "mobile-quote-catalogue-types",
+      title: {
+        en: "«تقديم طلب سعر» to a company: «نوع الطلب» lists every type of the specialty (the classification file)",
+        ar: "«تقديم طلب سعر» لشركة: «نوع الطلب» يعرض كل أنواع التخصص (ملف التصنيف)",
+      },
+      priority: "P1",
+      story: {
+        en: "QA: with «مجال التخصص» التشطيب, «نوع الطلب» offered a single option — the company's own service «تنظيف المنازل» — while the classification file (Buyootna_RFQ_2Level_Classification) lists ten finishing types. A company that had services offered only those. Now a request to a company (from شركات or its profile) always lists the specialty's types from the catalogue, then the company's own differently named services, then «اخرى». «مجال التخصص» offers the company's registered specialty and the specialties of its services (locked when there's just one; the whole catalogue when it has none). A tapped service card starts on that type under its specialty. Offices keep their own services.",
+        ar: "QA: مع «مجال التخصص» التشطيب كان «نوع الطلب» يعرض خياراً واحداً — خدمة الشركة «تنظيف المنازل» — بينما يذكر ملف التصنيف (Buyootna_RFQ_2Level_Classification) عشرة أنواع للتشطيب. فالشركة التي لديها خدمات كانت تعرض خدماتها فقط. الآن يعرض الطلب للشركة (من شركات أو من ملفها) دائماً أنواع التخصص من الكتالوج، ثم خدمات الشركة بأسماء أخرى، ثم «اخرى». ويعرض «مجال التخصص» تخصص الشركة المسجل وتخصصات خدماتها (ثابت إن كان واحداً؛ والكتالوج كله إن لم يكن لها شيء). وبطاقة الخدمة المضغوطة تبدأ على نوعها تحت تخصصه. وتبقى المكاتب على خدماتها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company under التشطيب: «نوع الطلب» shows the ten finishing types from the file, its own differently named services, then «اخرى».",
+          "A company whose services span two specialties: «مجال التخصص» offers both, and each shows its own types.",
+          "The request is sent with the chosen type as its title and the specialty as its category.",
+          "A service card on the company's profile opens the sheet on that type.",
+          "An office's «تقديم طلب سعر» still lists its own services.",
+        ],
+        ar: [
+          "شركة تحت التشطيب: «نوع الطلب» يعرض أنواع التشطيب العشرة من الملف، ثم خدماتها بأسماء أخرى، ثم «اخرى».",
+          "شركة خدماتها في تخصصين: «مجال التخصص» يعرضهما، ولكل منهما أنواعه.",
+          "يُرسل الطلب بالنوع المختار عنواناً والتخصص تصنيفاً.",
+          "بطاقة خدمة في ملف الشركة تفتح النافذة على نوعها.",
+          "«تقديم طلب سعر» للمكتب ما زال يعرض خدماته.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "شركات › «كلين اب» › «تقديم طلب سعر»: «نوع الطلب» lists تشطيب شقة … تشطيب جزئي — حمام فقط, then تنظيف المنازل and اخرى; send one.",
+          "Open the same from the company's profile and from one of its service cards.",
+          "Automated: useQuoteRequestForm.spec (a company with services: the catalogue's types).",
+        ],
+        ar: [
+          "شركات › «كلين اب» › «تقديم طلب سعر»: «نوع الطلب» يعرض تشطيب شقة … تشطيب جزئي — حمام فقط، ثم تنظيف المنازل واخرى؛ أرسل واحداً.",
+          "افتح الشيء نفسه من ملف الشركة ومن إحدى بطاقات خدماتها.",
+          "آلياً: useQuoteRequestForm.spec (شركة لديها خدمات: أنواع الكتالوج).",
+        ],
+      },
+      updatedIn: "fix/quote-request-catalogue-types",
+    },
+    {
       id: "mobile-direct-quote-services",
       title: {
         en: "تقديم طلب سعر to a company: its own services, sent to it; dropdowns open over the form",

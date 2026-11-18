@@ -55,9 +55,28 @@ export function useQuoteRequestForm({
   onSent,
 }: Options) {
   const fixedSpecialty = companySpecialty?.trim() || '';
+  // A company asks from the catalogue: the file's types of a specialty,
+  // never just its own few services (QA: «التشطيب» offered one type, the
+  // company's «تنظيف المنازل»). An office keeps its own services.
+  const usesCatalog = catalogFallback;
+  // Its specialties: the registered one and those of its services
+  const companySpecialties = [
+    ...new Set(
+      [fixedSpecialty, ...services.map((svc) => specialtyOfType(svc.title))]
+        .filter((s): s is string => !!s),
+    ),
+  ];
+  const specialtyOptions = companySpecialties.length
+    ? companySpecialties.map((s) => ({ id: s, label: s }))
+    : SPECIALTY_OPTIONS;
+  // Its own services named outside the catalogue (an «اخرى» title)
+  const ownTypes = services
+    .filter((svc) => !specialtyOfType(svc.title))
+    .map((svc) => svc.title);
   const [serviceId, setServiceId] = useState('');
   const [pickedSpecialty, setSpecialtyIdState] = useState('');
-  const specialtyId = fixedSpecialty || pickedSpecialty;
+  const specialtyId =
+    pickedSpecialty || fixedSpecialty || (companySpecialties[0] ?? '');
   const [priceFrom, setPriceFrom] = useState('');
   const [priceTo, setPriceTo] = useState('');
   // Where: the governorate and an area of it (no map pin)
@@ -68,25 +87,40 @@ export function useQuoteRequestForm({
   // Blocks a quick second tap before isSubmitting has re-rendered
   const submittingRef = useRef(false);
 
-  const usesCatalog = catalogFallback && services.length === 0;
-  // The company's own request types; from the catalogue when it has none;
-  // an office with none can still ask, as «اخرى»
+  // A company: the specialty's types from the catalogue, its own
+  // differently named services before «اخرى»; an office: its own services,
+  // or «اخرى» when it has none
+  const catalogTypes = (specialty: string) => {
+    const types = requestTypeOptions(specialty);
+    const extra = ownTypes
+      .filter((t) => !types.some((o) => o.id === t))
+      .map((t) => ({ id: t, label: t }));
+    return types.length ? [...types.slice(0, -1), ...extra, types[types.length - 1]] : extra;
+  };
   const serviceOptions = usesCatalog
-    ? requestTypeOptions(specialtyId)
+    ? catalogTypes(specialtyId)
     : services.length
       ? services.map((svc) => ({ id: svc.id, label: svc.title }))
       : [{ id: OTHER_TYPE, label: OTHER_TYPE }];
 
-  // Opened from a service card: that service is the request type
+  // Opened from a service card: that service is the request type (for a
+  // company, under its specialty in the catalogue)
   useEffect(() => {
-    if (preselect && services.some((svc) => svc.id === preselect.serviceId)) {
-      setServiceId(preselect.serviceId);
+    const svc = preselect && services.find((s) => s.id === preselect.serviceId);
+    if (!svc) return;
+    if (!catalogFallback) {
+      setServiceId(svc.id);
+      return;
     }
-  }, [preselect, services]);
+    setSpecialtyIdState(specialtyOfType(svc.title) ?? '');
+    setServiceId(svc.title);
+  }, [preselect, services, catalogFallback]);
 
-  // Another specialty has another list of request types
+  // Another specialty has another list of request types; a company picks
+  // only among its own specialties
   const setSpecialtyId = (id: string) => {
-    if (fixedSpecialty) return;
+    if (!usesCatalog) return;
+    if (companySpecialties.length && !companySpecialties.includes(id)) return;
     setSpecialtyIdState(id);
     setServiceId('');
   };
@@ -152,8 +186,9 @@ export function useQuoteRequestForm({
     const type = usesCatalog
       ? serviceId
       : services.find((svc) => svc.id === serviceId)?.title || serviceId;
-    const specialty =
-      fixedSpecialty || (usesCatalog ? specialtyId : specialtyOfType(type));
+    const specialty = usesCatalog
+      ? specialtyId
+      : fixedSpecialty || specialtyOfType(type);
     const title = type || specialty || '';
     const category = specialty || title;
 
@@ -191,9 +226,9 @@ export function useQuoteRequestForm({
   return {
     usesCatalog,
     fixedSpecialty,
-    specialtyOptions: fixedSpecialty
-      ? [{ id: fixedSpecialty, label: fixedSpecialty }]
-      : SPECIALTY_OPTIONS,
+    // One specialty to show: fixed, not picked
+    specialtyLocked: companySpecialties.length === 1,
+    specialtyOptions,
     specialtyId,
     setSpecialtyId,
     serviceOptions,
