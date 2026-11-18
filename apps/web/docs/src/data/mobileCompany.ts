@@ -1500,5 +1500,34 @@ export const mobileCompany: DocSection = {
       },
       updatedIn: "fix/request-photos-viewer",
     },
+    {
+      id: "mobile-company-home-send-offer",
+      title: {
+        en: "Company home: «ارسال عرض» / «الرد» open the offer sheet, not a chat",
+        ar: "رئيسية الشركة: «ارسال عرض» / «الرد» يفتحان نافذة العرض لا المحادثة",
+      },
+      priority: "P1",
+      story: {
+        en: "On the company home, «ارسال عرض» on a «طلبات عامة» card and «الرد» on a «طلبات خاصة بالشركة» card opened a chat with the client. They now open the same reply sheet as «الطلبات» (the message, what's excluded, and notes), and sending it marks the request answered on the home too.",
+        ar: "في رئيسية الشركة كان «ارسال عرض» في بطاقة «طلبات عامة» و«الرد» في بطاقة «طلبات خاصة بالشركة» يفتحان محادثة مع العميل. والآن يفتحان نافذة الرد نفسها في «الطلبات» (الرسالة وما لا يشمله العرض والملاحظات)، وإرسالها يعلّم الطلب مردوداً عليه في الرئيسية أيضاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "«ارسال عرض» on a public request opens the reply sheet, not a chat.",
+          "«الرد» on a private request does the same.",
+          "After sending, the card shows it was answered, and the client gets the offer.",
+        ],
+        ar: [
+          "«ارسال عرض» في طلب عام يفتح نافذة الرد لا المحادثة.",
+          "و«الرد» في طلب خاص كذلك.",
+          "بعد الإرسال تظهر البطاقة مردوداً عليها ويصل العرض للعميل.",
+        ],
+      },
+      testScenarios: {
+        en: ["As a company, on the home: «ارسال عرض» on a public request, write a message, send; then «الرد» on a private one."],
+        ar: ["كشركة في الرئيسية: «ارسال عرض» في طلب عام، اكتب رسالة وأرسل؛ ثم «الرد» في طلب خاص."],
+      },
+      updatedIn: "fix/home-send-offer-sheet",
+    },
   ],
 };
