@@ -1467,5 +1467,38 @@ export const mobileCompany: DocSection = {
       },
       updatedIn: "fix/verification-specialty-locked",
     },
+    {
+      id: "mobile-company-request-photos",
+      title: {
+        en: "Request details: the client's photos open full screen",
+        ar: "تفاصيل الطلب: صور العميل تُفتح بملء الشاشة",
+      },
+      priority: "P1",
+      story: {
+        en: "On a request's «تفاصيل الطلب», tapping a photo under «الصور المرفقة» showed a placeholder alert («معاينة الصورة / عرض الصورة رقم … بالحجم الكامل»). It now opens the photo full screen, swipe and zoom, over all of the request's photos, with an «n / total» counter. A request without photos no longer shows three stock pictures: the section is hidden. And with exactly three photos, the third is no longer covered by «+1»; «+N» shows only when there are more than three.",
+        ar: "في «تفاصيل الطلب» كان الضغط على صورة تحت «الصور المرفقة» يعرض تنبيهاً مؤقتاً («معاينة الصورة / عرض الصورة رقم … بالحجم الكامل»). والآن تُفتح الصورة بملء الشاشة مع التنقل والتكبير بين كل صور الطلب وعدّاد «n / الإجمالي». والطلب دون صور لم يعد يعرض ثلاث صور جاهزة: يُخفى القسم. ومع ثلاث صور بالضبط لم تعد الثالثة مغطاة بـ«+1»؛ ولا يظهر «+N» إلا مع أكثر من ثلاث صور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping any photo opens it full screen at that photo; swiping goes through the request's photos.",
+          "A request without photos has no «الصور المرفقة» section.",
+          "Three photos show all three; more than three show «+N» on the third, and tapping it opens the viewer.",
+        ],
+        ar: [
+          "الضغط على أي صورة يفتحها بملء الشاشة عندها، والسحب ينتقل بين صور الطلب.",
+          "الطلب دون صور ليس فيه قسم «الصور المرفقة».",
+          "ثلاث صور تظهر كلها؛ وأكثر من ثلاث تُظهر «+N» على الثالثة، والضغط عليها يفتح العارض.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a client, send a request with 5 photos and one with none; as the company, open each and tap the photos.",
+        ],
+        ar: [
+          "كعميل أرسل طلباً بخمس صور وآخر دون صور؛ وكشركة افتح كلاً منهما واضغط الصور.",
+        ],
+      },
+      updatedIn: "fix/request-photos-viewer",
+    },
   ],
 };

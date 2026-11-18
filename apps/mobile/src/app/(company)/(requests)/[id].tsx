@@ -4,7 +4,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -31,6 +30,7 @@ import { handleSubscriptionRequired } from '@/features/company/utils/subscriptio
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
+import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
 import { useChatReport } from '@/shared/hooks/chat/useChatReport';
 import { showAlert } from '@/shared/utils/alert';
@@ -123,8 +123,11 @@ export default function CompanyRequestDetailsScreen() {
     openChat(request);
   };
 
+  // A photo opens full screen, swipe and zoom, over all of the request's
+  // photos (QA: it showed a placeholder «معاينة الصورة» alert)
+  const { open: openViewer, viewer } = useImageViewer();
   const handlePhotoPress = (index: number) => {
-    Alert.alert('معاينة الصورة', `عرض الصورة رقم ${index + 1} بالحجم الكامل`);
+    openViewer(request?.images ?? [], index);
   };
 
   // Never a blank page: opened from a notification it showed only white
@@ -254,6 +257,9 @@ export default function CompanyRequestDetailsScreen() {
           onEndPress={() => endSheetRef.current?.present()}
         />
       )}
+
+      {/* The request's photos, full screen */}
+      {viewer}
 
       <RequestOptionsMenu
         visible={menuOpen}
