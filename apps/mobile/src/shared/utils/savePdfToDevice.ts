@@ -1,19 +1,24 @@
-import { Directory, File } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import { Platform } from 'react-native';
 
 import { showAlert } from '@/shared/utils/alert';
 
 /**
- * Invoice "download": the PDF is written into a folder the user picks (the
- * Files app on iOS, e.g. Downloads on Android), not handed to the share
- * sheet (QA: تحميل opened Share, or said «سيتم تحميل الفاتورة قريباً»).
- * The folder is asked for once per app session: iOS only grants access
- * until the app restarts. Saving silently into Files › On My iPhone needs
- * two Info.plist keys, i.e. a new native build.
+ * Invoice "download".
+ * - Android: the PDF is written into a folder the user picks (e.g.
+ *   Downloads), asked for once per app session.
+ * - iPhone: iOS's own sheet with the PDF, named «فاتورة-INV-12.pdf», where
+ *   «حفظ في الملفات» saves it. Writing into a folder picked in Files opened
+ *   the picker but saved nothing (owner): iOS grants the folder, and the
+ *   write is checked on the new file. A real «حفظ» dialog in Files (no
+ *   share sheet) needs a native module, i.e. the next app build.
  */
 let sessionDirectory: Directory | null = null;
 
-export type SaveResult = 'saved' | 'cancelled';
+// 'shared': iOS's sheet was shown; the user saves from it (no "saved" alert)
+export type SaveResult = 'saved' | 'cancelled' | 'shared';
 
 // «فاتورة-INV-12.pdf», or «فاتورة-INV-12 (2).pdf» if that name is taken
 function availableName(directory: Directory, fileName: string): string {
@@ -48,6 +53,8 @@ export async function savePdfToDevice(
   const { uri } = await Print.printToFileAsync({ html });
   const bytes = await new File(uri).bytes();
 
+  if (Platform.OS === 'ios') return shareOnIos(fileName, bytes);
+
   if (sessionDirectory) {
     try {
       writeInto(sessionDirectory, fileName, bytes);
@@ -67,6 +74,23 @@ export async function savePdfToDevice(
   writeInto(directory, fileName, bytes);
   sessionDirectory = directory;
   return 'saved';
+}
+
+// The PDF under its own name (print gives it a random one), then the sheet
+async function shareOnIos(
+  fileName: string,
+  bytes: Uint8Array,
+): Promise<SaveResult> {
+  const named = new File(Paths.cache, fileName);
+  if (named.exists) named.delete();
+  named.create();
+  named.write(bytes);
+  await Sharing.shareAsync(named.uri, {
+    mimeType: 'application/pdf',
+    UTI: 'com.adobe.pdf',
+    dialogTitle: fileName,
+  });
+  return 'shared';
 }
 
 /** Tells the user where it went (QA expected a "download complete" message). */
