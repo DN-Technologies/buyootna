@@ -250,6 +250,84 @@ describe('useQuoteRequestForm (company profile sheet)', () => {
     );
   });
 
+  // QA: «التشطيب» offered one type (the company's «تنظيف المنازل»); the
+  // file lists ten
+  describe('a company with services: the catalogue\'s types', () => {
+    const FINISHING = [
+      'تشطيب شقة',
+      'تشطيب فيلا أو قسيمة',
+      'تشطيب عمارة استثمارية',
+      'تشطيب محل أو مكتب تجاري',
+      'تشطيب تسليم مفتاح',
+      'تجديد غرفة',
+      'تشطيب جزئي — صبغ فقط',
+      'تشطيب جزئي — أرضيات فقط',
+      'تشطيب جزئي — مطبخ فقط',
+      'تشطيب جزئي — حمام فقط',
+    ];
+    beforeEach(() => {
+      mockCatalogFallback = true;
+      mockSpecialty = 'التشطيب';
+      mockServices = [{ id: 'svc-1', title: 'تنظيف المنازل' }];
+    });
+
+    it("التشطيب lists all its types, the company's own service, then «اخرى»", async () => {
+      await render(<Harness />);
+      expect(hookRef.current.specialtyId).toBe('التشطيب');
+      expect(hookRef.current.specialtyLocked).toBe(true);
+      expect(hookRef.current.serviceOptions.map((o) => o.label)).toEqual([
+        ...FINISHING,
+        'تنظيف المنازل',
+        'اخرى',
+      ]);
+    });
+
+    it('sends the chosen type under the specialty', async () => {
+      (companyRequestsService.create as jest.Mock).mockResolvedValue({});
+      await render(<Harness />);
+      await act(async () => {
+        hookRef.current.setServiceId('تشطيب تسليم مفتاح');
+        hookRef.current.govArea.setGovernorateId('hawally');
+        hookRef.current.govArea.setAreaId('hawally_2');
+        hookRef.current.setDescription('تفاصيل');
+      });
+      await act(async () => {
+        await hookRef.current.submit();
+      });
+      expect(companyRequestsService.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'تشطيب تسليم مفتاح',
+          category: 'التشطيب',
+          targetIdentityId: 'company-1',
+        }),
+      );
+    });
+
+    it("offers each of its specialties, and only those", async () => {
+      mockServices = [{ id: 'svc-1', title: 'تصميم الواجهات' }];
+      await render(<Harness />);
+      expect(hookRef.current.specialtyLocked).toBe(false);
+      expect(hookRef.current.specialtyOptions.map((o) => o.id)).toEqual([
+        'التشطيب',
+        'مكتب هندسي',
+      ]);
+      await act(async () => hookRef.current.setSpecialtyId('مكتب هندسي'));
+      expect(hookRef.current.serviceOptions.map((o) => o.label)).toContain(
+        'تصميم الواجهات',
+      );
+      await act(async () => hookRef.current.setSpecialtyId('التنظيف'));
+      expect(hookRef.current.specialtyId).toBe('مكتب هندسي');
+    });
+
+    it('a service card starts on that type, under its specialty', async () => {
+      mockServices = [{ id: 'svc-1', title: 'تصميم الواجهات' }];
+      mockPreselect = { serviceId: 'svc-1', at: 1 };
+      await render(<Harness />);
+      expect(hookRef.current.specialtyId).toBe('مكتب هندسي');
+      expect(hookRef.current.serviceId).toBe('تصميم الواجهات');
+    });
+  });
+
   // Owner: a service tapped on the profile is the request type
   describe('opened from a service card', () => {
     beforeEach(() => {

@@ -167,31 +167,19 @@ const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
             logoUrl={companyLogoUrl}
           />
 
-          {form.fixedSpecialty ? (
-            // The company's own «التخصص»: shown, not picked
+          {form.usesCatalog && !servicesLoading && (
+            // A company: its specialty (or one of its specialties; the whole
+            // catalogue when it has none yet), then that specialty's types
             <InlineDropdown
               title="مجال التخصص"
-              placeholder={form.fixedSpecialty}
+              required={!form.specialtyLocked}
+              placeholder="اختر مجال التخصص"
               options={form.specialtyOptions}
-              value={form.fixedSpecialty}
+              value={form.specialtyId}
               onChange={form.setSpecialtyId}
-              disabled
+              disabled={form.specialtyLocked}
               testID="quote-specialty"
             />
-          ) : (
-            form.usesCatalog &&
-            !servicesLoading && (
-              // No services nor specialty yet: the catalogue, as طلب عرض سعر
-              <InlineDropdown
-                title="مجال التخصص"
-                required
-                placeholder="اختر مجال التخصص"
-                options={form.specialtyOptions}
-                value={form.specialtyId}
-                onChange={form.setSpecialtyId}
-                testID="quote-specialty"
-              />
-            )
           )}
 
           <InlineDropdown
