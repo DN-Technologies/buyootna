@@ -475,21 +475,31 @@ export const useListingStore = create<ListingStore>((set, get) => ({
 
     // --- Type-specific fields ---
 
+    // An edit only changes what it sends: «سعر غير معلن» (or «مدخول
+    // العقار» off) has to clear what the ad was published with (QA: the ad
+    // kept its old price)
+    const priceOf = (value: string) =>
+      state.showPrice && value
+        ? parseFloat(value)
+        : state.isEdit
+          ? null
+          : undefined;
+
     // SALE
     if (apiType === 'SALE') {
-      if (state.showPrice && state.price) {
-        payload.price = parseFloat(state.price);
-      }
+      const price = priceOf(state.price);
+      if (price !== undefined) payload.price = price;
       if (state.showIncome && state.propertyIncome) {
         payload.propertyIncome = parseFloat(state.propertyIncome);
+      } else if (state.isEdit) {
+        payload.propertyIncome = null;
       }
     }
 
     // RENT
     if (apiType === 'RENT') {
-      if (state.showPrice && state.monthlyRent) {
-        payload.price = parseFloat(state.monthlyRent);
-      }
+      const rent = priceOf(state.monthlyRent);
+      if (rent !== undefined) payload.price = rent;
       if (state.additionalExpenses) {
         payload.additionalExpenses = state.additionalExpenses;
       }
@@ -510,9 +520,8 @@ export const useListingStore = create<ListingStore>((set, get) => ({
         payload.allocationStatus = state.allocationState;
       }
       // Price is optional for exchange
-      if (state.showPrice && state.price) {
-        payload.price = parseFloat(state.price);
-      }
+      const price = priceOf(state.price);
+      if (price !== undefined) payload.price = price;
     }
 
     return payload;

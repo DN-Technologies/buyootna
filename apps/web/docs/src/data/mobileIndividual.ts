@@ -2598,6 +2598,43 @@ export const mobileIndividual: DocSection = {
       updatedIn: "fix/edited-ad-fresh-everywhere",
     },
     {
+      id: "mobile-edit-unannounced-price",
+      title: {
+        en: "Editing an ad: «سعر غير معلن» and «مدخول العقار» off are saved",
+        ar: "تعديل الإعلان: «سعر غير معلن» وإيقاف «مدخول العقار» يُحفظان",
+      },
+      priority: "P1",
+      story: {
+        en: "Turning on «سعر غير معلن» while editing a published ad was ignored: the edit didn't send a price at all, so the server kept the old one, and the ad still showed it. Turning «مدخول العقار» off was ignored the same way. Now an edit clears them, and the ad shows «السعر غير معلن». A new ad is unchanged. A company's or office's sale or rent ad still needs a price (the Ministry of Commerce rule), so for them the edit is refused with that message.",
+        ar: "كان تفعيل «سعر غير معلن» أثناء تعديل إعلان منشور يُتجاهل: التعديل لا يرسل السعر إطلاقاً فيُبقي الخادم السعر القديم ويستمر الإعلان في عرضه، وكذلك إيقاف «مدخول العقار». والآن يمسحهما التعديل ويعرض الإعلان «السعر غير معلن». والإعلان الجديد كما هو. أما إعلان البيع أو الإيجار لشركة أو مكتب فما زال يتطلب سعراً (قرار وزارة التجارة)، فيُرفض التعديل برسالة القاعدة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An individual's ad edited to «سعر غير معلن» shows «السعر غير معلن» on its page and cards after saving.",
+          "Turning «مدخول العقار» off on an edit removes it from the ad.",
+          "A shown price edited to another number shows the new number.",
+          "A company's or office's sale or rent ad can't be edited to no price: the price rule message.",
+        ],
+        ar: [
+          "إعلان الفرد المعدّل إلى «سعر غير معلن» يعرض «السعر غير معلن» في صفحته وبطاقاته بعد الحفظ.",
+          "إيقاف «مدخول العقار» في التعديل يزيله من الإعلان.",
+          "تعديل السعر الظاهر إلى رقم آخر يعرض الرقم الجديد.",
+          "إعلان البيع أو الإيجار لشركة أو مكتب لا يُعدّل إلى دون سعر: رسالة قاعدة السعر.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an individual: نشاطي › an active ad with a price › تعديل › turn on «سعر غير معلن» › حفظ; open the ad.",
+          "Same with «مدخول العقار» on a sale ad.",
+        ],
+        ar: [
+          "كفرد: نشاطي › إعلان نشط بسعر › تعديل › فعّل «سعر غير معلن» › حفظ؛ افتح الإعلان.",
+          "وكذلك «مدخول العقار» في إعلان بيع.",
+        ],
+      },
+      updatedIn: "fix/edit-unannounced-price",
+    },
+    {
       id: "mobile-ad-publisher-opens-its-profile",
       title: {
         en: "An ad's publisher opens its own profile: an office's ad opens the office",
