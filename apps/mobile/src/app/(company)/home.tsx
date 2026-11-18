@@ -69,6 +69,12 @@ export default function CompanyHomeScreen() {
   const acceptedRequestsCount = [...privateRequests, ...publicRequests].filter(
     (request) => request.status === 'accepted',
   ).length;
+  // «طلبات عامة» on the home: only the open ones, to send an offer to. One
+  // this company already accepted (or rejected) showed «ارسال عرض» there,
+  // and was taken for another company's (QA); it stays under «الطلبات»
+  const openPublicRequests = publicRequests.filter(
+    (request) => request.status === 'pending' || request.status === 'responded',
+  );
 
   const refresh = useCallback(() => {
     refreshProfile();
@@ -150,7 +156,7 @@ export default function CompanyHomeScreen() {
                 <HomeRequestsSection
                   title="طلبات عامة"
                   variant="public"
-                  requests={publicRequests}
+                  requests={openPublicRequests}
                 />
               </View>
             </ContentContainer>
