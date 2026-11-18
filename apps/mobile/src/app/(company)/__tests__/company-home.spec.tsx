@@ -224,6 +224,24 @@ describe('CompanyHomeScreen', () => {
     expect(mockReply).not.toHaveBeenCalled();
   });
 
+  // QA: an accepted request showed in «طلبات عامة» with «ارسال عرض», and
+  // was taken for another company's
+  it('«طلبات عامة» lists only the open public requests', async () => {
+    const { getByTestId, queryByTestId } = await setup({
+      publicRequests: [
+        request({ id: 'g-open', scope: 'public', status: 'pending' }),
+        request({ id: 'g-answered', scope: 'public', status: 'responded' }),
+        request({ id: 'g-mine', scope: 'public', status: 'accepted' }),
+        request({ id: 'g-no', scope: 'public', status: 'rejected' }),
+      ],
+    });
+
+    expect(getByTestId('home-request-card-g-open')).toBeTruthy();
+    expect(getByTestId('home-request-card-g-answered')).toBeTruthy();
+    expect(queryByTestId('home-request-card-g-mine')).toBeNull();
+    expect(queryByTestId('home-request-card-g-no')).toBeNull();
+  });
+
   it('hides "طلبات خاصة بالشركة" and shows 0 when nobody has written to the company', async () => {
     const { getByTestId, getByText, queryByText } = await setup({
       privateRequests: [],

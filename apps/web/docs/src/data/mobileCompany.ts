@@ -1529,5 +1529,34 @@ export const mobileCompany: DocSection = {
       },
       updatedIn: "fix/home-send-offer-sheet",
     },
+    {
+      id: "mobile-company-home-open-public-requests",
+      title: {
+        en: "Company home: «طلبات عامة» shows only open requests",
+        ar: "رئيسية الشركة: «طلبات عامة» تعرض الطلبات المفتوحة فقط",
+      },
+      priority: "P2",
+      story: {
+        en: "The home's «طلبات عامة» listed every public request on the company's list, including one it had already accepted (or rejected). That card showed «مناسبة لك» and «ارسال عرض» as if it were still open, and was taken for another company's request. Now the home shows only open ones: waiting for an offer, or answered («تم الرد»). An accepted request stays under «الطلبات» with its status and «اصدار فاتورة» / «انهاء الطلب». The «مقبولة» count at the top still counts accepted ones.",
+        ar: "كانت «طلبات عامة» في الرئيسية تعرض كل الطلبات العامة في قائمة الشركة، ومنها طلب قبلته (أو رفضته) بالفعل، فتظهر بطاقته «مناسبة لك» و«ارسال عرض» كأنه ما زال مفتوحاً، وظُنّ أنه طلب شركة أخرى. والآن تعرض الرئيسية المفتوحة فقط: بانتظار عرض أو تم الرد عليها. ويبقى الطلب المقبول في «الطلبات» بحالته و«اصدار فاتورة» / «انهاء الطلب». وعدّاد «مقبولة» في الأعلى ما زال يحسب المقبولة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A public request the company accepted no longer appears in the home's «طلبات عامة».",
+          "Open and answered public requests still appear, with «ارسال عرض».",
+          "The accepted request is under «الطلبات» › مقبولة, and the home's «مقبولة» count includes it.",
+        ],
+        ar: [
+          "الطلب العام الذي قبلته الشركة لم يعد يظهر في «طلبات عامة» بالرئيسية.",
+          "الطلبات العامة المفتوحة والمردود عليها ما زالت تظهر مع «ارسال عرض».",
+          "الطلب المقبول في «الطلبات» › مقبولة، وعدّاد «مقبولة» في الرئيسية يشمله.",
+        ],
+      },
+      testScenarios: {
+        en: ["As a company: accept a public request, then go to the home; check «طلبات عامة» and the «مقبولة» count, then «الطلبات» › مقبولة."],
+        ar: ["كشركة: اقبل طلباً عاماً ثم اذهب للرئيسية؛ تحقق من «طلبات عامة» وعدّاد «مقبولة»، ثم «الطلبات» › مقبولة."],
+      },
+      updatedIn: "fix/home-public-open-only",
+    },
   ],
 };
