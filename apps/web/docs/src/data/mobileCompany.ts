@@ -343,6 +343,41 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-company-request-card-area-only",
+      title: {
+        en: "A company's request cards show only the area",
+        ar: "بطاقات الطلبات للشركة تعرض المنطقة فقط",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: in الطلبات, a request's place read «الفروانية - جنوب عبدالله المبارك». Requests are saved as «المحافظة - المنطقة»; the cards in الطلبات (عامة and خاصة بالشركة) and on the company home now show the area alone («جنوب عبدالله المبارك»). A place saved otherwise (e.g. an older «الكويت») shows as it is. The request's details screen keeps the full place.",
+        ar: "المالك: في الطلبات كان مكان الطلب يظهر «الفروانية - جنوب عبدالله المبارك». تُحفظ الطلبات بصيغة «المحافظة - المنطقة»؛ وصارت البطاقات في الطلبات (عامة وخاصة بالشركة) وفي الرئيسية للشركة تعرض المنطقة وحدها («جنوب عبدالله المبارك»). والمكان المحفوظ بصيغة أخرى (مثل «الكويت» القديمة) يظهر كما هو. وتبقى شاشة تفاصيل الطلب على المكان كاملاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "الطلبات › عامة / خاصة بالشركة: a card shows «جنوب عبدالله المبارك», not «الفروانية - جنوب عبدالله المبارك».",
+          "The company home's request cards do the same.",
+          "An older request saved as «الكويت» still shows «الكويت».",
+        ],
+        ar: [
+          "الطلبات › عامة / خاصة بالشركة: البطاقة تعرض «جنوب عبدالله المبارك» لا «الفروانية - جنوب عبدالله المبارك».",
+          "بطاقات الطلبات في الرئيسية للشركة كذلك.",
+          "الطلب القديم المحفوظ «الكويت» ما زال يعرض «الكويت».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company, open الطلبات and the home: check a request sent with a governorate and an area.",
+          "Automated: location.spec (areaOfLocation) and company-home.spec (a card shows only its area).",
+        ],
+        ar: [
+          "كشركة، افتح الطلبات والرئيسية: تحقق من طلب أُرسل بمحافظة ومنطقة.",
+          "آلياً: location.spec (areaOfLocation) وcompany-home.spec (البطاقة تعرض منطقتها فقط).",
+        ],
+      },
+      updatedIn: "fix/request-card-area-only",
+    },
+    {
       id: "mobile-company-signup-two-steps",
       title: {
         en: "Company sign-up in two steps: name and «التخصص» first, then the details",

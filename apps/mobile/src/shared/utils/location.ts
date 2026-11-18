@@ -11,3 +11,14 @@ export const readableLocation = (text?: string | null): string =>
 
 // نبذة عن الشركة / المكتب: the longest the app and the API accept
 export const ABOUT_MAX_LENGTH = 300;
+
+/**
+ * A request's place on its card: the area alone. Requests are saved as
+ * «المحافظة - المنطقة» (owner: show only the area); anything else, e.g. an
+ * older «الكويت», is shown as it is.
+ */
+export function areaOfLocation(location?: string | null): string {
+  const value = location?.trim() ?? '';
+  const at = value.lastIndexOf(' - ');
+  return at >= 0 ? value.slice(at + 3).trim() || value : value;
+}
