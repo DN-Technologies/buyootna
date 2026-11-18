@@ -31,8 +31,8 @@ export const STORY_VIDEO_TYPE_LIST = Object.keys(
 export type StoryMediaContentType = StoryImageType | StoryVideoType;
 
 export const STORY_VIDEO_MAX_BYTES = 50 * MB;
-// 30 s, with room for the encoder's rounding
-export const STORY_VIDEO_MAX_MS = 30_500;
+// 60 s (was 30, owner), with room for the encoder's rounding (as reels)
+export const STORY_VIDEO_MAX_MS = 60_500;
 export const STORY_VIDEO_MAX_SIDE = 1920;
 // ffprobe's codec names
 export const STORY_VIDEO_CODECS = ['h264', 'hevc'] as const;

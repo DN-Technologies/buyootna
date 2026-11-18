@@ -177,8 +177,8 @@ describe('storyPublishErrorMessage', () => {
     [apiError('STORY_LIMIT'), 'وصلت للحد الأقصى من القصص، حاول لاحقاً'],
     [apiError('STORY_PUBLISHER_ONLY'), 'نشر القصص متاح للشركات والمكاتب فقط'],
     [apiError('STORY_MEDIA_INVALID'), 'الصورة غير صالحة، اختر صورة أخرى'],
-    // The server's reason wins (e.g. a video over 30 s)
-    [apiError('STORY_MEDIA_INVALID', 'مدة الفيديو تتجاوز 30 ثانية'), 'مدة الفيديو تتجاوز 30 ثانية'],
+    // The server's reason wins (e.g. a video over 60 s)
+    [apiError('STORY_MEDIA_INVALID', 'مدة الفيديو تتجاوز 60 ثانية'), 'مدة الفيديو تتجاوز 60 ثانية'],
     [apiError('STORY_PROPERTY_INVALID'), 'يمكن ربط القصة بإعلاناتك النشطة فقط'],
     [apiError('OTHER', 'رسالة الخادم'), 'رسالة الخادم'],
     [new Error('x'), 'تعذر نشر القصة، حاول مرة أخرى'],
@@ -223,11 +223,13 @@ describe('story video checks', () => {
     expect(storyVideoType(mime, uri)).toBe(expected);
   });
 
-  it('up to 50 MB and 30 s (with half a second for rounding)', () => {
+  // A minute (was 30 s, owner)
+  it('up to 50 MB and 60 s (with half a second for rounding)', () => {
     const MB = 1024 * 1024;
-    expect(storyVideoProblem('video/mp4', 50 * MB, 30_500)).toBeNull();
+    expect(storyVideoProblem('video/mp4', 10 * MB, 45_000)).toBeNull();
+    expect(storyVideoProblem('video/mp4', 50 * MB, 60_500)).toBeNull();
     expect(storyVideoProblem('video/mp4', 50 * MB + 1, 10_000)).toBe('size');
-    expect(storyVideoProblem('video/mp4', 10 * MB, 30_501)).toBe('length');
+    expect(storyVideoProblem('video/mp4', 10 * MB, 60_501)).toBe('length');
     // Length unknown on the phone: the server measures it
     expect(storyVideoProblem('video/mp4', 10 * MB, null)).toBeNull();
     expect(storyVideoProblem(null, 10, 1000)).toBe('type');

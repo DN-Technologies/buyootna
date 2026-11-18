@@ -27,7 +27,7 @@ const ZOOM_DRAG = 300;
 interface CaptureButtonProps {
   recording: boolean;
   disabled?: boolean;
-  // The longest recording, for the ring: a story's 30 seconds unless told
+  // The longest recording, for the ring: a story's 60 seconds unless told
   maxMs?: number;
   onPhoto: () => void;
   onHoldStart: () => void;

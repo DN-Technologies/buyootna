@@ -18,7 +18,7 @@ export const STORY_TRIM_MIN_MS = 1_000;
 /**
  * The native trimmer (modules/story-video-editor), or null on app builds
  * made before it existed: an over-the-air update on those keeps the old
- * rule (videos of 30 s at most, posted as they are).
+ * rule (videos of 60 s at most, posted as they are).
  */
 export function getVideoEditor(): StoryVideoEditorNative | null {
   return requireOptionalNativeModule<StoryVideoEditorNative>('StoryVideoEditor');

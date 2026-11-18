@@ -97,7 +97,7 @@ export function storyPublishErrorMessage(error: unknown): string {
     case 'STORY_PUBLISHER_ONLY':
       return 'نشر القصص متاح للشركات والمكاتب فقط';
     case 'STORY_MEDIA_INVALID':
-      // The server says why (e.g. a video over 30 s)
+      // The server says why (e.g. a video over 60 s)
       return serverMessage(error) ?? 'الصورة غير صالحة، اختر صورة أخرى';
     case 'STORY_UPLOAD_EXPIRED':
       return 'انتهت مهلة الرفع، حاول مرة أخرى';

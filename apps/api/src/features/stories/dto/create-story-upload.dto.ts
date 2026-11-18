@@ -95,7 +95,7 @@ export class StoryPosterUploadDto {
 }
 
 /**
- * Asks for an upload slot: a photo, or a video (≤ 30 s) with its JPEG
+ * Asks for an upload slot: a photo, or a video (≤ 60 s) with its JPEG
  * poster. What is declared here is signed into the uploads and checked
  * again on publish.
  */
