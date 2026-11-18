@@ -2,10 +2,11 @@ import { Feather } from '@expo/vector-icons';
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
+  BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
 import React, { forwardRef, useCallback, useMemo } from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface SelectionBottomSheetProps {
   title: string;
@@ -19,6 +20,7 @@ const SelectionBottomSheet = forwardRef<
   SelectionBottomSheetProps
 >(({ title, options, onSelect, selectedValue }, ref) => {
   const snapPoints = useMemo(() => ['50%', '75%'], []);
+  const { bottom } = useSafeAreaInsets();
 
   const renderBackdrop = useCallback(
     (props: any) => (
@@ -46,8 +48,13 @@ const SelectionBottomSheet = forwardRef<
       snapPoints={snapPoints}
       backdropComponent={renderBackdrop}
       enablePanDownToClose={true}
+      // QA: the last «التخصص» options couldn't be reached. Sized to its
+      // content, the sheet laid the whole list out past the screen's edge,
+      // and a plain ScrollView had nothing left to scroll. Fixed heights,
+      // and the sheet's own scroll list, which ends clear of the home bar.
+      enableDynamicSizing={false}
     >
-      <SafeBottomSheetView className="flex-1 px-6 pb-8 pt-2">
+      <View className="px-6 pt-2">
         <View className="mb-6 flex-row items-center justify-between">
           <Text className="font-cairo-semibold text-xl text-[#111111]">
             {title}
@@ -64,8 +71,13 @@ const SelectionBottomSheet = forwardRef<
             <Feather name="x" size={20} color="#64748B" />
           </TouchableOpacity>
         </View>
+      </View>
 
-        <ScrollView showsVerticalScrollIndicator={false}>
+      <BottomSheetScrollView
+        testID="selection-sheet-list"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: bottom + 32 }}
+      >
           {options.map((option, index) => {
             const isSelected = selectedValue === option;
             return (
@@ -88,8 +100,7 @@ const SelectionBottomSheet = forwardRef<
               </TouchableOpacity>
             );
           })}
-        </ScrollView>
-      </SafeBottomSheetView>
+      </BottomSheetScrollView>
     </BottomSheetModal>
   );
 });
