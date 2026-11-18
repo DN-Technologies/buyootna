@@ -26,7 +26,7 @@ import { IndividualSignupOtpStep } from '../individual/IndividualSignupOtpStep';
 import { CompanySignupProgress } from './CompanySignupProgress';
 import { SignupStep1, SignupStep2, SignupStep3 } from './CompanySignupSteps';
 
-// «تحقق من الرمز» after the three form steps (a new sign-up only)
+// «تحقق من الرمز» after the form's steps (a new sign-up only)
 const OTP_STEP = 4;
 
 interface CompanySignupFormProps {
@@ -66,6 +66,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   onResendOtp,
 }) => {
   const [step, setStep] = useState(1);
+  // A company: name and «التخصص», then its details (owner: the name alone
+  // looked bare). An office: name, details, then its licence
+  const lastStep = type === 'company' ? 2 : 3;
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [hqAddressLabel, setHqAddressLabel] = useState<string>('');
   const [showMapPicker, setShowMapPicker] = useState(false);
@@ -95,7 +98,10 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   const handleNextStep = async () => {
     let isStepValid = false;
     if (step === 1) {
-      isStepValid = await trigger(getStep1Fields(includeAccountFields));
+      isStepValid = await trigger([
+        ...getStep1Fields(includeAccountFields),
+        ...(type === 'company' ? (['specialty'] as const) : []),
+      ]);
     } else if (step === 2) {
       isStepValid = await trigger(STEP_2_FIELDS);
     }
@@ -165,6 +171,7 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           control={control}
           type={type}
           includeAccountFields={includeAccountFields}
+          onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
         />
       )}
       {step === 2 && (
@@ -180,7 +187,7 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           hqAddressLabel={hqAddressLabel}
         />
       )}
-      {step === 3 && (
+      {step === 3 && lastStep === 3 && (
         <SignupStep3
           onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
           control={control}
@@ -208,8 +215,8 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
       ) : (
       /* Footer Actions */
       <View className="mt-auto pt-6">
-        {step === 3 && <TermsAgreement />}
-        <CompanySignupProgress step={step} totalSteps={3} />
+        {step === lastStep && <TermsAgreement />}
+        <CompanySignupProgress step={step} totalSteps={lastStep} />
 
         <View className="w-full flex-row items-center justify-between">
           {step > 1 && (
@@ -227,16 +234,16 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={
-              step < 3 ? handleNextStep : handleSubmit(handleFinalSubmit)
+              step < lastStep ? handleNextStep : handleSubmit(handleFinalSubmit)
             }
-            disabled={step === 3 && isLoading}
-            className={`h-[48px] flex-1 items-center justify-center rounded-3xl ${step === 3 && isLoading ? 'bg-primary/70' : 'bg-primary'}`}
+            disabled={step === lastStep && isLoading}
+            className={`h-[48px] flex-1 items-center justify-center rounded-3xl ${step === lastStep && isLoading ? 'bg-primary/70' : 'bg-primary'}`}
           >
-            {step === 3 && isLoading ? (
+            {step === lastStep && isLoading ? (
               <ActivityIndicator color="white" size="small" />
             ) : (
               <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-                {step < 3
+                {step < lastStep
                   ? 'التالي'
                   : includeAccountFields
                     ? 'إنشاء حساب'

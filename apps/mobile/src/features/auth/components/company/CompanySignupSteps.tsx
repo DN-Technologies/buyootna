@@ -19,12 +19,37 @@ interface Step1Props extends StepProps {
   // False when adding an identity to an already logged-in account — that
   // account already has an email/phone/password, so hide those fields.
   includeAccountFields?: boolean;
+  // A company picks «التخصص» here, under its name
+  onOpenSpecialtySheet?: () => void;
 }
+
+// «التخصص»: the services catalogue's specialty, which matches requests and
+// the company's services (its licence comes with «طلب التوثيق»)
+const SpecialtyField = ({
+  control,
+  onPress,
+}: {
+  control: Control<CompanySignupFormValues>;
+  onPress: () => void;
+}) => (
+  <TouchableOpacity testID="signup-specialty" activeOpacity={1} onPress={onPress}>
+    <FormInput
+      control={control}
+      name="specialty"
+      label="التخصص"
+      placeholder="اختر تخصص الشركة"
+      editable={false}
+      pointerEvents="none"
+      rightIcon={<Feather name="chevron-down" size={20} color="#6B6A6A" />}
+    />
+  </TouchableOpacity>
+);
 
 export const SignupStep1: React.FC<Step1Props> = ({
   control,
   type,
   includeAccountFields = true,
+  onOpenSpecialtySheet,
 }) => {
   const nameLabel = type === 'office' ? 'اسم المكتب' : 'اسم الشركة';
   const namePlaceholder =
@@ -40,6 +65,11 @@ export const SignupStep1: React.FC<Step1Props> = ({
         // Letters and spaces only (QA: numbers and symbols got through)
         sanitize={keepBusinessNameChars}
       />
+      {/* Owner: the name alone made a bare first step, and «التخصص» a bare
+          last one; a company has both here, in two steps */}
+      {type === 'company' && onOpenSpecialtySheet && (
+        <SpecialtyField control={control} onPress={onOpenSpecialtySheet} />
+      )}
       {includeAccountFields && (
         <>
           {/* One field, as an individual's sign-up (QA: an email and a phone
@@ -290,24 +320,9 @@ export const SignupStep3: React.FC<Step3Props> = ({
   pickLicense,
 }) =>
   type === 'company' ? (
-    // The licence comes with «طلب التوثيق»; sign-up asks the specialty,
-    // which matches requests and the company's services
+    // A company's «التخصص» is on step 1 now; kept for safety
     <View className="flex-1">
-      <TouchableOpacity
-        testID="signup-specialty"
-        activeOpacity={1}
-        onPress={onOpenSpecialtySheet}
-      >
-        <FormInput
-          control={control}
-          name="specialty"
-          label="التخصص"
-          placeholder="اختر تخصص الشركة"
-          editable={false}
-          pointerEvents="none"
-          rightIcon={<Feather name="chevron-down" size={20} color="#6B6A6A" />}
-        />
-      </TouchableOpacity>
+      <SpecialtyField control={control} onPress={onOpenSpecialtySheet} />
     </View>
   ) : (
   <View className="flex-1">
