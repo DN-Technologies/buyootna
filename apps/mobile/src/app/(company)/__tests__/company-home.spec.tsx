@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import type { CompanyRequestItem } from '@/features/company/components/requests';
@@ -50,6 +51,20 @@ jest.mock('@/features/company/hooks/useCompanyRequests', () => ({
 jest.mock('@/features/company/hooks/useOpenRequestChat', () => ({
   useOpenRequestChat: () => ({ openChat: mockReply, openingId: null }),
 }));
+// «الرد» / «ارسال عرض» open the reply sheet: it records being opened and
+// shows which request it's for
+const mockReplyPresent = jest.fn();
+jest.mock('@/features/company/components/requests/RequestReplySheet', () => {
+  const { forwardRef, useImperativeHandle } = jest.requireActual('react');
+  const { Text } = jest.requireActual('react-native');
+  return forwardRef(function MockReplySheet(
+    props: { request: { id: string } | null },
+    ref: unknown,
+  ) {
+    useImperativeHandle(ref, () => ({ present: mockReplyPresent }));
+    return <Text testID="reply-sheet-request">{props.request?.id ?? ''}</Text>;
+  });
+});
 
 jest.mock('@/features/company/hooks/useMyCompanyServices', () => ({
   useMyCompanyServices: () => ({ services: mockServices, refetch: jest.fn() }),
@@ -125,7 +140,11 @@ const setup = async ({
     data: scope === 'company' ? privateRequests : publicRequests,
     refetch: jest.fn(),
   }));
-  return render(<CompanyHomeScreen />);
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <CompanyHomeScreen />
+    </QueryClientProvider>,
+  );
 };
 
 describe('CompanyHomeScreen', () => {
@@ -182,12 +201,27 @@ describe('CompanyHomeScreen', () => {
     expect(getByText('مناسبة لك')).toBeTruthy();
     expect(getByText('15,000 - 22,000 د.ك')).toBeTruthy();
 
-    await fireEvent.press(getByTestId('home-request-reply-p-1'));
-    expect(mockReply).toHaveBeenCalledWith(PRIVATE[0]);
-
     expect(getByText('ارسال عرض')).toBeTruthy();
     await fireEvent.press(getByTestId('home-request-details-g-1'));
     expect(mockPush).toHaveBeenCalledWith('/(company)/(requests)/g-1');
+  });
+
+  // QA: «ارسال عرض» opened a chat instead of the offer sheet
+  it('«الرد» and «ارسال عرض» open the reply sheet, never a chat', async () => {
+    const { getByTestId, getAllByTestId } = await setup();
+
+    await fireEvent.press(getByTestId('home-request-reply-g-1'));
+    expect(mockReplyPresent).toHaveBeenCalledTimes(1);
+    expect(
+      getAllByTestId('reply-sheet-request').map((n) => n.props.children),
+    ).toContain('g-1');
+
+    await fireEvent.press(getByTestId('home-request-reply-p-1'));
+    expect(mockReplyPresent).toHaveBeenCalledTimes(2);
+    expect(
+      getAllByTestId('reply-sheet-request').map((n) => n.props.children),
+    ).toContain('p-1');
+    expect(mockReply).not.toHaveBeenCalled();
   });
 
   it('hides "طلبات خاصة بالشركة" and shows 0 when nobody has written to the company', async () => {

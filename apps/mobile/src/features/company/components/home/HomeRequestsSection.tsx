@@ -1,8 +1,10 @@
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
-import { useOpenRequestChat } from '@/features/company/hooks/useOpenRequestChat';
-
+import RequestReplySheet from '../requests/RequestReplySheet';
 import type { CompanyRequestItem } from '../requests/types';
 import CompanyRequestCard from './CompanyRequestCard';
 import SectionHeader from './SectionHeader';
@@ -27,7 +29,15 @@ export default function HomeRequestsSection({
   requests,
 }: HomeRequestsSectionProps) {
   const router = useRouter();
-  const { openChat, openingId } = useOpenRequestChat();
+  const queryClient = useQueryClient();
+  // «الرد» / «ارسال عرض»: the reply sheet, as on «الطلبات» (QA: it opened
+  // a chat instead)
+  const replySheetRef = useRef<BottomSheetModal>(null);
+  const [replyTo, setReplyTo] = useState<CompanyRequestItem | null>(null);
+  const openReply = (request: CompanyRequestItem) => {
+    setReplyTo(request);
+    replySheetRef.current?.present();
+  };
 
   if (requests.length === 0) return null;
 
@@ -55,13 +65,20 @@ export default function HomeRequestsSection({
           <CompanyRequestCard
             request={item}
             variant={variant}
-            onReply={openChat}
-            isReplying={openingId === item.id}
+            onReply={openReply}
             onDetails={(request) =>
               router.push(`/(company)/(requests)/${request.id}`)
             }
           />
         )}
+      />
+      <RequestReplySheet
+        ref={replySheetRef}
+        request={replyTo}
+        // The home's lists come from the dashboard: «تم الرد» shows there too
+        onSent={() =>
+          void queryClient.invalidateQueries({ queryKey: ['companyDashboard'] })
+        }
       />
     </View>
   );
