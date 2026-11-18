@@ -20,8 +20,9 @@ export interface CreatePropertyPayload {
   addressDetails?: AddressDetails;
   latitude?: number;
   longitude?: number;
-  price?: number;
-  propertyIncome?: number;
+  // null (an edit): clears it
+  price?: number | null;
+  propertyIncome?: number | null;
   requestYear?: number;
   requiredYear?: number;
   exchangeStatus?: string;
