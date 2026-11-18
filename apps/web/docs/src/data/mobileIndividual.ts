@@ -2484,8 +2484,8 @@ export const mobileIndividual: DocSection = {
       },
       priority: "P0",
       story: {
-        en: "The package (the free ad or a bought package) used to be asked only at «نشر», after the whole form was filled. Now «+» › «اضافة اعلان» (and the office's «إضافة جديد» › إضافة إعلان) asks first. With more than one kind of package, «اختر الباقة لنشر الإعلان» opens and the form opens on the chosen one. With one it opens straight away, and with none the packages sheet opens. The package decides عادي/مميز (so the form no longer asks «عادي / مميز») and how many photos the ad may have. «نشر» publishes from it with no sheet, and «حفظ كمسودة» keeps it. If it ran out meanwhile, «نشر» says «الباقة لم تعد متاحة» and asks again. Reaching the form another way, without choosing, it asks at «نشر» as before.",
-        ar: "كانت الباقة (الإعلان المجاني أو باقة مشتراة) تُسأل فقط عند «نشر» بعد تعبئة النموذج كاملاً. والآن يسأل «+» › «اضافة اعلان» (و«إضافة جديد» › إضافة إعلان للمكتب) أولاً: مع أكثر من نوع باقة تفتح «اختر الباقة لنشر الإعلان» ثم يُفتح النموذج على الباقة المختارة، ومع باقة واحدة يفتح مباشرة، ودون باقة تفتح نافذة الباقات. والباقة تحدد عادي/مميز (فلم يعد النموذج يسأل «عادي / مميز») وعدد الصور المسموح. و«نشر» ينشر منها دون نافذة، و«حفظ كمسودة» يحتفظ بها. وإذا نفدت أثناء ذلك يقول «نشر» «الباقة لم تعد متاحة» ويسأل مجدداً. وإذا وصل المستخدم إلى النموذج بطريق آخر دون اختيار، يسأل عند «نشر» كما كان.",
+        en: "The package (the free ad or a bought package) used to be asked only at «نشر», after the whole form was filled. Now «+» › «اضافة اعلان» (and the office's «إضافة جديد» › إضافة إعلان) asks first. With more than one kind of package, «اختر الباقة لنشر الإعلان» opens and the form opens on the chosen one. With one it opens straight away, and with none the packages sheet opens. The package decides عادي/مميز (so the form no longer asks «عادي / مميز») and how many photos the ad may have. «نشر» publishes from it with no sheet, and «حفظ كمسودة» keeps it. If it ran out meanwhile, «نشر» says «الباقة لم تعد متاحة» and asks again. Every other way to start an ad does the same: «نشاطي»'s own «+», the free-ad banners, «إضافة إعلان» in the account balance and the map's button.",
+        ar: "كانت الباقة (الإعلان المجاني أو باقة مشتراة) تُسأل فقط عند «نشر» بعد تعبئة النموذج كاملاً. والآن يسأل «+» › «اضافة اعلان» (و«إضافة جديد» › إضافة إعلان للمكتب) أولاً: مع أكثر من نوع باقة تفتح «اختر الباقة لنشر الإعلان» ثم يُفتح النموذج على الباقة المختارة، ومع باقة واحدة يفتح مباشرة، ودون باقة تفتح نافذة الباقات. والباقة تحدد عادي/مميز (فلم يعد النموذج يسأل «عادي / مميز») وعدد الصور المسموح. و«نشر» ينشر منها دون نافذة، و«حفظ كمسودة» يحتفظ بها. وإذا نفدت أثناء ذلك يقول «نشر» «الباقة لم تعد متاحة» ويسأل مجدداً. وكذلك كل طريق آخر لبدء إعلان: «+» في «نشاطي» نفسها، وبانرات الإعلان المجاني، و«إضافة إعلان» في رصيد الحساب، وزر الخريطة.",
       },
       acceptanceCriteria: {
         en: [
@@ -2495,6 +2495,7 @@ export const mobileIndividual: DocSection = {
           "«نشر» publishes from the chosen package without a sheet; that package has one ad fewer.",
           "If the chosen package ran out meanwhile, «نشر» says so and asks again.",
           "The same for an office's إضافة إعلان.",
+          "«نشاطي»'s own «+» (اعلاناتي), the free-ad banners and the map's button ask for the package first too.",
         ],
         ar: [
           "مع الإعلان المجاني وباقة: يفتح «اضافة اعلان» نافذة «اختر الباقة» قبل النموذج.",
@@ -2503,6 +2504,7 @@ export const mobileIndividual: DocSection = {
           "«نشر» ينشر من الباقة المختارة دون نافذة، وينقص منها إعلان.",
           "إذا نفدت الباقة المختارة أثناء ذلك يخبر «نشر» بذلك ويسأل مجدداً.",
           "وكذلك إضافة إعلان للمكتب.",
+          "و«+» في «نشاطي» (اعلاناتي) وبانرات الإعلان المجاني وزر الخريطة تسأل عن الباقة أولاً أيضاً.",
         ],
       },
       testScenarios: {
@@ -2519,7 +2521,7 @@ export const mobileIndividual: DocSection = {
           "مكتب: إضافة جديد › إضافة إعلان مع باقتين.",
         ],
       },
-      updatedIn: "feat/package-first-add-ad",
+      updatedIn: "feat/new-ad-package-step-everywhere",
     },
     {
       id: "mobile-add-ad-clean-after-edit",
