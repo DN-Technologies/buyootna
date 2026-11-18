@@ -76,7 +76,7 @@ export default function ComposerStart({
                 className="w-[293px] text-center font-cairo-semibold text-[14px] leading-[21px] text-[#A0A0A0]"
                 style={{ writingDirection: 'rtl' }}
               >
-                صورة أو فيديو حتى 30 ثانية{' '}
+                صورة أو فيديو حتى 60 ثانية{' '}
                 <Text className="font-cairo">ستظل ظاهرة لمدة 24 ساعة.</Text>
               </Text>
             </View>

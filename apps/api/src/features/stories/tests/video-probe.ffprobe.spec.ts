@@ -49,10 +49,10 @@ describeIf('probeVideoFile with the real ffprobe', () => {
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-  it('a 30 s 720p H.264 + AAC MP4 passes, measured', async () => {
+  it('a 60 s 720p H.264 + AAC MP4 passes, measured', async () => {
     const file = make('ok.mp4', [
-      ...colour(30),
-      ...tone(30),
+      ...colour(60),
+      ...tone(60),
       '-c:v',
       'libx264',
       '-preset',
@@ -65,12 +65,12 @@ describeIf('probeVideoFile with the real ffprobe', () => {
     ]);
     const verdict = await probeVideoFile(file);
     expect(verdict).toMatchObject({ ok: true, width: 720, height: 1280 });
-    expect(verdict.ok && verdict.durationMs).toBeGreaterThan(29_500);
+    expect(verdict.ok && verdict.durationMs).toBeGreaterThan(59_500);
   }, 60_000);
 
-  it('a 31 s video is too long', async () => {
+  it('a 61 s video is too long', async () => {
     const file = make('long.mp4', [
-      ...colour(31),
+      ...colour(61),
       '-c:v',
       'libx264',
       '-preset',

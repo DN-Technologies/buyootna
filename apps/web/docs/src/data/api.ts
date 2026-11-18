@@ -733,11 +733,11 @@ export const api: DocSection = {
       testScenarios: {
         en: [
           "Runnable on production (Stories released on 2026-10-20).",
-          "Automated: the real-ffprobe spec (video-probe.ffprobe.spec.ts) inside node:20-alpine with ffmpeg makes and checks a 30 s, a 31 s, a sideways, a VP9, a fake and a playlist file.",
+          "Automated: the real-ffprobe spec (video-probe.ffprobe.spec.ts) inside node:20-alpine with ffmpeg makes and checks a 60 s, a 61 s, a sideways, a VP9, a fake and a playlist file.",
         ],
         ar: [
           "يمكن تشغيله على الإنتاج (نُشرت القصص في 2026-10-20).",
-          "آلياً: اختبار ffprobe الحقيقي (video-probe.ffprobe.spec.ts) داخل node:20-alpine مع ffmpeg ينشئ ويفحص ملفات 30 ثانية و31 ثانية وجانبياً وVP9 ومزيفاً وقائمة تشغيل.",
+          "آلياً: اختبار ffprobe الحقيقي (video-probe.ffprobe.spec.ts) داخل node:20-alpine مع ffmpeg ينشئ ويفحص ملفات 60 ثانية و61 ثانية وجانبياً وVP9 ومزيفاً وقائمة تشغيل.",
         ],
       },
       updatedIn: "feat/stories-phase5",

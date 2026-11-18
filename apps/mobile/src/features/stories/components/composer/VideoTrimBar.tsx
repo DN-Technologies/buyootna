@@ -31,7 +31,7 @@ interface VideoTrimBarProps {
   onSeek: (ms: number) => void;
   muted: boolean;
   onToggleMuted: () => void;
-  // The longest part that can be kept: a story's 30 seconds unless told
+  // The longest part that can be kept: a story's 60 seconds unless told
   maxMs?: number;
 }
 
