@@ -190,8 +190,8 @@ describe('StoryComposer', () => {
       expect.objectContaining({
         mediaTypes: ['images', 'videos'],
         preferredAssetRepresentationMode: 'compatible',
-        // Videos: at most 30 s, exported as 720p H.264 on iOS
-        videoMaxDuration: 30,
+        // Videos: at most 60 s, exported as 720p H.264 on iOS
+        videoMaxDuration: 60,
         videoExportPreset: 6,
       }),
     );
@@ -383,7 +383,7 @@ describe('StoryComposer', () => {
     });
 
     it.each([
-      ['over 30 s', { duration: 31_000 }, 'مدة الفيديو تتجاوز 30 ثانية'],
+      ['over 60 s', { duration: 61_000 }, 'مدة الفيديو تتجاوز 60 ثانية'],
       ['over 50 MB', { fileSize: 51 * 1024 * 1024 }, 'حجم الفيديو يتجاوز 50 ميجابايت'],
       ['a WebM', { mimeType: 'video/webm', uri: 'file:///v.webm' }, 'نوع الفيديو غير مدعوم (MP4 أو MOV)'],
     ])('%s is refused before uploading', async (_label, over, message) => {
@@ -413,7 +413,18 @@ describe('StoryComposer', () => {
       expect(screen.queryByTestId('composer-preview')).toBeNull();
     });
 
-    it('the camera can record up to 30 s too', async () => {
+    // Owner: a story video can be a minute (was 30 s)
+    it('takes a 45 s video as it is, with no alert', async () => {
+      (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
+        videoAsset({ duration: 45_000 }),
+      );
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(showAlert).not.toHaveBeenCalled();
+      expect(screen.getByTestId('composer-preview')).toBeTruthy();
+    });
+
+    it('the camera can record up to 60 s too', async () => {
       (ImagePicker.requestCameraPermissionsAsync as jest.Mock).mockResolvedValue({ granted: true });
       (ImagePicker.launchCameraAsync as jest.Mock).mockResolvedValue({ canceled: true, assets: [] });
       const screen = await renderComposer();
@@ -421,7 +432,7 @@ describe('StoryComposer', () => {
         await fireEvent.press(screen.getByTestId('composer-take-photo'));
       });
       expect(ImagePicker.launchCameraAsync).toHaveBeenCalledWith(
-        expect.objectContaining({ mediaTypes: ['images', 'videos'], videoMaxDuration: 30 }),
+        expect.objectContaining({ mediaTypes: ['images', 'videos'], videoMaxDuration: 60 }),
       );
     });
 
@@ -431,12 +442,12 @@ describe('StoryComposer', () => {
           trimVideo: jest.fn().mockResolvedValue({
             uri: 'file:///cut.mp4',
             sizeBytes: 6 * 1024 * 1024,
-            durationMs: 30_000,
+            durationMs: 60_000,
           }),
         };
       });
 
-      it('takes a longer video and starts with its first 30 s', async () => {
+      it('takes a longer video and starts with its first 60 s', async () => {
         (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
           videoAsset({ duration: 120_000, fileSize: 90 * 1024 * 1024 }),
         );
@@ -446,7 +457,7 @@ describe('StoryComposer', () => {
           expect.not.objectContaining({ videoMaxDuration: expect.anything() }),
         );
         expect(showAlert).not.toHaveBeenCalled();
-        expect(screen.getByTestId('composer-trim-range')).toHaveTextContent('0:00 - 0:30');
+        expect(screen.getByTestId('composer-trim-range')).toHaveTextContent('0:00 - 1:00');
       });
 
       it('cuts it before upload and sends the cut file with its own poster', async () => {
@@ -463,7 +474,7 @@ describe('StoryComposer', () => {
         });
         expect(mockEditor?.trimVideo).toHaveBeenCalledWith('file:///v.mp4', {
           startMs: 0,
-          endMs: 30_000,
+          endMs: 60_000,
           muted: true,
         });
         expect(VideoThumbnails.getThumbnailAsync).toHaveBeenLastCalledWith(

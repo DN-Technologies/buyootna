@@ -71,13 +71,13 @@ export async function makePoster(
 const VIDEO_PROBLEMS = {
   type: 'نوع الفيديو غير مدعوم (MP4 أو MOV)',
   size: 'حجم الفيديو يتجاوز 50 ميجابايت',
-  length: 'مدة الفيديو تتجاوز 30 ثانية',
+  length: 'مدة الفيديو تتجاوز 60 ثانية',
 } as const;
 const PREPARE_FAILED = 'تعذر تجهيز الفيديو، اختر فيديو آخر';
 
 /**
  * Posting a story (companies and offices): pick or take a photo or a video,
- * cut the video to 30 seconds or less (and drop its sound) where the app
+ * cut the video to 60 seconds or less (and drop its sound) where the app
  * has the trimmer, add a caption and optionally one of your active
  * listings, then publish.
  */

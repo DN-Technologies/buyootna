@@ -78,7 +78,7 @@ describe('useStoryCamera', () => {
     });
   });
 
-  it('a hold records up to 30 s; letting go stops it and hands the video on', async () => {
+  it('a hold records up to 60 s; letting go stops it and hands the video on', async () => {
     let finish!: (v: { uri: string }) => void;
     camera.recordAsync.mockReturnValue(
       new Promise((resolve) => {
@@ -93,7 +93,7 @@ describe('useStoryCamera', () => {
     await act(async () => {
       hook.current.startRecording();
     });
-    expect(camera.recordAsync).toHaveBeenCalledWith({ maxDuration: 30 });
+    expect(camera.recordAsync).toHaveBeenCalledWith({ maxDuration: 60 });
     expect(hook.current.recording).toBe(true);
 
     await act(async () => {

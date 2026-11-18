@@ -3975,6 +3975,51 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/story-camera",
     },
     {
+      id: "mobile-stories-video-one-minute",
+      title: {
+        en: "Stories: a video story can be up to 1 minute (was 30 seconds)",
+        ar: "القصص: فيديو القصة حتى دقيقة واحدة (كان 30 ثانية)",
+      },
+      priority: "P1",
+      story: {
+        en: "The owner asked for longer story videos. A story video can now be up to 60 seconds everywhere: the in-app camera's hold records up to 60 s (the gold ring fills over a minute and it stops by itself at 60 s), the gallery picker allows 60 s, the trim bar keeps 1 to 60 s of a longer video (starting with its first minute), and the start screen reads «صورة أو فيديو حتى 60 ثانية». The phone refuses over 60 s with «مدة الفيديو تتجاوز 60 ثانية», and so does the server (it allows 60.5 s for the encoder's rounding, as reels). The 50 MB cap, photos (5 s in the viewer) and reels are unchanged; the viewer plays a video for its own length.",
+        ar: "طلب المالك فيديوهات قصص أطول. صار فيديو القصة حتى 60 ثانية في كل مكان: الضغط المطول في كاميرا التطبيق يسجل حتى 60 ثانية (تمتلئ الحلقة الذهبية خلال دقيقة ويتوقف وحده عند 60 ثانية)، ومنتقي المعرض يسمح بـ 60 ثانية، وشريط القص يحتفظ بجزء من ثانية إلى 60 ثانية من الفيديو الأطول (يبدأ بأول دقيقة منه)، وشاشة البداية تقول «صورة أو فيديو حتى 60 ثانية». ويرفض الهاتف ما يزيد عن 60 ثانية برسالة «مدة الفيديو تتجاوز 60 ثانية»، وكذلك الخادم (يسمح بـ 60.5 ثانية لتقريب الترميز، مثل الريلز). ولا يتغير حد 50 ميجابايت ولا الصور (5 ثوانٍ في العارض) ولا الريلز؛ والعارض يشغل الفيديو بطوله.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Holding the shutter records up to 60 s and stops by itself at 60 s; the ring fills over a minute.",
+          "A 45 s gallery video posts as it is, with no alert.",
+          "A 2-minute video opens the trim bar on 0:00 - 1:00; the kept part can't pass 60 s.",
+          "A 61 s video (where there's no trim bar) is refused with «مدة الفيديو تتجاوز 60 ثانية».",
+          "The server accepts up to 60.5 s and refuses longer with the same message.",
+          "A 60 s story plays to its end in the viewer, then moves on.",
+        ],
+        ar: [
+          "الضغط المطول على زر الالتقاط يسجل حتى 60 ثانية ويتوقف وحده عند 60 ثانية؛ وتمتلئ الحلقة خلال دقيقة.",
+          "فيديو 45 ثانية من المعرض يُنشر كما هو دون تنبيه.",
+          "فيديو دقيقتين يفتح شريط القص على 0:00 - 1:00؛ ولا يتجاوز الجزء المحفوظ 60 ثانية.",
+          "فيديو 61 ثانية (حيث لا يوجد شريط قص) يُرفض برسالة «مدة الفيديو تتجاوز 60 ثانية».",
+          "يقبل الخادم حتى 60.5 ثانية ويرفض الأطول بالرسالة نفسها.",
+          "قصة 60 ثانية تُشغَّل حتى نهايتها في العارض ثم تنتقل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On a real phone with app 1.7.0: hold the shutter for 50 s, publish, and watch it to the end in the viewer.",
+          "Hold past a minute: recording stops at 60 s.",
+          "Pick a 2-minute video from the gallery: the trimmer keeps the first minute; move it and publish.",
+          "Automated: api video-probe.spec (60.5 s passes, 60.6 s too_long) and mobile StoryComposer/videoEditor/useStoryCamera/publishStory specs.",
+        ],
+        ar: [
+          "على هاتف حقيقي بإصدار 1.7.0: اضغط مطولاً 50 ثانية وانشر وشاهدها حتى النهاية في العارض.",
+          "اضغط مطولاً أكثر من دقيقة: يتوقف التسجيل عند 60 ثانية.",
+          "اختر فيديو دقيقتين من المعرض: يحتفظ القص بأول دقيقة؛ حرّكه وانشر.",
+          "آلياً: اختبار api video-probe.spec (60.5 ثانية تمر و60.6 too_long) واختبارات التطبيق StoryComposer وvideoEditor وuseStoryCamera وpublishStory.",
+        ],
+      },
+      updatedIn: "feat/story-video-one-minute",
+    },
+    {
       id: "mobile-launch-animation-faster",
       title: {
         en: "Opening the app: the logo animation plays in about 3 seconds",

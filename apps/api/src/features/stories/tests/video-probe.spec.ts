@@ -34,13 +34,20 @@ describe('judgeVideo with other rules (reels)', () => {
     { codec_type: 'video', codec_name: 'hevc', width: 720, height: 1280 },
   ];
 
-  it('a 60 s video passes them, and still fails the story rules', () => {
+  // Stories take a minute too now (owner), as reels do
+  it('a 60 s video passes them and the story rules; 61 s fails both', () => {
     const video = out({ format: { duration: '60.000000' } });
     expect(judgeVideo(video, rules)).toMatchObject({
       ok: true,
       durationMs: 60_000,
     });
-    expect(judgeVideo(video)).toEqual({ ok: false, reason: 'too_long' });
+    expect(judgeVideo(video)).toMatchObject({ ok: true, durationMs: 60_000 });
+    const longer = out({ format: { duration: '61.000000' } });
+    expect(judgeVideo(longer, rules)).toEqual({
+      ok: false,
+      reason: 'too_long',
+    });
+    expect(judgeVideo(longer)).toEqual({ ok: false, reason: 'too_long' });
   });
 
   it('HEVC fails them, and still passes the story rules', () => {
@@ -129,8 +136,10 @@ describe('judgeVideo', () => {
   });
 
   it.each([
-    ['30.5 s is the limit', out({ format: { duration: '30.5' } }), true],
-    ['over 30.5 s', out({ format: { duration: '30.6' } }), 'too_long'],
+    // A minute (was 30 s, owner), with the encoder's rounding
+    ['45 s, under the limit', out({ format: { duration: '45' } }), true],
+    ['60.5 s is the limit', out({ format: { duration: '60.5' } }), true],
+    ['over 60.5 s', out({ format: { duration: '60.6' } }), 'too_long'],
     ['no length at all', out({ format: { duration: 'N/A' } }), 'no_duration'],
     [
       'a WebM/Matroska file',

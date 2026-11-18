@@ -7,21 +7,21 @@ jest.mock('expo-video-thumbnails', () => ({ getThumbnailAsync: jest.fn() }));
 
 describe('the video trim', () => {
   it('starts with what a story can hold', () => {
-    expect(initialTrim(120_000)).toEqual({ startMs: 0, endMs: 30_000 });
+    expect(initialTrim(120_000)).toEqual({ startMs: 0, endMs: 60_000 });
     expect(initialTrim(12_000)).toEqual({ startMs: 0, endMs: 12_000 });
-    expect(initialTrim(null)).toEqual({ startMs: 0, endMs: 30_000 });
+    expect(initialTrim(null)).toEqual({ startMs: 0, endMs: 60_000 });
   });
 
-  it('keeps the part 1–30 s long and inside the video', () => {
-    // The end can't pass 30 s after the start, nor the video's end
+  it('keeps the part 1–60 s long and inside the video', () => {
+    // The end can't pass 60 s after the start, nor the video's end
     expect(clampTrim({ startMs: 10_000, endMs: 90_000 }, 120_000, 'end')).toEqual({
       startMs: 10_000,
-      endMs: 40_000,
+      endMs: 70_000,
     });
     expect(clampTrim({ startMs: 0, endMs: 200_000 }, 20_000, 'end').endMs).toBe(20_000);
-    // The start stays a second before the end, and within 30 s of it
+    // The start stays a second before the end, and within 60 s of it
     expect(clampTrim({ startMs: 39_500, endMs: 40_000 }, 120_000, 'start').startMs).toBe(39_000);
-    expect(clampTrim({ startMs: 0, endMs: 40_000 }, 120_000, 'start').startMs).toBe(10_000);
+    expect(clampTrim({ startMs: 0, endMs: 70_000 }, 120_000, 'start').startMs).toBe(10_000);
     expect(clampTrim({ startMs: -500, endMs: 5_000 }, 120_000, 'start').startMs).toBe(0);
   });
 
@@ -59,9 +59,9 @@ describe('a longer limit (reels)', () => {
     expect(
       clampTrim({ startMs: 0, endMs: 90_000 }, 120_000, 'end', 60_000).endMs,
     ).toBe(60_000);
-    // The story limit is still 30 seconds
-    expect(clampTrim({ startMs: 0, endMs: 45_000 }, 120_000, 'end').endMs).toBe(
-      30_000,
+    // Stories take a minute too now (owner)
+    expect(clampTrim({ startMs: 0, endMs: 90_000 }, 120_000, 'end').endMs).toBe(
+      60_000,
     );
   });
 });

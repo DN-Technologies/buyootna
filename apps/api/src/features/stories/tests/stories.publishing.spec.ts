@@ -496,7 +496,7 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
       expect((error as HttpException).getResponse()).toMatchObject({
         code: 'STORY_MEDIA_INVALID',
         reason: 'too_long',
-        message: 'مدة الفيديو تتجاوز 30 ثانية',
+        message: 'مدة الفيديو تتجاوز 60 ثانية',
       });
       expect(storage.deleteKeysReporting).toHaveBeenCalledWith([
         `stories/${AUTHOR}/${STORY}/media.mp4`,

@@ -11,7 +11,7 @@ import {
 
 // Video refusals the author can act on; anything else gets the generic text
 const VIDEO_REFUSALS: Record<string, string> = {
-  too_long: 'مدة الفيديو تتجاوز 30 ثانية',
+  too_long: 'مدة الفيديو تتجاوز 60 ثانية',
   too_large: 'دقة الفيديو أعلى من المسموح (1920 بكسل)',
   video_codec: 'صيغة الفيديو غير مدعومة (H.264 أو HEVC)',
   audio_codec: 'صيغة صوت الفيديو غير مدعومة',

@@ -1,11 +1,11 @@
 import type { StoryPhotoType, StoryVideoType } from './types';
 
 // Matches the API: photos up to 10 MB, as JPEG, PNG or WebP; videos up to
-// 50 MB and 30 s, as MP4 or MOV, with a JPEG poster up to 1 MB
+// 50 MB and 60 s (was 30, owner), as MP4 or MOV, with a JPEG poster up to 1 MB
 export const STORY_PHOTO_MAX_BYTES = 10 * 1024 * 1024;
 export const STORY_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
-export const STORY_VIDEO_MAX_MS = 30_000;
-// The server allows 30.5 s for the encoder's rounding
+export const STORY_VIDEO_MAX_MS = 60_000;
+// The server allows 60.5 s for the encoder's rounding
 const STORY_VIDEO_TOLERANCE_MS = 500;
 export const STORY_POSTER_MAX_BYTES = 1024 * 1024;
 export const STORY_CAPTION_MAX = 200;
