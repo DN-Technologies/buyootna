@@ -343,6 +343,47 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-company-signup-two-steps",
+      title: {
+        en: "Company sign-up in two steps: name and «التخصص» first, then the details",
+        ar: "تسجيل الشركة في خطوتين: الاسم و«التخصص» أولاً، ثم التفاصيل",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: «إضافة هوية شركة» opened on a step with the company name alone (خطوة 1/3), and ended on one with «التخصص» alone. A company now signs up in two steps: step 1/2 has «اسم الشركة» and «التخصص» (plus the email or phone and password on a new sign-up); step 2/2 has the details (services, location, service areas, about, logo), the terms and «إضافة الهوية» / «إنشاء حساب». «التالي» on step 1 needs the specialty («التخصص مطلوب»). Offices keep three steps (their last one is the licence).",
+        ar: "المالك: كانت «إضافة هوية شركة» تبدأ بخطوة فيها اسم الشركة وحده (خطوة 1/3) وتنتهي بخطوة فيها «التخصص» وحده. صارت الشركة تُسجل في خطوتين: الخطوة 1/2 فيها «اسم الشركة» و«التخصص» (مع البريد أو الهاتف وكلمة المرور في التسجيل الجديد)؛ والخطوة 2/2 فيها التفاصيل (الخدمات، الموقع، مناطق الخدمة، النبذة، الشعار) والشروط و«إضافة الهوية» / «إنشاء حساب». و«التالي» في الخطوة 1 يتطلب التخصص («التخصص مطلوب»). وتبقى المكاتب ثلاث خطوات (آخرها الرخصة).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "«إضافة هوية شركة»: خطوة 1/2 shows «اسم الشركة» and «التخصص».",
+          "«التالي» without a specialty stays on step 1 and shows «التخصص مطلوب».",
+          "خطوة 2/2 shows the details, the terms and «إضافة الهوية»; the company is created.",
+          "A new company sign-up (business-auth) also has two steps, then the emailed code.",
+          "An office still has خطوة 1/3 … 3/3.",
+        ],
+        ar: [
+          "«إضافة هوية شركة»: خطوة 1/2 تعرض «اسم الشركة» و«التخصص».",
+          "«التالي» دون تخصص يبقى في الخطوة 1 ويعرض «التخصص مطلوب».",
+          "خطوة 2/2 تعرض التفاصيل والشروط و«إضافة الهوية»؛ وتُنشأ الشركة.",
+          "تسجيل شركة جديدة (business-auth) كذلك خطوتان ثم الرمز المرسل.",
+          "المكتب ما زال خطوة 1/3 … 3/3.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Logged in: «إضافة حساب» › شركة: fill the name, choose «التخصص», «التالي», fill the details, tick the terms, «إضافة الهوية».",
+          "A new company sign-up from the start, through to the code.",
+          "Automated: CompanySignupForm.steps.spec (2 steps for a company, 3 for an office).",
+        ],
+        ar: [
+          "بحساب مسجل: «إضافة حساب» › شركة: اكتب الاسم واختر «التخصص» ثم «التالي» واملأ التفاصيل ووافق على الشروط ثم «إضافة الهوية».",
+          "تسجيل شركة جديدة من البداية حتى الرمز.",
+          "آلياً: CompanySignupForm.steps.spec (خطوتان للشركة وثلاث للمكتب).",
+        ],
+      },
+      updatedIn: "fix/company-signup-two-steps",
+    },
+    {
       id: "mobile-company-signup-specialty",
       title: {
         en: "Company sign-up asks «التخصص», not the licence; the quote sheet shows it fixed",

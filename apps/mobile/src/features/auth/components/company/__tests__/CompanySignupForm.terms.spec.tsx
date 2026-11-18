@@ -41,7 +41,7 @@ async function reachLastStep(includeAccountFields: boolean) {
       includeAccountFields={includeAccountFields}
     />,
   );
-  await act(async () => fireEvent.press(screen.getByText('التالي')));
+  // A company: two steps (name and «التخصص», then its details)
   await act(async () => fireEvent.press(screen.getByText('التالي')));
   return { screen, onSubmit };
 }
