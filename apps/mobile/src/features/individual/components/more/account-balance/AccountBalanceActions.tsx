@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { startNewAd } from '@/shared/navigation/newAdLauncher';
+
 interface AccountBalanceActionsProps {
   hasHistory: boolean;
 }
@@ -20,7 +22,7 @@ export function AccountBalanceActions({ hasHistory }: AccountBalanceActionsProps
         <View className="gap-3">
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => router.push('/add-listing')}
+            onPress={() => startNewAd()}
             className="h-12 w-full items-center justify-center rounded-[24px] bg-[#15304D]"
           >
             <Text className="font-cairo-semibold text-sm text-white">

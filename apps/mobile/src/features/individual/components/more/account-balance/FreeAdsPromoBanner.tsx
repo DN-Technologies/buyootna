@@ -1,13 +1,13 @@
 import { Image as ExpoImage } from 'expo-image';
-import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
+
+import { startNewAd } from '@/shared/navigation/newAdLauncher';
 
 interface FreeAdsPromoBannerProps {
   freeAdsRemaining: number;
 }
 
 export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps) {
-  const router = useRouter();
 
   return (
     <View className="mx-5 mt-4 rounded-[8px] border border-[#ECECEC] bg-white p-3">
@@ -38,7 +38,7 @@ export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps
 
       <TouchableOpacity
         activeOpacity={0.7}
-        onPress={() => router.push('/add-listing')}
+        onPress={() => startNewAd()}
         className="mt-3"
       >
         <Text className="text-right font-cairo-bold text-[14px] text-[#15304D]">

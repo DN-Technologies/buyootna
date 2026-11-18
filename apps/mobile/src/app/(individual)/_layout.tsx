@@ -1,12 +1,14 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { router, Tabs } from 'expo-router';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { individualTabOptions } from '@/features/individual/navigation/individualTabOptions';
 import PlusActionsSheet from '@/shared/components/add-listing/PlusActionsSheet';
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import AuthGuardSheet from '@/shared/components/auth/AuthGuardSheet';
 import CustomTabBar from '@/shared/components/navigation/CustomTabBar';
+import { useStartNewAd } from '@/shared/hooks/properties/useStartNewAd';
+import { setNewAdLauncher } from '@/shared/navigation/newAdLauncher';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { presentSheet } from '@/shared/utils/presentSheet';
 
@@ -30,6 +32,19 @@ export default function MainLayout() {
   const handleOpenQuotaSheet = () => {
     presentSheet(quotaSheetRef);
   };
+
+  // Every «إضافة إعلان» outside the «+» sheet (نشاطي's «+», the free-ad
+  // banners, the map) asks for the package first too (see newAdLauncher)
+  const newAd = useStartNewAd({
+    openForm: () => router.push('/add-listing'),
+    onNoPackage: handleOpenQuotaSheet,
+  });
+  const startRef = useRef(newAd.start);
+  startRef.current = newAd.start;
+  useEffect(() => {
+    setNewAdLauncher(() => void startRef.current());
+    return () => setNewAdLauncher(null);
+  }, []);
 
   return (
     <>
@@ -75,6 +90,7 @@ export default function MainLayout() {
         onBrowsePackages={() => router.push('/plans')}
       />
       <AuthGuardSheet ref={authGuardSheetRef} />
+      {newAd.sheets}
     </>
   );
 }

@@ -17,6 +17,11 @@ jest.mock('@/shared/api/api', () => ({
   __esModule: true,
   default: { patch: jest.fn(), delete: jest.fn() },
 }));
+// A new ad goes through the package step (newAdLauncher has its own spec)
+const mockStartNewAd = jest.fn();
+jest.mock('@/shared/navigation/newAdLauncher', () => ({
+  startNewAd: () => mockStartNewAd(),
+}));
 // «نشر» on a draft has its own spec (useDraftPublish)
 const mockPublishDraft = jest.fn();
 jest.mock('@/shared/hooks/properties/useDraftPublish', () => ({

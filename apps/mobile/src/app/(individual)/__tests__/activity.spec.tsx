@@ -28,6 +28,10 @@ jest.mock('@/shared/components/auth/AuthGuardSheet', () => {
   });
 });
 jest.mock('@shopify/flash-list');
+const mockStartNewAd = jest.fn();
+jest.mock('@/shared/navigation/newAdLauncher', () => ({
+  startNewAd: () => mockStartNewAd(),
+}));
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), setParams: jest.fn() },
@@ -195,8 +199,18 @@ describe('ActivityScreen', () => {
       flashListSpy.mockRestore();
     });
 
+    // Owner: a new ad asks for the package first, as the tab bar's «+»
+    it('the header + on اعلاناتي starts a new ad through the package step', async () => {
+      const { getByText, getByTestId } = await render(<ActivityScreen />);
+
+      await fireEvent.press(getByText('اعلاناتي'));
+      await fireEvent.press(getByTestId('activity-add-btn'));
+
+      expect(mockStartNewAd).toHaveBeenCalledTimes(1);
+      expect(router.push).not.toHaveBeenCalledWith('/add-listing');
+    });
+
     it.each([
-      ['اعلاناتي', '/add-listing'],
       ['عروضي', '/request-quote'],
       ['تنبيهاتي', '/add-alert'],
     ])('the header + on %s opens %s', async (tab, route) => {
