@@ -7,19 +7,19 @@ export interface RequestDetailsAttachmentsProps {
   onPhotoPress?: (index: number) => void;
 }
 
-const DEFAULT_IMAGES = [
-  'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80',
-  'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=400&q=80',
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80',
-];
-
 export default function RequestDetailsAttachments({
-  images = DEFAULT_IMAGES,
-  totalAttachmentsCount = 3,
+  images = [],
+  totalAttachmentsCount,
   onPhotoPress,
 }: RequestDetailsAttachmentsProps) {
-  const displayImages = images.length > 0 ? images.slice(0, 3) : DEFAULT_IMAGES;
-  const extraCount = Math.max(0, totalAttachmentsCount - 2);
+  // Only the client's own photos: no stock pictures when there are none
+  // (they showed as if the client had sent them)
+  if (images.length === 0) return null;
+  const displayImages = images.slice(0, 3);
+  const total = Math.max(images.length, totalAttachmentsCount ?? 0);
+  // Three tiles; past three, the last shows «+N» for the ones not shown
+  // (with exactly three, all three show, nothing covered)
+  const extraCount = total > 3 ? total - 2 : 0;
 
   return (
     <View className="mt-4">

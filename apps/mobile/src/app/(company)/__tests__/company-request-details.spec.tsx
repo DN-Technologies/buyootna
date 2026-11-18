@@ -1,3 +1,6 @@
+// Native gesture-handler stand-ins (the photo viewer)
+import 'react-native-gesture-handler/jestSetup';
+
 /* eslint-disable @typescript-eslint/no-require-imports */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
@@ -47,6 +50,13 @@ jest.mock('@/shared/api/reports.service', () => ({
 }));
 
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+// The viewer's zoom layer needs native Reanimated; each photo is plain here
+jest.mock('@/shared/components/media/ZoomableImage', () => {
+  const { Text: RNText } = jest.requireActual('react-native');
+  return function MockZoomableImage({ uri }: { uri: string }) {
+    return <RNText>{uri}</RNText>;
+  };
+});
 
 // The screen invalidates the request lists after acting
 function CompanyRequestDetailsScreen() {
@@ -209,8 +219,8 @@ describe('CompanyRequestDetailsScreen (real data)', () => {
     );
   });
 
-  it('renders attached photos gallery with +extra count indicator', async () => {
-    const { getByTestId, getByText } = await render(
+  it('shows the three attached photos, none covered', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(
       <CompanyRequestDetailsScreen />,
     );
 
@@ -218,9 +228,18 @@ describe('CompanyRequestDetailsScreen (real data)', () => {
     expect(getByTestId('request-details-photo-0')).toBeTruthy();
     expect(getByTestId('request-details-photo-1')).toBeTruthy();
     expect(getByTestId('request-details-photo-2')).toBeTruthy();
-    expect(getByTestId('request-details-photo-extra-count')).toHaveTextContent(
-      '+1',
-    );
+    // Exactly three: nothing hidden, so no «+N» over the third
+    expect(queryByTestId('request-details-photo-extra-count')).toBeNull();
+  });
+
+  // QA: a photo showed a placeholder «معاينة الصورة» alert
+  it('a photo opens full screen at that photo', async () => {
+    const { getByTestId } = await render(<CompanyRequestDetailsScreen />);
+
+    await fireEvent.press(getByTestId('request-details-photo-1'));
+
+    expect(getByTestId('image-viewer-modal')).toBeTruthy();
+    expect(getByTestId('image-viewer-counter')).toHaveTextContent('2 / 3');
   });
 
   it('renders request description section', async () => {
