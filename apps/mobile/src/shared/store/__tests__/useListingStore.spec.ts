@@ -359,3 +359,49 @@ describe('isListingFormValid', () => {
     expect(valid()).toBe(true);
   });
 });
+
+// QA: «سعر غير معلن» on an edit was ignored; the ad kept its old price
+describe('useListingStore an edit clears what it hides', () => {
+  beforeEach(() => useListingStore.getState().resetForm());
+
+  const payload = () => useListingStore.getState().buildApiPayload(false, []);
+
+  it('sends price null for «سعر غير معلن», on every deal type', () => {
+    const { setListingType, updateField } = useListingStore.getState();
+    for (const type of ['sell', 'rent', 'exchange'] as const) {
+      useListingStore.getState().resetForm();
+      setListingType(type);
+      updateField('isEdit', true);
+      updateField('price', '650000');
+      updateField('monthlyRent', '450');
+      updateField('showPrice', false);
+      expect(payload().price).toBeNull();
+    }
+  });
+
+  it('sends propertyIncome null when «مدخول العقار» is turned off', () => {
+    const { setListingType, updateField } = useListingStore.getState();
+    setListingType('sell');
+    updateField('isEdit', true);
+    updateField('propertyIncome', '900');
+    updateField('showIncome', false);
+    expect(payload().propertyIncome).toBeNull();
+  });
+
+  it('a shown price is still sent, and a new ad just leaves a hidden one out', () => {
+    const { setListingType, updateField } = useListingStore.getState();
+    setListingType('sell');
+    updateField('isEdit', true);
+    updateField('showPrice', true);
+    updateField('price', '650000');
+    expect(payload().price).toBe(650000);
+
+    useListingStore.getState().resetForm();
+    setListingType('sell');
+    updateField('showPrice', false);
+    updateField('price', '650000');
+    const fresh = payload();
+    expect('price' in fresh).toBe(false);
+    expect('propertyIncome' in fresh).toBe(false);
+  });
+});

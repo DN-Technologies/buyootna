@@ -1,3 +1,6 @@
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
+
 import { CreatePropertyDto } from '../../dto/create-property.dto';
 import { setupMutationsService } from './mutations.harness';
 
@@ -81,6 +84,61 @@ describe('PropertiesMutationsService clear price', () => {
     );
     await expect(h.service.renew(OFFICE, 'prop-1')).rejects.toMatchObject({
       response: { code: 'PRICE_NOT_CLEAR' },
+    });
+  });
+
+  // QA: «سعر غير معلن» on an edit was ignored; the ad kept its old price
+  describe('an edit to «سعر غير معلن»', () => {
+    it("clears the price and the income of an individual's ad", async () => {
+      as('INDIVIDUAL');
+      h.owned(
+        'ACTIVE',
+        { type: 'SALE', price: 650000, propertyIncome: 900 },
+        'person-1',
+      );
+      h.property.update.mockResolvedValue({ id: 'prop-1', status: 'ACTIVE' });
+
+      await h.service.update('person-1', 'prop-1', {
+        price: null,
+        propertyIncome: null,
+      });
+
+      const data = (
+        h.property.update.mock.calls[0] as [{ data: Record<string, unknown> }]
+      )[0].data;
+      expect(data.price).toBeNull();
+      expect(data.propertyIncome).toBeNull();
+    });
+
+    it("still refuses it on an office's sale ad (a price is required)", async () => {
+      h.owned(
+        'ACTIVE',
+        { type: 'SALE', price: 90000, description: 'شقة' },
+        OFFICE,
+      );
+      await expect(
+        h.service.update(OFFICE, 'prop-1', { price: null }),
+      ).rejects.toMatchObject({ response: { code: 'PRICE_REQUIRED' } });
+    });
+
+    it('the request keeps null (it clears), and numbers stay numbers', async () => {
+      const dto = plainToInstance(CreatePropertyDto, {
+        ...ad({}),
+        type: 'SALE',
+        price: null,
+        propertyIncome: null,
+      });
+      expect(dto.price).toBeNull();
+      expect(dto.propertyIncome).toBeNull();
+      expect(
+        (await validate(dto)).filter((e) => e.property === 'price'),
+      ).toEqual([]);
+
+      const priced = plainToInstance(CreatePropertyDto, {
+        ...ad({}),
+        price: '450',
+      });
+      expect(priced.price).toBe(450);
     });
   });
 });
