@@ -584,31 +584,33 @@ export const mobileShared: DocSection = {
       },
       acceptanceCriteria: {
         en: [
-          "A paid invoice's «تحميل» asks for a folder, then saves «فاتورة-<رقم>.pdf» there and shows «تم التحميل».",
-          "The top-bar download saves «كشف-الفواتير.pdf» the same way; no share sheet.",
+          "Android: a paid invoice's «تحميل» asks for a folder, then saves «فاتورة-<رقم>.pdf» there and shows «تم التحميل».",
+          "iPhone: «تحميل» opens iOS's sheet with «فاتورة-<رقم>.pdf», and «حفظ في الملفات» saves it in Files (no folder picker; saving into a picked folder didn't work on iPhone).",
+          "The top-bar download saves «كشف-الفواتير.pdf» the same way on each platform.",
           "The second download in the same session saves without asking again.",
           "Service invoices (card, details, top bar) save the same way.",
-          "Cancelling the folder picker saves nothing.",
+          "Cancelling the folder picker (Android) or the sheet (iPhone) saves nothing.",
         ],
         ar: [
-          "«تحميل» في فاتورة مدفوعة يطلب مجلداً ثم يحفظ «فاتورة-<رقم>.pdf» ويظهر «تم التحميل».",
-          "أيقونة التحميل في الأعلى تحفظ «كشف-الفواتير.pdf» بالطريقة نفسها؛ دون نافذة المشاركة.",
+          "Android: «تحميل» في فاتورة مدفوعة يطلب مجلداً ثم يحفظ «فاتورة-<رقم>.pdf» ويظهر «تم التحميل».",
+          "iPhone: «تحميل» يفتح نافذة iOS بالملف «فاتورة-<رقم>.pdf»، و«حفظ في الملفات» يحفظه في الملفات (دون اختيار مجلد؛ لم يكن الحفظ في مجلد مختار يعمل على iPhone).",
+          "أيقونة التحميل في الأعلى تحفظ «كشف-الفواتير.pdf» بالطريقة نفسها على كل منصة.",
           "التحميل الثاني في الجلسة نفسها يحفظ دون سؤال.",
           "فواتير الخدمات (البطاقة والتفاصيل والأعلى) تحفظ بالطريقة نفسها.",
-          "إلغاء اختيار المجلد لا يحفظ شيئاً.",
+          "إلغاء اختيار المجلد (Android) أو النافذة (iPhone) لا يحفظ شيئاً.",
         ],
       },
       testScenarios: {
         en: [
-          "On iOS: الفواتير → «تحميل» on a paid invoice → pick a folder in Files → open Files and find the PDF.",
+          "On iPhone: الفواتير → «تحميل» on a paid invoice → «حفظ في الملفات» → pick a folder → open Files and find «فاتورة-<رقم>.pdf».",
           "Repeat on Android (pick Downloads), and with the top-bar icon.",
         ],
         ar: [
-          "على iOS: الفواتير ← «تحميل» في فاتورة مدفوعة ← اختر مجلداً في الملفات ← افتح الملفات وابحث عن الملف.",
+          "على iPhone: الفواتير ← «تحميل» في فاتورة مدفوعة ← «حفظ في الملفات» ← اختر مجلداً ← افتح الملفات وابحث عن «فاتورة-<رقم>.pdf».",
           "كرر على Android (اختر التنزيلات)، وبأيقونة الأعلى.",
         ],
       },
-      updatedIn: "fix/invoice-download",
+      updatedIn: "fix/invoice-card-download",
     },
     {
       id: "mobile-home-filter-sheet",
