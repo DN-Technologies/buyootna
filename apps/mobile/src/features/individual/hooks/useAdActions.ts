@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import apiClient from '@/shared/api/api';
 import { useDraftPublish } from '@/shared/hooks/properties/useDraftPublish';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { startNewAd } from '@/shared/navigation/newAdLauncher';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { shareProperty } from '@/shared/utils/helpers/property';
@@ -287,8 +288,9 @@ export function useAdActions({
   };
 
   const handlePromoAction = () => {
-    const route = freeAdsRemaining > 0 ? '/add-listing' : '/plans';
-    router.push(route as any);
+    // A free ad left: a new ad (package step first); none: the packages
+    if (freeAdsRemaining > 0) startNewAd();
+    else router.push('/plans');
   };
 
   return {

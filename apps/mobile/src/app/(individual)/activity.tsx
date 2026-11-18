@@ -15,6 +15,7 @@ import {
   TABS,
 } from '@/features/individual/components/activity/constants';
 import { useActivityScreen } from '@/features/individual/hooks/useActivityScreen';
+import { startNewAd } from '@/shared/navigation/newAdLauncher';
 
 export default function ActivityScreen() {
   const screen = useActivityScreen();
@@ -45,7 +46,12 @@ export default function ActivityScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <ActivityHeader
-        onAddPress={() => router.push(ADD_ROUTE_BY_TAB[activeTab] as any)}
+        // A new ad asks for the package first, as the tab bar's «+» does
+        onAddPress={() =>
+          activeTab === 'ads'
+            ? startNewAd()
+            : router.push(ADD_ROUTE_BY_TAB[activeTab] as any)
+        }
         onMenuPress={
           isAlertsTab
             ? alertActions.handleOpenOptionsMenu

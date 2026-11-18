@@ -30,8 +30,8 @@ const routes = {
   '(individual)/add-listing/preview': page('preview'),
 };
 
-async function start() {
-  const view = renderRouter(routes, { initialUrl: '/activity' });
+async function start(initialUrl = '/activity') {
+  const view = renderRouter(routes, { initialUrl });
   await view;
   // Not the result itself: it is a thenable, which an async return unwraps
   return { getPathname: () => view.getPathname() };
@@ -69,6 +69,19 @@ describe('«إضافة إعلان» after a saved draft', () => {
       await go(() => router.back());
       expect(view.getPathname()).toBe('/activity');
     }
+  });
+
+  // QA (owner): starting from the home, as the app opens, Back from the
+  // new form went to الرئيسية instead of نشاطي
+  it('from the home: draft, then «+» and Back return to نشاطي', async () => {
+    const view = await start('/home');
+    await saveDraftFromPreview();
+    expect(view.getPathname()).toBe('/activity');
+
+    await go(() => router.push('/add-listing'));
+    expect(view.getPathname()).toBe('/add-listing');
+    await go(() => router.back());
+    expect(view.getPathname()).toBe('/activity');
   });
 
   it('the form still goes to its preview and back', async () => {
