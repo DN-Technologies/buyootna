@@ -306,6 +306,43 @@ export const mobileCompany: DocSection = {
       updatedIn: "feat/company-verification-request",
     },
     {
+      id: "mobile-selection-sheet-scrolls-to-end",
+      title: {
+        en: "«اختر التخصص» (and every «اختر …» list sheet) scrolls to its last option",
+        ar: "«اختر التخصص» (وكل قائمة «اختر …») تُمرَّر حتى آخر خيار",
+      },
+      priority: "P1",
+      story: {
+        en: "QA: on the last step of creating a company, the «التخصص» list couldn't be scrolled to its last options. The shared list sheet (SelectionBottomSheet) sized itself to its whole list, which laid the list out past the screen's edge, so there was nothing left to scroll. It now keeps its 50% / 75% heights and uses the sheet's own scroll list, which ends clear of the home bar. The same sheet serves «اختر النشاط», «اختر نطاقات الخدمة», the verification request's specialty and the office market's lists.",
+        ar: "QA: في الخطوة الأخيرة من إنشاء شركة لم يكن ممكناً تمرير قائمة «التخصص» حتى آخر خياراتها. كانت ورقة القوائم المشتركة (SelectionBottomSheet) تأخذ طول القائمة كلها فتمتد القائمة خارج حافة الشاشة، فلا يبقى ما يُمرَّر. صارت تحافظ على ارتفاعي 50% و75% وتستخدم قائمة التمرير الخاصة بالورقة، وتنتهي فوق شريط الشاشة السفلي. والورقة نفسها تخدم «اختر النشاط» و«اختر نطاقات الخدمة» وتخصص طلب التوثيق وقوائم سوق المكتب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Creating a company, last step: «التخصص» opens the list; scrolling reaches the last specialty, above the home bar, and choosing it fills the field.",
+          "Dragging the sheet up to 75% still works, and the list scrolls there too.",
+          "The other «اختر …» list sheets scroll to their end as well.",
+        ],
+        ar: [
+          "عند إنشاء شركة، الخطوة الأخيرة: «التخصص» تفتح القائمة؛ والتمرير يصل إلى آخر تخصص فوق شريط الشاشة السفلي، واختياره يملأ الحقل.",
+          "سحب الورقة إلى 75% ما زال يعمل، والقائمة تُمرَّر هناك أيضاً.",
+          "قوائم «اختر …» الأخرى تُمرَّر حتى نهايتها كذلك.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone with a home bar and on Android: create a company, open «التخصص», scroll to the end, choose the last option.",
+          "Open «طلب التوثيق» and choose the last specialty there.",
+          "Automated: SelectionBottomSheet.spec (fixed heights, scroll list padding, the last option selectable).",
+        ],
+        ar: [
+          "على آيفون بشريط سفلي وعلى أندرويد: أنشئ شركة وافتح «التخصص» ومرّر إلى النهاية واختر آخر خيار.",
+          "افتح «طلب التوثيق» واختر آخر تخصص هناك.",
+          "آلياً: SelectionBottomSheet.spec (ارتفاعات ثابتة، وهامش قائمة التمرير، وإمكانية اختيار آخر خيار).",
+        ],
+      },
+      updatedIn: "fix/selection-sheet-scroll-to-end",
+    },
+    {
       id: "mobile-company-signup-specialty",
       title: {
         en: "Company sign-up asks «التخصص», not the licence; the quote sheet shows it fixed",
