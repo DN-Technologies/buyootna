@@ -53,11 +53,14 @@ export function useOfficeAddListing() {
     useState<OfficeListingType>('sell');
   const [governorate, setGovernorate] = useState('');
   const [area, setArea] = useState('');
-  const [mapLocation, setMapLocation] = useState('الكويت، شارع الخليج العربي');
+  // Every field starts empty: a made-up value (a PACI number, an address,
+  // 300 م2, a price…) got published when the office skipped it (owner).
+  // The examples are the fields' placeholders
+  const [mapLocation, setMapLocation] = useState('');
   const [category, setCategory] = useState('');
-  const [space, setSpace] = useState('300 م2');
-  const [propertyAge, setPropertyAge] = useState('جديد');
-  const [paciNumber, setPaciNumber] = useState('768954093');
+  const [space, setSpace] = useState('');
+  const [propertyAge, setPropertyAge] = useState('');
+  const [paciNumber, setPaciNumber] = useState('');
 
   // Steppers
   const [roomsCount, setRoomsCount] = useState(1);
@@ -65,8 +68,8 @@ export function useOfficeAddListing() {
   const [floorsCount, setFloorsCount] = useState(0);
 
   // Exchange specific years (Figma 4494:142486, 4494:142573)
-  const [requestYear, setRequestYear] = useState('2019');
-  const [requiredYear, setRequiredYear] = useState('2025');
+  const [requestYear, setRequestYear] = useState('');
+  const [requiredYear, setRequiredYear] = useState('');
   const [allocationState, setAllocationState] = useState('');
 
   // Features / Orientation (Figma 4494:141814, 4494:142357)
@@ -74,7 +77,7 @@ export function useOfficeAddListing() {
 
   // Price & Income (Figma 4494:141833, 4494:142107)
   const [isPriceActive, setIsPriceActive] = useState(true);
-  const [price, setPrice] = useState('150,000');
+  const [price, setPrice] = useState('');
   const [isIncomeActive, setIsIncomeActive] = useState(false);
   const [income, setIncome] = useState('');
 
@@ -168,7 +171,7 @@ export function useOfficeAddListing() {
         ? { id: selectedCategory.id, label: selectedCategory.label }
         : null,
     );
-    updateField('areaSize', space.replace(/[^\d.]/g, '') || '300');
+    updateField('areaSize', space.replace(/[^\d.]/g, ''));
     updateField('propertyAge', propertyAge);
     updateField('automatedNumber', paciNumber);
     updateField('rooms', roomsCount);
@@ -196,33 +199,12 @@ export function useOfficeAddListing() {
     updateField('adLevel', selectedPlan === 'silver' ? 'premium' : 'normal');
   };
 
+  // The full preview, where the ad is checked and really published. The
+  // dialog here had «تأكيد ونشر», which said «تم نشر الإعلان» and published
+  // nothing (owner: no fake data)
   const handlePreviewAd = () => {
     syncStoreAndNavigate();
-
-    Alert.alert(
-      'معاينة الإعلان',
-      `تم حفظ بيانات الإعلان بنجاح (${
-        listingType === 'sell'
-          ? 'بيع'
-          : listingType === 'rent'
-          ? 'إيجار'
-          : 'بدل'
-      }). هل ترغب في نشره الآن؟`,
-      [
-        { text: 'تعديل', style: 'cancel' },
-        {
-          text: 'معاينة كاملة',
-          onPress: () => router.push('/(office)/(listing)/office-ad-preview'),
-        },
-        {
-          text: 'تأكيد ونشر',
-          onPress: () => {
-            Alert.alert('نجاح', 'تم نشر الإعلان بنجاح في منصة بيوتنا!');
-            router.back();
-          },
-        },
-      ],
-    );
+    router.push('/(office)/(listing)/office-ad-preview');
   };
 
   return {

@@ -551,8 +551,8 @@ export function isListingFormValid(state: ListingStateData): boolean {
   if (isExchange) {
     if (!state.requestYear || !state.requiredYear) return false;
   } else if (!state.isEdit) {
-    // Ads published before these became required can still be edited
-    if (!state.automatedNumber) return false;
+    // Ads published before this became required can still be edited.
+    // الرقم الالي للعقار is optional (owner)
     if (fields.propertyAge && !state.propertyAge) return false;
   }
 

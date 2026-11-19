@@ -109,7 +109,8 @@ export default function PropertyAgeYearsRow({
       )}
       <NumberField
         label="الرقم الالي للعقار"
-        required={required}
+        // Optional (owner)
+        required={false}
         placeholder="768954093"
         value={automatedNumber}
         onChange={onChangeAutomatedNumber}
