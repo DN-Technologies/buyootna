@@ -145,12 +145,15 @@ export default function OfficePropertyInfoSection({ office }: SectionProps) {
       <OfficeField label="الموقع على الخريطة" required>
         <TouchableOpacity
           activeOpacity={0.8}
-          onPress={office.showMapLocationAlert}
+          onPress={office.openMapPicker}
           className="h-[46px] w-full flex-row items-center justify-between rounded-md border border-[#ECECEC] bg-white px-3"
           testID="button-map-location"
         >
           <Ionicons name="location-outline" size={18} color="#15304D" />
-          <Text className="font-cairo-regular text-sm text-[#979797]">
+          <Text
+            numberOfLines={1}
+            className={`flex-1 text-right font-cairo-regular text-sm ${office.mapLocation ? 'text-[#111111]' : 'text-[#979797]'}`}
+          >
             {office.mapLocation || 'حدد الموقع على الخريطة'}
           </Text>
         </TouchableOpacity>

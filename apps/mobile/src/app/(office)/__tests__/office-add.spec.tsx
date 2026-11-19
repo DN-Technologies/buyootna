@@ -35,6 +35,21 @@ jest.mock('@/shared/api/contactPhone.service', () => ({
   },
 }));
 
+// The real map picker, reduced to its props (owner: the field only said
+// «تم تحديد الإحداثيات» and opened no map)
+let mockMapProps: {
+  visible: boolean;
+  onConfirm: (name: string, lat: number, lng: number) => void;
+  onClose: () => void;
+};
+jest.mock('@/shared/components/map/MapPickerModal', () => ({
+  __esModule: true,
+  default: (props: typeof mockMapProps) => {
+    mockMapProps = props;
+    return null;
+  },
+}));
+
 jest.mock('expo-image-picker', () => ({
   launchImageLibraryAsync: jest.fn().mockResolvedValue({
     canceled: false,
@@ -399,6 +414,35 @@ describe('OfficeAddScreen (All 10 Figma States & Features)', () => {
       'نجاح',
       expect.stringContaining('تم نشر الإعلان'),
     );
+  });
+
+  it('«الموقع على الخريطة» opens the map, and the picked place goes on the ad', async () => {
+    const { getByTestId, getByText } = await renderWithClient(<OfficeAddScreen />);
+    expect(mockMapProps.visible).toBe(false);
+
+    await act(async () => {
+      fireEvent.press(getByTestId('button-map-location'));
+    });
+    expect(mockMapProps.visible).toBe(true);
+    expect(Alert.alert).not.toHaveBeenCalledWith('تحديد الموقع', expect.anything());
+
+    await act(async () => {
+      mockMapProps.onConfirm('الشرق، قطعة 5', 29.37, 47.98);
+      mockMapProps.onClose();
+    });
+    expect(getByText('الشرق، قطعة 5')).toBeTruthy();
+
+    await act(async () => {
+      fireEvent.changeText(getByTestId('input-area'), 'السالمية');
+      fireEvent.changeText(getByTestId('input-price'), '150000');
+      fireEvent.changeText(getByTestId('input-phone'), '58094586');
+    });
+    await act(async () => {
+      fireEvent.press(getByTestId('button-preview-ad'));
+    });
+    const form = useListingStore.getState();
+    expect(form.mapLocation).toBe('29.37,47.98');
+    expect(form.mapLocationLabel).toBe('الشرق، قطعة 5');
   });
 
   // Owner: a made-up PACI number (and address, size, price…) got published
