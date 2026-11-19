@@ -22,3 +22,13 @@ export function areaOfLocation(location?: string | null): string {
   const at = value.lastIndexOf(' - ');
   return at >= 0 ? value.slice(at + 3).trim() || value : value;
 }
+
+/** «مناطق تقديم الخدمة»: the whole of Kuwait (owner: «كل المناطق» was wrong). */
+export const ALL_GOVERNORATES = 'كل المحافظات';
+const OLD_ALL_GOVERNORATES = ['كل المناطق', 'جميع مناطق الكويت'];
+
+/** A saved service area, with an older whole-of-Kuwait label renamed. */
+export function normalizeServiceAreas(value?: string | null): string {
+  const v = value?.trim() ?? '';
+  return OLD_ALL_GOVERNORATES.includes(v) ? ALL_GOVERNORATES : v;
+}

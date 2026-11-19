@@ -22,6 +22,7 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { readableLocation } from '@/shared/utils/location';
+import { normalizeServiceAreas } from '@/shared/utils/location';
 import { emailForSave } from '@/shared/utils/profileEmail';
 
 // Minimal shape both expo pickers satisfy (DocumentPicker asset, and the
@@ -110,7 +111,7 @@ export function useCompanyEditProfile() {
       hqLocation: readableLocation(companyData?.hqLocation),
       latitude: companyData?.latitude?.toString() ?? '',
       longitude: companyData?.longitude?.toString() ?? '',
-      serviceAreas: companyData?.serviceAreas || '',
+      serviceAreas: normalizeServiceAreas(companyData?.serviceAreas),
       about: companyData?.about || '',
       workingHours: companyData?.workingHours
         ? JSON.stringify(companyData.workingHours)
