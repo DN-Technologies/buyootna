@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import MapPickerModal from '@/shared/components/map/MapPickerModal';
+
 import { ImageDropzone } from './ImageDropzone';
 import { ListingTypeSelector } from './ListingTypeSelector';
 import OfficeAddTopBar from './OfficeAddTopBar';
@@ -86,6 +88,17 @@ export default function OfficeAddListingScreen() {
         options={office.pickerOptions}
         onSelect={office.selectPickerItem}
         onClose={() => office.setActivePicker(null)}
+      />
+
+      {/* «الموقع على الخريطة»: the same map as a person's ad (owner) */}
+      <MapPickerModal
+        visible={office.showMapPicker}
+        onClose={office.closeMapPicker}
+        onConfirm={office.confirmMapLocation}
+        initialLat={office.mapPoint?.lat}
+        initialLng={office.mapPoint?.lng}
+        initialAddressLabel={office.mapLocation || undefined}
+        initialDetails={office.addressDetails ?? undefined}
       />
       </View>
     </SafeAreaView>

@@ -9,6 +9,41 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-ad-real-map",
+      title: {
+        en: "An office ad's «الموقع على الخريطة» opens the real map and publishes the place",
+        ar: "«الموقع على الخريطة» في إعلان المكتب يفتح الخريطة الحقيقية وينشر المكان",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: in an office's إضافة إعلان, «الموقع على الخريطة» only showed «تم تحديد الإحداثيات على الخريطة بنجاح» — no map opened and no place was saved. It now opens the same map picker as a person's ad: move the pin, confirm, and the field shows the address. The point, the address and its details go on the ad as for a person's ad (mapLocation, mapLocationLabel, addressDetails), so the published ad shows the place on its map.",
+        ar: "المالك: في إضافة إعلان المكتب كان «الموقع على الخريطة» يعرض فقط «تم تحديد الإحداثيات على الخريطة بنجاح» — دون فتح خريطة ولا حفظ مكان. صار يفتح منتقي الخريطة نفسه في إعلان الفرد: حرّك الدبوس وأكّد، فيعرض الحقل العنوان. وتُرسل النقطة والعنوان وتفاصيله مع الإعلان كما في إعلان الفرد، فيظهر المكان على خريطة الإعلان المنشور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping «الموقع على الخريطة» opens the map picker (no «تم تحديد الإحداثيات» alert).",
+          "After confirming, the field shows the picked address; opening it again starts on that pin.",
+          "The published ad carries the point and shows it on its map.",
+        ],
+        ar: [
+          "الضغط على «الموقع على الخريطة» يفتح منتقي الخريطة (دون تنبيه «تم تحديد الإحداثيات»).",
+          "بعد التأكيد يعرض الحقل العنوان المختار؛ وفتحه مجدداً يبدأ عند الدبوس نفسه.",
+          "الإعلان المنشور يحمل النقطة ويعرضها على خريطته.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: إضافة إعلان › «الموقع على الخريطة», pick a place, fill the rest, preview and publish; open the ad's map.",
+          "Automated: office-add.spec («الموقع على الخريطة» opens the map, and the picked place goes on the ad).",
+        ],
+        ar: [
+          "كمكتب: إضافة إعلان › «الموقع على الخريطة»، اختر مكاناً واملأ الباقي ثم عاين وانشر؛ وافتح خريطة الإعلان.",
+          "آلياً: office-add.spec («الموقع على الخريطة» يفتح الخريطة ويصل المكان المختار إلى الإعلان).",
+        ],
+      },
+      updatedIn: "fix/office-ad-real-map",
+    },
+    {
       id: "mobile-office-plans",
       title: {
         en: "An office's «الباقات»: الاساسية, العادية and الفضية",

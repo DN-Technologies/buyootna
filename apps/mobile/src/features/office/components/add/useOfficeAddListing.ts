@@ -7,6 +7,7 @@ import { Alert } from 'react-native';
 import { groupWalletSlots } from '@/features/individual/utils/planWallet';
 import { OfficeListingType } from '@/features/office/types';
 import { plansService } from '@/shared/api/plans.service';
+import type { AddressDetails } from '@/shared/components/map/picker/addressTypes';
 import { useContactPhonePrefill } from '@/shared/hooks/auth/useContactPhonePrefill';
 import { useFreshListingForm } from '@/shared/hooks/properties/useFreshListingForm';
 import { useListingStore } from '@/shared/store/useListingStore';
@@ -57,6 +58,15 @@ export function useOfficeAddListing() {
   // 300 م2, a price…) got published when the office skipped it (owner).
   // The examples are the fields' placeholders
   const [mapLocation, setMapLocation] = useState('');
+  // «الموقع على الخريطة»: the point and address picked on the real map
+  // (owner: it only said «تم تحديد الإحداثيات» and saved nothing)
+  const [mapPoint, setMapPoint] = useState<{ lat: number; lng: number } | null>(
+    null,
+  );
+  const [addressDetails, setAddressDetails] = useState<AddressDetails | null>(
+    null,
+  );
+  const [showMapPicker, setShowMapPicker] = useState(false);
   const [category, setCategory] = useState('');
   const [space, setSpace] = useState('');
   const [propertyAge, setPropertyAge] = useState('');
@@ -146,11 +156,18 @@ export function useOfficeAddListing() {
     setActivePicker(null);
   };
 
-  const showMapLocationAlert = () =>
-    Alert.alert(
-      'تحديد الموقع',
-      'تم تحديد الإحداثيات على الخريطة بنجاح.',
-    );
+  const openMapPicker = () => setShowMapPicker(true);
+  const closeMapPicker = () => setShowMapPicker(false);
+  const confirmMapLocation = (
+    addressName: string,
+    lat: number,
+    lng: number,
+    details?: AddressDetails,
+  ) => {
+    setMapLocation(addressName);
+    setMapPoint({ lat, lng });
+    setAddressDetails(details ?? null);
+  };
 
   const showMapInfoAlert = () =>
     Alert.alert(
@@ -172,6 +189,10 @@ export function useOfficeAddListing() {
         : null,
     );
     updateField('areaSize', space.replace(/[^\d.]/g, ''));
+    // The picked point is published with the ad, as a person's ad
+    updateField('mapLocation', mapPoint ? `${mapPoint.lat},${mapPoint.lng}` : null);
+    updateField('mapLocationLabel', mapPoint ? mapLocation : null);
+    updateField('addressDetails', mapPoint ? addressDetails : null);
     updateField('propertyAge', propertyAge);
     updateField('automatedNumber', paciNumber);
     updateField('rooms', roomsCount);
@@ -220,7 +241,12 @@ export function useOfficeAddListing() {
     area,
     setArea,
     mapLocation,
-    showMapLocationAlert,
+    mapPoint,
+    addressDetails,
+    showMapPicker,
+    openMapPicker,
+    closeMapPicker,
+    confirmMapLocation,
     category,
     setCategory,
     space,
