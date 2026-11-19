@@ -48,7 +48,7 @@ function YearsOrAgeRow({ office }: SectionProps) {
     <View className="w-full flex-row gap-2">
       <OfficeTextField
         flex
-        required
+        // Optional (owner)
         label="الرقم الالي للعقار"
         value={office.paciNumber}
         onChangeText={office.setPaciNumber}

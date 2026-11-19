@@ -35,8 +35,8 @@ export function useDeleteAccount() {
     showAlert(
       'حذف الحساب نهائياً',
       'هل أنت متأكد من رغبتك في حذف الحساب نهائياً؟ هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بياناتك.',
+      // «حذف» first, «إلغاء» under it (owner)
       [
-        { text: 'إلغاء', style: 'cancel' },
         {
           text: 'حذف',
           style: 'destructive',
@@ -53,6 +53,7 @@ export function useDeleteAccount() {
             }
           },
         },
+        { text: 'إلغاء', style: 'cancel' },
       ],
     );
   };
@@ -91,13 +92,14 @@ export function useDeleteAccount() {
     showAlert(
       `حذف ${profileLabel(profile)}`,
       'سيُحذف هذا الملف وبياناته نهائياً، وتبقى ملفاتك الأخرى على الحساب نفسه. هذا الإجراء لا يمكن التراجع عنه.',
+      // «حذف» first, «إلغاء» under it, as the other choices here (owner)
       [
-        { text: 'إلغاء', style: 'cancel' },
         {
           text: 'حذف',
           style: 'destructive',
           onPress: () => void deleteProfile(profile, next),
         },
+        { text: 'إلغاء', style: 'cancel' },
       ],
     );
   };
