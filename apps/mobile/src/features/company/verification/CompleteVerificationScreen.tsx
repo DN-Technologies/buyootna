@@ -1,6 +1,5 @@
 import { Feather } from '@expo/vector-icons';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
@@ -23,6 +22,7 @@ import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import CompanyFormHeader from '../components/CompanyFormHeader';
+import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate, formatSubmittedAt } from './format';
 import { CheckLargeIcon } from './icons';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
@@ -116,6 +116,7 @@ export default function CompleteVerificationScreen() {
   const specialty = useRegisteredSpecialty();
   const [expiry, setExpiry] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [expiryDate, setExpiryDate] = useState<Date | null>(null);
   const [isSending, setIsSending] = useState(false);
 
   const issues = request?.issues ?? {};
@@ -338,15 +339,13 @@ export default function CompleteVerificationScreen() {
                       <CalendarClockIcon size={18} color="#111111" />
                     </TouchableOpacity>
                     {showDatePicker ? (
-                      <DateTimePicker
-                        value={new Date()}
-                        mode="date"
-                        display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                        minimumDate={new Date()}
-                        onChange={(_event, date) => {
-                          if (Platform.OS !== 'ios') setShowDatePicker(false);
-                          if (date) setExpiry(formatExpiryDate(date));
+                      <ExpiryDatePicker
+                        initial={expiryDate}
+                        onChange={(date) => {
+                          setExpiryDate(date);
+                          setExpiry(formatExpiryDate(date));
                         }}
+                        onClose={() => setShowDatePicker(false)}
                       />
                     ) : null}
                   </View>
