@@ -86,7 +86,9 @@ const formatKuwaitPhone = (val?: string | null) => {
 export function useCompanyEditProfile() {
   const router = useRouter();
   const { user, refreshProfile } = useAuthStore();
-  const { activeIdentity } = useIdentity();
+  // A verified company keeps its name and «التخصص» (owner; the API refuses
+  // a change too)
+  const { activeIdentity, isVerified } = useIdentity();
 
   const companyData = activeIdentity?.companyData;
 
@@ -213,7 +215,7 @@ export function useCompanyEditProfile() {
       // 1. User-side fields. License fields must NOT be sent here --
       //    UpdateProfileDto rejects unknown properties with a 400.
       await settingsService.updateProfile({
-        name: data.name,
+        name: isVerified ? companyData?.name || data.name : data.name,
         // Cleared: removes the address on file; never had one: left out
         email: emailForSave(data.email, user?.email),
         phone: formatKuwaitPhone(data.phone),
@@ -222,6 +224,7 @@ export function useCompanyEditProfile() {
 
       // 2. Company/licence fields + picked files (multipart when files attached)
       const identityPatch = buildIdentityPatch();
+      if (isVerified) delete identityPatch.specialty;
       const hasIdentityPatch = Object.keys(identityPatch).length > 0;
       if (hasIdentityPatch || logoFile) {
         const formData = new FormData();

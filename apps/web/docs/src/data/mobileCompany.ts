@@ -343,6 +343,45 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-verified-company-locks-name-specialty",
+      title: {
+        en: "A verified company can't change its name or «التخصص» (locked fields)",
+        ar: "الشركة الموثقة لا يمكنها تغيير اسمها أو «التخصص» (حقول مقفلة)",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: once a company is verified («موثق», after «طلب التوثيق» is approved), its name and «التخصص» are fixed: the verification was granted for them. In «تعديل الملف الشخصي» both show greyed with a lock, the specialty opens no picker, and a note reads «الاسم والتخصص ثابتان بعد توثيق الحساب». The rest of the profile saves as before. The server refuses a change too (code VERIFIED_FIELDS_LOCKED, «لا يمكن تغيير اسم الشركة أو التخصص بعد توثيق الحساب»), so an older app can't change them either. Unverified companies edit both as before; an admin can still correct them.",
+        ar: "المالك: بعد توثيق الشركة («موثق»، بعد قبول «طلب التوثيق») يصبح اسمها و«التخصص» ثابتين، لأن التوثيق مُنح لهما. في «تعديل الملف الشخصي» يظهر الحقلان رماديين بقفل، ولا يفتح التخصص أي قائمة، وتظهر ملاحظة «الاسم والتخصص ثابتان بعد توثيق الحساب». وبقية الملف تُحفظ كما كانت. ويرفض الخادم التغيير أيضاً (الرمز VERIFIED_FIELDS_LOCKED، «لا يمكن تغيير اسم الشركة أو التخصص بعد توثيق الحساب»)، فلا يمكن لإصدار أقدم من التطبيق تغييرهما. والشركات غير الموثقة تعدلهما كما كانت؛ ويبقى بإمكان الإدارة تصحيحهما.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A verified company: «الاسم» and «التخصص» are greyed with a lock and can't be edited; the note shows.",
+          "Saving other changes (about, logo, location…) works.",
+          "An unverified company still edits its name and specialty.",
+          "The API refuses a verified company's new name or specialty with VERIFIED_FIELDS_LOCKED, from both PATCH /identities/:id and the profile update; nothing is written.",
+        ],
+        ar: [
+          "الشركة الموثقة: «الاسم» و«التخصص» رماديان بقفل ولا يمكن تعديلهما؛ وتظهر الملاحظة.",
+          "حفظ تغييرات أخرى (النبذة، الشعار، الموقع…) يعمل.",
+          "الشركة غير الموثقة ما زالت تعدل اسمها وتخصصها.",
+          "ترفض الواجهة البرمجية اسماً أو تخصصاً جديداً لشركة موثقة بالرمز VERIFIED_FIELDS_LOCKED، من PATCH /identities/:id ومن تحديث الملف؛ ولا يُكتب شيء.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a verified company: المزيد › تعديل الملف الشخصي; the name and specialty are locked; change the about and save.",
+          "As an unverified company: change the name and save.",
+          "Automated: CompanyEditProfile.spec (a verified company), identities.service.spec and users-profile.service.spec (VERIFIED_FIELDS_LOCKED).",
+        ],
+        ar: [
+          "كشركة موثقة: المزيد › تعديل الملف الشخصي؛ الاسم والتخصص مقفلان؛ غيّر النبذة واحفظ.",
+          "كشركة غير موثقة: غيّر الاسم واحفظ.",
+          "آلياً: CompanyEditProfile.spec (شركة موثقة)، وidentities.service.spec وusers-profile.service.spec (VERIFIED_FIELDS_LOCKED).",
+        ],
+      },
+      updatedIn: "feat/verified-company-locks-name-specialty",
+    },
+    {
       id: "mobile-company-request-card-area-only",
       title: {
         en: "A company's request cards show only the area",

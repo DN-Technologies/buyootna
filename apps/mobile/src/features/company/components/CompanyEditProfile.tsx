@@ -20,7 +20,8 @@ import { useCompanyEditProfile } from './edit-profile/useCompanyEditProfile';
 
 export default function CompanyEditProfile() {
   const router = useRouter();
-  const { avatarUrl, activeIdentity } = useIdentity();
+  // A verified company keeps its name and «التخصص» (owner)
+  const { avatarUrl, activeIdentity, isVerified } = useIdentity();
   const profile = useCompanyEditProfile();
   const {
     control,
@@ -81,6 +82,7 @@ export default function CompanyEditProfile() {
             phoneChanged={profile.phoneChanged}
             needsPhoneVerification={profile.needsPhoneVerification}
             verifySavedPhone={profile.verifySavedPhone}
+            nameLocked={isVerified}
           />
 
           {/* 4. التخصص (the licence goes with «طلب التوثيق» on المزيد) */}
@@ -88,6 +90,7 @@ export default function CompanyEditProfile() {
           <CompanyLicenseSection
 
             specialty={identity.specialty}
+            locked={isVerified}
 
             onOpenActivityModal={() => profile.setActivityModalVisible(true)}
 

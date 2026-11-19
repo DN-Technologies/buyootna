@@ -104,6 +104,42 @@ describe('UsersProfileService', () => {
     });
   });
 
+  // Owner: a verified company keeps its name and «التخصص»
+  describe('a verified company', () => {
+    beforeEach(() => {
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'identity-1',
+        companyData: {
+          name: 'البنيان',
+          specialty: 'التشطيب',
+          isVerified: true,
+        },
+      });
+    });
+
+    it.each([
+      ['its name', { name: 'اسم آخر' }],
+      ['its specialty', { specialty: 'التنظيف' }],
+    ])("can't change %s, and nothing is written", async (_, dto) => {
+      await expect(
+        service.updateProfile('user-1', Role.COMPANY, dto as any),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({ code: 'VERIFIED_FIELDS_LOCKED' }),
+      });
+      expect(prisma.user.update).not.toHaveBeenCalled();
+      expect(prisma.companyIdentityData.update).not.toHaveBeenCalled();
+    });
+
+    it('saves the rest with the same name and specialty sent back', async () => {
+      await service.updateProfile('user-1', Role.COMPANY, {
+        name: 'البنيان',
+        specialty: 'التشطيب',
+        about: 'نبذة',
+      });
+      expect(prisma.companyIdentityData.update).toHaveBeenCalled();
+    });
+  });
+
   describe('phone (a sign-in identifier)', () => {
     it('refuses a new number -- it only changes through the SMS check', async () => {
       const attempt = service.updateProfile('user-1', Role.COMPANY, {

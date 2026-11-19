@@ -43,6 +43,8 @@ interface CompanyGeneralInfoSectionProps {
   phoneChanged: boolean;
   needsPhoneVerification: boolean;
   verifySavedPhone: () => void;
+  // A verified company keeps its name (owner)
+  nameLocked?: boolean;
 }
 
 export default function CompanyGeneralInfoSection({
@@ -57,6 +59,7 @@ export default function CompanyGeneralInfoSection({
   phoneChanged,
   needsPhoneVerification,
   verifySavedPhone,
+  nameLocked = false,
 }: CompanyGeneralInfoSectionProps) {
   // المقر الرئيسي's map
   const [showMap, setShowMap] = useState(false);
@@ -77,17 +80,42 @@ export default function CompanyGeneralInfoSection({
           <Controller
             control={control}
             name="name"
-            render={({ field: { onChange, value } }) => (
-              <TextInput
-                value={value}
-                onChangeText={onChange}
-                placeholder="أدخل اسم الشركة"
-                placeholderTextColor="#979797"
-                textAlign="right"
-                className={INPUT_CLASS}
-              />
-            )}
+            render={({ field: { onChange, value } }) =>
+              nameLocked ? (
+                <View
+                  testID="edit-name-locked"
+                  accessibilityState={{ disabled: true }}
+                  className="h-[46px] flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-[#F5F7F9] px-3"
+                >
+                  <Text
+                    numberOfLines={1}
+                    className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
+                    style={{ writingDirection: 'rtl' }}
+                  >
+                    {value}
+                  </Text>
+                  <Feather name="lock" size={16} color="#6B6A6A" />
+                </View>
+              ) : (
+                <TextInput
+                  value={value}
+                  onChangeText={onChange}
+                  placeholder="أدخل اسم الشركة"
+                  placeholderTextColor="#979797"
+                  textAlign="right"
+                  className={INPUT_CLASS}
+                />
+              )
+            }
           />
+          {nameLocked && (
+            <Text
+              className="mt-1.5 font-cairo-regular text-[12px] text-[#6B6A6A]"
+              style={{ writingDirection: 'rtl', lineHeight: 20 }}
+            >
+              الاسم والتخصص ثابتان بعد توثيق الحساب
+            </Text>
+          )}
         </View>
 
         {/* Field: البريد الالكتروني (a new address needs its emailed code) */}
