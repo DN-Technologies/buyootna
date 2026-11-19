@@ -9,6 +9,43 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-add-ad-figma",
+      title: {
+        en: "An office's إضافة إعلان follows Figma (4494:141944, 4494:141833, 4494:142107), on the same fields as a person's ad",
+        ar: "إضافة إعلان للمكتب تتبع Figma (4494:141944 و4494:141833 و4494:142107) بالحقول نفسها لإعلان الفرد",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: «make sure the add ad in office looks exactly like the Figma». The office screen was its own copy that had drifted: a map button and a boxed back arrow in the top bar, a white shadowed card behind the radios, stars on the wrong side, boxed switches with «تحديد السعر», a labelled price field, grey-backed stepper buttons, the plan cards in the wrong order with a total underneath, a free-text area and a fake image fallback. It is now built from the same pieces as a person's ad, which follow the same Figma: the top bar (back and title only), نوع الإعلان radios, معلومات العقار (governorate and area pickers from the area list, the real map, category and size, الرقم الالي — optional, owner — and age, the steppers, the category block, المزايا), السعر والتفاصيل and الصور. The office's own parts: «اختر نوع اعلانك» cards (عادي on the right, فضي on the left, the chosen one outlined; with only عادي ads, «نوع اعلانك» and one card with the count), the phone always on the ad (prefilled with the office's number), and a sale or rent ad always states its price (Ministry of Commerce), so «السعر» / «الايجار الشهري» is a required field with no switch there; an exchange keeps the switch, a sale has the «مدخول العقار» switch. Everything is in the shared listing store, so the preview publishes exactly what was entered.",
+        ar: "المالك: «تأكد أن إضافة إعلان المكتب مثل Figma تماماً». كانت شاشة المكتب نسخة منفصلة ابتعدت عن التصميم: زر خريطة وسهم رجوع داخل دائرة في الشريط العلوي، وبطاقة بيضاء بظل خلف الاختيارات، ونجوم في الجهة الخطأ، ومفاتيح داخل إطارات بعنوان «تحديد السعر»، وحقل سعر بعنوان، وأزرار عدّاد بخلفية رمادية، وبطاقات الباقات بترتيب معكوس ومجموع تحتها، ومنطقة نصية حرة، وصورة وهمية عند الخطأ. صارت تُبنى من القطع نفسها لإعلان الفرد التي تتبع Figma نفسه: الشريط العلوي (رجوع وعنوان فقط)، واختيارات نوع الإعلان، ومعلومات العقار (اختيار المحافظة والمنطقة من قائمة المناطق، والخريطة الحقيقية، والفئة والمساحة، والرقم الآلي — اختياري، المالك — والعمر، والعدادات، وتفاصيل الفئة، والمزايا)، والسعر والتفاصيل، والصور. وما يخص المكتب: بطاقات «اختر نوع اعلانك» (عادي يميناً وفضي يساراً والمختارة بإطار؛ وعند وجود عادي فقط «نوع اعلانك» وبطاقة واحدة بالعدد)، والهاتف دائماً على الإعلان (برقم المكتب)، وإعلان البيع أو الإيجار يذكر سعره دائماً (وزارة التجارة) فـ«السعر» / «الايجار الشهري» حقل مطلوب دون مفتاح؛ والبدل يبقى بمفتاح، والبيع فيه مفتاح «مدخول العقار». وكل شيء في مخزن الإعلان المشترك، فتنشر المعاينة ما أُدخل تماماً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The office screen matches the three Figma frames (except: الرقم الالي has no star; a sale or rent shows the price field without a switch).",
+          "المنطقة is picked from the governorate's areas; the map opens the real map picker.",
+          "The plan cards show the office's real عادي / فضي counts; فضي makes the ad featured.",
+          "«معاينة الاعلان» is grey until the ad is complete and there are ads left, then opens the preview.",
+        ],
+        ar: [
+          "شاشة المكتب تطابق إطارات Figma الثلاثة (عدا: الرقم الآلي بلا نجمة؛ والبيع أو الإيجار يعرض حقل السعر دون مفتاح).",
+          "تُختار المنطقة من مناطق المحافظة؛ والخريطة تفتح منتقي الخريطة الحقيقي.",
+          "بطاقات الباقات تعرض أعداد عادي / فضي الحقيقية للمكتب؛ وفضي يجعل الإعلان مميزاً.",
+          "«معاينة الاعلان» رمادية حتى يكتمل الإعلان وتبقى إعلانات، ثم تفتح المعاينة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: إضافة إعلان; compare with Figma for بيع (price on, income off/on), إيجار and بدل; fill everything, preview and publish.",
+          "Automated: office-add.spec, OfficePlanQuotaSelector.spec.",
+        ],
+        ar: [
+          "كمكتب: إضافة إعلان؛ قارن بـ Figma للبيع (السعر، والمدخول مغلق/مفتوح) والإيجار والبدل؛ املأ كل شيء وعاين وانشر.",
+          "آلياً: office-add.spec وOfficePlanQuotaSelector.spec.",
+        ],
+      },
+      updatedIn: "feat/office-add-ad-figma",
+    },
+    {
       id: "mobile-office-ad-real-map",
       title: {
         en: "An office ad's «الموقع على الخريطة» opens the real map and publishes the place",
