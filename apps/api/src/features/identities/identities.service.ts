@@ -23,6 +23,7 @@ import {
   lockKeys,
   normalizeLicenseNumber,
   rethrowAsConflict,
+  assertVerifiedFieldsUnchanged,
 } from './persona-rules';
 import { ABOUT_MAX_LENGTH } from '../../common/utils/location.util';
 import { parseWorkingHours } from '../../common/utils/working-hours.util';
@@ -485,15 +486,21 @@ export class IdentitiesService {
         const companyDto = payload as UpdateCompanyIdentityDto;
         // Multipart forms send "" for untouched fields: never clear it
         const specialty = companyDto.specialty?.trim() || undefined;
+        const onFile = await this.prisma.companyIdentityData.findUnique({
+          where: { identityId },
+          select: { specialty: true, name: true, isVerified: true },
+        });
+        // A verified company keeps its name and «التخصص» (owner)
+        if (onFile) {
+          assertVerifiedFieldsUnchanged(onFile, {
+            name: companyDto.name,
+            specialty,
+          });
+        }
         await assertSpecialtyChangeAllowed(
           this.prisma,
           identityId,
-          (
-            await this.prisma.companyIdentityData.findUnique({
-              where: { identityId },
-              select: { specialty: true },
-            })
-          )?.specialty,
+          onFile?.specialty,
           specialty,
         );
         await this.prisma.companyIdentityData.update({

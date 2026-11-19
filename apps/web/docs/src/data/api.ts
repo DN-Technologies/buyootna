@@ -188,6 +188,39 @@ export const api: DocSection = {
       updatedIn: "feat/payment-discount-codes",
     },
     {
+      id: "api-verified-company-fields-locked",
+      title: {
+        en: "A verified company's name and specialty can't change (VERIFIED_FIELDS_LOCKED)",
+        ar: "اسم الشركة الموثقة وتخصصها لا يتغيران (VERIFIED_FIELDS_LOCKED)",
+      },
+      priority: "P1",
+      story: {
+        en: "Once CompanyIdentityData.isVerified is true, PATCH /identities/:id and the profile update (users-profile) refuse a different non-empty name or specialty with 400 { code: 'VERIFIED_FIELDS_LOCKED', message: 'لا يمكن تغيير اسم الشركة أو التخصص بعد توثيق الحساب' }, before anything is written. The values on file, sent back on every save, and empty values pass. Unverified companies and the admin endpoints are unaffected.",
+        ar: "عندما تكون CompanyIdentityData.isVerified صحيحة، يرفض PATCH /identities/:id وتحديث الملف (users-profile) اسماً أو تخصصاً مختلفاً غير فارغ بالرد 400 { code: 'VERIFIED_FIELDS_LOCKED'، message: 'لا يمكن تغيير اسم الشركة أو التخصص بعد توثيق الحساب' } قبل كتابة أي شيء. والقيم المحفوظة التي تُعاد مع كل حفظ والقيم الفارغة تمر. ولا تتأثر الشركات غير الموثقة ولا واجهات الإدارة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Verified + a new name or specialty: 400 VERIFIED_FIELDS_LOCKED, no write.",
+          "Verified + the same values or empty ones: saved.",
+          "Unverified: name and specialty change as before (the services rule still applies to the specialty).",
+        ],
+        ar: [
+          "موثقة + اسم أو تخصص جديد: 400 VERIFIED_FIELDS_LOCKED دون كتابة.",
+          "موثقة + القيم نفسها أو فارغة: تُحفظ.",
+          "غير موثقة: يتغير الاسم والتخصص كما كان (وتبقى قاعدة الخدمات على التخصص).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: identities.service.spec and users-profile.service.spec («a verified company»).",
+        ],
+        ar: [
+          "آلياً: identities.service.spec وusers-profile.service.spec («a verified company»).",
+        ],
+      },
+      updatedIn: "feat/verified-company-locks-name-specialty",
+    },
+    {
       id: "api-company-verification-request",
       title: {
         en: "Company verification requests: GET/POST/PATCH /identities/:id/verification",

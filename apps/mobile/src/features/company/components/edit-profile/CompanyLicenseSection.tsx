@@ -4,6 +4,8 @@ import { Text, TouchableOpacity, View } from 'react-native';
 interface CompanyLicenseSectionProps {
   specialty: string;
   onOpenActivityModal: () => void;
+  // A verified company keeps its «التخصص» (owner)
+  locked?: boolean;
 }
 
 /**
@@ -14,6 +16,7 @@ interface CompanyLicenseSectionProps {
 export default function CompanyLicenseSection({
   specialty,
   onOpenActivityModal,
+  locked = false,
 }: CompanyLicenseSectionProps) {
   return (
     <View className="mt-7">
@@ -24,7 +27,24 @@ export default function CompanyLicenseSection({
       >
         التخصص
       </Text>
+      {locked ? (
+        <View
+          testID="edit-specialty-locked"
+          accessibilityState={{ disabled: true }}
+          className="h-[46px] flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-[#F5F7F9] px-3"
+        >
+          <Text
+            numberOfLines={1}
+            className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
+            style={{ writingDirection: 'rtl' }}
+          >
+            {specialty}
+          </Text>
+          <Feather name="lock" size={16} color="#6B6A6A" />
+        </View>
+      ) : (
       <TouchableOpacity
+        testID="edit-specialty"
         activeOpacity={0.7}
         onPress={onOpenActivityModal}
         className="h-[46px] flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-white px-3"
@@ -38,6 +58,7 @@ export default function CompanyLicenseSection({
         </Text>
         <Feather name="chevron-down" size={16} color="#111111" />
       </TouchableOpacity>
+      )}
     </View>
   );
 }

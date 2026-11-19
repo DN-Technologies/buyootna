@@ -375,6 +375,56 @@ describe('IdentitiesService', () => {
       expect(mockStorage.deleteFile).not.toHaveBeenCalled();
     });
 
+    // Owner: a verified company keeps its name and «التخصص»
+    describe('a verified company', () => {
+      beforeEach(() => {
+        mockPrismaService.identity.findFirst.mockResolvedValue(companyIdentity);
+        mockPrismaService.companyIdentityData.findUnique.mockResolvedValue({
+          name: 'البنيان',
+          specialty: 'التشطيب',
+          isVerified: true,
+        });
+        mockPrismaService.companyIdentityData.update.mockResolvedValue({});
+        mockPrismaService.companyService.count.mockResolvedValue(0);
+      });
+
+      it.each([
+        ['name', { name: 'اسم آخر' }],
+        ['specialty', { specialty: 'التنظيف' }],
+      ])("can't change its %s", async (_, dto) => {
+        await expect(
+          service.update('user-1', 'identity-c', dto as never),
+        ).rejects.toMatchObject({
+          response: expect.objectContaining({ code: 'VERIFIED_FIELDS_LOCKED' }),
+        });
+        expect(
+          mockPrismaService.companyIdentityData.update,
+        ).not.toHaveBeenCalled();
+      });
+
+      it('saves the rest, with the same or empty name and specialty', async () => {
+        await service.update('user-1', 'identity-c', {
+          name: 'البنيان',
+          specialty: '',
+          about: 'نبذة',
+        });
+        expect(mockPrismaService.companyIdentityData.update).toHaveBeenCalled();
+      });
+
+      it('an unverified company can still change them', async () => {
+        mockPrismaService.companyIdentityData.findUnique.mockResolvedValue({
+          name: 'البنيان',
+          specialty: 'التشطيب',
+          isVerified: false,
+        });
+        await service.update('user-1', 'identity-c', {
+          name: 'اسم آخر',
+          specialty: 'التنظيف',
+        });
+        expect(mockPrismaService.companyIdentityData.update).toHaveBeenCalled();
+      });
+    });
+
     it('deletes the uploaded files when the update write fails', async () => {
       mockPrismaService.identity.findFirst.mockResolvedValue(companyIdentity);
       mockPrismaService.companyIdentityData.update.mockRejectedValue(
