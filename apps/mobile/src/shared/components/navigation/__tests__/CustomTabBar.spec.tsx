@@ -66,4 +66,35 @@ describe('CustomTabBar', () => {
     const screen = await renderBar('(listing)');
     expect(screen.queryByText('الرئيسية')).toBeNull();
   });
+
+  // Owner: الطلبات shows how many requests wait for the company
+  describe("a company's الطلبات badge", () => {
+    const COMPANY = ['home', 'company-requests', 'add', 'company-chats', 'company-more'].map(
+      (name) => ({ key: `${name}-key`, name }),
+    );
+    const renderCompany = (badges?: Record<string, number>) =>
+      render(
+        <CustomTabBar
+          state={{ index: 0, routes: COMPANY } as never}
+          descriptors={{} as never}
+          navigation={{ navigate, emit: () => ({ defaultPrevented: false }) } as never}
+          insets={{ top: 0, bottom: 0, left: 0, right: 0 }}
+          onOpenPlusSheet={jest.fn()}
+          badges={badges}
+        />,
+      );
+
+    it('shows the count on the الطلبات icon', async () => {
+      const screen = await renderCompany({ 'company-requests': 3 });
+      expect(screen.getByTestId('tab-badge-company-requests')).toHaveTextContent('3');
+    });
+
+    it('shows 99+ past 99, and nothing at 0', async () => {
+      const many = await renderCompany({ 'company-requests': 120 });
+      expect(many.getByTestId('tab-badge-company-requests')).toHaveTextContent('99+');
+      many.unmount();
+      const none = await renderCompany({ 'company-requests': 0 });
+      expect(none.queryByTestId('tab-badge-company-requests')).toBeNull();
+    });
+  });
 });
