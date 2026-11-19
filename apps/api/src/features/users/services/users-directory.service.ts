@@ -308,6 +308,10 @@ export class UsersDirectoryService {
       // A pin saved as raw coordinates isn't shown
       location:
         readableLocation(companyData.hqLocation) || companyData.serviceAreas,
+      // The address opens the map at this point (owner); null when the
+      // address wasn't picked on the map
+      latitude: companyData.latitude ?? null,
+      longitude: companyData.longitude ?? null,
       servicesCount: formattedServices.length,
       projectsCount: formattedProjects.length,
       instagramUrl: null,

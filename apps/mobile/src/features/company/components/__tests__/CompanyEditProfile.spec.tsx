@@ -269,7 +269,8 @@ describe('CompanyEditProfile', () => {
 
     await fireEvent.press(getByText('العاصمة'));
 
-    expect(getByText('جميع مناطق الكويت')).toBeTruthy();
+    // Owner: «كل المحافظات», not «كل المناطق»
+    expect(getByText('كل المحافظات')).toBeTruthy();
     for (const governorate of ['حولي', 'الأحمدي', 'الجهراء', 'الفروانية', 'مبارك الكبير']) {
       expect(getByText(governorate)).toBeTruthy();
     }
@@ -278,6 +279,18 @@ describe('CompanyEditProfile', () => {
     // Single areas aren't offered any more
     expect(queryAllByText('السالمية').length).toBe(salmiyaBefore);
     expect(queryAllByText('شمال غرب صليبيخات')).toHaveLength(0);
+  });
+
+  it('an older «كل المناطق» shows as «كل المحافظات»', async () => {
+    useAuthStore.setState({
+      activeIdentity: {
+        ...mockCompanyIdentity,
+        companyData: { ...mockCompanyIdentity.companyData, serviceAreas: 'كل المناطق' },
+      } as any,
+    } as any);
+    const { getByText, queryByText } = await render(<CompanyEditProfile />);
+    expect(getByText('كل المحافظات')).toBeTruthy();
+    expect(queryByText('كل المناطق')).toBeNull();
   });
 
   it('Save button stays disabled when unmodified (Figma 4410:159865)', async () => {

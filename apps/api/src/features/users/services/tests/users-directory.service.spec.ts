@@ -230,6 +230,44 @@ describe('UsersDirectoryService', () => {
       expect(res.services).toEqual([]);
     });
 
+    // Owner: the address opens the map at the company
+    it("returns the address's map point, or null without one", async () => {
+      const base = {
+        id: 'c1',
+        userId: 'u1',
+        type: 'COMPANY',
+        useAccountPhone: true,
+        contactPhone: null,
+        user: { phone: '99990000' },
+        properties: [],
+        projects: [],
+      };
+      const companyData = {
+        name: 'شركة',
+        services: null,
+        logoUrl: null,
+        isVerified: false,
+        about: null,
+        hqLocation: 'الشرق، قطعة 5',
+        serviceAreas: null,
+      };
+      prisma.identity.findFirst.mockResolvedValue({
+        ...base,
+        companyData: { ...companyData, latitude: 29.37, longitude: 47.98 },
+      });
+      expect(await service.findCompanyDetails('c1')).toMatchObject({
+        location: 'الشرق، قطعة 5',
+        latitude: 29.37,
+        longitude: 47.98,
+      });
+
+      prisma.identity.findFirst.mockResolvedValue({ ...base, companyData });
+      expect(await service.findCompanyDetails('c1')).toMatchObject({
+        latitude: null,
+        longitude: null,
+      });
+    });
+
     it('asks only for visible projects (a hidden one stays off the public profile)', async () => {
       prisma.identity.findFirst.mockResolvedValue(null);
       await service.findCompanyDetails('c1').catch(() => undefined);

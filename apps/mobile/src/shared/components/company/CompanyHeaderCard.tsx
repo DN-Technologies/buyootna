@@ -1,14 +1,17 @@
-import { Feather, FontAwesome, Ionicons } from '@expo/vector-icons';
+import { Feather, FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import {
   formatPresence,
   formatResponseTime,
   ResponseTime,
 } from '@/shared/utils/helpers/activity';
+import { normalizeServiceAreas } from '@/shared/utils/location';
+import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
 export interface CompanyHeaderData {
@@ -26,6 +29,11 @@ export interface CompanyHeaderData {
   reviewsCount: number;
   bio?: string;
   location?: string;
+  // «التخصص», shown right under the name (owner)
+  specialty?: string | null;
+  // المقر الرئيسي's map point, when it was picked on the map
+  latitude?: number | null;
+  longitude?: number | null;
   servicesCount: number;
   projectsCount: number;
   responseTime?: ResponseTime | null;
@@ -110,7 +118,10 @@ export default function CompanyHeaderCard({
                 {company.name}
               </Text>
               {company.isVerified && (
-                <Ionicons name="checkmark-circle" size={15} color="#0084FF" />
+                // The app's «موثق» seal (owner: the blue tick was wrong)
+                <View testID="verified-badge" accessibilityLabel="موثق">
+                  <VerifiedBadgeIcon size={16} />
+                </View>
               )}
             </View>
 
@@ -133,6 +144,17 @@ export default function CompanyHeaderCard({
                 )}
           </View>
         </View>
+
+        {/* «التخصص» right under the name (owner) */}
+        {company.specialty?.trim() ? (
+          <Text
+            testID="company-specialty"
+            className="mb-1 font-cairo-semibold text-[13px] text-[#15304D]"
+            style={{ writingDirection: 'rtl', lineHeight: 20 }}
+          >
+            {company.specialty.trim()}
+          </Text>
+        ) : null}
 
         {/* Rating Row */}
         <View className="flex-row items-center gap-1.5 mb-2">
@@ -169,13 +191,23 @@ export default function CompanyHeaderCard({
         )}
 
         {/* Location Row */}
+        {/* Opens the map at the company (owner) */}
         {company.location && (
-          <View className="flex-row items-center gap-1 mb-4">
+          <TouchableOpacity
+            testID="company-location"
+            accessibilityRole="link"
+            accessibilityLabel={`افتح ${normalizeServiceAreas(company.location)} على الخريطة`}
+            activeOpacity={0.7}
+            onPress={() =>
+              openInMaps(company.location ?? '', company.latitude, company.longitude)
+            }
+            className="mb-4 flex-row items-center gap-1 self-start"
+          >
             <LocationIcon color="#15304D" size={16} />
-            <Text className="font-cairo-medium text-xs text-[#A0A0A0]">
-              {company.location}
+            <Text className="font-cairo-medium text-xs text-[#A0A0A0] underline">
+              {normalizeServiceAreas(company.location)}
             </Text>
-          </View>
+          </TouchableOpacity>
         )}
 
         {highlights}
