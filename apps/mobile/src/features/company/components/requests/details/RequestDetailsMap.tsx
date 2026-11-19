@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
-import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { openInMaps } from '@/shared/utils/openInMaps';
 
 import { LocationPinSmallIcon } from '../icons';
 import { MaximizeMapIcon } from './icons';
@@ -28,16 +28,7 @@ export default function RequestDetailsMap({
       return;
     }
 
-    const latLng = `${latitude},${longitude}`;
-    const label = encodeURIComponent(location);
-    const url = Platform.select({
-      ios: `maps://?q=${label}&ll=${latLng}`,
-      android: `geo:0,0?q=${latLng}(${label})`,
-    });
-
-    if (url) {
-      openUrlThrottled(url).catch(() => {});
-    }
+    openInMaps(location, latitude, longitude);
   };
 
   return (

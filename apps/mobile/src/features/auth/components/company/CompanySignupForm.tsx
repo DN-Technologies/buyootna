@@ -19,7 +19,7 @@ import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import type { ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
-import { isCoordinates } from '@/shared/utils/location';
+import { ALL_GOVERNORATES, isCoordinates } from '@/shared/utils/location';
 import type { PickedImage } from '@/shared/utils/pickImage';
 
 import { IndividualSignupOtpStep } from '../individual/IndividualSignupOtpStep';
@@ -278,7 +278,7 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
         ref={serviceAreasSheetRef}
         title="اختر نطاقات الخدمة"
         options={[
-          'كل المناطق',
+          ALL_GOVERNORATES,
           'العاصمة',
           'حولي',
           'الفروانية',

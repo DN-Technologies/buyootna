@@ -1,8 +1,9 @@
-import { Feather, FontAwesome, Ionicons } from '@expo/vector-icons';
+import { Feather, FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import {
@@ -86,7 +87,10 @@ export default function OfficeHeaderCard({
               {office.name}
             </Text>
             {office.isVerified && (
-              <Ionicons name="checkmark-circle" size={16} color="#0084FF" />
+              // The app's «موثق» seal (owner: the blue tick was wrong)
+                <View testID="verified-badge" accessibilityLabel="موثق">
+                  <VerifiedBadgeIcon size={16} />
+                </View>
             )}
           </View>
 

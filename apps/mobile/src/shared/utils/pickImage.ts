@@ -1,6 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
 
-import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
 /** A picked image, ready for a multipart upload. */
@@ -50,22 +49,15 @@ async function fromLibrary(name: string): Promise<PickedImage | null> {
 }
 
 /**
- * «التقاط صورة» or «اختيار من المعرض», then a square crop: for a logo.
- * It opened the Files app, where people don't keep their photos (QA).
- * Resolves null when cancelled or not allowed.
+ * A logo: the photo library at once, then a square crop (owner: straight to
+ * the studio, no «إضافة صورة» choice first). It opened the Files app before,
+ * where people don't keep their photos (QA). Null when cancelled.
  */
 export function pickSquareImage(name = 'logo.jpg'): Promise<PickedImage | null> {
-  return new Promise((resolve) => {
-    showAlert('إضافة صورة', undefined, [
-      {
-        text: 'التقاط صورة',
-        onPress: () => void fromCamera(name).then(resolve),
-      },
-      {
-        text: 'اختيار من المعرض',
-        onPress: () => void fromLibrary(name).then(resolve),
-      },
-      { text: 'إلغاء', style: 'cancel', onPress: () => resolve(null) },
-    ]);
-  });
+  return fromLibrary(name);
+}
+
+/** The camera, for a logo, if it's wanted back as a choice. */
+export function takeSquarePhoto(name = 'logo.jpg'): Promise<PickedImage | null> {
+  return fromCamera(name);
 }

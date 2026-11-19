@@ -343,6 +343,47 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-company-profile-polish",
+      title: {
+        en: "Company profile & sign-up: specialty under the name, the «موثق» seal, address opens the map, «كل المحافظات», logo from the photo library",
+        ar: "ملف الشركة والتسجيل: التخصص تحت الاسم، وختم «موثق»، والعنوان يفتح الخريطة، و«كل المحافظات»، والشعار من المعرض مباشرة",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner notes. (1) On a company's public profile, «التخصص» shows right under its name. (2) A verified company or office shows the app's «موثق» seal (VerifiedBadgeIcon, as on stories and reels) instead of a generic blue tick. (3) Choosing a logo (company/office sign-up, «إضافة هوية», office edit profile) opens the photo library straight away, square-cropped, with no «إضافة صورة» choice first. (4) «مناطق تقديم الخدمة» says «كل المحافظات» (was «كل المناطق» in sign-up and «جميع مناطق الكويت» in edit profile); a value saved under an old label shows as «كل المحافظات». (5) Tapping the address on a company's profile opens the phone's maps app at the company's pin (searching the address when there's no pin); the API now returns the profile's latitude/longitude.",
+        ar: "ملاحظات المالك. (1) في ملف الشركة العام يظهر «التخصص» مباشرة تحت اسمها. (2) الشركة أو المكتب الموثق يعرض ختم «موثق» الخاص بالتطبيق (كما في القصص والريلز) بدل علامة زرقاء عامة. (3) اختيار الشعار (تسجيل شركة/مكتب، «إضافة هوية»، تعديل ملف المكتب) يفتح معرض الصور مباشرة مع قص مربع، دون خيار «إضافة صورة» أولاً. (4) «مناطق تقديم الخدمة» تقول «كل المحافظات» (كانت «كل المناطق» في التسجيل و«جميع مناطق الكويت» في تعديل الملف)؛ والقيمة المحفوظة بالاسم القديم تظهر «كل المحافظات». (5) الضغط على العنوان في ملف الشركة يفتح تطبيق الخرائط عند موقع الشركة (ويبحث عن العنوان إن لم يكن هناك موقع)؛ وصارت الواجهة البرمجية تعيد خط العرض والطول للملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company profile shows its specialty right under the name.",
+          "A verified company/office shows the «موثق» seal; an unverified one shows none.",
+          "«اضغط هنا لرفع ملف» (logo) in sign-up opens the photo library at once.",
+          "The service-areas list starts with «كل المحافظات»; an old «كل المناطق» shows as «كل المحافظات».",
+          "Tapping the company's address opens Maps at its pin, or searches the address.",
+        ],
+        ar: [
+          "ملف الشركة يعرض تخصصها تحت الاسم مباشرة.",
+          "الشركة/المكتب الموثق يعرض ختم «موثق»؛ وغير الموثق لا يعرض شيئاً.",
+          "«اضغط هنا لرفع ملف» (الشعار) في التسجيل يفتح معرض الصور فوراً.",
+          "قائمة مناطق الخدمة تبدأ بـ «كل المحافظات»؛ و«كل المناطق» القديمة تظهر «كل المحافظات».",
+          "الضغط على عنوان الشركة يفتح الخرائط عند موقعها أو يبحث عن العنوان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a verified company's profile: specialty under the name, the seal, tap the address (iPhone and Android).",
+          "Sign up a company: pick a logo (library opens), open «مناطق تقديم الخدمة».",
+          "Automated: CompanyHeaderCard.spec, openInMaps.spec, pickImage.spec, CompanyEditProfile.spec, users-directory.service.spec.",
+        ],
+        ar: [
+          "افتح ملف شركة موثقة: التخصص تحت الاسم، والختم، واضغط العنوان (آيفون وأندرويد).",
+          "سجّل شركة: اختر شعاراً (يفتح المعرض)، وافتح «مناطق تقديم الخدمة».",
+          "آلياً: CompanyHeaderCard.spec وopenInMaps.spec وpickImage.spec وCompanyEditProfile.spec وusers-directory.service.spec.",
+        ],
+      },
+      updatedIn: "feat/company-profile-polish",
+    },
+    {
       id: "mobile-verified-company-locks-name-specialty",
       title: {
         en: "A verified company can't change its name or «التخصص» (locked fields)",
