@@ -185,3 +185,34 @@ export async function assertSpecialtyChangeAllowed(
     );
   }
 }
+
+/**
+ * A verified company («موثق») keeps its name and «التخصص»: the verification
+ * was granted for them (owner). The values on file, sent back on every save,
+ * pass; an empty value is "not sent" (multipart forms). An admin can still
+ * correct them from the admin app.
+ */
+export function assertVerifiedFieldsUnchanged(
+  current: {
+    isVerified: boolean;
+    name: string | null;
+    specialty: string | null;
+  },
+  next: { name?: string | null; specialty?: string | null },
+): void {
+  if (!current.isVerified) return;
+  const changed = (sent: string | null | undefined, onFile: string | null) => {
+    const value = sent?.trim();
+    return !!value && value !== (onFile ?? '').trim();
+  };
+  if (
+    changed(next.name, current.name) ||
+    changed(next.specialty, current.specialty)
+  ) {
+    throw new BadRequestException({
+      statusCode: 400,
+      code: 'VERIFIED_FIELDS_LOCKED',
+      message: 'لا يمكن تغيير اسم الشركة أو التخصص بعد توثيق الحساب',
+    });
+  }
+}

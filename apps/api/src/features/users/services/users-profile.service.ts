@@ -17,7 +17,10 @@ import { UpdateProjectDto } from '../../company/dto/update-project.dto';
 import { assertActiveCompanySubscription } from '../../company-subscriptions/company-subscription.rules';
 import { UpdateProfileDto } from '../dto/update-profile.dto';
 import { AccountStateService } from './account-state.service';
-import { assertSpecialtyChangeAllowed } from '../../identities/persona-rules';
+import {
+  assertSpecialtyChangeAllowed,
+  assertVerifiedFieldsUnchanged,
+} from '../../identities/persona-rules';
 
 // The app's old stand-in for "no photo" (via.placeholder.com), never a photo
 const PLACEHOLDER_AVATAR = /^https?:\/\/via\.placeholder\.com\//i;
@@ -70,6 +73,23 @@ export class UsersProfileService {
         code: 'PHONE_REQUIRED',
         message: 'رقم الهاتف مطلوب. أضفه وتحقق منه برمز يُرسل إليه.',
       });
+    }
+
+    // A verified company keeps its name and «التخصص» (owner). Checked
+    // before anything is written, so a refused save changes nothing
+    if (role === Role.COMPANY) {
+      const onFile = (
+        await this.prisma.identity.findFirst({
+          where: { userId, type: 'COMPANY' },
+          include: { companyData: true },
+        })
+      )?.companyData;
+      if (onFile) {
+        assertVerifiedFieldsUnchanged(onFile, {
+          name: dto.name,
+          specialty: dto.specialty,
+        });
+      }
     }
 
     // 1. Update basic user fields if provided

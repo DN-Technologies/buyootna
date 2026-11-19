@@ -1,4 +1,10 @@
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 
 import apiClient from '@/shared/api/api';
 import { settingsService } from '@/shared/api/settings.service';
@@ -182,6 +188,75 @@ describe('CompanyEditProfile', () => {
 
     expect(getByText('مكتب هندسي')).toBeTruthy();
     expect(queryByText('تشطيبات،بناء،ديكور،كهرباء')).toBeNull();
+  });
+
+  // Owner: after «موثق», the company's name and «التخصص» are fixed
+  describe('a verified company', () => {
+    beforeEach(() => {
+      useAuthStore.setState({
+        activeIdentity: {
+          ...mockCompanyIdentity,
+          companyData: { ...mockCompanyIdentity.companyData, isVerified: true },
+        } as any,
+      } as any);
+    });
+
+    it('shows its name and specialty locked, with a note', async () => {
+      const { getByTestId, getByText, queryByPlaceholderText, queryByText } =
+        await render(<CompanyEditProfile />);
+
+      expect(queryByPlaceholderText('أدخل اسم الشركة')).toBeNull();
+      expect(
+        within(getByTestId('edit-name-locked')).getByText('دار العقار الحديث'),
+      ).toBeTruthy();
+      expect(
+        within(getByTestId('edit-specialty-locked')).getByText('مقاول عام'),
+      ).toBeTruthy();
+      expect(getByText('الاسم والتخصص ثابتان بعد توثيق الحساب')).toBeTruthy();
+
+      // No specialty picker
+      await fireEvent.press(getByTestId('edit-specialty-locked'));
+      expect(queryByText('مكتب هندسي')).toBeNull();
+    });
+
+    it('saves the rest with the name on file and no specialty', async () => {
+      (apiClient.patch as jest.Mock).mockResolvedValue({});
+      const append = jest.spyOn(FormData.prototype, 'append');
+      const { getByPlaceholderText, getByTestId } = await render(
+        <CompanyEditProfile />,
+      );
+      await fireEvent.changeText(
+        getByPlaceholderText('اكتب نبذة عن الشركة'),
+        'نبذة جديدة',
+      );
+      await waitFor(() =>
+        expect(
+          getByTestId('save-button').props.accessibilityState?.disabled,
+        ).toBe(false),
+      );
+      await act(async () => {
+        fireEvent.press(getByTestId('save-button'));
+      });
+      await waitFor(() =>
+        expect(settingsService.updateProfile).toHaveBeenCalledWith(
+          expect.objectContaining({ name: 'دار العقار الحديث' }),
+        ),
+      );
+      await waitFor(() => expect(apiClient.patch).toHaveBeenCalled());
+      const keys = append.mock.calls.map((call) => call[0]);
+      expect(keys).toContain('about');
+      expect(keys).not.toContain('specialty');
+      append.mockRestore();
+    });
+  });
+
+  it('an unverified company still edits its name and specialty', async () => {
+    const { getByPlaceholderText, getByTestId, queryByTestId } = await render(
+      <CompanyEditProfile />,
+    );
+    expect(getByPlaceholderText('أدخل اسم الشركة')).toBeTruthy();
+    expect(getByTestId('edit-specialty')).toBeTruthy();
+    expect(queryByTestId('edit-name-locked')).toBeNull();
   });
 
   // مناطق تقديم الخدمة mixed governorates with two single areas
