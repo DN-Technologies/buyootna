@@ -35,19 +35,17 @@ jest.mock('@/shared/api/contactPhone.service', () => ({
   },
 }));
 
-// The real map picker, reduced to its props (owner: the field only said
-// «تم تحديد الإحداثيات» and opened no map)
-let mockMapProps: {
-  visible: boolean;
-  onConfirm: (name: string, lat: number, lng: number) => void;
-  onClose: () => void;
-};
-jest.mock('@/shared/components/map/MapPickerModal', () => ({
-  __esModule: true,
-  default: (props: typeof mockMapProps) => {
-    mockMapProps = props;
-    return null;
-  },
+// The shared sections have their own specs: here they're placeholders
+jest.mock('@/app/(individual)/add-listing/SharedPropertyInfo', () => {
+  const { View } = jest.requireActual('react-native');
+  return { __esModule: true, default: () => <View testID="shared-property-info" /> };
+});
+jest.mock('@/shared/components/add-listing/ImageUploadZone', () => {
+  const { View } = jest.requireActual('react-native');
+  return { __esModule: true, default: () => <View testID="image-upload-zone" /> };
+});
+jest.mock('@/shared/api/properties.service', () => ({
+  propertiesService: { getFeaturesMetadata: jest.fn().mockResolvedValue(null) },
 }));
 
 jest.mock('expo-image-picker', () => ({
@@ -64,31 +62,14 @@ jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: ({ children }: any) => children,
 }));
 
-// The quota selector is driven by the office persona's real wallet (QA:
-// no hardcoded counters) — normal 5 + silver 4 = 9 remaining
-function mockWallet(overrides?: Partial<{ normal: number; silver: number; freeAdsRemaining: number }>) {
-  const { normal = 5, silver = 4, freeAdsRemaining = 0 } = overrides ?? {};
+// The plan cards follow the office's real wallet (QA: no hardcoded counts)
+function mockWallet(overrides?: Partial<{ normal: number; silver: number }>) {
+  const { normal = 5, silver = 4 } = overrides ?? {};
   (plansService.getWallet as jest.Mock).mockResolvedValue({
-    freeAdsRemaining,
+    freeAdsRemaining: 0,
     slots: [
-      {
-        id: 'slot-normal-1',
-        planId: 'plan-normal',
-        planName: 'العادي',
-        planSlug: 'normal',
-        adsRemaining: normal,
-        maxActiveAds: normal,
-        createdAt: '2026-01-01',
-      },
-      {
-        id: 'slot-silver-1',
-        planId: 'plan-silver',
-        planName: 'الفضي',
-        planSlug: 'silver',
-        adsRemaining: silver,
-        maxActiveAds: silver,
-        createdAt: '2026-01-01',
-      },
+      { id: 'slot-normal-1', planId: 'plan-normal', planName: 'العادي', planSlug: 'normal', adsRemaining: normal, maxActiveAds: normal, createdAt: '2026-01-01' },
+      { id: 'slot-silver-1', planId: 'plan-silver', planName: 'الفضي', planSlug: 'silver', adsRemaining: silver, maxActiveAds: silver, createdAt: '2026-01-01' },
     ],
   });
 }
@@ -102,354 +83,116 @@ async function renderWithClient(ui: React.ReactElement) {
   );
 }
 
-describe('OfficeAddScreen (All 10 Figma States & Features)', () => {
+// A complete sale ad in the shared store (the fields SharedPropertyInfo fills)
+const fillProperty = () =>
+  useListingStore.setState({
+    governorate: { id: 'hawally', label: 'حولي' },
+    area: { id: 'salmiya', label: 'السالمية' },
+    propertyCategory: { id: 'land', label: 'أرض' },
+    areaSize: '300',
+    adDetails: 'تفاصيل',
+  });
+
+// Owner: «make sure the add ad in office looks exactly like the Figma»
+// (4494:141944, 4494:141833, 4494:142107)
+describe('Office «إضافة إعلان»', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(Alert, 'alert');
+    useListingStore.getState().resetForm();
     mockWallet();
   });
 
-  // Owner: the form showed mirrored (المحافظة left, بيع last). It was laid
-  // out left to right, so its tree stays LTR inside the RTL app
-  it('lays the form out left to right, as it was built', async () => {
-    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
-    expect(getByTestId('office-add-form')).toHaveStyle({ direction: 'ltr' });
-  });
-
-  it('renders top bar with title "إضافة إعلان" and action buttons', async () => {
-    const { getByText, getByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
+  it('the top bar: back and «إضافة إعلان», no other button', async () => {
+    const { getByText, getByTestId, queryByTestId } = await renderWithClient(<OfficeAddScreen />);
     expect(getByText('إضافة إعلان')).toBeTruthy();
-    expect(getByTestId('top-back-button')).toBeTruthy();
-    expect(getByTestId('top-map-button')).toBeTruthy();
-  });
-
-  it('handles back button press', async () => {
-    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
-
+    expect(queryByTestId('top-map-button')).toBeNull();
     await act(async () => {
       fireEvent.press(getByTestId('top-back-button'));
     });
     expect(router.back).toHaveBeenCalled();
   });
 
-  it('renders all listing type options and allows toggling', async () => {
-    const { getByText, getByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
+  it('is laid out like a person\'s ad: نوع الإعلان, معلومات العقار, السعر والتفاصيل, الصور', async () => {
+    const { getByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByTestId('office-add-form').props.style).not.toMatchObject({ direction: 'ltr' });
     expect(getByText('نوع الإعلان')).toBeTruthy();
-    expect(getByText('بيع')).toBeTruthy();
-    expect(getByText('إيجار')).toBeTruthy();
-    expect(getByText('بدل')).toBeTruthy();
-
-    const rentButton = getByTestId('listing-type-rent');
-    await act(async () => {
-      fireEvent.press(rentButton);
-    });
-
-    const exchangeButton = getByTestId('listing-type-exchange');
-    await act(async () => {
-      fireEvent.press(exchangeButton);
-    });
-  });
-
-  it('renders property info inputs and steppers', async () => {
-    const { getByText, getByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    expect(getByText('معلومات العقار')).toBeTruthy();
-    expect(getByTestId('input-area')).toBeTruthy();
-    expect(getByTestId('picker-governorate')).toBeTruthy();
-    expect(getByTestId('button-map-location')).toBeTruthy();
-    expect(getByTestId('input-space')).toBeTruthy();
-    expect(getByTestId('picker-category')).toBeTruthy();
-    expect(getByTestId('input-paci')).toBeTruthy();
-    expect(getByTestId('input-age')).toBeTruthy();
-    expect(getByTestId('stepper-rooms')).toBeTruthy();
-    expect(getByTestId('stepper-bathrooms')).toBeTruthy();
-  });
-
-  it('increments and decrements room counters', async () => {
-    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
-
-    const roomsInc = getByTestId('stepper-rooms-increment');
-    const roomsDec = getByTestId('stepper-rooms-decrement');
-    const roomsValue = getByTestId('stepper-rooms-value');
-
-    expect(roomsValue.props.children).toBe(1);
-    await act(async () => {
-      fireEvent.press(roomsInc);
-    });
-    expect(roomsValue.props.children).toBe(2);
-    await act(async () => {
-      fireEvent.press(roomsDec);
-    });
-    expect(roomsValue.props.children).toBe(1);
-  });
-
-  it('renders price details section with the price and phone number', async () => {
-    const { getByText, getByTestId, queryByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
+    expect(getByTestId('shared-property-info')).toBeTruthy();
     expect(getByText('السعر والتفاصيل')).toBeTruthy();
-    // A sale ad always states its price (Ministry of Commerce): no switch
-    expect(queryByTestId('toggle-price-active')).toBeNull();
-    expect(getByTestId('input-price')).toBeTruthy();
-    expect(getByTestId('input-phone')).toBeTruthy();
-    expect(getByTestId('input-description')).toBeTruthy();
-    expect(getByText('+965')).toBeTruthy();
-  });
+    expect(getByTestId('image-upload-zone')).toBeTruthy();
 
-  it('quota selector reflects the real office wallet, not hardcoded numbers (QA: quota mismatch)', async () => {
-    mockWallet({ normal: 5, silver: 4 });
-    const { getByText } = await renderWithClient(<OfficeAddScreen />);
-
-    // 5 normal + 4 silver = 9 remaining, from the wallet — not a literal
-    await waitFor(() => {
-      expect(getByText('5 عادي')).toBeTruthy();
-      expect(getByText('4 فضي')).toBeTruthy();
-      expect(getByText('9 إعلانات متبقية في باقتك')).toBeTruthy();
-    });
-
-    // A different balance changes what's shown
-    mockWallet({ normal: 1, silver: 2 });
-    const screen = await renderWithClient(<OfficeAddScreen />);
-    await waitFor(() => {
-      expect(screen.getByText('1 عادي')).toBeTruthy();
-      expect(screen.getByText('2 فضي')).toBeTruthy();
-      expect(screen.getByText('3 إعلانات متبقية في باقتك')).toBeTruthy();
-    });
-  });
-
-  it('blocks publishing and warns when the office wallet has no ads left', async () => {
-    mockWallet({ normal: 0, silver: 0 });
-    const { getByTestId, getByText } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    await waitFor(() => {
-      expect(
-        getByText('لا توجد إعلانات متبقية في باقتك، يرجى شراء باقة إعلانية لنشر عقار جديد.'),
-      ).toBeTruthy();
-    });
-
-    // Fill the required fields; publish stays disabled without credits
-    await act(async () => {
-      fireEvent.changeText(getByTestId('input-area'), 'السالمية');
-    });
-    expect(getByTestId('button-preview-ad').props.accessibilityState?.disabled).toBe(
-      true,
-    );
-  });
-
-  it('supports property income toggle and input for sell tab (Figma 4494:141833 & 4494:142107)', async () => {
-    const { getByText, getByTestId, queryByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    expect(getByText('مدخول العقار')).toBeTruthy();
-    expect(getByTestId('toggle-income-active')).toBeTruthy();
-    expect(queryByTestId('input-income')).toBeNull();
-
-    // Toggle property income switch ON
-    await act(async () => {
-      fireEvent(getByTestId('toggle-income-active'), 'valueChange', true);
-    });
-
-    expect(getByTestId('input-income')).toBeTruthy();
-    await act(async () => {
-      fireEvent.changeText(getByTestId('input-income'), '1,200');
-    });
-    expect(getByTestId('input-income').props.value).toBe('1,200');
-  });
-
-  it('renders rent-specific fields, with the floors stepper only for categories that have floors', async () => {
-    const { getByText, getByTestId, queryByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    // Switch to Rent
     await act(async () => {
       fireEvent.press(getByTestId('listing-type-rent'));
     });
+    expect(useListingStore.getState().listingType).toBe('rent');
+  });
 
-    // A rent ad always states its monthly rent: the box shows, no switch
-    expect(getByText('الايجار الشهري (بالدينار الكويتي) *')).toBeTruthy();
-    expect(queryByTestId('toggle-price-active')).toBeNull();
-    // Floors follow the category, not the listing type
-    expect(queryByTestId('stepper-floors')).toBeNull();
-    await act(async () => {
-      fireEvent.press(getByTestId('picker-category'));
-    });
-    await act(async () => {
-      fireEvent.press(getByText('عمارة'));
-    });
-    expect(getByTestId('stepper-floors')).toBeTruthy();
+  it('a sale states its price (no switch), with an optional income switch', async () => {
+    const { getByText, getByTestId, queryByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByText(/^السعر\s*\*?$/)).toBeTruthy();
+    expect(getByTestId('input-price')).toBeTruthy();
+    expect(queryByTestId('toggle-price')).toBeNull();
+    expect(useListingStore.getState().showPrice).toBe(true);
+    expect(getByText(/^مدخول العقار/)).toBeTruthy();
+    expect(getByTestId('toggle-income')).toBeTruthy();
+  });
+
+  it('rent asks the monthly rent and its notes', async () => {
+    useListingStore.setState({ listingType: 'rent' });
+    const { getByText, getByTestId, queryByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByText(/^الايجار الشهري/)).toBeTruthy();
     expect(getByTestId('input-additional-expenses')).toBeTruthy();
-    expect(getByTestId('input-rent-conditions')).toBeTruthy();
-
-    await act(async () => {
-      fireEvent.changeText(
-        getByTestId('input-additional-expenses'),
-        'ماء وكهرباء',
-      );
-      fireEvent.changeText(
-        getByTestId('input-rent-conditions'),
-        'عائلات فقط',
-      );
-    });
-
-    expect(getByTestId('input-additional-expenses').props.value).toBe(
-      'ماء وكهرباء',
-    );
-    expect(getByTestId('input-rent-conditions').props.value).toBe(
-      'عائلات فقط',
-    );
+    expect(queryByTestId('toggle-income')).toBeNull();
   });
 
-  it('renders exchange-specific fields and handles land vs house stepper visibility (Figma 4494:142486 & 4494:142573)', async () => {
-    const { getByText, getByTestId, queryByTestId, queryByText } =
-      await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    // Switch to Exchange
-    await act(async () => {
-      fireEvent.press(getByTestId('listing-type-exchange'));
-    });
-
-    expect(getByTestId('input-request-year')).toBeTruthy();
-    expect(getByTestId('input-required-year')).toBeTruthy();
-    expect(getByTestId('input-allocation-state')).toBeTruthy();
-
-    // House shows steppers
-    expect(getByTestId('stepper-rooms')).toBeTruthy();
-    expect(getByTestId('stepper-bathrooms')).toBeTruthy();
-
-    // Exchange offers only land and house; land has no steppers and no age
-    await act(async () => {
-      fireEvent.press(getByTestId('picker-category'));
-    });
-    expect(queryByText('شقة')).toBeNull();
-    await act(async () => {
-      fireEvent.press(getByText('أرض'));
-    });
-
-    expect(queryByTestId('stepper-rooms')).toBeNull();
-    expect(queryByTestId('stepper-bathrooms')).toBeNull();
-    expect(queryByTestId('stepper-floors')).toBeNull();
-  });
-
-  it('allows selecting frontage/orientation via OrientationDropdown (Figma 4494:141814 & 4494:142357)', async () => {
-    const { getByTestId, getByText } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    expect(getByTestId('orientation-trigger')).toBeTruthy();
-    expect(getByText('ما يميز عقارك')).toBeTruthy();
-
-    // Open dropdown
-    await act(async () => {
-      fireEvent.press(getByTestId('orientation-trigger'));
-    });
-
-    // Select "بطن وظهر"
-    await act(async () => {
-      fireEvent.press(getByTestId('orientation-option-0'));
-    });
-
-    expect(getByTestId('orientation-value').props.children).toBe('بطن وظهر');
-  });
-
-  it('supports choosing between normal and silver plan quotas (Figma 4494:141833)', async () => {
+  it('an exchange keeps the price switch (no price rule there)', async () => {
+    useListingStore.setState({ listingType: 'exchange' });
     const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByTestId('toggle-price')).toBeTruthy();
+    expect(getByTestId('input-allocation')).toBeTruthy();
+  });
 
-    expect(getByTestId('office-plan-quota-selector')).toBeTruthy();
-    expect(getByTestId('plan-quota-normal')).toBeTruthy();
-    expect(getByTestId('plan-quota-silver')).toBeTruthy();
+  it("the phone is always on the ad, starting on the office's number", async () => {
+    await renderWithClient(<OfficeAddScreen />);
+    await waitFor(() => expect(useListingStore.getState().phoneNumber).toBe('99990000'));
+    expect(useListingStore.getState().showPhone).toBe(true);
+  });
 
+  it('the plan cards show the real wallet; فضي makes the ad featured', async () => {
+    const { findByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(await findByText('5 عادي')).toBeTruthy();
+    expect(await findByText('4 فضي')).toBeTruthy();
     await act(async () => {
       fireEvent.press(getByTestId('plan-quota-silver'));
     });
+    expect(useListingStore.getState().adLevel).toBe('premium');
   });
 
-  it('renders image dropzone and handles image pick', async () => {
-    const { getByText, getByTestId } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-
-    expect(getByText('الصور')).toBeTruthy();
-    expect(getByText('اضغط هنا')).toBeTruthy();
-
-    const uploadDropzone = getByTestId('upload-dropzone-button');
-    await act(async () => {
-      fireEvent.press(uploadDropzone);
-    });
+  it('with no ads left, says so and «معاينة الاعلان» stays off', async () => {
+    mockWallet({ normal: 0, silver: 0 });
+    fillProperty();
+    useListingStore.setState({ price: '150000' });
+    const { findByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(await findByText(/لا توجد إعلانات متبقية/)).toBeTruthy();
+    expect(getByTestId('button-preview-ad').props.accessibilityState?.disabled).toBe(true);
   });
 
-  // Owner: no fake data. The dialog's «تأكيد ونشر» said «تم نشر الإعلان»
-  // and published nothing: «معاينة الاعلان» opens the real preview
-  it('«معاينة الاعلان» opens the full preview, where the ad is published', async () => {
-    const { getByTestId, getByText } = await renderWithClient(
-      <OfficeAddScreen />,
-    );
-    // The required fields, as an office fills them (nothing starts filled)
-    await act(async () => {
-      fireEvent.changeText(getByTestId('input-area'), 'السالمية');
-      fireEvent.changeText(getByTestId('input-price'), '150000');
-      fireEvent.changeText(getByTestId('input-phone'), '58094586');
-    });
-    expect(getByText('معاينة الاعلان')).toBeTruthy();
+  it('«معاينة الاعلان» opens the full preview once the ad is complete', async () => {
+    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByTestId('button-preview-ad').props.accessibilityState?.disabled).toBe(true);
 
+    await act(async () => {
+      fillProperty();
+      useListingStore.setState({ price: '150000' });
+    });
+    await waitFor(() =>
+      expect(getByTestId('button-preview-ad').props.accessibilityState?.disabled).toBe(false),
+    );
     await act(async () => {
       fireEvent.press(getByTestId('button-preview-ad'));
     });
     expect(router.push).toHaveBeenCalledWith('/(office)/(listing)/office-ad-preview');
-    expect(Alert.alert).not.toHaveBeenCalledWith(
-      'نجاح',
-      expect.stringContaining('تم نشر الإعلان'),
-    );
-  });
-
-  it('«الموقع على الخريطة» opens the map, and the picked place goes on the ad', async () => {
-    const { getByTestId, getByText } = await renderWithClient(<OfficeAddScreen />);
-    expect(mockMapProps.visible).toBe(false);
-
-    await act(async () => {
-      fireEvent.press(getByTestId('button-map-location'));
-    });
-    expect(mockMapProps.visible).toBe(true);
-    expect(Alert.alert).not.toHaveBeenCalledWith('تحديد الموقع', expect.anything());
-
-    await act(async () => {
-      mockMapProps.onConfirm('الشرق، قطعة 5', 29.37, 47.98);
-      mockMapProps.onClose();
-    });
-    expect(getByText('الشرق، قطعة 5')).toBeTruthy();
-
-    await act(async () => {
-      fireEvent.changeText(getByTestId('input-area'), 'السالمية');
-      fireEvent.changeText(getByTestId('input-price'), '150000');
-      fireEvent.changeText(getByTestId('input-phone'), '58094586');
-    });
-    await act(async () => {
-      fireEvent.press(getByTestId('button-preview-ad'));
-    });
-    const form = useListingStore.getState();
-    expect(form.mapLocation).toBe('29.37,47.98');
-    expect(form.mapLocationLabel).toBe('الشرق، قطعة 5');
-  });
-
-  // Owner: a made-up PACI number (and address, size, price…) got published
-  it('starts with no made-up values', async () => {
-    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
-    expect(getByTestId('input-paci').props.value).toBe('');
-    expect(getByTestId('input-space').props.value ?? '').toBe('');
+    expect(Alert.alert).not.toHaveBeenCalled();
   });
 
   // QA (High): after editing an ad, «إضافة إعلان» opened on its data

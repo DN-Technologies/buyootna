@@ -5,78 +5,100 @@ export type OfficePlanType = 'silver' | 'normal';
 export interface OfficePlanQuotaSelectorProps {
   selectedPlan: OfficePlanType;
   onSelectPlan: (plan: OfficePlanType) => void;
-  silverQuota?: number;
-  normalQuota?: number;
+  silverQuota: number;
+  normalQuota: number;
   testID?: string;
 }
 
+function PlanCard({
+  count,
+  selected,
+  onPress,
+  testID,
+}: {
+  count: string;
+  selected: boolean;
+  onPress?: () => void;
+  testID: string;
+}) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      disabled={!onPress}
+      onPress={onPress}
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      testID={testID}
+      className={`flex-1 rounded-lg bg-[#F5F7F9] p-3 ${
+        selected ? 'border-2 border-[#15304D]' : ''
+      }`}
+    >
+      <View className="py-1.5" style={{ gap: 12 }}>
+        <Text
+          className="font-cairo-medium text-sm text-[#111111]"
+          style={{ writingDirection: 'rtl' }}
+        >
+          لديك
+        </Text>
+        <Text
+          className="font-cairo-bold text-sm text-[#111111]"
+          style={{ writingDirection: 'rtl' }}
+        >
+          {count}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+/**
+ * «اختر نوع اعلانك» (Figma 4494:141833): the office's عادي and فضي ads
+ * left, the chosen one outlined. With one kind only (4494:141944): «نوع
+ * اعلانك» and a single card with its count.
+ */
 export function OfficePlanQuotaSelector({
   selectedPlan,
   onSelectPlan,
-  silverQuota = 2,
-  normalQuota = 20,
+  silverQuota,
+  normalQuota,
   testID = 'office-plan-quota-selector',
 }: OfficePlanQuotaSelectorProps) {
-  const isSilver = selectedPlan === 'silver';
-  const isNormal = selectedPlan === 'normal';
+  const onlyNormal = silverQuota === 0;
 
   return (
-    <View className="w-full flex-col gap-2" testID={testID}>
-      {/* Title matching Figma 4494:141833 */}
-      <Text className="text-right font-cairo-semibold text-base text-[#111111]">
-        اختر نوع اعلانك
+    <View className="w-full" style={{ gap: 12 }} testID={testID}>
+      <Text
+        className="font-cairo-medium text-sm text-[#111111]"
+        style={{ writingDirection: 'rtl' }}
+      >
+        {onlyNormal ? 'نوع اعلانك' : 'اختر نوع اعلانك'}
       </Text>
 
-      {/* Plan Cards Row */}
-      <View className="w-full flex-row gap-2.5">
-        {/* Normal Option (عادي) */}
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => onSelectPlan('normal')}
-          className={`flex-1 flex-col items-end justify-center rounded-lg p-3 ${
-            isNormal
-              ? 'border-2 border-[#15304D] bg-[#F5F7F9]'
-              : 'border border-[#E2E8F0] bg-[#F5F7F9]'
-          }`}
-          testID="plan-quota-normal"
-        >
-          <Text className="text-right font-cairo-medium text-xs text-[#111111]">
-            لديك
-          </Text>
-          <Text className="text-right font-cairo-bold text-base text-[#111111]">
-            {normalQuota} عادي
-          </Text>
-        </TouchableOpacity>
-
-        {/* Silver Option (فضي) */}
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => onSelectPlan('silver')}
-          className={`flex-1 flex-col items-end justify-center rounded-lg p-3 ${
-            isSilver
-              ? 'border-2 border-[#15304D] bg-[#F5F7F9]'
-              : 'border border-[#E2E8F0] bg-[#F5F7F9]'
-          }`}
-          testID="plan-quota-silver"
-        >
-          <Text className="text-right font-cairo-medium text-xs text-[#111111]">
-            لديك
-          </Text>
-          <Text className="text-right font-cairo-bold text-base text-[#111111]">
-            {silverQuota} فضي
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Total remaining quota hint text */}
-      <View className="mt-1 items-end">
-        <Text
-          className="font-cairo-medium text-xs text-[#6B6A6A]"
-          testID="total-quota-hint"
-        >
-          {`${silverQuota + normalQuota} إعلانات متبقية في باقتك`}
-        </Text>
-      </View>
+      {onlyNormal ? (
+        <View className="w-full flex-row">
+          <PlanCard
+            count={String(normalQuota)}
+            selected={false}
+            testID="plan-quota-normal"
+          />
+        </View>
+      ) : (
+        // RTL: عادي first (right), فضي after it (left)
+        <View className="w-full flex-row" style={{ gap: 8 }}>
+          <PlanCard
+            count={`${normalQuota} عادي`}
+            selected={selectedPlan === 'normal'}
+            onPress={() => onSelectPlan('normal')}
+            testID="plan-quota-normal"
+          />
+          <PlanCard
+            count={`${silverQuota} فضي`}
+            selected={selectedPlan === 'silver'}
+            onPress={() => onSelectPlan('silver')}
+            testID="plan-quota-silver"
+          />
+        </View>
+      )}
     </View>
   );
 }

@@ -1,167 +1,145 @@
-import { Feather } from '@expo/vector-icons';
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import {
-  OfficeField,
-  OfficeSectionTitle,
-  OfficeTextArea,
-  OfficeTextField,
-  OfficeToggleRow,
-} from './OfficeFormFields';
+import FormField, {
+  BoxTextInput,
+  INPUT_BOX_CLASS,
+  TextAreaField,
+} from '@/shared/components/add-listing/FormField';
+import PhoneInputField from '@/shared/components/add-listing/PhoneInputField';
+import PriceToggleField from '@/shared/components/add-listing/PriceToggleField';
+import SectionTitle from '@/shared/components/add-listing/SectionTitle';
+import { useListingStore } from '@/shared/store/useListingStore';
+import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+
 import { OfficePlanQuotaSelector } from './OfficePlanQuotaSelector';
 import type { OfficeAddListing } from './useOfficeAddListing';
 
-interface SectionProps {
+/**
+ * السعر والتفاصيل (Figma 4494:141833 / 4494:142107): the price, the income
+ * on a sale, the phone, the type's notes, the details and the plan cards.
+ */
+export default function OfficePriceDetailsSection({
+  office,
+}: {
   office: OfficeAddListing;
-}
+}) {
+  const {
+    listingType,
+    showPrice,
+    price,
+    monthlyRent,
+    showIncome,
+    propertyIncome,
+    phoneNumber,
+    additionalExpenses,
+    rentConditions,
+    allocationState,
+    adDetails,
+    updateField,
+  } = useListingStore();
+  const isRent = listingType === 'rent';
+  const priceLabel = isRent ? 'الايجار الشهري' : 'السعر';
+  const priceValue = isRent ? monthlyRent : price;
+  const setPrice = (text: string) =>
+    updateField(isRent ? 'monthlyRent' : 'price', toWesternDigits(text));
 
-/** The price (or monthly rent) switch and its input. */
-function PriceFields({ office }: SectionProps) {
-  const isRent = office.listingType === 'rent';
   return (
-    <>
-      {/* Sale and rent ads always state a price (Ministry of Commerce,
-          December 2024): no switch to hide it there */}
-      {!office.priceRequired && (
-        <OfficeToggleRow
-          label={isRent ? 'الايجار الشهري' : 'تحديد السعر'}
-          value={office.isPriceActive}
-          onValueChange={office.setIsPriceActive}
-          testID="toggle-price-active"
+    <View className="w-full" style={{ gap: 16 }} testID="price-details-section">
+      <SectionTitle>السعر والتفاصيل</SectionTitle>
+
+      {office.priceRequired ? (
+        // A sale or rent ad always states its price: no switch (Ministry of
+        // Commerce rule), the field as Figma shows it switched on
+        <FormField label={priceLabel} required>
+          <View className={INPUT_BOX_CLASS}>
+            <BoxTextInput
+              testID="input-price"
+              placeholder="بالدينار الكويتي"
+              keyboardType="numeric"
+              value={priceValue}
+              onChangeText={setPrice}
+            />
+          </View>
+        </FormField>
+      ) : (
+        <PriceToggleField
+          label={priceLabel}
+          testID="toggle-price"
+          showPrice={showPrice}
+          onTogglePrice={(val) => updateField('showPrice', val)}
+          price={priceValue}
+          onChangePrice={setPrice}
+          required
         />
       )}
-      {(office.isPriceActive || office.priceRequired) && (
-        <OfficeTextField
-          label={isRent ? 'الايجار الشهري (بالدينار الكويتي) *' : 'السعر (د.ك) *'}
-          value={office.price}
-          onChangeText={office.setPrice}
-          placeholder="بالدينار الكويتي"
-          keyboardType="numeric"
-          testID="input-price"
+
+      {listingType === 'sell' && (
+        <PriceToggleField
+          label="مدخول العقار"
+          testID="toggle-income"
+          showPrice={showIncome}
+          onTogglePrice={(val) => updateField('showIncome', val)}
+          price={propertyIncome}
+          onChangePrice={(text) => updateField('propertyIncome', text)}
+          required
         />
       )}
-    </>
-  );
-}
 
-/** مدخول العقار, on sale ads only (Figma 4494:141833, 4494:142107). */
-function IncomeFields({ office }: SectionProps) {
-  if (office.listingType !== 'sell') return null;
-  return (
-    <View className="w-full flex-col gap-2">
-      <OfficeToggleRow
-        label="مدخول العقار"
-        value={office.isIncomeActive}
-        onValueChange={office.setIsIncomeActive}
-        testID="toggle-income-active"
-      />
-      {office.isIncomeActive && (
-        <OfficeTextField
-          label="مدخول العقار (د.ك)"
-          value={office.income}
-          onChangeText={office.setIncome}
-          placeholder="بالدينار الكويتي"
-          keyboardType="numeric"
-          testID="input-income"
-        />
-      )}
-    </View>
-  );
-}
-
-function PhoneField({ office }: SectionProps) {
-  return (
-    <OfficeField label="رقم الهاتف" required>
-      <View className="w-full flex-row gap-2">
-        <View className="h-[46px] flex-row items-center gap-1 rounded-lg border border-[#ECECEC] bg-white px-3">
-          <Feather name="chevron-down" size={14} color="#979797" />
-          <Text className="font-cairo-regular text-sm text-[#979797]">+965</Text>
-        </View>
-        <TextInput
-          value={office.phone}
-          onChangeText={office.setPhone}
-          placeholder="58094586"
-          placeholderTextColor="#979797"
-          keyboardType="phone-pad"
-          className="h-[46px] flex-1 rounded-md border border-[#ECECEC] bg-white px-3 text-right font-cairo-regular text-sm text-[#111111]"
+      <FormField label="رقم الهاتف" required>
+        <PhoneInputField
           testID="input-phone"
+          value={phoneNumber}
+          onChangeText={(text) => updateField('phoneNumber', text)}
         />
-      </View>
-    </OfficeField>
-  );
-}
+      </FormField>
 
-/** The text boxes only one listing type has. */
-function ListingTypeNotes({ office }: SectionProps) {
-  if (office.listingType === 'rent') {
-    // Figma 4494:142372
-    return (
-      <>
-        <OfficeTextArea
-          label="المصاريف الاضافية"
-          value={office.additionalExpenses}
-          onChangeText={office.setAdditionalExpenses}
-          placeholder="اكتب المصاريف الاضافية ان وجدت..."
-          testID="input-additional-expenses"
+      {isRent && (
+        <>
+          <TextAreaField
+            label="المصاريف الاضافية"
+            testID="input-additional-expenses"
+            placeholder="اكتب المصاريف الاضافية ان وجدت.."
+            value={additionalExpenses}
+            onChangeText={(text) => updateField('additionalExpenses', text)}
+          />
+          <TextAreaField
+            label="شروط الايجار"
+            testID="input-rent-conditions"
+            placeholder="اكتب متطلبات وشروط الايجار ان وجد.."
+            value={rentConditions}
+            onChangeText={(text) => updateField('rentConditions', text)}
+          />
+        </>
+      )}
+      {listingType === 'exchange' && (
+        <TextAreaField
+          label="حالة التخصيص"
+          testID="input-allocation"
+          placeholder="اكتب حالة التخصيص ان وجدت.."
+          value={allocationState}
+          onChangeText={(text) => updateField('allocationState', text)}
         />
-        <OfficeTextArea
-          label="شروط الايجار"
-          value={office.rentConditions}
-          onChangeText={office.setRentConditions}
-          placeholder="اكتب متطلبات وشروط الايجار ان وجد..."
-          testID="input-rent-conditions"
-        />
-      </>
-    );
-  }
-  if (office.listingType === 'exchange') {
-    // Figma 4494:142486, 4494:142573
-    return (
-      <OfficeTextArea
-        label="حالة التخصيص"
-        value={office.allocationState}
-        onChangeText={office.setAllocationState}
-        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
-        testID="input-allocation-state"
-      />
-    );
-  }
-  return null;
-}
+      )}
 
-/** السعر والتفاصيل: price, income, phone, notes, description, plan quota. */
-export default function OfficePriceDetailsSection({ office }: SectionProps) {
-  return (
-    <View className="mb-6 flex-col gap-4" testID="price-details-section">
-      <OfficeSectionTitle>السعر والتفاصيل</OfficeSectionTitle>
-
-      <PriceFields office={office} />
-      <IncomeFields office={office} />
-      <PhoneField office={office} />
-      <ListingTypeNotes office={office} />
-
-      <OfficeTextArea
-        tall
-        required
+      <TextAreaField
         label="تفاصيل الاعلان"
-        value={office.description}
-        onChangeText={office.setDescription}
-        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
+        required
         testID="input-description"
+        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
+        value={adDetails}
+        onChangeText={(text) => updateField('adDetails', text)}
       />
 
-      {/* Driven by the office persona's real wallet balance (QA: no
-          hardcoded quotas); Figma 4494:141833 & 4494:142107 */}
+      {/* The office's real wallet (QA: no hardcoded counts) */}
       <OfficePlanQuotaSelector
         selectedPlan={office.selectedPlan}
         onSelectPlan={office.setSelectedPlan}
         silverQuota={office.silverQuota}
         normalQuota={office.normalQuota}
-        testID="office-plan-quota-selector"
       />
       {!office.isWalletLoading && office.totalQuota === 0 && (
         <Text
-          className="mt-2 text-right font-cairo-medium text-xs text-[#D12121]"
+          className="text-right font-cairo-medium text-xs text-[#D12121]"
           style={{ writingDirection: 'rtl' }}
         >
           لا توجد إعلانات متبقية في باقتك، يرجى شراء باقة إعلانية لنشر عقار جديد.
