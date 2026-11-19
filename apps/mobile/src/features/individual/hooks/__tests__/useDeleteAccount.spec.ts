@@ -75,6 +75,7 @@ describe('useDeleteAccount', () => {
     await open();
 
     expect(alerts()[0][0]).toBe('حذف الحساب نهائياً');
+    expect(alerts()[0][2].map((b) => b.text)).toEqual(['حذف', 'إلغاء']);
     await press('حذف');
 
     expect(settingsService.deleteAccount).toHaveBeenCalled();
@@ -104,6 +105,8 @@ describe('useDeleteAccount', () => {
     await open();
     await press('حذف هذا الملف فقط');
     expect(alerts()[1][0]).toBe('حذف ملف الشركة «البنيان»');
+    // Owner: «حذف» first, «إلغاء» under it
+    expect(alerts()[1][2].map((b) => b.text)).toEqual(['حذف', 'إلغاء']);
     await press('حذف');
 
     expect(store.switchIdentity).toHaveBeenCalledWith('i-person');

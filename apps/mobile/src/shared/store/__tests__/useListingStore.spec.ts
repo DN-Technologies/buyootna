@@ -332,6 +332,13 @@ describe('isListingFormValid', () => {
     expect(valid()).toBe(true);
   });
 
+  // Owner: الرقم الالي للعقار is optional
+  it("doesn't need الرقم الالي", () => {
+    fillBase('land');
+    useListingStore.getState().updateField('automatedNumber', '');
+    expect(valid()).toBe(true);
+  });
+
   it('needs a number only for a contact toggle that is on', () => {
     fillBase('land');
     const { updateField } = useListingStore.getState();

@@ -377,28 +377,35 @@ describe('OfficeAddScreen (All 10 Figma States & Features)', () => {
     });
   });
 
-  it('renders preview ad button and triggers alert on valid submit', async () => {
+  // Owner: no fake data. The dialog's «تأكيد ونشر» said «تم نشر الإعلان»
+  // and published nothing: «معاينة الاعلان» opens the real preview
+  it('«معاينة الاعلان» opens the full preview, where the ad is published', async () => {
     const { getByTestId, getByText } = await renderWithClient(
       <OfficeAddScreen />,
     );
-
-    // Fill required fields
+    // The required fields, as an office fills them (nothing starts filled)
     await act(async () => {
       fireEvent.changeText(getByTestId('input-area'), 'السالمية');
+      fireEvent.changeText(getByTestId('input-price'), '150000');
+      fireEvent.changeText(getByTestId('input-phone'), '58094586');
     });
-
-    const previewButton = getByTestId('button-preview-ad');
-    expect(previewButton).toBeTruthy();
     expect(getByText('معاينة الاعلان')).toBeTruthy();
 
     await act(async () => {
-      fireEvent.press(previewButton);
+      fireEvent.press(getByTestId('button-preview-ad'));
     });
-    expect(Alert.alert).toHaveBeenCalledWith(
-      'معاينة الإعلان',
-      expect.stringContaining('تم حفظ بيانات الإعلان بنجاح'),
-      expect.any(Array),
+    expect(router.push).toHaveBeenCalledWith('/(office)/(listing)/office-ad-preview');
+    expect(Alert.alert).not.toHaveBeenCalledWith(
+      'نجاح',
+      expect.stringContaining('تم نشر الإعلان'),
     );
+  });
+
+  // Owner: a made-up PACI number (and address, size, price…) got published
+  it('starts with no made-up values', async () => {
+    const { getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(getByTestId('input-paci').props.value).toBe('');
+    expect(getByTestId('input-space').props.value ?? '').toBe('');
   });
 
   // QA (High): after editing an ad, «إضافة إعلان» opened on its data

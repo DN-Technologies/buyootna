@@ -3887,6 +3887,47 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/no-placeholder-images",
     },
     {
+      id: "mobile-automated-number-optional-no-fake-office-data",
+      title: {
+        en: "«الرقم الالي للعقار» is optional; office ads start empty (no made-up values, no fake publish); delete dialogs put «إلغاء» under «حذف»",
+        ar: "«الرقم الالي للعقار» اختياري؛ إعلان المكتب يبدأ فارغاً (لا قيم مختلقة ولا نشر وهمي)؛ ونوافذ الحذف تضع «إلغاء» تحت «حذف»",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner notes. (1) «الرقم الالي للعقار» on إضافة إعلان (people and offices) is optional: no red star, and «معاينة الاعلان» no longer waits for it. The API already took it as optional. (2) An office's إضافة إعلان started with made-up values typed in — PACI 768954093, the address «الكويت، شارع الخليج العربي», 300 م2, «جديد», the years 2019/2025 and a price of 150,000 — so an office that skipped a field could publish them; an empty size was also sent as 300. Every field now starts empty (the examples stay as placeholders). (3) In the same form, the «معاينة الإعلان» dialog's «تأكيد ونشر» said «تم نشر الإعلان بنجاح» and published nothing; «معاينة الاعلان» now opens the full preview, where the ad is checked and really published. (4) «حذف ملف الشركة …» and «حذف الحساب نهائياً» show «حذف» first and «إلغاء» under it.",
+        ar: "ملاحظات المالك. (1) «الرقم الالي للعقار» في إضافة إعلان (للأفراد والمكاتب) اختياري: بلا نجمة حمراء، ولا تنتظره «معاينة الاعلان». والواجهة البرمجية تعتبره اختيارياً أصلاً. (2) كانت إضافة إعلان المكتب تبدأ بقيم مختلقة مكتوبة — الرقم الآلي 768954093، والعنوان «الكويت، شارع الخليج العربي»، و300 م2، و«جديد»، والسنتان 2019/2025، والسعر 150,000 — فيمكن أن ينشرها المكتب إن تجاوز حقلاً؛ وكانت المساحة الفارغة تُرسل 300. صارت كل الحقول تبدأ فارغة (وتبقى الأمثلة نصاً توضيحياً). (3) في النموذج نفسه كان «تأكيد ونشر» في نافذة «معاينة الإعلان» يقول «تم نشر الإعلان بنجاح» ولا ينشر شيئاً؛ صارت «معاينة الاعلان» تفتح المعاينة الكاملة حيث يُفحص الإعلان ويُنشر فعلاً. (4) «حذف ملف الشركة …» و«حذف الحساب نهائياً» تعرضان «حذف» أولاً و«إلغاء» تحته.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "إضافة إعلان: «الرقم الالي للعقار» has no star; the ad previews and publishes without it.",
+          "An office's إضافة إعلان opens with every field empty; nothing made-up reaches a published ad.",
+          "An office's «معاينة الاعلان» opens the full preview; nothing claims a publish that didn't happen.",
+          "Delete dialogs: «حذف» on top, «إلغاء» under it.",
+        ],
+        ar: [
+          "إضافة إعلان: «الرقم الالي للعقار» بلا نجمة؛ ويُعاين الإعلان ويُنشر دونه.",
+          "إضافة إعلان المكتب تفتح وكل الحقول فارغة؛ ولا يصل شيء مختلق إلى إعلان منشور.",
+          "«معاينة الاعلان» للمكتب تفتح المعاينة الكاملة؛ ولا شيء يدّعي نشراً لم يحدث.",
+          "نوافذ الحذف: «حذف» في الأعلى و«إلغاء» تحته.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a person: add an ad without «الرقم الالي»; preview and publish.",
+          "As an office: open إضافة إعلان (all empty), fill the required fields, «معاينة الاعلان», publish from the preview.",
+          "المزيد › الإعدادات › حذف الحساب › حذف هذا الملف فقط: «حذف» above «إلغاء».",
+          "Automated: useListingStore.spec, office-add.spec, useDeleteAccount.spec.",
+        ],
+        ar: [
+          "كفرد: أضف إعلاناً دون «الرقم الالي»؛ عاين وانشر.",
+          "كمكتب: افتح إضافة إعلان (كلها فارغة)، واملأ المطلوب، ثم «معاينة الاعلان»، وانشر من المعاينة.",
+          "المزيد › الإعدادات › حذف الحساب › حذف هذا الملف فقط: «حذف» فوق «إلغاء».",
+          "آلياً: useListingStore.spec وoffice-add.spec وuseDeleteAccount.spec.",
+        ],
+      },
+      updatedIn: "fix/automated-number-optional-delete-order",
+    },
+    {
       id: "mobile-quote-catalogue-types",
       title: {
         en: "«تقديم طلب سعر» to a company: «نوع الطلب» lists every type of the specialty (the classification file)",
