@@ -4,12 +4,10 @@ import {
   BottomSheetTextInput,
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import * as DocumentPicker from 'expo-document-picker';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Platform,
   Text,
   TouchableOpacity,
   View,
@@ -22,6 +20,7 @@ import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
+import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate } from './format';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { LicenseFile, verificationService } from './verification.service';
@@ -133,6 +132,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
     const [licenseNumber, setLicenseNumber] = useState('');
     const [expiry, setExpiry] = useState('');
     const [showDatePicker, setShowDatePicker] = useState(false);
+    const [expiryDate, setExpiryDate] = useState<Date | null>(null);
     const [file, setFile] = useState<LicenseFile | null>(null);
     const [isSending, setIsSending] = useState(false);
 
@@ -140,6 +140,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       setActivity('');
       setLicenseNumber('');
       setExpiry('');
+      setExpiryDate(null);
       setShowDatePicker(false);
       setFile(null);
     };
@@ -269,15 +270,13 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                   <CalendarClockIcon size={18} color="#111111" />
                 </TouchableOpacity>
                 {showDatePicker ? (
-                  <DateTimePicker
-                    value={new Date()}
-                    mode="date"
-                    display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                    minimumDate={new Date()}
-                    onChange={(_event, date) => {
-                      if (Platform.OS !== 'ios') setShowDatePicker(false);
-                      if (date) setExpiry(formatExpiryDate(date));
+                  <ExpiryDatePicker
+                    initial={expiryDate}
+                    onChange={(date) => {
+                      setExpiryDate(date);
+                      setExpiry(formatExpiryDate(date));
                     }}
+                    onClose={() => setShowDatePicker(false)}
                   />
                 ) : null}
               </View>

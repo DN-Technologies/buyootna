@@ -343,6 +343,43 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-verification-expiry-picker-closes",
+      title: {
+        en: "«طلب التوثيق»: the expiry date picker closes («تم») and keeps the picked date",
+        ar: "«طلب التوثيق»: منتقي تاريخ الانتهاء يُغلق («تم») ويحتفظ بالتاريخ المختار",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: on iPhone, after choosing «تاريخ انتهاء» in «تقديم طلب توثيق» (and when fixing a request), the date wheel stayed open with no way to close it, and it jumped back to today while being scrolled (the field showed one month, the wheel another). The wheel now keeps the picked date, and a «تم» button under it closes it (pressing «تم» without scrolling picks the date shown). Tapping the field still toggles it. On Android the system dialog closes itself; cancelling it changes nothing.",
+        ar: "QA: على آيفون، بعد اختيار «تاريخ انتهاء» في «تقديم طلب توثيق» (وعند تعديل الطلب) كانت عجلة التاريخ تبقى مفتوحة دون طريقة لإغلاقها، وتعود إلى تاريخ اليوم أثناء التمرير (فيظهر الحقل شهراً والعجلة شهراً آخر). صارت العجلة تحتفظ بالتاريخ المختار، وزر «تم» تحتها يغلقها (و«تم» دون تمرير يختار التاريخ الظاهر). والضغط على الحقل ما زال يفتحها ويغلقها. وعلى أندرويد تُغلق نافذة النظام وحدها؛ والإلغاء لا يغير شيئاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "iPhone: pick a date, press «تم»: the wheel closes and the field shows that date.",
+          "Scrolling the wheel doesn't jump back to today; the field and the wheel agree.",
+          "Android: picking closes the dialog; cancel leaves the field as it was.",
+          "The same in «تقديم طلب توثيق» and when fixing a returned request.",
+        ],
+        ar: [
+          "آيفون: اختر تاريخاً واضغط «تم»: تُغلق العجلة ويعرض الحقل التاريخ.",
+          "تمرير العجلة لا يعيدها إلى اليوم؛ والحقل والعجلة متطابقان.",
+          "أندرويد: الاختيار يغلق النافذة؛ والإلغاء يترك الحقل كما هو.",
+          "الشيء نفسه في «تقديم طلب توثيق» وعند تعديل طلب أُعيد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone: المزيد › طلب التوثيق › تاريخ انتهاء: scroll to next December, «تم».",
+          "Automated: ExpiryDatePicker.spec (iOS «تم», the wheel keeps the date; Android closes on its own).",
+        ],
+        ar: [
+          "على آيفون: المزيد › طلب التوثيق › تاريخ انتهاء: مرّر إلى ديسمبر القادم ثم «تم».",
+          "آلياً: ExpiryDatePicker.spec (iOS «تم» والعجلة تحتفظ بالتاريخ؛ وأندرويد يُغلق وحده).",
+        ],
+      },
+      updatedIn: "fix/verification-expiry-picker-closes",
+    },
+    {
       id: "mobile-company-profile-polish",
       title: {
         en: "Company profile & sign-up: specialty under the name, the «موثق» seal, address opens the map, «كل المحافظات», logo from the photo library",
