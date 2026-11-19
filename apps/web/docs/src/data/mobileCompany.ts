@@ -343,6 +343,43 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/selection-sheet-scroll-to-end",
     },
     {
+      id: "mobile-company-requests-tab-badge",
+      title: {
+        en: "The company's الطلبات tab shows how many requests are waiting",
+        ar: "تبويب الطلبات للشركة يعرض عدد الطلبات المنتظرة",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the الطلبات icon in a company's tab bar gets a red count at its top right, like المحادثات: the requests waiting for the company — its private requests it hasn't answered plus the public ones it hasn't sent an offer on («قيد الانتظار» in خاصة بالشركة and عامة). It reads the same lists as those «قيد الانتظار» chips, so replying to a request lowers it at once; past 99 it reads «99+», and at 0 there's no badge. Individuals and offices are unchanged.",
+        ar: "المالك: يظهر على أيقونة الطلبات في شريط الشركة عدد أحمر أعلى يمينها، مثل المحادثات: الطلبات المنتظرة للشركة — طلباتها الخاصة التي لم ترد عليها والعامة التي لم ترسل عليها عرضاً («قيد الانتظار» في خاصة بالشركة وعامة). ويقرأ القوائم نفسها لشرائح «قيد الانتظار»، فينقص فور الرد على طلب؛ وبعد 99 يظهر «99+»، وعند الصفر لا يظهر شيء. ولا يتغير شيء للأفراد والمكاتب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company with waiting requests sees their number on the الطلبات icon.",
+          "It equals «قيد الانتظار» in خاصة بالشركة plus «قيد الانتظار» in عامة.",
+          "Replying to a request lowers the number; none waiting: no badge.",
+          "More than 99: «99+».",
+        ],
+        ar: [
+          "الشركة التي لديها طلبات منتظرة ترى عددها على أيقونة الطلبات.",
+          "يساوي «قيد الانتظار» في خاصة بالشركة زائد «قيد الانتظار» في عامة.",
+          "الرد على طلب ينقص العدد؛ ولا طلبات منتظرة: لا شارة.",
+          "أكثر من 99: «99+».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company: compare the badge with the two «قيد الانتظار» lists; reply to one and watch it drop.",
+          "Automated: CustomTabBar.spec (a company's الطلبات badge) and useWaitingRequestsCount.spec.",
+        ],
+        ar: [
+          "كشركة: قارن الشارة بقائمتي «قيد الانتظار»؛ رد على طلب ولاحظ نقصانها.",
+          "آلياً: CustomTabBar.spec (شارة الطلبات للشركة) وuseWaitingRequestsCount.spec.",
+        ],
+      },
+      updatedIn: "feat/company-requests-tab-badge",
+    },
+    {
       id: "mobile-verification-expiry-picker-closes",
       title: {
         en: "«طلب التوثيق»: the expiry date picker closes («تم») and keeps the picked date",
