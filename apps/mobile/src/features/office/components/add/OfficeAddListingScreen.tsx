@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -6,101 +7,86 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
-import MapPickerModal from '@/shared/components/map/MapPickerModal';
+import SharedPropertyInfo from '@/app/(individual)/add-listing/SharedPropertyInfo';
+import ImageUploadZone from '@/shared/components/add-listing/ImageUploadZone';
+import ListingTypeRadios from '@/shared/components/add-listing/ListingTypeRadios';
+import { useListingStore } from '@/shared/store/useListingStore';
 
-import { ImageDropzone } from './ImageDropzone';
-import { ListingTypeSelector } from './ListingTypeSelector';
-import OfficeAddTopBar from './OfficeAddTopBar';
-import OfficePickerModal from './OfficePickerModal';
 import OfficePriceDetailsSection from './OfficePriceDetailsSection';
-import OfficePropertyInfoSection from './OfficePropertyInfoSection';
 import { useOfficeAddListing } from './useOfficeAddListing';
 
 /**
- * The office persona's إضافة إعلان screen. All state lives in
- * useOfficeAddListing; each section below lays out its part of it.
+ * The office's إضافة إعلان (Figma 4494:141944, 4494:141833, 4494:142107):
+ * نوع الإعلان, معلومات العقار, السعر والتفاصيل and الصور, drawn with the
+ * same pieces as a person's ad, then «معاينة الاعلان».
  */
 export default function OfficeAddListingScreen() {
   const office = useOfficeAddListing();
+  const insets = useSafeAreaInsets();
+  const listingType = useListingStore((s) => s.listingType);
+  const setListingType = useListingStore((s) => s.setListingType);
 
   return (
-    // The form was laid out left to right (each row's children in that
-    // order); with the app forced RTL it showed mirrored: المحافظة on the
-    // left, بيع last, labels on the left (owner). Its tree stays LTR; Arabic
-    // text still reads right to left
     <SafeAreaView className="flex-1 bg-white" testID="office-add-screen">
-      <View testID="office-add-form" style={{ flex: 1, direction: 'ltr' }}>
-      <OfficeAddTopBar
-        onBack={office.goBack}
-        onMapPress={office.showMapInfoAlert}
-      />
-
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
+        {/* Back, then the title (Figma: no other button) */}
+        <View className="h-[52px] flex-row items-center justify-between px-4">
+          <TouchableOpacity
+            testID="top-back-button"
+            accessibilityLabel="رجوع"
+            onPress={office.goBack}
+            className="h-8 w-8 items-center justify-center rounded-full"
+            activeOpacity={0.7}
+          >
+            <Feather name="chevron-right" size={22} color="#111111" />
+          </TouchableOpacity>
+          <Text className="font-cairo-semibold text-lg text-[#111111]">
+            إضافة إعلان
+          </Text>
+          <View className="w-8" />
+        </View>
+
         <ScrollView
+          className="flex-1"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 130 }}
-          className="flex-1 pt-4"
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingBottom: 150 }}
         >
-          {/* نوع الإعلان */}
-          <View className="mb-6">
-            <ListingTypeSelector
-              value={office.listingType}
-              onChange={office.setListingType}
-            />
-          </View>
-
-          <OfficePropertyInfoSection office={office} />
-
-          <OfficePriceDetailsSection office={office} />
-
-          {/* الصور */}
-          <View className="mb-6">
-            <ImageDropzone images={office.images} onChange={office.setImages} />
+          <View className="px-4 pt-3" style={{ gap: 24 }} testID="office-add-form">
+            <ListingTypeRadios value={listingType} onChange={setListingType} />
+            <SharedPropertyInfo />
+            <OfficePriceDetailsSection office={office} />
+            <ImageUploadZone />
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
 
-      {/* Sticky bottom CTA */}
-      <View className="w-full border-t border-[#ECECEC] bg-white px-4 py-3 pb-8">
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={office.handlePreviewAd}
-          disabled={!office.isFormValid}
-          className={`h-12 w-full items-center justify-center rounded-full ${
-            office.isFormValid ? 'bg-[#15304D]' : 'bg-[#A6A6A6]'
-          }`}
-          testID="button-preview-ad"
+        <View
+          className="absolute bottom-0 w-full bg-white px-4 pt-3"
+          style={{ paddingBottom: Math.max(insets.bottom, 16) }}
         >
-          <Text className="font-cairo-semibold text-sm text-white">
-            معاينة الاعلان
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      <OfficePickerModal
-        visible={office.activePicker !== null}
-        title={office.pickerTitle}
-        options={office.pickerOptions}
-        onSelect={office.selectPickerItem}
-        onClose={() => office.setActivePicker(null)}
-      />
-
-      {/* «الموقع على الخريطة»: the same map as a person's ad (owner) */}
-      <MapPickerModal
-        visible={office.showMapPicker}
-        onClose={office.closeMapPicker}
-        onConfirm={office.confirmMapLocation}
-        initialLat={office.mapPoint?.lat}
-        initialLng={office.mapPoint?.lng}
-        initialAddressLabel={office.mapLocation || undefined}
-        initialDetails={office.addressDetails ?? undefined}
-      />
-      </View>
+          <TouchableOpacity
+            testID="button-preview-ad"
+            activeOpacity={0.85}
+            onPress={office.handlePreviewAd}
+            disabled={!office.isFormValid}
+            className={`h-12 w-full items-center justify-center rounded-full ${
+              office.isFormValid ? 'bg-[#15304D]' : 'bg-[#A6A6A6]'
+            }`}
+          >
+            <Text className="font-cairo-semibold text-sm text-white">
+              معاينة الاعلان
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
