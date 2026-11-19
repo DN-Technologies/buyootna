@@ -4,6 +4,14 @@ import React, { createRef } from 'react';
 
 import { OfficeAddActionSheet } from '@/features/office/components/add';
 
+// The office ad form now opens the real map; not under test here
+jest.mock('@/shared/components/map/MapPickerModal', () => ({
+  __esModule: true,
+  default: function MockMapPicker() {
+    return null;
+  },
+}));
+
 jest.mock('@gorhom/bottom-sheet', () => {
   const React = require('react');
   const { View } = require('react-native');
