@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { useRef } from 'react';
 
 import CompanyActionsSheet from '@/features/company/components/CompanyActionsSheet';
+import { useWaitingRequestsCount } from '@/features/company/hooks/useWaitingRequestsCount';
 import AuthGuardSheet from '@/shared/components/auth/AuthGuardSheet';
 import CustomTabBar from '@/shared/components/navigation/CustomTabBar';
 import { useAuthStore } from '@/shared/store/useAuthStore';
@@ -10,6 +11,9 @@ import { presentSheet } from '@/shared/utils/presentSheet';
 
 export default function CompanyLayout() {
   const token = useAuthStore((state) => state.token);
+
+  // الطلبات's badge: the requests waiting for this company (owner)
+  const waitingRequests = useWaitingRequestsCount();
 
   const actionsSheetRef = useRef<BottomSheetModal>(null);
   const authGuardSheetRef = useRef<BottomSheetModal>(null);
@@ -26,7 +30,11 @@ export default function CompanyLayout() {
     <>
       <Tabs
         tabBar={(props) => (
-          <CustomTabBar {...props} onOpenPlusSheet={handleOpenPlusSheet} />
+          <CustomTabBar
+            {...props}
+            onOpenPlusSheet={handleOpenPlusSheet}
+            badges={{ 'company-requests': waitingRequests }}
+          />
         )}
         screenOptions={{
           headerShown: false,

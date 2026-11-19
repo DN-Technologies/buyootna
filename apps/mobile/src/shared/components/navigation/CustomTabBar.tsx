@@ -17,6 +17,9 @@ import { useChatStore } from '@/shared/store/useChatStore';
 
 interface CustomTabBarProps extends BottomTabBarProps {
   onOpenPlusSheet: () => void;
+  // Counts drawn on a tab's icon, by route name (e.g. الطلبات's waiting
+  // requests for a company)
+  badges?: Partial<Record<string, number>>;
 }
 
 // The full set of real tab screens across all three account types (plus
@@ -57,6 +60,7 @@ export default function CustomTabBar({
   descriptors,
   navigation,
   onOpenPlusSheet,
+  badges,
 }: CustomTabBarProps) {
   const { width: windowWidth } = useWindowDimensions();
   const { tabBarHeight: BAR_HEIGHT, bottomInset } = useTabBarHeight();
@@ -178,6 +182,7 @@ export default function CustomTabBar({
             case 'company-requests':
               IconComponent = OrdersIcon;
               label = 'الطلبات';
+              badgeCount = badges?.['company-requests'] ?? 0;
               break;
             case 'office-properties':
               IconComponent = BuildingTabIcon;
@@ -215,6 +220,7 @@ export default function CustomTabBar({
                 <IconComponent size={22} color={iconColor} />
                 {badgeCount > 0 && (
                   <View
+                    testID={`tab-badge-${route.name}`}
                     style={{
                       position: 'absolute',
                       top: -4,
