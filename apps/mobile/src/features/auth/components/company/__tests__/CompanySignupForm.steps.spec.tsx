@@ -60,9 +60,18 @@ describe('CompanySignupForm steps', () => {
     expect(screen.queryByText('التالي')).toBeNull();
   });
 
-  it('an office keeps three steps, its first without «التخصص»', async () => {
+  // Owner: an office is verified like a company: its licence comes with
+  // «طلب التوثيق», so it signs up in two steps too
+  it('an office has two steps too, without «التخصص» or a licence', async () => {
     const screen = await renderForm('office');
-    expect(screen.getByText('خطوة 1/3')).toBeTruthy();
+    expect(screen.getByText('خطوة 1/2')).toBeTruthy();
     expect(screen.queryByTestId('signup-specialty')).toBeNull();
+    await act(async () =>
+      fireEvent.changeText(screen.getByPlaceholderText('البيان للمقاولة'), 'البيان'),
+    );
+    await act(async () => fireEvent.press(screen.getByText('التالي')));
+    expect(screen.getByText('خطوة 2/2')).toBeTruthy();
+    expect(screen.getByText('إضافة الهوية')).toBeTruthy();
+    expect(screen.queryByText('رقم الرخصة')).toBeNull();
   });
 });

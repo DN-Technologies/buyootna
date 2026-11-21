@@ -9,6 +9,45 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-verification",
+      title: {
+        en: "An office is verified like a company: live at sign-up, «طلب التوثيق» from المزيد for «موثق»",
+        ar: "يُوثَّق المكتب مثل الشركة: مفعّل عند التسجيل، و«طلب التوثيق» من المزيد لشارة «موثق»",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: add verification like the company. An office signs up in two steps without its licence (name, then details) and is live at once («تم تفعيل حساب مكتبك…»), listed under المكاتب without the badge. Its card on المزيد has the company's «طلب التوثيق» button with the same states: «طلب توثيق» (send the licence number, النشاط, expiry and image), «طلبك قيد المراجعة» (its details), «استكمال البيانات» (fix the fields the admin sent back, its own screen) and «حساب موثق» («حسابك موثق بنجاح» once). Edit profile no longer has the licence section; it changes only through «طلب التوثيق». The card shows a licence only when there is a real one (it showed a made-up 2454685), and edit profile no longer starts with a made-up bio or licence.",
+        ar: "المالك: إضافة التوثيق مثل الشركة. يُسجَّل المكتب في خطوتين دون رخصته (الاسم ثم التفاصيل) ويُفعَّل فوراً («تم تفعيل حساب مكتبك…») ويظهر في المكاتب دون الشارة. وفي بطاقته في المزيد زر «طلب التوثيق» نفسه في الشركة بالحالات نفسها: «طلب توثيق» (إرسال رقم الرخصة والنشاط والانتهاء والصورة)، و«طلبك قيد المراجعة» (التفاصيل)، و«استكمال البيانات» (تعديل الحقول التي أعادتها الإدارة في شاشته)، و«حساب موثق» («حسابك موثق بنجاح» مرة واحدة). ولم يعد في تعديل الملف قسم الرخصة؛ فهي تتغير عبر «طلب التوثيق» فقط. وتعرض البطاقة الرخصة فقط إن كانت حقيقية (كانت تعرض 2454685 مختلقاً)، ولم يعد تعديل الملف يبدأ بنبذة أو رخصة مختلقة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Office sign-up: خطوة 1/2 and 2/2, no licence; the office is live and listed at once, unverified.",
+          "المزيد › «طلب توثيق» sends the licence; then «طلبك قيد المراجعة».",
+          "Sent back: «استكمال البيانات» opens the office's screen with only the fields to fix.",
+          "Approved: «حساب موثق», the badge on the profile, «حسابك موثق بنجاح» once.",
+          "Office edit profile has no licence fields; the card shows no made-up licence.",
+        ],
+        ar: [
+          "تسجيل المكتب: خطوة 1/2 و2/2 دون رخصة؛ المكتب مفعّل ومعروض فوراً دون توثيق.",
+          "المزيد › «طلب توثيق» يرسل الرخصة؛ ثم «طلبك قيد المراجعة».",
+          "عند الإعادة: «استكمال البيانات» يفتح شاشة المكتب بالحقول المطلوب تعديلها فقط.",
+          "عند القبول: «حساب موثق» والشارة في الملف و«حسابك موثق بنجاح» مرة واحدة.",
+          "تعديل ملف المكتب بلا حقول رخصة؛ والبطاقة لا تعرض رخصة مختلقة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Sign up a new office; check المكاتب; send «طلب توثيق»; in admin send it back, fix it, approve it.",
+          "Automated: CompanySignupForm.steps.spec, CompanyVerification.spec, useCompanyVerification.spec, OfficeEditProfile.spec, office-more.spec.",
+        ],
+        ar: [
+          "سجّل مكتباً جديداً؛ تحقق من المكاتب؛ أرسل «طلب توثيق»؛ ومن الإدارة أعده ثم عدّله ثم اقبله.",
+          "آلياً: CompanySignupForm.steps.spec وCompanyVerification.spec وuseCompanyVerification.spec وOfficeEditProfile.spec وoffice-more.spec.",
+        ],
+      },
+      updatedIn: "feat/office-verification",
+    },
+    {
       id: "mobile-office-ad-level-cards",
       title: {
         en: "An office's «اختر نوع اعلانك» shows its real عادي and مميز ads, and a tap picks that package",

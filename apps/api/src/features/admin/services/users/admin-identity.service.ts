@@ -70,7 +70,6 @@ export class AdminIdentityService {
       throw new NotFoundException('الهوية غير موجودة');
     }
 
-    const isVerified = dto.status === 'APPROVED';
     let identityLabel: string;
 
     if (identity.type === 'COMPANY' && identity.companyData) {
@@ -110,11 +109,28 @@ export class AdminIdentityService {
         });
       }
     } else if (identity.type === 'OFFICE' && identity.officeData) {
-      await this.prisma.officeIdentityData.update({
-        where: { identityId },
-        data: { status: dto.status, isVerified },
-      });
+      // An office is verified like a company (owner): live from sign-up, the
+      // decision is only about the «موثق» badge and its «طلب التوثيق»
       identityLabel = 'المكتب';
+      if (dto.status === 'APPROVED') {
+        await this.verification.approve(identityId, adminUserId);
+        await this.prisma.officeIdentityData.update({
+          where: { identityId },
+          data: { status: 'APPROVED', isVerified: true },
+        });
+      } else {
+        const sentBack = await this.verification.requestChanges(
+          identityId,
+          { note: dto.reason?.trim() || 'لم يتم قبول بيانات الرخصة' },
+          adminUserId,
+        );
+        if (!sentBack) {
+          await this.prisma.officeIdentityData.update({
+            where: { identityId },
+            data: { isVerified: false },
+          });
+        }
+      }
 
       if (dto.status === 'REJECTED' && dto.reason) {
         await this.prisma.reviewRequest.create({
@@ -129,7 +145,8 @@ export class AdminIdentityService {
       throw new BadRequestException('هذا النوع من الهويات لا يخضع للمراجعة');
     }
 
-    const isCompany = identity.type === 'COMPANY';
+    // Companies and offices: the «موثق» badge and its «طلب التوثيق»
+    const isCompany = identity.type === 'COMPANY' || identity.type === 'OFFICE';
     const title = isCompany
       ? dto.status === 'APPROVED'
         ? 'حسابك موثق بنجاح'
@@ -228,6 +245,12 @@ export class AdminIdentityService {
       });
     } else if (identity.type === 'OFFICE' && identity.officeData) {
       identityLabel = 'المكتب';
+      // As a company's: its open «طلب التوثيق» goes back per field
+      await this.verification.requestChanges(
+        identityId,
+        { ...dto.issues, note: dto.notes },
+        adminUserId,
+      );
       await this.prisma.reviewRequest.create({
         data: {
           status: 'PENDING',

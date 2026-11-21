@@ -108,18 +108,30 @@ export class CompanyVerificationService {
     private readonly storageService: StorageService,
   ) {}
 
-  private async companyOf(userId: string, identityId: string) {
+  /**
+   * The signed-in user's company or office (owner: an office is verified
+   * like a company): its badge and its registered specialty (an office has
+   * none: it names النشاط).
+   */
+  private async providerOf(userId: string, identityId: string) {
     const identity = await this.prisma.identity.findFirst({
       where: { id: identityId, userId },
       include: {
         companyData: { select: { isVerified: true, specialty: true } },
+        officeData: { select: { isVerified: true } },
       },
     });
     if (!identity) throw new NotFoundException('الحساب غير موجود');
-    if (identity.type !== IdentityType.COMPANY || !identity.companyData) {
-      throw new BadRequestException('طلب التوثيق متاح للشركات فقط');
+    if (identity.type === IdentityType.COMPANY && identity.companyData) {
+      return {
+        isVerified: identity.companyData.isVerified,
+        specialty: identity.companyData.specialty,
+      };
     }
-    return identity;
+    if (identity.type === IdentityType.OFFICE && identity.officeData) {
+      return { isVerified: identity.officeData.isVerified, specialty: null };
+    }
+    throw new BadRequestException('طلب التوثيق متاح للشركات والمكاتب فقط');
   }
 
   /**
@@ -129,10 +141,10 @@ export class CompanyVerificationService {
    * names it.
    */
   private activityOf(
-    identity: { companyData: { specialty: string | null } | null },
+    provider: { specialty: string | null },
     sent: string | undefined,
   ): string | null {
-    return identity.companyData?.specialty?.trim() || sent?.trim() || null;
+    return provider.specialty?.trim() || sent?.trim() || null;
   }
 
   private latest(identityId: string) {
@@ -151,10 +163,10 @@ export class CompanyVerificationService {
 
   /** The company's badge and its latest request (null: never sent one). */
   async getMine(userId: string, identityId: string) {
-    const identity = await this.companyOf(userId, identityId);
+    const provider = await this.providerOf(userId, identityId);
     const request = await this.latest(identityId);
     return {
-      isVerified: identity.companyData!.isVerified,
+      isVerified: provider.isVerified,
       request: request ? toVerificationView(request) : null,
     };
   }
@@ -165,8 +177,8 @@ export class CompanyVerificationService {
     dto: SubmitVerificationDto,
     file?: Express.Multer.File,
   ) {
-    const identity = await this.companyOf(userId, identityId);
-    if (identity.companyData!.isVerified) {
+    const provider = await this.providerOf(userId, identityId);
+    if (provider.isVerified) {
       throw new BadRequestException('حسابك موثق بالفعل');
     }
     const open = await this.openRequest(identityId);
@@ -191,7 +203,7 @@ export class CompanyVerificationService {
         data: {
           identityId,
           licenseNumber,
-          licenseActivity: this.activityOf(identity, dto.licenseActivity),
+          licenseActivity: this.activityOf(provider, dto.licenseActivity),
           licenseExpiry: dto.licenseExpiry?.trim() || null,
           licenseFileUrl,
           ...fileMeta(file),
@@ -211,7 +223,7 @@ export class CompanyVerificationService {
     dto: SubmitVerificationDto,
     file?: Express.Multer.File,
   ) {
-    const identity = await this.companyOf(userId, identityId);
+    const provider = await this.providerOf(userId, identityId);
     const request = await this.openRequest(
       identityId,
       VerificationStatus.CHANGES_REQUESTED,
@@ -229,7 +241,7 @@ export class CompanyVerificationService {
       data.licenseNumber = licenseNumber;
     }
     if (issues.licenseActivity) {
-      const activity = this.activityOf(identity, dto.licenseActivity);
+      const activity = this.activityOf(provider, dto.licenseActivity);
       if (!activity) throw new BadRequestException('النشاط مطلوب');
       data.licenseActivity = activity;
     }
@@ -286,16 +298,29 @@ export class CompanyVerificationService {
     if (!request) return null;
     return this.prisma.$transaction(async (tx) => {
       await assertLicenseAvailable(tx, request.licenseNumber, identityId);
-      await tx.companyIdentityData.update({
-        where: { identityId },
-        data: {
-          licenseNumber: request.licenseNumber,
-          licenseActivity: request.licenseActivity,
-          licenseExpiry: request.licenseExpiry,
-          licenseFileUrl: request.licenseFileUrl,
-          isVerified: true,
-        },
+      const licence = {
+        licenseNumber: request.licenseNumber,
+        licenseActivity: request.licenseActivity,
+        licenseExpiry: request.licenseExpiry,
+        licenseFileUrl: request.licenseFileUrl,
+        isVerified: true,
+      };
+      const identity = await tx.identity.findUnique({
+        where: { id: identityId },
+        select: { type: true },
       });
+      // The licence goes onto the company or the office it belongs to
+      if (identity?.type === IdentityType.OFFICE) {
+        await tx.officeIdentityData.update({
+          where: { identityId },
+          data: licence,
+        });
+      } else {
+        await tx.companyIdentityData.update({
+          where: { identityId },
+          data: licence,
+        });
+      }
       return tx.companyVerificationRequest.update({
         where: { id: request.id },
         data: {

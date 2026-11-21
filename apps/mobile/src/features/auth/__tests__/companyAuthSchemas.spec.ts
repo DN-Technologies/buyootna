@@ -19,13 +19,9 @@ describe('company sign-up step 3', () => {
     ).toEqual([]);
   });
 
-  it('an office still needs its licence number', () => {
-    expect(messages({ type: 'office', name: 'مكتب الكويت' })).toEqual([
-      'رقم الرخصة مطلوب',
-    ]);
-    expect(
-      messages({ type: 'office', name: 'مكتب الكويت', licenseNumber: '123456' }),
-    ).toEqual([]);
+  // Owner: an office signs up without its licence, as a company
+  it('an office signs up without its licence number', () => {
+    expect(messages({ type: 'office', name: 'مكتب الكويت' })).toEqual([]);
   });
 });
 

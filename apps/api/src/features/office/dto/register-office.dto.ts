@@ -57,9 +57,11 @@ export class RegisterOfficeDto {
   @IsOptional()
   licenseActivity?: string;
 
+  // The licence comes with «طلب التوثيق» now, as a company's (owner); older
+  // builds still send it
   @IsString()
-  @IsNotEmpty({ message: 'رقم الرخصة مطلوب' })
-  licenseNumber: string;
+  @IsOptional()
+  licenseNumber?: string;
 
   @IsString()
   @IsOptional()

@@ -108,8 +108,8 @@ export class OfficeDetailsResponseDto {
   @ApiProperty({ nullable: true })
   location: string | null;
 
-  @ApiProperty()
-  licenseNumber: string;
+  @ApiProperty({ nullable: true })
+  licenseNumber: string | null;
 
   @ApiProperty()
   listingsCount: number;

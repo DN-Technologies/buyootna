@@ -34,7 +34,10 @@ export function verificationStateOf(
 export function useCompanyVerification() {
   const activeIdentity = useAuthStore((state) => state.activeIdentity);
   const identityId =
-    activeIdentity?.type === 'COMPANY' ? activeIdentity.id : undefined;
+    // A company or an office (owner: offices are verified like companies)
+    activeIdentity?.type === 'COMPANY' || activeIdentity?.type === 'OFFICE'
+      ? activeIdentity.id
+      : undefined;
   const queryClient = useQueryClient();
 
   const query = useQuery({

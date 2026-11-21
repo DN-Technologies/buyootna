@@ -9,6 +9,39 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-office-verification",
+      title: {
+        en: "التحقق: offices are reviewed like companies (their «طلب التوثيق», per-field send back)",
+        ar: "التحقق: تُراجَع المكاتب مثل الشركات («طلب التوثيق» وإعادة الحقول)",
+      },
+      priority: "P1",
+      story: {
+        en: "Offices now sign up live and ask for «موثق» with «طلب التوثيق». In التحقق an office row shows its latest request (licence, status) like a company's; «قبول» verifies it, «رفض» / «طلب تعديل» sends the request back — per field, as for companies — and the office stays live. The status filter and the counts use the badge and the requests for both.",
+        ar: "صارت المكاتب تُفعَّل عند التسجيل وتطلب «موثق» عبر «طلب التوثيق». في التحقق يعرض صف المكتب آخر طلب (الرخصة والحالة) مثل الشركة؛ و«قبول» يوثقه، و«رفض» / «طلب تعديل» يعيد الطلب — لكل حقل كما في الشركات — ويبقى المكتب مفعّلاً. ويعتمد فلتر الحالة والأعداد على الشارة والطلبات لكليهما.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An office with a pending request shows «قيد الانتظار» with its licence.",
+          "«طلب تعديل» on an office offers the per-field reasons.",
+          "Approving gives the office «موثق»; rejecting never takes it off the app.",
+        ],
+        ar: [
+          "المكتب الذي لديه طلب معلق يظهر «قيد الانتظار» مع رخصته.",
+          "«طلب تعديل» على المكتب يعرض أسباب كل حقل.",
+          "القبول يمنح المكتب «موثق»؛ والرفض لا يزيله من التطبيق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Review an office's request: send back one field, then approve after it's fixed.",
+        ],
+        ar: [
+          "راجع طلب مكتب: أعد حقلاً واحداً ثم اقبله بعد تعديله.",
+        ],
+      },
+      updatedIn: "feat/office-verification",
+    },
+    {
       id: "admin-discount-show-on-plans",
       title: {
         en: "Discount codes: «إظهار في صفحة الباقات»",

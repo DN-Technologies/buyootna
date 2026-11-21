@@ -88,6 +88,8 @@ describe('AdminVerificationsService', () => {
       identityId: 'ident-o-1',
       name: 'مكتب الرياض',
       status: ApprovalStatus.APPROVED,
+      // A verified office (owner: offices as companies, by the badge)
+      isVerified: true,
       licenseNumber: 'LIC-67890',
       licenseActivity: 'تسويق عقاري',
       licenseExpiry: '2027-01-01',
@@ -103,6 +105,7 @@ describe('AdminVerificationsService', () => {
           isBlocked: true,
           isDisabled: false,
         },
+        verificationRequests: [],
       },
     };
 
@@ -110,21 +113,16 @@ describe('AdminVerificationsService', () => {
       prisma.companyIdentityData.findMany.mockResolvedValue([mockCompany]);
       prisma.officeIdentityData.findMany.mockResolvedValue([mockOffice]);
 
-      // counts: countAllCompanies, countAllOffices, pendingCompanies, pendingOffices,
-      // approvedTodayCompanies, approvedTodayOffices, rejectedTodayCompanies, rejectedTodayOffices
       prisma.companyIdentityData.count.mockResolvedValueOnce(5); // all companies
-      // Companies' requests: pending, approved today, sent back today
-      prisma.companyVerificationRequest.count
-        .mockResolvedValueOnce(2)
-        .mockResolvedValueOnce(1)
-        .mockResolvedValueOnce(0);
-
       (prisma.officeIdentityData as any).count = jest
         .fn()
-        .mockResolvedValueOnce(3) // countAllOffices
-        .mockResolvedValueOnce(1) // pendingOffices
-        .mockResolvedValueOnce(0) // approvedTodayOffices
-        .mockResolvedValueOnce(0); // rejectedTodayOffices
+        .mockResolvedValueOnce(3); // all offices
+      // «طلب التوثيق» of companies and offices (one table): pending,
+      // approved today, sent back today
+      prisma.companyVerificationRequest.count
+        .mockResolvedValueOnce(3)
+        .mockResolvedValueOnce(1)
+        .mockResolvedValueOnce(0);
 
       const result = await service.getVerifications({
         status: 'ALL',

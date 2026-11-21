@@ -61,9 +61,10 @@ describe('OfficeEditProfileScreen', () => {
       } as any,
     });
 
-    const { getByText } = await render(<OfficeEditProfileScreen />);
+    const { getByText, queryByText } = await render(<OfficeEditProfileScreen />);
     expect(getByText('عن المكتب')).toBeTruthy();
-    expect(getByText('رخصة المكتب')).toBeTruthy();
+    // The licence comes with «طلب التوثيق» now (owner)
+    expect(queryByText('رخصة المكتب')).toBeNull();
     expect(getByText('حفظ التغييرات')).toBeTruthy();
   });
 });

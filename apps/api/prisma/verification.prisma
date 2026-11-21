@@ -1,8 +1,10 @@
-// «طلب التوثيق»: a company signs up without its licence and sends it here
+// «طلب التوثيق»: a company or an office signs up without its licence and
+// sends it here
 // for the «موثق» badge. One open request at a time: PENDING while the admin
 // reviews it, CHANGES_REQUESTED when fields must be fixed (`issues` holds
 // the reason per field), APPROVED once verified (the licence is then copied
-// onto CompanyIdentityData and isVerified set).
+// onto CompanyIdentityData / OfficeIdentityData and isVerified set). The
+// table keeps its name; a row belongs to an identity of either type.
 enum VerificationStatus {
   PENDING
   CHANGES_REQUESTED

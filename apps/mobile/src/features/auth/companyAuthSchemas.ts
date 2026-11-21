@@ -82,13 +82,6 @@ export function createCompanySignupSchema(includeAccountFields: boolean) {
         path: ['specialty'],
       });
     }
-    if (data.type === 'office' && !data.licenseNumber?.trim()) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'رقم الرخصة مطلوب',
-        path: ['licenseNumber'],
-      });
-    }
   });
 
   return includeAccountFields

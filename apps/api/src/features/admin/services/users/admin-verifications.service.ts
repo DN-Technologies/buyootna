@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ApprovalStatus, Prisma, VerificationStatus } from '@prisma/client';
+import { Prisma, VerificationStatus } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { AdminVerificationsFilterDto } from '../../dto/admin-verifications-filter.dto';
 
@@ -18,29 +18,9 @@ function dayBounds(daysAgo: number) {
   return { start, end };
 }
 
-const STATUS_FILTER_MAP: Record<string, ApprovalStatus | undefined> = {
-  VERIFIED: ApprovalStatus.APPROVED,
-  PENDING: ApprovalStatus.PENDING,
-  UNVERIFIED: ApprovalStatus.REJECTED,
-  ALL: undefined,
-};
-
-// The mock UI data also has a 'مرفوض' (rejected) status value, visually
-// distinct from 'غير موثق' (unverified) -- but there's no schema basis for
-// that distinction (both are just ApprovalStatus.REJECTED, confirmed via
-// AdminUsersService.getUsers's existing verificationStatus derivation,
-// which already treats any non-pending/non-approved identity as 'غير موثق').
-// Real data only ever produces 'غير موثق' here.
-function toDisplayStatus(
-  status: ApprovalStatus,
-): 'قيد الانتظار' | 'موثق' | 'غير موثق' {
-  if (status === ApprovalStatus.PENDING) return 'قيد الانتظار';
-  if (status === ApprovalStatus.APPROVED) return 'موثق';
-  return 'غير موثق';
-}
-
-// A company is live from sign-up; its row is about the «موثق» badge: its
-// latest «طلب التوثيق» (or the licence on file for older companies)
+// A company or an office is live from sign-up (owner: offices as
+// companies); its row is about the «موثق» badge: its latest «طلب التوثيق»
+// (or the licence on file for older accounts)
 const COMPANY_INCLUDE = {
   identity: {
     include: {
@@ -53,16 +33,24 @@ const COMPANY_INCLUDE = {
 type CompanyRow = Prisma.CompanyIdentityDataGetPayload<{
   include: typeof COMPANY_INCLUDE;
 }>;
+const OFFICE_INCLUDE =
+  COMPANY_INCLUDE satisfies Prisma.OfficeIdentityDataInclude;
+type OfficeRow = Prisma.OfficeIdentityDataGetPayload<{
+  include: typeof OFFICE_INCLUDE;
+}>;
 
 const PENDING_REQUEST = {
   identity: {
     verificationRequests: { some: { status: VerificationStatus.PENDING } },
   },
-} satisfies Prisma.CompanyIdentityDataWhereInput;
+} satisfies Prisma.CompanyIdentityDataWhereInput &
+  Prisma.OfficeIdentityDataWhereInput;
 
-const COMPANY_STATUS_WHERE: Record<
+// The same filter fits a company's or an office's row
+const STATUS_WHERE: Record<
   string,
-  Prisma.CompanyIdentityDataWhereInput | undefined
+  | (Prisma.CompanyIdentityDataWhereInput & Prisma.OfficeIdentityDataWhereInput)
+  | undefined
 > = {
   VERIFIED: { isVerified: true },
   PENDING: PENDING_REQUEST,
@@ -70,8 +58,8 @@ const COMPANY_STATUS_WHERE: Record<
   ALL: undefined,
 };
 
-function companyDisplayStatus(
-  row: CompanyRow,
+function providerDisplayStatus(
+  row: CompanyRow | OfficeRow,
 ): 'قيد الانتظار' | 'موثق' | 'غير موثق' {
   if (row.isVerified) return 'موثق';
   const request = row.identity.verificationRequests[0];
@@ -79,9 +67,6 @@ function companyDisplayStatus(
     ? 'قيد الانتظار'
     : 'غير موثق';
 }
-type OfficeRow = Prisma.OfficeIdentityDataGetPayload<{
-  include: { identity: { include: { user: true } } };
-}>;
 
 @Injectable()
 export class AdminVerificationsService {
@@ -97,7 +82,6 @@ export class AdminVerificationsService {
       limit = 10,
     } = filters;
 
-    const approvalStatus = STATUS_FILTER_MAP[status];
     const searchOr = search?.trim()
       ? [
           { name: { contains: search.trim(), mode: 'insensitive' as const } },
@@ -124,27 +108,25 @@ export class AdminVerificationsService {
         ]
       : undefined;
 
-    const companyStatusWhere = COMPANY_STATUS_WHERE[status];
+    const statusWhere = STATUS_WHERE[status];
     const companyWhere: Prisma.CompanyIdentityDataWhereInput = {
-      ...(companyStatusWhere ?? {}),
+      ...(statusWhere ?? {}),
       ...(searchOr ? { OR: searchOr } : {}),
     };
     const officeWhere: Prisma.OfficeIdentityDataWhereInput = {
-      ...(approvalStatus ? { status: approvalStatus } : {}),
+      ...(statusWhere ?? {}),
       ...(searchOr ? { OR: searchOr } : {}),
     };
 
+    // The «طلب التوثيق» counts cover companies and offices (one table)
     const [
       companies,
       offices,
       countAllCompanies,
       countAllOffices,
-      pendingCompanies,
-      pendingOffices,
-      approvedTodayCompanies,
-      approvedTodayOffices,
-      rejectedTodayCompanies,
-      rejectedTodayOffices,
+      pendingCount,
+      approvedTodayCount,
+      rejectedTodayCount,
     ] = await Promise.all([
       accountType === 'مكتب عقاري'
         ? Promise.resolve([] as CompanyRow[])
@@ -156,15 +138,12 @@ export class AdminVerificationsService {
         ? Promise.resolve([] as OfficeRow[])
         : this.prisma.officeIdentityData.findMany({
             where: officeWhere,
-            include: { identity: { include: { user: true } } },
+            include: OFFICE_INCLUDE,
           }),
       this.prisma.companyIdentityData.count(),
       this.prisma.officeIdentityData.count(),
       this.prisma.companyVerificationRequest.count({
         where: { status: VerificationStatus.PENDING },
-      }),
-      this.prisma.officeIdentityData.count({
-        where: { status: ApprovalStatus.PENDING },
       }),
       this.prisma.companyVerificationRequest.count({
         where: {
@@ -172,22 +151,11 @@ export class AdminVerificationsService {
           reviewedAt: { gte: dayBounds(0).start, lt: dayBounds(0).end },
         },
       }),
-      this.prisma.officeIdentityData.count({
-        where: {
-          status: ApprovalStatus.APPROVED,
-          updatedAt: { gte: dayBounds(0).start, lt: dayBounds(0).end },
-        },
-      }),
+
       this.prisma.companyVerificationRequest.count({
         where: {
           status: VerificationStatus.CHANGES_REQUESTED,
           reviewedAt: { gte: dayBounds(0).start, lt: dayBounds(0).end },
-        },
-      }),
-      this.prisma.officeIdentityData.count({
-        where: {
-          status: ApprovalStatus.REJECTED,
-          updatedAt: { gte: dayBounds(0).start, lt: dayBounds(0).end },
         },
       }),
     ]);
@@ -213,16 +181,10 @@ export class AdminVerificationsService {
 
     const data = pageRows.map((row) => {
       const user = row.identity.user;
-      // A company: its latest «طلب التوثيق» (licence and status)
-      const request =
-        row.accountType === 'شركة'
-          ? (row.identity.verificationRequests[0] ?? null)
-          : null;
+      // Its latest «طلب التوثيق» (licence and status)
+      const request = row.identity.verificationRequests[0] ?? null;
       const licence = request ?? row;
-      const displayStatus =
-        row.accountType === 'شركة'
-          ? companyDisplayStatus(row)
-          : toDisplayStatus(row.status);
+      const displayStatus = providerDisplayStatus(row);
       return {
         identityId: row.identityId,
         userId: user.id,
@@ -242,7 +204,7 @@ export class AdminVerificationsService {
         licenseActivity: licence.licenseActivity,
         licenseExpiry: licence.licenseExpiry,
         licenseFileUrl: licence.licenseFileUrl,
-        // A company's «طلب التوثيق» (null: none sent)
+        // The «طلب التوثيق» (null: none sent)
         verificationRequestId: request?.id ?? null,
         verificationRequestStatus: request?.status ?? null,
         verificationIssues: request?.issues ?? null,
@@ -265,9 +227,9 @@ export class AdminVerificationsService {
         offices: countAllOffices,
       },
       stats: {
-        pendingCount: pendingCompanies + pendingOffices,
-        approvedTodayCount: approvedTodayCompanies + approvedTodayOffices,
-        rejectedTodayCount: rejectedTodayCompanies + rejectedTodayOffices,
+        pendingCount,
+        approvedTodayCount,
+        rejectedTodayCount,
       },
     };
   }
