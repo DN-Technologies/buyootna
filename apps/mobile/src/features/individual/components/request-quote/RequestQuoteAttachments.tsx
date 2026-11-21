@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 export interface RequestQuoteAttachmentsProps {
   attachments: string[];
@@ -62,8 +63,8 @@ export default function RequestQuoteAttachments({
         <Text className="mb-1 font-cairo-semibold text-sm text-[#111111]">
           اضغط هنا لرفع الصور
         </Text>
-        <Text className="px-6 text-center font-cairo-medium text-[11px] leading-5 text-[#94A3B8]">
-          الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+        <Text className="px-6 text-center font-cairo-medium text-[11px] leading-5 text-[#94A3B8]" style={{ writingDirection: 'rtl' }}>
+          {uploadFormatsHint()}
         </Text>
       </TouchableOpacity>
     </View>

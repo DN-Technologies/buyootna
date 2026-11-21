@@ -3,6 +3,7 @@ import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import { FileArrowUpIcon } from '@/assets/icons/company-add';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 import { MAX_IMAGES } from './useAddProject';
 
@@ -73,7 +74,7 @@ export default function ProjectImagesField({
             className="mt-2 text-center font-cairo-medium text-[12px] leading-[17px] text-[#6B6A6A]"
             style={{ writingDirection: 'rtl' }}
           >
-            الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+            {uploadFormatsHint()}
           </Text>
         </TouchableOpacity>
       )}
