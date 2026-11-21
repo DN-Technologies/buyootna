@@ -25,6 +25,20 @@ interface UsePropertyActionsOptions {
   toggleFavorite: (propertyId: string) => Promise<void>;
 }
 
+/**
+ * The publisher's profile. Each account type has its own: an office's ad
+ * opened the company profile, which can't load an office: «تعذر تحميل
+ * بيانات الشركة» (QA). Null without a publisher.
+ */
+export function hostProfileRoute(
+  host?: { id?: string; role?: string | null } | null,
+): string | null {
+  if (!host?.id) return null;
+  if (host.role === 'OFFICE') return `/office/${host.id}`;
+  if (host.role === 'COMPANY') return `/company/${host.id}`;
+  return `/profile/${host.id}`;
+}
+
 export function usePropertyActions({
   property,
   guardAction,
@@ -105,19 +119,8 @@ export function usePropertyActions({
   };
 
   const handleHostPress = () => {
-    const hostId = property?.host?.id;
-    if (!hostId) return;
-    // Each account type has its own profile. An office's ad opened the
-    // company profile, which can't load an office: «تعذر تحميل بيانات
-    // الشركة» (QA)
-    const role = property?.host?.role;
-    if (role === 'OFFICE') {
-      router.push(`/office/${hostId}`);
-    } else if (role === 'COMPANY') {
-      router.push(`/company/${hostId}`);
-    } else {
-      router.push(`/profile/${hostId}`);
-    }
+    const route = hostProfileRoute(property?.host);
+    if (route) router.push(route as never);
   };
 
   // Opened first (a notification, a shared link, a chat card) the ad page
