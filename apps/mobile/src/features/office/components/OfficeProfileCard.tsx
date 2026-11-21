@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import {
@@ -18,6 +19,8 @@ export interface OfficeProfileCardProps {
   location?: string | null;
   onOpenAccountSelector: () => void;
   onEditPress: () => void;
+  // Beside تعديل: the «طلب التوثيق» button, as on a company's card (owner)
+  secondaryAction?: ReactNode;
 }
 
 export default function OfficeProfileCard({
@@ -30,6 +33,7 @@ export default function OfficeProfileCard({
   location,
   onOpenAccountSelector,
   onEditPress,
+  secondaryAction,
 }: OfficeProfileCardProps) {
   return (
     <View className="mx-4 mb-6 mt-4 overflow-hidden rounded-[8px] border border-gray-100 bg-white shadow-sm shadow-gray-200/50">
@@ -90,13 +94,17 @@ export default function OfficeProfileCard({
 
         {/* License Number Row (RTL). writingDirection alone: with the app
             forced RTL, iOS swaps textAlign 'right' to the left (owner) */}
-        <Text
-          testID="office-profile-license"
-          className="mt-1 font-cairo-medium text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
-        >
-          {licenseNumber ? `الرخصة: ${licenseNumber}` : 'الرخصة: 2454685'}
-        </Text>
+        {/* Only a real licence: an office signs up without one now (it
+            comes with «طلب التوثيق»); the made-up 2454685 is gone */}
+        {licenseNumber ? (
+          <Text
+            testID="office-profile-license"
+            className="mt-1 font-cairo-medium text-[14px] text-[#111111]"
+            style={{ writingDirection: 'rtl' }}
+          >
+            {`الرخصة: ${licenseNumber}`}
+          </Text>
+        ) : null}
 
         {/* Description / Bio Text (Right-aligned in RTL) */}
         {description ? (
@@ -122,18 +130,19 @@ export default function OfficeProfileCard({
           </View>
         ) : null}
 
-        {/* 4. Action Button: Single Full-Width Edit Button */}
-        <View className="mt-3.5">
+        {/* 4. تعديل on the right; the «طلب التوثيق» button on the left */}
+        <View className="mt-3.5 w-full flex-row items-center gap-2">
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={onEditPress}
-            className="h-9 w-full flex-row items-center justify-center gap-1.5 rounded-[24px] bg-[#15304D]"
+            className="h-9 flex-1 flex-row items-center justify-center gap-1.5 rounded-[24px] bg-[#15304D] px-2"
           >
             <EditPencilIcon size={16} color="#FFFFFF" />
             <Text className="font-cairo-semibold text-[13.5px] tracking-[0.28px] text-white">
               تعديل
             </Text>
           </TouchableOpacity>
+          {secondaryAction}
         </View>
       </View>
     </View>

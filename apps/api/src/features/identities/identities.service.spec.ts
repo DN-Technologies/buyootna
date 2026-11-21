@@ -48,6 +48,7 @@ describe('IdentitiesService', () => {
     officeIdentityData: { findFirst: jest.fn(), update: jest.fn() },
     individualIdentityData: { update: jest.fn() },
     reviewRequest: { create: jest.fn() },
+    companyVerificationRequest: { create: jest.fn() },
     companySubscription: { findFirst: jest.fn(), create: jest.fn() },
     $executeRaw: jest.fn(),
     $transaction: jest.fn(),
@@ -236,10 +237,17 @@ describe('IdentitiesService', () => {
       expect(mockPrismaService.identity.create).not.toHaveBeenCalled();
     });
 
-    it('an office still needs its licence', async () => {
-      await expect(
-        service.createOffice('user-1', { name: 'مكتب' } as never),
-      ).rejects.toThrow('رقم الرخصة مطلوب');
+    // Owner: an office is verified like a company: it signs up without a
+    // licence and is live at once
+    it('an office signs up without a licence, live and unverified', async () => {
+      await service.createOffice('user-1', { name: 'مكتب' } as never);
+      const office = createCalls()[0][0].data.officeData?.create;
+      expect(office).toMatchObject({ status: 'APPROVED', licenseNumber: null });
+      expect(office).not.toHaveProperty('isVerified');
+      expect(mockPrismaService.reviewRequest.create).not.toHaveBeenCalled();
+      expect(
+        mockPrismaService.companyVerificationRequest.create,
+      ).not.toHaveBeenCalled();
     });
 
     it('refuses a second company with 409 and uploads nothing', async () => {
@@ -289,20 +297,23 @@ describe('IdentitiesService', () => {
       );
     });
 
-    it('creates an office with an office approval request', async () => {
-      await service.createOffice('user-1', companyDto);
+    it("an older app's licence at sign-up becomes the office's «طلب التوثيق»", async () => {
+      await service.createOffice('user-1', companyDto, undefined, file);
 
-      expect(createCalls()[0][0].data.officeData?.create.licenseNumber).toBe(
-        '12345',
+      expect(createCalls()[0][0].data.officeData?.create.status).toBe(
+        'APPROVED',
       );
-      expect(reviewRequestData()).toMatchObject({
-        status: 'PENDING',
-        officeIdentityDataId: 'od-1',
-      });
-      // An office still waits for an admin, and has no company trial
       expect(
-        createCalls()[0][0].data.officeData?.create.status,
-      ).toBeUndefined();
+        mockPrismaService.companyVerificationRequest.create,
+      ).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          identityId: 'identity-c',
+          licenseNumber: '12345',
+          licenseFileUrl: expect.any(String),
+        }),
+      });
+      // No admin approval request, and no company trial
+      expect(mockPrismaService.reviewRequest.create).not.toHaveBeenCalled();
       expect(
         mockPrismaService.companySubscription.create,
       ).not.toHaveBeenCalled();
@@ -323,17 +334,35 @@ describe('IdentitiesService', () => {
       officeData: { id: 'od-1', licenseNumber: '12345' },
     };
 
-    it('uploads an office logo/license into the office folders and writes the URLs', async () => {
+    // An office's licence changes only through «طلب التوثيق», as a company's
+    it("uploads an office's logo but ignores its licence file and fields", async () => {
       mockPrismaService.identity.findFirst.mockResolvedValue(officeIdentity);
       mockPrismaService.officeIdentityData.update.mockResolvedValue({});
 
-      await service.update('user-1', 'identity-o', {}, file, file);
-
-      expect(mockStorage.uploadFile).toHaveBeenCalledWith(file, 'office-logos');
-      expect(mockStorage.uploadFile).toHaveBeenCalledWith(
+      await service.update(
+        'user-1',
+        'identity-o',
+        { about: 'نبذة', licenseNumber: '999', licenseExpiry: '2030' },
         file,
-        'office-licenses',
+        file,
       );
+
+      expect(mockStorage.uploadFile).toHaveBeenCalledTimes(1);
+      expect(mockStorage.uploadFile).toHaveBeenCalledWith(file, 'office-logos');
+      const { data } = (
+        mockPrismaService.officeIdentityData.update.mock.calls[0] as [
+          { data: Record<string, unknown> },
+        ]
+      )[0];
+      expect(data).toMatchObject({ about: 'نبذة' });
+      for (const key of [
+        'licenseNumber',
+        'licenseExpiry',
+        'licenseActivity',
+        'licenseFileUrl',
+      ]) {
+        expect(data).not.toHaveProperty(key);
+      }
     });
 
     // «طلب التوثيق»: a company's licence is reviewed before the badge, so
@@ -520,21 +549,6 @@ describe('IdentitiesService', () => {
           data: expect.objectContaining({ about: 'نبذة' }),
         }),
       );
-    });
-
-    it("still enforces licence uniqueness on an office's update", async () => {
-      mockPrismaService.identity.findFirst.mockResolvedValue(officeIdentity);
-      mockPrismaService.companyIdentityData.findFirst.mockResolvedValue({
-        id: 'cd-other',
-      });
-
-      await expect(
-        service.update('user-1', 'identity-o', { licenseNumber: ' ١٢٣ ٤٥ ' }),
-      ).rejects.toThrow('رقم الترخيص مسجل مسبقاً');
-      expect(mockStorage.uploadFile).not.toHaveBeenCalled();
-      expect(
-        mockPrismaService.officeIdentityData.update,
-      ).not.toHaveBeenCalled();
     });
 
     it('ignores files for an INDIVIDUAL identity update', async () => {

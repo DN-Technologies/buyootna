@@ -32,11 +32,16 @@ jest.mock('expo-document-picker', () => ({
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 // The company's registered «التخصص» (null: an older company without one)
 let mockSpecialty: string | null = null;
+// The profile in use: a company, or an office (verified like one, owner)
+let mockType: 'COMPANY' | 'OFFICE' = 'COMPANY';
 jest.mock('@/shared/store/useAuthStore', () => ({
   useAuthStore: (select: (state: object) => unknown) =>
     select({
       refreshProfile: jest.fn(),
-      activeIdentity: { companyData: { specialty: mockSpecialty } },
+      activeIdentity: {
+        type: mockType,
+        companyData: mockType === 'COMPANY' ? { specialty: mockSpecialty } : null,
+      },
     }),
 }));
 jest.mock('../verification.service', () => ({
@@ -149,6 +154,22 @@ describe('the card button', () => {
     const { getByTestId } = await render(<CompanyVerificationAction />);
     await fireEvent.press(getByTestId('verification-button-changes-requested'));
     expect(router.push).toHaveBeenCalledWith('/company-verification');
+  });
+
+  it("an office's «استكمال البيانات» opens the office's screen", async () => {
+    mockType = 'OFFICE';
+    mockUseVerification.mockReturnValue(
+      hook({
+        state: 'changes-requested',
+        request: request({ status: 'CHANGES_REQUESTED' }),
+      }),
+    );
+    const { getByTestId } = await render(<CompanyVerificationAction />);
+    await fireEvent.press(getByTestId('verification-button-changes-requested'));
+    expect(router.push).toHaveBeenCalledWith(
+      '/(office)/(more)/office-verification',
+    );
+    mockType = 'COMPANY';
   });
 
   it('under review, the details show the licence that was sent', async () => {

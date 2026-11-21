@@ -11,6 +11,12 @@ import { useChatStore } from '@/shared/store/useChatStore';
 
 import OfficeMoreScreen from '../office-more';
 
+// «طلب التوثيق» has its own specs (features/company/verification)
+jest.mock('@/features/company/verification/CompanyVerificationAction', () => {
+  const { Text } = jest.requireActual('react-native');
+  return { __esModule: true, default: () => <Text>طلب توثيق</Text> };
+});
+
 // The map picker pulls in the native map, which Jest can't load
 jest.mock('@/shared/components/map/MapPickerModal', () => ({
   __esModule: true,

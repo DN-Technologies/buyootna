@@ -19,6 +19,7 @@ import {
 } from '@/assets/icons/more';
 import LogoutBottomSheet from '@/features/auth/components/LogoutBottomSheet';
 import ProfileBottomSheet from '@/features/auth/components/ProfileBottomSheet';
+import CompanyVerificationAction from '@/features/company/verification/CompanyVerificationAction';
 import { OfficeProfileCard } from '@/features/office/components';
 import ProfileHeaderCardSkeleton from '@/shared/components/skeletons/ProfileHeaderCardSkeleton';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
@@ -113,6 +114,8 @@ export default function OfficeMoreScreen() {
               location={officeLocation}
               onOpenAccountSelector={() => profileSheetRef.current?.present()}
               onEditPress={handleEditProfile}
+              // «طلب التوثيق», as on a company's card (owner)
+              secondaryAction={<CompanyVerificationAction />}
             />
           ) : (
             <ProfileHeaderCardSkeleton />

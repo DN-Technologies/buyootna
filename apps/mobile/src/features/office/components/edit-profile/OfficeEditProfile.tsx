@@ -1,4 +1,3 @@
-import * as DocumentPicker from 'expo-document-picker';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
@@ -8,8 +7,6 @@ import {
   CompanyEditProfileHeader as OfficeEditProfileHeader,
   CompanyLogoUpload as OfficeLogoUpload,
   CompanySaveButton as OfficeSaveButton,
-  KUWAIT_ACTIVITIES,
-  SelectionModal,
 } from '@/features/company/components/edit-profile';
 import apiClient from '@/shared/api/api';
 import { settingsService } from '@/shared/api/settings.service';
@@ -20,7 +17,6 @@ import { readableLocation } from '@/shared/utils/location';
 import { type PickedImage, pickSquareImage } from '@/shared/utils/pickImage';
 
 import OfficeGeneralInfoSection from './OfficeGeneralInfoSection';
-import OfficeLicenseSection from './OfficeLicenseSection';
 
 export default function OfficeEditProfile() {
   const router = useRouter();
@@ -44,18 +40,13 @@ export default function OfficeEditProfile() {
       phone: stripKuwaitPrefix(user?.phone) || '',
       // Never a made-up place; a raw map pin opens empty
       hqLocation: readableLocation(officeData?.hqLocation),
-      about:
-        officeData?.about ||
-        'مكتب متخصص في بيع وتأجير العقارات السكنية والتجارية مع خدمات استشارية متكاملة.',
+      // Never made-up text: it was saved as the office's bio (owner)
+      about: officeData?.about || '',
       // مواعيد العمل as JSON text (WorkingDay[]); '' when not set. It used
       // to be typed into `services`, overwriting the office's services text
       workingHours: officeData?.workingHours
         ? JSON.stringify(officeData.workingHours)
         : '',
-      licenseActivity:
-        officeData?.licenseActivity || 'تشطيبات،بناء،ديكور،كهرباء',
-      licenseNumber: officeData?.licenseNumber || '6743963845',
-      licenseExpiry: officeData?.licenseExpiry || '15 ابريل 2027',
     }),
     [officeData, displayName, user]
   );
@@ -77,24 +68,11 @@ export default function OfficeEditProfile() {
   const [hqLocation, setHqLocation] = useState(initialValues.hqLocation);
   const [about, setAbout] = useState(initialValues.about);
   const [workingHours, setWorkingHours] = useState(initialValues.workingHours);
-  const [licenseActivity, setLicenseActivity] = useState(
-    initialValues.licenseActivity
-  );
-  const [licenseNumber, setLicenseNumber] = useState(
-    initialValues.licenseNumber
-  );
-  const [licenseExpiry, setLicenseExpiry] = useState(
-    initialValues.licenseExpiry
-  );
 
   // File states
   const [logoFile, setLogoFile] = useState<PickedImage | null>(null);
-  const [licenseFile, setLicenseFile] =
-    useState<DocumentPicker.DocumentPickerAsset | null>(null);
 
   // Modals & submission state
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [activityModalVisible, setActivityModalVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Determine dirty state (modified)
@@ -106,11 +84,7 @@ export default function OfficeEditProfile() {
       hqLocation !== initialValues.hqLocation ||
       about !== initialValues.about ||
       workingHours !== initialValues.workingHours ||
-      licenseActivity !== initialValues.licenseActivity ||
-      licenseNumber !== initialValues.licenseNumber ||
-      licenseExpiry !== initialValues.licenseExpiry ||
-      logoFile !== null ||
-      licenseFile !== null
+      logoFile !== null
     );
   }, [
     name,
@@ -119,11 +93,7 @@ export default function OfficeEditProfile() {
     hqLocation,
     about,
     workingHours,
-    licenseActivity,
-    licenseNumber,
-    licenseExpiry,
     logoFile,
-    licenseFile,
     initialValues,
   ]);
 
@@ -133,28 +103,6 @@ export default function OfficeEditProfile() {
   const pickLogo = async () => {
     const picked = await pickSquareImage();
     if (picked) setLogoFile(picked);
-  };
-
-  const pickLicense = async () => {
-    const result = await DocumentPicker.getDocumentAsync({
-      type: ['image/jpeg', 'image/png', 'application/pdf', 'image/svg+xml'],
-      copyToCacheDirectory: true,
-    });
-    if (!result.canceled && result.assets && result.assets.length > 0) {
-      setLicenseFile(result.assets[0]);
-    }
-  };
-
-  const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
-    if (selectedDate && event.type !== 'dismissed') {
-      const formattedDate = selectedDate.toLocaleDateString('ar-KW-u-nu-latn', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      });
-      setLicenseExpiry(formattedDate);
-    }
   };
 
   // Submit
@@ -199,11 +147,8 @@ export default function OfficeEditProfile() {
       // 2. The office's own fields, with any picked files
       const formData = new FormData();
       formData.append('name', name);
-      formData.append('licenseNumber', licenseNumber);
       formData.append('hqLocation', hqLocation);
       formData.append('about', about);
-      formData.append('licenseActivity', licenseActivity);
-      formData.append('licenseExpiry', licenseExpiry);
       if (workingHours) formData.append('workingHours', workingHours);
 
       if (logoFile) {
@@ -211,14 +156,6 @@ export default function OfficeEditProfile() {
           uri: logoFile.uri,
           name: logoFile.name || 'logo.jpg',
           type: logoFile.mimeType || 'image/jpeg',
-        } as any);
-      }
-
-      if (licenseFile) {
-        formData.append('license', {
-          uri: licenseFile.uri,
-          name: licenseFile.name || 'license.jpg',
-          type: licenseFile.mimeType || 'image/jpeg',
         } as any);
       }
 
@@ -280,19 +217,6 @@ export default function OfficeEditProfile() {
           />
 
           {/* 4. Section 2: رخصة المكتب */}
-          <OfficeLicenseSection
-            licenseActivity={licenseActivity}
-            onOpenActivityModal={() => setActivityModalVisible(true)}
-            licenseNumber={licenseNumber}
-            setLicenseNumber={setLicenseNumber}
-            licenseExpiry={licenseExpiry}
-            showDatePicker={showDatePicker}
-            setShowDatePicker={setShowDatePicker}
-            onDateChange={handleDateChange}
-            licenseFile={licenseFile}
-            existingLicenseUrl={officeData?.licenseFileUrl}
-            onPickLicense={pickLicense}
-          />
         </ScrollView>
 
         {/* 5. Bottom Action Button */}
@@ -302,15 +226,6 @@ export default function OfficeEditProfile() {
           onPress={handleSubmit}
         />
 
-        {/* Modals */}
-        <SelectionModal
-          visible={activityModalVisible}
-          title="اختر النشاط"
-          options={KUWAIT_ACTIVITIES}
-          selectedValue={licenseActivity}
-          onSelect={setLicenseActivity}
-          onClose={() => setActivityModalVisible(false)}
-        />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

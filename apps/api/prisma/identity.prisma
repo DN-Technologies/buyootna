@@ -153,8 +153,9 @@ model OfficeIdentityData {
   workingHours    Json?
   licenseActivity String?
   // Normalised (no spaces, Western digits); unique across companies AND
-  // offices -- the cross-table half is enforced in IdentitiesService
-  licenseNumber   String         @unique
+  // offices -- the cross-table half is enforced in IdentitiesService. An
+  // office signs up without it, as a company: it comes with «طلب التوثيق»
+  licenseNumber   String?        @unique
   licenseExpiry   String?
   logoUrl         String?
   licenseFileUrl  String?

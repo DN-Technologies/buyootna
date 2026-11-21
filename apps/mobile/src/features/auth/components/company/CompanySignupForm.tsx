@@ -24,7 +24,7 @@ import type { PickedImage } from '@/shared/utils/pickImage';
 
 import { IndividualSignupOtpStep } from '../individual/IndividualSignupOtpStep';
 import { CompanySignupProgress } from './CompanySignupProgress';
-import { SignupStep1, SignupStep2, SignupStep3 } from './CompanySignupSteps';
+import { SignupStep1, SignupStep2 } from './CompanySignupSteps';
 
 // «تحقق من الرمز» after the form's steps (a new sign-up only)
 const OTP_STEP = 4;
@@ -68,8 +68,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   const [step, setStep] = useState(1);
   // A company: name and «التخصص», then its details (owner: the name alone
   // looked bare). An office: name, details, then its licence
-  const lastStep = type === 'company' ? 2 : 3;
-  const [showDatePicker, setShowDatePicker] = useState(false);
+  // An office too, as a company (owner): its licence comes with «طلب
+  // التوثيق» from المزيد, not at sign-up
+  const lastStep = 2;
   const [hqAddressLabel, setHqAddressLabel] = useState<string>('');
   const [showMapPicker, setShowMapPicker] = useState(false);
 
@@ -115,18 +116,6 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
     setStep((prev) => prev - 1);
   };
 
-  const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
-    if (selectedDate && event.type !== 'dismissed') {
-      const formattedDate = selectedDate.toLocaleDateString('ar-KW-u-nu-latn', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      });
-      setValue('licenseExpiry', formattedDate, { shouldValidate: true });
-    }
-  };
-
   // A company or office is agreed to here, on its own: the box starts
   // unticked, whatever was ticked earlier in the session
   useEffect(() => {
@@ -158,11 +147,11 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
     leaveSignup();
   };
 
+  // A company or an office is live at once; «موثق» comes with «طلب التوثيق»
   const successMessage =
     type === 'office'
-      ? 'يقوم فريقنا حالياً بمراجعة بيانات المكتب والمستندات وسيتم إشعارك فور تفعيل الحساب.'
-      : // A company is live at once; only an office waits for review
-        'تم تفعيل حساب شركتك، ويمكنك الآن إضافة خدماتك والظهور للعملاء.';
+      ? 'تم تفعيل حساب مكتبك، ويمكنك الآن نشر إعلاناتك. لتوثيق الحساب أرسل «طلب التوثيق» من المزيد.'
+      : 'تم تفعيل حساب شركتك، ويمكنك الآن إضافة خدماتك والظهور للعملاء.';
 
   return (
     <View className="flex-1">
@@ -185,19 +174,6 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           }
           onOpenLocationSheet={() => setShowMapPicker(true)}
           hqAddressLabel={hqAddressLabel}
-        />
-      )}
-      {step === 3 && lastStep === 3 && (
-        <SignupStep3
-          onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
-          control={control}
-          type={type}
-          onOpenActivitySheet={() => activitySheetRef.current?.present()}
-          onOpenDatePicker={() => setShowDatePicker(true)}
-          showDatePicker={showDatePicker}
-          onDateChange={handleDateChange}
-          licenseFile={licenseFile ?? null}
-          pickLicense={pickLicense ?? (() => {})}
         />
       )}
 
