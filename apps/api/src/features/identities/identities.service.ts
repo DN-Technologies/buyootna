@@ -300,9 +300,10 @@ export class IdentitiesService {
    * THE one place a company/office persona is created -- used by in-app
    * onboarding above and by direct signup (UsersRegistrationService) inside
    * its own transaction. Enforces one-per-type and platform-wide licence
-   * uniqueness under per-key locks. A company is approved from the start
-   * (listed and usable at once, on its free trial); an office still waits
-   * for an admin, so it opens the approval request.
+   * uniqueness under per-key locks. A company or an office is approved
+   * from the start (listed and usable at once; a company on its free
+   * trial); the «موثق» badge comes with «طلب التوثيق» (owner: offices as
+   * companies).
    */
   async createProviderPersonaInTx(
     tx: Prisma.TransactionClient,
@@ -315,10 +316,8 @@ export class IdentitiesService {
     const licenseNumber = data.licenseNumber?.trim()
       ? normalizeLicenseNumber(data.licenseNumber)
       : null;
-    // An office still registers with its licence; a company adds it later
-    if (type === IdentityType.OFFICE && !licenseNumber) {
-      throw new BadRequestException('رقم الرخصة مطلوب');
-    }
+    // Neither registers with its licence any more: it comes with «طلب
+    // التوثيق». An older app build still sends an office's (see below)
     // «التخصص» (the services catalogue's مجال التخصص). Older app builds sent
     // only «النشاط», from the same list
     const specialty =
@@ -377,8 +376,8 @@ export class IdentitiesService {
             }
           : {
               officeData: {
-                // Checked above: an office always has one
-                create: { ...common, licenseNumber: licenseNumber! },
+                // Live at once, as a company; unverified until «طلب التوثيق»
+                create: { ...common, status: 'APPROVED' },
               },
             }),
       },
@@ -390,14 +389,19 @@ export class IdentitiesService {
       return identity;
     }
 
-    // Opens the admin approval request (a new office starts PENDING)
-    await tx.reviewRequest.create({
-      data: {
-        status: 'PENDING',
-        notes: 'طلب تسجيل مكتب عقاري جديد',
-        officeIdentityDataId: identity.officeData!.id,
-      },
-    });
+    // An older app build sends the office's licence at sign-up: it becomes
+    // its «طلب التوثيق», for the admin to review as any other
+    if (licenseNumber && data.licenseFileUrl) {
+      await tx.companyVerificationRequest.create({
+        data: {
+          identityId: identity.id,
+          licenseNumber,
+          licenseActivity: data.licenseActivity?.trim() || null,
+          licenseExpiry: data.licenseExpiry?.trim() || null,
+          licenseFileUrl: data.licenseFileUrl,
+        },
+      });
+    }
 
     return identity;
   }
@@ -441,10 +445,10 @@ export class IdentitiesService {
           ? Prisma.DbNull
           : (parsedHours as unknown as Prisma.InputJsonValue);
 
-    // A company's licence changes only through «طلب التوثيق» (reviewed
-    // before the «موثق» badge); edit profile can't touch it. An office
-    // keeps editing its own here.
-    const editsLicence = identity.type === IdentityType.OFFICE;
+    // A company's or an office's licence changes only through «طلب
+    // التوثيق» (reviewed before the «موثق» badge); edit profile can't
+    // touch it (owner: offices as companies)
+    const editsLicence = false;
     // A changed licence number must still be free platform-wide
     const nextLicense = editsLicence
       ? (dto as UpdateOfficeIdentityDto).licenseNumber
@@ -525,14 +529,10 @@ export class IdentitiesService {
           where: { identityId },
           data: {
             name: officeDto.name,
-            licenseNumber,
             services: officeDto.services,
             hqLocation: officeDto.hqLocation,
             about: officeDto.about,
-            licenseActivity: officeDto.licenseActivity,
-            licenseExpiry: officeDto.licenseExpiry,
             logoUrl: officeDto.logoUrl,
-            licenseFileUrl: officeDto.licenseFileUrl,
             workingHours,
           },
         });

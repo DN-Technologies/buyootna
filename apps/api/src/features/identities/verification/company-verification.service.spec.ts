@@ -43,6 +43,7 @@ const makePrisma = () => {
         type: 'COMPANY',
         companyData: { isVerified: false },
       }),
+      findUnique: jest.fn().mockResolvedValue({ type: 'COMPANY' }),
     },
     companyVerificationRequest: {
       findFirst: jest.fn().mockResolvedValue(null),
@@ -53,7 +54,10 @@ const makePrisma = () => {
       findFirst: jest.fn().mockResolvedValue(null),
       update: jest.fn(),
     },
-    officeIdentityData: { findFirst: jest.fn().mockResolvedValue(null) },
+    officeIdentityData: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      update: jest.fn(),
+    },
     $transaction: jest.fn(),
   };
   db.$transaction.mockImplementation((fn: (tx: typeof db) => unknown) =>
@@ -137,19 +141,48 @@ describe('CompanyVerificationService («طلب التوثيق»)', () => {
       expect(storage.uploadFile).not.toHaveBeenCalled();
     });
 
-    it('is for an own company only', async () => {
+    it('is for an own company or office only', async () => {
       prisma.identity.findFirst.mockResolvedValueOnce(null);
       await expect(service.getMine('user-2', 'company-1')).rejects.toThrow(
         NotFoundException,
       );
       prisma.identity.findFirst.mockResolvedValueOnce({
+        id: 'person-1',
+        type: 'INDIVIDUAL',
+        companyData: null,
+        officeData: null,
+      });
+      await expect(service.getMine('user-1', 'person-1')).rejects.toThrow(
+        BadRequestException,
+      );
+    });
+
+    // Owner: an office is verified like a company; it names النشاط (no
+    // registered specialty)
+    it('an office sends its request, with the activity it names', async () => {
+      prisma.identity.findFirst.mockResolvedValue({
         id: 'office-1',
         type: 'OFFICE',
         companyData: null,
+        officeData: { isVerified: false },
       });
-      await expect(service.getMine('user-1', 'office-1')).rejects.toThrow(
-        BadRequestException,
+      expect(await service.getMine('user-1', 'office-1')).toMatchObject({
+        isVerified: false,
+        request: null,
+      });
+
+      await service.submit(
+        'user-1',
+        'office-1',
+        { licenseNumber: '5648/2025', licenseActivity: 'وساطة عقارية' },
+        file,
       );
+      expect(prisma.companyVerificationRequest.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          identityId: 'office-1',
+          licenseActivity: 'وساطة عقارية',
+        }),
+      });
     });
 
     it('refuses an already verified company', async () => {
@@ -286,6 +319,23 @@ describe('CompanyVerificationService («طلب التوثيق»)', () => {
         status: 'APPROVED',
         reviewedById: 'admin-1',
       });
+    });
+
+    // Owner: an office is verified like a company
+    it("approving an office's request copies the licence onto the office", async () => {
+      prisma.identity.findUnique.mockResolvedValue({ type: 'OFFICE' });
+      prisma.companyVerificationRequest.findFirst.mockResolvedValue(request());
+
+      await service.approve('office-1', 'admin-1');
+
+      expect(prisma.officeIdentityData.update).toHaveBeenCalledWith({
+        where: { identityId: 'office-1' },
+        data: expect.objectContaining({
+          licenseNumber: '6743963845',
+          isVerified: true,
+        }),
+      });
+      expect(prisma.companyIdentityData.update).not.toHaveBeenCalled();
     });
 
     it('approving without a pending request does nothing', async () => {

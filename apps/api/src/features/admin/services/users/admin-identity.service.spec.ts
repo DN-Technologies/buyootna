@@ -290,6 +290,58 @@ describe('AdminIdentityService', () => {
       });
     });
 
+    // Owner: an office is verified like a company
+    describe('an office', () => {
+      const office = {
+        id: 'identity-office-9',
+        userId: 'user-9',
+        type: 'OFFICE',
+        companyData: null,
+        officeData: { id: 'office-data-9' },
+        user: { id: 'user-9', email: 'o@example.com', name: 'مكتب' },
+      };
+
+      it('approving approves its request, turns the badge on and says «حسابك موثق بنجاح»', async () => {
+        prisma.identity.findUnique.mockResolvedValue(office);
+        await service.updateIdentityStatus(
+          'identity-office-9',
+          { status: 'APPROVED' },
+          'admin-1',
+        );
+        expect(verification.approve).toHaveBeenCalledWith(
+          'identity-office-9',
+          'admin-1',
+        );
+        expect(prisma.officeIdentityData.update).toHaveBeenCalledWith({
+          where: { identityId: 'identity-office-9' },
+          data: { status: 'APPROVED', isVerified: true },
+        });
+        expect(notifications.create).toHaveBeenCalledWith(
+          expect.objectContaining({ title: 'حسابك موثق بنجاح' }),
+        );
+      });
+
+      it('rejecting sends the request back and keeps the office live', async () => {
+        prisma.identity.findUnique.mockResolvedValue(office);
+        verification.requestChanges.mockResolvedValue({ id: 'vr-9' });
+        await service.updateIdentityStatus(
+          'identity-office-9',
+          { status: 'REJECTED', reason: 'الصورة غير واضحة' },
+          'admin-1',
+        );
+        expect(verification.requestChanges).toHaveBeenCalledWith(
+          'identity-office-9',
+          { note: 'الصورة غير واضحة' },
+          'admin-1',
+        );
+        expect(prisma.officeIdentityData.update).not.toHaveBeenCalledWith(
+          expect.objectContaining({
+            data: expect.objectContaining({ status: 'REJECTED' }),
+          }),
+        );
+      });
+    });
+
     it('asks for changes per field', async () => {
       prisma.identity.findUnique.mockResolvedValue(company);
 

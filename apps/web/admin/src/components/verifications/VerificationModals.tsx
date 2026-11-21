@@ -117,8 +117,9 @@ export default function VerificationModals({
         onClose={onCloseRequestEditModal}
         onConfirm={onConfirmRequestEdit}
         isLoading={isSubmitting}
-        // A company: per field, for its «استكمال البيانات» screen
-        withFields={selectedForReview?.type === 'شركة'}
+        // Per field, for the «استكمال البيانات» screen: a company's or an
+        // office's (verified like a company, owner)
+        withFields={Boolean(selectedForReview)}
       />
     </>
   )

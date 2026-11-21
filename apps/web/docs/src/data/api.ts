@@ -9,6 +9,41 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-office-verification",
+      title: {
+        en: "Offices are verified like companies: no licence at sign-up, «طلب التوثيق» for the badge (migration)",
+        ar: "تُوثَّق المكاتب مثل الشركات: بلا رخصة عند التسجيل، و«طلب التوثيق» للشارة (ترحيل)",
+      },
+      priority: "P1",
+      story: {
+        en: "OfficeIdentityData.licenseNumber is optional (migration 20261121200000_office_verification_request). An office is created APPROVED and unverified, with no ReviewRequest; an older build's licence + image at sign-up becomes a pending CompanyVerificationRequest. GET/POST/PATCH /identities/:id/verification accept an office (a personal profile gets 400); approve copies the licence onto officeData and sets isVerified. Edit profile no longer changes an office's licence. Admin: an office's approve/reject and request-edit go through its «طلب التوثيق» like a company's (the office stays live); التحقق lists offices by badge and request, and its counts come from the request table. The migration turns every PENDING office live, opening a pending request from its sign-up licence when the image is on file.",
+        ar: "صار OfficeIdentityData.licenseNumber اختيارياً (الترحيل 20261121200000_office_verification_request). يُنشأ المكتب APPROVED وغير موثق دون ReviewRequest؛ ورخصة الإصدار الأقدم وصورتها عند التسجيل تصبح CompanyVerificationRequest معلقاً. وتقبل GET/POST/PATCH /identities/:id/verification المكتب (والملف الشخصي يُرفض بـ 400)؛ والقبول ينسخ الرخصة إلى officeData ويضبط isVerified. ولم يعد تعديل الملف يغير رخصة المكتب. الإدارة: قبول المكتب أو رفضه وطلب التعديل تمر عبر «طلب التوثيق» مثل الشركة (ويبقى المكتب مفعّلاً)؛ وقائمة التحقق تعرض المكاتب بالشارة والطلب وأعدادها من جدول الطلبات. ويُفعّل الترحيل كل مكتب PENDING ويفتح طلباً معلقاً من رخصة تسجيله إن كانت صورتها محفوظة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "POST office sign-up without a licence: 201, office APPROVED, isVerified false.",
+          "An office's POST /identities/:id/verification creates a request; admin approve sets officeData.isVerified and the licence.",
+          "After the migration, no office is PENDING; former pending offices with a licence image have a pending request.",
+        ],
+        ar: [
+          "تسجيل مكتب دون رخصة: 201 والمكتب APPROVED وisVerified خطأ.",
+          "طلب توثيق المكتب ينشئ طلباً؛ وقبول الإدارة يضبط officeData.isVerified والرخصة.",
+          "بعد الترحيل لا يبقى مكتب PENDING؛ والمكاتب المعلقة سابقاً بصورة رخصة لها طلب معلق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: identities.service.spec, company-verification.service.spec, admin-identity.service.spec, admin-verifications.service.spec.",
+          "Migration: on a copy of production data, check offices and requests before/after.",
+        ],
+        ar: [
+          "آلياً: identities.service.spec وcompany-verification.service.spec وadmin-identity.service.spec وadmin-verifications.service.spec.",
+          "الترحيل: على نسخة من بيانات الإنتاج تحقق من المكاتب والطلبات قبل وبعد.",
+        ],
+      },
+      updatedIn: "feat/office-verification",
+    },
+    {
       id: "api-provider-signup-email-otp",
       title: {
         en: "Company/office sign-up is created only after the emailed code",

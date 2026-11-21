@@ -25,6 +25,8 @@ const SEEN_KEY = (requestId: string) =>
 export default function CompanyVerificationAction() {
   const router = useRouter();
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
+  // An office has its own «استكمال البيانات» route
+  const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
   const { identityId, request, state, refetch, invalidate } =
     useCompanyVerification();
 
@@ -71,7 +73,9 @@ export default function CompanyVerificationAction() {
         detailsSheetRef.current?.present();
         break;
       case 'changes-requested':
-        router.push('/company-verification');
+        router.push(
+          isOffice ? '/(office)/(more)/office-verification' : '/company-verification',
+        );
         break;
       default:
         break;

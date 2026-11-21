@@ -87,7 +87,8 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     // Header & Section titles
     expect(getByText('تعديل الملف الشخصي')).toBeTruthy();
     expect(getByText('عن المكتب')).toBeTruthy();
-    expect(getByText('رخصة المكتب')).toBeTruthy();
+    // The licence comes with «طلب التوثيق» now, as a company's (owner)
+    expect(queryByText('رخصة المكتب')).toBeNull();
 
     // Section 1: عن المكتب labels
     expect(getByText('الاسم')).toBeTruthy();
@@ -99,12 +100,7 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     expect(getByText('نبذة عن الشركة')).toBeTruthy();
     expect(getByText('مواعيد العمل')).toBeTruthy();
 
-    // Section 2: رخصة المكتب labels
-    expect(getByText('النشاط')).toBeTruthy();
-    expect(getByText('رقم الرخصة')).toBeTruthy();
-    expect(getByText('تاريخ انتهاء')).toBeTruthy();
-    expect(getByText('الصورة')).toBeTruthy();
-    expect(getByText('صورة الرخصة تؤهلك لتوثيق حسابك')).toBeTruthy();
+    expect(queryByText('رقم الرخصة')).toBeNull();
 
     // Initial input placeholders
     expect(getByPlaceholderText('المنار')).toBeTruthy();
@@ -112,7 +108,6 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     expect(getByPlaceholderText('58094586')).toBeTruthy();
     // المقر الرئيسي is picked on the map; the saved address shows in it
     expect(getByTestId('hq-location-field')).toHaveTextContent('السالمية');
-    expect(getByPlaceholderText('6743963845')).toBeTruthy();
 
     // Save button
     expect(getByText('حفظ التغييرات')).toBeTruthy();
@@ -167,7 +162,9 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
       ([url]) => String(url).startsWith('/identities/')
     );
     const body: FormData = identityCall[1];
-    expect(body.get('licenseNumber')).toBe('6743963845');
+    // No licence from edit profile, made-up or not
+    expect(body.has('licenseNumber')).toBe(false);
+    expect(body.has('licenseExpiry')).toBe(false);
     // مواعيد العمل no longer overwrite the services text
     expect(body.has('services')).toBe(false);
   });

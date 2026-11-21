@@ -22,9 +22,11 @@ export class CreateOfficeIdentityDto {
   @Matches(BUSINESS_NAME_PATTERN, { message: BUSINESS_NAME_MESSAGE })
   name: string;
 
-  @IsNotEmpty()
+  // The licence comes with «طلب التوثيق» now, as a company's (owner); older
+  // builds still send it
+  @IsOptional()
   @IsString()
-  licenseNumber: string;
+  licenseNumber?: string;
 
   @IsOptional()
   @IsString()

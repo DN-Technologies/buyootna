@@ -36,8 +36,8 @@ export class CompanyDataDto {
   @ApiProperty({ nullable: true })
   licenseActivity: string | null;
 
-  @ApiProperty()
-  licenseNumber: string;
+  @ApiProperty({ nullable: true })
+  licenseNumber: string | null;
 
   @ApiProperty({ nullable: true })
   licenseExpiry: Date | null;
@@ -83,8 +83,8 @@ export class OfficeDataDto {
   @ApiProperty({ nullable: true })
   licenseActivity: string | null;
 
-  @ApiProperty()
-  licenseNumber: string;
+  @ApiProperty({ nullable: true })
+  licenseNumber: string | null;
 
   @ApiProperty({ nullable: true })
   licenseExpiry: Date | null;
