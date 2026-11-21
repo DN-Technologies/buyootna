@@ -134,7 +134,7 @@ export default function OfficePriceDetailsSection({
       <OfficePlanQuotaSelector
         selectedPlan={office.selectedPlan}
         onSelectPlan={office.setSelectedPlan}
-        silverQuota={office.silverQuota}
+        featuredQuota={office.featuredQuota}
         normalQuota={office.normalQuota}
       />
       {!office.isWalletLoading && office.totalQuota === 0 && (
