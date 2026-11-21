@@ -2,7 +2,8 @@
 // description and «عرض العقار» were cut off. The sheet was sized to its
 // content (a BottomSheetView around the scroll view, v5's dynamic sizing),
 // so the scroll view was as tall as everything in it.
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import PropertyDetailsSheet from '../PropertyDetailsSheet';
 
@@ -43,8 +44,13 @@ jest.mock(
 );
 jest.mock(
   '@/features/individual/components/property-details-sheet/PropertyContactActionsBar',
-  () => () => null,
+  () =>
+    function ContactActions() {
+      const { View: V } = jest.requireActual('react-native');
+      return <V testID="contact-actions" />;
+    },
 );
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock(
   '@/features/individual/components/property-details-sheet/PropertyDetailsSheetHeader',
   () => () => null,
@@ -101,5 +107,53 @@ describe('PropertyDetailsSheet layout', () => {
     const scroll = screen.getByTestId('sheet-scroll');
     expect(scroll).toContainElement(screen.getByText(longDescription));
     expect(scroll).toContainElement(screen.getByText('عرض العقار'));
+  });
+
+  // Owner: the publisher's card under call and chat, as on the ad's page
+  describe('the publisher card', () => {
+    const host = {
+      id: 'o1',
+      name: 'مكتب البيان',
+      avatarUrl: '',
+      joinedDate: '2025',
+      isVerified: true,
+      rating: 4.5,
+      reviewsCount: 3,
+      role: 'OFFICE',
+    };
+
+    it('shows under call and chat, before «عرض العقار»; a tap opens the profile', async () => {
+      const onClose = jest.fn();
+      const screen = await render(
+        <PropertyDetailsSheet property={{ ...(property as object), host } as never} onClose={onClose} />,
+      );
+      const text = JSON.stringify(screen.toJSON());
+      expect(text.indexOf('contact-actions')).toBeLessThan(text.indexOf('مكتب البيان'));
+      expect(text.indexOf('مكتب البيان')).toBeLessThan(text.indexOf('عرض العقار'));
+
+      await fireEvent.press(screen.getByText('مكتب البيان'));
+      expect(onClose).toHaveBeenCalled();
+      expect(router.push).toHaveBeenCalledWith('/office/o1');
+    });
+
+    it('a company opens its company profile, a person their profile', async () => {
+      const company = await render(
+        <PropertyDetailsSheet property={{ ...(property as object), host: { ...host, role: 'COMPANY' } } as never} />,
+      );
+      await fireEvent.press(company.getByText('مكتب البيان'));
+      expect(router.push).toHaveBeenLastCalledWith('/company/o1');
+      company.unmount();
+
+      const person = await render(
+        <PropertyDetailsSheet property={{ ...(property as object), host: { ...host, role: 'INDIVIDUAL' } } as never} />,
+      );
+      await fireEvent.press(person.getByText('مكتب البيان'));
+      expect(router.push).toHaveBeenLastCalledWith('/profile/o1');
+    });
+
+    it('no card without a publisher', async () => {
+      const screen = await render(<PropertyDetailsSheet property={property} />);
+      expect(screen.queryByText('مستخدم')).toBeNull();
+    });
   });
 });

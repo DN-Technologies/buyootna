@@ -3,6 +3,7 @@ import {
   BottomSheetModal,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
+import { router } from 'expo-router';
 import { forwardRef, useCallback, useMemo } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +17,8 @@ import PropertyPriceViewsRow from '@/features/individual/components/property-det
 import PropertySpecsRow from '@/features/individual/components/property-details-sheet/PropertySpecsRow';
 import { usePropertyContactActions } from '@/features/individual/components/property-details-sheet/usePropertyContactActions';
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
+import ListerProfileSnippet from '@/shared/components/property/ListerProfileSnippet';
+import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
 import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
@@ -175,6 +178,25 @@ const PropertyDetailsSheet = forwardRef<
                   onWhatsApp={canWhatsApp ? handleWhatsApp : undefined}
                   onChat={handleChat}
                 />
+
+                {/* The publisher, under call and chat (owner), as on the
+                    ad's page; a tap opens their profile */}
+                {property.host?.id ? (
+                  <ListerProfileSnippet
+                    name={property.host.name || 'مستخدم'}
+                    joinedDate={property.host.joinedDate ?? ''}
+                    rating={property.host.rating ?? 0}
+                    reviewsCount={property.host.reviewsCount}
+                    avatarUrl={property.host.avatarUrl ?? ''}
+                    isVerified={property.host.isVerified}
+                    onPress={() => {
+                      const route = hostProfileRoute(property.host);
+                      if (!route) return;
+                      onClose?.();
+                      router.push(route as never);
+                    }}
+                  />
+                ) : null}
 
                 {/* View Property CTA Button */}
                 <TouchableOpacity

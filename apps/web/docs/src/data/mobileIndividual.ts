@@ -9,6 +9,41 @@ export const mobileIndividual: DocSection = {
   },
   stories: [
     {
+      id: "mobile-details-sheet-host-card",
+      title: {
+        en: "A property's details sheet shows the publisher's card under call and chat",
+        ar: "نافذة تفاصيل العقار تعرض بطاقة الناشر تحت الاتصال والمحادثة",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the details sheet (a tap on an ad card in the home lists) now shows the publisher's card under the call and chat buttons, before «عرض العقار» — the same card as on the ad's page: photo, name, the «موثق» badge when verified, the rating and when they joined. A tap closes the sheet and opens their profile: an office's, a company's or a person's page by account type (an office's ad never opens the company page, QA). With no publisher in the data, no card.",
+        ar: "المالك: صارت نافذة التفاصيل (عند الضغط على بطاقة إعلان في قوائم الرئيسية) تعرض بطاقة الناشر تحت زري الاتصال والمحادثة وقبل «عرض العقار» — البطاقة نفسها في صفحة الإعلان: الصورة والاسم وشارة «موثق» إن كان موثقاً والتقييم وتاريخ الانضمام. والضغط عليها يغلق النافذة ويفتح ملفه: صفحة المكتب أو الشركة أو الفرد بحسب نوع الحساب (إعلان المكتب لا يفتح صفحة الشركة، QA). وبلا ناشر في البيانات لا تظهر بطاقة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The sheet shows the publisher's card between call/chat and «عرض العقار».",
+          "A tap opens the right profile (office / company / person) and closes the sheet.",
+          "It matches the card on the ad's page.",
+        ],
+        ar: [
+          "تعرض النافذة بطاقة الناشر بين الاتصال/المحادثة و«عرض العقار».",
+          "الضغط يفتح الملف الصحيح (مكتب / شركة / فرد) ويغلق النافذة.",
+          "تطابق البطاقة الموجودة في صفحة الإعلان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the home, tap an office's, a company's and a person's ad; check the card and tap it.",
+          "Automated: PropertyDetailsSheet.layout.spec (the publisher card).",
+        ],
+        ar: [
+          "في الرئيسية اضغط على إعلان مكتب وشركة وفرد؛ تحقق من البطاقة واضغطها.",
+          "آلياً: PropertyDetailsSheet.layout.spec (بطاقة الناشر).",
+        ],
+      },
+      updatedIn: "feat/details-sheet-host-card",
+    },
+    {
       id: "mobile-plans-figma-prices-and-promo",
       title: {
         en: "الباقات: the owner's prices, packages from the backend, and the discount banner",
