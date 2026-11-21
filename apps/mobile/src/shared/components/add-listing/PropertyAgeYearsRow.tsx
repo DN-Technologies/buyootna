@@ -100,7 +100,8 @@ export default function PropertyAgeYearsRow({
       {showPropertyAge && (
         <NumberField
           label="عمر العقار"
-          required={required}
+          // Optional (owner)
+          required={false}
           placeholder="السنين"
           value={propertyAge}
           onChange={onChangePropertyAge}

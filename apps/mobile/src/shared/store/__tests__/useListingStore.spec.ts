@@ -321,10 +321,9 @@ describe('isListingFormValid', () => {
   };
   const valid = () => isListingFormValid(useListingStore.getState());
 
-  it('needs the property age for a house but not for land', () => {
+  // Owner: عمر العقار is optional
+  it("doesn't need the property age, for a house or land", () => {
     fillBase('house');
-    expect(valid()).toBe(false);
-    useListingStore.getState().updateField('propertyAge', '5');
     expect(valid()).toBe(true);
 
     useListingStore.getState().resetForm();
