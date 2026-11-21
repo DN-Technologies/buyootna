@@ -3887,6 +3887,41 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/no-placeholder-images",
     },
     {
+      id: "mobile-property-age-optional",
+      title: {
+        en: "«عمر العقار» is optional when adding an ad",
+        ar: "«عمر العقار» اختياري عند إضافة إعلان",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: «عمر العقار» on إضافة إعلان (people and offices) is optional, like «الرقم الالي للعقار»: no red star, and «معاينة الاعلان» no longer waits for it on a house, an apartment or any category that shows it. When filled in it still goes on the ad. The API already took it as optional.",
+        ar: "المالك: «عمر العقار» في إضافة إعلان (للأفراد والمكاتب) اختياري، مثل «الرقم الالي للعقار»: بلا نجمة حمراء، ولا تنتظره «معاينة الاعلان» في البيت أو الشقة أو أي فئة تعرضه. وإن كُتب يُنشر مع الإعلان. والواجهة البرمجية تعتبره اختيارياً أصلاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "«عمر العقار» has no star.",
+          "A house ad with every required field but no age can be previewed and published.",
+          "An age that is filled in shows on the published ad.",
+        ],
+        ar: [
+          "«عمر العقار» بلا نجمة.",
+          "إعلان بيت بكل الحقول المطلوبة دون عمر يمكن معاينته ونشره.",
+          "العمر المكتوب يظهر في الإعلان المنشور.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a person and as an office: add a house ad without «عمر العقار»; preview and publish.",
+          "Automated: useListingStore.spec (no age needed for a house or land).",
+        ],
+        ar: [
+          "كفرد وكمكتب: أضف إعلان بيت دون «عمر العقار»؛ عاين وانشر.",
+          "آلياً: useListingStore.spec (لا حاجة للعمر في البيت أو الأرض).",
+        ],
+      },
+      updatedIn: "fix/property-age-optional",
+    },
+    {
       id: "mobile-automated-number-optional-no-fake-office-data",
       title: {
         en: "«الرقم الالي للعقار» is optional; office ads start empty (no made-up values, no fake publish); delete dialogs put «إلغاء» under «حذف»",

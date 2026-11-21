@@ -533,7 +533,6 @@ export const useListingStore = create<ListingStore>((set, get) => ({
  * form currently shows as required is filled.
  */
 export function isListingFormValid(state: ListingStateData): boolean {
-  const fields = getCategoryFields(state.propertyCategory?.id);
   const isExchange = state.listingType === 'exchange';
 
   if (
@@ -548,13 +547,8 @@ export function isListingFormValid(state: ListingStateData): boolean {
   if (state.showPhone && !state.phoneNumber) return false;
   if (state.showWhatsapp && !state.whatsappNumber) return false;
 
-  if (isExchange) {
-    if (!state.requestYear || !state.requiredYear) return false;
-  } else if (!state.isEdit) {
-    // Ads published before this became required can still be edited.
-    // الرقم الالي للعقار is optional (owner)
-    if (fields.propertyAge && !state.propertyAge) return false;
-  }
+  // الرقم الالي للعقار and عمر العقار are optional (owner)
+  if (isExchange && (!state.requestYear || !state.requiredYear)) return false;
 
   const shownPrice =
     state.listingType === 'rent' ? state.monthlyRent : state.price;
