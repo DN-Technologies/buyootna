@@ -9,6 +9,39 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-upload-hint-two-lines",
+      title: {
+        en: "Upload boxes: «الصيغ المدعومة» and the size limit on two clean lines",
+        ar: "صناديق الرفع: «الصيغ المدعومة» والحد الأقصى على سطرين واضحين",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the hint under «اضغط هنا لرفع صورة» read «الصيغ المدعومة: SVG, JPG, PNG (بحد اقصى 10 ميجا لكل» with «(ملف» alone on the next line — Arabic, Latin and brackets mixed on one wrapped line. It now reads «الصيغ المدعومة: SVG, JPG, PNG» and «بحد أقصى 10 ميجا لكل ملف» on two lines, right to left, without brackets, everywhere it appears: «طلب التوثيق» (where the licence may also be a PDF: «JPG, PNG, PDF»), sign-up's logo, إضافة إعلان's photos, a project's photos and a quote request's attachments.",
+        ar: "المالك: كان النص تحت «اضغط هنا لرفع صورة» يظهر «الصيغ المدعومة: SVG, JPG, PNG (بحد اقصى 10 ميجا لكل» و«(ملف» وحدها في السطر التالي — عربي ولاتيني وأقواس في سطر واحد ملتف. صار «الصيغ المدعومة: SVG, JPG, PNG» و«بحد أقصى 10 ميجا لكل ملف» على سطرين من اليمين لليسار وبلا أقواس في كل مكان يظهر فيه: «طلب التوثيق» (حيث يمكن أن تكون الرخصة PDF أيضاً: «JPG, PNG, PDF»)، وشعار التسجيل، وصور إضافة إعلان، وصور المشروع، ومرفقات طلب عرض السعر.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Under each upload box the hint shows on two lines, nothing cut or flipped.",
+          "«طلب التوثيق» lists JPG, PNG, PDF.",
+        ],
+        ar: [
+          "تحت كل صندوق رفع يظهر النص على سطرين دون قطع أو انقلاب.",
+          "«طلب التوثيق» يذكر JPG, PNG, PDF.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open «طلب التوثيق», إضافة إعلان, a project and a quote request on a small iPhone; read the hint.",
+          "Automated: uploadHint.spec, AddProjectForm.spec.",
+        ],
+        ar: [
+          "افتح «طلب التوثيق» وإضافة إعلان ومشروعاً وطلب عرض سعر على آيفون صغير؛ واقرأ النص.",
+          "آلياً: uploadHint.spec وAddProjectForm.spec.",
+        ],
+      },
+      updatedIn: "fix/upload-hint-text",
+    },
+    {
       id: "mobile-featured-ad-no-feature-button",
       title: {
         en: "A featured ad shows until when, not «تمييز»",

@@ -19,6 +19,7 @@ import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSh
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate } from './format';
@@ -100,8 +101,8 @@ export function LicenseDropzone({
             <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
             لرفع صورة
           </Text>
-          <Text className="w-full text-center font-cairo-medium text-[12px] leading-[14px] text-[#6B6A6A]">
-            الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+          <Text className="w-full text-center font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+            {uploadFormatsHint('JPG, PNG, PDF')}
           </Text>
         </View>
       )}

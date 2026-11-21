@@ -8,6 +8,7 @@ import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { useAdImageLimit } from '@/shared/hooks/properties/useAdImageLimit';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
+import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 export default function ImageUploadZone() {
   const { images, addImages, removeImage, adLevel } = useListingStore();
@@ -122,8 +123,8 @@ export default function ImageUploadZone() {
             <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text> لرفع
             صورة
           </Text>
-          <Text className="text-center font-cairo-medium text-xs text-[#6B6A6A]">
-            الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+          <Text className="text-center font-cairo-medium text-xs text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+            {uploadFormatsHint()}
           </Text>
         </TouchableOpacity>
       )}

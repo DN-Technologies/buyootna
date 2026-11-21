@@ -9,6 +9,7 @@ import FormInput from '@/shared/components/ui/FormInput';
 import { keepBusinessNameChars } from '@/shared/utils/businessName';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
 import type { PickedImage } from '@/shared/utils/pickImage';
+import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 interface StepProps {
   control: Control<CompanySignupFormValues>;
@@ -286,8 +287,8 @@ export const SignupStep2: React.FC<Step2Props> = ({
                 <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
                 لرفع ملفك
               </Text>
-              <Text className="font-cairo-medium text-xs text-slate-400">
-                الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+              <Text className="font-cairo-medium text-xs text-slate-400" style={{ writingDirection: 'rtl' }}>
+                {uploadFormatsHint()}
               </Text>
             </>
           )}
@@ -401,8 +402,8 @@ export const SignupStep3: React.FC<Step3Props> = ({
               <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
               لرفع صورة أو فيديو
             </Text>
-            <Text className="font-cairo-medium text-xs text-slate-400">
-              الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+            <Text className="font-cairo-medium text-xs text-slate-400" style={{ writingDirection: 'rtl' }}>
+              {uploadFormatsHint()}
             </Text>
           </>
         )}
