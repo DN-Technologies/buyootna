@@ -29,7 +29,7 @@ describe('AddProjectForm', () => {
     expect(getByText('يجب أن لا يتخطى الوصف 100 حرف.')).toBeTruthy();
     expect(getByText('يمكن إضافة حتى 3 صور.')).toBeTruthy();
     expect(
-      getByText('الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)'),
+      getByText('الصيغ المدعومة: SVG, JPG, PNG\nبحد أقصى 10 ميجا لكل ملف'),
     ).toBeTruthy();
   });
 
