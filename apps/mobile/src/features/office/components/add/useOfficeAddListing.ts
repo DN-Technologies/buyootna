@@ -2,10 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo } from 'react';
 
-import { groupWalletSlots } from '@/features/individual/utils/planWallet';
-import { plansService } from '@/shared/api/plans.service';
+import { plansService, type PublishOption } from '@/shared/api/plans.service';
 import { useContactPhonePrefill } from '@/shared/hooks/auth/useContactPhonePrefill';
 import { useFreshListingForm } from '@/shared/hooks/properties/useFreshListingForm';
+import { choosePackageForNewAd } from '@/shared/hooks/properties/useStartNewAd';
 import {
   isListingFormValid,
   useListingStore,
@@ -52,27 +52,31 @@ export function useOfficeAddListing() {
     if (priceRequired) updateField('showPrice', true);
   }, [priceRequired, updateField]);
 
-  // The office's real wallet (QA: never hardcoded counts)
-  const { data: wallet, isLoading: isWalletLoading } = useQuery({
-    queryKey: ['wallet'],
-    queryFn: () => plansService.getWallet(),
+  // «عادي» / «مميز»: counted from the real publish options, the same the
+  // package step offers (QA: «لديك 0» with ads left — the office's packages
+  // aren't named normal / silver). Free ads publish as عادي
+  const { data: publish, isLoading: isWalletLoading } = useQuery({
+    queryKey: ['publishOptions'],
+    queryFn: () => plansService.getPublishOptions(),
     staleTime: 0,
   });
-  const walletTiers = useMemo(
-    () => groupWalletSlots(wallet?.slots ?? []),
-    [wallet],
+  const options = useMemo(
+    () => (publish?.options ?? []).filter((o) => o.adsRemaining > 0),
+    [publish],
   );
-  const normalQuota =
-    walletTiers.find((tier) => tier.planSlug === 'normal')?.adsRemaining ?? 0;
-  const silverQuota =
-    walletTiers.find((tier) => tier.planSlug === 'silver')?.adsRemaining ?? 0;
-  const totalQuota = normalQuota + silverQuota;
+  const ofLevel = (featured: boolean) =>
+    options.filter((o) => o.featuredDays > 0 === featured);
+  const sum = (list: PublishOption[]) =>
+    list.reduce((total, o) => total + o.adsRemaining, 0);
+  const normalQuota = sum(ofLevel(false));
+  const featuredQuota = sum(ofLevel(true));
+  const totalQuota = normalQuota + featuredQuota;
 
-  // «اختر نوع اعلانك»: فضي is the featured level
-  const selectedPlan: OfficePlanType = adLevel === 'premium' ? 'silver' : 'normal';
+  const selectedPlan: OfficePlanType = adLevel === 'premium' ? 'featured' : 'normal';
+  // A level is a package of that level: the form publishes from it
   const setSelectedPlan = (plan: OfficePlanType) => {
-    updateField('adLevel', plan === 'silver' ? 'premium' : 'normal');
-    updateField('adLevelChosen', true);
+    const option = ofLevel(plan === 'featured')[0];
+    if (option) choosePackageForNewAd(option);
   };
 
   const isFormValid =
@@ -86,7 +90,7 @@ export function useOfficeAddListing() {
     selectedPlan,
     setSelectedPlan,
     normalQuota,
-    silverQuota,
+    featuredQuota,
     totalQuota,
     isWalletLoading,
     isFormValid,

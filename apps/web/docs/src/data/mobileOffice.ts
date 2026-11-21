@@ -9,6 +9,41 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-ad-level-cards",
+      title: {
+        en: "An office's «اختر نوع اعلانك» shows its real عادي and مميز ads, and a tap picks that package",
+        ar: "«اختر نوع اعلانك» للمكتب يعرض إعلاناته العادية والمميزة الحقيقية، والضغط يختار تلك الباقة",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: «where the options of normal ad or featured ad?» — an office with packages saw «نوع اعلانك / لديك 0» and «لا توجد إعلانات متبقية», and «معاينة الاعلان» stayed off. The cards counted only packages named normal / silver, and the office's packages have other names. They now count the real publish options (the same list the package step offers; free ads count as عادي): «لديك N عادي» and «لديك N مميز», the chosen one outlined. A tap on a card puts a package of that kind on the ad (its slot, image limit and level), so the preview publishes from it. With no featured ads: «نوع اعلانك» and one card; with none at all: the «no ads left» note.",
+        ar: "المالك: «أين خيارات الإعلان العادي أو المميز؟» — كان المكتب الذي لديه باقات يرى «نوع اعلانك / لديك 0» و«لا توجد إعلانات متبقية» وتبقى «معاينة الاعلان» معطلة. كانت البطاقات تعدّ الباقات المسماة normal / silver فقط، وباقات المكتب بأسماء أخرى. صارت تعدّ خيارات النشر الحقيقية (القائمة نفسها في خطوة الباقة؛ والإعلانات المجانية تُعد عادية): «لديك N عادي» و«لديك N مميز» والمختارة بإطار. والضغط على بطاقة يضع باقة من ذلك النوع على الإعلان (خانتها وحد صورها ونوعها)، فتنشر المعاينة منها. وبلا إعلانات مميزة: «نوع اعلانك» وبطاقة واحدة؛ وبلا شيء: ملاحظة نفاد الإعلانات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An office with normal and featured ads sees «لديك N عادي» and «لديك N مميز» with the real counts.",
+          "Tapping «مميز» outlines it and the ad publishes as featured from that package (more photos allowed).",
+          "An office with ads left can preview and publish; with none, the note shows and the button stays off.",
+        ],
+        ar: [
+          "المكتب الذي لديه إعلانات عادية ومميزة يرى «لديك N عادي» و«لديك N مميز» بالأعداد الحقيقية.",
+          "الضغط على «مميز» يحددها ويُنشر الإعلان مميزاً من تلك الباقة (يُسمح بصور أكثر).",
+          "المكتب الذي لديه إعلانات متبقية يعاين وينشر؛ وبلا إعلانات تظهر الملاحظة ويبقى الزر معطلاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office with a package: «+» › إضافة إعلان; check the two cards and their counts; choose مميز; publish.",
+          "Automated: office-add.spec (cards from the real packages; مميز picks a featured package), OfficePlanQuotaSelector.spec.",
+        ],
+        ar: [
+          "كمكتب لديه باقة: «+» › إضافة إعلان؛ تحقق من البطاقتين وأعدادهما؛ اختر مميز؛ وانشر.",
+          "آلياً: office-add.spec (البطاقات من الباقات الحقيقية؛ مميز يختار باقة مميزة) وOfficePlanQuotaSelector.spec.",
+        ],
+      },
+      updatedIn: "fix/office-ad-level-cards",
+    },
+    {
       id: "mobile-office-add-ad-figma",
       title: {
         en: "An office's إضافة إعلان follows Figma (4494:141944, 4494:141833, 4494:142107), on the same fields as a person's ad",

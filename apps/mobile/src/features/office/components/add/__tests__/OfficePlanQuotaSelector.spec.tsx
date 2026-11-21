@@ -4,24 +4,24 @@ import { OfficePlanQuotaSelector } from '../OfficePlanQuotaSelector';
 
 // Figma 4494:141833 / 4494:142107 (two kinds), 4494:141944 (one kind)
 describe('OfficePlanQuotaSelector', () => {
-  it('«اختر نوع اعلانك»: عادي and فضي with their real counts; a tap picks one', async () => {
+  it('«اختر نوع اعلانك»: عادي and مميز with their real counts; a tap picks one', async () => {
     const onSelectPlan = jest.fn();
     const { getByText, getByTestId } = await render(
       <OfficePlanQuotaSelector
         selectedPlan="normal"
         onSelectPlan={onSelectPlan}
         normalQuota={5}
-        silverQuota={2}
+        featuredQuota={2}
       />,
     );
     expect(getByText('اختر نوع اعلانك')).toBeTruthy();
     expect(getByText('5 عادي')).toBeTruthy();
-    expect(getByText('2 فضي')).toBeTruthy();
+    expect(getByText('2 مميز')).toBeTruthy();
     expect(getByTestId('plan-quota-normal').props.accessibilityState.selected).toBe(true);
-    expect(getByTestId('plan-quota-silver').props.accessibilityState.selected).toBe(false);
+    expect(getByTestId('plan-quota-featured').props.accessibilityState.selected).toBe(false);
 
-    await fireEvent.press(getByTestId('plan-quota-silver'));
-    expect(onSelectPlan).toHaveBeenCalledWith('silver');
+    await fireEvent.press(getByTestId('plan-quota-featured'));
+    expect(onSelectPlan).toHaveBeenCalledWith('featured');
   });
 
   it('with only عادي ads: «نوع اعلانك» and one card with the count', async () => {
@@ -30,11 +30,11 @@ describe('OfficePlanQuotaSelector', () => {
         selectedPlan="normal"
         onSelectPlan={jest.fn()}
         normalQuota={9}
-        silverQuota={0}
+        featuredQuota={0}
       />,
     );
     expect(getByText('نوع اعلانك')).toBeTruthy();
     expect(getByText('9')).toBeTruthy();
-    expect(queryByTestId('plan-quota-silver')).toBeNull();
+    expect(queryByTestId('plan-quota-featured')).toBeNull();
   });
 });
