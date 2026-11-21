@@ -18,7 +18,7 @@ jest.mock('expo-router', () => ({
 
 jest.mock('@/shared/api/plans.service', () => ({
   plansService: {
-    getWallet: jest.fn(),
+    getPublishOptions: jest.fn(),
   },
 }));
 
@@ -62,14 +62,28 @@ jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: ({ children }: any) => children,
 }));
 
-// The plan cards follow the office's real wallet (QA: no hardcoded counts)
-function mockWallet(overrides?: Partial<{ normal: number; silver: number }>) {
-  const { normal = 5, silver = 4 } = overrides ?? {};
-  (plansService.getWallet as jest.Mock).mockResolvedValue({
-    freeAdsRemaining: 0,
-    slots: [
-      { id: 'slot-normal-1', planId: 'plan-normal', planName: 'العادي', planSlug: 'normal', adsRemaining: normal, maxActiveAds: normal, createdAt: '2026-01-01' },
-      { id: 'slot-silver-1', planId: 'plan-silver', planName: 'الفضي', planSlug: 'silver', adsRemaining: silver, maxActiveAds: silver, createdAt: '2026-01-01' },
+// The cards follow the real publish options, the package step's (QA: «لديك
+// 0» when the office's packages had other names)
+const option = (slotId: string, adsRemaining: number, featuredDays: number) => ({
+  type: 'PLAN_SLOT',
+  slotId,
+  title: slotId,
+  subtitle: '',
+  planName: slotId,
+  color: '#15304D',
+  adsRemaining,
+  durationDays: 30,
+  maxImagesPerAd: featuredDays ? 15 : 5,
+  featuredDays,
+  prioritySearch: false,
+});
+function mockWallet(overrides?: Partial<{ normal: number; featured: number }>) {
+  const { normal = 5, featured = 4 } = overrides ?? {};
+  (plansService.getPublishOptions as jest.Mock).mockResolvedValue({
+    canPublish: normal + featured > 0,
+    options: [
+      option('office-basic', normal, 0),
+      option('office-gold', featured, 7),
     ],
   });
 }
@@ -158,18 +172,26 @@ describe('Office «إضافة إعلان»', () => {
     expect(useListingStore.getState().showPhone).toBe(true);
   });
 
-  it('the plan cards show the real wallet; فضي makes the ad featured', async () => {
+  it('the cards count the real packages; «مميز» picks a featured package', async () => {
     const { findByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
     expect(await findByText('5 عادي')).toBeTruthy();
-    expect(await findByText('4 فضي')).toBeTruthy();
+    expect(await findByText('4 مميز')).toBeTruthy();
     await act(async () => {
-      fireEvent.press(getByTestId('plan-quota-silver'));
+      fireEvent.press(getByTestId('plan-quota-featured'));
     });
-    expect(useListingStore.getState().adLevel).toBe('premium');
+    const form = useListingStore.getState();
+    expect(form.adLevel).toBe('premium');
+    expect(form.planSlotId).toBe('office-gold');
+    expect(form.planMaxImages).toBe(15);
+
+    await act(async () => {
+      fireEvent.press(getByTestId('plan-quota-normal'));
+    });
+    expect(useListingStore.getState().planSlotId).toBe('office-basic');
   });
 
   it('with no ads left, says so and «معاينة الاعلان» stays off', async () => {
-    mockWallet({ normal: 0, silver: 0 });
+    mockWallet({ normal: 0, featured: 0 });
     fillProperty();
     useListingStore.setState({ price: '150000' });
     const { findByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
