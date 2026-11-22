@@ -9,6 +9,41 @@ export const mobileIndividual: DocSection = {
   },
   stories: [
     {
+      id: "mobile-host-card-verified-badge",
+      title: {
+        en: "The publisher card: the «موثق» seal beside the name, only when verified",
+        ar: "بطاقة الناشر: ختم «موثق» بجانب الاسم، فقط عند التوثيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the verification mark goes beside the name when the account is verified. The publisher card (the ad's page and its details sheet) showed a green tick on the photo, and showed it when verification was unknown (it defaulted to verified). It now shows the app's «موثق» seal right after the name, only for a verified publisher. In the details sheet the card also keeps the same space below as the call/chat buttons, so it no longer touches «عرض العقار».",
+        ar: "المالك: علامة التوثيق بجانب الاسم عندما يكون الحساب موثقاً. كانت بطاقة الناشر (صفحة الإعلان ونافذة تفاصيله) تعرض علامة خضراء على الصورة، وتعرضها حتى عند عدم معرفة التوثيق (كانت تفترض أنه موثق). صارت تعرض ختم «موثق» الخاص بالتطبيق بعد الاسم مباشرة، وللناشر الموثق فقط. وفي نافذة التفاصيل تترك البطاقة المسافة نفسها تحت زري الاتصال والمحادثة، فلا تلتصق بـ «عرض العقار».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A verified publisher: the seal right after the name; nothing on the photo.",
+          "An unverified publisher: no seal.",
+          "In the details sheet, the card and «عرض العقار» have space between them.",
+        ],
+        ar: [
+          "الناشر الموثق: الختم بعد الاسم مباشرة؛ ولا شيء على الصورة.",
+          "الناشر غير الموثق: لا ختم.",
+          "في نافذة التفاصيل توجد مسافة بين البطاقة و«عرض العقار».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an ad of a verified company and of an unverified person, in the sheet and on the page.",
+          "Automated: ListerProfileSnippet.spec.",
+        ],
+        ar: [
+          "افتح إعلان شركة موثقة وإعلان فرد غير موثق في النافذة وفي الصفحة.",
+          "آلياً: ListerProfileSnippet.spec.",
+        ],
+      },
+      updatedIn: "fix/host-card-verified-badge",
+    },
+    {
       id: "mobile-details-sheet-host-card",
       title: {
         en: "A property's details sheet shows the publisher's card under call and chat",
