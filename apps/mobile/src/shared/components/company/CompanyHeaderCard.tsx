@@ -203,7 +203,11 @@ export default function CompanyHeaderCard({
             }
             className="mb-4 flex-row items-center gap-1 self-start"
           >
-            <LocationIcon color="#15304D" size={16} />
+            {/* Raised to the text's middle: Cairo's tall line box sits the
+                words above a centred icon (QA) */}
+            <View style={{ transform: [{ translateY: -2 }] }}>
+              <LocationIcon color="#15304D" size={16} />
+            </View>
             <Text className="font-cairo-medium text-xs text-[#A0A0A0] underline">
               {normalizeServiceAreas(company.location)}
             </Text>

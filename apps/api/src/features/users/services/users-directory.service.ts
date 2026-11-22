@@ -18,6 +18,13 @@ import { contactPhoneOf } from '../../identities/utils/contact-phone.util';
 import { hasActiveCompanySubscription } from '../../company-subscriptions/company-subscription.rules';
 import { splitList } from '../../properties/dto/get-properties-filter.dto';
 import { readableLocation } from '../../../common/utils/location.util';
+import { PROPERTY_CATEGORY_LABELS } from '../../properties/services/property-formatting.util';
+
+const categoryLabel = (category?: string | null): string =>
+  category
+    ? ((PROPERTY_CATEGORY_LABELS as Record<string, string>)[category] ??
+      category)
+    : '';
 import { notBlockedUserWhere } from '../../blocks/block.rules';
 
 // مناطق تقديم الخدمة: «all of Kuwait» (the app's choice), matched by any place
@@ -282,8 +289,9 @@ export class UsersDirectoryService {
       })),
       ...(identity.properties || []).map((p) => ({
         id: p.id,
-        title: `${p.category || 'مشروع'} - ${p.location || 'الكويت'}`,
-        category: String(p.category || ''),
+        // The category in Arabic («أرض», not «LAND»: QA)
+        title: `${categoryLabel(p.category) || 'مشروع'} - ${p.location || 'الكويت'}`,
+        category: categoryLabel(p.category),
         imageUrl: p.images && p.images.length > 0 ? p.images[0] : undefined,
         images: p.images ?? [],
         completedDate: p.createdAt ? p.createdAt.toISOString().slice(0, 7) : '',
