@@ -186,18 +186,18 @@ export default function OfficeGovernorateAdsScreen() {
         />
 
         {/* المنطقة, then the filter and sort buttons (RTL: dropdown on the right) */}
-        <View className="flex-row items-center px-4 pt-3" style={{ gap: 8 }}>
+        <View className="flex-row items-center px-4 pt-3" style={{ gap: 10 }}>
           <TouchableOpacity
             testID="governorate-area"
             accessibilityRole="button"
             onPress={() => areaRef.current?.present()}
             disabled={areas.length === 0}
-            className="h-9 flex-1 flex-row items-center justify-between rounded-2xl border border-[#ECECEC] bg-[#F9FAFE] pl-3 pr-3.5"
+            className="h-[42px] flex-1 flex-row items-center justify-between rounded-full border border-[#ECECEC] bg-[#F9FAFE] px-3.5"
           >
             <Text
               numberOfLines={1}
-              className="flex-1 font-cairo-medium text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              className="flex-1 font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
+              style={{ writingDirection: 'rtl', includeFontPadding: false, textAlignVertical: 'center' }}
             >
               {area?.label ?? 'المنطقة'}
             </Text>
@@ -212,14 +212,14 @@ export default function OfficeGovernorateAdsScreen() {
             accessibilityRole="button"
             accessibilityLabel="التصفية"
             onPress={() => filterRef.current?.present()}
-            className="h-8 w-8 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
+            className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
           >
             <Image
               source={require('@/assets/icons/office-properties/filter.svg')}
-              style={{ width: 14, height: 12.5333 }}
+              style={{ width: 18, height: 16.11 }}
             />
             {filter !== 'ALL' && (
-              <View className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[#15304D]" />
+              <View className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#15304D]" />
             )}
           </TouchableOpacity>
           <TouchableOpacity
@@ -227,11 +227,11 @@ export default function OfficeGovernorateAdsScreen() {
             accessibilityRole="button"
             accessibilityLabel="الترتيب حسب"
             onPress={() => sortRef.current?.present()}
-            className="h-8 w-8 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
+            className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
           >
             <Image
               source={require('@/assets/icons/office-properties/sort.svg')}
-              style={{ width: 17.6, height: 17.6 }}
+              style={{ width: 20, height: 20 }}
             />
           </TouchableOpacity>
         </View>
