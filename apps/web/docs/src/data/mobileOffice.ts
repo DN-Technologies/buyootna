@@ -9,6 +9,43 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-verification-activities",
+      title: {
+        en: "Office «طلب التوثيق»: النشاط is three checkboxes (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
+        ar: "«طلب التوثيق» للمكتب: النشاط ثلاث خانات اختيار (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: an office's «تقديم طلب توثيق» offered the contractors' النشاط list (تشطيبات، بناء، ديكور، كهرباء…). An office now ticks one or more of its own activities — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — and must tick at least one («اختر نشاط المكتب»). They are sent as one text in the list's order, so the admin sees them in the request's النشاط. When the admin sends النشاط back, «استكمال البيانات» shows the same checkboxes, starting from what was sent. The licence number, image and expiry are unchanged; companies keep their field.",
+        ar: "QA: كان «تقديم طلب توثيق» للمكتب يعرض قائمة نشاط المقاولين (تشطيبات، بناء، ديكور، كهرباء…). صار المكتب يختار نشاطاً أو أكثر من أنشطته — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — ويجب اختيار واحد على الأقل («اختر نشاط المكتب»). تُرسل نصاً واحداً بترتيب القائمة فيراها المشرف في النشاط. وعندما يعيد المشرف النشاط للتعديل، يعرض «استكمال البيانات» الخانات نفسها بدءاً مما أُرسل. رقم الرخصة وصورتها وتاريخ الانتهاء دون تغيير، والشركات تحتفظ بحقلها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An office's form shows the three activities as checkboxes, not the contractors' list.",
+          "Sending without a ticked activity says «اختر نشاط المكتب».",
+          "The admin sees the ticked activities in the request's النشاط.",
+          "Sent back, «استكمال البيانات» shows the checkboxes with the previous ticks.",
+        ],
+        ar: [
+          "نموذج المكتب يعرض الأنشطة الثلاثة كخانات اختيار، لا قائمة المقاولين.",
+          "الإرسال دون نشاط يعرض «اختر نشاط المكتب».",
+          "يرى المشرف الأنشطة المختارة في نشاط الطلب.",
+          "عند الإعادة للتعديل، يعرض «استكمال البيانات» الخانات بالاختيارات السابقة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: المزيد › طلب التوثيق, tick activities and send; check the admin request.",
+          "Automated: CompanyVerification.spec (an office's النشاط).",
+        ],
+        ar: [
+          "كمكتب: المزيد › طلب التوثيق، اختر الأنشطة وأرسل؛ وتحقق من الطلب في لوحة المشرف.",
+          "آلياً: CompanyVerification.spec (نشاط المكتب).",
+        ],
+      },
+      updatedIn: "feat/office-verification-activities",
+    },
+    {
       id: "mobile-office-signup-success-text",
       title: {
         en: "Office sign-up ends with «تم تسجيل حسابك بنجاح», with no review time",

@@ -311,3 +311,83 @@ describe('«استكمال بيانات طلب التوثيق»', () => {
     expect(present).toHaveBeenCalled();
   });
 });
+
+// QA: an office got the contractors' النشاط list (تشطيبات، بناء…); it ticks
+// its own three activities instead
+describe("an office's النشاط", () => {
+  beforeEach(() => {
+    mockType = 'OFFICE';
+  });
+  afterEach(() => {
+    mockType = 'COMPANY';
+  });
+
+  it('shows the three activities as checkboxes, not the contractors’ list', async () => {
+    const { getByTestId, queryByTestId } = await render(
+      <SubmitVerificationSheet identityId="office-1" onSent={jest.fn()} />,
+    );
+    expect(getByTestId('office-activity-إدارة أملاك الغير')).toBeTruthy();
+    expect(getByTestId('office-activity-بيع وشراء وتأجير')).toBeTruthy();
+    expect(getByTestId('office-activity-تقييم عقاري')).toBeTruthy();
+    expect(queryByTestId('verification-activity')).toBeNull();
+  });
+
+  it('needs one, then sends the ticked ones', async () => {
+    const onSent = jest.fn();
+    const { getByTestId } = await render(
+      <SubmitVerificationSheet identityId="office-1" onSent={onSent} />,
+    );
+    await fireEvent.press(getByTestId('verification-submit'));
+    expect(showAlert).toHaveBeenCalledWith('تنبيه', 'اختر نشاط المكتب');
+
+    await fireEvent.press(getByTestId('office-activity-تقييم عقاري'));
+    await fireEvent.press(getByTestId('office-activity-إدارة أملاك الغير'));
+    expect(getByTestId('office-activity-تقييم عقاري').props.accessibilityState).toEqual(
+      expect.objectContaining({ checked: true }),
+    );
+    await fireEvent.changeText(getByTestId('verification-license-number'), '123456');
+    await fireEvent.press(getByTestId('verification-license-file'));
+    await waitFor(() =>
+      expect(getByTestId('verification-license-file')).toHaveTextContent(/license\.jpg/),
+    );
+    await fireEvent.press(getByTestId('verification-submit'));
+
+    await waitFor(() => expect(onSent).toHaveBeenCalled());
+    // In the list's order, whatever the tap order
+    expect(verificationService.submit).toHaveBeenLastCalledWith(
+      'office-1',
+      expect.objectContaining({ licenseActivity: 'إدارة أملاك الغير، تقييم عقاري' }),
+    );
+  });
+
+  it('sent back, starts from what it sent and resubmits the new ticks', async () => {
+    mockUseVerification.mockReturnValue(
+      hook({
+        identityId: 'office-1',
+        state: 'changes-requested',
+        request: request({
+          status: 'CHANGES_REQUESTED',
+          licenseActivity: 'بيع وشراء وتأجير',
+          issues: { licenseActivity: 'النشاط غير مطابق للرخصة' },
+        }),
+      }),
+    );
+    const { getByTestId } = await render(<CompleteVerificationScreen />);
+    expect(
+      getByTestId('office-activity-بيع وشراء وتأجير').props.accessibilityState,
+    ).toEqual(expect.objectContaining({ checked: true }));
+
+    await fireEvent.press(getByTestId('office-activity-بيع وشراء وتأجير'));
+    await fireEvent.press(getByTestId('verification-resubmit'));
+    expect(showAlert).toHaveBeenCalledWith('تنبيه', 'اختر نشاط المكتب');
+
+    await fireEvent.press(getByTestId('office-activity-تقييم عقاري'));
+    await fireEvent.press(getByTestId('verification-resubmit'));
+    await waitFor(() =>
+      expect(verificationService.resubmit).toHaveBeenCalledWith(
+        'office-1',
+        expect.objectContaining({ licenseActivity: 'تقييم عقاري' }),
+      ),
+    );
+  });
+});

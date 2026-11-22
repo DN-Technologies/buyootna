@@ -17,12 +17,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CalendarClockIcon, FileUploadDropzoneIcon } from '@/assets/icons/more';
 import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSheet';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate } from './format';
+import OfficeActivities, { joinActivities, toggleActivity } from './OfficeActivities';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { LicenseFile, verificationService } from './verification.service';
 import {
@@ -128,6 +130,9 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
     const { bottom } = useSafeAreaInsets();
 
     const [activity, setActivity] = useState('');
+    // An office ticks its activities instead (QA)
+    const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
+    const [officeActivities, setOfficeActivities] = useState<string[]>([]);
     // The registered specialty is what gets verified: shown fixed
     const specialty = useRegisteredSpecialty();
     const [licenseNumber, setLicenseNumber] = useState('');
@@ -139,6 +144,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
 
     const reset = () => {
       setActivity('');
+      setOfficeActivities([]);
       setLicenseNumber('');
       setExpiry('');
       setExpiryDate(null);
@@ -153,6 +159,10 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
 
     const send = async () => {
       if (!identityId || isSending) return;
+      if (isOffice && officeActivities.length === 0) {
+        showAlert('تنبيه', 'اختر نشاط المكتب');
+        return;
+      }
       if (!licenseNumber.trim()) {
         showAlert('تنبيه', 'رقم الرخصة مطلوب');
         return;
@@ -165,7 +175,9 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       try {
         await verificationService.submit(identityId, {
           licenseNumber: licenseNumber.trim(),
-          licenseActivity: specialty ?? (activity || undefined),
+          licenseActivity: isOffice
+            ? joinActivities(officeActivities)
+            : (specialty ?? (activity || undefined)),
           licenseExpiry: expiry || undefined,
           file,
         });
@@ -199,8 +211,17 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
             </View>
 
             <View className="gap-4 px-4 pt-4">
-              {/* التخصص (registered, fixed) or, without one, النشاط */}
-              {specialty ? (
+              {/* An office: its activities, ticked. Otherwise التخصص
+                  (registered, fixed) or, without one, النشاط */}
+              {isOffice ? (
+                <View className="w-full gap-2">
+                  <FieldLabel text="النشاط" required />
+                  <OfficeActivities
+                    selected={officeActivities}
+                    onToggle={(a) => setOfficeActivities((list) => toggleActivity(list, a))}
+                  />
+                </View>
+              ) : specialty ? (
                 <View className="w-full gap-3">
                   <FieldLabel text="التخصص" />
                   <LockedSpecialty specialty={specialty} />
