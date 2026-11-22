@@ -7,6 +7,7 @@ import { useTermsAgreement } from '@/features/auth/terms';
 import { CompanySignupForm } from '../CompanySignupForm';
 
 const mockPresent = jest.fn();
+let mockSheetProps: Record<string, unknown> = {};
 jest.mock('react-hook-form', () => ({
   ...jest.requireActual('react-hook-form'),
   useForm: () => ({
@@ -29,7 +30,8 @@ jest.mock('@/shared/components/map/MapPickerModal', () => () => null);
 jest.mock('@/shared/components/feedback/SelectionBottomSheet', () => () => null);
 jest.mock('@/shared/components/feedback/SuccessBottomSheet', () => {
   const { forwardRef, useImperativeHandle } = jest.requireActual('react');
-  return forwardRef(function Sheet(_: object, ref: unknown) {
+  return forwardRef(function Sheet(props: Record<string, unknown>, ref: unknown) {
+    mockSheetProps = props;
     useImperativeHandle(ref, () => ({ present: mockPresent, dismiss: jest.fn() }));
     return null;
   });
@@ -100,5 +102,23 @@ describe('CompanySignupForm › the emailed code comes last', () => {
     await act(async () => fireEvent.press(screen.getByText('otp-for-co@example.com')));
     expect(onVerify).toHaveBeenCalledWith('123456');
     expect(mockPresent).toHaveBeenCalledTimes(1);
+  });
+
+  // QA: an office is active at once, so it isn't «طلب» under review
+  it('an office reads «تم تسجيل حسابك بنجاح», with no review time', async () => {
+    await render(
+      <CompanySignupForm
+        type="office"
+        onSubmit={jest.fn()}
+        logoFile={null}
+        pickLogo={jest.fn()}
+        otpEmail="of@example.com"
+        onVerifyOtp={jest.fn()}
+        onResendOtp={jest.fn()}
+      />,
+    );
+    expect(mockSheetProps.title).toBe('تم تسجيل حسابك بنجاح');
+    expect(mockSheetProps.footerText).toBeUndefined();
+    expect(mockSheetProps.iconType).toBe('check');
   });
 });

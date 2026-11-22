@@ -297,15 +297,16 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
 
       <SuccessBottomSheet
         ref={successSheetRef}
-        title={type === 'office' ? 'تم إرسال طلبك بنجاح' : 'تم إنشاء حساب شركتك بنجاح'}
+        // An office is active at once: registered, not a request under
+        // review (QA), so no review time either
+        title={type === 'office' ? 'تم تسجيل حسابك بنجاح' : 'تم إنشاء حساب شركتك بنجاح'}
         description={successMessage}
         buttonText="العودة الى الرئيسية"
         onPress={closeSuccessModal}
         // Only «العودة الى الرئيسية» closes it, and any close still leaves
         dismissible={false}
         onDismiss={leaveSignup}
-        iconType={type === 'office' ? 'document-search' : 'check'}
-        footerText={type === 'office' ? 'مدة المراجعة المتوقعة: خلال 24 ساعة' : undefined}
+        iconType="check"
       />
     </View>
   );
