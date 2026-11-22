@@ -9,6 +9,41 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-provider-profile-polish",
+      title: {
+        en: "Company / office profile: plain back and ⋮, the location pin in line, ad categories in Arabic",
+        ar: "ملف الشركة / المكتب: زر الرجوع و⋮ بلا خلفية، ودبوس الموقع على مستوى النص، وتصنيف الإعلانات بالعربي",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: on a company's (and an office's) profile, back and ⋮ sat on grey circles unlike the rest of the app; they are now plain icons. The location pin sat below its text; it is raised to the text's middle. In the company's المعرض, the ads showed their category in English («LAND - الجهراء», «APARTMENT»); the API now sends the Arabic name («أرض - الجهراء», «شقة»), from the same labels the rest of the app uses.",
+        ar: "QA: في ملف الشركة (والمكتب) كان زرا الرجوع و⋮ على دوائر رمادية بخلاف باقي التطبيق؛ صارا أيقونتين بلا خلفية. وكان دبوس الموقع أدنى من نصه؛ رُفع إلى منتصف النص. وفي معرض الشركة كانت الإعلانات تعرض تصنيفها بالإنجليزية («LAND - الجهراء»، «APARTMENT»)؛ صار الـ API يرسل الاسم العربي («أرض - الجهراء»، «شقة») من التسميات نفسها المستخدمة في باقي التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Back and ⋮ on company and office profiles have no background.",
+          "The location pin lines up with its text.",
+          "المعرض ads show their category in Arabic.",
+        ],
+        ar: [
+          "زرا الرجوع و⋮ في ملف الشركة والمكتب بلا خلفية.",
+          "دبوس الموقع على مستوى نصه.",
+          "إعلانات المعرض تعرض تصنيفها بالعربي.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company with ads and an office profile.",
+          "Automated: CompanyNavBar.spec, users-directory.service.spec.",
+        ],
+        ar: [
+          "افتح ملف شركة لها إعلانات وملف مكتب.",
+          "آلياً: CompanyNavBar.spec وusers-directory.service.spec.",
+        ],
+      },
+      updatedIn: "fix/company-profile-polish",
+    },
+    {
       id: "mobile-gallery-align-after-add-project",
       title: {
         en: "المعرض: titles aligned right, space between cards; «عرض المشروع» opens معرض الأعمال",
