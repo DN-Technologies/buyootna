@@ -16,6 +16,24 @@ const mockNotification: AppNotification = {
 };
 
 describe('NotificationOptionsMenu', () => {
+  // QA: an outside tap left the menu open and blocked the screen (back too)
+  it('closes on a tap anywhere outside: the backdrop fills the screen', async () => {
+    const onClose = jest.fn();
+    const { getByTestId } = await render(
+      <NotificationOptionsMenu
+        visible
+        notification={mockNotification}
+        onClose={onClose}
+        onMarkAsRead={jest.fn()}
+        onDelete={jest.fn()}
+      />,
+    );
+    const backdrop = getByTestId('notification-menu-backdrop');
+    expect(backdrop).toHaveStyle({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 });
+    await fireEvent.press(backdrop);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('renders mark as read and delete actions, and triggers callbacks', async () => {
     const onMarkAsRead = jest.fn();
     const onDelete = jest.fn();

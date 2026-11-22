@@ -2,6 +2,7 @@ import {
   Dimensions,
   Modal,
   Pressable,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -39,8 +40,19 @@ export default function NotificationOptionsMenu({
       animationType="fade"
       onRequestClose={onClose}
     >
-      <Pressable onPress={onClose} className=" bg-black/10">
+      {/* The whole screen closes it (QA: this layer had no size, so outside
+          taps — back included — hit the modal and did nothing) */}
+      <Pressable
+        testID="notification-menu-backdrop"
+        accessibilityLabel="إغلاق القائمة"
+        onPress={onClose}
+        style={StyleSheet.absoluteFill}
+        className="bg-black/10"
+      >
+        {/* Taps on the menu's own padding don't close it */}
         <View
+          testID="notification-menu"
+          onStartShouldSetResponder={() => true}
           style={{ top, right: 40 }}
           className="absolute w-[180px] rounded-[6px] bg-white p-3 shadow-lg"
         >

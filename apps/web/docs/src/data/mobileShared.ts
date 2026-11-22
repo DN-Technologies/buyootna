@@ -9,6 +9,41 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-notification-menu-dismiss",
+      title: {
+        en: "الإشعارات: the ⋮ menu closes on any tap outside it, and no longer blocks back",
+        ar: "الإشعارات: قائمة ⋮ تُغلق بأي ضغطة خارجها ولا تمنع الرجوع",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Medium): with a notification's ⋮ menu open, tapping outside it did nothing and the screen was stuck — back too — until an option or ⋮ was tapped. The menu sits in a full-screen modal; its close-on-tap layer had no size (its only child is positioned absolutely), so outside taps hit the modal and were lost. The layer now fills the screen: any tap outside closes the menu, after which back works; taps on the menu's own padding don't close it.",
+        ar: "QA (متوسط): عند فتح قائمة ⋮ لإشعار، كان الضغط خارجها لا يفعل شيئاً والشاشة عالقة — حتى الرجوع — حتى يُختار خيار أو يُضغط ⋮. القائمة داخل نافذة بملء الشاشة، وطبقة الإغلاق فيها كانت بلا حجم (لأن محتواها الوحيد موضوع بشكل مطلق)، فتضيع الضغطات خارجها. صارت الطبقة تملأ الشاشة: أي ضغطة خارج القائمة تغلقها ثم يعمل الرجوع، والضغط على حواف القائمة نفسها لا يغلقها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the ⋮ menu open, a tap anywhere outside it closes it.",
+          "After that, back and the rest of the screen work.",
+          "The menu's options still work.",
+        ],
+        ar: [
+          "عند فتح قائمة ⋮، أي ضغطة خارجها تغلقها.",
+          "بعدها يعمل الرجوع وباقي الشاشة.",
+          "خيارات القائمة ما زالت تعمل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الإشعارات › ⋮ on a notification › tap an empty area; then back.",
+          "Automated: NotificationOptionsMenu.spec.",
+        ],
+        ar: [
+          "الإشعارات › ⋮ على إشعار › اضغط مكاناً فارغاً؛ ثم رجوع.",
+          "آلياً: NotificationOptionsMenu.spec.",
+        ],
+      },
+      updatedIn: "fix/notification-menu-dismiss",
+    },
+    {
       id: "mobile-photo-picker-opens-fast",
       title: {
         en: "Profile photo and logo: the photo library opens at once on iPhone",
