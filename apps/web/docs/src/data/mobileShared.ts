@@ -9,6 +9,39 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-photo-picker-opens-fast",
+      title: {
+        en: "Profile photo and logo: the photo library opens at once on iPhone",
+        ar: "صورة الملف والشعار: يفتح معرض الصور فوراً على آيفون",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: tapping the camera on تعديل الملف الشخصي took a long time to open the photos. With the picker's built-in crop on, iOS falls back to the old full-library screen, which loads every photo first. On iPhone the fast system photo picker now opens (no built-in crop), and the chosen photo is cropped to its centred square in the app (and kept under 1024 px). The same for every square pick: a person's profile photo, a company's and an office's logo, sign-up and «إضافة هوية». Android keeps its own crop screen; if the crop ever fails, the photo is kept as picked.",
+        ar: "المالك: الضغط على الكاميرا في تعديل الملف الشخصي كان يستغرق وقتاً طويلاً حتى يفتح الصور. عند تفعيل القص المدمج يعود iOS إلى شاشة المكتبة القديمة التي تحمّل كل الصور أولاً. صار يفتح منتقي الصور السريع على آيفون (دون القص المدمج)، ثم تُقص الصورة المختارة إلى مربعها الأوسط داخل التطبيق (وأقل من 1024 بكسل). والشيء نفسه لكل اختيار مربع: صورة ملف الفرد، وشعار الشركة والمكتب، والتسجيل و«إضافة هوية». ويبقى في أندرويد شاشة القص الخاصة به؛ وإن فشل القص تُحفظ الصورة كما اختيرت.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "On an iPhone with many photos, the library opens right away from تعديل الملف الشخصي, company/office edit profile and sign-up.",
+          "The chosen photo shows and uploads as a centred square.",
+        ],
+        ar: [
+          "على آيفون فيه صور كثيرة يفتح المعرض فوراً من تعديل الملف الشخصي وتعديل ملف الشركة/المكتب والتسجيل.",
+          "تظهر الصورة المختارة وتُرفع كمربع أوسط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On a real iPhone: تعديل الملف الشخصي › camera › pick a wide photo; it opens fast and shows square.",
+          "Automated: pickImage.spec (iPhone: no built-in editor, centred crop; Android: the system crop; a failed crop keeps the photo).",
+        ],
+        ar: [
+          "على آيفون حقيقي: تعديل الملف الشخصي › الكاميرا › اختر صورة عريضة؛ يفتح بسرعة وتظهر مربعة.",
+          "آلياً: pickImage.spec (آيفون: دون المحرر المدمج وقص أوسط؛ أندرويد: قص النظام؛ وفشل القص يحفظ الصورة).",
+        ],
+      },
+      updatedIn: "fix/photo-picker-opens-fast",
+    },
+    {
       id: "mobile-upload-hint-two-lines",
       title: {
         en: "Upload boxes: «الصيغ المدعومة» and the size limit on two clean lines",

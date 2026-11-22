@@ -1,11 +1,11 @@
 import { Feather } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 
 import apiClient from '@/shared/api/api';
 import Avatar from '@/shared/components/ui/Avatar';
 import { showAlert } from '@/shared/utils/alert';
+import { pickSquareImage } from '@/shared/utils/pickImage';
 
 interface AvatarPickerProps {
   currentAvatarUrl?: string;
@@ -20,19 +20,12 @@ export default function AvatarPicker({
   const [isUploading, setIsUploading] = useState(false);
 
   const pickImage = async () => {
-    // Request permission to access the media library
-    // The system photo picker needs no permission (iOS 11+, Android):
-    // asking for one left a denied user stuck with no way on (QA)
-    // Launch the image picker
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1], // Force square crop for avatars
-      quality: 0.8, // Compress slightly for faster uploads
-    });
+    // The square photo picker shared with logos: opens at once on iPhone
+    // (owner: it took long to open the library)
+    const picked = await pickSquareImage('avatar.jpg');
 
-    if (!result.canceled && result.assets[0]) {
-      const selectedUri = result.assets[0].uri;
+    if (picked) {
+      const selectedUri = picked.uri;
 
       // 1. Instantly update UI for optimistic UX
       setImageUri(selectedUri);

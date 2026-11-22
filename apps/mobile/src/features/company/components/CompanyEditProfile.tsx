@@ -1,4 +1,3 @@
-import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChangePasswordOtpSheet } from '@/shared/components/auth/ChangePasswordOtpSheet';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { pickSquareImage } from '@/shared/utils/pickImage';
 
 import {
   CompanyEditProfileHeader,
@@ -32,22 +32,9 @@ export default function CompanyEditProfile() {
   // Logo: a square-cropped gallery image (same permission pattern as the
   // individual AvatarPicker), held until save rides the multipart PATCH
   const pickLogo = async () => {
-    // The system photo picker needs no permission (iOS 11+, Android):
-    // asking for one left a denied user stuck with no way on (QA)
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets[0]) {
-      const asset = result.assets[0];
-      profile.setLogoFile({
-        uri: asset.uri,
-        name: asset.fileName || 'logo.jpg',
-        mimeType: asset.mimeType || 'image/jpeg',
-      });
-    }
+    // The shared square picker: opens at once on iPhone (owner)
+    const picked = await pickSquareImage();
+    if (picked) profile.setLogoFile(picked);
   };
 
   return (

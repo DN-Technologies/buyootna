@@ -1,4 +1,6 @@
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
+import { Platform } from 'react-native';
 
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -39,13 +41,62 @@ async function fromCamera(name: string): Promise<PickedImage | null> {
   return toPicked(await ImagePicker.launchCameraAsync(PICK_OPTIONS), name);
 }
 
+/** The centred square of a photo (null: already square). */
+export function squareCropRect(width: number, height: number) {
+  if (!width || !height || width === height) return null;
+  const side = Math.min(width, height);
+  return {
+    originX: Math.round((width - side) / 2),
+    originY: Math.round((height - side) / 2),
+    width: side,
+    height: side,
+  };
+}
+
+// A logo or a profile photo never needs more than this
+const SQUARE_MAX_SIDE = 1024;
+
+async function toSquare(
+  asset: ImagePicker.ImagePickerAsset,
+  name: string,
+): Promise<PickedImage> {
+  const rect = squareCropRect(asset.width, asset.height);
+  const side = rect?.width ?? asset.width;
+  const context = ImageManipulator.manipulate(asset.uri);
+  if (rect) context.crop(rect);
+  if (side > SQUARE_MAX_SIDE) {
+    context.resize({ width: SQUARE_MAX_SIDE, height: SQUARE_MAX_SIDE });
+  }
+  const image = await context.renderAsync();
+  const saved = await image.saveAsync({ compress: 0.8, format: SaveFormat.JPEG });
+  // Saved as JPEG: the picked file's name, with .jpg
+  const base = (asset.fileName || name).replace(/\.\w+$/, '');
+  return { uri: saved.uri, name: `${base}.jpg`, mimeType: 'image/jpeg' };
+}
+
 async function fromLibrary(name: string): Promise<PickedImage | null> {
   // The system photo picker needs no permission (iOS 11+, Android): asking
   // for one left a denied user stuck with no way on (QA)
-  return toPicked(
-    await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS),
-    name,
-  );
+  if (Platform.OS !== 'ios') {
+    return toPicked(
+      await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS),
+      name,
+    );
+  }
+  // iOS: with the built-in editor the picker falls back to the old full
+  // library screen, which loads every photo first and took long to open
+  // (owner). The fast system picker, then the centred square here
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    quality: 0.8,
+  });
+  if (result.canceled || !result.assets[0]) return null;
+  try {
+    return await toSquare(result.assets[0], name);
+  } catch {
+    // Never lose the pick over the crop: the photo as it is
+    return toPicked(result, name);
+  }
 }
 
 /**
