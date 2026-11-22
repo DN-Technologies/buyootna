@@ -27,6 +27,17 @@ describe('«إنشاء حساب» › account type', () => {
     });
   });
 
+  // Owner: offices sign up again (verified like a company)
+  it('مكتب عقاري opens the office sign-up', async () => {
+    const { getByText } = await render(<AccountTypeSelectionScreen />);
+    await fireEvent.press(getByText('مكتب عقاري'));
+    await fireEvent.press(getByText('بدء التسجيل'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/(auth)/business-auth',
+      params: { type: 'office', mode: 'signup' },
+    });
+  });
+
   it('فرد opens the individual sign-up', async () => {
     const { getByText } = await render(<AccountTypeSelectionScreen />);
     await fireEvent.press(getByText('فرد'));
