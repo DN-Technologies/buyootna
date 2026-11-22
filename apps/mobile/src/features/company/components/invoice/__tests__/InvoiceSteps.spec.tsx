@@ -132,6 +132,16 @@ describe('InvoiceItemsStep', () => {
     return { utils, handlers };
   };
 
+  // QA: rows looked shifted (names and numbers aligned by their own
+  // language, and long names cut)
+  it('reads every name from the right and wraps a long one to two lines', async () => {
+    const { getByTestId } = await setup().utils;
+    const name = getByTestId('invoice-item-name-0');
+    expect(name).toHaveStyle({ textAlign: 'right', writingDirection: 'rtl' });
+    expect(name.props.numberOfLines).toBe(2);
+    expect(getByTestId('invoice-items-head')).toBeTruthy();
+  });
+
   it('lists the items and the totals', async () => {
     const { getByText, getByTestId } = await setup().utils;
 
