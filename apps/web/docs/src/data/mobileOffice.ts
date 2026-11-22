@@ -9,6 +9,41 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-market-filter-row",
+      title: {
+        en: "عقارات السوق / an office governorate: the filter row at the app's size, words centred",
+        ar: "عقارات السوق / محافظة المكتب: صف التصفية بمقاس التطبيق والنص في المنتصف",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: on an office's عقارات السوق, the المحافظة / المنطقة pills (36px) and the filter and sort buttons (32px) were smaller than the rest of the app's filter rows, and the words rode high in the pills. They are now 42px pills and 42px round buttons with 20px icons, as on الطلبات, 10px apart, with the words centred. The office governorate screen had the same row and gets the same fix.",
+        ar: "QA: في عقارات السوق للمكتب كانت خانتا المحافظة / المنطقة (36px) وزرا التصفية والترتيب (32px) أصغر من صفوف التصفية في باقي التطبيق، والنص مرتفع داخل الخانة. صارت خانات 42px وأزراراً دائرية 42px بأيقونات 20px كما في الطلبات، بمسافة 10px، والنص في المنتصف. وشاشة محافظة المكتب فيها الصف نفسه وأخذت الإصلاح نفسه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The المحافظة / المنطقة pills and the round buttons are the same height (42px), as on الطلبات.",
+          "The words in the pills are vertically centred.",
+          "The office governorate screen's row matches.",
+        ],
+        ar: [
+          "خانتا المحافظة / المنطقة والأزرار الدائرية بالارتفاع نفسه (42px) كما في الطلبات.",
+          "النص داخل الخانات في المنتصف عمودياً.",
+          "صف شاشة محافظة المكتب مطابق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: open عقارات السوق and a governorate from the home screen.",
+          "Automated: office-market.spec.",
+        ],
+        ar: [
+          "كمكتب: افتح عقارات السوق ومحافظة من الرئيسية.",
+          "آلياً: office-market.spec.",
+        ],
+      },
+      updatedIn: "fix/market-filters-size",
+    },
+    {
       id: "mobile-signup-office-option",
       title: {
         en: "«اختر نوع حسابك للبدء» offers «مكتب عقاري» again",

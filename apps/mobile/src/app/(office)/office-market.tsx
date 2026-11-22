@@ -81,14 +81,15 @@ function PlaceChip({
       activeOpacity={0.8}
       disabled={disabled}
       onPress={onPress}
-      className="h-9 flex-1 flex-row items-center justify-between rounded-[16px] border border-[#ECECEC] bg-[#F9FAFE] px-3"
+      className="h-[42px] flex-1 flex-row items-center justify-between rounded-full border border-[#ECECEC] bg-[#F9FAFE] px-3.5"
     >
       <Text
         numberOfLines={1}
-        className={`shrink font-cairo-medium text-[13px] leading-[16px] ${
+        // 42px pill, 20px line: the words sit in the middle (QA: they rode high)
+        className={`shrink font-cairo-medium text-[13px] leading-[20px] ${
           disabled ? 'text-[#A0A0A0]' : 'text-[#111111]'
         }`}
-        style={{ writingDirection: 'rtl' }}
+        style={{ writingDirection: 'rtl', includeFontPadding: false, textAlignVertical: 'center' }}
       >
         {value || label}
       </Text>
@@ -124,9 +125,9 @@ function RoundIconButton({
       accessibilityLabel={label}
       activeOpacity={0.7}
       onPress={onPress}
-      className="h-8 w-8 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
+      className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
     >
-      <Image source={icon} style={{ width: 17.6, height: 17.6 }} />
+      <Image source={icon} style={{ width: 20, height: 20 }} />
     </TouchableOpacity>
   );
 }
@@ -208,7 +209,8 @@ export default function OfficeMarketScreen() {
       </View>
 
       {/* المحافظة, المنطقة, then تصفية البحث and الترتيب */}
-      <View className="mt-1 flex-row items-center px-4" style={{ gap: 8 }}>
+      {/* The app's filter row: 42px pills and round buttons (as الطلبات) */}
+      <View className="mt-1 flex-row items-center px-4" style={{ gap: 10 }}>
         <PlaceChip
           testID="office-market-governorate"
           label="المحافظة"
