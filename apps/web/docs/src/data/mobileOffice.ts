@@ -9,6 +9,33 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-signup-success-text",
+      title: {
+        en: "Office sign-up ends with «تم تسجيل حسابك بنجاح», with no review time",
+        ar: "تسجيل المكتب ينتهي بـ«تم تسجيل حسابك بنجاح» دون مدة مراجعة",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: an office is active as soon as it signs up (verification is a separate request from المزيد), but its success sheet said «تم إرسال طلبك بنجاح» with a magnifier icon and «مدة المراجعة المتوقعة: خلال 24 ساعة». It now says «تم تسجيل حسابك بنجاح» with the tick, and the review time is gone. The same sheet ends «إضافة هوية مكتب».",
+        ar: "QA: المكتب يُفعَّل فور التسجيل (والتوثيق طلب منفصل من المزيد)، لكن رسالة النجاح كانت تقول «تم إرسال طلبك بنجاح» بأيقونة البحث و«مدة المراجعة المتوقعة: خلال 24 ساعة». صارت تقول «تم تسجيل حسابك بنجاح» بعلامة الصح، وأُزيلت مدة المراجعة. والرسالة نفسها تنهي «إضافة هوية مكتب».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up an office (or adding an office identity) ends with «تم تسجيل حسابك بنجاح» and a tick.",
+          "There is no «مدة المراجعة المتوقعة» line.",
+        ],
+        ar: [
+          "تسجيل مكتب (أو إضافة هوية مكتب) ينتهي بـ«تم تسجيل حسابك بنجاح» وعلامة صح.",
+          "لا يظهر سطر «مدة المراجعة المتوقعة».",
+        ],
+      },
+      testScenarios: {
+        en: ["Sign up as an office; add an office identity.", "Automated: CompanySignupForm.otp.spec."],
+        ar: ["سجّل كمكتب؛ أضف هوية مكتب.", "آلياً: CompanySignupForm.otp.spec."],
+      },
+      updatedIn: "fix/office-signup-success-text",
+    },
+    {
       id: "mobile-office-market-filter-row",
       title: {
         en: "عقارات السوق / an office governorate: the filter row at the app's size, words centred",
