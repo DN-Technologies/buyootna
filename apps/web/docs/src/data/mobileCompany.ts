@@ -9,6 +9,41 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-invoice-items-aligned",
+      title: {
+        en: "إصدار فاتورة › بنود الفاتورة: the columns line up under their headings",
+        ar: "إصدار فاتورة › بنود الفاتورة: الأعمدة تحت عناوينها",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Medium): the invoice items looked shifted. Each column's text aligned by its own language — the Arabic headings (السعر، الكمية، الاجمالي) on the right, the numbers under them on the left, a name in English on the left — and the header had no border while the rows had a 1px one, so the columns didn't meet. Now the header and every row share one rule per column: البند reads from the right (wrapping a long name to two lines instead of cutting it), the price, quantity and total are centred under their headings, and the header has the rows' border (transparent) so the columns line up.",
+        ar: "QA (متوسط): كانت بنود الفاتورة تبدو مزاحة. كان نص كل عمود يُحاذى بحسب لغته — العناوين العربية (السعر، الكمية، الاجمالي) يميناً والأرقام تحتها يساراً، واسم البند بالإنجليزية يساراً — ورأس الجدول بلا إطار والصفوف بإطار 1px فلا تتطابق الأعمدة. الآن يتبع الرأس وكل صف قاعدة واحدة لكل عمود: البند من اليمين (والاسم الطويل يلتف على سطرين بدل قصه)، والسعر والكمية والإجمالي في منتصف أعمدتها تحت عناوينها، وللرأس إطار الصفوف (شفاف) فتتطابق الأعمدة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Price, quantity and total are centred under their headings in every row.",
+          "Item names read from the right, Arabic or English; a long name wraps to two lines.",
+          "The header's columns line up with the rows'.",
+        ],
+        ar: [
+          "السعر والكمية والإجمالي في المنتصف تحت عناوينها في كل صف.",
+          "اسم البند من اليمين عربياً أو إنجليزياً؛ والاسم الطويل يلتف على سطرين.",
+          "أعمدة الرأس مطابقة لأعمدة الصفوف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Issue an invoice with short, long and English item names and different prices.",
+          "Automated: InvoiceSteps.spec.",
+        ],
+        ar: [
+          "أصدر فاتورة ببنود بأسماء قصيرة وطويلة وإنجليزية وأسعار مختلفة.",
+          "آلياً: InvoiceSteps.spec.",
+        ],
+      },
+      updatedIn: "fix/invoice-items-layout",
+    },
+    {
       id: "mobile-provider-profile-polish",
       title: {
         en: "Company / office profile: plain back and ⋮, the location pin in line, ad categories in Arabic",
