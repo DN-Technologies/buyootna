@@ -1,10 +1,9 @@
 import { Image } from 'expo-image';
-import { Text, TouchableOpacity, useWindowDimensions,View } from 'react-native';
+import { Pressable, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import type { MyCompanyProject } from '@/shared/api/company.service';
+import ProjectPhotoCarousel from '@/shared/components/company/ProjectPhotoCarousel';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
-
-import ProjectPhotoCarousel from './ProjectPhotoCarousel';
 
 // Figma 343 × 211.85 at a 375-wide screen
 const PHOTO_RATIO = 211.853 / 343;
@@ -12,18 +11,30 @@ const PHOTO_RATIO = 211.853 / 343;
 interface PortfolioProjectCardProps {
   project: MyCompanyProject;
   onEdit: (project: MyCompanyProject) => void;
+  // A tap on the photo or the text: «تفاصيل العمل» (QA: only «تعديل» did
+  // anything)
+  onOpen?: (project: MyCompanyProject) => void;
 }
 
 /** One project on معرض الأعمال (Figma 4410:169523): photos, «مخفي», title, age, description and «تعديل». */
 export default function PortfolioProjectCard({
   project,
   onEdit,
+  onOpen,
 }: PortfolioProjectCardProps) {
   const { width: screenWidth } = useWindowDimensions();
   const width = screenWidth - 32;
 
   return (
     <View testID={`portfolio-project-${project.id}`} className="gap-2">
+      <Pressable
+        testID={`portfolio-open-${project.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={`تفاصيل ${project.title}`}
+        disabled={!onOpen}
+        onPress={() => onOpen?.(project)}
+        className="gap-2"
+      >
       <View>
         <ProjectPhotoCarousel
           images={project.images}
@@ -64,6 +75,7 @@ export default function PortfolioProjectCard({
           {project.description}
         </Text>
       </View>
+      </Pressable>
 
       <TouchableOpacity
         testID={`portfolio-edit-${project.id}`}

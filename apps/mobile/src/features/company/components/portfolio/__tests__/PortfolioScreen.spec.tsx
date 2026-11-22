@@ -71,6 +71,16 @@ describe('معرض الأعمال', () => {
     expect(router.push).toHaveBeenCalledWith('/add-project');
   });
 
+  // QA: a project could only be edited, never opened
+  it('a tap on a project opens «تفاصيل العمل»; «تعديل» still edits it', async () => {
+    const { findByText, getByTestId } = await renderScreen();
+    await findByText('فيلا المطلاع');
+    await fireEvent.press(getByTestId('portfolio-open-p1'));
+    expect(router.push).toHaveBeenCalledWith('/project/p1');
+    await fireEvent.press(getByTestId('portfolio-edit-p1'));
+    expect(router.push).toHaveBeenLastCalledWith('/edit-project/p1');
+  });
+
   it('searches title and description, with the count and the no-match state', async () => {
     const { findByText, getByTestId, queryByText } = await renderScreen();
     await findByText('فيلا المطلاع');

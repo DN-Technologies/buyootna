@@ -179,7 +179,15 @@ export default function CompanyProfileScreen() {
               )}
 
               {activeTab === 'gallery' && (
-                <CompanyGalleryTab projects={projects} />
+                <CompanyGalleryTab
+                  projects={projects}
+                  onOpenProject={(p) =>
+                    router.push({
+                      pathname: '/company/project/[projectId]',
+                      params: { projectId: p.id, companyId: String(companyId) },
+                    } as never)
+                  }
+                />
               )}
             </View>
           </ScrollView>
