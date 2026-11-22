@@ -205,6 +205,55 @@ describe('UsersDirectoryService', () => {
       });
     });
 
+    // QA: the ads in المعرض showed «LAND» / «APARTMENT»
+    it("names an ad's category in Arabic («أرض», not «LAND»)", async () => {
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'c1',
+        userId: 'u1',
+        type: 'COMPANY',
+        useAccountPhone: true,
+        contactPhone: null,
+        user: { phone: '99990000' },
+        companyData: {
+          name: 'شركة',
+          services: null,
+          logoUrl: null,
+          isVerified: false,
+          about: null,
+          hqLocation: null,
+          serviceAreas: null,
+        },
+        projects: [],
+        properties: [
+          {
+            id: 'ad1',
+            category: 'LAND',
+            location: 'الجهراء - جواخير الجهراء',
+            images: [],
+            createdAt: new Date('2026-09-01'),
+          },
+          {
+            id: 'ad2',
+            category: 'APARTMENT',
+            location: 'حولي',
+            images: [],
+            createdAt: new Date('2026-09-01'),
+          },
+        ],
+      });
+
+      const res = await service.findCompanyDetails('c1');
+
+      expect(res.projects[0]).toMatchObject({
+        title: 'أرض - الجهراء - جواخير الجهراء',
+        category: 'أرض',
+      });
+      expect(res.projects[1]).toMatchObject({
+        title: 'شقة - حولي',
+        category: 'شقة',
+      });
+    });
+
     it('a hidden service («اخفاء الخدمة») shows no services on the profile', async () => {
       prisma.identity.findFirst.mockResolvedValue({
         id: 'c1',

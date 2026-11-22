@@ -47,8 +47,10 @@ export default function CompanyNavBar({
     <View className="flex-row items-center justify-between border-b border-gray-100 px-5 py-3">
       <TouchableOpacity
         activeOpacity={0.7}
+        testID="profile-back"
+        accessibilityLabel="رجوع"
         onPress={onBack}
-        className="h-9 w-9 items-center justify-center rounded-full bg-[#F8FAFC]"
+        className="h-9 w-9 items-center justify-center rounded-full"
       >
         <Feather name="chevron-right" size={22} color="#111111" />
       </TouchableOpacity>
@@ -58,7 +60,7 @@ export default function CompanyNavBar({
         testID="profile-options"
         accessibilityLabel="خيارات"
         onPress={handleShowOptions}
-        className="h-9 w-9 items-center justify-center rounded-full bg-[#F8FAFC]"
+        className="h-9 w-9 items-center justify-center rounded-full"
       >
         <Feather name="more-vertical" size={20} color="#111111" />
       </TouchableOpacity>

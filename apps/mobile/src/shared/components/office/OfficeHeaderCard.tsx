@@ -149,7 +149,10 @@ export default function OfficeHeaderCard({
         {/* Location Row */}
         {office.location && (
           <View className="mb-4 flex-row items-center gap-1">
-            <LocationIcon color="#15304D" size={16} />
+            {/* Raised to the text's middle, as on the company card */}
+            <View style={{ transform: [{ translateY: -2 }] }}>
+              <LocationIcon color="#15304D" size={16} />
+            </View>
             <Text className="font-cairo-medium text-xs text-[#6B6A6A]">
               {office.location}
             </Text>
