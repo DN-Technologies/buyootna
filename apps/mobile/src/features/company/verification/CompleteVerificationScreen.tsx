@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CalendarClockIcon } from '@/assets/icons/more';
 import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSheet';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -25,6 +26,11 @@ import CompanyFormHeader from '../components/CompanyFormHeader';
 import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate, formatSubmittedAt } from './format';
 import { CheckLargeIcon } from './icons';
+import OfficeActivities, {
+  joinActivities,
+  splitActivities,
+  toggleActivity,
+} from './OfficeActivities';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { pickLicenseFile } from './SubmitVerificationSheet';
 import { useCompanyVerification } from './useCompanyVerification';
@@ -112,6 +118,10 @@ export default function CompleteVerificationScreen() {
   const [file, setFile] = useState<LicenseFile | null>(null);
   const [licenseNumber, setLicenseNumber] = useState('');
   const [activity, setActivity] = useState('');
+  // An office ticks its activities (QA); starts from what it sent
+  const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
+  const [ticked, setTicked] = useState<string[] | null>(null);
+  const officeActivities = ticked ?? splitActivities(request?.licenseActivity);
   // The registered specialty is what gets verified: shown fixed
   const specialty = useRegisteredSpecialty();
   const [expiry, setExpiry] = useState('');
@@ -143,7 +153,11 @@ export default function CompleteVerificationScreen() {
       showAlert('تنبيه', 'يرجى ادخال رقم الرخصة');
       return;
     }
-    if (issues.licenseActivity && !specialty && !activity) {
+    if (issues.licenseActivity && isOffice && officeActivities.length === 0) {
+      showAlert('تنبيه', 'اختر نشاط المكتب');
+      return;
+    }
+    if (issues.licenseActivity && !isOffice && !specialty && !activity) {
       showAlert('تنبيه', 'يرجى اختيار النشاط');
       return;
     }
@@ -156,7 +170,9 @@ export default function CompleteVerificationScreen() {
       await verificationService.resubmit(identityId, {
         licenseNumber: issues.licenseNumber ? licenseNumber.trim() : undefined,
         licenseActivity: issues.licenseActivity
-          ? (specialty ?? activity)
+          ? isOffice
+            ? joinActivities(officeActivities)
+            : (specialty ?? activity)
           : undefined,
         licenseExpiry: issues.licenseExpiry ? expiry : undefined,
         file: issues.licenseFile ? file : undefined,
@@ -285,7 +301,15 @@ export default function CompleteVerificationScreen() {
                   <IssueBox>
                     <IssueText>{issues.licenseActivity}</IssueText>
                   </IssueBox>
-                  {specialty ? (
+                  {isOffice ? (
+                    <View className="w-full gap-2">
+                      <InputLabel text="اختر النشاط" />
+                      <OfficeActivities
+                        selected={officeActivities}
+                        onToggle={(a) => setTicked(toggleActivity(officeActivities, a))}
+                      />
+                    </View>
+                  ) : specialty ? (
                     <View className="w-full gap-3">
                       <InputLabel text="التخصص" />
                       <LockedSpecialty specialty={specialty} />
