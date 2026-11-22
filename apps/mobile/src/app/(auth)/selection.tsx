@@ -18,11 +18,11 @@ export default function AccountTypeSelectionScreen() {
         pathname: '/(auth)/individual-auth',
         params: { mode: 'signup' },
       } as any);
-    } else if (selectedType === 'company') {
+    } else if (selectedType === 'company' || selectedType === 'office') {
       router.push({
         pathname: '/(auth)/business-auth',
-        // A new company: the sign-up, not تسجيل الدخول (QA)
-        params: { type: 'company', mode: 'signup' },
+        // A new company or office: the sign-up, not تسجيل الدخول (QA)
+        params: { type: selectedType, mode: 'signup' },
       } as any);
     }
   };
@@ -85,10 +85,19 @@ export default function AccountTypeSelectionScreen() {
 
           <SelectionCard
             title="شركة"
-            description="للمكاتب العقارية والهندسية أو محلات المقاولات التي تقدم خدمات بيع، تسويق، تصميم."
+            description="للمكاتب الهندسية ومحلات المقاولات التي تقدم خدمات تصميم وتنفيذ وتسويق."
             type="company"
             isSelected={selectedType === 'company'}
             onPress={() => setSelectedType('company')}
+          />
+
+          {/* Offices sign up again (owner), verified like a company */}
+          <SelectionCard
+            title="مكتب عقاري"
+            description="للمكاتب العقارية والوسطاء الذين ينشرون إعلانات بيع أو إيجار أو بدل لعقارات عملائهم."
+            type="office"
+            isSelected={selectedType === 'office'}
+            onPress={() => setSelectedType('office')}
           />
         </View>
 
