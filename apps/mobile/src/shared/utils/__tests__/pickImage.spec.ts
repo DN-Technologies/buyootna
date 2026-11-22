@@ -1,4 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
+import { Platform } from 'react-native';
 
 import { showAlert } from '@/shared/utils/alert';
 
@@ -11,6 +12,21 @@ jest.mock('expo-image-picker', () => ({
   launchImageLibraryAsync: jest.fn(),
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+// The square crop, as a probe
+const mockContext = {
+  crop: jest.fn(),
+  resize: jest.fn(),
+  renderAsync: jest.fn(),
+};
+jest.mock('expo-image-manipulator', () => ({
+  SaveFormat: { JPEG: 'jpeg' },
+  ImageManipulator: { manipulate: () => mockContext },
+}));
+beforeEach(() => {
+  mockContext.renderAsync.mockResolvedValue({
+    saveAsync: jest.fn().mockResolvedValue({ uri: 'file://square.jpg', width: 1024, height: 1024 }),
+  });
+});
 
 const picker = ImagePicker as unknown as Record<string, jest.Mock>;
 type Button = { text: string; onPress?: () => void };
@@ -21,24 +37,56 @@ const asset = {
 
 describe('pickSquareImage', () => {
   beforeEach(() => jest.clearAllMocks());
+  afterEach(() => jest.restoreAllMocks());
 
   // Owner: straight to the photo library, no «إضافة صورة» choice first.
   // QA: it once opened the Files app, and a refused photo permission left
   // people stuck; the system picker needs none, so none is asked for
-  it('opens the photo library at once, square-cropped, asking no permission', async () => {
-    picker.launchImageLibraryAsync.mockResolvedValue(asset);
+  it('iPhone: the fast picker (no built-in editor), then a centred square here', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    picker.launchImageLibraryAsync.mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file://wide.jpg', fileName: 'IMG_1.jpg', width: 4000, height: 3000 }],
+    });
 
+    await expect(pickSquareImage()).resolves.toEqual({
+      uri: 'file://square.jpg',
+      name: 'IMG_1.jpg',
+      mimeType: 'image/jpeg',
+    });
+    // Owner: with the editor it opened the slow full-library screen
+    const options = picker.launchImageLibraryAsync.mock.calls[0][0];
+    expect(options.allowsEditing).toBeUndefined();
+    expect(mockContext.crop).toHaveBeenCalledWith({
+      originX: 500,
+      originY: 0,
+      width: 3000,
+      height: 3000,
+    });
+    expect(mockContext.resize).toHaveBeenCalledWith({ width: 1024, height: 1024 });
+    expect(showAlert).not.toHaveBeenCalled();
+    expect(picker.requestMediaLibraryPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  it("Android: the system picker's own square crop", async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    picker.launchImageLibraryAsync.mockResolvedValue(asset);
     await expect(pickSquareImage()).resolves.toEqual({
       uri: 'file://logo.jpg',
       name: 'IMG_1.jpg',
       mimeType: 'image/jpeg',
     });
-    expect(showAlert).not.toHaveBeenCalled();
     expect(picker.launchImageLibraryAsync).toHaveBeenCalledWith(
       expect.objectContaining({ allowsEditing: true, aspect: [1, 1] }),
     );
-    expect(picker.requestMediaLibraryPermissionsAsync).not.toHaveBeenCalled();
-    expect(picker.launchCameraAsync).not.toHaveBeenCalled();
+    expect(mockContext.crop).not.toHaveBeenCalled();
+  });
+
+  it('keeps the photo as it is if the crop fails', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    mockContext.renderAsync.mockRejectedValueOnce(new Error('no'));
+    picker.launchImageLibraryAsync.mockResolvedValue(asset);
+    await expect(pickSquareImage()).resolves.toMatchObject({ uri: 'file://logo.jpg' });
   });
 
   it('gives nothing when cancelled', async () => {
