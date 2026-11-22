@@ -40,7 +40,7 @@ export default function CompanyGalleryTab({
   }
 
   return (
-    <View className="flex-1 pb-24 space-y-4">
+    <View testID="company-gallery-list" className="flex-1 gap-4 pb-24">
       {projects.map((proj) => (
         <View
           key={proj.id}
@@ -87,11 +87,17 @@ export default function CompanyGalleryTab({
             className="p-4"
           >
             {proj.category && (
-              <Text className="mb-1 text-right font-cairo-medium text-xs text-[#B28648]">
+              <Text
+                className="mb-1 font-cairo-medium text-xs text-[#B28648]"
+                style={{ writingDirection: 'rtl' }}
+              >
                 {proj.category}
               </Text>
             )}
-            <Text className="text-right font-cairo-bold text-base leading-[22px] text-[#111111]">
+            <Text
+              className="font-cairo-bold text-base leading-[22px] text-[#111111]"
+              style={{ writingDirection: 'rtl' }}
+            >
               {proj.title}
             </Text>
             {proj.description ? (
