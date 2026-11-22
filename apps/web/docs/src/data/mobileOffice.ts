@@ -9,6 +9,41 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-signup-office-option",
+      title: {
+        en: "«اختر نوع حسابك للبدء» offers «مكتب عقاري» again",
+        ar: "«اختر نوع حسابك للبدء» يعرض «مكتب عقاري» من جديد",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: display the office on the account-type screen. Offices were hidden from sign-up in August (only فرد, later شركة, came back); now that an office signs up like a company and is live at once («طلب التوثيق» for the badge), «مكتب عقاري» is back on «اختر نوع حسابك للبدء» and on the account-type sheet of the sign-up screens. «بدء التسجيل» opens the office sign-up (two steps, no licence). The company card no longer says «المكاتب العقارية» (that's the office's card): «للمكاتب الهندسية ومحلات المقاولات…».",
+        ar: "المالك: عرض المكتب في شاشة نوع الحساب. أُخفيت المكاتب من التسجيل في أغسطس (عاد الفرد ثم الشركة فقط)؛ والآن بعد أن صار المكتب يُسجَّل مثل الشركة ويُفعَّل فوراً («طلب التوثيق» للشارة) عاد «مكتب عقاري» إلى «اختر نوع حسابك للبدء» وإلى ورقة نوع الحساب في شاشات التسجيل. و«بدء التسجيل» يفتح تسجيل المكتب (خطوتان دون رخصة). ولم تعد بطاقة الشركة تقول «المكاتب العقارية» (فهي بطاقة المكتب): «للمكاتب الهندسية ومحلات المقاولات…».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The screen shows فرد, شركة and مكتب عقاري.",
+          "مكتب عقاري › «بدء التسجيل» opens the office sign-up.",
+          "The account-type sheet on the sign-up screens offers مكتب عقاري too.",
+        ],
+        ar: [
+          "تعرض الشاشة فرد وشركة ومكتب عقاري.",
+          "مكتب عقاري › «بدء التسجيل» يفتح تسجيل المكتب.",
+          "ورقة نوع الحساب في شاشات التسجيل تعرض مكتب عقاري أيضاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a guest: إنشاء حساب › مكتب عقاري › بدء التسجيل; finish the sign-up.",
+          "Automated: selection.spec (مكتب عقاري opens the office sign-up).",
+        ],
+        ar: [
+          "كزائر: إنشاء حساب › مكتب عقاري › بدء التسجيل؛ وأكمل التسجيل.",
+          "آلياً: selection.spec (مكتب عقاري يفتح تسجيل المكتب).",
+        ],
+      },
+      updatedIn: "feat/signup-office-option",
+    },
+    {
       id: "mobile-office-verification",
       title: {
         en: "An office is verified like a company: live at sign-up, «طلب التوثيق» from المزيد for «موثق»",

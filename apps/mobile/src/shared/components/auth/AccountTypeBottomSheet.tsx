@@ -84,12 +84,25 @@ const AccountTypeBottomSheet = forwardRef<
 
           <SelectionCard
             title="شركة"
-            description="للمكاتب العقارية والهندسية أو محلات المقاولات التي تقدم خدمات بيع، تسويق، تصميم."
+            description="للمكاتب الهندسية ومحلات المقاولات التي تقدم خدمات تصميم وتنفيذ وتسويق."
             type="company"
             isSelected={selectedType === 'company'}
             onPress={() => {
               setSelectedType('company');
               onContinue('company');
+              handleClose();
+            }}
+          />
+
+          {/* Offices sign up again (owner), verified like a company */}
+          <SelectionCard
+            title="مكتب عقاري"
+            description="للمكاتب العقارية والوسطاء الذين ينشرون إعلانات بيع أو إيجار أو بدل لعقارات عملائهم."
+            type="office"
+            isSelected={selectedType === 'office'}
+            onPress={() => {
+              setSelectedType('office');
+              onContinue('office');
               handleClose();
             }}
           />
