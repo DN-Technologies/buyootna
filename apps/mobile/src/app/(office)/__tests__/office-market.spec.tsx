@@ -101,6 +101,13 @@ describe('عقارات السوق (office)', () => {
     expect(getProperties).toHaveBeenCalledWith('SALE', 1, 10, 'DEFAULT', undefined);
   });
 
+  // QA: the words rode high in the pills (the row is now the app's 42px)
+  it('centres the words in the المحافظة / المنطقة pills', async () => {
+    const { findByTestId, getByText } = await renderScreen();
+    await findByTestId('office-market-governorate');
+    expect(getByText('المحافظة')).toHaveStyle({ textAlignVertical: 'center' });
+  });
+
   it('ايجار and بدل load their own ads', async () => {
     const { findByTestId, getByTestId } = await renderScreen();
     await findByTestId('office-market-card-a1');
