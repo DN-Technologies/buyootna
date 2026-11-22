@@ -24,6 +24,15 @@ const CELL = 'font-cairo text-[13px] leading-[20px] text-[#111111]';
 const SECTION_TITLE = 'font-cairo-semibold text-[16px] leading-[20px] text-black';
 // The last column holds the 22px delete button; its header is "اجراء"
 const ACTION_COLUMN = 'w-[34px] items-center';
+// One rule per column for the header and every row (QA: Arabic headings sat
+// right and numbers left, so values looked shifted under their headings).
+// البند reads from the right, whatever language the name is in; the numbers
+// are centred under theirs.
+const NAME_COLUMN = 'flex-[1.6]';
+const NUMBER_COLUMN = 'flex-1 text-center';
+const NAME_STYLE = { writingDirection: 'rtl', textAlign: 'right' } as const;
+// The header gets the rows' 1px border (transparent) so the columns line up
+const ROW = 'flex-row items-center gap-2 rounded-[8px] border px-3';
 
 /**
  * Step 2, "بنود الفاتورة" (Figma 4410:167393). Rows are RTL: the item name
@@ -47,11 +56,16 @@ export default function InvoiceItemsStep({
 
         <View className="gap-3">
           <View className="gap-2">
-            <View className="flex-row items-center gap-2 rounded-[8px] bg-[#F9FAFE] px-4 py-[14px]">
-              <Text className={`w-[100px] ${HEAD}`}>البند</Text>
-              <Text className={`flex-1 ${HEAD}`}>السعر</Text>
-              <Text className={`flex-1 ${HEAD}`}>الكمية</Text>
-              <Text className={`flex-1 ${HEAD}`}>الاجمالي</Text>
+            <View
+              testID="invoice-items-head"
+              className={`${ROW} border-transparent bg-[#F9FAFE] py-[14px]`}
+            >
+              <Text className={`${NAME_COLUMN} ${HEAD}`} style={NAME_STYLE}>
+                البند
+              </Text>
+              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>السعر</Text>
+              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>الكمية</Text>
+              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>الاجمالي</Text>
               <View className={ACTION_COLUMN}>
                 <Text className={HEAD}>اجراء</Text>
               </View>
@@ -61,16 +75,24 @@ export default function InvoiceItemsStep({
               <View
                 key={`${item.name}-${index}`}
                 testID={`invoice-item-${index}`}
-                className="flex-row items-center gap-2 rounded-[8px] border border-[#ECECEC] bg-white px-4 py-[10px]"
+                className={`${ROW} border-[#ECECEC] bg-white py-[10px]`}
               >
-                <Text className={`w-[100px] ${CELL}`} numberOfLines={1}>
+                {/* A long name wraps to two lines instead of being cut */}
+                <Text
+                  testID={`invoice-item-name-${index}`}
+                  className={`${NAME_COLUMN} ${CELL}`}
+                  style={NAME_STYLE}
+                  numberOfLines={2}
+                >
                   {item.name}
                 </Text>
-                <Text className={`flex-1 ${CELL}`}>
+                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1} adjustsFontSizeToFit>
                   {formatNumber(item.price)}
                 </Text>
-                <Text className={`flex-1 ${CELL}`}>{item.qty}</Text>
-                <Text className={`flex-1 ${CELL}`}>
+                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1}>
+                  {item.qty}
+                </Text>
+                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1} adjustsFontSizeToFit>
                   {formatNumber(item.price * item.qty)}
                 </Text>
                 <View className={ACTION_COLUMN}>
