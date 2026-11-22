@@ -182,6 +182,8 @@ const PropertyDetailsSheet = forwardRef<
                 {/* The publisher, under call and chat (owner), as on the
                     ad's page; a tap opens their profile */}
                 {property.host?.id ? (
+                  // The same space below as the call/chat bar's
+                  <View className="mb-5">
                   <ListerProfileSnippet
                     name={property.host.name || 'مستخدم'}
                     joinedDate={property.host.joinedDate ?? ''}
@@ -196,6 +198,7 @@ const PropertyDetailsSheet = forwardRef<
                       router.push(route as never);
                     }}
                   />
+                  </View>
                 ) : null}
 
                 {/* View Property CTA Button */}

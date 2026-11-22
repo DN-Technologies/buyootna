@@ -1,7 +1,7 @@
 import { Feather, FontAwesome } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { VerifiedIcon } from '@/assets/icons/home/property';
+import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import Avatar from '@/shared/components/ui/Avatar';
 
 export interface ListerProfileSnippetProps {
@@ -21,7 +21,8 @@ export default function ListerProfileSnippet({
   rating,
   reviewsCount,
   avatarUrl,
-  isVerified = true,
+  // Only a publisher known to be verified shows the badge
+  isVerified = false,
   onPress,
 }: ListerProfileSnippetProps) {
   return (
@@ -32,23 +33,23 @@ export default function ListerProfileSnippet({
     >
       {/* ---  Info & Avatar --- */}
       <View className="flex-1 flex-row items-center gap-3">
-        {/* Avatar with Verification Badge */}
-        <View className="relative">
-          <View className="h-14 w-14 overflow-hidden rounded-full">
-            <Avatar uri={avatarUrl} name={name} testID="lister-avatar" />
-          </View>
-          {isVerified && (
-            <View className="absolute -bottom-0.5 -left-0.5 rounded-full">
-              <VerifiedIcon size={18} />
-            </View>
-          )}
+        <View className="h-14 w-14 overflow-hidden rounded-full">
+          <Avatar uri={avatarUrl} name={name} testID="lister-avatar" />
         </View>
 
         {/* Text Info */}
         <View className="items-start gap-0.5">
-          <Text className="font-cairo-semibold text-base text-[#111111]">
-            {name}
-          </Text>
+          {/* The «موثق» seal beside the name, as on profiles (owner) */}
+          <View className="flex-row items-center gap-1.5">
+            <Text className="font-cairo-semibold text-base text-[#111111]">
+              {name}
+            </Text>
+            {isVerified ? (
+              <View testID="lister-verified" accessibilityLabel="موثق">
+                <VerifiedBadgeIcon size={16} />
+              </View>
+            ) : null}
+          </View>
           <Text className="mt-1 font-cairo-medium text-xs text-[#6B6A6A]">
             مضيف في بيوتنا منذ {joinedDate}
           </Text>
