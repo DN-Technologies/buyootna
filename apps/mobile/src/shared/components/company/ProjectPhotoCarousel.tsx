@@ -1,12 +1,15 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 
 interface ProjectPhotoCarouselProps {
   images: string[];
   width: number;
   height: number;
   testID?: string;
+  // A tap on a photo (the details screen opens it full screen); without
+  // it the photos only swipe
+  onPressPhoto?: (index: number) => void;
 }
 
 /** A project's photos, swiped one at a time, with the Figma dots (a long one for the current photo). */
@@ -15,6 +18,7 @@ export default function ProjectPhotoCarousel({
   width,
   height,
   testID,
+  onPressPhoto,
 }: ProjectPhotoCarouselProps) {
   const [index, setIndex] = useState(0);
 
@@ -29,13 +33,27 @@ export default function ProjectPhotoCarousel({
         onMomentumScrollEnd={(e) =>
           setIndex(Math.round(Math.abs(e.nativeEvent.contentOffset.x) / width))
         }
-        renderItem={({ item }) => (
-          <Image
-            source={{ uri: item }}
-            contentFit="cover"
-            style={{ width, height }}
-          />
-        )}
+        renderItem={({ item, index: i }) => {
+          const photo = (
+            <Image
+              source={{ uri: item }}
+              contentFit="cover"
+              style={{ width, height }}
+            />
+          );
+          return onPressPhoto ? (
+            <Pressable
+              testID={testID ? `${testID}-photo-${i}` : undefined}
+              accessibilityRole="imagebutton"
+              accessibilityLabel={`الصورة ${i + 1}`}
+              onPress={() => onPressPhoto(i)}
+            >
+              {photo}
+            </Pressable>
+          ) : (
+            photo
+          );
+        }}
       />
       {images.length > 1 && (
         <View

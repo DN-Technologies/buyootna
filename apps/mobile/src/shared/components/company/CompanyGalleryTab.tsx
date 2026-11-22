@@ -11,14 +11,19 @@ export interface CompanyProjectItemData {
   // All of the project's photos (older APIs only send imageUrl)
   images?: string[];
   completedDate?: string;
+  // A معرض الأعمال project's text; the ads mixed into the list have none
+  description?: string;
 }
 
 interface CompanyGalleryTabProps {
   projects?: CompanyProjectItemData[];
+  // A project opens «تفاصيل العمل» (QA: only its photos opened)
+  onOpenProject?: (project: CompanyProjectItemData) => void;
 }
 
 export default function CompanyGalleryTab({
   projects = [],
+  onOpenProject,
 }: CompanyGalleryTabProps) {
   // Tap a project: its photos full screen, swipe, pinch / double-tap to zoom
   const { open: openViewer, viewer } = useImageViewer();
@@ -49,10 +54,13 @@ export default function CompanyGalleryTab({
             accessibilityRole="imagebutton"
             accessibilityLabel={`صور ${proj.title}`}
             onPress={() =>
-              openViewer(
-                proj.images?.length ? proj.images : [proj.imageUrl ?? ''],
-                0,
-              )
+              // A project opens its details; an ad, its photos as before
+              onOpenProject && proj.description !== undefined
+                ? onOpenProject(proj)
+                : openViewer(
+                    proj.images?.length ? proj.images : [proj.imageUrl ?? ''],
+                    0,
+                  )
             }
             className="h-44 w-full bg-slate-100"
           >
@@ -70,8 +78,14 @@ export default function CompanyGalleryTab({
             )}
           </TouchableOpacity>
 
-          {/* Details */}
-          <View className="p-4">
+          {/* Details (a project's open «تفاصيل العمل» too) */}
+          <TouchableOpacity
+            activeOpacity={0.9}
+            disabled={!onOpenProject || proj.description === undefined}
+            onPress={() => onOpenProject?.(proj)}
+            testID={`company-project-open-${proj.id}`}
+            className="p-4"
+          >
             {proj.category && (
               <Text className="mb-1 text-right font-cairo-medium text-xs text-[#B28648]">
                 {proj.category}
@@ -80,7 +94,16 @@ export default function CompanyGalleryTab({
             <Text className="text-right font-cairo-bold text-base leading-[22px] text-[#111111]">
               {proj.title}
             </Text>
-          </View>
+            {proj.description ? (
+              <Text
+                className="mt-1 font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
+                style={{ writingDirection: 'rtl' }}
+                numberOfLines={1}
+              >
+                {proj.description}
+              </Text>
+            ) : null}
+          </TouchableOpacity>
         </View>
       ))}
 
