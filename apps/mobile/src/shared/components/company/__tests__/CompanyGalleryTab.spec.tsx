@@ -32,6 +32,13 @@ describe('CompanyGalleryTab', () => {
     expect(onOpenProject).toHaveBeenCalledWith(project);
   });
 
+  // QA: the title sat on the left under RTL, and the cards touched
+  it('aligns the title right-to-left and spaces the cards', async () => {
+    const { getByText, getByTestId } = await render(<CompanyGalleryTab projects={[project, ad]} />);
+    expect(getByText('فيلا المطلاع')).toHaveStyle({ writingDirection: 'rtl' });
+    expect(getByTestId('company-gallery-list').props.className).toContain('gap-4');
+  });
+
   it('an ad keeps opening its photos, not a details page', async () => {
     const onOpenProject = jest.fn();
     const { getByTestId } = await render(
