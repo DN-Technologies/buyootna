@@ -9,6 +9,45 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-project-details",
+      title: {
+        en: "«تفاصيل العمل»: a portfolio project opens in full, for the company and for clients",
+        ar: "«تفاصيل العمل»: يُفتح مشروع معرض الأعمال كاملاً للشركة وللعملاء",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Medium): in معرض الأعمال a project could only be edited; tapping it did nothing, so the company couldn't see how it looks. There was no details screen at all — clients on the company's profile › المعرض only got the photos. Now one «تفاصيل العمل» screen shows a project in full: every photo (swipe; a tap opens it full screen), the title, when it was added and the whole description. The company opens it by tapping the project's photo or text (with «تعديل» still on the card) and gets, below it, «تعديل», «إخفاء» / «إظهار للعملاء» and «حذف» (with the same confirmation); a hidden project says «مخفي — لا يظهر للعملاء». Clients open the same screen from the profile's المعرض (a project card now also shows a line of its description); the ads in that list still open their photos.",
+        ar: "QA (متوسط): في معرض الأعمال كان المشروع قابلاً للتعديل فقط؛ والضغط عليه لا يفعل شيئاً، فلا ترى الشركة كيف يبدو. لم تكن هناك شاشة تفاصيل أصلاً — والعملاء في ملف الشركة › المعرض يرون الصور فقط. الآن تعرض شاشة «تفاصيل العمل» المشروع كاملاً: كل الصور (بالسحب؛ والضغط يفتحها بملء الشاشة)، والعنوان، ووقت الإضافة، والوصف كاملاً. تفتحها الشركة بالضغط على صورة المشروع أو نصه (ويبقى «تعديل» على البطاقة) وتجد تحتها «تعديل» و«إخفاء» / «إظهار للعملاء» و«حذف» (بالتأكيد نفسه)؛ والمشروع المخفي يقول «مخفي — لا يظهر للعملاء». ويفتح العملاء الشاشة نفسها من المعرض في ملف الشركة (وصارت بطاقة المشروع تعرض سطراً من وصفه)؛ والإعلانات في تلك القائمة ما زالت تفتح صورها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Company: tapping a project (photo or text) opens «تفاصيل العمل»; «تعديل» on the card still edits.",
+          "The details show every photo (full screen on tap), title, date and the full description.",
+          "«تعديل», «إخفاء» / «إظهار للعملاء» and «حذف» work from the details; delete goes back to the list.",
+          "Client: the company's profile › المعرض › a project opens the same details, without actions.",
+        ],
+        ar: [
+          "الشركة: الضغط على مشروع (الصورة أو النص) يفتح «تفاصيل العمل»؛ و«تعديل» على البطاقة ما زال يعدّل.",
+          "تعرض التفاصيل كل الصور (بملء الشاشة عند الضغط) والعنوان والتاريخ والوصف كاملاً.",
+          "«تعديل» و«إخفاء» / «إظهار للعملاء» و«حذف» تعمل من التفاصيل؛ والحذف يعود إلى القائمة.",
+          "العميل: ملف الشركة › المعرض › مشروع يفتح التفاصيل نفسها دون إجراءات.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company: add a project, open it from معرض الأعمال, hide it, edit it, delete it.",
+          "As a client: open that company's المعرض and the project.",
+          "Automated: ProjectDetailsScreen.spec, PortfolioScreen.spec, CompanyGalleryTab.spec, company-project-details.spec.",
+        ],
+        ar: [
+          "كشركة: أضف مشروعاً وافتحه من معرض الأعمال وأخفه وعدّله واحذفه.",
+          "كعميل: افتح معرض تلك الشركة والمشروع.",
+          "آلياً: ProjectDetailsScreen.spec وPortfolioScreen.spec وCompanyGalleryTab.spec وcompany-project-details.spec.",
+        ],
+      },
+      updatedIn: "feat/project-details",
+    },
+    {
       id: "mobile-company-signup-otp-last",
       title: {
         en: "Company/office sign-up ends with «تحقق من الرمز»",

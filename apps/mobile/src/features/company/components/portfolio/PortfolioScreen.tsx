@@ -191,6 +191,7 @@ export default function PortfolioScreen() {
               <PortfolioProjectCard
                 project={project}
                 onEdit={(p) => editProject(p.id)}
+                onOpen={(p) => router.push(`/project/${p.id}` as never)}
               />
             </View>
           ))}
