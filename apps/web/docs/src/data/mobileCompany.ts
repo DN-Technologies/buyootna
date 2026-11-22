@@ -9,6 +9,43 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-gallery-align-after-add-project",
+      title: {
+        en: "المعرض: titles aligned right, space between cards; «عرض المشروع» opens معرض الأعمال",
+        ar: "المعرض: العناوين إلى اليمين ومسافة بين البطاقات؛ و«عرض المشروع» يفتح معرض الأعمال",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: on a company's profile › المعرض, a project's title sat on the left while its description was on the right, and the cards touched each other. The title (and category) now align right-to-left like the description, with 16px between cards. After adding a project, «عرض المشروع» on the success sheet opened the public company profile; it now opens the company's own معرض الأعمال (replacing the form, so back doesn't return to it), where the new project can be opened in «تفاصيل العمل».",
+        ar: "QA: في ملف الشركة › المعرض كان عنوان المشروع على اليسار ووصفه على اليمين، والبطاقات ملتصقة. صار العنوان (والتصنيف) من اليمين مثل الوصف، مع 16px بين البطاقات. وبعد إضافة مشروع كان «عرض المشروع» في رسالة النجاح يفتح ملف الشركة العام؛ صار يفتح معرض الأعمال الخاص بالشركة (بدلاً من النموذج، فلا يعود الرجوع إليه)، ومنه يُفتح المشروع الجديد في «تفاصيل العمل».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المعرض: each project's title and description are on the right.",
+          "There is a visible gap between project cards.",
+          "Add a project › «عرض المشروع» opens معرض الأعمال; back does not reopen the form.",
+        ],
+        ar: [
+          "المعرض: عنوان كل مشروع ووصفه على اليمين.",
+          "توجد مسافة واضحة بين بطاقات المشاريع.",
+          "إضافة مشروع › «عرض المشروع» يفتح معرض الأعمال؛ والرجوع لا يعيد فتح النموذج.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company profile › المعرض with two projects.",
+          "As a company: add a project and tap «عرض المشروع».",
+          "Automated: CompanyGalleryTab.spec, useAddProject.spec.",
+        ],
+        ar: [
+          "افتح ملف شركة › المعرض بمشروعين.",
+          "كشركة: أضف مشروعاً واضغط «عرض المشروع».",
+          "آلياً: CompanyGalleryTab.spec وuseAddProject.spec.",
+        ],
+      },
+      updatedIn: "fix/gallery-align-after-add",
+    },
+    {
       id: "mobile-project-details",
       title: {
         en: "«تفاصيل العمل»: a portfolio project opens in full, for the company and for clients",

@@ -8,7 +8,6 @@ import { Keyboard } from 'react-native';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyService } from '@/shared/api/company.service';
 import { propertiesService } from '@/shared/api/properties.service';
-import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -24,7 +23,6 @@ export const MAX_IMAGES = 3;
 export function useAddProject() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { activeIdentity } = useIdentity();
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
 
   const [projectTitle, setProjectTitle] = useState('');
@@ -95,13 +93,12 @@ export function useAddProject() {
     }
   };
 
+  // «عرض المشروع»: the company's own معرض الأعمال, where the new project
+  // is first (QA: it opened the public profile). Replace, so back doesn't
+  // return to the filled-in form.
   const viewProject = () => {
     successSheetRef.current?.dismiss();
-    if (activeIdentity?.id) {
-      router.push(`/company/${activeIdentity.id}` as never);
-    } else {
-      router.back();
-    }
+    router.replace('/company-projects' as never);
   };
 
   const addAnother = () => {
