@@ -11,6 +11,11 @@ model Conversation {
   requestId String?
   request   CompanyRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
 
+  // Who opened the chat. Until its first message only they list it: opening
+  // a chat (a story's «رد», a contact button) must not show the other side
+  // who looked (QA). Null on chats from before it was kept.
+  startedByIdentityId String?
+
   participants ConversationParticipant[]
   messages     Message[]
   attachments  MessageAttachment[]

@@ -9,6 +9,41 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "chat-empty-only-for-opener",
+      title: {
+        en: "An empty chat shows only to the one who opened it — the other side sees it once a message is sent",
+        ar: "المحادثة الفارغة تظهر لمن فتحها فقط — ويراها الطرف الآخر عند إرسال أول رسالة",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (High, privacy): a user who viewed a company's story appeared in the company's المحادثات without sending anything. Opening a chat (a story's «رد», which is easy to touch while closing the story, or any contact button) creates it at once, and the chat list showed empty chats to both sides, so the company saw who had looked. Now a chat records who opened it: until its first message only they list it (with «بدء المحادثة»), and the other side sees it once a message is sent. Viewing a story creates no chat at all. The list's total counts the same way. Empty chats from before this fix show to neither side until a message is sent.",
+        ar: "QA (عالي، خصوصية): المستخدم الذي شاهد ستوري شركة كان يظهر في محادثات الشركة دون أن يرسل شيئاً. فتح محادثة (زر «رد» على الستوري، ويسهل لمسه أثناء إغلاقها، أو أي زر تواصل) ينشئها فوراً، وكانت قائمة المحادثات تعرض المحادثات الفارغة للطرفين، فترى الشركة من نظر. الآن تسجّل المحادثة من فتحها: حتى أول رسالة لا تظهر إلا له (مع «بدء المحادثة»)، ويراها الطرف الآخر عند إرسال رسالة. ومشاهدة الستوري لا تنشئ محادثة أصلاً. وعدد القائمة يُحسب بالطريقة نفسها. والمحادثات الفارغة القديمة لا تظهر لأي طرف حتى تُرسل رسالة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Viewing a company's story, even tapping «رد» and leaving without a message, doesn't put the viewer in the company's المحادثات.",
+          "The viewer sees the chat they opened at once.",
+          "After the first message, both sides see the chat.",
+        ],
+        ar: [
+          "مشاهدة ستوري شركة، حتى مع ضغط «رد» والخروج دون رسالة، لا تضع المشاهد في محادثات الشركة.",
+          "المشاهد يرى المحادثة التي فتحها فوراً.",
+          "بعد أول رسالة يرى الطرفان المحادثة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a user: view a company's story, tap «رد», go back without sending; as the company: check المحادثات. Then send a message and check again.",
+          "Automated: chat.service.spec (list, count, opener recorded).",
+        ],
+        ar: [
+          "كمستخدم: شاهد ستوري شركة واضغط «رد» وارجع دون إرسال؛ كالشركة: تحقق من المحادثات. ثم أرسل رسالة وتحقق مجدداً.",
+          "آلياً: chat.service.spec (القائمة والعدد وتسجيل من فتح المحادثة).",
+        ],
+      },
+      updatedIn: "fix/story-view-no-chat",
+    },
+    {
       id: "mobile-notification-menu-dismiss",
       title: {
         en: "الإشعارات: the ⋮ menu closes on any tap outside it, and no longer blocks back",
