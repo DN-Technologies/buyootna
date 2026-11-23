@@ -49,6 +49,73 @@ describe('StorageService', () => {
     expect(service).toBeDefined();
   });
 
+  // Stories fast (phase 2): CloudFront links, signed with Node's crypto
+  describe('cdnSignedUrl', () => {
+    const { generateKeyPairSync, createVerify } =
+      jest.requireActual<typeof import('crypto')>('crypto');
+    const { privateKey, publicKey } = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      privateKeyEncoding: { type: 'pkcs1', format: 'pem' },
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+    });
+    const KEY = 'stories/a/b/media.jpg';
+    const EXP = 1_793_000_000;
+    afterEach(() => {
+      delete process.env.CLOUDFRONT_DOMAIN;
+      delete process.env.CLOUDFRONT_KEY_PAIR_ID;
+      delete process.env.CLOUDFRONT_PRIVATE_KEY;
+    });
+
+    it('is off (null) until the three settings exist', () => {
+      expect(service.cdnSignedUrl(KEY, EXP)).toBeNull();
+      process.env.CLOUDFRONT_DOMAIN = 'd123.cloudfront.net';
+      expect(service.cdnSignedUrl(KEY, EXP)).toBeNull();
+    });
+
+    it('signs a canned policy CloudFront accepts, the same link for the same expiry', () => {
+      process.env.CLOUDFRONT_DOMAIN = 'https://d123.cloudfront.net/';
+      process.env.CLOUDFRONT_KEY_PAIR_ID = 'K2EXAMPLE';
+      // As .env holds it: one line with \n
+      process.env.CLOUDFRONT_PRIVATE_KEY = privateKey.replace(/\n/g, '\\n');
+
+      const url = service.cdnSignedUrl(KEY, EXP)!;
+      expect(service.cdnSignedUrl(KEY, EXP)).toBe(url);
+      const parsed = new URL(url);
+      expect(`${parsed.origin}${parsed.pathname}`).toBe(
+        `https://d123.cloudfront.net/${KEY}`,
+      );
+      expect(parsed.searchParams.get('Expires')).toBe(String(EXP));
+      expect(parsed.searchParams.get('Key-Pair-Id')).toBe('K2EXAMPLE');
+
+      // The signature checks out against the public key (CloudFront's check)
+      const signature = parsed.searchParams
+        .get('Signature')!
+        .replace(/-/g, '+')
+        .replace(/_/g, '=')
+        .replace(/~/g, '/');
+      const policy = JSON.stringify({
+        Statement: [
+          {
+            Resource: `https://d123.cloudfront.net/${KEY}`,
+            Condition: { DateLessThan: { 'AWS:EpochTime': EXP } },
+          },
+        ],
+      });
+      expect(
+        createVerify('RSA-SHA1')
+          .update(policy)
+          .verify(publicKey, signature, 'base64'),
+      ).toBe(true);
+    });
+
+    it('a broken key falls back to S3 (null), never throws', () => {
+      process.env.CLOUDFRONT_DOMAIN = 'd123.cloudfront.net';
+      process.env.CLOUDFRONT_KEY_PAIR_ID = 'K2EXAMPLE';
+      process.env.CLOUDFRONT_PRIVATE_KEY = 'not a key';
+      expect(service.cdnSignedUrl(KEY, EXP)).toBeNull();
+    });
+  });
+
   describe('presignPut', () => {
     it('signs the content type and exact length, with metadata in the query', async () => {
       const put = await service.presignPut(
