@@ -383,6 +383,11 @@ export class UsersRegistrationService {
             password: pending.hashedPassword,
             role: type === IdentityType.COMPANY ? Role.COMPANY : Role.OFFICE,
             loginMethod: defaultLoginMethod(dto.email, dto.phone),
+            // The code just checked came by SMS to this phone: it is
+            // verified, as for an individual (QA: a company's phone read
+            // «غير موثق» in edit profile right after signing up with it)
+            phoneVerifiedAt:
+              !email && phone && dto.phone ? new Date() : undefined,
           },
         });
 
