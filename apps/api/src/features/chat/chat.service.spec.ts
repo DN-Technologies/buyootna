@@ -211,12 +211,19 @@ describe('ChatService.findOrCreateConversation', () => {
     expect(tx.conversation.findMany).toHaveBeenCalledTimes(1);
     // Both participants are personas (with their account kept alongside)
     const [createArg] = tx.conversation.create.mock.calls[0] as unknown as [
-      { data: { participants: { create: unknown[] } } },
+      {
+        data: {
+          participants: { create: unknown[] };
+          startedByIdentityId?: string;
+        };
+      },
     ];
     expect(createArg.data.participants.create).toEqual([
       { userId: 'user-1', identityId: 'identity-me' },
       { userId: 'user-2', identityId: 'identity-2' },
     ]);
+    // Who opened it: until a message, only they list it (QA High)
+    expect(createArg.data.startedByIdentityId).toBe('identity-me');
     expect(result).toEqual({ id: 'conv-1', participants: [{}, {}] });
   });
 
@@ -402,30 +409,32 @@ describe('ChatService.getConversations', () => {
     service = module.get<ChatService>(ChatService);
   });
 
-  it('lists empty (newly initiated) conversations — no messages filter in the where clause', async () => {
+  it('lists an empty chat to the one who opened it, and to the other side only once it has a message', async () => {
     const result = await service.getConversations('identity-1');
 
-    // Regression guard for the QA ticket "newly initiated conversations do
-    // not appear in the Chats list": the old query filtered
-    // `messages: { some: {} }`, which hid every room created by a
-    // "contact" tap before its first message persisted.
+    // The earlier QA guard still holds: a chat opened by a "contact" tap
+    // shows in its opener's list before any message. And (QA High) the
+    // other side doesn't see it -- viewing a story and tapping «رد» must
+    // not show the company who looked -- until a message is sent.
+    const listed = {
+      OR: [{ messages: { some: {} } }, { startedByIdentityId: 'identity-1' }],
+    };
     const [listArgs] = (
       prisma.conversation.findMany.mock.calls as unknown as [
-        [{ where: Record<string, unknown> }],
+        [{ where: { AND: unknown[] } }],
       ]
     )[0];
-    expect(listArgs.where).not.toHaveProperty('messages');
-    // The persona's own inbox only, and nothing else when no one is blocked
     expect(listArgs.where.AND).toEqual([
       { participants: { some: { identityId: 'identity-1' } } },
+      listed,
     ]);
 
     const [countArgs] = (
       prisma.conversation.count.mock.calls as unknown as [
-        [{ where: Record<string, unknown> }],
+        [{ where: { AND: unknown[] } }],
       ]
     )[0];
-    expect(countArgs.where).not.toHaveProperty('messages');
+    expect(countArgs.where.AND).toContainEqual(listed);
 
     expect(result.data).toHaveLength(1);
     expect(result.data[0].id).toBe('conv-empty');
