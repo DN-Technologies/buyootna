@@ -97,11 +97,9 @@ export default function ChatHeader({
                     يكتب الان...
                   </Text>
                 ) : isOnline ? (
-                  <View
-                    testID="chat-header-online"
-                    className="flex-row items-center gap-1"
-                  >
-                    <View className="h-[6px] w-[6px] rounded-full bg-[#15A72B]" />
+                  // The word only: the avatar already carries the dot (QA:
+                  // it showed twice)
+                  <View testID="chat-header-online" className="flex-row items-center">
                     <Text className="font-cairo-medium text-[12px] leading-[15px] text-[#15A72B]">
                       متصل
                     </Text>

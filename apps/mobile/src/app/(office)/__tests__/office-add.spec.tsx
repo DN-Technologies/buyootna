@@ -173,11 +173,12 @@ describe('Office «إضافة إعلان»', () => {
   });
 
   it('the cards count the real packages; «مميز» picks a featured package', async () => {
-    const { findByText, getByTestId } = await renderWithClient(<OfficeAddScreen />);
-    expect(await findByText('5 عادي')).toBeTruthy();
-    expect(await findByText('4 مميز')).toBeTruthy();
+    const { findByText, findByTestId, getByTestId } = await renderWithClient(<OfficeAddScreen />);
+    expect(await findByText('إعلان عادي')).toBeTruthy();
+    expect(await findByText('إعلان مميز')).toBeTruthy();
+    await findByTestId('ad-level-premium');
     await act(async () => {
-      fireEvent.press(getByTestId('plan-quota-featured'));
+      fireEvent.press(getByTestId('ad-level-premium'));
     });
     const form = useListingStore.getState();
     expect(form.adLevel).toBe('premium');
@@ -185,9 +186,17 @@ describe('Office «إضافة إعلان»', () => {
     expect(form.planMaxImages).toBe(15);
 
     await act(async () => {
-      fireEvent.press(getByTestId('plan-quota-normal'));
+      fireEvent.press(getByTestId('ad-level-normal'));
     });
     expect(useListingStore.getState().planSlotId).toBe('office-basic');
+  });
+
+  it('with only مميز left, starts on «إعلان مميز» (عادي greyed out)', async () => {
+    mockWallet({ normal: 0, featured: 3 });
+    const { findByTestId } = await renderWithClient(<OfficeAddScreen />);
+    await waitFor(() => expect(useListingStore.getState().adLevel).toBe('premium'));
+    expect(useListingStore.getState().planSlotId).toBe('office-gold');
+    expect((await findByTestId('ad-level-normal')).props.accessibilityState.disabled).toBe(true);
   });
 
   it('with no ads left, says so and «معاينة الاعلان» stays off', async () => {

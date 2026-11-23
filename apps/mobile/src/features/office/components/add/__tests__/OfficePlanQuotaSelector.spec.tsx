@@ -2,9 +2,10 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { OfficePlanQuotaSelector } from '../OfficePlanQuotaSelector';
 
-// Figma 4494:141833 / 4494:142107 (two kinds), 4494:141944 (one kind)
+// QA: an office saw only «لديك 1», not which kind of ad it was. It now gets
+// the company's and individual's cards: «إعلان عادي» / «إعلان مميز».
 describe('OfficePlanQuotaSelector', () => {
-  it('«اختر نوع اعلانك»: عادي and مميز with their real counts; a tap picks one', async () => {
+  it('«اختر نوع اعلانك»: «إعلان عادي» and «إعلان مميز» with their counts; a tap picks one', async () => {
     const onSelectPlan = jest.fn();
     const { getByText, getByTestId } = await render(
       <OfficePlanQuotaSelector
@@ -15,26 +16,31 @@ describe('OfficePlanQuotaSelector', () => {
       />,
     );
     expect(getByText('اختر نوع اعلانك')).toBeTruthy();
-    expect(getByText('5 عادي')).toBeTruthy();
-    expect(getByText('2 مميز')).toBeTruthy();
-    expect(getByTestId('plan-quota-normal').props.accessibilityState.selected).toBe(true);
-    expect(getByTestId('plan-quota-featured').props.accessibilityState.selected).toBe(false);
+    expect(getByText('إعلان عادي')).toBeTruthy();
+    expect(getByText('إعلان مميز')).toBeTruthy();
+    expect(getByText('5')).toBeTruthy();
+    expect(getByText('2')).toBeTruthy();
+    expect(getByTestId('ad-level-normal').props.accessibilityState.selected).toBe(true);
+    expect(getByTestId('ad-level-premium').props.accessibilityState.selected).toBe(false);
 
-    await fireEvent.press(getByTestId('plan-quota-featured'));
+    await fireEvent.press(getByTestId('ad-level-premium'));
     expect(onSelectPlan).toHaveBeenCalledWith('featured');
   });
 
-  it('with only عادي ads: «نوع اعلانك» and one card with the count', async () => {
-    const { getByText, queryByTestId } = await render(
+  it('with only normal ads: both kinds named, «إعلان مميز» greyed out with 0', async () => {
+    const onSelectPlan = jest.fn();
+    const { getByText, getByTestId } = await render(
       <OfficePlanQuotaSelector
         selectedPlan="normal"
-        onSelectPlan={jest.fn()}
+        onSelectPlan={onSelectPlan}
         normalQuota={9}
         featuredQuota={0}
       />,
     );
-    expect(getByText('نوع اعلانك')).toBeTruthy();
+    expect(getByText('إعلان عادي')).toBeTruthy();
     expect(getByText('9')).toBeTruthy();
-    expect(queryByTestId('plan-quota-featured')).toBeNull();
+    expect(getByTestId('ad-level-premium').props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(getByTestId('ad-level-premium'));
+    expect(onSelectPlan).not.toHaveBeenCalled();
   });
 });

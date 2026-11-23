@@ -87,12 +87,14 @@ describe('ChatHeader status', () => {
     expect(queryByTestId('chat-header-typing')).toBeNull();
   });
 
-  it('shows "متصل" with the dot when they are online', async () => {
+  // QA: the online dot showed twice (on the photo and beside «متصل»)
+  it('online: one dot, on the photo, and the word «متصل» alone', async () => {
     const { getByTestId, getByText } = await render(header({ isOnline: true }));
 
-    expect(getByTestId('chat-header-online')).toBeTruthy();
     expect(getByTestId('chat-header-online-dot')).toBeTruthy();
     expect(getByText('متصل')).toBeTruthy();
+    // The status line holds the word only, no second dot
+    expect(Array.isArray(getByTestId('chat-header-online').props.children)).toBe(false);
   });
 
   it('shows "يكتب الان..." over the status while they type', async () => {
