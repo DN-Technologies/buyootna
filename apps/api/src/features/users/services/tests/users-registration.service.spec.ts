@@ -487,6 +487,33 @@ describe('UsersRegistrationService', () => {
       );
     });
 
+    it('an emailed code verifies the email only, not a phone given with it', async () => {
+      withLicenseLookups();
+      await service.registerCompany({
+        ...(dto as object),
+        phone: '55123456',
+      } as never);
+      emailOtpService.verifyAndConsume.mockReturnValue({
+        name: 'شركة',
+        hashedPassword: 'h',
+      });
+      const tx = buildTx();
+      prisma.$transaction.mockImplementationOnce((cb: (t: Tx) => unknown) =>
+        cb(tx),
+      );
+
+      await service.completeProviderRegistration(
+        'COMPANY',
+        { email: 'co@example.com' },
+        '123456',
+      );
+
+      const { data } = tx.user.create.mock.calls[0][0] as unknown as {
+        data: { phoneVerifiedAt?: Date };
+      };
+      expect(data.phoneVerifiedAt).toBeUndefined();
+    });
+
     it('a wrong code creates nothing and counts the attempt', async () => {
       withLicenseLookups();
       await service.registerCompany(dto);
@@ -640,6 +667,27 @@ describe('UsersRegistrationService', () => {
       );
       expect(identitiesService.createProviderPersonaInTx).toHaveBeenCalled();
       expect(result.profile).toEqual({ id: 'cd-1' });
+    });
+
+    // QA: a company's phone read «غير موثق» right after signing up with it
+    it('marks the phone verified: the SMS code just proved it', async () => {
+      withLicenseLookups();
+      await service.registerCompany(byPhone);
+      const tx = buildTx();
+      prisma.$transaction.mockImplementationOnce((cb: (t: Tx) => unknown) =>
+        cb(tx),
+      );
+
+      await service.completeProviderRegistration(
+        'COMPANY',
+        { phone: '55123456' },
+        '123456',
+      );
+
+      const { data } = tx.user.create.mock.calls[0][0] as unknown as {
+        data: { phoneVerifiedAt?: Date };
+      };
+      expect(data.phoneVerifiedAt).toBeInstanceOf(Date);
     });
 
     it('a wrong SMS code creates nothing, counts the attempt, and the signup still waits', async () => {
