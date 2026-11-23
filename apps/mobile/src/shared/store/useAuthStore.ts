@@ -32,6 +32,8 @@ export interface CompanyData {
   id?: string;
   name: string;
   logoUrl: string | null;
+  // Profile cover (3:1); null: the navy band
+  coverUrl?: string | null;
   services?: string | null;
   hqLocation?: string | null;
   serviceAreas?: string | null;
@@ -55,6 +57,8 @@ export interface OfficeData {
   id?: string;
   name: string;
   logoUrl: string | null;
+  // Profile cover (3:1); null: the navy band
+  coverUrl?: string | null;
   services?: string | null;
   hqLocation?: string | null;
   about?: string | null;

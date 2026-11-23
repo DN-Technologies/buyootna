@@ -107,6 +107,7 @@ export default function OfficeMoreScreen() {
             <OfficeProfileCard
               displayName={finalDisplayName}
               avatarUrl={avatarUrl}
+              coverUrl={activeIdentity?.officeData?.coverUrl}
               accountTypeLabel={activeTypeLabel}
               isVerified={isVerified}
               licenseNumber={officeLicenseNumber}

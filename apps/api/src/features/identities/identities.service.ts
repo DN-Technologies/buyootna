@@ -49,11 +49,25 @@ export interface ProviderPersonaData {
   specialty?: string;
 }
 
-const UPLOAD_FOLDERS: Record<ProviderType, { logo: string; license: string }> =
-  {
-    COMPANY: { logo: 'company-logos', license: 'company-licenses' },
-    OFFICE: { logo: 'office-logos', license: 'office-licenses' },
-  };
+const UPLOAD_FOLDERS: Record<
+  ProviderType,
+  { logo: string; license: string; cover: string }
+> = {
+  COMPANY: {
+    logo: 'company-logos',
+    license: 'company-licenses',
+    cover: 'company-covers',
+  },
+  OFFICE: {
+    logo: 'office-logos',
+    license: 'office-licenses',
+    cover: 'office-covers',
+  },
+};
+
+// A profile cover: a photo, at most 5 MB (the app sends ~1500×500 JPEG)
+const COVER_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const COVER_MAX_BYTES = 5 * 1024 * 1024;
 
 const IDENTITY_INCLUDE = {
   individualData: {
@@ -76,6 +90,7 @@ const IDENTITY_INCLUDE = {
       licenseNumber: true,
       licenseExpiry: true,
       logoUrl: true,
+      coverUrl: true,
       licenseFileUrl: true,
       latitude: true,
       longitude: true,
@@ -95,6 +110,7 @@ const IDENTITY_INCLUDE = {
       licenseNumber: true,
       licenseExpiry: true,
       logoUrl: true,
+      coverUrl: true,
       licenseFileUrl: true,
       isVerified: true,
       status: true,
@@ -419,8 +435,26 @@ export class IdentitiesService {
       | UpdateOfficeIdentityDto,
     logoFile?: Express.Multer.File,
     licenseFile?: Express.Multer.File,
+    coverFile?: Express.Multer.File,
   ) {
     const identity = await this.findOne(userId, identityId);
+
+    // «صورة الغلاف»: a new cover, or «إزالة الغلاف» (multipart sends text)
+    const rawRemove = (dto as { removeCover?: string | boolean }).removeCover;
+    const removeCover = rawRemove === true || rawRemove === 'true';
+    if (coverFile) {
+      if (identity.type === IdentityType.INDIVIDUAL) {
+        throw new BadRequestException('صورة الغلاف للشركات والمكاتب فقط');
+      }
+      if (!COVER_TYPES.includes(coverFile.mimetype)) {
+        throw new BadRequestException(
+          'صورة الغلاف يجب أن تكون JPG أو PNG أو WebP',
+        );
+      }
+      if (coverFile.size > COVER_MAX_BYTES) {
+        throw new BadRequestException('حجم صورة الغلاف أكبر من 5 ميجا');
+      }
+    }
 
     // The body is a union of three DTOs, which the global ValidationPipe
     // can't check, so the bio's length is checked here
@@ -475,6 +509,30 @@ export class IdentitiesService {
       ? ({ ...dto, ...pickDefined(uploaded) } as typeof dto)
       : dto;
 
+    // The cover in its folder; the old one is deleted once saved
+    const isProvider = identity.type !== IdentityType.INDIVIDUAL;
+    const previousCover =
+      isProvider && (coverFile || removeCover)
+        ? ((identity.type === IdentityType.COMPANY
+            ? await this.prisma.companyIdentityData.findUnique({
+                where: { identityId },
+                select: { coverUrl: true },
+              })
+            : await this.prisma.officeIdentityData.findUnique({
+                where: { identityId },
+                select: { coverUrl: true },
+              })
+          )?.coverUrl ?? null)
+        : null;
+    const newCover =
+      isProvider && coverFile
+        ? await this.storageService.uploadFile(
+            coverFile,
+            UPLOAD_FOLDERS[identity.type as ProviderType].cover,
+          )
+        : undefined;
+    const coverUrl = newCover ?? (removeCover ? null : undefined);
+
     try {
       if (identity.type === IdentityType.INDIVIDUAL) {
         const individualDto = payload as UpdateIndividualIdentityDto;
@@ -516,6 +574,7 @@ export class IdentitiesService {
             serviceAreas: companyDto.serviceAreas,
             about: companyDto.about,
             logoUrl: companyDto.logoUrl,
+            coverUrl,
             // Multipart bodies carry the map point as text
             latitude: toCoordinate(companyDto.latitude),
             longitude: toCoordinate(companyDto.longitude),
@@ -533,6 +592,7 @@ export class IdentitiesService {
             hqLocation: officeDto.hqLocation,
             about: officeDto.about,
             logoUrl: officeDto.logoUrl,
+            coverUrl,
             workingHours,
           },
         });
@@ -541,7 +601,13 @@ export class IdentitiesService {
       if (uploaded.logoUrl || uploaded.licenseFileUrl) {
         await this.deleteUploads(uploaded);
       }
+      if (newCover) await this.storageService.deleteFile(newCover);
       throw error;
+    }
+
+    // The replaced or removed cover leaves storage
+    if (previousCover && coverUrl !== undefined && previousCover !== coverUrl) {
+      await this.storageService.deleteFile(previousCover);
     }
 
     return this.findOne(userId, identityId);

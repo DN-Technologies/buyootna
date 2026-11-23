@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
+import ProfileCover from '@/shared/components/profile/ProfileCover';
 import {
   formatPresence,
   formatResponseTime,
@@ -46,14 +47,8 @@ export default function OfficeHeaderCard({
   return (
     <View className="mb-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      <View className="relative h-20 bg-[#15304D]">
-        {office.coverUrl ? (
-          <ExpoImage
-            source={{ uri: office.coverUrl }}
-            className="h-full w-full opacity-60"
-            contentFit="cover"
-          />
-        ) : null}
+      {/* Its cover (3:1) or the navy band (owner) */}
+      <ProfileCover testID="profile-cover" uri={office.coverUrl} bandHeight={80}>
 
         {/* Office Logo Badge */}
         <TouchableOpacity
@@ -76,7 +71,7 @@ export default function OfficeHeaderCard({
             <Feather name="home" size={24} color="#FFFFFF" />
           )}
         </TouchableOpacity>
-      </View>
+      </ProfileCover>
 
       {/* ── 2. Office Identity Info ── */}
       <View className="px-5 pb-4 pt-10">

@@ -9,6 +9,37 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-profile-cover",
+      title: {
+        en: "Companies and offices can set a cover photo instead of the navy band",
+        ar: "الشركات والمكاتب يمكنها وضع صورة غلاف بدل الشريط الكحلي",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the navy band at the top of a company's (and an office's) profile becomes a cover photo. In تعديل الملف الشخصي, «صورة الغلاف» at the top shows it at its real 3:1 shape; tapping it offers معرض الصور, الكاميرا and «إزالة الغلاف». The photo is cropped to 3:1 (iPhone: the middle band, from the fast photo picker; Android: framed by the person) and saved as a 1500 × 500 JPEG with the rest of the form. It shows on المزيد and on the public profile behind the logo, full width; without a cover both keep the navy band as before. Replacing or removing it deletes the old file.",
+        ar: "المالك: الشريط الكحلي أعلى ملف الشركة (والمكتب) يصبح صورة غلاف. في تعديل الملف الشخصي تظهر «صورة الغلاف» أعلى الصفحة بشكلها الحقيقي 3:1، والضغط عليها يعرض معرض الصور والكاميرا و«إزالة الغلاف». تُقص الصورة إلى 3:1 (الآيفون: المنتصف من منتقي الصور السريع؛ أندرويد: يحدد الشخص الإطار) وتُحفظ JPEG بمقاس 1500 × 500 مع باقي الحقول. تظهر في المزيد وفي الملف العام خلف الشعار بعرض كامل، ودون غلاف يبقى الشريط الكحلي كما كان. وعند الاستبدال أو الإزالة يُحذف الملف القديم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Edit profile: «صورة الغلاف» → معرض الصور / الكاميرا → preview at 3:1 → حفظ.",
+          "المزيد and the public profile show the cover behind the logo.",
+          "«إزالة الغلاف» brings back the navy band; a profile without a cover looks as before.",
+          "Same for offices.",
+        ],
+        ar: [
+          "تعديل الملف: «صورة الغلاف» ← معرض الصور / الكاميرا ← معاينة 3:1 ← حفظ.",
+          "المزيد والملف العام يعرضان الغلاف خلف الشعار.",
+          "«إزالة الغلاف» يعيد الشريط الكحلي، والملف دون غلاف كما كان.",
+          "الأمر نفسه للمكاتب.",
+        ],
+      },
+      testScenarios: {
+        en: ["As a company and as an office: add, replace and remove a cover; check المزيد and the public profile.", "Automated: ProfileCover.spec, pickImage.spec (coverCropRect), identities.service.spec (cover)."],
+        ar: ["كشركة وكمكتب: أضف غلافاً واستبدله وأزله؛ تحقق من المزيد والملف العام.", "آلياً: ProfileCover.spec وpickImage.spec وidentities.service.spec."],
+      },
+      updatedIn: "feat/profile-cover",
+    },
+    {
       id: "mobile-license-upload-source",
       title: {
         en: "«صورة الرخصة»: choose the photo library, the camera or Files",

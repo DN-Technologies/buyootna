@@ -185,6 +185,7 @@ export class IdentitiesController {
     FileFieldsInterceptor([
       { name: 'logo', maxCount: 1 },
       { name: 'license', maxCount: 1 },
+      { name: 'cover', maxCount: 1 },
     ]),
   )
   @ApiOperation({
@@ -204,6 +205,8 @@ export class IdentitiesController {
           properties: {
             logo: { type: 'string', format: 'binary' },
             license: { type: 'string', format: 'binary' },
+            cover: { type: 'string', format: 'binary' },
+            removeCover: { type: 'boolean' },
           },
         },
       ],
@@ -223,6 +226,7 @@ export class IdentitiesController {
     files?: {
       logo?: Express.Multer.File[];
       license?: Express.Multer.File[];
+      cover?: Express.Multer.File[];
     },
   ) {
     return this.identitiesService.update(
@@ -231,6 +235,7 @@ export class IdentitiesController {
       dto,
       files?.logo?.[0],
       files?.license?.[0],
+      files?.cover?.[0],
     );
   }
 

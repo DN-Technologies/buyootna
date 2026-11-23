@@ -55,6 +55,10 @@ export class UpdateCompanyIdentityDto {
   @IsString()
   logoUrl?: string;
 
+  // «إزالة الغلاف» (multipart sends "true")
+  @IsOptional()
+  removeCover?: string | boolean;
+
   @IsOptional()
   @IsString()
   licenseFileUrl?: string;
@@ -113,6 +117,10 @@ export class UpdateOfficeIdentityDto {
   @IsOptional()
   @IsString()
   logoUrl?: string;
+
+  // «إزالة الغلاف» (multipart sends "true")
+  @IsOptional()
+  removeCover?: string | boolean;
 
   @IsOptional()
   @IsString()
