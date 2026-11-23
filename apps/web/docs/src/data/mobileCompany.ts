@@ -22,12 +22,14 @@ export const mobileCompany: DocSection = {
       acceptanceCriteria: {
         en: [
           "Edit profile: «صورة الغلاف» → معرض الصور / الكاميرا → preview at 3:1 → حفظ.",
+          "Without a cover yet, «صورة الغلاف» still shows a 3:1 navy box with «أضف صورة غلاف» to tap (it was invisible).",
           "المزيد and the public profile show the cover behind the logo.",
           "«إزالة الغلاف» brings back the navy band; a profile without a cover looks as before.",
           "Same for offices.",
         ],
         ar: [
           "تعديل الملف: «صورة الغلاف» ← معرض الصور / الكاميرا ← معاينة 3:1 ← حفظ.",
+          "دون غلاف بعد، تظهر «صورة الغلاف» كمربع كحلي 3:1 فيه «أضف صورة غلاف» للضغط (كانت غير ظاهرة).",
           "المزيد والملف العام يعرضان الغلاف خلف الشعار.",
           "«إزالة الغلاف» يعيد الشريط الكحلي، والملف دون غلاف كما كان.",
           "الأمر نفسه للمكاتب.",
@@ -37,7 +39,7 @@ export const mobileCompany: DocSection = {
         en: ["As a company and as an office: add, replace and remove a cover; check المزيد and the public profile.", "Automated: ProfileCover.spec, pickImage.spec (coverCropRect), identities.service.spec (cover)."],
         ar: ["كشركة وكمكتب: أضف غلافاً واستبدله وأزله؛ تحقق من المزيد والملف العام.", "آلياً: ProfileCover.spec وpickImage.spec وidentities.service.spec."],
       },
-      updatedIn: "feat/profile-cover",
+      updatedIn: "fix/cover-picker-visible",
     },
     {
       id: "mobile-license-upload-source",

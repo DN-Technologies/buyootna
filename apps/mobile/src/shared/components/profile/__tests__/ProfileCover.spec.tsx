@@ -91,9 +91,11 @@ describe('useCoverEdit / CoverPicker', () => {
     expect(form.append).not.toHaveBeenCalled();
   });
 
-  it('the picker area opens the choices', async () => {
+  // QA: without a cover the picker collapsed to 0 height and couldn't be tapped
+  it('the picker area is 3:1 even without a cover, and opens the choices', async () => {
     const onPress = jest.fn();
     const { getByTestId, getByText } = await render(<CoverPicker uri={null} onPress={onPress} />);
+    expect(getByTestId('cover-preview')).toHaveStyle({ aspectRatio: 3 });
     expect(getByText('أضف صورة غلاف')).toBeTruthy();
     await fireEvent.press(getByTestId('cover-picker'));
     expect(onPress).toHaveBeenCalled();
