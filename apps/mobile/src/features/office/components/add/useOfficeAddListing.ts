@@ -79,6 +79,14 @@ export function useOfficeAddListing() {
     if (option) choosePackageForNewAd(option);
   };
 
+  // Only مميز left: start on it, not on an empty عادي
+  useEffect(() => {
+    if (!isWalletLoading && normalQuota === 0 && featuredQuota > 0 && selectedPlan === 'normal') {
+      setSelectedPlan('featured');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isWalletLoading, normalQuota, featuredQuota, selectedPlan]);
+
   const isFormValid =
     isListingFormValid(store) &&
     // Publishing takes an ad credit; unknown (still loading) doesn't block
