@@ -1,3 +1,4 @@
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useLocalSearchParams } from 'expo-router';
 
 import StoryViewer from '@/features/stories/components/StoryViewer';
@@ -18,13 +19,17 @@ export default function StoryViewerRoute() {
     storyId?: string;
     highlightId?: string;
   }>();
+  // Its own sheet host: the viewer is a full-screen native screen, and the
+  // app's sheets (report, highlights, delete) would open behind it (QA)
   return (
-    <StoryViewer
+    <BottomSheetModalProvider>
+      <StoryViewer
       authorId={authorId ?? ''}
       source={SOURCES.includes(source as Source) ? (source as Source) : 'feed'}
       feedType={type === 'COMPANY' || type === 'OFFICE' ? type : undefined}
       storyId={storyId}
       highlightId={highlightId}
-    />
+      />
+    </BottomSheetModalProvider>
   );
 }
