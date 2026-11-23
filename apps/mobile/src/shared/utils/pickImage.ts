@@ -112,3 +112,69 @@ export function pickSquareImage(name = 'logo.jpg'): Promise<PickedImage | null> 
 export function takeSquarePhoto(name = 'logo.jpg'): Promise<PickedImage | null> {
   return fromCamera(name);
 }
+
+/** The centred 3:1 band of a photo, for a cover (null: already 3:1). */
+export function coverCropRect(width: number, height: number, ratio = 3) {
+  if (!width || !height) return null;
+  const targetH = Math.round(width / ratio);
+  if (Math.abs(targetH - height) <= 1) return null;
+  if (targetH <= height) {
+    // Taller than 3:1: keep the full width, the middle band
+    return { originX: 0, originY: Math.round((height - targetH) / 2), width, height: targetH };
+  }
+  // Wider than 3:1: keep the full height, the middle part
+  const targetW = Math.round(height * ratio);
+  return { originX: Math.round((width - targetW) / 2), originY: 0, width: targetW, height };
+}
+
+// 1500 × 500 is sharp on any phone, ~120–250 KB as JPEG
+const COVER_WIDTH = 1500;
+
+async function toCover(
+  asset: ImagePicker.ImagePickerAsset,
+  name: string,
+): Promise<PickedImage> {
+  const rect = coverCropRect(asset.width, asset.height);
+  const width = rect?.width ?? asset.width;
+  const context = ImageManipulator.manipulate(asset.uri);
+  if (rect) context.crop(rect);
+  if (width > COVER_WIDTH) context.resize({ width: COVER_WIDTH });
+  const image = await context.renderAsync();
+  const saved = await image.saveAsync({ compress: 0.8, format: SaveFormat.JPEG });
+  const base = (asset.fileName || name).replace(/\.\w+$/, '');
+  return { uri: saved.uri, name: `${base}.jpg`, mimeType: 'image/jpeg' };
+}
+
+const coverFrom = async (
+  result: ImagePicker.ImagePickerResult,
+  name: string,
+): Promise<PickedImage | null> => {
+  if (result.canceled || !result.assets[0]) return null;
+  try {
+    return await toCover(result.assets[0], name);
+  } catch {
+    return toPicked(result, name);
+  }
+};
+
+// Android lets the person frame the 3:1 band itself; iOS's editor is only
+// square, and it slows the picker down (#757), so iOS crops the middle
+const COVER_PICK: ImagePicker.ImagePickerOptions =
+  Platform.OS === 'ios'
+    ? { mediaTypes: ['images'], quality: 0.9 }
+    : { mediaTypes: ['images'], quality: 0.9, allowsEditing: true, aspect: [3, 1] };
+
+/** «صورة الغلاف» from the photo library, as a 3:1 JPEG. Null when cancelled. */
+export async function pickCoverImage(name = 'cover.jpg'): Promise<PickedImage | null> {
+  return coverFrom(await ImagePicker.launchImageLibraryAsync(COVER_PICK), name);
+}
+
+/** «صورة الغلاف» from the camera, as a 3:1 JPEG. */
+export async function takeCoverPhoto(name = 'cover.jpg'): Promise<PickedImage | null> {
+  const { status } = await ImagePicker.requestCameraPermissionsAsync();
+  if (status !== 'granted') {
+    showPermissionDenied('camera');
+    return null;
+  }
+  return coverFrom(await ImagePicker.launchCameraAsync(COVER_PICK), name);
+}

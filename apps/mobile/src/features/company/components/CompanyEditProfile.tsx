@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChangePasswordOtpSheet } from '@/shared/components/auth/ChangePasswordOtpSheet';
+import CoverPicker from '@/shared/components/profile/CoverPicker';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { pickSquareImage } from '@/shared/utils/pickImage';
@@ -50,7 +51,8 @@ export default function CompanyEditProfile() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
         >
-          {/* 2. Logo Upload */}
+          {/* 2. Cover, then the logo */}
+          <CoverPicker uri={profile.cover.shownUri} onPress={profile.cover.open} />
           <CompanyLogoUpload
             avatarUri={profile.logoFile?.uri || avatarUrl}
             onPickLogo={pickLogo}

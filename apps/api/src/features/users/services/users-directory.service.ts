@@ -303,6 +303,8 @@ export class UsersDirectoryService {
       userId: identity.userId,
       name: companyData.name,
       logoUrl: companyData.logoUrl,
+      // Its cover (3:1) behind the logo; null keeps the navy band
+      coverUrl: companyData.coverUrl ?? null,
       isVerified: companyData.isVerified,
       // «التخصص»: طلب عرض سعر shows it as the request's field (مجال التخصص)
       specialty: companyData.specialty ?? null,
@@ -390,6 +392,7 @@ export class UsersDirectoryService {
       userId: identity.userId,
       name: officeData.name,
       logoUrl: officeData.logoUrl,
+      coverUrl: officeData.coverUrl ?? null,
       isVerified: officeData.isVerified,
       isActiveNow: stats.presence.isOnline,
       lastSeenAt: stats.presence.lastSeenAt,

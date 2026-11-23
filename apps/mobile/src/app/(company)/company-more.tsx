@@ -104,6 +104,7 @@ export default function CompanyMoreScreen() {
             <CompanyProfileCard
               displayName={finalDisplayName}
               avatarUrl={avatarUrl}
+              coverUrl={activeIdentity?.companyData?.coverUrl}
               accountTypeLabel={activeTypeLabel}
               isVerified={isVerified}
               description={companyBio}

@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
+import ProfileCover from '@/shared/components/profile/ProfileCover';
 import {
   formatPresence,
   formatResponseTime,
@@ -19,7 +20,7 @@ export interface CompanyHeaderData {
   userId?: string;
   name: string;
   logoUrl?: string;
-  coverUrl?: string;
+  coverUrl?: string | null;
   isVerified?: boolean;
   // False while the company has no active subscription; older APIs omit it
   acceptsRequests?: boolean;
@@ -77,14 +78,8 @@ export default function CompanyHeaderCard({
   return (
     <View className="mb-4 rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      <View className="relative h-20 bg-[#15304D]">
-        {company.coverUrl ? (
-          <ExpoImage
-            source={{ uri: company.coverUrl }}
-            className="h-full w-full opacity-60"
-            contentFit="cover"
-          />
-        ) : null}
+      {/* Its cover (3:1) or the navy band (owner) */}
+      <ProfileCover testID="profile-cover" uri={company.coverUrl} bandHeight={80}>
 
         {/* Company Logo Badge */}
         <TouchableOpacity
@@ -107,7 +102,7 @@ export default function CompanyHeaderCard({
             <Feather name="briefcase" size={24} color="#FFFFFF" />
           )}
         </TouchableOpacity>
-      </View>
+      </ProfileCover>
 
       {/* ── 2. Company Identity Info ── */}
       <View className="px-5 pt-10 pb-4">

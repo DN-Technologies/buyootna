@@ -10,6 +10,7 @@ import {
 } from '@/features/company/components/edit-profile';
 import apiClient from '@/shared/api/api';
 import { settingsService } from '@/shared/api/settings.service';
+import CoverPicker, { useCoverEdit } from '@/shared/components/profile/CoverPicker';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -71,6 +72,8 @@ export default function OfficeEditProfile() {
 
   // File states
   const [logoFile, setLogoFile] = useState<PickedImage | null>(null);
+  // «صورة الغلاف» (owner: a photo instead of the navy band)
+  const cover = useCoverEdit(officeData?.coverUrl);
 
   // Modals & submission state
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -84,7 +87,8 @@ export default function OfficeEditProfile() {
       hqLocation !== initialValues.hqLocation ||
       about !== initialValues.about ||
       workingHours !== initialValues.workingHours ||
-      logoFile !== null
+      logoFile !== null ||
+      cover.dirty
     );
   }, [
     name,
@@ -94,6 +98,7 @@ export default function OfficeEditProfile() {
     about,
     workingHours,
     logoFile,
+    cover.dirty,
     initialValues,
   ]);
 
@@ -158,6 +163,7 @@ export default function OfficeEditProfile() {
           type: logoFile.mimeType || 'image/jpeg',
         } as any);
       }
+      cover.appendTo(formData);
 
       await apiClient.patch(
         `/identities/${activeIdentity?.id || ''}`,
@@ -194,7 +200,8 @@ export default function OfficeEditProfile() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
         >
-          {/* 2. Logo Upload */}
+          {/* 2. Cover, then the logo */}
+          <CoverPicker uri={cover.shownUri} onPress={cover.open} />
           <OfficeLogoUpload
             avatarUri={logoFile?.uri || avatarUrl}
             onPickLogo={pickLogo}

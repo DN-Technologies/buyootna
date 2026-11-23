@@ -7,11 +7,14 @@ import {
   LocationPinIcon,
   VerifyBadgeIcon,
 } from '@/assets/icons/more';
+import ProfileCover from '@/shared/components/profile/ProfileCover';
 import Avatar from '@/shared/components/ui/Avatar';
 
 export interface CompanyProfileCardProps {
   displayName: string;
   avatarUrl?: string | null;
+  // Its cover (3:1); none keeps the navy stripe
+  coverUrl?: string | null;
   accountTypeLabel?: string;
   isVerified?: boolean;
   description?: string | null;
@@ -25,6 +28,7 @@ export interface CompanyProfileCardProps {
 export default function CompanyProfileCard({
   displayName,
   avatarUrl,
+  coverUrl,
   accountTypeLabel = 'شركة',
   isVerified = true,
   description,
@@ -35,8 +39,8 @@ export default function CompanyProfileCard({
 }: CompanyProfileCardProps) {
   return (
     <View className="mx-4 mb-6 mt-4 overflow-hidden rounded-[8px] border border-gray-100 bg-white shadow-sm shadow-gray-200/50">
-      {/* 1. Top Navy Blue Stripe (40px) */}
-      <View className="h-[40px] w-full bg-[#15304D]" />
+      {/* 1. Its cover (3:1), or the navy stripe (40px) */}
+      <ProfileCover testID="profile-card-cover" uri={coverUrl} bandHeight={40} />
 
       {/* 2. Overlapping Logo (Top Right in RTL) */}
       <View className="-mt-7 px-3.5 flex-row justify-start">

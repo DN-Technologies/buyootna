@@ -124,6 +124,8 @@ model CompanyIdentityData {
   licenseNumber   String?        @unique
   licenseExpiry   String?
   logoUrl         String?
+  // Profile cover (3:1), shown behind the logo; null: the navy band
+  coverUrl        String?
   licenseFileUrl  String?
   latitude        Float?
   longitude       Float?
@@ -158,6 +160,8 @@ model OfficeIdentityData {
   licenseNumber   String?        @unique
   licenseExpiry   String?
   logoUrl         String?
+  // Profile cover (3:1), shown behind the logo; null: the navy band
+  coverUrl        String?
   licenseFileUrl  String?
   isVerified      Boolean        @default(false)
   status          ApprovalStatus @default(PENDING)

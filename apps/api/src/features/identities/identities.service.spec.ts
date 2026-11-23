@@ -45,7 +45,11 @@ describe('IdentitiesService', () => {
       update: jest.fn(),
     },
     companyService: { count: jest.fn() },
-    officeIdentityData: { findFirst: jest.fn(), update: jest.fn() },
+    officeIdentityData: {
+      findFirst: jest.fn(),
+      findUnique: jest.fn(),
+      update: jest.fn(),
+    },
     individualIdentityData: { update: jest.fn() },
     reviewRequest: { create: jest.fn() },
     companyVerificationRequest: { create: jest.fn() },
@@ -402,6 +406,124 @@ describe('IdentitiesService', () => {
         expect(data).not.toHaveProperty(key);
       }
       expect(mockStorage.deleteFile).not.toHaveBeenCalled();
+    });
+
+    // Owner: a cover image instead of the navy band («صورة الغلاف»)
+    describe('cover', () => {
+      const cover = {
+        originalname: 'c.jpg',
+        mimetype: 'image/jpeg',
+        size: 200_000,
+      } as Express.Multer.File;
+      const OLD = 'https://bucket/company-covers/old.jpg';
+      const companyData = () =>
+        (
+          mockPrismaService.companyIdentityData.update.mock.calls[0] as [
+            { data: Record<string, unknown> },
+          ]
+        )[0].data;
+
+      beforeEach(() => {
+        mockPrismaService.identity.findFirst.mockResolvedValue(companyIdentity);
+        mockPrismaService.companyIdentityData.update.mockResolvedValue({});
+        mockPrismaService.companyIdentityData.findUnique.mockResolvedValue({
+          coverUrl: OLD,
+          specialty: null,
+          name: 'شركة',
+          isVerified: false,
+        });
+      });
+
+      it('uploads a new cover to its folder, saves it and deletes the old one', async () => {
+        await service.update(
+          'user-1',
+          'identity-c',
+          {},
+          undefined,
+          undefined,
+          cover,
+        );
+        expect(mockStorage.uploadFile).toHaveBeenCalledWith(
+          cover,
+          'company-covers',
+        );
+        expect(companyData().coverUrl).toBe(
+          'https://bucket/company-covers/f.png',
+        );
+        expect(mockStorage.deleteFile).toHaveBeenCalledWith(OLD);
+      });
+
+      it('«إزالة الغلاف» clears it and deletes the file', async () => {
+        await service.update('user-1', 'identity-c', {
+          removeCover: 'true',
+        });
+        expect(mockStorage.uploadFile).not.toHaveBeenCalled();
+        expect(companyData().coverUrl).toBeNull();
+        expect(mockStorage.deleteFile).toHaveBeenCalledWith(OLD);
+      });
+
+      it('an edit without a cover leaves it alone', async () => {
+        await service.update('user-1', 'identity-c', { about: 'نبذة' });
+        expect(companyData().coverUrl).toBeUndefined();
+        expect(mockStorage.deleteFile).not.toHaveBeenCalled();
+      });
+
+      it('refuses a non-image or a file over 5 MB before uploading', async () => {
+        await expect(
+          service.update('user-1', 'identity-c', {}, undefined, undefined, {
+            ...cover,
+            mimetype: 'application/pdf',
+          }),
+        ).rejects.toThrow(BadRequestException);
+        await expect(
+          service.update('user-1', 'identity-c', {}, undefined, undefined, {
+            ...cover,
+            size: 6 * 1024 * 1024,
+          }),
+        ).rejects.toThrow(BadRequestException);
+        expect(mockStorage.uploadFile).not.toHaveBeenCalled();
+      });
+
+      it('a failed save removes the new cover and keeps the old one', async () => {
+        mockPrismaService.companyIdentityData.update.mockRejectedValueOnce(
+          new Error('db'),
+        );
+        await expect(
+          service.update(
+            'user-1',
+            'identity-c',
+            {},
+            undefined,
+            undefined,
+            cover,
+          ),
+        ).rejects.toThrow('db');
+        expect(mockStorage.deleteFile).toHaveBeenCalledWith(
+          'https://bucket/company-covers/f.png',
+        );
+        expect(mockStorage.deleteFile).not.toHaveBeenCalledWith(OLD);
+      });
+
+      it("an office's cover goes to its own folder", async () => {
+        mockPrismaService.identity.findFirst.mockResolvedValue(officeIdentity);
+        mockPrismaService.officeIdentityData.findUnique.mockResolvedValue({
+          coverUrl: null,
+        });
+        mockPrismaService.officeIdentityData.update.mockResolvedValue({});
+        await service.update(
+          'user-1',
+          'identity-o',
+          {},
+          undefined,
+          undefined,
+          cover,
+        );
+        expect(mockStorage.uploadFile).toHaveBeenCalledWith(
+          cover,
+          'office-covers',
+        );
+        expect(mockStorage.deleteFile).not.toHaveBeenCalled();
+      });
     });
 
     // Owner: a verified company keeps its name and «التخصص»
