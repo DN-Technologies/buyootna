@@ -9,6 +9,35 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-provider-signup-phone-verified",
+      title: {
+        en: "A company or office that signs up with its phone (code by SMS) has that phone verified",
+        ar: "الشركة أو المكتب المسجّل برقم الهاتف (رمز SMS) يكون رقمه موثقاً",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (High): a company that signed up with its phone and entered the SMS code saw «الرقم غير موثق — تحقق من الرقم» in edit profile. The individual sign-up marks the phone verified after its SMS code; the company/office sign-up created the account without it. It now records the phone as verified when the sign-up code came by SMS to it. A sign-up by email still verifies only the email, so a phone given alongside stays unverified until checked. Accounts created before this fix keep their state; they can verify once with «تحقق من الرقم».",
+        ar: "QA (عالي): الشركة التي سجّلت برقم هاتفها وأدخلت رمز SMS كانت ترى «الرقم غير موثق — تحقق من الرقم» في تعديل الملف الشخصي. تسجيل الأفراد يوثّق الرقم بعد رمز SMS، أما تسجيل الشركة/المكتب فكان ينشئ الحساب دون ذلك. صار يسجّل الرقم موثقاً عندما يصل رمز التسجيل إليه بالـSMS. والتسجيل بالبريد يوثّق البريد فقط، فالرقم المرفق يبقى غير موثق حتى يُتحقق منه. الحسابات المنشأة قبل الإصلاح تبقى كما هي، ويمكنها التوثيق مرة واحدة من «تحقق من الرقم».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Sign up a company or office with a phone and its SMS code: edit profile shows no «غير موثق».",
+          "Sign up with an email: the email is verified; a phone given with it still offers «تحقق من الرقم».",
+          "«طريقة تسجيل الدخول» allows «رقم الهاتف» right after a phone sign-up.",
+        ],
+        ar: [
+          "سجّل شركة أو مكتباً برقم هاتف ورمز SMS: تعديل الملف الشخصي لا يعرض «غير موثق».",
+          "سجّل ببريد إلكتروني: البريد موثق، والرقم المرفق ما زال يعرض «تحقق من الرقم».",
+          "«طريقة تسجيل الدخول» تسمح بـ«رقم الهاتف» فور التسجيل بالهاتف.",
+        ],
+      },
+      testScenarios: {
+        en: ["Sign up a company with a phone; open تعديل الملف الشخصي.", "Automated: users-registration.service.spec."],
+        ar: ["سجّل شركة برقم هاتف؛ افتح تعديل الملف الشخصي.", "آلياً: users-registration.service.spec."],
+      },
+      updatedIn: "fix/company-phone-verified",
+    },
+    {
       id: "mobile-public-request-claim-closed",
       title: {
         en: "An accepted public request is the accepting company's alone — gone from others' lists, with no invoice or finish for them",
