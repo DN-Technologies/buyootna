@@ -9,6 +9,43 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-public-request-claim-closed",
+      title: {
+        en: "An accepted public request is the accepting company's alone — gone from others' lists, with no invoice or finish for them",
+        ar: "الطلب العام المقبول للشركة التي قبلته وحدها — يختفي من قوائم غيرها دون إصدار فاتورة أو إنهاء",
+      },
+      priority: "P0",
+      story: {
+        en: "QA (Critical): under «عرض الكل» › مقبولة, a company saw public requests another company had accepted, with «اصدار فاتورة» and «انهاء الطلب». A public request is a claim: the accepting company is recorded on it, and the list and the details already hid it from others — except when an accepted request had no company recorded (older data), which the rule treated as open to all. Now an accepted public request appears only to the company recorded on it, and one with no company recorded appears to no company. A migration fills in the company where it is known: the offer the client accepted, or the company a direct request was sent to. The app also offers «اصدار فاتورة» and «انهاء الطلب» only to the accepting company. The server already refused invoices and finishing from any other company.",
+        ar: "QA (حرج): في «عرض الكل» › مقبولة كانت الشركة ترى طلبات عامة قبلتها شركة أخرى، مع «اصدار فاتورة» و«انهاء الطلب». الطلب العام حجز: تُسجَّل عليه الشركة التي قبلته، والقائمة والتفاصيل كانتا تخفيانه عن غيرها — إلا إذا كان مقبولاً دون شركة مسجلة (بيانات قديمة)، فكانت القاعدة تعتبره مفتوحاً للجميع. الآن لا يظهر الطلب العام المقبول إلا للشركة المسجلة عليه، والمقبول دون شركة لا يظهر لأي شركة. ويملأ ترحيل الشركة حيث تُعرف: العرض الذي قبله العميل، أو الشركة التي أُرسل إليها الطلب المباشر. ولا يعرض التطبيق «اصدار فاتورة» و«انهاء الطلب» إلا للشركة التي قبلت. والخادم كان يرفض الفاتورة والإنهاء من أي شركة أخرى.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Company B never sees a public request Company A accepted, in any tab (الكل، مقبولة…).",
+          "Opening it by link gives «الطلب غير موجود».",
+          "Company B can't issue an invoice for it or finish it (app hides the buttons; the server refuses).",
+          "Company A still sees it under مقبولة with both actions.",
+        ],
+        ar: [
+          "الشركة ب لا ترى أبداً طلباً عاماً قبلته الشركة أ، في أي تبويب (الكل، مقبولة…).",
+          "فتحه برابط يعطي «الطلب غير موجود».",
+          "لا تستطيع الشركة ب إصدار فاتورة له أو إنهاءه (التطبيق يخفي الزرين والخادم يرفض).",
+          "الشركة أ ما زالت تراه في مقبولة بالإجراءين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Company A accepts a public request; as Company B check الطلبات العامة › عرض الكل › الكل and مقبولة.",
+          "Automated: company-requests.service.lists/company-actions specs, company-request-details.spec.",
+        ],
+        ar: [
+          "الشركة أ تقبل طلباً عاماً؛ كالشركة ب تحقق من الطلبات العامة › عرض الكل › الكل ومقبولة.",
+          "آلياً: company-requests.service.lists/company-actions وcompany-request-details.spec.",
+        ],
+      },
+      updatedIn: "fix/public-request-claim",
+    },
+    {
       id: "mobile-invoice-items-aligned",
       title: {
         en: "إصدار فاتورة › بنود الفاتورة: the columns line up under their headings",
