@@ -85,9 +85,9 @@ export default function CoverPicker({
         className="overflow-hidden rounded-[12px]"
       >
         {/* Always shown at 3:1 here, so the person sees how it will look */}
-        <ProfileCover uri={uri} bandHeight={0} testID="cover-preview">
+        <ProfileCover uri={uri} bandHeight={0} alwaysRatio testID="cover-preview">
           {!uri ? (
-            <View className="aspect-[3] w-full items-center justify-center">
+            <View className="absolute inset-0 items-center justify-center">
               <Text className="font-cairo-medium text-[13px] text-white/80">
                 أضف صورة غلاف
               </Text>
