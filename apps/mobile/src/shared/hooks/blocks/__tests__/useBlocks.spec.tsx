@@ -100,6 +100,27 @@ describe('useBlocks', () => {
     );
   });
 
+  // The story viewer confirms on its own: the app's alert opens behind it
+  it('block() blocks without asking, and returns why when refused', async () => {
+    const { showAlert } = jest.requireMock('@/shared/utils/alert');
+    const { result } = await renderHook(() => useBlockFlow(), { wrapper });
+    let error: string | null = 'x';
+    await act(async () => {
+      error = await result.current.block({ identityId: 'co-1' });
+    });
+    expect(error).toBeNull();
+    expect(blocksService.block).toHaveBeenCalledWith({ identityId: 'co-1' });
+    expect(showAlert).not.toHaveBeenCalled();
+
+    (blocksService.block as jest.Mock).mockRejectedValueOnce({
+      response: { data: { message: 'لا يمكن حظر هذا الحساب' } },
+    });
+    await act(async () => {
+      error = await result.current.block({ identityId: 'co-1' });
+    });
+    expect(error).toBe('لا يمكن حظر هذا الحساب');
+  });
+
   it('unblocking asks first, then unblocks', async () => {
     const onUnblocked = jest.fn();
     const { result } = await renderHook(() => useBlockFlow(), { wrapper });
