@@ -14,6 +14,7 @@ import {
   tapAction,
   type TapSide,
 } from '../storyNavigation';
+import { preloadStoryVideo } from '../storyVideoPreload';
 import {
   STORY_IMAGE_MS,
   STORY_LINK_MARGIN_MS,
@@ -185,12 +186,17 @@ export function useStoryPlayback({
     const upcoming = [
       authors[position.authorIndex]?.stories[position.storyIndex + 1],
       authors[position.authorIndex + 1]?.stories[firstUnseen(authors[position.authorIndex + 1])],
-    ].flatMap((s) => {
+    ];
+    const images = upcoming.flatMap((s) => {
       if (!s) return [];
       if (s.mediaType !== 'VIDEO') return [s.mediaUrl];
       return s.posterUrl ? [s.posterUrl] : [];
     });
-    if (upcoming.length) void Image.prefetch(upcoming, 'memory');
+    if (images.length) void Image.prefetch(images, 'memory');
+    // The very next video buffers now, so it starts at once (it used to
+    // load only when it came on screen)
+    const nextVideo = upcoming.find((s) => s?.mediaType === 'VIDEO');
+    if (nextVideo) preloadStoryVideo(nextVideo.id, nextVideo.mediaUrl);
   }, [authors, position]);
 
   // Opened after the screen sat idle: links about to expire are renewed

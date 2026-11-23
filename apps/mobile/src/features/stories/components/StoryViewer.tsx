@@ -2,7 +2,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +18,8 @@ import {
   type StoryViewerSourceKind,
   useStoryViewerSource,
 } from '../hooks/useStoryViewerSource';
+import { purgeExpiredStoryFiles } from '../storyCache';
+import { releasePreloadedStoryVideo } from '../storyVideoPreload';
 import type { StoryAuthorType } from '../types';
 import OwnStoryOptionsSheet from './OwnStoryOptionsSheet';
 import StoryFooter from './StoryFooter';
@@ -69,6 +71,13 @@ export default function StoryViewer({
   const [holding, setHolding] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [viewersFor, setViewersFor] = useState<string | null>(null);
+
+  // Story files kept on the phone go once their story has expired; a
+  // buffered next video isn't kept after the viewer closes
+  useEffect(() => {
+    void purgeExpiredStoryFiles();
+    return () => releasePreloadedStoryVideo();
+  }, []);
 
   const close = useCallback(() => {
     if (router.canGoBack()) router.back();

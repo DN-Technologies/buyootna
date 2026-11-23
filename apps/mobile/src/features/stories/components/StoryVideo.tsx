@@ -3,9 +3,12 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { storyPosterSource, storyVideoSource } from '../storyCache';
 import { storyFit } from '../storyFrame';
+import { takePreloadedStoryVideo } from '../storyVideoPreload';
 
 interface StoryVideoProps {
+  storyId: string;
   url: string;
   posterUrl: string | null;
   // Follows the story's clock: plays while it runs, pauses otherwise
@@ -25,6 +28,7 @@ interface StoryVideoProps {
  * after the story or the viewer is left.
  */
 export default function StoryVideo({
+  storyId,
   url,
   posterUrl,
   playing,
@@ -33,9 +37,24 @@ export default function StoryVideo({
   onWaiting,
   onError,
 }: StoryVideoProps) {
-  const player = useVideoPlayer(url, (p) => {
+  // Buffered while the story before it played (storyVideoPreload), else
+  // loaded now; cached by the player for the story's 24 hours
+  const [preloaded] = useState(() => takePreloadedStoryVideo(storyId));
+  const own = useVideoPlayer(preloaded ? null : storyVideoSource(url), (p) => {
     p.loop = false;
   });
+  const player = preloaded ?? own;
+  useEffect(
+    () => () => {
+      // The preloaded one isn't released by useVideoPlayer
+      try {
+        preloaded?.release();
+      } catch {
+        // Already released
+      }
+    },
+    [preloaded],
+  );
   const [ready, setReady] = useState(false);
   // A 9:16 video fills the screen. Its upright size comes from the poster
   // (iOS can report the track's size before rotation); the track is the
@@ -103,9 +122,9 @@ export default function StoryVideo({
       {posterUrl && !ready && (
         <Image
           testID="story-video-poster"
-          source={{ uri: posterUrl }}
-          // Memory only, like every story file
-          cachePolicy="memory"
+          source={storyPosterSource(storyId, posterUrl)}
+          // Kept for the story's 24 hours, like its video
+          cachePolicy="memory-disk"
           contentFit={fit}
           style={StyleSheet.absoluteFill}
           onLoad={(e) => {

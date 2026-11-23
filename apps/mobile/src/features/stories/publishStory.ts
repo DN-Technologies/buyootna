@@ -11,7 +11,14 @@ import { uploadThenPublish } from './uploadThenPublish';
 
 /** A picked photo, or a video with the poster made from it. */
 export type StoryMedia =
-  | { kind: 'IMAGE'; uri: string; type: StoryPhotoType; sizeBytes: number }
+  | {
+      kind: 'IMAGE';
+      uri: string;
+      type: StoryPhotoType;
+      sizeBytes: number;
+      // Its pixels, when known: a large photo is made screen-sized first
+      size?: { width: number; height: number };
+    }
   | {
       kind: 'VIDEO';
       uri: string;
