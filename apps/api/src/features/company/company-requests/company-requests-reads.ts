@@ -51,9 +51,17 @@ export class CompanyRequestsReads {
             { clientIdentityId: identityId }
           : {
               targetIdentityId: null,
+              // A claim: once accepted, a public request is the accepting
+              // company's alone. One marked accepted with no company on it
+              // (older data) is nobody's to see (QA Critical: «عرض الكل» ›
+              // مقبولة listed others' accepted requests, with اصدار فاتورة
+              // and انهاء الطلب)
               OR: [
-                { acceptedByIdentityId: null },
                 { acceptedByIdentityId: identityId },
+                {
+                  acceptedByIdentityId: null,
+                  status: { not: RequestStatus.ACCEPTED },
+                },
               ],
             };
 

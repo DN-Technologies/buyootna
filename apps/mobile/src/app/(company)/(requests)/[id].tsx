@@ -33,6 +33,7 @@ import { formatDetails } from '@/shared/components/map/picker/addressParsing';
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
 import { useChatReport } from '@/shared/hooks/chat/useChatReport';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
@@ -48,6 +49,9 @@ export default function CompanyRequestDetailsScreen() {
 
   const { data: request, isLoading, error, refetch } =
     useCompanyRequestDetails(id);
+  // Only the company that accepted a request may invoice or finish it (QA
+  // Critical: other companies saw اصدار فاتورة and انهاء الطلب)
+  const myIdentityId = useAuthStore((s) => s.activeIdentity?.id);
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -245,7 +249,10 @@ export default function CompanyRequestDetailsScreen() {
           onRejectPress={() => rejectSheetRef.current?.present()}
         />
       )}
-      {request.status === 'accepted' && !request.completed && (
+      {request.status === 'accepted' &&
+        !request.completed &&
+        !!myIdentityId &&
+        request.provider?.id === myIdentityId && (
         <RequestDetailsBottomBar
           variant="accepted"
           onInvoicePress={() =>

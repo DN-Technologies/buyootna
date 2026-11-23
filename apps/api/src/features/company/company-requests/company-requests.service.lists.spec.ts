@@ -53,13 +53,33 @@ describe('CompanyRequestsService: lists, details status, saved and dismissed', (
         expect.objectContaining({
           where: expect.objectContaining({
             targetIdentityId: null,
+            // Its own accepted ones, or open ones nobody accepted -- never
+            // an accepted one without a company (QA Critical)
             OR: [
-              { acceptedByIdentityId: null },
               { acceptedByIdentityId: 'company-1' },
+              {
+                acceptedByIdentityId: null,
+                status: { not: 'ACCEPTED' },
+              },
             ],
           }),
         }),
       );
+    });
+
+    it('«مقبولة» on the public list keeps the claim rule', async () => {
+      await service.findMine('company-1', {
+        scope: 'public',
+        status: 'accepted',
+      });
+      const [[{ where }]] = prisma.companyRequest.findMany.mock.calls as [
+        [{ where: { status?: string; OR?: unknown[] } }],
+      ];
+      expect(where.status).toBe('ACCEPTED');
+      expect(where.OR).toEqual([
+        { acceptedByIdentityId: 'company-1' },
+        { acceptedByIdentityId: null, status: { not: 'ACCEPTED' } },
+      ]);
     });
 
     it('a company with a specialty sees public requests of that specialty (or none)', async () => {
