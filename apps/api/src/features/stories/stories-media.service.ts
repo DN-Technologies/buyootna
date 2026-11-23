@@ -259,6 +259,25 @@ export class StoriesMediaService {
     now = new Date(),
     { afterExpiry = false }: { afterExpiry?: boolean } = {},
   ): Promise<StoryLinks> {
+    // CloudFront (when configured): one link for the story's whole life,
+    // signed until it expires, so the phone and the edge can cache it. A
+    // story past its 24 hours (archive, highlight) gets an hourly link
+    const live = !afterExpiry && story.expiresAt.getTime() > now.getTime();
+    const hour = 3600;
+    const cdnExpiry = live
+      ? Math.floor(story.expiresAt.getTime() / 1000)
+      : (Math.floor(now.getTime() / 1000 / hour) + 2) * hour;
+    const cdnMedia = this.storage.cdnSignedUrl(story.mediaKey, cdnExpiry);
+    if (cdnMedia) {
+      return {
+        mediaUrl: cdnMedia,
+        posterUrl: story.posterKey
+          ? this.storage.cdnSignedUrl(story.posterKey, cdnExpiry)
+          : null,
+        urlExpiresAt: new Date(cdnExpiry * 1000),
+      };
+    }
+
     const untilExpiry = Math.floor(
       (story.expiresAt.getTime() - now.getTime()) / 1000,
     );

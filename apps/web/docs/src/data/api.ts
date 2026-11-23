@@ -9,6 +9,33 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-stories-cloudfront-links",
+      title: {
+        en: "Stories: CloudFront links when configured (one link for the story's life)",
+        ar: "القصص: روابط CloudFront عند إعدادها (رابط واحد طوال عمر القصة)",
+      },
+      priority: "P2",
+      story: {
+        en: "Stories fast, phase 2. With CLOUDFRONT_DOMAIN, CLOUDFRONT_KEY_PAIR_ID and CLOUDFRONT_PRIVATE_KEY set, a story's photo, video and poster come from CloudFront: served from an edge near Kuwait instead of S3 in Stockholm. Links are signed (canned policy) until the story's own expiry, so the same story keeps the same link — the phone's video cache and the CDN can reuse it. Archive and highlights get an hourly link. Without the settings, or with a broken key, nothing changes: S3 presigned links as before. Setup steps in docs/stories-performance.md.",
+        ar: "القصص السريعة، المرحلة الثانية. عند ضبط CLOUDFRONT_DOMAIN وCLOUDFRONT_KEY_PAIR_ID وCLOUDFRONT_PRIVATE_KEY تأتي صورة القصة وفيديوها من CloudFront: من نقطة قريبة من الكويت بدلاً من S3 في ستوكهولم. الروابط موقّعة حتى انتهاء القصة، فتحتفظ القصة بالرابط نفسه — فيعيد الجهاز والـCDN استخدامه. والأرشيف والمميزة رابط كل ساعة. دون الإعدادات أو بمفتاح تالف لا يتغير شيء: روابط S3 كما كانت. خطوات الإعداد في docs/stories-performance.md.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Configured: story links start with the CloudFront domain and are the same on two reads.",
+          "Not configured (or a bad key): links are S3 presigned as before.",
+        ],
+        ar: [
+          "عند الإعداد: روابط القصص تبدأ بنطاق CloudFront ومتطابقة في قراءتين.",
+          "دون إعداد (أو بمفتاح تالف): روابط S3 كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: ["After the AWS setup: open a story on two phones and compare the link.", "Automated: storage.service.spec (signature verified with a real key), stories-media.service.spec."],
+        ar: ["بعد إعداد AWS: افتح قصة على جهازين وقارن الرابط.", "آلياً: storage.service.spec (توقيع يُتحقق منه بمفتاح حقيقي) وstories-media.service.spec."],
+      },
+      updatedIn: "feat/stories-cloudfront",
+    },
+    {
       id: "api-office-verification",
       title: {
         en: "Offices are verified like companies: no licence at sign-up, «طلب التوثيق» for the badge (migration)",

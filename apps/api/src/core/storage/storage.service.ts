@@ -12,6 +12,7 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
+import { createSign } from 'crypto';
 import { createReadStream, createWriteStream } from 'fs';
 import { stat } from 'fs/promises';
 import { extname } from 'path';
@@ -380,6 +381,49 @@ export class StorageService {
       }),
       { expiresIn: expiresInSeconds },
     );
+  }
+
+  /**
+   * A CloudFront signed link (canned policy) valid until `expiresAtEpoch`
+   * (seconds). The same key and expiry always give the same link, so phones
+   * and the CDN's edge can cache it. Null when CloudFront isn't configured
+   * (CLOUDFRONT_DOMAIN, CLOUDFRONT_KEY_PAIR_ID, CLOUDFRONT_PRIVATE_KEY):
+   * callers keep the S3 presigned link.
+   */
+  cdnSignedUrl(key: string, expiresAtEpoch: number): string | null {
+    const domain = process.env.CLOUDFRONT_DOMAIN?.trim()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/+$/, '');
+    const keyPairId = process.env.CLOUDFRONT_KEY_PAIR_ID?.trim();
+    const privateKey = process.env.CLOUDFRONT_PRIVATE_KEY?.replace(
+      /\\n/g,
+      '\n',
+    ).trim();
+    if (!domain || !keyPairId || !privateKey) return null;
+
+    const url = `https://${domain}/${key.split('/').map(encodeURIComponent).join('/')}`;
+    const policy = JSON.stringify({
+      Statement: [
+        {
+          Resource: url,
+          Condition: { DateLessThan: { 'AWS:EpochTime': expiresAtEpoch } },
+        },
+      ],
+    });
+    try {
+      const signature = createSign('RSA-SHA1')
+        .update(policy)
+        .sign(privateKey, 'base64');
+      // CloudFront's URL-safe base64
+      const safe = signature
+        .replace(/\+/g, '-')
+        .replace(/=/g, '_')
+        .replace(/\//g, '~');
+      return `${url}?Expires=${expiresAtEpoch}&Signature=${safe}&Key-Pair-Id=${keyPairId}`;
+    } catch {
+      // A broken key mustn't stop stories: fall back to S3
+      return null;
+    }
   }
 
   /**
