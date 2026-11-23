@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -7,8 +8,10 @@ import { ActivityIndicator, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
-import { showAlert } from '@/shared/utils/alert';
+import { TrashOutlineIcon, WarningTriangleIcon } from '@/assets/icons/activity';
+import { StarIcon } from '@/assets/icons/more';
+import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
+import { BLOCK_CONSEQUENCES, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
 import { useStoryActions } from '../hooks/useStoryActions';
@@ -25,8 +28,10 @@ import OwnStoryOptionsSheet from './OwnStoryOptionsSheet';
 import StoryFooter from './StoryFooter';
 import StoryHeader from './StoryHeader';
 import StoryMedia from './StoryMedia';
+import StoryOptionsMenu, { MENU_RED, type StoryMenuItem } from './StoryOptionsMenu';
 import StoryProgressBars from './StoryProgressBars';
 import StoryTapZones from './StoryTapZones';
+import StoryToast from './StoryToast';
 import StoryViewerSheets from './StoryViewerSheets';
 
 export {
@@ -68,6 +73,14 @@ export default function StoryViewer({
   const viewersSheet = useRef<BottomSheetModal>(null);
   const deleteSheet = useRef<BottomSheetModal>(null);
   const ownSheet = useRef<BottomSheetModal>(null);
+  const blockSheet = useRef<BottomSheetModal>(null);
+  // ⋮: the WhatsApp-style menu, under the header (QA: the app's alert opened
+  // behind the full-screen story)
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(0);
+  const [toast, setToast] = useState<string | null>(null);
+  const hideToast = useCallback(() => setToast(null), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const [holding, setHolding] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [viewersFor, setViewersFor] = useState<string | null>(null);
@@ -87,7 +100,7 @@ export default function StoryViewer({
   // A reply on its way (opening the chat) pauses the story
   const [replying, setReplying] = useState(false);
 
-  const { askToBlock } = useBlockFlow();
+  const { block } = useBlockFlow();
 
   const data = useStoryViewerSource(authorId, source, {
     feedType,
@@ -108,7 +121,7 @@ export default function StoryViewer({
     fetched: data.fetched,
     refetch: data.refetch,
     isMine,
-    paused: holding || sheetOpen || replying,
+    paused: holding || sheetOpen || replying || menuOpen,
     close,
   });
   const { position, current, author, progress } = playback;
@@ -117,7 +130,65 @@ export default function StoryViewer({
     current,
     afterDelete: data.refetchMine,
     setReplying,
+    notify: setToast,
   });
+
+  // A sheet opened from the menu keeps the story paused until it closes
+  const openSheet = (sheet: React.RefObject<BottomSheetModal | null>) => {
+    setSheetOpen(true);
+    sheet.current?.present();
+  };
+
+  const removeFromHighlight = () => {
+    if (!author || !current || !data.highlightId) return;
+    const rest = author.stories.map((s) => s.id).filter((id) => id !== current.id);
+    setSheetOpen(true);
+    updateHighlight.mutate(
+      { id: data.highlightId, input: { storyIds: rest } },
+      { onSettled: () => setSheetOpen(false) },
+    );
+    // The last one out: nothing left to play
+    if (rest.length === 0) close();
+  };
+
+  const menuItems: StoryMenuItem[] = isMine
+    ? [
+        data.ownHighlight && data.highlightId
+          ? {
+              key: 'remove-highlight',
+              label: 'إزالة من المميزة',
+              icon: <Feather name="minus-circle" size={20} color="#FFFFFF" />,
+              onPress: removeFromHighlight,
+            }
+          : {
+              key: 'add-highlight',
+              label: 'إضافة إلى المميزة',
+              icon: <StarIcon color="#FFFFFF" size={20} />,
+              onPress: () => openSheet(ownSheet),
+            },
+        {
+          key: 'delete',
+          label: 'حذف القصة',
+          icon: <TrashOutlineIcon color={MENU_RED} size={20} />,
+          destructive: true,
+          onPress: () => openSheet(deleteSheet),
+        },
+      ]
+    : [
+        {
+          key: 'block',
+          label: 'حظر الحساب',
+          icon: <Feather name="user-x" size={20} color="#FFFFFF" />,
+          onPress: () => openSheet(blockSheet),
+        },
+        {
+          key: 'report',
+          label: 'إبلاغ عن القصة',
+          icon: <Feather name="alert-triangle" size={20} color={MENU_RED} />,
+          destructive: true,
+          onPress: () => openSheet(reportSheet),
+        },
+      ];
 
   const pan = Gesture.Pan()
     .runOnJS(true)
@@ -154,6 +225,8 @@ export default function StoryViewer({
             colors={['rgba(0,0,0,0.55)', 'transparent']}
             pointerEvents="box-none"
             style={{ paddingTop: insets.top + 8, paddingHorizontal: 12, paddingBottom: 24 }}
+            // The menu opens just under ⋮ (the gradient's padding below)
+            onLayout={(e) => setMenuTop(e.nativeEvent.layout.height - 16)}
           >
             <View className="gap-3" pointerEvents="box-none">
               <StoryProgressBars
@@ -170,36 +243,7 @@ export default function StoryViewer({
                     ? { onAdd: () => router.push('/stories/new' as never) }
                     : undefined
                 }
-                onOptions={() => {
-                  setSheetOpen(true);
-                  if (isMine) {
-                    ownSheet.current?.present();
-                    return;
-                  }
-                  // Someone else's story: report it, or block its account
-                  showAlert('خيارات', '', [
-                    {
-                      text: 'إبلاغ عن القصة',
-                      onPress: () => reportSheet.current?.present(),
-                    },
-                    {
-                      text: 'حظر الحساب',
-                      style: 'destructive',
-                      onPress: () =>
-                        askToBlock(
-                          { identityId: author.author.identityId },
-                          author.author.name,
-                          close,
-                          () => setSheetOpen(false),
-                        ),
-                    },
-                    {
-                      text: 'إلغاء',
-                      style: 'cancel',
-                      onPress: () => setSheetOpen(false),
-                    },
-                  ]);
-                }}
+                onOptions={() => setMenuOpen(true)}
               />
             </View>
           </LinearGradient>
@@ -234,6 +278,37 @@ export default function StoryViewer({
         </View>
       </GestureDetector>
 
+      <StoryOptionsMenu
+        visible={menuOpen}
+        top={menuTop}
+        items={menuItems}
+        onClose={closeMenu}
+      />
+      <StoryToast message={toast} bottom={insets.bottom + 96} onHide={hideToast} />
+
+      {!isMine && (
+        <ConfirmActionSheet
+          ref={blockSheet}
+          variant="danger"
+          icon={<WarningTriangleIcon color="#15304D" />}
+          iconBackground="#F9FAFE"
+          title={`حظر ${author.author.name}؟`}
+          description={BLOCK_CONSEQUENCES}
+          confirmLabel="حظر"
+          onConfirm={() =>
+            void block({ identityId: author.author.identityId }).then((error) => {
+              if (error) {
+                setToast(error);
+                setSheetOpen(false);
+              } else {
+                close();
+              }
+            })
+          }
+          onCancel={() => setSheetOpen(false)}
+        />
+      )}
+
       <StoryViewerSheets
         isMine={isMine}
         viewersSheet={viewersSheet}
@@ -253,17 +328,9 @@ export default function StoryViewer({
           ref={ownSheet}
           storyId={current.id}
           inHighlight={data.ownHighlight && !!data.highlightId}
-          onRemoveFromHighlight={() => {
-            const rest = author.stories
-              .map((s) => s.id)
-              .filter((id) => id !== current.id);
-            updateHighlight.mutate(
-              { id: data.highlightId!, input: { storyIds: rest } },
-              { onSettled: () => setSheetOpen(false) },
-            );
-            // The last one out: nothing left to play
-            if (rest.length === 0) close();
-          }}
+          // Opened from the ⋮ menu at «إضافة إلى المميزة»
+          startAt="pick"
+          onRemoveFromHighlight={removeFromHighlight}
           // Opened once the options have closed; still paused meanwhile
           onDelete={() => deleteSheet.current?.present()}
           onDismiss={() => setSheetOpen(false)}

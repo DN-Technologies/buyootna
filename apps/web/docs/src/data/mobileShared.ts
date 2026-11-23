@@ -9,6 +9,45 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "story-options-menu-inside",
+      title: {
+        en: "Story ⋮: a WhatsApp-style menu inside the story (it showed nothing until the story closed)",
+        ar: "⋮ في الستوري: قائمة داخل الستوري مثل واتساب (كانت لا تظهر إلا بعد إغلاق الستوري)",
+      },
+      priority: "P1",
+      story: {
+        en: "QA: tapping ⋮ on someone's story showed nothing; «خيارات» appeared only after the story closed or ended. The viewer is a full-screen native screen and the app's alert and sheets were drawn underneath it. Now ⋮ opens a small dark menu right under it, over the paused story, like WhatsApp: «حظر الحساب» and «إبلاغ عن القصة» (red); a tap outside or back closes it and the story continues. Its follow-ups show over the story too: the report reasons sheet, an in-story «حظر …؟» confirmation, and a short message («تم إرسال البلاغ…», or why something failed). On one's own story ⋮ offers «إضافة إلى المميزة» / «إزالة من المميزة» and «حذف القصة» the same way.",
+        ar: "QA: الضغط على ⋮ في ستوري شخص آخر لا يُظهر شيئاً، و«خيارات» تظهر فقط بعد إغلاق الستوري أو انتهائها. عارض الستوري شاشة كاملة فوق التطبيق، وكانت تنبيهات التطبيق ونوافذه تُرسم تحتها. الآن يفتح ⋮ قائمة داكنة صغيرة تحته مباشرة فوق الستوري المتوقفة مثل واتساب: «حظر الحساب» و«إبلاغ عن القصة» (بالأحمر)؛ والضغط خارجها أو زر الرجوع يغلقها وتكمل الستوري. وما بعدها يظهر فوق الستوري أيضاً: أسباب البلاغ، وتأكيد «حظر …؟» داخل الستوري، ورسالة قصيرة («تم إرسال البلاغ…» أو سبب الفشل). وفي ستوري الشخص نفسه يعرض ⋮ «إضافة إلى المميزة» / «إزالة من المميزة» و«حذف القصة» بالطريقة نفسها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "⋮ on someone's story opens the menu at once, under ⋮, over the paused story.",
+          "A tap outside (or back) closes it and the story continues.",
+          "إبلاغ opens the reasons sheet over the story; sending shows «تم إرسال البلاغ» in the story.",
+          "حظر asks inside the story; confirming blocks and closes the story.",
+          "One's own story: highlight and delete from the same menu.",
+        ],
+        ar: [
+          "⋮ في ستوري شخص آخر يفتح القائمة فوراً تحت ⋮ فوق الستوري المتوقفة.",
+          "الضغط خارجها (أو الرجوع) يغلقها وتكمل الستوري.",
+          "إبلاغ يفتح الأسباب فوق الستوري، والإرسال يعرض «تم إرسال البلاغ» داخلها.",
+          "حظر يسأل داخل الستوري، والتأكيد يحظر ويغلق الستوري.",
+          "ستوري الشخص نفسه: المميزة والحذف من القائمة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company's story › ⋮ › tap outside; ⋮ › إبلاغ; ⋮ › حظر. Own story › ⋮ › إضافة إلى المميزة / حذف القصة.",
+          "Automated: StoryOptionsMenu.spec, StoryViewer.spec, OwnStoryOptionsSheet.spec, useBlocks.spec.",
+        ],
+        ar: [
+          "افتح ستوري شركة › ⋮ › اضغط خارجها؛ ⋮ › إبلاغ؛ ⋮ › حظر. ستوريك › ⋮ › إضافة إلى المميزة / حذف القصة.",
+          "آلياً: StoryOptionsMenu.spec وStoryViewer.spec وOwnStoryOptionsSheet.spec وuseBlocks.spec.",
+        ],
+      },
+      updatedIn: "feat/story-options-menu",
+    },
+    {
       id: "stories-fast-phase-1",
       title: {
         en: "Stories fast like WhatsApp: smaller photos, posting in the background, next video ready, kept for 24 h",

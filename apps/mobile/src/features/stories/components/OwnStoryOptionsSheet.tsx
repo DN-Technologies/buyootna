@@ -25,6 +25,9 @@ interface OwnStoryOptionsSheetProps {
   onDelete: () => void;
   // Closed without acting: the story resumes
   onDismiss: () => void;
+  // 'pick': straight to choosing the highlight (the viewer's ⋮ menu asked
+  // already); 'menu' (default): the options first
+  startAt?: 'menu' | 'pick';
 }
 
 /**
@@ -33,10 +36,13 @@ interface OwnStoryOptionsSheetProps {
  * or delete it.
  */
 const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetProps>(
-  ({ storyId, inHighlight, onRemoveFromHighlight, onDelete, onDismiss }, ref) => {
+  (
+    { storyId, inHighlight, onRemoveFromHighlight, onDelete, onDismiss, startAt = 'menu' },
+    ref,
+  ) => {
     const router = useRouter();
     const insets = useSafeAreaInsets();
-    const [step, setStep] = useState<'menu' | 'pick'>('menu');
+    const [step, setStep] = useState<'menu' | 'pick'>(startAt);
     const [added, setAdded] = useState<string | null>(null);
     // Delete opens its confirmation once this sheet has closed
     const deleteNext = useRef(false);
@@ -58,7 +64,7 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
         maxDynamicContentSize={560}
         backdropComponent={renderBackdrop}
         onDismiss={() => {
-          setStep('menu');
+          setStep(startAt);
           setAdded(null);
           if (deleteNext.current) {
             deleteNext.current = false;

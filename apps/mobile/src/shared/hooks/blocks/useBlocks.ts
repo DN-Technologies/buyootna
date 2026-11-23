@@ -66,6 +66,10 @@ export function useBlockStatus(userId: string | null | undefined) {
  * blocked list, the chat list, stories and every list of ads or requests
  * are refreshed so the change shows at once.
  */
+// What blocking does, said before it's confirmed
+export const BLOCK_CONSEQUENCES =
+  'لن يتمكن من مراسلتك، ولن ترى محادثاته أو قصصه أو تقييماته أو إعلاناته، وسيصلنا الحظر للمراجعة. يمكنك إلغاء الحظر من الإعدادات.';
+
 export function useBlockFlow() {
   const accountId = useAccountId();
   const queryClient = useQueryClient();
@@ -81,6 +85,22 @@ export function useBlockFlow() {
     void useChatStore.getState().loadConversations(1);
   }, [accountId, queryClient]);
 
+  // Blocks now, without asking: for screens that confirm in their own way
+  // (the story viewer, where the app's alert would open behind it). Returns
+  // the error message, or null when blocked.
+  const block = useCallback(
+    async (target: BlockTarget): Promise<string | null> => {
+      try {
+        await blocksService.block(target);
+        refresh();
+        return null;
+      } catch (error) {
+        return getApiErrorMessage(error, 'تعذر الحظر');
+      }
+    },
+    [refresh],
+  );
+
   const askToBlock = useCallback(
     (
       target: BlockTarget,
@@ -90,7 +110,7 @@ export function useBlockFlow() {
     ) => {
       showAlert(
         `حظر ${name}؟`,
-        'لن يتمكن من مراسلتك، ولن ترى محادثاته أو قصصه أو تقييماته أو إعلاناته، وسيصلنا الحظر للمراجعة. يمكنك إلغاء الحظر من الإعدادات.',
+        BLOCK_CONSEQUENCES,
         [
           { text: 'إلغاء', style: 'cancel', onPress: onCancel },
           {
@@ -141,5 +161,5 @@ export function useBlockFlow() {
     [refresh],
   );
 
-  return { askToBlock, askToUnblock };
+  return { askToBlock, askToUnblock, block };
 }

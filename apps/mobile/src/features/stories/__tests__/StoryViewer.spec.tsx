@@ -61,19 +61,12 @@ jest.mock('@/shared/api/chat.service', () => ({
   chatService: { createConversation: jest.fn() },
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
-const mockAskToBlock = jest.fn();
+const mockBlock = jest.fn();
 jest.mock('@/shared/hooks/blocks/useBlocks', () => ({
-  useBlockFlow: () => ({ askToBlock: mockAskToBlock, askToUnblock: jest.fn() }),
+  BLOCK_CONSEQUENCES: 'لن يتمكن من مراسلتك',
+  useBlockFlow: () => ({ block: mockBlock, askToBlock: jest.fn(), askToUnblock: jest.fn() }),
 }));
-
-type AlertButton = { text: string; onPress?: () => void };
-/** Presses one button of the last alert shown (the ⋮ options). */
-const pressAlertButton = (text: string) => {
-  const { showAlert } = require('@/shared/utils/alert');
-  const calls = (showAlert as jest.Mock).mock.calls;
-  const buttons = calls[calls.length - 1][2] as AlertButton[];
-  buttons.find((b) => b.text === text)?.onPress?.();
-};
+const { showAlert: mockShowAlert } = jest.requireMock('@/shared/utils/alert');
 
 let mockIdentityId = 'viewer-1';
 let mockAuthors: FeedAuthor[] = [];
@@ -338,7 +331,25 @@ describe('StoryViewer', () => {
     expect(chatService.createConversation).toHaveBeenCalledWith('a2', 'p1');
   });
 
-  it('reports the story through the report sheet', async () => {
+  // QA: ⋮ showed nothing — the app's alert opened behind the full-screen
+  // story and appeared only once it closed. WhatsApp style: a menu inside it
+  it('⋮ opens the menu inside the story (no app alert), and a tap outside closes it', async () => {
+    const screen = await render(<StoryViewer authorId="a1" source="feed" />);
+    await act(() => {
+      fireEvent.press(screen.getByTestId('story-options'));
+    });
+    expect(screen.getByTestId('story-menu')).toBeTruthy();
+    expect(screen.getByText('حظر الحساب')).toBeTruthy();
+    expect(screen.getByText('إبلاغ عن القصة')).toBeTruthy();
+    expect(mockShowAlert).not.toHaveBeenCalled();
+
+    await act(() => {
+      fireEvent.press(screen.getByTestId('story-menu-backdrop'));
+    });
+    expect(screen.queryByTestId('story-menu')).toBeNull();
+  });
+
+  it('reports the story through the report sheet, then says so inside the story', async () => {
     (storiesService.report as jest.Mock).mockResolvedValue(undefined);
     const { present } = require('@gorhom/bottom-sheet');
     const screen = await render(<StoryViewer authorId="a1" source="feed" />);
@@ -346,7 +357,7 @@ describe('StoryViewer', () => {
       fireEvent.press(screen.getByTestId('story-options'));
     });
     await act(() => {
-      pressAlertButton('إبلاغ عن القصة');
+      fireEvent.press(screen.getByTestId('story-menu-report'));
     });
     expect(present).toHaveBeenCalled();
     await act(() => {
@@ -362,27 +373,42 @@ describe('StoryViewer', () => {
         undefined,
       ),
     );
+    expect(await screen.findByTestId('story-toast')).toHaveTextContent(/تم إرسال البلاغ/);
+    expect(mockShowAlert).not.toHaveBeenCalled();
   });
 
-  it("⋮ on someone else's story can block its account, which closes the viewer", async () => {
+  it("⋮ › حظر الحساب confirms inside the story, blocks and closes the viewer", async () => {
+    mockBlock.mockResolvedValue(null);
     const screen = await render(<StoryViewer authorId="a1" source="feed" />);
     await act(() => {
       fireEvent.press(screen.getByTestId('story-options'));
     });
     await act(() => {
-      pressAlertButton('حظر الحساب');
+      fireEvent.press(screen.getByTestId('story-menu-block'));
     });
-    expect(mockAskToBlock).toHaveBeenCalledWith(
-      { identityId: 'a1' },
-      'شركة a1',
-      expect.any(Function),
-      expect.any(Function),
-    );
-    // Confirmed: the viewer closes
+    expect(screen.getByText('حظر شركة a1؟')).toBeTruthy();
     await act(() => {
-      (mockAskToBlock.mock.calls[0][2] as () => void)();
+      fireEvent.press(screen.getByText('حظر'));
     });
+    await waitFor(() => expect(mockBlock).toHaveBeenCalledWith({ identityId: 'a1' }));
     expect(mockRouter.back).toHaveBeenCalled();
+    expect(mockShowAlert).not.toHaveBeenCalled();
+  });
+
+  it('a failed block says why inside the story and keeps it open', async () => {
+    mockBlock.mockResolvedValue('تعذر الحظر');
+    const screen = await render(<StoryViewer authorId="a1" source="feed" />);
+    await act(() => {
+      fireEvent.press(screen.getByTestId('story-options'));
+    });
+    await act(() => {
+      fireEvent.press(screen.getByTestId('story-menu-block'));
+    });
+    await act(() => {
+      fireEvent.press(screen.getByText('حظر'));
+    });
+    expect(await screen.findByTestId('story-toast')).toHaveTextContent('تعذر الحظر');
+    expect(mockRouter.back).not.toHaveBeenCalled();
   });
 
   it('closes when the active profile changes', async () => {
@@ -475,7 +501,13 @@ describe('StoryViewer', () => {
       await act(() => {
         fireEvent.press(screen.getByTestId('story-options'));
       });
+      // Its own story: highlight and delete, never report or block
+      expect(screen.getByTestId('story-menu-add-highlight')).toBeTruthy();
+      expect(screen.queryByTestId('story-menu-report')).toBeNull();
       expect(screen.queryByText('احتيال أو نصب')).toBeNull();
+      await act(() => {
+        fireEvent.press(screen.getByTestId('story-menu-delete'));
+      });
       await act(() => {
         fireEvent.press(screen.getByText('حذف'));
       });

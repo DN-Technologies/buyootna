@@ -65,6 +65,23 @@ describe('OwnStoryOptionsSheet', () => {
     );
   });
 
+  // From the viewer's ⋮ menu: «إضافة إلى المميزة» was the choice already
+  it("startAt=\"pick\" opens straight at the highlights", async () => {
+    const s = await render(
+      <OwnStoryOptionsSheet
+        ref={createRef()}
+        storyId="s1"
+        inHighlight={false}
+        onRemoveFromHighlight={jest.fn()}
+        onDelete={jest.fn()}
+        onDismiss={jest.fn()}
+        startAt="pick"
+      />,
+    );
+    expect(s.queryByTestId('own-story-add-highlight')).toBeNull();
+    expect(s.getByTestId('highlight-picker-h1')).toBeTruthy();
+  });
+
   it('a new highlight opens its form with the story chosen', async () => {
     const s = await setup().screen;
     await fireEvent.press(s.getByTestId('own-story-add-highlight'));
