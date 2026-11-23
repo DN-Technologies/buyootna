@@ -9,6 +9,35 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-verification-expiry-picker-window",
+      title: {
+        en: "«طلب التوثيق»: تاريخ الانتهاء opens in its own window; the sheet never goes under the status bar",
+        ar: "«طلب التوثيق»: تاريخ الانتهاء يُفتح في نافذة مستقلة؛ والنافذة لا تدخل تحت شريط الحالة",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (High): on iPhone, tapping «تاريخ الانتهاء» in the verification sheet opened the date wheel inside the sheet, which grew until its top went under the status bar and the notch. The wheel now opens in its own window at the bottom of the screen («تاريخ الانتهاء», the wheel and «تم»; a tap outside closes it), so the sheet's size doesn't change. As a backstop the sheet stops below the status bar and scrolls its content if it is ever taller than the screen. The same window is used on «استكمال البيانات». Android keeps the system date dialog.",
+        ar: "QA (عالي): على الآيفون كان الضغط على «تاريخ الانتهاء» في نافذة التوثيق يفتح عجلة التاريخ داخلها، فتكبر حتى يدخل أعلاها تحت شريط الحالة والنتوء. صارت العجلة تُفتح في نافذة مستقلة أسفل الشاشة («تاريخ الانتهاء» والعجلة و«تم»؛ والضغط خارجها يغلقها)، فلا يتغير حجم نافذة التوثيق. واحتياطاً تتوقف النافذة تحت شريط الحالة ويُمرَّر محتواها إن زاد عن الشاشة. والنافذة نفسها في «استكمال البيانات». أندرويد يبقى على نافذة التاريخ الخاصة بالنظام.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "iPhone: «تاريخ الانتهاء» opens a separate window; the verification sheet keeps its size.",
+          "«تم» sets the date; a tap outside closes without changing it.",
+          "The verification sheet never reaches under the status bar or notch; its content scrolls if needed.",
+        ],
+        ar: [
+          "آيفون: «تاريخ الانتهاء» يفتح نافذة مستقلة، ونافذة التوثيق تحتفظ بحجمها.",
+          "«تم» تحدد التاريخ، والضغط خارجها يغلقها دون تغيير.",
+          "نافذة التوثيق لا تصل أبداً تحت شريط الحالة أو النتوء، ويُمرَّر محتواها عند الحاجة.",
+        ],
+      },
+      testScenarios: {
+        en: ["المزيد › طلب التوثيق › تاريخ الانتهاء on an iPhone with a notch.", "Automated: ExpiryDatePicker.spec, CompanyVerification.spec."],
+        ar: ["المزيد › طلب التوثيق › تاريخ الانتهاء على آيفون بنتوء.", "آلياً: ExpiryDatePicker.spec وCompanyVerification.spec."],
+      },
+      updatedIn: "fix/verification-sheet-safe-area",
+    },
+    {
       id: "mobile-provider-signup-phone-verified",
       title: {
         en: "A company or office that signs up with its phone (code by SMS) has that phone verified",

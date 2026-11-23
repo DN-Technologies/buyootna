@@ -39,6 +39,19 @@ describe('ExpiryDatePicker', () => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
 
+    // QA: inline, the wheel stretched the verification sheet up under the
+    // status bar; it now opens in its own window, closed by a tap outside
+    it('opens in its own window, and a tap outside closes it', async () => {
+      const onClose = jest.fn();
+      const onChange = jest.fn();
+      const { getByTestId } = await render(
+        <ExpiryDatePicker onChange={onChange} onClose={onClose} />,
+      );
+      await fireEvent.press(getByTestId('expiry-picker-backdrop'));
+      expect(onClose).toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
     it('«تم» without scrolling picks the date shown', async () => {
       const onChange = jest.fn();
       const { getByTestId } = await render(
