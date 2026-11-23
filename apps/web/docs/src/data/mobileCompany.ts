@@ -9,6 +9,37 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "mobile-license-upload-source",
+      title: {
+        en: "«صورة الرخصة»: choose the photo library, the camera or Files",
+        ar: "«صورة الرخصة»: اختيار معرض الصور أو الكاميرا أو الملفات",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (High): tapping the licence upload in «طلب التوثيق» opened only the iOS Files browser, so a licence saved as a photo couldn't be picked. It now asks «رفع الرخصة»: معرض الصور، الكاميرا، الملفات (PDF)، إلغاء — the system action sheet on iPhone, the app's alert on Android. Photos are saved as JPEG (an iPhone photo may be HEIC); the camera asks its permission and, if refused, explains how to allow it in Settings; Files still takes JPG, PNG and PDF. The 10 MB limit applies to all three. The same choice is on «استكمال البيانات».",
+        ar: "QA (عالي): الضغط على رفع الرخصة في «طلب التوثيق» كان يفتح متصفح الملفات فقط على الآيفون، فلا يمكن اختيار رخصة محفوظة كصورة. صار يسأل «رفع الرخصة»: معرض الصور، الكاميرا، الملفات (PDF)، إلغاء — قائمة النظام على الآيفون وتنبيه التطبيق على أندرويد. تُحفظ الصور بصيغة JPEG (صور الآيفون قد تكون HEIC)، والكاميرا تطلب إذنها وإن رُفض تشرح كيفية تفعيله من الإعدادات، والملفات ما زالت تقبل JPG وPNG وPDF. وحد 10 ميجا على الثلاثة. والاختيار نفسه في «استكمال البيانات».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping the licence upload offers معرض الصور, الكاميرا, الملفات (PDF) and إلغاء.",
+          "A photo from the library or the camera uploads as JPEG.",
+          "Files still uploads a PDF; anything over 10 MB is refused.",
+          "A refused camera permission explains how to allow it.",
+        ],
+        ar: [
+          "الضغط على رفع الرخصة يعرض معرض الصور والكاميرا والملفات (PDF) وإلغاء.",
+          "الصورة من المعرض أو الكاميرا تُرفع بصيغة JPEG.",
+          "الملفات ما زالت ترفع PDF، وأي ملف أكبر من 10 ميجا يُرفض.",
+          "رفض إذن الكاميرا يشرح كيفية تفعيله.",
+        ],
+      },
+      testScenarios: {
+        en: ["المزيد › طلب التوثيق › صورة الرخصة: try each source.", "Automated: pickLicense.spec, CompanyVerification.spec."],
+        ar: ["المزيد › طلب التوثيق › صورة الرخصة: جرّب كل مصدر.", "آلياً: pickLicense.spec وCompanyVerification.spec."],
+      },
+      updatedIn: "fix/license-upload-source",
+    },
+    {
       id: "mobile-verification-expiry-picker-window",
       title: {
         en: "«طلب التوثيق»: تاريخ الانتهاء opens in its own window; the sheet never goes under the status bar",

@@ -1,4 +1,5 @@
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { ActionSheetIOS } from 'react-native';
 
 import CompanyVerificationAction from '../CompanyVerificationAction';
 import CompleteVerificationScreen from '../CompleteVerificationScreen';
@@ -30,6 +31,10 @@ jest.mock('expo-document-picker', () => ({
   }),
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+// «رفع الرخصة» asks where from: these tests pick «الملفات (PDF)» (index 2)
+jest
+  .spyOn(ActionSheetIOS, 'showActionSheetWithOptions')
+  .mockImplementation((_options, callback) => callback(2));
 // The company's registered «التخصص» (null: an older company without one)
 let mockSpecialty: string | null = null;
 // The profile in use: a company, or an office (verified like one, owner)
