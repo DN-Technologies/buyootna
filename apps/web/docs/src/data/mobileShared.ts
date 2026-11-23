@@ -9,6 +9,27 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "chat-header-online-dot-once",
+      title: {
+        en: "Chat header: the online dot shows once, on the photo",
+        ar: "رأس المحادثة: نقطة الاتصال تظهر مرة واحدة على الصورة",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Low): with the other person online, the chat header showed the green dot twice — on their photo and again beside «متصل». The dot stays on the photo (as in the chats list) and «متصل» shows as a word alone.",
+        ar: "QA (منخفض): عندما يكون الطرف الآخر متصلاً كان رأس المحادثة يعرض النقطة الخضراء مرتين — على صورته وبجانب «متصل». بقيت النقطة على الصورة (كما في قائمة المحادثات) وصارت «متصل» كلمة وحدها.",
+      },
+      acceptanceCriteria: {
+        en: ["Online: one green dot, on the photo; «متصل» under the name without a dot."],
+        ar: ["متصل: نقطة خضراء واحدة على الصورة، و«متصل» تحت الاسم دون نقطة."],
+      },
+      testScenarios: {
+        en: ["Open a chat with someone online.", "Automated: ChatFigma.spec."],
+        ar: ["افتح محادثة مع شخص متصل.", "آلياً: ChatFigma.spec."],
+      },
+      updatedIn: "fix/chat-online-dot-once",
+    },
+    {
       id: "mobile-notification-menu-dismiss",
       title: {
         en: "الإشعارات: the ⋮ menu closes on any tap outside it, and no longer blocks back",
