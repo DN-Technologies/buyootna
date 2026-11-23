@@ -16,7 +16,8 @@ interface CompanyLogoAvatarProps {
 }
 
 /**
- * A company's round logo on a card: inside its story ring while it has live
+ * A company's logo on a card, as a rounded rectangle (owner: logos are
+ * usually wide, a circle cut them): inside its story ring while it has live
  * stories (tapping that opens them), otherwise plain and part of the card.
  * The same size either way, so a ring never moves the card's layout.
  */
@@ -38,6 +39,7 @@ export default function CompanyLogoAvatar({
         hasUnseen={ring.hasUnseen}
         partial={ring.partial}
         size={size}
+        shape="rounded"
         onPress={ring.onPress}
       />
     );
@@ -46,8 +48,8 @@ export default function CompanyLogoAvatar({
   return (
     <View
       testID={testID}
-      className="items-center justify-center overflow-hidden rounded-full bg-[#FBEFCD]"
-      style={{ width: size, height: size }}
+      className="items-center justify-center overflow-hidden bg-[#FBEFCD]"
+      style={{ width: size, height: size, borderRadius: Math.round(size * 0.22) }}
     >
       {logoUrl ? (
         <Image
