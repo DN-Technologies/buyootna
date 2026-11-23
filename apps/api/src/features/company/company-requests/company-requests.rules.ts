@@ -172,11 +172,13 @@ export async function getVisibleRequestOrThrow(
   // A public request is a claim: once a company has accepted it, no other
   // company may open it or act on it (QA: an accepted public request still
   // opened for other companies, with «اصدار فاتورة» and «انهاء الطلب»)
+  // (and one marked accepted with no company on it is nobody's)
   const isOpenPublic =
     !!request &&
     request.targetIdentityId === null &&
-    (request.acceptedByIdentityId === null ||
-      request.acceptedByIdentityId === identityId);
+    (request.acceptedByIdentityId === identityId ||
+      (request.acceptedByIdentityId === null &&
+        request.status !== RequestStatus.ACCEPTED));
   const isVisible =
     !!request &&
     (request.targetIdentityId === identityId ||

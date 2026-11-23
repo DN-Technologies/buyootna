@@ -50,6 +50,15 @@ jest.mock('@/shared/api/reports.service', () => ({
 }));
 
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+// The company reading the request
+jest.mock('@/shared/store/useAuthStore', () => {
+  const state = { token: 't', activeIdentity: { id: 'company-me', type: 'COMPANY' } };
+  const useAuthStore = (select?: (s: typeof state) => unknown) =>
+    select ? select(state) : state;
+  useAuthStore.getState = () => state;
+  return { useAuthStore };
+});
+const ME = { id: 'company-me', name: 'شركتي', logoUrl: null, specialty: null, isVerified: false };
 // The viewer's zoom layer needs native Reanimated; each photo is plain here
 jest.mock('@/shared/components/media/ZoomableImage', () => {
   const { Text: RNText } = jest.requireActual('react-native');
@@ -396,7 +405,7 @@ describe('CompanyRequestDetailsScreen (real data)', () => {
   });
 
   it('مقبولة: اصدار فاتورة opens the invoice for this client', async () => {
-    mockDetails({ status: 'accepted' });
+    mockDetails({ status: 'accepted', provider: ME });
     const { getByTestId, queryByTestId } = await render(<CompanyRequestDetailsScreen />);
 
     expect(queryByTestId('request-details-accept-button')).toBeNull();
@@ -408,13 +417,30 @@ describe('CompanyRequestDetailsScreen (real data)', () => {
   });
 
   it('مقبولة: انهاء الطلب asks, then opens the end screen', async () => {
-    mockDetails({ status: 'accepted' });
+    mockDetails({ status: 'accepted', provider: ME });
     const { getByTestId, getByText } = await render(<CompanyRequestDetailsScreen />);
 
     await fireEvent.press(getByTestId('request-details-end-button'));
     expect(getByText('لا، مازال مستمرًا')).toBeTruthy();
     await fireEvent.press(getByText('نعم، انتهى'));
     expect(mockPush).toHaveBeenCalledWith('/(company)/(requests)/end/req-1');
+  });
+
+  // QA Critical: another company's accepted request offered both actions
+  it("another company's accepted request offers no invoice or finish", async () => {
+    mockDetails({
+      status: 'accepted',
+      provider: { ...ME, id: 'company-a', name: 'شركة أ' },
+    });
+    const { queryByTestId } = await render(<CompanyRequestDetailsScreen />);
+    expect(queryByTestId('request-details-invoice-button')).toBeNull();
+    expect(queryByTestId('request-details-end-button')).toBeNull();
+  });
+
+  it('an accepted request with no company on it offers no actions either', async () => {
+    mockDetails({ status: 'accepted', provider: null });
+    const { queryByTestId } = await render(<CompanyRequestDetailsScreen />);
+    expect(queryByTestId('request-details-invoice-button')).toBeNull();
   });
 
   it('an ended request has no actions', async () => {

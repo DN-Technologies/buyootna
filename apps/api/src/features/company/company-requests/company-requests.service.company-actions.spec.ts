@@ -273,14 +273,51 @@ describe('CompanyRequestsService: a company accepts, rejects and responds', () =
     });
 
     it("a closed request can't be answered", async () => {
+      // Its own accepted request: it sees it, but it is closed
       prisma.companyRequest.findUnique.mockResolvedValue({
         ...baseRequest,
         targetIdentityId: null,
         status: 'ACCEPTED',
+        acceptedByIdentityId: 'company-1',
       });
       await expect(service.respond('req-1', 'company-1', dto)).rejects.toThrow(
         ConflictException,
       );
+    });
+
+    // QA Critical: an accepted public request with no company on it (older
+    // data) was open to every company
+    it("an accepted public request with no company on it is no other company's", async () => {
+      prisma.companyRequest.findUnique.mockResolvedValue({
+        ...baseRequest,
+        targetIdentityId: null,
+        status: 'ACCEPTED',
+        acceptedByIdentityId: null,
+      });
+      await expect(service.respond('req-1', 'company-1', dto)).rejects.toThrow(
+        NotFoundException,
+      );
+      await expect(
+        service.complete('req-1', 'company-1', 'in_app'),
+      ).rejects.toThrow(NotFoundException);
+      await expect(service.findOne('req-1', 'company-1')).rejects.toThrow(
+        NotFoundException,
+      );
+    });
+
+    it("another company's accepted public request can't be opened or finished", async () => {
+      prisma.companyRequest.findUnique.mockResolvedValue({
+        ...baseRequest,
+        targetIdentityId: null,
+        status: 'ACCEPTED',
+        acceptedByIdentityId: 'company-a',
+      });
+      await expect(service.findOne('req-1', 'company-1')).rejects.toThrow(
+        NotFoundException,
+      );
+      await expect(
+        service.complete('req-1', 'company-1', 'in_app'),
+      ).rejects.toThrow(NotFoundException);
     });
   });
 
