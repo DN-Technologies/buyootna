@@ -1,0 +1,77 @@
+# Stories: fast like WhatsApp
+
+> Roadmap for making stories quick to post and quick to watch. Kept up to date as each phase lands.
+> **ملخص:** القصص كانت بطيئة في النشر والمشاهدة. المرحلة الأولى (صور أصغر، نشر في الخلفية، تحميل الفيديو التالي مسبقاً، حفظ القصة على الجهاز 24 ساعة) تصل بتحديث OTA. المرحلة الثانية (CloudFront) جاهزة في الكود وتحتاج إعداد AWS. المرحلة الثالثة (ضغط الفيديو على الجهاز، الرفع بعد إغلاق التطبيق، HLS) تحتاج نسخة تطبيق جديدة 1.8.0.
+
+## Why stories were slow (2026-11-23)
+
+| | Before |
+|---|---|
+| Photo upload | Full camera size, often 3–5 MB |
+| Posting | The composer waited for every byte, then publish |
+| Poster and video | Uploaded one after the other |
+| Storage | S3 `eu-north-1` (Stockholm), no CDN, so every request crosses Europe |
+| Links | Presigned per request: they change every time, so nothing could be cached |
+| Phone cache | Memory only: reopening a story downloaded it again |
+| Next story | Next photo prefetched; the next **video** started loading only on screen |
+
+**What to watch:**
+- Time from «نشر» to the story showing in the tray.
+- Time from opening a story to its first frame.
+- Spinner frequency between stories.
+- Upload size per photo.
+
+## Phase 1: app only (OTA 1.7.0) — status: in PR A
+
+1. **Screen-sized photos.**
+   - Before upload, a photo is resized to at most 1080 × 1920 and saved as JPEG 0.8: about 150–400 KB instead of 3–5 MB.
+   - A video's poster is shrunk the same way.
+   - Code: `features/stories/storyPhotoShrink.ts`.
+2. **Post in the background.**
+   - The composer closes at once. «قصتك» in the tray shows the % uploaded, then «جاري النشر…».
+   - A failed post shows a red ! and «تعذر النشر»; tapping it offers «إعادة المحاولة» or «حذف».
+   - Code: `features/stories/storyUploadStore.ts` and `StoryTray`.
+   - Limit: it uploads while the app is open (phase 3 removes that).
+3. **Poster and video upload together** (`uploadThenPublish`; the retries are unchanged).
+4. **The next video buffers ahead.** While a story plays, the next video gets a hidden, muted player that's already loading. The story takes it over when it comes up. Code: `features/stories/storyVideoPreload.ts`.
+
+## Phase 2: cache and CDN — status: app part in PR A; API in PR B (needs AWS)
+
+1. **Kept on the phone for the story's 24 hours** (owner's choice: speed).
+   - Photos and posters are saved to disk under a key per story (`story:<id>`), so a fresh signed link still finds the saved file. Videos use the player's cache, capped at 200 MB.
+   - At each viewer open, files of expired stories are deleted; an expired video clears the video cache.
+   - Code: `features/stories/storyCache.ts`.
+2. **CloudFront in front of the story files.** Code in PR B; it's off until it's configured.
+   - With CloudFront, files come from an edge near Kuwait and are cached there.
+   - Links are signed until the story's own expiry, so a story keeps the **same link for its whole life**. The phone's video cache and the CDN can then reuse it.
+   - Without the settings, the API keeps the S3 presigned links as today.
+
+   **AWS setup** (owner, or Claude with your OK and console/CLI access):
+   1. CloudFront → *Create distribution*. Origin: the stories bucket (`AWS_S3_BUCKET_NAME`, `eu-north-1`) with **Origin Access Control**. Update the bucket policy as CloudFront suggests.
+   2. *Restrict viewer access* → Yes, with a **trusted key group**.
+      - Create a key pair locally: `openssl genrsa -out cf.pem 2048 && openssl rsa -pubout -in cf.pem -out cf.pub`.
+      - Upload `cf.pub` as a public key and add it to a key group.
+   3. Cache policy: cache key = path only (**no** query strings, headers or cookies); TTL min 0, default/max 86400.
+   4. Price class: *Use all edge locations* (includes the Middle East).
+   5. On the server, add to `apps/api/.env`, then CD:
+      ```
+      CLOUDFRONT_DOMAIN=dxxxxxxxx.cloudfront.net
+      CLOUDFRONT_KEY_PAIR_ID=Kxxxxxxxxxxxxx
+      CLOUDFRONT_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n…\n-----END RSA PRIVATE KEY-----"
+      ```
+   6. Check: a story's `mediaUrl` starts with the CloudFront domain and the same story returns the same link twice.
+3. **Optional:** a Middle East bucket for stories (`me-central-1` UAE or `me-south-1` Bahrain). Less needed once CloudFront is on.
+
+## Phase 3: next app build (1.8.0) — status: planned
+
+These need new native modules, so a new store build; they can't ship by OTA:
+- **On-phone video compression.**
+  - With `react-native-compressor` (or a native AVAssetExportSession / Media3 transform), about 2–2.5 Mbps at 720p.
+  - A 60 s video becomes about 15–18 MB, or less with a lower bitrate.
+- **Upload after the app is closed.** `expo-background-task` plus native background `URLSession` / WorkManager uploads, so posting survives leaving the app.
+- **Server-side HLS** (AWS MediaConvert, 3 qualities).
+  - Instant start and adaptive quality on weak networks.
+  - Needs infra and a per-minute cost estimate before approval.
+  - Note: on iOS, expo-video can't cache HLS.
+
+**Order:** compression first (biggest upload win), then background upload, then HLS only if needed after measuring.

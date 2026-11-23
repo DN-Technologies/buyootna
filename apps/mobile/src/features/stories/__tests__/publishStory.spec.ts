@@ -137,18 +137,23 @@ describe('publishStory (video)', () => {
     expect(s.publish).toHaveBeenCalledWith('v1', {});
   });
 
-  it('a failed poster stops before the video, and both are retried', async () => {
+  // The poster and the video go up together (faster than one after the
+  // other); a failed poster sends both again
+  it('a failed poster is retried with the video', async () => {
     const s = videoService();
     s.uploadToSlot
       .mockResolvedValueOnce(500) // poster
+      .mockResolvedValueOnce(200) // video
       .mockResolvedValueOnce(200) // poster, again
-      .mockResolvedValueOnce(200); // video
+      .mockResolvedValueOnce(200); // video, again
     await publishStory(s, video, {}, undefined, () => NOW);
     expect(s.uploadToSlot.mock.calls.map((c) => c[1])).toEqual([
       'file:///poster.jpg',
+      'file:///v.mp4',
       'file:///poster.jpg',
       'file:///v.mp4',
     ]);
+    expect(s.publish).toHaveBeenCalled();
   });
 
   it('a video that will not upload says so', async () => {

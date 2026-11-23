@@ -2,7 +2,6 @@ import { useRouter } from 'expo-router';
 
 import { chatService } from '@/shared/api/chat.service';
 import { storiesService } from '@/shared/api/stories.service';
-import { showAlert } from '@/shared/utils/alert';
 
 import type { StoryAuthorStories, ViewerStory } from '../types';
 
@@ -22,12 +21,16 @@ export function useStoryActions({
   current,
   afterDelete,
   setReplying,
+  notify,
 }: {
   author: StoryAuthorStories | undefined;
   current: ViewerStory | undefined;
   afterDelete: () => Promise<unknown>;
   // The viewer pauses the story while a reply opens the chat
   setReplying: (replying: boolean) => void;
+  // A short message shown inside the viewer: the app's alert would open
+  // behind it (the viewer is a full-screen native screen)
+  notify: (message: string) => void;
 }) {
   const router = useRouter();
 
@@ -54,7 +57,7 @@ export function useStoryActions({
         },
       });
     } catch (error) {
-      showAlert('تنبيه', serverMessage(error) ?? 'تعذر بدء المحادثة');
+      notify(serverMessage(error) ?? 'تعذر بدء المحادثة');
     } finally {
       setReplying(false);
     }
@@ -64,9 +67,9 @@ export function useStoryActions({
     if (!current) return;
     try {
       await storiesService.report(current.id, reason, description);
-      showAlert('تم الإرسال', 'تم إرسال البلاغ بنجاح وسيقوم فريق الدعم بمراجعته.');
+      notify('تم إرسال البلاغ، وسيراجعه فريق الدعم');
     } catch (error) {
-      showAlert('خطأ', serverMessage(error) ?? 'تعذر إرسال البلاغ');
+      notify(serverMessage(error) ?? 'تعذر إرسال البلاغ');
     }
   };
 
@@ -76,7 +79,7 @@ export function useStoryActions({
       await storiesService.remove(current.id);
       await afterDelete();
     } catch (error) {
-      showAlert('خطأ', serverMessage(error) ?? 'تعذر حذف القصة');
+      notify(serverMessage(error) ?? 'تعذر حذف القصة');
     }
   };
 

@@ -13,7 +13,7 @@ const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * What stories and reels share: an upload slot, the files straight to S3 (a
- * poster first, then the file, whose progress is reported), then publish (the
+ * poster and the file together; the file's progress is reported), then publish (the
  * server checks the files). A failed upload is retried once with the same
  * links while they are valid, otherwise with a new slot; a publish that finds
  * the files not there yet is retried once.
@@ -48,13 +48,14 @@ export async function uploadThenPublish<S extends Slot, Result>({
   const ok = (status: number) => status >= 200 && status < 300;
   const safePut = (...args: Parameters<typeof put>) =>
     put(...args).catch(() => 0);
+  // The poster and the file go up together (they were one after the other)
   const upload = async (slot: S): Promise<number> => {
-    if (posterUri) {
-      if (!slot.poster) return 0;
-      const posterStatus = await safePut(slot.poster, posterUri);
-      if (!ok(posterStatus)) return posterStatus;
-    }
-    return safePut(slot.media, mediaUri, onProgress);
+    if (posterUri && !slot.poster) return 0;
+    const [posterStatus, mediaStatus] = await Promise.all([
+      posterUri && slot.poster ? safePut(slot.poster, posterUri) : Promise.resolve(200),
+      safePut(slot.media, mediaUri, onProgress),
+    ]);
+    return ok(posterStatus) ? mediaStatus : posterStatus;
   };
 
   let slot = await createSlot();

@@ -18,6 +18,8 @@ describe('StoriesMediaService', () => {
     signedMediaUrl: jest.fn(
       (key: string, ttl: number) => `https://s3.example/${key}?ttl=${ttl}`,
     ),
+    // CloudFront: off unless a test turns it on
+    cdnSignedUrl: jest.fn((): string | null => null),
   };
   const service = new StoriesMediaService(storage as unknown as StorageService);
   const story = {
@@ -212,6 +214,58 @@ describe('StoriesMediaService', () => {
       );
       expect(storage.signedMediaUrl).toHaveBeenCalledWith(KEY, 900);
       expect(links.urlExpiresAt).toEqual(new Date('2026-10-20T12:15:00.000Z'));
+    });
+
+    // Stories fast (phase 2): one CloudFront link for the story's life
+    describe('with CloudFront', () => {
+      beforeEach(() => {
+        storage.cdnSignedUrl.mockImplementation(
+          (key: string, exp: number) =>
+            `https://cdn.example/${key}?Expires=${exp}`,
+        );
+      });
+      afterEach(() => storage.cdnSignedUrl.mockImplementation(() => null));
+
+      it('signs until the story expires, the same link every time', async () => {
+        const live = {
+          id: STORY,
+          mediaKey: KEY,
+          posterKey: `${KEY}.poster.jpg`,
+          expiresAt: new Date('2026-10-21T00:00:00.000Z'),
+        };
+        const exp = Date.parse('2026-10-21T00:00:00.000Z') / 1000;
+        const first = await service.linksFor(live, now);
+        const later = await service.linksFor(
+          live,
+          new Date('2026-10-20T18:30:00.000Z'),
+        );
+        expect(first.mediaUrl).toBe(
+          `https://cdn.example/${KEY}?Expires=${exp}`,
+        );
+        expect(first.posterUrl).toBe(
+          `https://cdn.example/${KEY}.poster.jpg?Expires=${exp}`,
+        );
+        expect(later.mediaUrl).toBe(first.mediaUrl);
+        expect(first.urlExpiresAt).toEqual(live.expiresAt);
+        expect(storage.signedMediaUrl).not.toHaveBeenCalled();
+      });
+
+      it('after its 24 hours: an hourly link, the same within the hour', async () => {
+        const old = {
+          id: STORY,
+          mediaKey: KEY,
+          posterKey: null,
+          expiresAt: new Date('2026-10-01T00:00:00.000Z'),
+        };
+        const a = await service.linksFor(old, now, { afterExpiry: true });
+        const b = await service.linksFor(
+          old,
+          new Date('2026-10-20T12:40:00.000Z'),
+          { afterExpiry: true },
+        );
+        expect(a.mediaUrl).toBe(b.mediaUrl);
+        expect(a.urlExpiresAt).toEqual(new Date('2026-10-20T14:00:00.000Z'));
+      });
     });
   });
 

@@ -11,6 +11,7 @@ import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
 import StoryComposer from '../components/StoryComposer';
+import { useStoryUploadStore } from '../storyUploadStore';
 
 jest.mock('@gorhom/bottom-sheet');
 const mockRouter = { back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true };
@@ -289,7 +290,9 @@ describe('StoryComposer', () => {
     expect(mockRouter.back).toHaveBeenCalled();
   });
 
-  it('a refused publish says why and stays open', async () => {
+  // Posting runs in the background (WhatsApp style): the composer closes at
+  // once, and a refused post waits on the author's ring with why
+  it('a refused publish closes the composer and waits on the ring with why', async () => {
     (storiesService.publish as jest.Mock).mockRejectedValue({
       response: { data: { code: 'STORY_LIMIT' } },
     });
@@ -298,9 +301,16 @@ describe('StoryComposer', () => {
     await act(async () => {
       await fireEvent.press(screen.getByTestId('composer-publish'));
     });
-    expect(showAlert).toHaveBeenCalledWith('تعذر نشر القصة', 'وصلت للحد الأقصى من القصص، حاول لاحقاً');
-    expect(mockRouter.back).not.toHaveBeenCalled();
-    expect(screen.getByTestId('composer-publish')).toBeTruthy();
+    expect(mockRouter.back).toHaveBeenCalled();
+    await waitFor(() =>
+      expect(useStoryUploadStore.getState().post).toEqual(
+        expect.objectContaining({
+          status: 'failed',
+          error: 'وصلت للحد الأقصى من القصص، حاول لاحقاً',
+        }),
+      ),
+    );
+    useStoryUploadStore.getState().discard();
   });
 
   it('a company without a subscription gets the plans prompt', async () => {

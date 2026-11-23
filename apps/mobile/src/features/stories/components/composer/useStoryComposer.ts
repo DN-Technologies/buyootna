@@ -1,23 +1,17 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getInfoAsync } from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import { useState } from 'react';
 
-import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
-import { storiesService } from '@/shared/api/stories.service';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
 import { useActiveIdentityId } from '../../hooks/useStoriesQueries';
-import {
-  publishStory,
-  type StoryMedia,
-  storyPublishErrorMessage,
-} from '../../publishStory';
+import type { StoryMedia } from '../../publishStory';
 import {
   STORY_POSTER_MAX_BYTES,
   STORY_VIDEO_MAX_MS,
@@ -26,6 +20,8 @@ import {
   storyVideoProblem,
   storyVideoType,
 } from '../../storyPhoto';
+import { shrinkStoryPhoto } from '../../storyPhotoShrink';
+import { useStoryUploadStore } from '../../storyUploadStore';
 import {
   getVideoEditor,
   initialTrim,
@@ -90,9 +86,12 @@ export function useStoryComposer() {
 
   const [media, setMedia] = useState<StoryMedia | null>(null);
   const [preparing, setPreparing] = useState(false);
+  const queryClient = useQueryClient();
   const [caption, setCaption] = useState('');
   const [propertyId, setPropertyId] = useState<string>(NO_LISTING);
-  const [progress, setProgress] = useState<number | null>(null);
+  // The upload runs in the background now (storyUploadStore): the composer
+  // never shows a progress of its own
+  const progress: number | null = null;
   // The video's kept part and sound (trimmer only)
   const [trim, setTrim] = useState<TrimRange>(initialTrim(null));
   const [muted, setMuted] = useState(false);
@@ -174,7 +173,13 @@ export function useStoryComposer() {
       );
       return;
     }
-    setMedia({ kind: 'IMAGE', uri: asset.uri, type, sizeBytes: size });
+    setMedia({
+      kind: 'IMAGE',
+      uri: asset.uri,
+      type,
+      sizeBytes: size,
+      size: asset.width && asset.height ? { width: asset.width, height: asset.height } : undefined,
+    });
   };
 
   const pickFromLibrary = async () => {
@@ -263,33 +268,35 @@ export function useStoryComposer() {
   };
 
   const publish = async () => {
-    if (!media || progress !== null || preparing) return;
+    if (!media || preparing) return;
+    if (useStoryUploadStore.getState().post?.status === 'uploading') {
+      showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
+      return;
+    }
+    setPreparing(true);
     let ready: StoryMedia | null = media;
     if (media.kind === 'VIDEO') {
-      setPreparing(true);
       ready = await preparedVideo(media);
-      setPreparing(false);
-      if (!ready) return;
-    }
-    setProgress(0);
-    try {
-      await publishStory(
-        storiesService,
-        ready,
-        {
-          caption,
-          propertyId: propertyId === NO_LISTING ? undefined : propertyId,
-        },
-        setProgress,
-      );
-      close();
-    } catch (error) {
-      if (!handleSubscriptionRequired(error, router)) {
-        showAlert('تعذر نشر القصة', storyPublishErrorMessage(error));
+      // A screen-sized poster (it's shown first, while the video loads)
+      if (ready?.kind === 'VIDEO') {
+        const poster = await shrinkStoryPhoto(ready.poster.uri);
+        if (poster) ready = { ...ready, poster: { uri: poster.uri, sizeBytes: poster.sizeBytes } };
       }
-    } finally {
-      setProgress(null);
+    } else {
+      // Screen-sized: about 10× smaller than the camera's photo
+      const small = await shrinkStoryPhoto(media.uri, media.size);
+      if (small) ready = { ...media, uri: small.uri, type: small.type, sizeBytes: small.sizeBytes };
     }
+    setPreparing(false);
+    if (!ready) return;
+    // Posts in the background: the author's ring shows the progress
+    // (WhatsApp style; it used to wait here until the upload finished)
+    useStoryUploadStore.getState().start(
+      ready,
+      { caption, propertyId: propertyId === NO_LISTING ? undefined : propertyId },
+      () => void queryClient.invalidateQueries({ queryKey: ['stories'] }),
+    );
+    close();
   };
 
   return {
