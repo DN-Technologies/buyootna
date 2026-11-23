@@ -9,6 +9,35 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-ad-type-cards",
+      title: {
+        en: "Office add ad: «إعلان عادي» / «إعلان مميز» cards, as for companies and individuals",
+        ar: "إضافة إعلان للمكتب: بطاقتا «إعلان عادي» / «إعلان مميز» كما للشركات والأفراد",
+      },
+      priority: "P2",
+      story: {
+        en: "QA: an office's «نوع اعلانك» showed one grey card with «لديك 1», without saying which kind of ad it was. It now uses the same cards as companies and individuals: «إعلان عادي» and «إعلان مميز» (gold gradient), each with its icon and what's left, the chosen one outlined. A kind with none left is greyed out; with only مميز left the screen starts on it.",
+        ar: "QA: كان «نوع اعلانك» للمكتب يعرض بطاقة رمادية واحدة «لديك 1» دون أن يذكر نوع الإعلان. صار يستخدم بطاقات الشركات والأفراد نفسها: «إعلان عادي» و«إعلان مميز» (بتدرج ذهبي)، لكل منهما أيقونته وما تبقى منه، والمختار محاط بإطار. النوع الذي لم يبقَ منه شيء يظهر باهتاً، وإن بقي المميز وحده تبدأ الشاشة عليه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Office add ad shows «إعلان عادي» and «إعلان مميز» with their counts.",
+          "A kind with 0 left is greyed out and can't be picked.",
+          "With only مميز left, «إعلان مميز» is chosen at the start.",
+        ],
+        ar: [
+          "إضافة إعلان للمكتب تعرض «إعلان عادي» و«إعلان مميز» بعددهما.",
+          "النوع الذي بقي منه 0 باهت ولا يمكن اختياره.",
+          "إن بقي المميز وحده يُختار «إعلان مميز» من البداية.",
+        ],
+      },
+      testScenarios: {
+        en: ["As an office with only normal ads, then with both kinds.", "Automated: OfficePlanQuotaSelector.spec, office-add.spec."],
+        ar: ["كمكتب بإعلانات عادية فقط، ثم بالنوعين.", "آلياً: OfficePlanQuotaSelector.spec وoffice-add.spec."],
+      },
+      updatedIn: "fix/office-ad-type-label",
+    },
+    {
       id: "mobile-office-verification-activities",
       title: {
         en: "Office «طلب التوثيق»: النشاط is three checkboxes (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
