@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import {
   BottomSheetModal,
+  BottomSheetScrollView,
   BottomSheetTextInput,
-  BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import * as DocumentPicker from 'expo-document-picker';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
@@ -127,7 +127,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
     const sheetRef = useRef<BottomSheetModal>(null);
     useImperativeHandle(ref, () => sheetRef.current as BottomSheetModal);
     const activitySheetRef = useRef<BottomSheetModal>(null);
-    const { bottom } = useSafeAreaInsets();
+    const { bottom, top } = useSafeAreaInsets();
 
     const [activity, setActivity] = useState('');
     // An office ticks its activities instead (QA)
@@ -196,13 +196,15 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
         <BottomSheetModal
           ref={sheetRef}
           enableDynamicSizing
+          // Never above the status bar; taller content scrolls inside
+          topInset={top}
           backdropComponent={renderSheetBackdrop}
           handleIndicatorStyle={SHEET_HANDLE}
           backgroundStyle={SHEET_BACKGROUND}
           keyboardBehavior="interactive"
           keyboardBlurBehavior="restore"
         >
-          <BottomSheetView>
+          <BottomSheetScrollView keyboardShouldPersistTaps="handled">
             <View className="px-4">
               <SheetHeader
                 title="تقديم طلب توثيق"
@@ -343,7 +345,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                 )}
               </TouchableOpacity>
             </View>
-          </BottomSheetView>
+          </BottomSheetScrollView>
         </BottomSheetModal>
 
         <SelectionBottomSheet
