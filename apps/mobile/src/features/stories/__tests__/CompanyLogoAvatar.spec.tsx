@@ -21,6 +21,21 @@ describe('CompanyLogoAvatar', () => {
     expect(queryByTestId('logo-unseen')).toBeNull();
   });
 
+  // Owner: company logos as rounded rectangles, not circles (a circle cut
+  // wide logos); the stories tray stays round
+  it('is a rounded rectangle, with or without its story ring', async () => {
+    const plain = await render(
+      <CompanyLogoAvatar testID="logo" name="شركة" logoUrl="https://x/y.png" />,
+    );
+    expect(plain.getByTestId('logo')).toHaveStyle({ borderRadius: 14 });
+    await plain.unmount();
+
+    const ringed = await render(
+      <CompanyLogoAvatar testID="logo" name="شركة" ring={ring({ hasUnseen: false })} />,
+    );
+    expect(ringed.getByTestId('logo-seen')).toHaveStyle({ borderRadius: 14 });
+  });
+
   it('the first letter when there is no logo', async () => {
     const { getByText } = await render(
       <CompanyLogoAvatar name="  شركة" logoUrl="" />,
