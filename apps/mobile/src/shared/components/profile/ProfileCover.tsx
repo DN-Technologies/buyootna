@@ -11,6 +11,9 @@ interface ProfileCoverProps {
   // The band's height without a cover (as each card had it)
   bandHeight: number;
   testID?: string;
+  // Always the 3:1 shape, even without a cover (edit profile shows where
+  // it will go; QA: at the band's height the empty picker was 0 tall)
+  alwaysRatio?: boolean;
   // What sits on it (the public profiles' logo badge)
   children?: ReactNode;
 }
@@ -20,12 +23,22 @@ interface ProfileCoverProps {
  * With a cover: full width at 3:1, the navy band showing until it loads.
  * Without one: the navy band at the card's usual height, as before.
  */
-export default function ProfileCover({ uri, bandHeight, testID, children }: ProfileCoverProps) {
+export default function ProfileCover({
+  uri,
+  bandHeight,
+  testID,
+  alwaysRatio = false,
+  children,
+}: ProfileCoverProps) {
   return (
     <View
       testID={testID}
       className="relative w-full"
-      style={uri ? { aspectRatio: COVER_RATIO, backgroundColor: NAVY } : { height: bandHeight, backgroundColor: NAVY }}
+      style={
+        uri || alwaysRatio
+          ? { aspectRatio: COVER_RATIO, backgroundColor: NAVY }
+          : { height: bandHeight, backgroundColor: NAVY }
+      }
     >
       {uri ? (
         <Image
