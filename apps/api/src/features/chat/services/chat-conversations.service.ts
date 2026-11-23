@@ -85,6 +85,19 @@ export function conversationSearchWhere(
   };
 }
 
+/**
+ * A chat starts empty (a "contact" tap or a story's «رد» opens it before any
+ * message). Its opener lists it at once, with the «بدء المحادثة»
+ * placeholder; the other side only once a message is sent -- opening a chat
+ * must not show them who looked (QA High: viewing a company's story put the
+ * viewer in its المحادثات).
+ */
+export const listedFor = (
+  identityId: string,
+): Prisma.ConversationWhereInput => ({
+  OR: [{ messages: { some: {} } }, { startedByIdentityId: identityId }],
+});
+
 @Injectable()
 export class ChatConversationsService {
   constructor(
@@ -223,6 +236,7 @@ export class ChatConversationsService {
           data: {
             propertyId: validPropertyId,
             requestId: validRequestId,
+            startedByIdentityId: identityId,
             participants: {
               create: [
                 { userId, identityId },
@@ -280,14 +294,13 @@ export class ChatConversationsService {
 
     const conversations = await this.prisma.conversation.findMany({
       where: {
-        ...mine,
-        ...(query?.trim() ? conversationSearchWhere(identityId, query) : {}),
-        // NOTE: deliberately no `messages: { some: {} }` filter here. A
-        // conversation starts empty (created by "contact" taps before any
-        // message is sent), and filtering it out made newly initiated chats
-        // invisible in the inbox until the first message persisted -- the
-        // clients already render a "بدء المحادثة" placeholder for empty
-        // rooms, so they are meant to be listed.
+        AND: [
+          ...(mine.AND as Prisma.ConversationWhereInput[]),
+          ...(query?.trim()
+            ? [conversationSearchWhere(identityId, query)]
+            : []),
+          listedFor(identityId),
+        ],
       },
       include: {
         property: {
@@ -410,9 +423,14 @@ export class ChatConversationsService {
     );
 
     const total = await this.prisma.conversation.count({
-      // Keep in sync with the list query above: empty (newly initiated)
-      // conversations count too, blocked accounts' don't
-      where: mine,
+      // Keep in sync with the list query above: blocked accounts' don't
+      // count, nor an empty chat the other side opened
+      where: {
+        AND: [
+          ...(mine.AND as Prisma.ConversationWhereInput[]),
+          listedFor(identityId),
+        ],
+      },
     });
 
     return {
