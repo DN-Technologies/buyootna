@@ -4,7 +4,6 @@ import {
   BottomSheetScrollView,
   BottomSheetTextInput,
 } from '@gorhom/bottom-sheet';
-import * as DocumentPicker from 'expo-document-picker';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -25,6 +24,7 @@ import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 import ExpiryDatePicker from './ExpiryDatePicker';
 import { formatExpiryDate } from './format';
 import OfficeActivities, { joinActivities, toggleActivity } from './OfficeActivities';
+import { pickLicenseFile } from './pickLicense';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
 import { LicenseFile, verificationService } from './verification.service';
 import {
@@ -34,22 +34,8 @@ import {
   SheetHeader,
 } from './VerificationParts';
 
-// «بحد أقصى 10 ميجا لكل ملف»
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
-
-export async function pickLicenseFile(): Promise<LicenseFile | null> {
-  const result = await DocumentPicker.getDocumentAsync({
-    type: ['image/jpeg', 'image/png', 'image/svg+xml', 'application/pdf'],
-    copyToCacheDirectory: true,
-  });
-  if (result.canceled || !result.assets.length) return null;
-  const asset = result.assets[0];
-  if (asset.size && asset.size > MAX_FILE_BYTES) {
-    showAlert('تنبيه', 'حجم الملف أكبر من 10 ميجا');
-    return null;
-  }
-  return { uri: asset.uri, name: asset.name, mimeType: asset.mimeType };
-}
+// «صورة الرخصة»: from the photo library, the camera or Files (pickLicense)
+export { pickLicenseFile };
 
 function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
