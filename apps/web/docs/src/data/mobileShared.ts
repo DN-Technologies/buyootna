@@ -9,6 +9,43 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "stories-fast-phase-1",
+      title: {
+        en: "Stories fast like WhatsApp: smaller photos, posting in the background, next video ready, kept for 24 h",
+        ar: "قصص سريعة مثل واتساب: صور أصغر، نشر في الخلفية، الفيديو التالي جاهز، وحفظ 24 ساعة",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: stories were slow to post and to watch. Photos are now made screen-sized (1080 × 1920, JPEG) before upload — about 10× smaller. «نشر» closes the composer at once and «قصتك» shows the % uploaded («جاري النشر…»); a failed post shows a red ! («تعذر النشر») with «إعادة المحاولة» or «حذف». A video's poster and file upload together. While a story plays, the next video already buffers, so it starts without a spinner. A story's photo, poster and video stay on the phone for its 24 hours (reopening is instant), then are removed. Roadmap and next phases (CloudFront, on-phone video compression) in docs/stories-performance.md.",
+        ar: "المالك: القصص كانت بطيئة في النشر والمشاهدة. صارت الصور تُصغَّر لمقاس الشاشة (1080 × 1920، JPEG) قبل الرفع — أصغر بنحو 10 مرات. «نشر» يغلق الشاشة فوراً و«قصتك» تعرض نسبة الرفع («جاري النشر…»)، والنشر الفاشل يظهر بعلامة ! حمراء («تعذر النشر») مع «إعادة المحاولة» أو «حذف». صورة الفيديو والفيديو يُرفعان معاً. وأثناء عرض قصة يُحمَّل الفيديو التالي مسبقاً فيبدأ دون انتظار. وتبقى صورة القصة وفيديوها على الجهاز طوال 24 ساعتها (إعادة فتحها فورية) ثم تُحذف. الخطة والمراحل التالية (CloudFront، ضغط الفيديو على الجهاز) في docs/stories-performance.md.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Posting a photo story closes the composer at once; «قصتك» shows the progress and the story appears in seconds.",
+          "A failed post (e.g. no connection) shows on «قصتك» with retry and delete.",
+          "The next video story starts with no spinner.",
+          "Reopening a story within 24 h is instant; after it expires its files are removed from the phone.",
+        ],
+        ar: [
+          "نشر قصة صورة يغلق الشاشة فوراً، و«قصتك» تعرض التقدم وتظهر القصة خلال ثوانٍ.",
+          "النشر الفاشل (مثلاً دون اتصال) يظهر على «قصتك» مع إعادة المحاولة والحذف.",
+          "قصة الفيديو التالية تبدأ دون مؤشر تحميل.",
+          "إعادة فتح قصة خلال 24 ساعة فورية، وبعد انتهائها تُحذف ملفاتها من الجهاز.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Post a camera photo; post with flight mode then retry; watch a company with two video stories; reopen a story.",
+          "Automated: storyPhotoShrink, storyUploadStore, storyCache, storyVideoPreload, StoryTray, StoryVideo, StoryViewer, StoryComposer, publishStory specs.",
+        ],
+        ar: [
+          "انشر صورة من الكاميرا؛ انشر بوضع الطيران ثم أعد المحاولة؛ شاهد شركة لها قصتا فيديو؛ أعد فتح قصة.",
+          "آلياً: storyPhotoShrink وstoryUploadStore وstoryCache وstoryVideoPreload وStoryTray وStoryVideo وStoryViewer وStoryComposer وpublishStory.",
+        ],
+      },
+      updatedIn: "feat/stories-fast",
+    },
+    {
       id: "story-options-menu-inside",
       title: {
         en: "Story ⋮: a WhatsApp-style menu inside the story (it showed nothing until the story closed)",

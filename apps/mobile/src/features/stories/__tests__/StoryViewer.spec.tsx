@@ -207,9 +207,13 @@ describe('StoryViewer', () => {
     expect(screen.getByTestId('story-author-name')).toHaveTextContent('شركة a1');
   });
 
-  it('story media is kept in memory only, never on disk', async () => {
+  // Owner: speed, WhatsApp style — kept for the story's 24 hours under a
+  // key of its own (a new signed link still finds it), then removed
+  it('story media is kept on the phone for the story, under its own key', async () => {
     const screen = await render(<StoryViewer authorId="a1" source="feed" />);
-    expect(screen.getByTestId('story-image').props.cachePolicy).toBe('memory');
+    const image = screen.getByTestId('story-image');
+    expect(image.props.cachePolicy).toBe('memory-disk');
+    expect(image.props.source).toEqual(expect.objectContaining({ cacheKey: 'story:s2' }));
   });
 
   // As on Instagram: a story shot in the 9:16 camera fills the screen;

@@ -5,8 +5,10 @@ import { useCallback } from 'react';
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { showAlert } from '@/shared/utils/alert';
 
 import { useMyStories, useStoriesFeed } from '../hooks/useStoriesQueries';
+import { useStoryUploadStore } from '../storyUploadStore';
 import StoryRing from './StoryRing';
 
 /**
@@ -26,6 +28,9 @@ export default function StoryTray({
   const { isBusiness, activeIdentity, displayName, avatarUrl } =
     useIdentity();
   const mine = useMyStories(isBusiness);
+  // A story being posted in the background (WhatsApp style)
+  const post = useStoryUploadStore((s) => s.post);
+  const { retry, discard } = useStoryUploadStore.getState();
   const refetchMine = mine.refetch;
 
   useFocusEffect(
@@ -47,6 +52,15 @@ export default function StoryTray({
       params: { authorId: activeIdentity?.id ?? '', source: 'mine' },
     } as never);
 
+  const askAboutFailed = () =>
+    showAlert('تعذر نشر القصة', post?.error ?? undefined, [
+      { text: 'إعادة المحاولة', onPress: retry },
+      { text: 'حذف', style: 'destructive', onPress: discard },
+      { text: 'إلغاء', style: 'cancel' },
+    ]);
+  const posting = post?.status === 'uploading';
+  const failed = post?.status === 'failed';
+
   const own =
     canPost && activeIdentity ? (
       <View className="w-[68px] items-center gap-1" style={{ marginEnd: 12 }}>
@@ -55,8 +69,29 @@ export default function StoryTray({
             testID="story-ring-mine"
             author={{ name: displayName, logoUrl: avatarUrl ?? null }}
             hasUnseen={hasMine}
-            onPress={hasMine ? openMine : openComposer}
+            onPress={failed ? askAboutFailed : hasMine ? openMine : openComposer}
           />
+          {posting ? (
+            // Its progress over the photo, until it's posted
+            <View
+              testID="story-posting"
+              pointerEvents="none"
+              className="absolute inset-0 items-center justify-center rounded-full bg-black/45"
+            >
+              <Text className="font-cairo-bold text-[13px] text-white">
+                {`${Math.round((post?.progress ?? 0) * 100)}%`}
+              </Text>
+            </View>
+          ) : null}
+          {failed ? (
+            <View
+              testID="story-post-failed"
+              pointerEvents="none"
+              className="absolute right-0 top-0 size-6 items-center justify-center rounded-full border-2 border-white bg-[#D12121]"
+            >
+              <Text className="font-cairo-bold text-[12px] leading-[14px] text-white">!</Text>
+            </View>
+          ) : null}
           <TouchableOpacity
             testID="story-add"
             onPress={openComposer}
@@ -66,8 +101,11 @@ export default function StoryTray({
             <Feather name="plus" size={12} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
-        <Text numberOfLines={1} className="font-cairo-medium text-[11px] text-[#111111]">
-          قصتك
+        <Text
+          numberOfLines={1}
+          className={`font-cairo-medium text-[11px] ${failed ? 'text-[#D12121]' : 'text-[#111111]'}`}
+        >
+          {posting ? 'جاري النشر…' : failed ? 'تعذر النشر' : 'قصتك'}
         </Text>
       </View>
     ) : null;

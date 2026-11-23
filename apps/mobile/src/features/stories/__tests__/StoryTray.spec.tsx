@@ -3,6 +3,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { nameInitials } from '@/shared/utils/nameInitials';
 
 import StoryTray from '../components/StoryTray';
+import { useStoryUploadStore } from '../storyUploadStore';
 import type { FeedAuthor } from '../types';
 
 const mockPush = jest.fn();
@@ -11,6 +12,9 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (effect: () => void) => effect(),
 }));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
+jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+jest.mock('../publishStory', () => ({ publishStory: jest.fn(), storyPublishErrorMessage: jest.fn() }));
+jest.mock('@/shared/api/stories.service', () => ({ storiesService: {} }));
 
 let mockAuthors: FeedAuthor[] = [];
 const mockRefetch = jest.fn();
@@ -107,6 +111,33 @@ describe('StoryTray', () => {
       const screen = await render(<StoryTray />);
       expect(screen.getByTestId('story-tray')).toBeTruthy();
       expect(screen.getByText('قصتك')).toBeTruthy();
+    });
+
+    // WhatsApp style: a story being posted shows on «قصتك»
+    it('a story being posted shows its progress; a failed one offers retry or delete', async () => {
+      mockAuthors = [];
+      const post = {
+        id: 'p',
+        kind: 'IMAGE' as const,
+        previewUri: 'file://p.jpg',
+        progress: 0.42,
+        status: 'uploading' as const,
+        error: null,
+      };
+      useStoryUploadStore.setState({ post });
+      const screen = await render(<StoryTray />);
+      expect(screen.getByTestId('story-posting')).toHaveTextContent('42%');
+      expect(screen.getByText('جاري النشر…')).toBeTruthy();
+
+      const { showAlert } = jest.requireMock('@/shared/utils/alert');
+      useStoryUploadStore.setState({ post: { ...post, status: 'failed', error: 'تعذر رفع الصورة' } });
+      await screen.rerender(<StoryTray />);
+      expect(screen.getByTestId('story-post-failed')).toBeTruthy();
+      await fireEvent.press(screen.getByTestId('story-ring-mine'));
+      const [title, message, buttons] = (showAlert as jest.Mock).mock.calls[0];
+      expect([title, message]).toEqual(['تعذر نشر القصة', 'تعذر رفع الصورة']);
+      expect(buttons.map((b: { text: string }) => b.text)).toEqual(['إعادة المحاولة', 'حذف', 'إلغاء']);
+      useStoryUploadStore.setState({ post: null });
     });
 
     it('without stories, tapping it opens the composer', async () => {

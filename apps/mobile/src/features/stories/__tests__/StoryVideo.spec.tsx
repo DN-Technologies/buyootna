@@ -17,11 +17,21 @@ const mockPlayer = {
   }),
 };
 jest.mock('expo-video', () => ({
-  useVideoPlayer: jest.fn((_url: string, setup: (p: unknown) => void) => {
+  useVideoPlayer: jest.fn((_url: unknown, setup: (p: unknown) => void) => {
     setup(mockPlayer);
     return mockPlayer;
   }),
+  createVideoPlayer: jest.fn(),
   VideoView: 'VideoView',
+}));
+// The next video, buffered while the one before played
+let mockPreloaded: typeof mockPlayer | null = null;
+jest.mock('../storyVideoPreload', () => ({
+  takePreloadedStoryVideo: jest.fn(() => {
+    const p = mockPreloaded;
+    mockPreloaded = null;
+    return p;
+  }),
 }));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
 
@@ -32,6 +42,7 @@ const emit = (status: string) =>
 
 describe('StoryVideo', () => {
   const props = {
+    storyId: 'v1',
     url: 'https://s3.test/v.mp4',
     posterUrl: 'https://s3.test/poster.jpg',
     playing: false,
@@ -48,20 +59,35 @@ describe('StoryVideo', () => {
     mockPlayer.currentTime = 5;
   });
 
-  it('streams the link without caching, once, with no controls or picture-in-picture', async () => {
+  it('streams the link, cached for the story, with no controls or picture-in-picture', async () => {
     const screen = await render(<StoryVideo {...props} />);
-    expect(useVideoPlayer).toHaveBeenCalledWith('https://s3.test/v.mp4', expect.any(Function));
-    // A plain link: expo-video caches only a source with useCaching
-    expect(typeof (useVideoPlayer as jest.Mock).mock.calls[0][0]).toBe('string');
+    // Cached by the player for the story's 24 hours (then removed)
+    expect(useVideoPlayer).toHaveBeenCalledWith(
+      { uri: 'https://s3.test/v.mp4', useCaching: true },
+      expect.any(Function),
+    );
     expect(mockPlayer.loop).toBe(false);
     const view = screen.getByTestId('story-video');
     expect(view.props.nativeControls).toBe(false);
     expect(view.props.allowsPictureInPicture).toBe(false);
   });
 
-  it('shows the poster (in memory only) until the video is ready', async () => {
+  it('uses the player buffered ahead, and loads nothing again', async () => {
+    const buffered = { ...mockPlayer, release: jest.fn() };
+    mockPreloaded = buffered as typeof mockPlayer;
     const screen = await render(<StoryVideo {...props} />);
-    expect(screen.getByTestId('story-video-poster').props.cachePolicy).toBe('memory');
+    expect(screen.getByTestId('story-video').props.player).toBe(buffered);
+    // Its own player gets no source
+    expect((useVideoPlayer as jest.Mock).mock.calls[0][0]).toBeNull();
+    await screen.unmount();
+    expect(buffered.release).toHaveBeenCalled();
+  });
+
+  it('shows the poster (kept for the story) until the video is ready', async () => {
+    const screen = await render(<StoryVideo {...props} />);
+    const poster = screen.getByTestId('story-video-poster');
+    expect(poster.props.cachePolicy).toBe('memory-disk');
+    expect(poster.props.source).toEqual(expect.objectContaining({ cacheKey: 'story-poster:v1' }));
     await emit('readyToPlay');
     expect(props.onReady).toHaveBeenCalled();
     expect(screen.queryByTestId('story-video-poster')).toBeNull();

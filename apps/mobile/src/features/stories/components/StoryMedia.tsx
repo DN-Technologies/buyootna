@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { rememberStoryFiles, storyImageSource } from '../storyCache';
 import { storyFit } from '../storyFrame';
 import type { ViewerStory } from '../types';
 import StoryVideo from './StoryVideo';
@@ -37,25 +38,31 @@ export default function StoryMedia({
       {story.mediaType === 'VIDEO' ? (
         <StoryVideo
           key={story.id}
+          storyId={story.id}
           url={story.mediaUrl}
           posterUrl={story.posterUrl}
           playing={playing}
           restartKey={restartKey}
-          onReady={onReady}
+          onReady={() => {
+            void rememberStoryFiles(story);
+            onReady();
+          }}
           onWaiting={onWaiting}
           onError={onError}
         />
       ) : (
         <Image
           testID="story-image"
-          source={{ uri: story.mediaUrl }}
-          // Memory only: story media must not stay on the phone's disk
-          cachePolicy="memory"
+          source={storyImageSource(story)}
+          // Kept on the phone for the story's 24 hours, then removed
+          // (storyCache): reopening it is instant
+          cachePolicy="memory-disk"
           contentFit={fit}
           recyclingKey={story.id}
           style={StyleSheet.absoluteFill}
           onLoad={(e) => {
             setFit(storyFit(e.source.width, e.source.height));
+            void rememberStoryFiles(story);
             onReady();
           }}
           onError={onError}
