@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import { showAlert } from '@/shared/utils/alert';
 
-import { pickSquareImage, takeSquarePhoto } from '../pickImage';
+import { coverCropRect, pickSquareImage, takeSquarePhoto } from '../pickImage';
 
 jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: jest.fn(),
@@ -112,5 +112,18 @@ describe('takeSquarePhoto', () => {
     ];
     expect(title).toBe('الإذن مطلوب');
     expect(buttons.map((b) => b.text)).toEqual(['فتح الإعدادات', 'إلغاء']);
+  });
+});
+
+// «صورة الغلاف»: covers are a 3:1 band
+describe('coverCropRect', () => {
+  it('a tall photo keeps its middle band, full width', () => {
+    expect(coverCropRect(3000, 4000)).toEqual({ originX: 0, originY: 1500, width: 3000, height: 1000 });
+  });
+  it('a very wide photo keeps its middle part, full height', () => {
+    expect(coverCropRect(4000, 1000)).toEqual({ originX: 500, originY: 0, width: 3000, height: 1000 });
+  });
+  it('already 3:1: nothing to crop', () => {
+    expect(coverCropRect(1500, 500)).toBeNull();
   });
 });

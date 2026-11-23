@@ -19,7 +19,7 @@ describe('StoriesMediaService', () => {
       (key: string, ttl: number) => `https://s3.example/${key}?ttl=${ttl}`,
     ),
     // CloudFront: off unless a test turns it on
-    cdnSignedUrl: jest.fn((): string | null => null),
+    cdnSignedUrl: jest.fn((_key: string, _exp: number): string | null => null),
   };
   const service = new StoriesMediaService(storage as unknown as StorageService);
   const story = {

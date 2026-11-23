@@ -14,6 +14,9 @@ interface StoryRingProps {
   // «القصص» list (Figma 9377:35314): a solid gold, thin ring
   variant?: 'tray' | 'list';
   size?: number;
+  // 'rounded': a rounded rectangle (company logos on cards, owner); the
+  // stories tray stays round
+  shape?: 'circle' | 'rounded';
   onPress?: () => void;
   testID?: string;
 }
@@ -31,21 +34,26 @@ export default function StoryRing({
   partial = false,
   variant = 'tray',
   size = 64,
+  shape = 'circle',
   onPress,
   testID,
 }: StoryRingProps) {
   const isList = variant === 'list';
   // The list's ring is 1/34 of the avatar, with a hairline white gap
   const inner = isList ? size * 0.9412 : size - 6;
+  const rounded = shape === 'rounded';
+  const outerRadius = rounded ? Math.round(size * 0.22) : size / 2;
+  const innerRadius = rounded ? Math.max(4, outerRadius - (size - inner) / 2) : inner / 2;
   const ringState = !hasUnseen ? 'seen' : partial ? 'partial' : 'unseen';
   const avatar = (
     <View
-      className={`items-center justify-center overflow-hidden rounded-full border-white bg-[#FBEFCD] ${
+      className={`items-center justify-center overflow-hidden border-white bg-[#FBEFCD] ${
         isList ? '' : 'border-2'
       }`}
       style={{
         width: inner,
         height: inner,
+        borderRadius: innerRadius,
         ...(isList ? { borderWidth: size * 0.0147 } : {}),
       }}
     >
@@ -75,18 +83,19 @@ export default function StoryRing({
       {ringState === 'partial' ? (
         <View
           testID={testID ? `${testID}-partial` : undefined}
-          className="items-center justify-center rounded-full border-2 border-dashed"
-          style={{ width: size, height: size, borderColor: GOLD }}
+          className="items-center justify-center border-2 border-dashed"
+          style={{ width: size, height: size, borderColor: GOLD, borderRadius: outerRadius }}
         >
           {avatar}
         </View>
       ) : isList ? (
         <View
           testID={testID ? `${testID}-${ringState}` : undefined}
-          className="items-center justify-center rounded-full"
+          className="items-center justify-center"
           style={{
             width: size,
             height: size,
+            borderRadius: outerRadius,
             backgroundColor: ringState === 'unseen' ? GOLD : GREY,
           }}
         >
@@ -101,7 +110,7 @@ export default function StoryRing({
           style={{
             width: size,
             height: size,
-            borderRadius: size / 2,
+            borderRadius: outerRadius,
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -111,8 +120,8 @@ export default function StoryRing({
       ) : (
         <View
           testID={testID ? `${testID}-seen` : undefined}
-          className="items-center justify-center rounded-full border-2 border-[#D7D7D7]"
-          style={{ width: size, height: size }}
+          className="items-center justify-center border-2 border-[#D7D7D7]"
+          style={{ width: size, height: size, borderRadius: outerRadius }}
         >
           {avatar}
         </View>

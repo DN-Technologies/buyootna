@@ -45,6 +45,9 @@ export class CompanyDataDto {
   @ApiProperty({ nullable: true })
   logoUrl: string | null;
 
+  @ApiProperty({ nullable: true, description: 'Profile cover (3:1), or null' })
+  coverUrl: string | null;
+
   @ApiProperty({ nullable: true })
   licenseFileUrl: string | null;
 
@@ -91,6 +94,9 @@ export class OfficeDataDto {
 
   @ApiProperty({ nullable: true })
   logoUrl: string | null;
+
+  @ApiProperty({ nullable: true, description: 'Profile cover (3:1), or null' })
+  coverUrl: string | null;
 
   @ApiProperty({ nullable: true })
   licenseFileUrl: string | null;
@@ -163,6 +169,9 @@ class PublicCompanyDataDto {
   @ApiProperty({ nullable: true })
   logoUrl: string | null;
 
+  @ApiProperty({ nullable: true, description: 'Profile cover (3:1), or null' })
+  coverUrl: string | null;
+
   @ApiProperty({ nullable: true })
   specialty: string | null;
 
@@ -185,6 +194,9 @@ class PublicOfficeDataDto {
 
   @ApiProperty({ nullable: true })
   logoUrl: string | null;
+
+  @ApiProperty({ nullable: true, description: 'Profile cover (3:1), or null' })
+  coverUrl: string | null;
 
   @ApiProperty()
   isVerified: boolean;

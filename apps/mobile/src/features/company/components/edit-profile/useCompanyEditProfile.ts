@@ -9,6 +9,7 @@ import {
 } from '@/shared/api/settings.service';
 import { EMAIL_PATTERN } from '@/shared/components/forms/EmailField';
 import type { ProfileFormData } from '@/shared/components/forms/types';
+import { useCoverEdit } from '@/shared/components/profile/CoverPicker';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import {
   normalizeEmail,
@@ -92,6 +93,8 @@ export function useCompanyEditProfile() {
   const { activeIdentity, isVerified } = useIdentity();
 
   const companyData = activeIdentity?.companyData;
+  // «صورة الغلاف» (owner: a photo instead of the navy band)
+  const cover = useCoverEdit(companyData?.coverUrl);
 
   const form = useForm<ProfileFormData>({
     defaultValues: {
@@ -227,7 +230,7 @@ export function useCompanyEditProfile() {
       const identityPatch = buildIdentityPatch();
       if (isVerified) delete identityPatch.specialty;
       const hasIdentityPatch = Object.keys(identityPatch).length > 0;
-      if (hasIdentityPatch || logoFile) {
+      if (hasIdentityPatch || logoFile || cover.dirty) {
         const formData = new FormData();
         Object.entries(identityPatch).forEach(([key, value]) => {
           if (value !== undefined) formData.append(key, value);
@@ -239,6 +242,7 @@ export function useCompanyEditProfile() {
             type: logoFile.mimeType || 'image/jpeg',
           } as unknown as Blob);
         }
+        cover.appendTo(formData);
         await apiClient.patch(`/identities/${activeIdentity.id}`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
@@ -299,7 +303,7 @@ export function useCompanyEditProfile() {
 
   const { isDirty } = form.formState;
   const canSubmit =
-    (isDirty || identityChanged || !!logoFile) &&
+    (isDirty || identityChanged || !!logoFile || cover.dirty) &&
     !isSubmitting;
 
   const phoneChanged = isNewPhone(form.watch('phone') ?? '');
@@ -309,6 +313,7 @@ export function useCompanyEditProfile() {
 
   return {
     form,
+    cover,
     submit: form.handleSubmit(onSubmit),
     canSubmit,
     isSubmitting,

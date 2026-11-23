@@ -9,6 +9,27 @@ export const mobileIndividual: DocSection = {
   },
   stories: [
     {
+      id: "mobile-company-logo-rounded-rectangle",
+      title: {
+        en: "Company logos on cards are rounded rectangles, not circles",
+        ar: "شعارات الشركات في البطاقات مستطيلة بحواف دائرية بدل الدائرة",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: on «شركات», home and favourites, a company's logo was cut into a circle (wide logos like HADARA lost their edges). It is now a rounded rectangle of the same size, and a company with live stories gets its gold / grey / dashed story ring in the same rounded-rectangle shape. The stories tray at the top stays round.",
+        ar: "المالك: في «شركات» والرئيسية والمفضلة كان شعار الشركة يُقص دائرياً (الشعارات العريضة مثل HADARA تفقد أطرافها). صار مستطيلاً بحواف دائرية بالمقاس نفسه، والشركة التي لها قصص يأتي إطار القصص (ذهبي / رمادي / متقطع) بالشكل المستطيل نفسه. وشريط القصص أعلى الرئيسية يبقى دائرياً.",
+      },
+      acceptanceCriteria: {
+        en: ["Company cards show the logo as a rounded rectangle, with or without a story ring.", "The stories tray avatars stay round."],
+        ar: ["بطاقات الشركات تعرض الشعار مستطيلاً بحواف دائرية مع إطار القصص أو بدونه.", "صور شريط القصص تبقى دائرية."],
+      },
+      testScenarios: {
+        en: ["Open «شركات» (a company with and without stories), home and favourites.", "Automated: CompanyLogoAvatar.spec."],
+        ar: ["افتح «شركات» (شركة لها قصص وأخرى بدونها) والرئيسية والمفضلة.", "آلياً: CompanyLogoAvatar.spec."],
+      },
+      updatedIn: "fix/company-logo-rectangle",
+    },
+    {
       id: "mobile-host-card-verified-badge",
       title: {
         en: "The publisher card: the «موثق» seal beside the name, only when verified",

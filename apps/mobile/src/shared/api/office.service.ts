@@ -10,7 +10,7 @@ export interface OfficeHeaderData {
   userId?: string;
   name: string;
   logoUrl?: string;
-  coverUrl?: string;
+  coverUrl?: string | null;
   isVerified?: boolean;
   isActiveNow?: boolean;
   lastSeenAt?: string | null;

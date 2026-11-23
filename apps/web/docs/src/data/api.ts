@@ -9,6 +9,27 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-profile-cover",
+      title: {
+        en: "Profile cover for companies and offices (coverUrl)",
+        ar: "صورة الغلاف للشركات والمكاتب (coverUrl)",
+      },
+      priority: "P2",
+      story: {
+        en: "CompanyIdentityData and OfficeIdentityData gain a nullable coverUrl (migration 20261123220000_profile_cover). PATCH /identities/:id accepts a `cover` file (JPEG/PNG/WebP, at most 5 MB; individuals refused) and `removeCover=true`. The cover goes to company-covers / office-covers; the old file is deleted once the change is saved, and a new upload is removed if the save fails. coverUrl is returned on the identity, /users/me and the public company / office details.",
+        ar: "يضاف coverUrl اختياري إلى CompanyIdentityData وOfficeIdentityData. يقبل PATCH /identities/:id ملف `cover` (JPEG/PNG/WebP حتى 5 ميجا؛ يُرفض للأفراد) و`removeCover=true`. يُحفظ الغلاف في company-covers / office-covers، ويُحذف القديم بعد الحفظ، ويُحذف الرفع الجديد إن فشل الحفظ. ويُعاد coverUrl في الهوية و/users/me وتفاصيل الشركة والمكتب العامة.",
+      },
+      acceptanceCriteria: {
+        en: ["A cover is stored and returned; replacing or removing deletes the old file.", "Wrong type or over 5 MB → 400, nothing uploaded."],
+        ar: ["الغلاف يُحفظ ويُعاد، والاستبدال أو الإزالة يحذف القديم.", "نوع خاطئ أو أكبر من 5 ميجا ← 400 دون رفع."],
+      },
+      testScenarios: {
+        en: ["Automated: identities.service.spec (cover: upload, replace, remove, checks, failed save, office folder)."],
+        ar: ["آلياً: identities.service.spec (الغلاف: رفع، استبدال، إزالة، تحقق، فشل الحفظ، مجلد المكتب)."],
+      },
+      updatedIn: "feat/profile-cover",
+    },
+    {
       id: "api-stories-cloudfront-links",
       title: {
         en: "Stories: CloudFront links when configured (one link for the story's life)",
