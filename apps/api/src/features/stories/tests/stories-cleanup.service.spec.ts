@@ -28,21 +28,20 @@ describe('StoriesCleanupService', () => {
     },
   };
   const storage = {
-    // One bucket in tests: any bucket is this stand-in
-    forBucket: jest.fn(function (this: unknown) {
-      return storage;
-    }),
+    // Any bucket is this stand-in (set just below)
+    forBucket: jest.fn(),
     deleteKeysReporting: jest.fn(),
     listKeys: jest.fn(),
   };
-  const media = new StoriesMediaService(storage);
+  storage.forBucket.mockImplementation(() => storage);
+  const media = new StoriesMediaService(storage as unknown as StorageService);
   let service: StoriesCleanupService;
 
   beforeEach(() => {
     jest.clearAllMocks();
     service = new StoriesCleanupService(
       prisma as unknown as PrismaService,
-      storage,
+      storage as unknown as StorageService,
       media,
     );
     prisma.story.findMany.mockReset();

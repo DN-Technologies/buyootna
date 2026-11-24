@@ -9,10 +9,6 @@ const MB = 1024 * 1024;
 
 describe('ReelsMediaService', () => {
   const storage = {
-    // One bucket in tests: any bucket is this stand-in
-    forBucket: jest.fn(function (this: unknown) {
-      return storage;
-    }),
     publicUrl: jest.fn(
       (key: string, base?: string) =>
         `${base ?? 'https://bucket.example'}/${key}`,
@@ -23,7 +19,7 @@ describe('ReelsMediaService', () => {
     checkVideo: jest.fn(),
   };
   const service = new ReelsMediaService(
-    storage,
+    storage as unknown as StorageService,
     storiesMedia as unknown as StoriesMediaService,
   );
   const reel = {

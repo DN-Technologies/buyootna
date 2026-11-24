@@ -11,10 +11,8 @@ const jpg = readFileSync(join(__dirname, 'fixtures', 'photo.jpg'));
 
 describe('StoriesMediaService', () => {
   const storage = {
-    // One bucket in tests: any bucket is this stand-in
-    forBucket: jest.fn(function (this: unknown) {
-      return storage;
-    }),
+    // Any bucket is this stand-in (set just below)
+    forBucket: jest.fn(),
     presignPut: jest.fn(),
     headObject: jest.fn(),
     getRange: jest.fn(),
@@ -25,7 +23,8 @@ describe('StoriesMediaService', () => {
     // CloudFront: off unless a test turns it on
     cdnSignedUrl: jest.fn((_key: string, _exp: number): string | null => null),
   };
-  const service = new StoriesMediaService(storage);
+  storage.forBucket.mockImplementation(() => storage);
+  const service = new StoriesMediaService(storage as unknown as StorageService);
   const story = {
     id: STORY,
     mediaKey: KEY,
@@ -278,9 +277,7 @@ describe('StoriesMediaService', () => {
     const bahrain = {
       ...storage,
       signedMediaUrl: jest.fn((key: string) => `https://bh.example/${key}`),
-      cdnSignedUrl: jest.fn(
-        (_key: string, _exp: number): string | null => null,
-      ),
+      cdnSignedUrl: jest.fn((): string | null => null),
     };
     afterEach(() => {
       delete process.env.STORIES_S3_BUCKET;
@@ -312,9 +309,7 @@ describe('StoriesMediaService', () => {
       expect(bh.mediaUrl).toBe(`https://bh.example/${KEY}`);
       const old = await service.linksFor(story, now);
       expect(old.mediaUrl).toContain('https://s3.example/');
-      storage.forBucket.mockImplementation(function () {
-        return storage as never;
-      });
+      storage.forBucket.mockImplementation(() => storage);
     });
 
     it('new stories go to the stories bucket only when both settings are set', () => {

@@ -61,10 +61,6 @@ describeIfDb('Reels limits (real Postgres concurrency)', () => {
     ],
   } as unknown as ReelsMediaService;
   const storage = {
-    // One bucket in tests: any bucket is this stand-in
-    forBucket: jest.fn(function (this: unknown) {
-      return storage;
-    }),
     deleteKeysReporting: () => Promise.resolve({ failed: [] }),
   } as unknown as StorageService;
 

@@ -61,11 +61,11 @@ describeIfDb('Stories limits (real Postgres concurrency)', () => {
     storageFor: () => storage,
   } as unknown as StoriesMediaService;
   const storage = {
-    // One bucket in tests: any bucket is this stand-in
-    forBucket: jest.fn(function (this: unknown) {
-      return storage;
-    }),
     deleteKeysReporting: () => Promise.resolve({ failed: [] }),
+    // One bucket here: any bucket is this
+    forBucket(this: StorageService) {
+      return this;
+    },
   } as unknown as StorageService;
 
   const stories = (where: Record<string, unknown>) =>
