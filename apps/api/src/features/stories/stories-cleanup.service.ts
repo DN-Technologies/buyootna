@@ -173,7 +173,7 @@ export class StoriesCleanupService {
   /** Deletes the stories' files; returns the ids whose files are all gone. */
   private async deleteFiles(batch: CleanupRow[]): Promise<string[]> {
     if (batch.length === 0) return [];
-    // Each story's files in its own bucket (Stockholm, or Bahrain)
+    // Each story's files in its own bucket (Stockholm, or the UAE)
     const byBucket = new Map<string, CleanupRow[]>();
     for (const row of batch) {
       const key = `${row.mediaBucket ?? ''}@${row.mediaRegion ?? ''}`;

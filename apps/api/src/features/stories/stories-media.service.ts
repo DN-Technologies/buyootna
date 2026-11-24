@@ -71,7 +71,7 @@ export class StoriesMediaService {
   }
 
   /**
-   * Where new stories go: the stories bucket when configured (Bahrain,
+   * Where new stories go: the stories bucket when configured (UAE,
    * STORIES_S3_BUCKET + STORIES_S3_REGION), else null (the default bucket).
    */
   uploadTarget(): { mediaBucket: string; mediaRegion: string } | null {

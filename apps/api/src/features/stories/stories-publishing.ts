@@ -71,7 +71,7 @@ export class StoriesPublishing {
       ? this.media.posterKeyFor(identityId, storyId)
       : null;
     const publishBefore = new Date(now.getTime() + STORY_UPLOAD_WINDOW_MS);
-    // The stories bucket (Bahrain) when configured; the row remembers it
+    // The stories bucket (UAE) when configured; the row remembers it
     const target = this.media.uploadTarget();
 
     await this.prisma.$transaction(async (tx) => {

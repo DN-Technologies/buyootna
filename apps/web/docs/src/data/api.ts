@@ -11,24 +11,24 @@ export const api: DocSection = {
     {
       id: "api-stories-bahrain-bucket",
       title: {
-        en: "Stories stored in Bahrain (me-south-1) when configured; old ones keep loading from Stockholm",
-        ar: "تخزين القصص في البحرين (me-south-1) عند الإعداد؛ والقديمة تبقى من ستوكهولم",
+        en: "Stories stored in the UAE (me-central-1) when configured; old ones keep loading from Stockholm",
+        ar: "تخزين القصص في الإمارات (me-central-1) عند الإعداد؛ والقديمة تبقى من ستوكهولم",
       },
       priority: "P2",
       story: {
-        en: "Stories fast, step 2 (AWS declined CloudFront for now). Each story records its bucket (mediaBucket / mediaRegion, migration 20261124100000_story_media_bucket). With STORIES_S3_BUCKET and STORIES_S3_REGION set, new stories upload to that bucket in Bahrain — much closer to Kuwait than Stockholm — and their links, file checks, deletes and the daily orphan sweep use it. Stories without a bucket (all existing ones, and every story until it's configured) stay on the default bucket, so highlights keep working with no copying. StorageService.forBucket gives the same storage on another bucket with the same credentials; reels and every other feature are untouched.",
-        ar: "القصص السريعة، الخطوة الثانية (رفضت AWS خدمة CloudFront حالياً). تسجّل كل قصة مكان ملفاتها. عند ضبط STORIES_S3_BUCKET وSTORIES_S3_REGION تُرفع القصص الجديدة إلى ذلك المخزن في البحرين — أقرب بكثير للكويت من ستوكهولم — وتستخدمه الروابط وفحص الملفات والحذف والتنظيف اليومي. والقصص دون مخزن (كل الحالية، وكل قصة حتى الإعداد) تبقى في المخزن الافتراضي، فتعمل المميزة دون نسخ. والريلز وباقي الخصائص دون تغيير.",
+        en: "Stories fast, step 2 (AWS declined CloudFront for now). Each story records its bucket (mediaBucket / mediaRegion, migration 20261124100000_story_media_bucket). With STORIES_S3_BUCKET and STORIES_S3_REGION set, new stories upload to that bucket in the UAE (me-central-1; Bahrain did not respond) — much closer to Kuwait than Stockholm — and their links, file checks, deletes and the daily orphan sweep use it. Stories without a bucket (all existing ones, and every story until it's configured) stay on the default bucket, so highlights keep working with no copying. StorageService.forBucket gives the same storage on another bucket with the same credentials; reels and every other feature are untouched.",
+        ar: "القصص السريعة، الخطوة الثانية (رفضت AWS خدمة CloudFront حالياً). تسجّل كل قصة مكان ملفاتها. عند ضبط STORIES_S3_BUCKET وSTORIES_S3_REGION تُرفع القصص الجديدة إلى ذلك المخزن في الإمارات (me-central-1؛ البحرين لم تستجب) — أقرب بكثير للكويت من ستوكهولم — وتستخدمه الروابط وفحص الملفات والحذف والتنظيف اليومي. والقصص دون مخزن (كل الحالية، وكل قصة حتى الإعداد) تبقى في المخزن الافتراضي، فتعمل المميزة دون نسخ. والريلز وباقي الخصائص دون تغيير.",
       },
       acceptanceCriteria: {
         en: [
           "Without the settings: nothing changes.",
-          "With them: a new story's links come from s3.me-south-1; an old highlight still loads.",
-          "Expired Bahrain stories are deleted there; the orphan sweep covers both buckets.",
+          "With them: a new story's links come from s3.me-central-1; an old highlight still loads.",
+          "Expired UAE stories are deleted there; the orphan sweep covers both buckets.",
         ],
         ar: [
           "دون الإعدادات: لا يتغير شيء.",
-          "معها: روابط القصة الجديدة من s3.me-south-1، والمميزة القديمة ما زالت تعمل.",
-          "القصص المنتهية في البحرين تُحذف هناك، والتنظيف يشمل المخزنين.",
+          "معها: روابط القصة الجديدة من s3.me-central-1، والمميزة القديمة ما زالت تعمل.",
+          "القصص المنتهية في الإمارات تُحذف هناك، والتنظيف يشمل المخزنين.",
         ],
       },
       testScenarios: {

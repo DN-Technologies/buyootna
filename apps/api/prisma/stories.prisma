@@ -32,7 +32,7 @@ model Story {
   mediaSizeBytes   Int
   posterKey        String?              @unique
   // Where its files are: null = the default bucket (Stockholm); new ones
-  // go to the stories bucket when set (Bahrain, me-south-1)
+  // go to the stories bucket when set (UAE, me-central-1)
   mediaBucket      String?
   mediaRegion      String?
   posterSizeBytes  Int?

@@ -49,7 +49,7 @@ export class StorageService {
   private presignClient!: S3Client;
   private bucketName: string | undefined;
   private region: string | undefined;
-  // Instances for other buckets (stories in Bahrain), made once each
+  // Instances for other buckets (stories in the UAE), made once each
   private readonly scoped = new Map<string, StorageService>();
 
   constructor() {
@@ -82,7 +82,7 @@ export class StorageService {
 
   /**
    * The same storage, on another bucket and region (same credentials): the
-   * stories bucket in Bahrain. Null/empty gives this one. Each is made once.
+   * stories bucket in the UAE. Null/empty gives this one. Each is made once.
    */
   forBucket(bucket?: string | null, region?: string | null): StorageService {
     if (
