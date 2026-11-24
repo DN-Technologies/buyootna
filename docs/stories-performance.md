@@ -62,7 +62,33 @@
    6. Check: a story's `mediaUrl` starts with the CloudFront domain and the same story returns the same link twice.
 3. **Optional:** a Middle East bucket for stories (`me-central-1` UAE or `me-south-1` Bahrain). Less needed once CloudFront is on.
 
-## Phase 3: next app build (1.8.0) — status: planned
+## Step 2 (instead of CloudFront for now): stories stored in Bahrain — status: code in PR, waiting for the AWS setup
+
+AWS declined CloudFront for now (case 179545995100541: the account is too new; it will ask again after a few months of use). Story files move closer to Kuwait instead. Nothing needs approval for this.
+
+- **Each story remembers its bucket** (`Story.mediaBucket` / `mediaRegion`):
+  - new stories go to the stories bucket in **Bahrain (`me-south-1`)**;
+  - old stories and highlights keep loading from Stockholm, with no copying;
+  - links, file checks, deletes and the daily orphan sweep all use the story's own bucket.
+- **Off until configured:** without the two settings below, everything stays in Stockholm as before.
+
+**AWS setup (owner)**
+1. **Account → AWS Regions → Middle East (Bahrain) `me-south-1` → Enable.** Free; it takes a few minutes.
+2. **S3 → Create bucket**, region **me-south-1**, name e.g. `buyootna-stories-me-south-1`:
+   - Block all public access: **on**; versioning: off; default encryption: SSE-S3.
+   - Management → Lifecycle rule: *abort incomplete multipart uploads after 1 day*.
+3. **IAM → the API's user → its policy:** give the new bucket the same access as the current one: `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject`, `s3:ListBucket`, `s3:GetObjectAttributes` on `arn:aws:s3:::<new-bucket>` and `arn:aws:s3:::<new-bucket>/*`.
+4. **Server `apps/api/.env`:**
+   ```
+   STORIES_S3_BUCKET=buyootna-stories-me-south-1
+   STORIES_S3_REGION=me-south-1
+   ```
+   Then restart the API, or run CD.
+5. **Check:** post a story. Its `mediaUrl` should contain `s3.me-south-1.amazonaws.com`, and an old highlight should still open.
+
+If CloudFront is approved later, its origin should be the Bahrain bucket.
+
+
 
 These need new native modules, so a new store build; they can't ship by OTA:
 - **On-phone video compression.**

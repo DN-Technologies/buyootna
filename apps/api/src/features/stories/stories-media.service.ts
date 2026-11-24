@@ -37,7 +37,13 @@ export type MediaCheck =
   // Uploaded but not acceptable: the story fails
   | { ok: false; missing: false; reason: string };
 
-export interface StoryMediaRef {
+/** Where a story's files are; none/null: the default bucket (Stockholm). */
+export interface StoryLocation {
+  mediaBucket?: string | null;
+  mediaRegion?: string | null;
+}
+
+export interface StoryMediaRef extends StoryLocation {
   id: string;
   mediaKey: string;
   posterKey: string | null;
@@ -58,6 +64,23 @@ export class StoriesMediaService {
     probeVideoFile;
 
   constructor(private readonly storage: StorageService) {}
+
+  /** The storage holding this story's files (its bucket, else the default). */
+  storageFor(location?: StoryLocation | null): StorageService {
+    return this.storage.forBucket(location?.mediaBucket, location?.mediaRegion);
+  }
+
+  /**
+   * Where new stories go: the stories bucket when configured (Bahrain,
+   * STORIES_S3_BUCKET + STORIES_S3_REGION), else null (the default bucket).
+   */
+  uploadTarget(): { mediaBucket: string; mediaRegion: string } | null {
+    const bucket = process.env.STORIES_S3_BUCKET?.trim();
+    const region = process.env.STORIES_S3_REGION?.trim();
+    return bucket && region
+      ? { mediaBucket: bucket, mediaRegion: region }
+      : null;
+  }
 
   /** stories/{identityId}/{storyId}/media.{ext}: chosen by the server only. */
   mediaKeyFor(
@@ -91,8 +114,9 @@ export class StoriesMediaService {
     key: string,
     contentType: string,
     sizeBytes: number,
+    location?: StoryLocation | null,
   ): Promise<PresignedPut> {
-    return this.storage.presignPut(
+    return this.storageFor(location).presignPut(
       key,
       {
         contentType,
@@ -108,13 +132,15 @@ export class StoriesMediaService {
    * exists, has the exact size and type, carries this story's id, and its
    * own bytes say it is that kind of image, within the size limits.
    */
-  async checkImage(story: {
-    id: string;
-    mediaKey: string;
-    mediaContentType: string;
-    mediaSizeBytes: number;
-  }): Promise<MediaCheck> {
-    const head = await this.storage.headObject(story.mediaKey);
+  async checkImage(
+    story: StoryLocation & {
+      id: string;
+      mediaKey: string;
+      mediaContentType: string;
+      mediaSizeBytes: number;
+    },
+  ): Promise<MediaCheck> {
+    const head = await this.storageFor(story).headObject(story.mediaKey);
     if (!head) return { ok: false, missing: true };
     if (head.contentLength !== story.mediaSizeBytes) {
       return { ok: false, missing: false, reason: 'size_mismatch' };
@@ -126,7 +152,7 @@ export class StoriesMediaService {
       return { ok: false, missing: false, reason: 'metadata_mismatch' };
     }
 
-    const start = await this.storage.getRange(
+    const start = await this.storageFor(story).getRange(
       story.mediaKey,
       0,
       Math.min(STORY_PROBE_BYTES, head.contentLength) - 1,
@@ -149,7 +175,7 @@ export class StoriesMediaService {
    * then the copy is removed. Reels reuse this with their own `rules`.
    */
   async checkVideo(
-    story: {
+    story: StoryLocation & {
       id: string;
       mediaKey: string;
       mediaContentType: string;
@@ -163,8 +189,8 @@ export class StoriesMediaService {
       return { ok: false, missing: false, reason: 'poster_missing' };
     }
     const [head, posterHead] = await Promise.all([
-      this.storage.headObject(story.mediaKey),
-      this.storage.headObject(story.posterKey),
+      this.storageFor(story).headObject(story.mediaKey),
+      this.storageFor(story).headObject(story.posterKey),
     ]);
     if (!head || !posterHead) return { ok: false, missing: true };
     const mismatch =
@@ -183,7 +209,7 @@ export class StoriesMediaService {
       );
     if (mismatch) return { ok: false, missing: false, reason: mismatch };
 
-    const posterStart = await this.storage.getRange(
+    const posterStart = await this.storageFor(story).getRange(
       story.posterKey,
       0,
       Math.min(STORY_PROBE_BYTES, posterHead.contentLength) - 1,
@@ -199,7 +225,7 @@ export class StoriesMediaService {
     const dir = await mkdtemp(join(tmpdir(), 'story-'));
     try {
       const file = join(dir, 'media');
-      await this.storage.downloadToFile(
+      await this.storageFor(story).downloadToFile(
         story.mediaKey,
         file,
         story.mediaSizeBytes,
@@ -267,12 +293,15 @@ export class StoriesMediaService {
     const cdnExpiry = live
       ? Math.floor(story.expiresAt.getTime() / 1000)
       : (Math.floor(now.getTime() / 1000 / hour) + 2) * hour;
-    const cdnMedia = this.storage.cdnSignedUrl(story.mediaKey, cdnExpiry);
+    const cdnMedia = this.storageFor(story).cdnSignedUrl(
+      story.mediaKey,
+      cdnExpiry,
+    );
     if (cdnMedia) {
       return {
         mediaUrl: cdnMedia,
         posterUrl: story.posterKey
-          ? this.storage.cdnSignedUrl(story.posterKey, cdnExpiry)
+          ? this.storageFor(story).cdnSignedUrl(story.posterKey, cdnExpiry)
           : null,
         urlExpiresAt: new Date(cdnExpiry * 1000),
       };
@@ -285,9 +314,9 @@ export class StoriesMediaService {
       ? STORY_MEDIA_URL_MAX_SECONDS
       : Math.max(1, Math.min(STORY_MEDIA_URL_MAX_SECONDS, untilExpiry));
     const [mediaUrl, posterUrl] = await Promise.all([
-      this.storage.signedMediaUrl(story.mediaKey, ttl),
+      this.storageFor(story).signedMediaUrl(story.mediaKey, ttl),
       story.posterKey
-        ? this.storage.signedMediaUrl(story.posterKey, ttl)
+        ? this.storageFor(story).signedMediaUrl(story.posterKey, ttl)
         : Promise.resolve(null),
     ]);
     return {

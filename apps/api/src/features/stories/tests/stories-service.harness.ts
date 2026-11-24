@@ -113,6 +113,11 @@ export function setupStoriesService() {
     keysOf: jest.fn((s: { mediaKey: string; posterKey: string | null }) =>
       s.posterKey ? [s.mediaKey, s.posterKey] : [s.mediaKey],
     ),
+    // The stories bucket (Bahrain) when a test sets one; the default otherwise
+    uploadTarget: jest.fn(
+      (): { mediaBucket: string; mediaRegion: string } | null => null,
+    ),
+    storageFor: jest.fn(() => storage),
   };
   const storage = {
     deleteKeysReporting: jest.fn().mockResolvedValue({ failed: [] }),

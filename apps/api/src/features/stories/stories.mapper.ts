@@ -14,6 +14,8 @@ export const STORY_SELECT = {
   identityId: true,
   mediaType: true,
   mediaKey: true,
+  mediaBucket: true,
+  mediaRegion: true,
   posterKey: true,
   width: true,
   height: true,

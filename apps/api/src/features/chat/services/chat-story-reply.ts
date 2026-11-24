@@ -9,6 +9,8 @@ export const STORY_REPLY_SELECT = {
   status: true,
   mediaType: true,
   mediaKey: true,
+  mediaBucket: true,
+  mediaRegion: true,
   posterKey: true,
   expiresAt: true,
   mediaDeletedAt: true,

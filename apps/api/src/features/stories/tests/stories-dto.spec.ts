@@ -188,6 +188,8 @@ describe('story mapping', () => {
     identityId: author,
     mediaType: 'IMAGE',
     mediaKey: 'k',
+    mediaBucket: null,
+    mediaRegion: null,
     posterKey: null,
     width: 1,
     height: 1,

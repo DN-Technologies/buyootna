@@ -31,6 +31,10 @@ model Story {
   // publish
   mediaSizeBytes   Int
   posterKey        String?              @unique
+  // Where its files are: null = the default bucket (Stockholm); new ones
+  // go to the stories bucket when set (Bahrain, me-south-1)
+  mediaBucket      String?
+  mediaRegion      String?
   posterSizeBytes  Int?
   // From the server's own inspection of the file, never from the client
   width            Int?

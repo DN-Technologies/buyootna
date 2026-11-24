@@ -108,6 +108,10 @@ describe('ReelsService', () => {
     ]),
   };
   const storage = {
+    // One bucket in tests: any bucket is this stand-in
+    forBucket: jest.fn(function (this: unknown) {
+      return storage;
+    }),
     deleteKeysReporting: jest.fn().mockResolvedValue({ failed: [] }),
   };
   let service: ReelsService;

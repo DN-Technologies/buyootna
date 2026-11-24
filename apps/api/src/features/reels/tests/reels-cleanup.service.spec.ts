@@ -26,6 +26,10 @@ describe('ReelsCleanupService', () => {
     },
   };
   const storage = {
+    // One bucket in tests: any bucket is this stand-in
+    forBucket: jest.fn(function (this: unknown) {
+      return storage;
+    }),
     deleteKeysReporting: jest.fn(),
     listKeys: jest.fn(),
   };
@@ -35,7 +39,7 @@ describe('ReelsCleanupService', () => {
   );
   const service = new ReelsCleanupService(
     prisma as unknown as PrismaService,
-    storage as unknown as StorageService,
+    storage,
     media,
   );
   const savedEnv = process.env.NODE_ENV;
