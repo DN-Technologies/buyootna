@@ -137,6 +137,8 @@ describe('StoryComposer', () => {
     it('opens straight into the camera, with the gallery in it', async () => {
       const screen = await renderComposer();
       expect(screen.getByTestId('story-camera')).toBeTruthy();
+      // Story videos are recorded at 2.5 Mbps, not the phone's 6–12
+      expect(mockCameraProps.videoBitrate).toBe(2_500_000);
       // The old «اضف قصة جديدة» start screen is gone
       expect(screen.queryByTestId('composer-pick-library')).toBeNull();
 

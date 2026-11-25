@@ -9,6 +9,41 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "story-camera-bitrate",
+      title: {
+        en: "Story videos from the in-app camera are recorded at 2.5 Mbps: about 3× smaller, faster to post",
+        ar: "فيديو القصة من كاميرا التطبيق يُسجَّل بمعدل 2.5 ميغابت: أصغر بنحو 3 مرات وأسرع في النشر",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: compress story videos (step 1 of the 1.8.0 plan, shipped now by OTA). The story camera recorded 720p at the phone's own bitrate (about 6–12 Mbps, 45–90 MB a minute). It now records 720p at 2.5 Mbps (about 19 MB a minute) — WhatsApp-like quality on a phone screen. iOS applies a camera bitrate only with a named codec, so recordings are H.264 (every phone plays it). Reels use the same camera but pass no bitrate, so they are unchanged. Gallery videos are compressed in the next app build (1.8.0).",
+        ar: "المالك: ضغط فيديو القصص (الخطوة الأولى من خطة 1.8.0، تصل الآن بتحديث). كانت كاميرا القصة تسجّل 720p بمعدل الجهاز (6–12 ميغابت تقريباً، 45–90 ميغابايت للدقيقة). صارت تسجّل 720p بمعدل 2.5 ميغابت (نحو 19 ميغابايت للدقيقة) بجودة مثل واتساب على شاشة الجوال. على iOS يُطبَّق المعدل مع ترميز H.264 الذي تعرضه كل الأجهزة. الريلز تستخدم الكاميرا نفسها دون تغيير. وفيديو المعرض يُضغط في نسخة التطبيق القادمة 1.8.0.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A 30 s story recorded with the in-app camera is about 10 MB (was about 25–45 MB) and still looks sharp.",
+          "It plays on iPhone and Android with sound.",
+          "Reel recordings are unchanged.",
+        ],
+        ar: [
+          "قصة 30 ثانية من كاميرا التطبيق حجمها نحو 10 ميغابايت (كانت 25–45) وما زالت واضحة.",
+          "تعمل على آيفون وأندرويد مع الصوت.",
+          "تسجيل الريلز دون تغيير.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Record a 30 s story on an iPhone and an Android phone; post; watch on the other phone.",
+          "Automated: useStoryCamera.spec (codec on iOS, none on Android, none without a bitrate), StoryComposer.spec (2.5 Mbps).",
+        ],
+        ar: [
+          "سجّل قصة 30 ثانية على آيفون وأندرويد وانشرها وشاهدها على الجهاز الآخر.",
+          "آلياً: useStoryCamera.spec وStoryComposer.spec.",
+        ],
+      },
+      updatedIn: "feat/story-camera-bitrate",
+    },
+    {
       id: "stories-warm-before-tap",
       title: {
         en: "Stories open at once: the first rings' stories and the next story are ready before they are shown",

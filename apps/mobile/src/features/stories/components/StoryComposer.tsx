@@ -11,6 +11,7 @@ import {
 
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 
+import { STORY_VIDEO_BITRATE } from '../storyPhoto';
 import StoryCamera from './camera/StoryCamera';
 import { hasStoryCamera } from './camera/useStoryCamera';
 import ComposerPreview from './composer/ComposerPreview';
@@ -72,6 +73,7 @@ export default function StoryComposer() {
           onCaptured={(media) => void c.acceptCaptured(media)}
           onPickLibrary={() => void c.pickFromLibrary()}
           onClose={c.close}
+          videoBitrate={STORY_VIDEO_BITRATE}
         />
       ) : (
         <ComposerStart

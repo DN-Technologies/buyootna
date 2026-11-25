@@ -38,6 +38,8 @@ interface StoryCameraProps {
   // For reels: the longest recording, and no photos
   maxMs?: number;
   videoOnly?: boolean;
+  // Stories: the recording's bitrate (unset: the phone's own, as reels keep)
+  videoBitrate?: number;
 }
 
 /**
@@ -52,9 +54,10 @@ export default function StoryCamera({
   onClose,
   maxMs,
   videoOnly = false,
+  videoBitrate,
 }: StoryCameraProps) {
   const insets = useSafeAreaInsets();
-  const cam = useStoryCamera(onCaptured, { maxMs, videoOnly });
+  const cam = useStoryCamera(onCaptured, { maxMs, videoOnly, videoBitrate });
 
   // Pinch from the zoom it started at
   const pinchBase = useRef(0);
@@ -111,6 +114,7 @@ export default function StoryCamera({
                 mute={cam.mute}
                 mirror={cam.facing === 'front'}
                 videoQuality="720p"
+                videoBitrate={videoBitrate}
                 // Android: a 16:9 sensor frame is the 9:16 story upright
                 ratio="16:9"
                 onCameraReady={cam.onCameraReady}
