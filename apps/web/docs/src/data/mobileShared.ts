@@ -9,6 +9,41 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "reel-links-open-app",
+      title: {
+        en: "App 1.8.0: a shared reel link (buyootna.cloud/reels/…) opens the reel in the app",
+        ar: "نسخة 1.8.0: رابط الريل المشارك (buyootna.cloud/reels/…) يفتح الريل في التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: add reel links to 1.8.0. A shared https://buyootna.cloud/reels/<id> used to open the website, whose «فتح في التطبيق» then opened the app. With the app installed (1.8.0 on) it now opens the reel straight in the app. iOS: associatedDomains applinks:buyootna.cloud; Android: a verified https intent filter for /reels/. The app's +native-intent sends it to /reels?startId=<id> (the screen the site's button opens). The landing site serves /.well-known/apple-app-site-association and /.well-known/assetlinks.json (JSON). Without the app, or on 1.7.0, the link opens the website as before. Reels screens are untouched.",
+        ar: "المالك: إضافة روابط الريلز إلى 1.8.0. كان رابط الريل المشارك يفتح الموقع ثم «فتح في التطبيق». مع وجود التطبيق (1.8.0 فما بعد) صار يفتح الريل مباشرة في التطبيق. على iOS عبر associatedDomains، وعلى أندرويد عبر رابط https موثّق لمسار /reels/. ويوجّهه التطبيق إلى /reels?startId=<id>. ويقدّم الموقع ملفي التحقق في /.well-known. ودون التطبيق أو على 1.7.0 يفتح الرابط الموقع كما كان. شاشات الريلز دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "On 1.8.0 (iPhone and Android): tapping a buyootna.cloud/reels/<id> link in WhatsApp opens that reel in the app.",
+          "Without the app, the same link opens the reel's web page.",
+          "https://buyootna.cloud/.well-known/apple-app-site-association and /.well-known/assetlinks.json return JSON.",
+        ],
+        ar: [
+          "على 1.8.0 (آيفون وأندرويد): الضغط على رابط ريل في واتساب يفتح الريل في التطبيق.",
+          "دون التطبيق يفتح الرابط صفحة الريل في الموقع.",
+          "ملفا التحقق في /.well-known يعيدان JSON.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Send a reel link to yourself on WhatsApp; tap it on a 1.8.0 iPhone and Android phone; tap it on a phone without the app.",
+          "Automated: src/app/__tests__/native-intent.spec.ts; landing build lists both /.well-known routes.",
+        ],
+        ar: [
+          "أرسل رابط ريل لنفسك في واتساب واضغطه على آيفون وأندرويد بنسخة 1.8.0، وعلى جهاز دون التطبيق.",
+          "آلياً: native-intent.spec وبناء الموقع يعرض المسارين.",
+        ],
+      },
+      updatedIn: "feat/reel-links-open-app",
+    },
+    {
       id: "app-1-8-0-build",
       title: {
         en: "App 1.8.0: a new store build (turns on story video compression)",
