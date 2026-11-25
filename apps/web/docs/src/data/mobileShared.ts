@@ -9,6 +9,43 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "stories-warm-before-tap",
+      title: {
+        en: "Stories open at once: the first rings' stories and the next story are ready before they are shown",
+        ar: "القصص تفتح فوراً: قصص أولى الدوائر والقصة التالية جاهزة قبل عرضها",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: continue making stories faster. Two fixes, no new app build. (1) The step that loaded the next photo ahead saved it by its link, but the viewer looks files up by story (story:<id>), so that head start was never used and the next photo still downloaded on screen. It now loads with the same key, on the phone's disk. (2) The tray gets the story each of its first 3 rings opens at (the first unseen one; for a video, its poster) ready as soon as it shows, so tapping a ring shows the story at once instead of after a download. Each story is loaded once per app run; files loaded ahead are removed when the story expires, like shown ones. Videos themselves aren't loaded from the tray (data use); the next video still buffers while a story plays.",
+        ar: "المالك: متابعة تسريع القصص. إصلاحان دون نسخة تطبيق جديدة. (1) خطوة تحميل الصورة التالية مسبقاً كانت تحفظها برابطها، بينما يبحث العارض بالقصة، فلم تُستخدم أبداً وكانت الصورة التالية تُحمَّل على الشاشة. صارت تُحمَّل بالمفتاح نفسه وتُحفظ على الجهاز. (2) شريط القصص يجهّز القصة التي تفتح عليها كل دائرة من أول 3 دوائر (أول قصة غير مشاهدة؛ وللفيديو صورته) بمجرد ظهوره، فالضغط على الدائرة يعرض القصة فوراً. كل قصة تُحمَّل مرة في كل تشغيل، والملفات المحمّلة مسبقاً تُحذف عند انتهاء القصة. لا يُحمَّل الفيديو نفسه من الشريط (لتوفير البيانات)، ويبقى الفيديو التالي يُحمَّل أثناء عرض القصة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Opening home and tapping one of the first 3 rings shows its photo with no loading.",
+          "Moving to the next photo story shows it with no loading.",
+          "A video ring shows its poster at once, then plays.",
+          "A failed early load never shows an error; the story loads as before.",
+        ],
+        ar: [
+          "فتح الرئيسية ثم الضغط على إحدى أول 3 دوائر يعرض صورتها دون تحميل.",
+          "الانتقال إلى قصة الصورة التالية يعرضها دون تحميل.",
+          "دائرة فيديو تعرض صورته فوراً ثم يعمل.",
+          "فشل التحميل المسبق لا يُظهر خطأ، وتُحمَّل القصة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On mobile data: open home, wait 2 s, tap the first ring; go to the next story; tap the third ring.",
+          "Automated: storyWarmup.spec, StoryTray.spec, StoryViewer.spec.",
+        ],
+        ar: [
+          "على بيانات الجوال: افتح الرئيسية وانتظر ثانيتين ثم اضغط أول دائرة؛ انتقل للقصة التالية؛ اضغط الدائرة الثالثة.",
+          "آلياً: storyWarmup.spec وStoryTray.spec وStoryViewer.spec.",
+        ],
+      },
+      updatedIn: "feat/stories-warmup",
+    },
+    {
       id: "stories-fast-phase-1",
       title: {
         en: "Stories fast like WhatsApp: smaller photos, posting in the background, next video ready, kept for 24 h",
