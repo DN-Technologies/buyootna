@@ -61,6 +61,8 @@ type CleanupRow = {
   mediaKey: string;
   posterKey: string | null;
   mediaDeletedAt: Date | null;
+  mediaBucket: string | null;
+  mediaRegion: string | null;
 };
 
 /**
@@ -155,6 +157,8 @@ export class StoriesCleanupService {
           mediaKey: true,
           posterKey: true,
           mediaDeletedAt: true,
+          mediaBucket: true,
+          mediaRegion: true,
         },
         orderBy: { id: 'asc' },
         take: STORY_CLEANUP_BATCH,
@@ -169,9 +173,19 @@ export class StoriesCleanupService {
   /** Deletes the stories' files; returns the ids whose files are all gone. */
   private async deleteFiles(batch: CleanupRow[]): Promise<string[]> {
     if (batch.length === 0) return [];
-    const { failed } = await this.storage.deleteKeysReporting(
-      batch.flatMap((s) => this.media.keysOf(s)),
-    );
+    // Each story's files in its own bucket (Stockholm, or the UAE)
+    const byBucket = new Map<string, CleanupRow[]>();
+    for (const row of batch) {
+      const key = `${row.mediaBucket ?? ''}@${row.mediaRegion ?? ''}`;
+      byBucket.set(key, [...(byBucket.get(key) ?? []), row]);
+    }
+    const failed: string[] = [];
+    for (const rows of byBucket.values()) {
+      const result = await this.media
+        .storageFor(rows[0])
+        .deleteKeysReporting(rows.flatMap((s) => this.media.keysOf(s)));
+      failed.push(...result.failed);
+    }
     const failedKeys = new Set(failed);
     return batch
       .filter((s) => this.media.keysOf(s).every((k) => !failedKeys.has(k)))
@@ -193,36 +207,47 @@ export class StoriesCleanupService {
       return result;
     this.reconciling = true;
     try {
-      let token: string | undefined;
-      do {
-        const page = await this.storage.listKeys(STORY_PREFIX, token);
-        token = page.nextToken ?? undefined;
-        result.scanned += page.objects.length;
+      // The default bucket, and the stories bucket when there is one
+      const target = this.media.uploadTarget();
+      const buckets = [
+        this.storage,
+        ...(target ? [this.media.storageFor(target)] : []),
+      ];
+      for (const bucket of buckets) {
+        let token: string | undefined;
+        do {
+          const page = await bucket.listKeys(STORY_PREFIX, token);
+          token = page.nextToken ?? undefined;
+          result.scanned += page.objects.length;
 
-        const candidates = page.objects.flatMap((o) => {
-          const storyId = this.media.storyIdFromKey(o.key);
-          const oldEnough =
-            !!o.lastModified &&
-            now.getTime() - o.lastModified.getTime() > STORY_ORPHAN_MIN_AGE_MS;
-          // Keys we don't recognise are left alone
-          return storyId && oldEnough ? [{ key: o.key, storyId }] : [];
-        });
-        if (candidates.length === 0) continue;
+          const candidates = page.objects.flatMap((o) => {
+            const storyId = this.media.storyIdFromKey(o.key);
+            const oldEnough =
+              !!o.lastModified &&
+              now.getTime() - o.lastModified.getTime() >
+                STORY_ORPHAN_MIN_AGE_MS;
+            // Keys we don't recognise are left alone
+            return storyId && oldEnough ? [{ key: o.key, storyId }] : [];
+          });
+          if (candidates.length === 0) continue;
 
-        const existing = await this.prisma.story.findMany({
-          where: { id: { in: [...new Set(candidates.map((c) => c.storyId))] } },
-          select: { id: true },
-        });
-        const known = new Set(existing.map((s) => s.id));
-        const orphans = candidates
-          .filter((c) => !known.has(c.storyId))
-          .map((c) => c.key);
-        if (orphans.length === 0) continue;
+          const existing = await this.prisma.story.findMany({
+            where: {
+              id: { in: [...new Set(candidates.map((c) => c.storyId))] },
+            },
+            select: { id: true },
+          });
+          const known = new Set(existing.map((s) => s.id));
+          const orphans = candidates
+            .filter((c) => !known.has(c.storyId))
+            .map((c) => c.key);
+          if (orphans.length === 0) continue;
 
-        const { failed } = await this.storage.deleteKeysReporting(orphans);
-        result.failed += failed.length;
-        result.deleted += orphans.length - failed.length;
-      } while (token);
+          const { failed } = await bucket.deleteKeysReporting(orphans);
+          result.failed += failed.length;
+          result.deleted += orphans.length - failed.length;
+        } while (token);
+      }
     } catch (error) {
       this.logger.error('Story reconciliation failed', error as Error);
     } finally {

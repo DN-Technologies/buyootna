@@ -62,6 +62,34 @@
    6. Check: a story's `mediaUrl` starts with the CloudFront domain and the same story returns the same link twice.
 3. **Optional:** a Middle East bucket for stories (`me-central-1` UAE or `me-south-1` Bahrain). Less needed once CloudFront is on.
 
+## Step 2 (instead of CloudFront for now): stories stored in the UAE — status: code in PR #817; bucket created
+
+AWS declined CloudFront for now (case 179545995100541: the account is too new; it will ask again after a few months of use). Story files move closer to Kuwait instead. Nothing needs approval for this.
+
+- **Region:** Bahrain (`me-south-1`) was chosen first, but it didn't respond at all (console and S3 timed out on 2026-11-24). The **UAE (`me-central-1`)** answers in under a second and is about as close to Kuwait.
+- **Each story remembers its bucket** (`Story.mediaBucket` / `mediaRegion`):
+  - new stories go to the stories bucket;
+  - old stories and highlights keep loading from Stockholm, with no copying;
+  - links, file checks, deletes and the daily orphan sweep all use the story's own bucket.
+- **Off until configured:** without the two settings below, everything stays in Stockholm as before.
+
+**AWS setup**
+1. **Account → AWS Regions → Middle East (UAE) `me-central-1` → Enable.** ✔
+2. **S3 → bucket `buyootna-stories-me-central-1` in me-central-1** (Block all public access on, ACLs disabled, versioning off, SSE-S3). ✔ Created 2026-11-24.
+   - Management → Lifecycle rule: *abort incomplete multipart uploads after 1 day*.
+3. **IAM → the API's user (access key …A6B) → inline policy `buyootna-stories-uae`:**
+   - `s3:ListBucket` and `s3:GetBucketLocation` on `arn:aws:s3:::buyootna-stories-me-central-1`;
+   - `s3:PutObject`, `s3:GetObject` and `s3:DeleteObject` on `arn:aws:s3:::buyootna-stories-me-central-1/*`.
+4. **The two settings** are in `docker-compose.yaml` (the API service's `environment`), so CD applies them:
+   ```
+   STORIES_S3_BUCKET=buyootna-stories-me-central-1
+   STORIES_S3_REGION=me-central-1
+   ```
+   To go back to Stockholm for new stories, remove them and run CD.
+5. **Check:** post a story. Its `mediaUrl` should contain `s3.me-central-1.amazonaws.com`, and an old highlight should still open.
+
+If CloudFront is approved later, its origin should be this UAE bucket.
+
 ## Phase 3: next app build (1.8.0) — status: planned
 
 These need new native modules, so a new store build; they can't ship by OTA:

@@ -21,6 +21,8 @@ const story = (over = {}) => ({
   status: 'ACTIVE' as const,
   mediaType: 'IMAGE' as const,
   mediaKey: 'stories/a/media.jpg',
+  mediaBucket: null,
+  mediaRegion: null,
   posterKey: null,
   expiresAt: new Date(NOW.getTime() + 3600_000),
   mediaDeletedAt: null,

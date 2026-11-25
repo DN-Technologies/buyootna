@@ -48,6 +48,26 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
       sizeBytes: 2048,
     };
 
+    // Step 2: new stories go to the stories bucket in Bahrain when it is set
+    it('with the stories bucket set: the story records it and uploads go there', async () => {
+      const target = { mediaBucket: 'stories-bh', mediaRegion: 'me-south-1' };
+      media.uploadTarget.mockReturnValueOnce(target);
+      const slot = await service.createUpload(AUTHOR, dto, NOW);
+      expect(prisma.story.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          id: slot.storyId,
+          ...target,
+        }) as Record<string, unknown>,
+      });
+      expect(media.presignUpload).toHaveBeenCalledWith(
+        slot.storyId,
+        `stories/${AUTHOR}/${slot.storyId}/media.jpg`,
+        'image/jpeg',
+        2048,
+        target,
+      );
+    });
+
     it('issues a pending story with a server-chosen key and a presigned PUT', async () => {
       const slot = await service.createUpload(AUTHOR, dto, NOW);
 
@@ -67,6 +87,8 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
         `stories/${AUTHOR}/${slot.storyId}/media.jpg`,
         'image/jpeg',
         2048,
+        // no stories bucket set: the default one
+        null,
       );
       expect(slot.media).toEqual({
         method: 'PUT',
@@ -193,12 +215,16 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
         mediaKey,
         'video/mp4',
         20 * 1024 * 1024,
+        // no stories bucket set: the default one
+        null,
       );
       expect(media.presignUpload).toHaveBeenCalledWith(
         slot.storyId,
         posterKey,
         'image/jpeg',
         90_000,
+        // no stories bucket set: the default one
+        null,
       );
       expect(slot.poster).toMatchObject({ method: 'PUT' });
     });

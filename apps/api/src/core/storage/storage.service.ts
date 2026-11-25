@@ -42,15 +42,23 @@ const DELETE_BATCH = 1000;
 
 @Injectable()
 export class StorageService {
-  private readonly s3Client: S3Client;
+  private s3Client!: S3Client;
   // Presigned PUTs only. With the SDK default ("when supported") the URL
   // carries the CRC32 of an empty body (x-amz-checksum-crc32=AAAAAA==), which
   // S3 would check against the uploaded file. Other calls keep the default.
-  private readonly presignClient: S3Client;
-  private readonly bucketName = process.env.AWS_S3_BUCKET_NAME;
-  private readonly region = process.env.AWS_REGION;
+  private presignClient!: S3Client;
+  private bucketName: string | undefined;
+  private region: string | undefined;
+  // Instances for other buckets (stories in the UAE), made once each
+  private readonly scoped = new Map<string, StorageService>();
 
   constructor() {
+    this.init(process.env.AWS_S3_BUCKET_NAME, process.env.AWS_REGION);
+  }
+
+  private init(bucket: string | undefined, region: string | undefined) {
+    this.bucketName = bucket;
+    this.region = region;
     const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
     const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
 
@@ -70,6 +78,39 @@ export class StorageService {
       ...s3Config,
       requestChecksumCalculation: 'WHEN_REQUIRED',
     });
+  }
+
+  /**
+   * The same storage, on another bucket and region (same credentials): the
+   * stories bucket in the UAE. Null/empty gives this one. Each is made once.
+   */
+  forBucket(bucket?: string | null, region?: string | null): StorageService {
+    if (
+      !bucket ||
+      (bucket === this.bucketName && (region || this.region) === this.region)
+    ) {
+      return this;
+    }
+    const key = `${bucket}@${region ?? ''}`;
+    let scoped = this.scoped.get(key);
+    if (!scoped) {
+      scoped = Object.create(StorageService.prototype) as StorageService;
+      (scoped as unknown as { scoped: Map<string, StorageService> }).scoped =
+        this.scoped;
+      scoped.init(bucket, region || this.region);
+      this.scoped.set(key, scoped);
+    }
+    return scoped;
+  }
+
+  /** This instance's bucket (the stories' row records it). */
+  get bucket(): string | undefined {
+    return this.bucketName;
+  }
+
+  /** This instance's region. */
+  get bucketRegion(): string | undefined {
+    return this.region;
   }
 
   // Uploads a file directly from memory buffer to S3
