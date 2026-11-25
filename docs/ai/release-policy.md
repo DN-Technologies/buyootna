@@ -50,14 +50,15 @@ shipping `localhost:8000` or leaking a dev-only feature flag to
 production — has already happened multiple times before these checks
 existed; don't reintroduce a path around them.
 
-## For the next native build: reel links opening the app
+## Reel links opening the app (from app 1.8.0)
 
-A shared `https://buyootna.cloud/reels/:id` opens the website, whose «فتح في
-التطبيق» uses the `buyootnamobile://` scheme. For the link itself to open the
-app, a new binary must add `associatedDomains` (iOS) and an `intentFilters`
-entry (Android) to `app.config.ts`, and the landing site must serve
-`/.well-known/apple-app-site-association` and `assetlinks.json`. An OTA can't
-do this.
+A shared `https://buyootna.cloud/reels/:id` opens the app on 1.8.0 and later:
+- **iOS:** `ios.associatedDomains: ['applinks:buyootna.cloud']`.
+- **Android:** an `intentFilters` entry (`https`, `buyootna.cloud`, `/reels/`, `autoVerify`) in `apps/mobile/app.config.ts`.
+- **Routing:** `apps/mobile/src/app/+native-intent.tsx` turns the link into `/reels?startId=:id`, the same screen the site's «فتح في التطبيق» (`buyootnamobile://` scheme) opens.
+- **Verification files:** the landing site serves `/.well-known/apple-app-site-association` (Team `WQK745C8P6`, `com.buyootna.app`, `/reels/*`) and `/.well-known/assetlinks.json` (package `com.constyoussef.buyootna.login`). Both are route handlers in `apps/web/landing/src/app/.well-known/`.
+- **Keep the fingerprints current:** `assetlinks.json` must list the SHA-256 of every key that signs the installed Android app: the EAS signing key, and Google Play's app-signing key if the app comes from Play. A missing one means links open the website on those installs. Adding one needs no app build.
+- **Older builds:** 1.7.0 and earlier still open the website, then «فتح في التطبيق».
 
 ## Release flow (dev → main)
 
