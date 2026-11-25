@@ -109,7 +109,7 @@ If CloudFront is approved later, its origin should be this UAE bucket.
 - Reels use the same camera without a bitrate, so they are unchanged.
 - Gallery videos come in phase 3 (below).
 
-## Phase 3: next app build (1.8.0) — status: planned
+## Phase 3: next app build (1.8.0) — status: compression merged (#822); 1.8.0 build started 2026-11-25
 
 These need new native modules, so a new store build; they can't ship by OTA:
 - **On-phone video compression** (approved 2026-11-25; code in PR, ships with the 1.8.0 build):
