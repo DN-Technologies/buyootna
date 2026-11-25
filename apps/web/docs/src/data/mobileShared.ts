@@ -9,6 +9,35 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "app-1-8-0-build",
+      title: {
+        en: "App 1.8.0: a new store build (turns on story video compression)",
+        ar: "نسخة التطبيق 1.8.0: إصدار جديد في المتاجر (يفعّل ضغط فيديو القصص)",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: start the 1.8.0 build. app.config.ts version 1.7.0 → 1.8.0 (MINOR: new functionality, backward compatible; runtimeVersion follows it). The binary carries the story video editor's compression (bitrateControl), so gallery story videos are compressed on the phone (story-video-compress-1-8-0). Built with eas build --profile production (build numbers auto-increment remotely). From this commit on, OTAs from main reach 1.8.0 only; until the stores approve it, an urgent 1.7.0 fix is published from a commit before this bump.",
+        ar: "المالك: بدء بناء 1.8.0. رقم الإصدار في app.config.ts من 1.7.0 إلى 1.8.0 (MINOR: خصائص جديدة متوافقة؛ ويتبعه runtimeVersion). يحمل التطبيق ضغط فيديو القصص على الجهاز. يُبنى بـ eas build --profile production. ومن هذا التعديل تصل التحديثات من main إلى 1.8.0 فقط؛ وحتى موافقة المتاجر يُنشر أي إصلاح عاجل لـ 1.7.0 من تعديل قبل هذا الرفع.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The iOS and Android builds finish on EAS as 1.8.0.",
+          "Installed from TestFlight / Play internal testing, the app opens and shows 1.8.0.",
+          "Story video compression works (see story-video-compress-1-8-0).",
+        ],
+        ar: [
+          "ينتهي بناء iOS وأندرويد على EAS بإصدار 1.8.0.",
+          "بعد التثبيت من TestFlight أو الاختبار الداخلي في Play يفتح التطبيق ويظهر 1.8.0.",
+          "ضغط فيديو القصص يعمل.",
+        ],
+      },
+      testScenarios: {
+        en: ["Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story."],
+        ar: ["ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض."],
+      },
+      updatedIn: "release/app-1.8.0",
+    },
+    {
       id: "story-video-compress-1-8-0",
       title: {
         en: "App 1.8.0: story videos from the gallery are compressed on the phone (720p, 2.5 Mbps) after «نشر»",
