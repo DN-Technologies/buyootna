@@ -90,6 +90,18 @@ AWS declined CloudFront for now (case 179545995100541: the account is too new; i
 
 If CloudFront is approved later, its origin should be this UAE bucket.
 
+## Step 3: ready before the tap (OTA 1.7.0) — status: in PR
+
+1. **The next photo is really ready.**
+   - The viewer looked for the next photo ahead with `Image.prefetch`. That saves a file by its link, but the viewer reads by story (`story:<id>`), so the head start was never used.
+   - It now uses `Image.loadAsync` with the story's key, saved on disk.
+   - Code: `features/stories/storyWarmup.ts`.
+2. **The tray gets the first 3 rings ready.**
+   - As soon as the tray shows, the story each of the first 3 rings opens at (the first unseen; for a video, its poster) is loaded.
+   - A tap then shows it at once.
+   - Each story is loaded once per app run, and these files are removed at expiry like shown ones.
+   - Videos aren't loaded from the tray, to save data; the next video still buffers while a story plays.
+
 ## Phase 3: next app build (1.8.0) — status: planned
 
 These need new native modules, so a new store build; they can't ship by OTA:

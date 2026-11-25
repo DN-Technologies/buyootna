@@ -28,7 +28,7 @@ jest.mock('expo-image', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
   const Image = Object.assign(
     (props: Record<string, unknown>) => mockReact.createElement('Image', props),
-    { prefetch: jest.fn().mockResolvedValue(true) },
+    { loadAsync: jest.fn().mockResolvedValue({}) },
   );
   return { Image };
 });
@@ -614,11 +614,15 @@ describe('StoryViewer', () => {
       expect(mockRefetch).toHaveBeenCalled();
     });
 
-    it("the next video's poster is prepared, not the video", async () => {
+    it("the next video's poster is prepared, under the key the viewer reads", async () => {
       const { Image } = require('expo-image');
       mockAuthors = [author('a1', [story('s0'), clip('v2')])];
       await render(<StoryViewer authorId="a1" source="feed" />);
-      expect(Image.prefetch).toHaveBeenCalledWith(['https://s3.test/v2-poster.jpg'], 'memory');
+      // A prefetch by link was never found again: the viewer reads by story
+      expect(Image.loadAsync).toHaveBeenCalledWith({
+        uri: 'https://s3.test/v2-poster.jpg',
+        cacheKey: 'story-poster:v2',
+      });
     });
   });
 

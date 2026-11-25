@@ -12,6 +12,7 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (effect: () => void) => effect(),
 }));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
+jest.mock('../storyWarmup', () => ({ warmTray: jest.fn() }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 jest.mock('../publishStory', () => ({ publishStory: jest.fn(), storyPublishErrorMessage: jest.fn() }));
 jest.mock('@/shared/api/stories.service', () => ({ storiesService: {} }));
@@ -87,6 +88,13 @@ describe('StoryTray', () => {
       pathname: '/stories/[authorId]',
       params: { authorId: 'a1', source: 'feed' },
     });
+  });
+
+  it('gets the first rings ready before a tap', async () => {
+    const { warmTray } = jest.requireMock<{ warmTray: jest.Mock }>('../storyWarmup');
+    mockAuthors = [author('a1', true), author('a2', false)];
+    await render(<StoryTray />);
+    expect(warmTray).toHaveBeenCalledWith(mockAuthors);
   });
 
   it('refreshes when the screen comes into focus', async () => {

@@ -1,5 +1,4 @@
 import { useIsFocused } from '@react-navigation/native';
-import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, I18nManager } from 'react-native';
 
@@ -21,6 +20,7 @@ import {
   STORY_VIDEO_FALLBACK_MS,
   STORY_VIEW_AFTER_MS,
 } from '../storyViewerConstants';
+import { warmStory } from '../storyWarmup';
 import type { StoryAuthorStories } from '../types';
 import { useActiveIdentityId, useMarkStoryViewed } from './useStoriesQueries';
 import { useStoryTimer } from './useStoryTimer';
@@ -180,19 +180,15 @@ export function useStoryPlayback({
     return () => clearTimeout(timer);
   }, [isMine, current, watching, queue, markViewed]);
 
-  // The next photos (a video's poster), in memory only
+  // The next photos (a video's poster), saved under the key the viewer
+  // reads, so they show at once (a prefetch by link was never used)
   useEffect(() => {
     if (!position) return;
     const upcoming = [
       authors[position.authorIndex]?.stories[position.storyIndex + 1],
       authors[position.authorIndex + 1]?.stories[firstUnseen(authors[position.authorIndex + 1])],
     ];
-    const images = upcoming.flatMap((s) => {
-      if (!s) return [];
-      if (s.mediaType !== 'VIDEO') return [s.mediaUrl];
-      return s.posterUrl ? [s.posterUrl] : [];
-    });
-    if (images.length) void Image.prefetch(images, 'memory');
+    upcoming.forEach(warmStory);
     // The very next video buffers now, so it starts at once (it used to
     // load only when it came on screen)
     const nextVideo = upcoming.find((s) => s?.mediaType === 'VIDEO');

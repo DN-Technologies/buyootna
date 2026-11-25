@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
@@ -9,6 +9,7 @@ import { showAlert } from '@/shared/utils/alert';
 
 import { useMyStories, useStoriesFeed } from '../hooks/useStoriesQueries';
 import { useStoryUploadStore } from '../storyUploadStore';
+import { warmTray } from '../storyWarmup';
 import StoryRing from './StoryRing';
 
 /**
@@ -39,6 +40,11 @@ export default function StoryTray({
       if (isBusiness) void refetchMine();
     }, [refetch, refetchMine, isBusiness]),
   );
+
+  // The story each of the first rings opens at is ready before the tap
+  useEffect(() => {
+    warmTray(authors);
+  }, [authors]);
 
   const ownType = activeIdentity?.type;
   const canPost = isBusiness && (ownType === 'COMPANY' || ownType === 'OFFICE');
