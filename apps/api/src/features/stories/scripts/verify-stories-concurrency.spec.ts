@@ -57,9 +57,15 @@ describeIfDb('Stories limits (real Postgres concurrency)', () => {
         urlExpiresAt: s.expiresAt,
       }),
     keysOf: (s: { mediaKey: string }) => [s.mediaKey],
+    uploadTarget: () => null,
+    storageFor: () => storage,
   } as unknown as StoriesMediaService;
   const storage = {
     deleteKeysReporting: () => Promise.resolve({ failed: [] }),
+    // One bucket here: any bucket is this
+    forBucket(this: StorageService) {
+      return this;
+    },
   } as unknown as StorageService;
 
   const stories = (where: Record<string, unknown>) =>

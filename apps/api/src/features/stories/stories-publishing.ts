@@ -10,7 +10,10 @@ import type {
   AuthorStoryDto,
   StoryUploadSlotDto,
 } from './dto/story-response.dto';
-import type { StoriesMediaService } from './stories-media.service';
+import type {
+  StoriesMediaService,
+  StoryLocation,
+} from './stories-media.service';
 import type { StoriesReads } from './stories-reads';
 import {
   STORY_LIFETIME_MS,
@@ -68,6 +71,8 @@ export class StoriesPublishing {
       ? this.media.posterKeyFor(identityId, storyId)
       : null;
     const publishBefore = new Date(now.getTime() + STORY_UPLOAD_WINDOW_MS);
+    // The stories bucket (UAE) when configured; the row remembers it
+    const target = this.media.uploadTarget();
 
     await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
@@ -88,6 +93,7 @@ export class StoriesPublishing {
           posterKey,
           posterSizeBytes: poster?.sizeBytes ?? null,
           expiresAt: publishBefore,
+          ...(target ?? {}),
         },
       });
     });
@@ -98,6 +104,7 @@ export class StoriesPublishing {
         mediaKey,
         dto.contentType,
         dto.sizeBytes,
+        target,
       ),
       poster && posterKey
         ? this.media.presignUpload(
@@ -105,6 +112,7 @@ export class StoriesPublishing {
             posterKey,
             poster.contentType,
             poster.sizeBytes,
+            target,
           )
         : Promise.resolve(null),
     ]);
@@ -148,6 +156,8 @@ export class StoriesPublishing {
         status: true,
         mediaType: true,
         mediaKey: true,
+        mediaBucket: true,
+        mediaRegion: true,
         posterKey: true,
         posterSizeBytes: true,
         mediaContentType: true,
@@ -188,7 +198,7 @@ export class StoriesPublishing {
         data: { status: 'FAILED', failureReason: check.reason, expiresAt: now },
       });
       // Now if possible; otherwise the cleanup retries until it succeeds
-      await this.deleteMediaNow(id, this.media.keysOf(story), now);
+      await this.deleteMediaNow(id, this.media.keysOf(story), now, story);
       throw invalidMedia(check.reason, story.mediaType);
     }
 
@@ -240,6 +250,8 @@ export class StoriesPublishing {
         identityId: true,
         status: true,
         mediaKey: true,
+        mediaBucket: true,
+        mediaRegion: true,
         posterKey: true,
         publishedAt: true,
       },
@@ -255,7 +267,7 @@ export class StoriesPublishing {
         expiresAt: deletedRowKeptUntil(story.publishedAt, now),
       },
     });
-    await this.deleteMediaNow(id, this.media.keysOf(story), now);
+    await this.deleteMediaNow(id, this.media.keysOf(story), now, story);
   }
 
   /**
@@ -266,8 +278,12 @@ export class StoriesPublishing {
     id: string,
     keys: string[],
     now: Date,
+    // In the story's own bucket
+    location?: StoryLocation | null,
   ): Promise<void> {
-    const { failed } = await this.storage.deleteKeysReporting(keys);
+    const { failed } = await this.media
+      .storageFor(location)
+      .deleteKeysReporting(keys);
     if (failed.length === 0) {
       await this.prisma.story.updateMany({
         where: { id, mediaDeletedAt: null },

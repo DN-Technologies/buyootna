@@ -28,9 +28,12 @@ describe('StoriesCleanupService', () => {
     },
   };
   const storage = {
+    // Any bucket is this stand-in (set just below)
+    forBucket: jest.fn(),
     deleteKeysReporting: jest.fn(),
     listKeys: jest.fn(),
   };
+  storage.forBucket.mockImplementation(() => storage);
   const media = new StoriesMediaService(storage as unknown as StorageService);
   let service: StoriesCleanupService;
 
@@ -241,6 +244,21 @@ describe('StoriesCleanupService', () => {
       delete process.env.NODE_ENV;
       await service.reconcile(NOW);
       expect(storage.listKeys).not.toHaveBeenCalled();
+    });
+
+    // Step 2: orphans can be in the Bahrain bucket too
+    it('with the stories bucket set, sweeps it as well as the default one', async () => {
+      process.env.STORIES_S3_BUCKET = 'stories-bh';
+      process.env.STORIES_S3_REGION = 'me-south-1';
+      storage.listKeys.mockResolvedValue({ objects: [], nextToken: null });
+      await service.reconcile(NOW);
+      expect(storage.forBucket).toHaveBeenCalledWith(
+        'stories-bh',
+        'me-south-1',
+      );
+      expect(storage.listKeys).toHaveBeenCalledTimes(2);
+      delete process.env.STORIES_S3_BUCKET;
+      delete process.env.STORIES_S3_REGION;
     });
 
     it('deletes old files no row accounts for, and nothing else', async () => {

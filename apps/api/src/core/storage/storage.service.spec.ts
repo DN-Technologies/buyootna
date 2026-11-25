@@ -50,6 +50,27 @@ describe('StorageService', () => {
   });
 
   // Stories fast (phase 2): CloudFront links, signed with Node's crypto
+  // Step 2: the stories bucket in Bahrain, same credentials
+  describe('forBucket', () => {
+    it('signs against its own bucket and region; made once; the default is this', async () => {
+      const bahrain = service.forBucket('stories-bh', 'me-south-1');
+      expect(service.forBucket('stories-bh', 'me-south-1')).toBe(bahrain);
+      expect(service.forBucket(null)).toBe(service);
+      expect(service.forBucket('test-bucket', 'eu-north-1')).toBe(service);
+      expect(bahrain.bucket).toBe('stories-bh');
+      expect(bahrain.bucketRegion).toBe('me-south-1');
+      const url = new URL(
+        await bahrain.signedMediaUrl('stories/a/b/media.jpg', 60),
+      );
+      expect(url.host).toContain('stories-bh');
+      expect(url.host).toContain('me-south-1');
+      const home = new URL(
+        await service.signedMediaUrl('stories/a/b/media.jpg', 60),
+      );
+      expect(home.host).toContain('test-bucket');
+    });
+  });
+
   describe('cdnSignedUrl', () => {
     const { generateKeyPairSync, createVerify } =
       jest.requireActual<typeof import('crypto')>('crypto');

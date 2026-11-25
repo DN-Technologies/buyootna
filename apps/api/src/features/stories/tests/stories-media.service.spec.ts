@@ -11,6 +11,8 @@ const jpg = readFileSync(join(__dirname, 'fixtures', 'photo.jpg'));
 
 describe('StoriesMediaService', () => {
   const storage = {
+    // Any bucket is this stand-in (set just below)
+    forBucket: jest.fn(),
     presignPut: jest.fn(),
     headObject: jest.fn(),
     getRange: jest.fn(),
@@ -21,6 +23,7 @@ describe('StoriesMediaService', () => {
     // CloudFront: off unless a test turns it on
     cdnSignedUrl: jest.fn((_key: string, _exp: number): string | null => null),
   };
+  storage.forBucket.mockImplementation(() => storage);
   const service = new StoriesMediaService(storage as unknown as StorageService);
   const story = {
     id: STORY,
@@ -265,6 +268,58 @@ describe('StoriesMediaService', () => {
         );
         expect(a.mediaUrl).toBe(b.mediaUrl);
         expect(a.urlExpiresAt).toEqual(new Date('2026-10-20T14:00:00.000Z'));
+      });
+    });
+  });
+
+  // Step 2: stories in Bahrain; old ones stay in the default bucket
+  describe('its bucket', () => {
+    const bahrain = {
+      ...storage,
+      signedMediaUrl: jest.fn((key: string) => `https://bh.example/${key}`),
+      cdnSignedUrl: jest.fn((): string | null => null),
+    };
+    afterEach(() => {
+      delete process.env.STORIES_S3_BUCKET;
+      delete process.env.STORIES_S3_REGION;
+    });
+
+    it('signs a Bahrain story against its bucket, an old one against the default', async () => {
+      storage.forBucket.mockImplementation(function (
+        this: unknown,
+        bucket?: string | null,
+      ) {
+        return (bucket ? bahrain : storage) as never;
+      });
+      const now = new Date('2026-10-20T12:00:00.000Z');
+      const story = {
+        id: STORY,
+        mediaKey: KEY,
+        posterKey: null,
+        expiresAt: new Date('2026-10-21T00:00:00.000Z'),
+      };
+      const bh = await service.linksFor(
+        { ...story, mediaBucket: 'stories-bh', mediaRegion: 'me-south-1' },
+        now,
+      );
+      expect(storage.forBucket).toHaveBeenCalledWith(
+        'stories-bh',
+        'me-south-1',
+      );
+      expect(bh.mediaUrl).toBe(`https://bh.example/${KEY}`);
+      const old = await service.linksFor(story, now);
+      expect(old.mediaUrl).toContain('https://s3.example/');
+      storage.forBucket.mockImplementation(() => storage);
+    });
+
+    it('new stories go to the stories bucket only when both settings are set', () => {
+      expect(service.uploadTarget()).toBeNull();
+      process.env.STORIES_S3_BUCKET = 'stories-bh';
+      expect(service.uploadTarget()).toBeNull();
+      process.env.STORIES_S3_REGION = 'me-south-1';
+      expect(service.uploadTarget()).toEqual({
+        mediaBucket: 'stories-bh',
+        mediaRegion: 'me-south-1',
       });
     });
   });
