@@ -33,8 +33,9 @@ const camera = {
 const onCaptured = jest.fn();
 const hook = { current: null as unknown as ReturnType<typeof useStoryCamera> };
 
+let options: Parameters<typeof useStoryCamera>[1];
 function Harness() {
-  hook.current = useStoryCamera(onCaptured);
+  hook.current = useStoryCamera(onCaptured, options);
   // The CameraView's ref, as the screen would set it
   (hook.current.cameraRef as { current: unknown }).current = camera;
   return null;
@@ -75,6 +76,37 @@ describe('useStoryCamera', () => {
       uri: 'file:///p.jpg#9x16',
       width: 1080,
       height: 1920,
+    });
+  });
+
+  describe('stories: a set bitrate', () => {
+    afterEach(() => {
+      options = undefined;
+    });
+
+    it('iOS names H.264, so the camera applies the bitrate', async () => {
+      options = { videoBitrate: 2_500_000 };
+      camera.recordAsync.mockReturnValue(new Promise(() => {}));
+      await render(<Harness />);
+      await act(async () => {
+        hook.current.startRecording();
+      });
+      expect(camera.recordAsync).toHaveBeenCalledWith({ maxDuration: 60, codec: 'avc1' });
+    });
+
+    it('Android needs no codec; without a bitrate (reels) nothing changes', async () => {
+      setOS('android');
+      options = { videoBitrate: 2_500_000 };
+      camera.recordAsync.mockReturnValue(new Promise(() => {}));
+      await render(<Harness />);
+      await act(async () => {
+        hook.current.startRecording();
+      });
+      // Android switches to video mode first
+      await act(async () => {
+        hook.current.onCameraReady();
+      });
+      expect(camera.recordAsync).toHaveBeenCalledWith({ maxDuration: 60 });
     });
   });
 
