@@ -14,29 +14,61 @@ export interface PendingStoryPost {
   // What the author's ring shows meanwhile (the photo, a video's poster)
   previewUri: string;
   progress: number;
-  status: 'uploading' | 'failed';
+  // preparing: the video is being compressed (before its upload)
+  status: 'preparing' | 'uploading' | 'failed';
   error: string | null;
 }
+
+/** Being compressed or uploaded: another story waits for it. */
+export const storyPostBusy = (post: PendingStoryPost | null | undefined) =>
+  post?.status === 'preparing' || post?.status === 'uploading';
 
 interface StoryUploadState {
   post: PendingStoryPost | null;
   // Posts in the background: the composer closes at once (WhatsApp style)
-  start: (media: StoryMedia, details: Details, onPosted?: () => void) => boolean;
+  // `prepare` (a video to compress) runs first, after the composer closed
+  start: (
+    media: StoryMedia,
+    details: Details,
+    onPosted?: () => void,
+    prepare?: () => Promise<StoryMedia>,
+  ) => boolean;
   retry: () => void;
   discard: () => void;
 }
 
-// What a failed post needs to be sent again
-let lastJob: { media: StoryMedia; details: Details } | null = null;
+// What a failed post needs to be sent again (a prepared video is kept, so a
+// retry doesn't compress it again)
+let lastJob: {
+  media: StoryMedia;
+  details: Details;
+  prepare?: () => Promise<StoryMedia>;
+} | null = null;
 // Refreshes the stories once posted (the caller's query client)
 let lastPosted: (() => void) | undefined;
 
-const run = (id: string, media: StoryMedia, details: Details) => {
+const run = (
+  id: string,
+  media: StoryMedia,
+  details: Details,
+  prepare?: () => Promise<StoryMedia>,
+) => {
   const set = useStoryUploadStore.setState;
   const mine = () => useStoryUploadStore.getState().post?.id === id;
-  void publishStory(storiesService, media, details, (fraction) => {
-    if (mine()) set((s) => (s.post ? { post: { ...s.post, progress: fraction } } : s));
-  })
+  const send = (toSend: StoryMedia) =>
+    publishStory(storiesService, toSend, details, (fraction) => {
+      if (mine()) set((s) => (s.post ? { post: { ...s.post, progress: fraction } } : s));
+    });
+  // A video to compress first; then (or straight away) the upload
+  const job = prepare
+    ? prepare().then((prepared) => {
+        if (!mine()) return undefined;
+        lastJob = { media: prepared, details };
+        set((s) => (s.post ? { post: { ...s.post, status: 'uploading' } } : s));
+        return send(prepared);
+      })
+    : send(media);
+  void job
     .then(() => {
       if (!mine()) return;
       lastJob = null;
@@ -67,29 +99,32 @@ const run = (id: string, media: StoryMedia, details: Details) => {
  */
 export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
   post: null,
-  start: (media, details, onPosted) => {
-    if (get().post?.status === 'uploading') return false;
+  start: (media, details, onPosted, prepare) => {
+    if (storyPostBusy(get().post)) return false;
     lastPosted = onPosted;
     const id = `${Date.now()}`;
-    lastJob = { media, details };
+    lastJob = { media, details, prepare };
     set({
       post: {
         id,
         kind: media.kind,
         previewUri: media.kind === 'VIDEO' ? media.poster.uri : media.uri,
         progress: 0,
-        status: 'uploading',
+        status: prepare ? 'preparing' : 'uploading',
         error: null,
       },
     });
-    run(id, media, details);
+    run(id, media, details, prepare);
     return true;
   },
   retry: () => {
     const post = get().post;
     if (!post || post.status !== 'failed' || !lastJob) return;
-    set({ post: { ...post, status: 'uploading', progress: 0, error: null } });
-    run(post.id, lastJob.media, lastJob.details);
+    const { media, details, prepare } = lastJob;
+    set({
+      post: { ...post, status: prepare ? 'preparing' : 'uploading', progress: 0, error: null },
+    });
+    run(post.id, media, details, prepare);
   },
   discard: () => {
     lastJob = null;

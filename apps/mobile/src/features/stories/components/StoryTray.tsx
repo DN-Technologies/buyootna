@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect } from 'react';
-import { FlatList, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { showAlert } from '@/shared/utils/alert';
@@ -65,6 +65,8 @@ export default function StoryTray({
       { text: 'إلغاء', style: 'cancel' },
     ]);
   const posting = post?.status === 'uploading';
+  // A video being compressed, before its upload
+  const preparing = post?.status === 'preparing';
   const failed = post?.status === 'failed';
 
   const own =
@@ -77,6 +79,15 @@ export default function StoryTray({
             hasUnseen={hasMine}
             onPress={failed ? askAboutFailed : hasMine ? openMine : openComposer}
           />
+          {preparing ? (
+            <View
+              testID="story-preparing"
+              pointerEvents="none"
+              className="absolute inset-0 items-center justify-center rounded-full bg-black/45"
+            >
+              <ActivityIndicator color="#FFFFFF" />
+            </View>
+          ) : null}
           {posting ? (
             // Its progress over the photo, until it's posted
             <View
@@ -111,7 +122,13 @@ export default function StoryTray({
           numberOfLines={1}
           className={`font-cairo-medium text-[11px] ${failed ? 'text-[#D12121]' : 'text-[#111111]'}`}
         >
-          {posting ? 'جاري النشر…' : failed ? 'تعذر النشر' : 'قصتك'}
+          {preparing
+            ? 'جاري التجهيز…'
+            : posting
+              ? 'جاري النشر…'
+              : failed
+                ? 'تعذر النشر'
+                : 'قصتك'}
         </Text>
       </View>
     ) : null;

@@ -7,6 +7,10 @@ import type {
 } from '../../../modules/story-video-editor';
 import { STORY_VIDEO_MAX_BYTES, STORY_VIDEO_MAX_MS } from './storyPhoto';
 
+// Compressed when heavier than this on average (the target is 2.5 Mbps):
+// a lighter file is already small, and a second encode only loses quality
+export const STORY_REENCODE_ABOVE_BPS = 3_500_000;
+
 export type { TrimmedVideo, TrimVideoOptions };
 
 // A longer source can be picked when it's cut down here; past this, it's
@@ -53,6 +57,23 @@ export function needsTrim(
   if (video.sizeBytes > STORY_VIDEO_MAX_BYTES) return true;
   // The encoder's rounding: a few ms short of the end is the whole video
   return video.durationMs !== null && range.endMs < video.durationMs - 100;
+}
+
+/**
+ * Whether the video goes through the encoder: to cut it (needsTrim) or, on
+ * builds that can (`compress`), because it's heavier than the target.
+ */
+export function needsEncode(
+  video: { durationMs: number | null; sizeBytes: number },
+  range: TrimRange,
+  muted: boolean,
+  compress: boolean,
+): boolean {
+  if (needsTrim(video, range, muted)) return true;
+  if (!compress) return false;
+  // Length unknown: compressing is the safe side
+  if (!video.durationMs) return true;
+  return (video.sizeBytes * 8 * 1000) / video.durationMs > STORY_REENCODE_ABOVE_BPS;
 }
 
 /** «0:20» */
