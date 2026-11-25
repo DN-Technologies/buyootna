@@ -92,7 +92,11 @@ const serverMessage = (error: unknown) => {
 };
 
 /** What to tell the author when posting failed. */
+/** The video couldn't be made ready (cut, compressed): says why, in Arabic. */
+export class StoryPrepareError extends Error {}
+
 export function storyPublishErrorMessage(error: unknown): string {
+  if (error instanceof StoryPrepareError) return error.message;
   if (error instanceof StoryUploadError) {
     return error.kind === 'VIDEO'
       ? 'تعذر رفع الفيديو، تحقق من الاتصال وحاول مرة أخرى'

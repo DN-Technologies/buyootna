@@ -8,6 +8,10 @@ export const STORY_VIDEO_MAX_MS = 60_000;
 // The server allows 60.5 s for the encoder's rounding
 const STORY_VIDEO_TOLERANCE_MS = 500;
 export const STORY_POSTER_MAX_BYTES = 1024 * 1024;
+// A story video's target: 720p at 2.5 Mbps (about 19 MB a minute, instead
+// of the phone's 6–12 Mbps), WhatsApp-like quality on a phone screen
+export const STORY_VIDEO_BITRATE = 2_500_000;
+export const STORY_AUDIO_BITRATE = 128_000;
 export const STORY_CAPTION_MAX = 200;
 
 const BY_EXTENSION: Record<string, StoryPhotoType> = {

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 
-import { publishStory } from '../publishStory';
+import { publishStory, StoryPrepareError } from '../publishStory';
 import { useStoryUploadStore } from '../storyUploadStore';
 
 jest.mock('../publishStory', () => ({
@@ -68,6 +68,67 @@ describe('storyUploadStore', () => {
     await flush();
     useStoryUploadStore.getState().discard();
     expect(useStoryUploadStore.getState().post).toBeNull();
+  });
+
+  describe('a video compressed first (app 1.8.0)', () => {
+    const video = {
+      kind: 'VIDEO' as const,
+      uri: 'file://big.mov',
+      type: 'video/quicktime' as const,
+      sizeBytes: 40,
+      durationMs: 30_000,
+      poster: { uri: 'file://poster.jpg', sizeBytes: 1 },
+    };
+    const small = { ...video, uri: 'file://small.mp4', type: 'video/mp4' as const, sizeBytes: 10 };
+
+    it('shows «preparing», then uploads the compressed file', async () => {
+      let done: (m: typeof small) => void = () => undefined;
+      const prepare = jest.fn(() => new Promise<typeof small>((r) => (done = r)));
+      (publishStory as jest.Mock).mockResolvedValue({});
+      useStoryUploadStore.getState().start(video, {}, undefined, prepare);
+      expect(useStoryUploadStore.getState().post).toEqual(
+        expect.objectContaining({ status: 'preparing', previewUri: 'file://poster.jpg' }),
+      );
+      // One at a time, compressing included
+      expect(useStoryUploadStore.getState().start(video, {})).toBe(false);
+      expect(publishStory).not.toHaveBeenCalled();
+      done(small);
+      await flush();
+      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function));
+      expect(useStoryUploadStore.getState().post).toBeNull();
+    });
+
+    it('a failed compression says why; a retry tries it again', async () => {
+      const prepare = jest
+        .fn()
+        .mockRejectedValueOnce(new StoryPrepareError('تعذر تجهيز الفيديو، اختر فيديو آخر'))
+        .mockResolvedValueOnce(small);
+      (publishStory as jest.Mock).mockResolvedValue({});
+      useStoryUploadStore.getState().start(video, {}, undefined, prepare);
+      await flush();
+      expect(useStoryUploadStore.getState().post).toEqual(
+        expect.objectContaining({ status: 'failed', error: 'تعذر تجهيز الفيديو، اختر فيديو آخر' }),
+      );
+      expect(publishStory).not.toHaveBeenCalled();
+      useStoryUploadStore.getState().retry();
+      expect(useStoryUploadStore.getState().post?.status).toBe('preparing');
+      await flush();
+      expect(prepare).toHaveBeenCalledTimes(2);
+      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function));
+    });
+
+    it('a failed upload after compressing: the retry sends the compressed file again', async () => {
+      const prepare = jest.fn().mockResolvedValue(small);
+      (publishStory as jest.Mock).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({});
+      useStoryUploadStore.getState().start(video, {}, undefined, prepare);
+      await flush();
+      expect(useStoryUploadStore.getState().post?.status).toBe('failed');
+      useStoryUploadStore.getState().retry();
+      expect(useStoryUploadStore.getState().post?.status).toBe('uploading');
+      await flush();
+      expect(prepare).toHaveBeenCalledTimes(1);
+      expect(publishStory).toHaveBeenLastCalledWith(expect.anything(), small, {}, expect.any(Function));
+    });
   });
 
   it('no subscription: the plans prompt, and nothing left on the ring', async () => {

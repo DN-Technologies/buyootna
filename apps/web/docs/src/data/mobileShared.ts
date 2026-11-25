@@ -9,6 +9,78 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "story-video-compress-1-8-0",
+      title: {
+        en: "App 1.8.0: story videos from the gallery are compressed on the phone (720p, 2.5 Mbps) after «نشر»",
+        ar: "نسخة 1.8.0: فيديو القصة من المعرض يُضغط على الجهاز (720p، 2.5 ميغابت) بعد «نشر»",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: compress story videos before upload (plan approved 2026-11-25, part B). Our own native module (modules/story-video-editor) gains a bitrate: iOS re-encodes with AVAssetReader/AVAssetWriter, Android asks Media3's encoder for it. A gallery video heavier than 3.5 Mbps is re-encoded to H.264 720p at 2.5 Mbps with 128 kbps AAC (about 19 MB a minute; Android used to upload the original, often 4K). On iOS the picker now hands over the original, so a video is encoded once. «نشر» closes the composer at once: «قصتك» shows «جاري التجهيز…» while it compresses, then the upload %. A failed compression shows as «تعذر النشر» with why; a retry after a failed upload doesn't compress again. App 1.7.0 builds (no bitrateControl) keep today's behaviour exactly. Reels are untouched.",
+        ar: "المالك: ضغط فيديو القصص قبل الرفع (الجزء الثاني من الخطة). وحدتنا الأصلية لتحرير الفيديو صارت تقبل معدل البت: على iOS بإعادة الترميز، وعلى أندرويد عبر Media3. فيديو المعرض الأثقل من 3.5 ميغابت يُعاد ترميزه إلى H.264 بدقة 720p ومعدل 2.5 ميغابت مع صوت AAC (نحو 19 ميغابايت للدقيقة؛ أندرويد كان يرفع الأصل وغالباً 4K). على iOS يسلّم المعرض الأصل فيُرمَّز الفيديو مرة واحدة. «نشر» يغلق الشاشة فوراً و«قصتك» تعرض «جاري التجهيز…» أثناء الضغط ثم نسبة الرفع. فشل الضغط يظهر «تعذر النشر» مع السبب، وإعادة المحاولة بعد فشل الرفع لا تضغط مرة أخرى. نسخة 1.7.0 تبقى كما هي، والريلز دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "On 1.8.0: a 60 s 4K gallery video posts as about 19 MB, upright, with sound, on iPhone and Android.",
+          "The composer closes at once; «قصتك» shows «جاري التجهيز…», then the %, then the story.",
+          "A light video (under 3.5 Mbps) is sent as it is.",
+          "On 1.7.0 nothing changes.",
+        ],
+        ar: [
+          "على 1.8.0: فيديو 4K مدته 60 ثانية من المعرض يُنشر بنحو 19 ميغابايت، معتدلاً ومع الصوت، على آيفون وأندرويد.",
+          "الشاشة تُغلق فوراً و«قصتك» تعرض «جاري التجهيز…» ثم النسبة ثم القصة.",
+          "الفيديو الخفيف (أقل من 3.5 ميغابت) يُرسل كما هو.",
+          "على 1.7.0 لا يتغير شيء.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Real phones on a 1.8.0 build: portrait and landscape 4K clips, a muted one, a trimmed one; check size, orientation, sound, time.",
+          "Automated: videoEditor.spec (needsEncode), StoryComposer.spec (compression on 1.8.0), storyUploadStore.spec (preparing, retry), StoryTray.spec.",
+        ],
+        ar: [
+          "على أجهزة حقيقية بنسخة 1.8.0: مقاطع 4K طولية وعرضية، ومقطع بلا صوت، ومقطع مقصوص؛ تحقق من الحجم والاتجاه والصوت والوقت.",
+          "آلياً: videoEditor.spec وStoryComposer.spec وstoryUploadStore.spec وStoryTray.spec.",
+        ],
+      },
+      updatedIn: "feat/story-video-compress",
+    },
+    {
+      id: "story-camera-bitrate",
+      title: {
+        en: "Story videos from the in-app camera are recorded at 2.5 Mbps: about 3× smaller, faster to post",
+        ar: "فيديو القصة من كاميرا التطبيق يُسجَّل بمعدل 2.5 ميغابت: أصغر بنحو 3 مرات وأسرع في النشر",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: compress story videos (step 1 of the 1.8.0 plan, shipped now by OTA). The story camera recorded 720p at the phone's own bitrate (about 6–12 Mbps, 45–90 MB a minute). It now records 720p at 2.5 Mbps (about 19 MB a minute) — WhatsApp-like quality on a phone screen. iOS applies a camera bitrate only with a named codec, so recordings are H.264 (every phone plays it). Reels use the same camera but pass no bitrate, so they are unchanged. Gallery videos are compressed in the next app build (1.8.0).",
+        ar: "المالك: ضغط فيديو القصص (الخطوة الأولى من خطة 1.8.0، تصل الآن بتحديث). كانت كاميرا القصة تسجّل 720p بمعدل الجهاز (6–12 ميغابت تقريباً، 45–90 ميغابايت للدقيقة). صارت تسجّل 720p بمعدل 2.5 ميغابت (نحو 19 ميغابايت للدقيقة) بجودة مثل واتساب على شاشة الجوال. على iOS يُطبَّق المعدل مع ترميز H.264 الذي تعرضه كل الأجهزة. الريلز تستخدم الكاميرا نفسها دون تغيير. وفيديو المعرض يُضغط في نسخة التطبيق القادمة 1.8.0.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A 30 s story recorded with the in-app camera is about 10 MB (was about 25–45 MB) and still looks sharp.",
+          "It plays on iPhone and Android with sound.",
+          "Reel recordings are unchanged.",
+        ],
+        ar: [
+          "قصة 30 ثانية من كاميرا التطبيق حجمها نحو 10 ميغابايت (كانت 25–45) وما زالت واضحة.",
+          "تعمل على آيفون وأندرويد مع الصوت.",
+          "تسجيل الريلز دون تغيير.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Record a 30 s story on an iPhone and an Android phone; post; watch on the other phone.",
+          "Automated: useStoryCamera.spec (codec on iOS, none on Android, none without a bitrate), StoryComposer.spec (2.5 Mbps).",
+        ],
+        ar: [
+          "سجّل قصة 30 ثانية على آيفون وأندرويد وانشرها وشاهدها على الجهاز الآخر.",
+          "آلياً: useStoryCamera.spec وStoryComposer.spec.",
+        ],
+      },
+      updatedIn: "feat/story-camera-bitrate",
+    },
+    {
       id: "stories-warm-before-tap",
       title: {
         en: "Stories open at once: the first rings' stories and the next story are ready before they are shown",

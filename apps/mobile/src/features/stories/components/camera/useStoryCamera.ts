@@ -42,7 +42,8 @@ export function useStoryCamera(
   {
     maxMs = STORY_VIDEO_MAX_MS,
     videoOnly = false,
-  }: { maxMs?: number; videoOnly?: boolean } = {},
+    videoBitrate,
+  }: { maxMs?: number; videoOnly?: boolean; videoBitrate?: number } = {},
 ) {
   const cameraRef = useRef<CameraView>(null);
   const [cameraPermission, requestCamera] = useCameraPermissions();
@@ -115,6 +116,9 @@ export function useStoryCamera(
     try {
       const result = await camera.recordAsync({
         maxDuration: maxMs / 1000,
+        // iOS applies the camera's bitrate only with a codec named: H.264,
+        // which every phone plays
+        ...(videoBitrate && Platform.OS === 'ios' ? { codec: 'avc1' as const } : {}),
       });
       const durationMs = Math.min(Date.now() - recordStartedAt.current, maxMs);
       if (!result?.uri) return;
@@ -135,7 +139,7 @@ export function useStoryCamera(
       // Android goes back to picture mode (a no-op on iOS)
       setMode(idleMode());
     }
-  }, [maxMs, onCaptured, videoOnly]);
+  }, [maxMs, onCaptured, videoOnly, videoBitrate]);
 
   const startRecording = useCallback(() => {
     if (busy || recording) return;

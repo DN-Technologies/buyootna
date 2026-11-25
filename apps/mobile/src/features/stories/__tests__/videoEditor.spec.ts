@@ -1,5 +1,5 @@
 import { clampTrim } from '../components/composer/VideoTrimBar';
-import { formatClock, initialTrim, needsTrim } from '../videoEditor';
+import { formatClock, initialTrim, needsEncode, needsTrim } from '../videoEditor';
 
 jest.mock('expo', () => ({ requireOptionalNativeModule: () => null }));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
@@ -36,6 +36,21 @@ describe('the video trim', () => {
     expect(
       needsTrim({ ...video, sizeBytes: 60 * 1024 * 1024 }, { startMs: 0, endMs: 20_000 }, false),
     ).toBe(true);
+  });
+
+  // App 1.8.0: compressed to 2.5 Mbps when heavier than 3.5 Mbps
+  it('compresses a heavy video only where the app build can', () => {
+    const whole = { startMs: 0, endMs: 20_000 };
+    // 8 MB in 20 s is about 3.4 Mbps; 20 MB, about 8.4
+    const light = { durationMs: 20_000, sizeBytes: 8 * 1024 * 1024 };
+    const heavy = { durationMs: 20_000, sizeBytes: 20 * 1024 * 1024 };
+    expect(needsEncode(light, whole, false, true)).toBe(false);
+    expect(needsEncode(heavy, whole, false, true)).toBe(true);
+    // Builds without compression (1.7.0): only a cut, as before
+    expect(needsEncode(heavy, whole, false, false)).toBe(false);
+    expect(needsEncode(light, whole, true, false)).toBe(true);
+    // Length unknown: compressed, to be safe
+    expect(needsEncode({ ...light, durationMs: null }, { startMs: 0, endMs: 60_000 }, false, true)).toBe(true);
   });
 
   it('shows times as m:ss', () => {

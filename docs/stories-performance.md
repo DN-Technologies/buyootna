@@ -102,12 +102,21 @@ If CloudFront is approved later, its origin should be this UAE bucket.
    - Each story is loaded once per app run, and these files are removed at expiry like shown ones.
    - Videos aren't loaded from the tray, to save data; the next video still buffers while a story plays.
 
+## Step 4: in-app camera at 2.5 Mbps (OTA 1.7.0) — status: in PR
+
+- The story camera recorded 720p at the phone's own bitrate (about 6–12 Mbps). It now records 720p at **2.5 Mbps** (`STORY_VIDEO_BITRATE`), about 19 MB a minute.
+- iOS applies `videoBitrate` only with a named codec, so recordings use `codec: 'avc1'` (H.264).
+- Reels use the same camera without a bitrate, so they are unchanged.
+- Gallery videos come in phase 3 (below).
+
 ## Phase 3: next app build (1.8.0) — status: planned
 
 These need new native modules, so a new store build; they can't ship by OTA:
-- **On-phone video compression.**
-  - With `react-native-compressor` (or a native AVAssetExportSession / Media3 transform), about 2–2.5 Mbps at 720p.
-  - A 60 s video becomes about 15–18 MB, or less with a lower bitrate.
+- **On-phone video compression** (approved 2026-11-25; code in PR, ships with the 1.8.0 build):
+  - in our own module `modules/story-video-editor`: `trimVideo` gains `videoBitrate`/`audioBitrate`, iOS through AVAssetReader/Writer and Android through Media3 `VideoEncoderSettings`;
+  - every gallery video above 3.5 Mbps is re-encoded to 720p at 2.5 Mbps, after «نشر» («جاري التجهيز…» on «قصتك»);
+  - on iOS the picker passes the original through, so a video is encoded once;
+  - 1.7.0 binaries keep today's behaviour (the `bitrateControl` constant tells them apart).
 - **Upload after the app is closed.** `expo-background-task` plus native background `URLSession` / WorkManager uploads, so posting survives leaving the app.
 - **Server-side HLS** (AWS MediaConvert, 3 qualities).
   - Instant start and adaptive quality on weak networks.

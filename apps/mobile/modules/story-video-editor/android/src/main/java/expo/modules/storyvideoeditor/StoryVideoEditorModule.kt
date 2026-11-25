@@ -10,11 +10,13 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Presentation
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
+import androidx.media3.transformer.VideoEncoderSettings
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
@@ -28,6 +30,10 @@ class TrimOptions : Record {
   @Field var startMs: Double = 0.0
   @Field var endMs: Double = 0.0
   @Field var muted: Boolean = false
+  // Bits per second; 0 = the encoder's own (and no re-encode just for it)
+  @Field var videoBitrate: Double = 0.0
+  // Accepted for iOS; Android keeps the encoder's AAC default (~128 kbps)
+  @Field var audioBitrate: Double = 0.0
 }
 
 private class TrimException(message: String, cause: Throwable? = null) :
@@ -42,6 +48,9 @@ private class TrimException(message: String, cause: Throwable? = null) :
 class StoryVideoEditorModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("StoryVideoEditor")
+
+    // App builds with this can compress (videoBitrate); 1.7.0's can't
+    Constants("bitrateControl" to true)
 
     AsyncFunction("trimVideo") { uri: String, options: TrimOptions, promise: Promise ->
       val context = appContext.reactContext
@@ -75,9 +84,23 @@ class StoryVideoEditorModule : Module() {
 
       // Transformer runs on a thread with a Looper
       Handler(Looper.getMainLooper()).post {
-        val transformer = Transformer.Builder(context)
+        val builder = Transformer.Builder(context)
           .setVideoMimeType(MimeTypes.VIDEO_H264)
           .setAudioMimeType(MimeTypes.AUDIO_AAC)
+        // A requested bitrate also makes the encoder re-encode a video that
+        // is already 720p (videoNeedsEncoding), rather than copying it
+        if (options.videoBitrate > 0) {
+          builder.setEncoderFactory(
+            DefaultEncoderFactory.Builder(context)
+              .setRequestedVideoEncoderSettings(
+                VideoEncoderSettings.Builder()
+                  .setBitrate(options.videoBitrate.toInt())
+                  .build()
+              )
+              .build()
+          )
+        }
+        val transformer = builder
           .addListener(object : Transformer.Listener {
             override fun onCompleted(composition: Composition, result: ExportResult) {
               promise.resolve(

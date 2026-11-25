@@ -22,7 +22,7 @@ jest.mock('expo-image-picker', () => ({
   launchCameraAsync: jest.fn(),
   requestCameraPermissionsAsync: jest.fn(),
   UIImagePickerPreferredAssetRepresentationMode: { Compatible: 'compatible' },
-  VideoExportPreset: { H264_1280x720: 6 },
+  VideoExportPreset: { H264_1280x720: 6, Passthrough: 0 },
 }));
 jest.mock('expo-video-thumbnails', () => ({ getThumbnailAsync: jest.fn() }));
 // The preview's player: what it's told, not the native video
@@ -42,7 +42,7 @@ jest.mock('expo-video', () => ({
 }));
 // The native trimmer and the in-app camera: absent (older app builds)
 // unless a test sets them
-let mockEditor: { trimVideo: jest.Mock } | null = null;
+let mockEditor: { trimVideo: jest.Mock; bitrateControl?: boolean } | null = null;
 let mockCameraModule: object | null = null;
 jest.mock('expo', () => ({
   requireOptionalNativeModule: (name: string) =>
@@ -137,6 +137,8 @@ describe('StoryComposer', () => {
     it('opens straight into the camera, with the gallery in it', async () => {
       const screen = await renderComposer();
       expect(screen.getByTestId('story-camera')).toBeTruthy();
+      // Story videos are recorded at 2.5 Mbps, not the phone's 6–12
+      expect(mockCameraProps.videoBitrate).toBe(2_500_000);
       // The old «اضف قصة جديدة» start screen is gone
       expect(screen.queryByTestId('composer-pick-library')).toBeNull();
 
@@ -525,6 +527,93 @@ describe('StoryComposer', () => {
         expect(showAlert).toHaveBeenCalledWith('تنبيه', 'تعذر تجهيز الفيديو، اختر فيديو آخر');
         expect(storiesService.createUpload).not.toHaveBeenCalled();
         expect(mockRouter.back).not.toHaveBeenCalled();
+      });
+
+      // App 1.8.0: the video is compressed after «نشر», in the background
+      describe('with compression (app 1.8.0)', () => {
+        beforeEach(() => {
+          if (mockEditor) mockEditor.bitrateControl = true;
+        });
+        const settle = () => act(() => new Promise((r) => setTimeout(r, 0)));
+
+        it('the gallery hands over the original: it is encoded once, by us', async () => {
+          const screen = await renderComposer();
+          await pick(screen);
+          expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledWith(
+            expect.objectContaining({ videoExportPreset: ImagePicker.VideoExportPreset.Passthrough }),
+          );
+        });
+
+        it('a heavy video: the composer closes at once; compressed to 2.5 Mbps, then uploaded', async () => {
+          let finish: (v: unknown) => void = () => undefined;
+          mockEditor?.trimVideo.mockReturnValue(
+            new Promise((r) => {
+              finish = r;
+            }),
+          );
+          // 8 MB in 12 s: about 5.6 Mbps
+          const screen = await renderComposer();
+          await pick(screen);
+          await act(async () => {
+            await fireEvent.press(screen.getByTestId('composer-publish'));
+          });
+          expect(mockRouter.back).toHaveBeenCalled();
+          expect(useStoryUploadStore.getState().post?.status).toBe('preparing');
+          expect(mockEditor?.trimVideo).toHaveBeenCalledWith('file:///v.mp4', {
+            startMs: 0,
+            endMs: 12_000,
+            muted: false,
+            videoBitrate: 2_500_000,
+            audioBitrate: 128_000,
+          });
+          expect(storiesService.createUpload).not.toHaveBeenCalled();
+
+          await act(async () => {
+            finish({ uri: 'file:///small.mp4', sizeBytes: 3_800_000, durationMs: 12_000 });
+          });
+          await settle();
+          expect(storiesService.createUpload).toHaveBeenCalledWith(
+            expect.objectContaining({ contentType: 'video/mp4', sizeBytes: 3_800_000 }),
+          );
+          expect((storiesService.uploadToSlot as jest.Mock).mock.calls.map((c) => c[1])).toContain(
+            'file:///small.mp4',
+          );
+        });
+
+        it('a light video is sent as it is', async () => {
+          // 1 MB in 12 s: well under the target
+          (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
+            videoAsset({ fileSize: 1024 * 1024 }),
+          );
+          const screen = await renderComposer();
+          await pick(screen);
+          await act(async () => {
+            await fireEvent.press(screen.getByTestId('composer-publish'));
+          });
+          await settle();
+          expect(mockEditor?.trimVideo).not.toHaveBeenCalled();
+          expect((storiesService.uploadToSlot as jest.Mock).mock.calls.map((c) => c[1])).toContain(
+            'file:///v.mp4',
+          );
+        });
+
+        it('a compression that fails shows on «قصتك» with why, not as an alert', async () => {
+          mockEditor?.trimVideo.mockRejectedValue(new Error('export failed'));
+          const screen = await renderComposer();
+          await pick(screen);
+          await act(async () => {
+            await fireEvent.press(screen.getByTestId('composer-publish'));
+          });
+          await settle();
+          expect(useStoryUploadStore.getState().post).toEqual(
+            expect.objectContaining({
+              status: 'failed',
+              error: 'تعذر تجهيز الفيديو، اختر فيديو آخر',
+            }),
+          );
+          expect(showAlert).not.toHaveBeenCalled();
+          expect(storiesService.createUpload).not.toHaveBeenCalled();
+        });
       });
 
       it('a video over 10 minutes is refused', async () => {
