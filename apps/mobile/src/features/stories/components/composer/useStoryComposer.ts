@@ -11,9 +11,11 @@ import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
 import { useActiveIdentityId } from '../../hooks/useStoriesQueries';
-import type { StoryMedia } from '../../publishStory';
+import { type StoryMedia, StoryPrepareError } from '../../publishStory';
 import {
+  STORY_AUDIO_BITRATE,
   STORY_POSTER_MAX_BYTES,
+  STORY_VIDEO_BITRATE,
   STORY_VIDEO_MAX_MS,
   storyPhotoProblem,
   storyPhotoType,
@@ -21,11 +23,11 @@ import {
   storyVideoType,
 } from '../../storyPhoto';
 import { shrinkStoryPhoto } from '../../storyPhotoShrink';
-import { useStoryUploadStore } from '../../storyUploadStore';
+import { storyPostBusy, useStoryUploadStore } from '../../storyUploadStore';
 import {
   getVideoEditor,
   initialTrim,
-  needsTrim,
+  needsEncode,
   STORY_SOURCE_VIDEO_MAX_MS,
   type TrimRange,
 } from '../../videoEditor';
@@ -70,6 +72,49 @@ const VIDEO_PROBLEMS = {
   length: 'مدة الفيديو تتجاوز 60 ثانية',
 } as const;
 const PREPARE_FAILED = 'تعذر تجهيز الفيديو، اختر فيديو آخر';
+
+type StoryVideo = Extract<StoryMedia, { kind: 'VIDEO' }>;
+
+/**
+ * The video ready to upload: cut to its kept part (and sound) and, on app
+ * builds that can (1.8.0 on), compressed to 720p at 2.5 Mbps; with a
+ * screen-sized poster. Throws a StoryPrepareError saying why it can't.
+ */
+export async function encodeStoryVideo(
+  editor: NonNullable<ReturnType<typeof getVideoEditor>> | null,
+  video: StoryVideo,
+  { trim, muted }: { trim: TrimRange; muted: boolean },
+): Promise<StoryVideo> {
+  let out = video;
+  const compress = !!editor?.bitrateControl;
+  if (editor && needsEncode(video, trim, muted, compress)) {
+    let cut;
+    try {
+      cut = await editor.trimVideo(video.uri, {
+        ...trim,
+        muted,
+        ...(compress ? { videoBitrate: STORY_VIDEO_BITRATE, audioBitrate: STORY_AUDIO_BITRATE } : {}),
+      });
+    } catch {
+      throw new StoryPrepareError(PREPARE_FAILED);
+    }
+    const problem = storyVideoProblem('video/mp4', cut.sizeBytes, cut.durationMs);
+    if (problem) throw new StoryPrepareError(VIDEO_PROBLEMS[problem]);
+    const poster = await makePoster(cut.uri);
+    if (!poster) throw new StoryPrepareError(PREPARE_FAILED);
+    out = {
+      kind: 'VIDEO',
+      uri: cut.uri,
+      type: 'video/mp4',
+      sizeBytes: cut.sizeBytes,
+      durationMs: cut.durationMs,
+      poster,
+    };
+  }
+  // A screen-sized poster (it's shown first, while the video loads)
+  const poster = await shrinkStoryPhoto(out.poster.uri);
+  return poster ? { ...out, poster: { uri: poster.uri, sizeBytes: poster.sizeBytes } } : out;
+}
 
 /**
  * Posting a story (companies and offices): pick or take a photo or a video,
@@ -191,7 +236,11 @@ export function useStoryComposer() {
         ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
       // With the trimmer, a longer video is cut down here instead
       ...(editor ? {} : { videoMaxDuration: VIDEO_MAX_SECONDS }),
-      videoExportPreset: ImagePicker.VideoExportPreset.H264_1280x720,
+      // With compression (1.8.0 on) the original is handed over at once and
+      // encoded once, by us; before, the picker's own 720p export
+      videoExportPreset: editor?.bitrateControl
+        ? ImagePicker.VideoExportPreset.Passthrough
+        : ImagePicker.VideoExportPreset.H264_1280x720,
     });
     if (!result.canceled && result.assets[0]) await acceptAsset(result.assets[0]);
   };
@@ -236,52 +285,39 @@ export function useStoryComposer() {
     if (!result.canceled && result.assets[0]) await acceptAsset(result.assets[0]);
   };
 
-  /** The video cut to its kept part (and sound), ready to upload. */
-  const preparedVideo = async (
-    video: Extract<StoryMedia, { kind: 'VIDEO' }>,
-  ): Promise<StoryMedia | null> => {
-    if (!editor || !needsTrim(video, trim, muted)) return video;
+  /** Before compression (app 1.7.0): the video made ready here, waiting. */
+  const preparedVideo = async (video: StoryVideo): Promise<StoryMedia | null> => {
     try {
-      const out = await editor.trimVideo(video.uri, { ...trim, muted });
-      const problem = storyVideoProblem('video/mp4', out.sizeBytes, out.durationMs);
-      if (problem) {
-        showAlert('تنبيه', VIDEO_PROBLEMS[problem]);
-        return null;
-      }
-      const poster = await makePoster(out.uri);
-      if (!poster) {
-        showAlert('تنبيه', PREPARE_FAILED);
-        return null;
-      }
-      return {
-        kind: 'VIDEO',
-        uri: out.uri,
-        type: 'video/mp4',
-        sizeBytes: out.sizeBytes,
-        durationMs: out.durationMs,
-        poster,
-      };
-    } catch {
-      showAlert('تنبيه', PREPARE_FAILED);
+      return await encodeStoryVideo(editor, video, { trim, muted });
+    } catch (error) {
+      showAlert('تنبيه', error instanceof StoryPrepareError ? error.message : PREPARE_FAILED);
       return null;
     }
   };
 
   const publish = async () => {
     if (!media || preparing) return;
-    if (useStoryUploadStore.getState().post?.status === 'uploading') {
+    if (storyPostBusy(useStoryUploadStore.getState().post)) {
       showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
+      return;
+    }
+    const details = { caption, propertyId: propertyId === NO_LISTING ? undefined : propertyId };
+    const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
+    // With compression (1.8.0 on) the video is made ready after «نشر»:
+    // «قصتك» shows «جاري التجهيز…» meanwhile, no waiting here
+    if (media.kind === 'VIDEO' && editor?.bitrateControl) {
+      const video = media;
+      const kept = { trim, muted };
+      useStoryUploadStore
+        .getState()
+        .start(video, details, onPosted, () => encodeStoryVideo(editor, video, kept));
+      close();
       return;
     }
     setPreparing(true);
     let ready: StoryMedia | null = media;
     if (media.kind === 'VIDEO') {
       ready = await preparedVideo(media);
-      // A screen-sized poster (it's shown first, while the video loads)
-      if (ready?.kind === 'VIDEO') {
-        const poster = await shrinkStoryPhoto(ready.poster.uri);
-        if (poster) ready = { ...ready, poster: { uri: poster.uri, sizeBytes: poster.sizeBytes } };
-      }
     } else {
       // Screen-sized: about 10× smaller than the camera's photo
       const small = await shrinkStoryPhoto(media.uri, media.size);
@@ -291,11 +327,7 @@ export function useStoryComposer() {
     if (!ready) return;
     // Posts in the background: the author's ring shows the progress
     // (WhatsApp style; it used to wait here until the upload finished)
-    useStoryUploadStore.getState().start(
-      ready,
-      { caption, propertyId: propertyId === NO_LISTING ? undefined : propertyId },
-      () => void queryClient.invalidateQueries({ queryKey: ['stories'] }),
-    );
+    useStoryUploadStore.getState().start(ready, details, onPosted);
     close();
   };
 

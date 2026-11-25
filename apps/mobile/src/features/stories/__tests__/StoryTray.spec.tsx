@@ -121,6 +121,26 @@ describe('StoryTray', () => {
       expect(screen.getByText('قصتك')).toBeTruthy();
     });
 
+    // App 1.8.0: a video is compressed before its upload
+    it('a video being compressed shows «جاري التجهيز…», with no % yet', async () => {
+      mockAuthors = [];
+      useStoryUploadStore.setState({
+        post: {
+          id: 'p',
+          kind: 'VIDEO',
+          previewUri: 'file://poster.jpg',
+          progress: 0,
+          status: 'preparing',
+          error: null,
+        },
+      });
+      const screen = await render(<StoryTray />);
+      expect(screen.getByTestId('story-preparing')).toBeTruthy();
+      expect(screen.getByText('جاري التجهيز…')).toBeTruthy();
+      expect(screen.queryByTestId('story-posting')).toBeNull();
+      useStoryUploadStore.setState({ post: null });
+    });
+
     // WhatsApp style: a story being posted shows on «قصتك»
     it('a story being posted shows its progress; a failed one offers retry or delete', async () => {
       mockAuthors = [];

@@ -112,7 +112,7 @@ If CloudFront is approved later, its origin should be this UAE bucket.
 ## Phase 3: next app build (1.8.0) — status: planned
 
 These need new native modules, so a new store build; they can't ship by OTA:
-- **On-phone video compression** (approved 2026-11-25; plan in progress):
+- **On-phone video compression** (approved 2026-11-25; code in PR, ships with the 1.8.0 build):
   - in our own module `modules/story-video-editor`: `trimVideo` gains `videoBitrate`/`audioBitrate`, iOS through AVAssetReader/Writer and Android through Media3 `VideoEncoderSettings`;
   - every gallery video above 3.5 Mbps is re-encoded to 720p at 2.5 Mbps, after «نشر» («جاري التجهيز…» on «قصتك»);
   - on iOS the picker passes the original through, so a video is encoded once;
