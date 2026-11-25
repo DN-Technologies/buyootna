@@ -70,6 +70,9 @@ const config: ExpoConfig = {
     supportsTablet: true,
     bundleIdentifier: 'com.buyootna.app',
     usesAppleSignIn: true,
+    // A shared reel link (https://buyootna.cloud/reels/<id>) opens the app;
+    // the site serves /.well-known/apple-app-site-association (web landing)
+    associatedDomains: ['applinks:buyootna.cloud'],
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       NSLocationWhenInUseUsageDescription:
@@ -88,6 +91,16 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: 'com.constyoussef.buyootna.login',
+    // A shared reel link opens the app (verified by the site's
+    // /.well-known/assetlinks.json); src/app/+native-intent.tsx routes it
+    intentFilters: [
+      {
+        action: 'VIEW',
+        autoVerify: true,
+        data: [{ scheme: 'https', host: 'buyootna.cloud', pathPrefix: '/reels/' }],
+        category: ['BROWSABLE', 'DEFAULT'],
+      },
+    ],
     // Firebase config for FCM, which delivers Android push notifications
     // (expo-notifications). Client config only -- the FCM service-account
     // key lives in EAS credentials, never in the repo.
