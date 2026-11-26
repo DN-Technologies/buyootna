@@ -184,6 +184,9 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       <>
         <BottomSheetModal
           ref={sheetRef}
+          // Closed without sending (swipe, outside, ×): what was typed is
+          // dropped, so it opens empty next time (QA)
+          onDismiss={reset}
           enableDynamicSizing
           // Never above the status bar; taller content scrolls inside
           topInset={top}
