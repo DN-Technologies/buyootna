@@ -1,4 +1,4 @@
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import { ActionSheetIOS } from 'react-native';
 
 import CompanyVerificationAction from '../CompanyVerificationAction';
@@ -191,6 +191,21 @@ describe('the card button', () => {
 });
 
 describe('«تقديم طلب توثيق»', () => {
+  // QA: the image is required but its label had no *, so it looked optional
+  it('marks what it requires with *, the image included; the rest has none', async () => {
+    const screen = await render(
+      <SubmitVerificationSheet identityId="company-1" onSent={jest.fn()} />,
+    );
+    const mark = (label: string) =>
+      within(screen.getByTestId(`field-label-${label}`)).queryByTestId('required-mark');
+    // Checked before sending: the licence number and its image
+    expect(mark('رقم الرخصة')).toBeTruthy();
+    expect(mark('الصورة')).toBeTruthy();
+    // A company's activity and the expiry date may be left empty
+    expect(mark('النشاط')).toBeNull();
+    expect(mark('تاريخ انتهاء')).toBeNull();
+  });
+
   it('needs the licence number and image, then sends them', async () => {
     const onSent = jest.fn();
     const { getByTestId } = await render(

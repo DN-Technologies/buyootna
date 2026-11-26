@@ -39,12 +39,15 @@ export { pickLicenseFile };
 
 function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
-    <View className="w-full flex-row items-center">
+    <View testID={`field-label-${text}`} className="w-full flex-row items-center">
       <Text className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]">
         {text}
       </Text>
       {required ? (
-        <Text className="font-cairo-medium text-[14px] leading-[21px] text-[#D12121]">
+        <Text
+          testID="required-mark"
+          className="font-cairo-medium text-[14px] leading-[21px] text-[#D12121]"
+        >
           *
         </Text>
       ) : null}
@@ -291,14 +294,10 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                 ) : null}
               </View>
 
-              {/* الصورة */}
+              {/* الصورة: required (a request can't be sent without it), so
+                  its * like «النشاط» and «رقم الرخصة» (QA) */}
               <View className="w-full gap-3">
-                <Text
-                  className="w-full font-cairo-medium text-[14px] leading-[21px] text-black"
-                  style={{ writingDirection: 'rtl' }}
-                >
-                  الصورة
-                </Text>
+                <FieldLabel text="الصورة" required />
                 <View className="w-full gap-2">
                   <LicenseDropzone file={file} onPick={pick} />
                   <Text

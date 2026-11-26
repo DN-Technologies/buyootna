@@ -9,6 +9,27 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "verification-image-required-mark",
+      title: {
+        en: "Verification request: the licence image («الصورة») shows the required * like the other required fields",
+        ar: "طلب التوثيق: صورة الرخصة («الصورة») تظهر بعلامة * مثل باقي الحقول المطلوبة",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Low): in «طلب التوثيق» the licence image is required — the request can't be sent without it («صورة الرخصة مطلوبة») — but its label «الصورة» had no *, so it looked optional until sending. It now uses the sheet's FieldLabel with the red *, like «رقم الرخصة» (and an office's «النشاط»). A company's «النشاط» and «تاريخ انتهاء» stay unmarked: they may be left empty.",
+        ar: "QA (منخفض): في «طلب التوثيق» صورة الرخصة مطلوبة — لا يُرسل الطلب دونها — لكن عنوانها «الصورة» كان بلا *، فبدت اختيارية حتى الإرسال. صار يظهر بعلامة * الحمراء مثل «رقم الرخصة» (و«النشاط» للمكتب). ويبقى «النشاط» للشركة و«تاريخ انتهاء» دون علامة لأنهما اختياريان.",
+      },
+      acceptanceCriteria: {
+        en: ["«الصورة» shows a red * in the verification request sheet, as «رقم الرخصة» does.", "Sending without an image still says «صورة الرخصة مطلوبة»."],
+        ar: ["«الصورة» تظهر بعلامة * حمراء في نافذة طلب التوثيق مثل «رقم الرخصة».", "الإرسال دون صورة ما زال يُظهر «صورة الرخصة مطلوبة»."],
+      },
+      testScenarios: {
+        en: ["As an unverified company: المزيد → طلب التوثيق; check the labels.", "Automated: CompanyVerification.spec (required marks)."],
+        ar: ["كشركة غير موثقة: المزيد ← طلب التوثيق وتحقق من العناوين.", "آلياً: CompanyVerification.spec."],
+      },
+      updatedIn: "fix/verification-license-required",
+    },
+    {
       id: "mobile-profile-cover",
       title: {
         en: "Companies and offices can set a cover photo instead of the navy band",
