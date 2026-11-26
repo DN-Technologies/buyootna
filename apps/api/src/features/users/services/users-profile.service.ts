@@ -21,9 +21,7 @@ import {
   assertSpecialtyChangeAllowed,
   assertVerifiedFieldsUnchanged,
 } from '../../identities/persona-rules';
-
-// The app's old stand-in for "no photo" (via.placeholder.com), never a photo
-const PLACEHOLDER_AVATAR = /^https?:\/\/via\.placeholder\.com\//i;
+import { PLACEHOLDER_AVATAR } from '../../../core/utils/avatar';
 
 // Last 8 digits: "+96599998888", "96599998888" and "99998888" are one number
 function localPhone(phone?: string | null): string {
