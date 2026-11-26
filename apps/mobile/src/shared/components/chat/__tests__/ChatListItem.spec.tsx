@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 
 import ChatListItem from '../ChatListItem';
 
@@ -48,6 +48,34 @@ describe('ChatListItem', () => {
     expect(count.props.children).toBe(2);
     expect(String(count.props.className)).toContain('leading-[20px]');
     expect(String(count.props.className)).not.toContain('leading-[14px]');
+  });
+
+  // QA: Chats showed a grey circle for users without a photo, where the
+  // profile shows their name's initial
+  describe('no photo: the initial, as on the profile', () => {
+    it('the old via.placeholder.com stand-in is no photo', async () => {
+      const { getByTestId, queryByTestId } = await setup({
+        user: { name: 'سارة', avatarUrl: 'https://via.placeholder.com/150', isOnline: false },
+      });
+      expect(queryByTestId('chat-avatar-photo')).toBeNull();
+      expect(getByTestId('chat-avatar-initial')).toHaveTextContent('س');
+    });
+
+    it("a photo that can't load gives way to the initial", async () => {
+      const { getByTestId, queryByTestId } = await setup({
+        user: { name: 'Ebrahim', avatarUrl: 'https://x/gone.jpg', isOnline: false },
+      });
+      await act(async () => {
+        getByTestId('chat-avatar-photo').props.onError();
+      });
+      expect(queryByTestId('chat-avatar-photo')).toBeNull();
+      expect(getByTestId('chat-avatar-initial')).toBeTruthy();
+    });
+
+    it('a real photo is shown', async () => {
+      const { getByTestId } = await setup();
+      expect(getByTestId('chat-avatar-photo').props.source).toEqual({ uri: 'https://x/a.jpg' });
+    });
   });
 
   it('caps the unread number at 9+ and keeps a long name on one line', async () => {
