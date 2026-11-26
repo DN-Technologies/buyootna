@@ -206,6 +206,23 @@ describe('«تقديم طلب توثيق»', () => {
     expect(mark('تاريخ انتهاء')).toBeNull();
   });
 
+  // QA: closed without sending, it kept what was typed when reopened
+  it('closed without sending, it opens empty next time', async () => {
+    const { getByTestId } = await render(
+      <SubmitVerificationSheet identityId="company-1" onSent={jest.fn()} />,
+    );
+    await fireEvent.changeText(getByTestId('verification-license-number'), '6743963845');
+    await fireEvent.press(getByTestId('verification-license-file'));
+    await waitFor(() =>
+      expect(getByTestId('verification-license-file')).toHaveTextContent(/license\.jpg/),
+    );
+
+    await fireEvent.press(getByTestId('verification-sheet-close'));
+
+    expect(getByTestId('verification-license-number').props.value).toBe('');
+    expect(getByTestId('verification-license-file')).not.toHaveTextContent(/license\.jpg/);
+  });
+
   it('needs the licence number and image, then sends them', async () => {
     const onSent = jest.fn();
     const { getByTestId } = await render(
