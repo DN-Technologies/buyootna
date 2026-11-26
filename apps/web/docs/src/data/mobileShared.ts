@@ -9,6 +9,39 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "chat-avatar-initial-not-grey",
+      title: {
+        en: "Chats: a user without a photo shows their name's initial, not a grey circle",
+        ar: "المحادثات: المستخدم بلا صورة يظهر بأول حرف من اسمه لا بدائرة رمادية",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Low): in Chats, some users without a profile picture showed a plain grey circle, while More and their Profile show the initial of their name. Older accounts still have the app's old stand-in picture (https://via.placeholder.com/…) saved on the account; that site no longer serves it, and Chats fell back to the account's picture while the profile reads the profile's own (empty). The API's chat display now skips that stand-in (core/utils/avatar realPhoto, also used by profile saves), so the app gets 'no photo' and draws the initial — for every app version, by CD. The app's chat row also refuses the stand-in and, if any photo fails to load, shows the initial instead of grey.",
+        ar: "QA (منخفض): في المحادثات كان بعض المستخدمين بلا صورة يظهرون بدائرة رمادية، بينما يظهر أول حرف من اسمهم في «المزيد» وفي الملف الشخصي. الحسابات القديمة ما زالت تحفظ صورة بديلة قديمة (via.placeholder.com) لم تعد تعمل. صار الخادم يتجاهلها في المحادثات فيرسم التطبيق الحرف الأول — لكل نسخ التطبيق. كما يرفضها صف المحادثة، وإذا تعذر تحميل أي صورة يظهر الحرف بدل الرمادي.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A chat with a user who has no photo shows the initial of their name in the gold circle, as in More / Profile.",
+          "A user with a photo still shows the photo.",
+        ],
+        ar: [
+          "المحادثة مع مستخدم بلا صورة تُظهر أول حرف من اسمه في الدائرة الذهبية كما في «المزيد» والملف الشخصي.",
+          "المستخدم الذي لديه صورة تظهر صورته.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open Chats with an older account that never set a photo; compare with its profile.",
+          "Automated: chat-participant-display.service.spec, core/utils/avatar.spec, ChatListItem.spec.",
+        ],
+        ar: [
+          "افتح المحادثات مع حساب قديم لم يضع صورة وقارنها بملفه.",
+          "آلياً: chat-participant-display.service.spec وavatar.spec وChatListItem.spec.",
+        ],
+      },
+      updatedIn: "fix/chat-avatar-initial",
+    },
+    {
       id: "reel-links-open-app",
       title: {
         en: "App 1.8.0: a shared reel link (buyootna.cloud/reels/…) opens the reel in the app",

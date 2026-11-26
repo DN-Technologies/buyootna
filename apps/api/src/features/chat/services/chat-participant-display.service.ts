@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { PrismaService } from 'src/core/prisma/prisma.service';
+import { realPhoto } from 'src/core/utils/avatar';
 
 export interface OtherParticipantLike {
   userId: string | null;
@@ -60,12 +61,13 @@ export class ChatParticipantDisplayService {
       ident?.individualData?.name ||
       ident?.user?.name ||
       undefined;
+    // The old via.placeholder.com stand-in isn't a photo: skipped, so the
+    // app draws the name's initial (as on the profile) instead of grey
     let avatarUrl =
-      ident?.companyData?.logoUrl ||
-      ident?.officeData?.logoUrl ||
-      ident?.individualData?.avatarUrl ||
-      ident?.user?.avatarUrl ||
-      undefined;
+      realPhoto(ident?.companyData?.logoUrl) ||
+      realPhoto(ident?.officeData?.logoUrl) ||
+      realPhoto(ident?.individualData?.avatarUrl) ||
+      realPhoto(ident?.user?.avatarUrl);
 
     if (!name && otherPart?.userId) {
       const activeIdentity = await this.prisma.identity.findFirst({
@@ -79,10 +81,9 @@ export class ChatParticipantDisplayService {
         undefined;
       avatarUrl =
         avatarUrl ||
-        activeIdentity?.companyData?.logoUrl ||
-        activeIdentity?.officeData?.logoUrl ||
-        activeIdentity?.individualData?.avatarUrl ||
-        undefined;
+        realPhoto(activeIdentity?.companyData?.logoUrl) ||
+        realPhoto(activeIdentity?.officeData?.logoUrl) ||
+        realPhoto(activeIdentity?.individualData?.avatarUrl);
 
       if (!name) {
         const user = await this.prisma.user.findUnique({
@@ -90,7 +91,7 @@ export class ChatParticipantDisplayService {
           select: { name: true, avatarUrl: true },
         });
         name = user?.name || undefined;
-        avatarUrl = avatarUrl || user?.avatarUrl || undefined;
+        avatarUrl = avatarUrl || realPhoto(user?.avatarUrl);
       }
     }
 

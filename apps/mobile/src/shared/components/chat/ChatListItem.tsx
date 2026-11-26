@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import MessageTicks from '@/shared/components/chat/MessageTicks';
@@ -25,8 +26,13 @@ export interface ChatItemProps {
 }
 
 // The API's stand-in for "no photo" is not a loadable image
+// Not a photo: the API's no-image stand-in, or the app's old
+// via.placeholder.com one that older accounts still have (QA: a grey circle)
 const hasPhoto = (url?: string) =>
-  !!url && /^https?:/.test(url) && !url.includes('no-image');
+  !!url &&
+  /^https?:/.test(url) &&
+  !url.includes('no-image') &&
+  !/^https?:\/\/via\.placeholder\.com\//i.test(url);
 
 /**
  * One chat on the chats list (Figma 9191:26630): a card, tinted while it has
@@ -46,6 +52,10 @@ export default function ChatListItem({
   onPress,
 }: ChatItemProps) {
   const unread = unreadCount > 0;
+  // A photo that can't load (deleted, blocked) shows the initial too, as on
+  // the profile, rather than an empty grey circle
+  const [photoFailed, setPhotoFailed] = useState<string | null>(null);
+  const showPhoto = hasPhoto(user.avatarUrl) && photoFailed !== user.avatarUrl;
   return (
     <TouchableOpacity
       testID={`chat-list-item-${id}`}
@@ -67,10 +77,12 @@ export default function ChatListItem({
         }}
       >
       <View className="h-11 w-11">
-        {hasPhoto(user.avatarUrl) ? (
+        {showPhoto ? (
           <Image
+            testID="chat-avatar-photo"
             source={{ uri: user.avatarUrl }}
             className="h-11 w-11 rounded-full bg-gray-100"
+            onError={() => setPhotoFailed(user.avatarUrl)}
           />
         ) : (
           <View
