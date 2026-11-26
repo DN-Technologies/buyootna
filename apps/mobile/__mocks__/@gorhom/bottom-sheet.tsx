@@ -5,10 +5,14 @@ export const present = jest.fn();
 export const dismiss = jest.fn();
 export const close = jest.fn();
 
-export const BottomSheetModal = forwardRef<any, any>(({ children, footerComponent }, ref) => {
+export const BottomSheetModal = forwardRef<any, any>(({ children, footerComponent, onDismiss }, ref) => {
   useImperativeHandle(ref, () => ({
     present,
-    dismiss,
+    // Like the real sheet: closing it runs its onDismiss
+    dismiss: (...args: unknown[]) => {
+      dismiss(...args);
+      onDismiss?.();
+    },
     close,
     snapToIndex: jest.fn(),
     snapToPosition: jest.fn(),

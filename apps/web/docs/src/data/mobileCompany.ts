@@ -9,6 +9,27 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "verification-sheet-resets-on-close",
+      title: {
+        en: "Verification request: closing the sheet without sending clears what was typed",
+        ar: "طلب التوثيق: إغلاق النافذة دون إرسال يمسح ما تم إدخاله",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Low): «طلب التوثيق» kept the licence number, image, activity and date typed in it after being closed without sending (swipe down, tap outside, ×), so it reopened with the old inputs. The form was only cleared after a successful send. It is now cleared whenever the sheet closes (the sheet's onDismiss), so it always reopens empty. The registered specialty (shown fixed) still comes from the profile.",
+        ar: "QA (منخفض): كانت نافذة «طلب التوثيق» تحتفظ برقم الرخصة والصورة والنشاط والتاريخ بعد إغلاقها دون إرسال (السحب للأسفل، الضغط خارجها، ×)، فتُفتح بالبيانات القديمة. كان النموذج يُمسح فقط بعد الإرسال الناجح. صار يُمسح كلما أُغلقت النافذة، فتُفتح فارغة دائماً. ويبقى التخصص المسجل كما هو من الملف.",
+      },
+      acceptanceCriteria: {
+        en: ["Type a licence number and pick an image, close the sheet (swipe, outside or ×), reopen: the form is empty.", "Sending still works and the sheet reopens empty after it."],
+        ar: ["أدخل رقم رخصة واختر صورة ثم أغلق النافذة وأعد فتحها: النموذج فارغ.", "الإرسال ما زال يعمل وتُفتح النافذة فارغة بعده."],
+      },
+      testScenarios: {
+        en: ["As an unverified company: المزيد → طلب التوثيق; fill, close each way, reopen.", "Automated: CompanyVerification.spec (closed without sending, it opens empty)."],
+        ar: ["كشركة غير موثقة: املأ النموذج وأغلقه بكل طريقة وأعد فتحه.", "آلياً: CompanyVerification.spec."],
+      },
+      updatedIn: "fix/verification-sheet-reset",
+    },
+    {
       id: "verification-image-required-mark",
       title: {
         en: "Verification request: the licence image («الصورة») shows the required * like the other required fields",
