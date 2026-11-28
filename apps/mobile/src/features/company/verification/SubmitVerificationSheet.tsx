@@ -22,7 +22,12 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 import ExpiryDatePicker from './ExpiryDatePicker';
-import { formatExpiryDate } from './format';
+import {
+  formatExpiryDate,
+  LICENSE_NUMBER_MAX,
+  licenseNumberInput,
+  licenseNumberLengthError,
+} from './format';
 import OfficeActivities, { joinActivities, toggleActivity } from './OfficeActivities';
 import { pickLicenseFile } from './pickLicense';
 import { LockedSpecialty, useRegisteredSpecialty } from './RegisteredSpecialty';
@@ -125,6 +130,9 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
     // The registered specialty is what gets verified: shown fixed
     const specialty = useRegisteredSpecialty();
     const [licenseNumber, setLicenseNumber] = useState('');
+    // The 5–10 digits message shows once the field was left or sent
+    const [licenseTouched, setLicenseTouched] = useState(false);
+    const licenseError = licenseTouched ? licenseNumberLengthError(licenseNumber) : null;
     const [expiry, setExpiry] = useState('');
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [expiryDate, setExpiryDate] = useState<Date | null>(null);
@@ -135,6 +143,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       setActivity('');
       setOfficeActivities([]);
       setLicenseNumber('');
+      setLicenseTouched(false);
       setExpiry('');
       setExpiryDate(null);
       setShowDatePicker(false);
@@ -154,6 +163,11 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
       }
       if (!licenseNumber.trim()) {
         showAlert('تنبيه', 'رقم الرخصة مطلوب');
+        return;
+      }
+      // 5 to 10 digits (owner): shown under the field
+      if (licenseNumberLengthError(licenseNumber)) {
+        setLicenseTouched(true);
         return;
       }
       if (!file) {
@@ -250,7 +264,9 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                   <BottomSheetTextInput
                     testID="verification-license-number"
                     value={licenseNumber}
-                    onChangeText={setLicenseNumber}
+                    onChangeText={(text) => setLicenseNumber(licenseNumberInput(text))}
+                    onBlur={() => setLicenseTouched(true)}
+                    maxLength={LICENSE_NUMBER_MAX}
                     placeholder="6743963845"
                     placeholderTextColor="#979797"
                     keyboardType="number-pad"
@@ -264,6 +280,15 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                     }}
                   />
                 </View>
+                {licenseError ? (
+                  <Text
+                    testID="verification-license-number-error"
+                    className="w-full font-cairo-medium text-[12px] text-[#D12121]"
+                    style={{ writingDirection: 'rtl' }}
+                  >
+                    {licenseError}
+                  </Text>
+                ) : null}
               </View>
 
               {/* تاريخ انتهاء */}
