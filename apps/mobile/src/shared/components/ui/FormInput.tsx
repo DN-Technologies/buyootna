@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Control, Controller, FieldValues, Path } from 'react-hook-form';
 import {
@@ -28,7 +29,23 @@ interface FormInputProps<T extends FieldValues> extends TextInputProps {
   rightIcon?: React.ReactNode;
   // Drops characters the field doesn't take, as they are typed or pasted
   sanitize?: (text: string) => string;
+  // 'new': Figma's NewInput (46px box, 8px radius, #ECECEC border, the label
+  // and its * as in the company sign-up). Every other form keeps 'default'
+  variant?: 'default' | 'new';
+  // A label shown in a secondary tone (Figma: «الخدمات» on adding a company)
+  labelColor?: string;
+  // The placeholder's colour, when the design gives one
+  placeholderColor?: string;
 }
+
+// Figma NewInput (company sign-up, adding a company)
+const NEW = {
+  label: '#111111',
+  star: '#D12121',
+  border: '#ECECEC',
+  placeholder: '#979797',
+  text: '#111111',
+};
 
 export default function FormInput<T extends FieldValues>({
   control,
@@ -39,10 +56,98 @@ export default function FormInput<T extends FieldValues>({
   leftIcon,
   rightIcon,
   sanitize,
+  variant = 'default',
+  labelColor,
+  placeholderColor,
   ...textInputProps
 }: FormInputProps<T>) {
   const [isFocused, setIsFocused] = useState(false);
   const [isSecureText, setIsSecureText] = useState(isPassword);
+
+  if (variant === 'new') {
+    return (
+      <Controller
+        control={control}
+        name={name}
+        render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => {
+          const multiline = !!textInputProps.multiline;
+          return (
+            <View className="mb-5 w-full">
+              <Text
+                className="mb-3 font-cairo-medium text-[14px] leading-[21px]"
+                style={{ color: labelColor ?? NEW.label, writingDirection: 'rtl' }}
+              >
+                {label}
+                {isRequired && <Text style={{ color: NEW.star }}>*</Text>}
+              </Text>
+              <View
+                testID={textInputProps.testID ? `${textInputProps.testID}-box` : undefined}
+                className={`w-full flex-row rounded-lg border bg-white px-3 ${
+                  multiline ? 'h-[86px] items-start py-3' : 'h-[46px] items-center'
+                }`}
+                style={{
+                  borderColor: error ? '#EF4444' : isFocused ? '#15304D' : NEW.border,
+                }}
+              >
+                {leftIcon && <View style={{ marginEnd: 8 }}>{leftIcon}</View>}
+                <TextInput
+                  {...textInputProps}
+                  className={`flex-1 text-right font-cairo text-[14px] ${multiline ? 'h-full' : 'h-full'}`}
+                  textAlign="right"
+                  textAlignVertical={multiline ? 'top' : 'center'}
+                  style={[
+                    {
+                      color: NEW.text,
+                      writingDirection: 'rtl' as const,
+                      textAlign: 'right',
+                      paddingTop: !multiline && Platform.OS === 'ios' ? 2 : 0,
+                    },
+                    textInputProps.style,
+                  ]}
+                  onBlur={() => {
+                    setIsFocused(false);
+                    onBlur();
+                  }}
+                  onFocus={() => setIsFocused(true)}
+                  onChangeText={sanitize ? (text) => onChange(sanitize(text)) : onChange}
+                  value={value}
+                  secureTextEntry={isSecureText}
+                  placeholderTextColor={placeholderColor ?? NEW.placeholder}
+                />
+                {isPassword && (
+                  <TouchableOpacity
+                    activeOpacity={0.7}
+                    onPress={() => setIsSecureText(!isSecureText)}
+                    accessibilityRole="button"
+                    accessibilityLabel={isSecureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'}
+                    style={{ marginStart: 8 }}
+                  >
+                    {isSecureText ? (
+                      <Image
+                        source={require('@/assets/icons/company-signup/eye-off.svg')}
+                        style={{ width: 18, height: 18 }}
+                      />
+                    ) : (
+                      <Feather name="eye" size={18} color={NEW.text} />
+                    )}
+                  </TouchableOpacity>
+                )}
+                {rightIcon && <View style={{ marginStart: 8 }}>{rightIcon}</View>}
+              </View>
+              {error && (
+                <Text
+                  className="mt-1.5 font-cairo-medium text-xs text-red-500"
+                  style={{ textAlign: 'right', writingDirection: 'rtl' }}
+                >
+                  {error.message as string}
+                </Text>
+              )}
+            </View>
+          );
+        }}
+      />
+    );
+  }
 
   return (
     <Controller

@@ -1,5 +1,6 @@
-// Owner: the company's first step was the name alone, and its last one
-// «التخصص» alone. A company now has two steps; an office keeps three.
+// Figma: a company signs up in two steps (the name and the account, then its
+// details with «التخصص» first); adding a company to a logged-in account is
+// one page; an office keeps two steps.
 import { act, fireEvent, render } from '@testing-library/react-native';
 
 import { CompanySignupForm } from '../CompanySignupForm';
@@ -24,51 +25,82 @@ jest.mock('@/shared/components/feedback/SelectionBottomSheet', () => {
   });
 });
 
-const renderForm = (type: 'company' | 'office') =>
+const renderForm = (type: 'company' | 'office', includeAccountFields = false) =>
   render(
     <CompanySignupForm
       type={type}
       onSubmit={jest.fn().mockResolvedValue(true)}
       logoFile={null}
       pickLogo={jest.fn()}
-      includeAccountFields={false}
+      includeAccountFields={includeAccountFields}
     />,
   );
 
 describe('CompanySignupForm steps', () => {
-  it('a company: name and «التخصص» on step 1 of 2, then its details', async () => {
-    const screen = await renderForm('company');
-    expect(screen.getByText('خطوة 1/2')).toBeTruthy();
-    expect(screen.getByText(/اسم الشركة/)).toBeTruthy();
-    expect(screen.getByTestId('signup-specialty')).toBeTruthy();
+  // Figma 8782:31934 → 5550:132507
+  it('a new company: the name and account (2/1), then its details with «التخصص» first (2/2)', async () => {
+    const screen = await renderForm('company', true);
+    expect(screen.getByText('خطوة 2/1')).toBeTruthy();
+    expect(screen.getByText(/رقم الهاتف أو البريد الالكتروني/)).toBeTruthy();
+    expect(screen.queryByTestId('signup-specialty')).toBeNull();
+    expect(screen.queryByText('السابق')).toBeNull();
 
-    // Not on without a specialty
+    await act(async () => fireEvent.changeText(screen.getByPlaceholderText('اسم الشركة'), 'البنيان'));
     await act(async () =>
-      fireEvent.changeText(screen.getByPlaceholderText('البنيان للمقاولات'), 'البنيان'),
+      fireEvent.changeText(screen.getByTestId('company-signup-identifier-input'), 'a@b.com'),
     );
+    for (const input of screen.getAllByPlaceholderText('**************')) {
+      await act(async () => fireEvent.changeText(input, 'Secret123!'));
+    }
     await act(async () => fireEvent.press(screen.getByText('التالي')));
-    expect(screen.getByText('خطوة 1/2')).toBeTruthy();
+
+    expect(screen.getByText('خطوة 2/2')).toBeTruthy();
+    expect(screen.getByTestId('signup-specialty')).toBeTruthy();
+    expect(screen.getByTestId('signup-service-areas')).toBeTruthy();
+    expect(screen.getByText('إنشاء حساب')).toBeTruthy();
+    expect(screen.getByText('السابق')).toBeTruthy();
+
+    // «التخصص», «المقر الرئيسي» and «مناطق تقديم الخدمة» are required
+    await act(async () => fireEvent.press(screen.getByText('إنشاء حساب')));
     expect(screen.getByText('التخصص مطلوب')).toBeTruthy();
+    expect(screen.getByText('المقر الرئيسي مطلوب')).toBeTruthy();
+    expect(screen.getByText('مناطق تقديم الخدمة مطلوبة')).toBeTruthy();
 
     await act(async () => fireEvent.press(screen.getByTestId('signup-specialty')));
     expect(mockPresent).toHaveBeenCalled();
     await act(async () => fireEvent.press(screen.getByTestId('pick-specialty')));
-    await act(async () => fireEvent.press(screen.getByText('التالي')));
+    expect(screen.queryByText('التخصص مطلوب')).toBeNull();
 
-    expect(screen.getByText('خطوة 2/2')).toBeTruthy();
-    expect(screen.getByText('إضافة الهوية')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByText('السابق')));
+    expect(screen.getByText('خطوة 2/1')).toBeTruthy();
+  });
+
+  // Figma 8782:32221
+  it('adding a company: one page, no steps, «إنشاء حساب»', async () => {
+    const screen = await renderForm('company');
+    expect(screen.queryByTestId('company-signup-progress')).toBeNull();
+    expect(screen.getByText(/اسم الشركة/)).toBeTruthy();
+    expect(screen.getByTestId('signup-specialty')).toBeTruthy();
+    expect(screen.getByTestId('signup-hq-location')).toBeTruthy();
+    expect(screen.getByPlaceholderText('اختر من تصميم داخلي،تنفيذ،صيانة،إشراف')).toBeTruthy();
+    expect(screen.getByText('إنشاء حساب')).toBeTruthy();
     expect(screen.queryByText('التالي')).toBeNull();
+    expect(screen.queryByText('السابق')).toBeNull();
+
+    await act(async () => fireEvent.changeText(screen.getByPlaceholderText('اسم الشركة'), 'البنيان'));
+    await act(async () => fireEvent.press(screen.getByText('إنشاء حساب')));
+    expect(screen.getByText('المقر الرئيسي مطلوب')).toBeTruthy();
+    // No * on «مناطق تقديم الخدمة» here
+    expect(screen.queryByText('مناطق تقديم الخدمة مطلوبة')).toBeNull();
   });
 
   // Owner: an office is verified like a company: its licence comes with
   // «طلب التوثيق», so it signs up in two steps too
-  it('an office has two steps too, without «التخصص» or a licence', async () => {
+  it('an office has two steps, without «التخصص» or a licence', async () => {
     const screen = await renderForm('office');
-    expect(screen.getByText('خطوة 1/2')).toBeTruthy();
+    expect(screen.getByText('خطوة 2/1')).toBeTruthy();
     expect(screen.queryByTestId('signup-specialty')).toBeNull();
-    await act(async () =>
-      fireEvent.changeText(screen.getByPlaceholderText('البيان للمقاولة'), 'البيان'),
-    );
+    await act(async () => fireEvent.changeText(screen.getByPlaceholderText('اسم المكتب'), 'البيان'));
     await act(async () => fireEvent.press(screen.getByText('التالي')));
     expect(screen.getByText('خطوة 2/2')).toBeTruthy();
     expect(screen.getByText('إضافة الهوية')).toBeTruthy();
