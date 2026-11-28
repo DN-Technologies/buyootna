@@ -9,6 +9,27 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "ota-back-to-1-7-0",
+      title: {
+        en: "Updates go to app 1.7.0 again while the 1.8.0 iOS build waits for Apple",
+        ar: "التحديثات تُرسل إلى نسخة 1.7.0 مجدداً بينما ينتظر بناء iOS لنسخة 1.8.0 آبل",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: Apple has disabled the developer account's features, so the 1.8.0 iOS build can't be made; until it's restored, every OTA goes to 1.7.0. app.config.ts version 1.8.0 → 1.7.0 (runtimeVersion follows it, and release-ota.js reads it). Safe for 1.7.0: no native package was added since its build; the only native change (story video compression) runs only on binaries that report bitrateControl, and reel links need the new binary (on 1.7.0 the links keep opening the website). Pending fixes reach 1.7.0 users by OTA: chat avatar fallback on load error, the licence image *, the verification sheet resetting on close. Bump to 1.8.0 again right before its EAS builds.",
+        ar: "المالك: عطّلت آبل خصائص حساب المطوّر فلا يمكن بناء iOS لنسخة 1.8.0؛ وحتى تُعاد تُرسل كل التحديثات إلى 1.7.0. رقم الإصدار من 1.8.0 إلى 1.7.0. آمن لنسخة 1.7.0: لم تُضف مكتبات أصلية منذ بنائها، وضغط الفيديو يعمل فقط على النسخ التي تدعمه، وروابط الريلز تحتاج النسخة الجديدة. وتصل الإصلاحات المعلقة لمستخدمي 1.7.0 بالتحديث. ويُرفع إلى 1.8.0 مجدداً قبل البناء.",
+      },
+      acceptanceCriteria: {
+        en: ["release-ota.js targets runtime 1.7.0.", "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial."],
+        ar: ["سكربت التحديث يستهدف 1.7.0.", "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول."],
+      },
+      testScenarios: {
+        en: ["After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before."],
+        ar: ["بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل."],
+      },
+      updatedIn: "release/ota-back-to-1.7.0",
+    },
+    {
       id: "chat-avatar-initial-not-grey",
       title: {
         en: "Chats: a user without a photo shows their name's initial, not a grey circle",
