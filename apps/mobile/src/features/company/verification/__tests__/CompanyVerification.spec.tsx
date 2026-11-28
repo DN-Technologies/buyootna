@@ -223,6 +223,33 @@ describe('«تقديم طلب توثيق»', () => {
     expect(getByTestId('verification-license-file')).not.toHaveTextContent(/license\.jpg/);
   });
 
+  // QA: one digit and 50+ were accepted; owner: 5 to 10 digits
+  it('«رقم الرخصة» takes 5 to 10 digits: shorter says why inline, longer stops at 10', async () => {
+    const { getByTestId, queryByTestId } = await render(
+      <SubmitVerificationSheet identityId="company-1" onSent={jest.fn()} />,
+    );
+    const field = () => getByTestId('verification-license-number');
+
+    await fireEvent.changeText(field(), '1'.repeat(50));
+    expect(field().props.value).toBe('1111111111');
+    // Arabic digits become western; letters and symbols are dropped
+    await fireEvent.changeText(field(), '١٢٣-ab');
+    expect(field().props.value).toBe('123');
+
+    await fireEvent.press(getByTestId('verification-license-file'));
+    await waitFor(() =>
+      expect(getByTestId('verification-license-file')).toHaveTextContent(/license\.jpg/),
+    );
+    await fireEvent.press(getByTestId('verification-submit'));
+    expect(getByTestId('verification-license-number-error')).toHaveTextContent(
+      'رقم الرخصة يجب أن يكون من 5 إلى 10 أرقام',
+    );
+    expect(verificationService.submit).not.toHaveBeenCalled();
+
+    await fireEvent.changeText(field(), '12345');
+    expect(queryByTestId('verification-license-number-error')).toBeNull();
+  });
+
   it('needs the licence number and image, then sends them', async () => {
     const onSent = jest.fn();
     const { getByTestId } = await render(
