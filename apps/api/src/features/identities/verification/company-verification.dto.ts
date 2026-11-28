@@ -1,15 +1,23 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+
+/** «رقم الرخصة»: 5 to 10 digits. */
+export const LICENSE_NUMBER_PATTERN = /^\d{5,10}$/;
 
 /**
  * «تقديم طلب توثيق» (multipart, with the `license` file). On a resubmit only
  * the fields the admin sent back are read.
  */
 export class SubmitVerificationDto {
-  @ApiPropertyOptional({ description: 'رقم الرخصة (required on submit)' })
+  // 5 to 10 digits (owner; QA: one digit and 50+ went through)
+  @ApiPropertyOptional({
+    description: 'رقم الرخصة (required on submit): 5–10 digits',
+  })
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @Matches(LICENSE_NUMBER_PATTERN, {
+    message: 'رقم الرخصة يجب أن يكون من 5 إلى 10 أرقام',
+  })
   licenseNumber?: string;
 
   @ApiPropertyOptional({ description: 'النشاط' })

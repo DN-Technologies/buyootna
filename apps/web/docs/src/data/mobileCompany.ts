@@ -9,6 +9,27 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "verification-license-number-length",
+      title: {
+        en: "Verification request: «رقم الرخصة» takes 5 to 10 digits (inline error under 5, typing stops at 10)",
+        ar: "طلب التوثيق: «رقم الرخصة» من 5 إلى 10 أرقام (رسالة تحت الحقل إن قل عن 5، والكتابة تتوقف عند 10)",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (Medium): «رقم الرخصة» in «طلب التوثيق» accepted a single digit and 50+ characters. Owner: 5 to 10 digits. Typing keeps digits only (Arabic digits become western) and stops at 10; sending fewer than 5 shows «رقم الرخصة يجب أن يكون من 5 إلى 10 أرقام» under the field and sends nothing. «استكمال البيانات» applies the same rule. The API refuses anything else with the same message (SubmitVerificationDto), so older app versions can't send it either.",
+        ar: "QA (متوسط): «رقم الرخصة» في طلب التوثيق قبل رقماً واحداً وأكثر من 50 حرفاً. المالك: من 5 إلى 10 أرقام. الحقل يقبل الأرقام فقط (وتتحول الأرقام العربية) ويتوقف عند 10، وإرسال أقل من 5 يُظهر «رقم الرخصة يجب أن يكون من 5 إلى 10 أرقام» تحت الحقل ولا يُرسل. ونفس القاعدة في «استكمال البيانات»، والخادم يرفض غيرها بنفس الرسالة.",
+      },
+      acceptanceCriteria: {
+        en: ["Typing 50 digits keeps 10.", "1 digit then «ارسال الطلب»: the message under the field, nothing sent.", "5 or 10 digits: sends as before."],
+        ar: ["كتابة 50 رقماً تُبقي 10.", "رقم واحد ثم «ارسال الطلب»: الرسالة تحت الحقل ولا يُرسل.", "5 أو 10 أرقام: يُرسل كما كان."],
+      },
+      testScenarios: {
+        en: ["As an unverified company: المزيد → طلب التوثيق; try 1, 4, 5, 10 and 50 digits, and Arabic digits.", "Automated: CompanyVerification.spec, company-verification.dto.spec."],
+        ar: ["كشركة غير موثقة: جرّب 1 و4 و5 و10 و50 رقماً وأرقاماً عربية.", "آلياً: CompanyVerification.spec وcompany-verification.dto.spec."],
+      },
+      updatedIn: "fix/license-number-length",
+    },
+    {
       id: "company-signup-figma-redesign",
       title: {
         en: "Company sign-up and adding a company follow the Figma design (two steps; one page)",

@@ -24,7 +24,13 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import CompanyFormHeader from '../components/CompanyFormHeader';
 import ExpiryDatePicker from './ExpiryDatePicker';
-import { formatExpiryDate, formatSubmittedAt } from './format';
+import {
+  formatExpiryDate,
+  formatSubmittedAt,
+  LICENSE_NUMBER_MAX,
+  licenseNumberInput,
+  licenseNumberLengthError,
+} from './format';
 import { CheckLargeIcon } from './icons';
 import OfficeActivities, {
   joinActivities,
@@ -151,6 +157,12 @@ export default function CompleteVerificationScreen() {
     }
     if (issues.licenseNumber && !licenseNumber.trim()) {
       showAlert('تنبيه', 'يرجى ادخال رقم الرخصة');
+      return;
+    }
+    // 5 to 10 digits (owner)
+    const lengthError = issues.licenseNumber ? licenseNumberLengthError(licenseNumber) : null;
+    if (lengthError) {
+      showAlert('تنبيه', lengthError);
       return;
     }
     if (issues.licenseActivity && isOffice && officeActivities.length === 0) {
@@ -284,7 +296,8 @@ export default function CompleteVerificationScreen() {
                       <TextInput
                         testID="verification-new-license-number"
                         value={licenseNumber}
-                        onChangeText={setLicenseNumber}
+                        onChangeText={(text) => setLicenseNumber(licenseNumberInput(text))}
+                        maxLength={LICENSE_NUMBER_MAX}
                         placeholder="6743963845"
                         placeholderTextColor="#979797"
                         keyboardType="number-pad"
