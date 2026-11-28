@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as DocumentPicker from 'expo-document-picker';
+import { Image } from 'expo-image';
 import { Control, Controller } from 'react-hook-form';
 import { Platform, Text, TouchableOpacity, View } from 'react-native';
 
@@ -20,9 +21,21 @@ interface Step1Props extends StepProps {
   // False when adding an identity to an already logged-in account — that
   // account already has an email/phone/password, so hide those fields.
   includeAccountFields?: boolean;
-  // A company picks «التخصص» here, under its name
-  onOpenSpecialtySheet?: () => void;
 }
+
+// The design's icons (Figma, company sign-up), at the input's end (left)
+const ICON = { width: 18, height: 18 };
+const ChevronDown = () => (
+  <Image source={require('@/assets/icons/company-signup/chevron-down.svg')} style={ICON} />
+);
+const LocationPin = () => (
+  <View style={ICON} className="items-center justify-center">
+    <Image
+      source={require('@/assets/icons/company-signup/location.svg')}
+      style={{ width: 14.25, height: 15.75 }}
+    />
+  </View>
+);
 
 // «التخصص»: the services catalogue's specialty, which matches requests and
 // the company's services (its licence comes with «طلب التوثيق»)
@@ -35,263 +48,239 @@ const SpecialtyField = ({
 }) => (
   <TouchableOpacity testID="signup-specialty" activeOpacity={1} onPress={onPress}>
     <FormInput
+      variant="new"
       control={control}
       name="specialty"
       label="التخصص"
-      placeholder="اختر تخصص الشركة"
+      placeholder="تصميم داخلي،تنفيذ،صيانة،إشراف"
       editable={false}
       pointerEvents="none"
-      rightIcon={<Feather name="chevron-down" size={20} color="#6B6A6A" />}
     />
   </TouchableOpacity>
 );
 
+/** Figma 8782:31934: the name, then the account (a new sign-up only). */
 export const SignupStep1: React.FC<Step1Props> = ({
   control,
   type,
   includeAccountFields = true,
-  onOpenSpecialtySheet,
-}) => {
-  const nameLabel = type === 'office' ? 'اسم المكتب' : 'اسم الشركة';
-  const namePlaceholder =
-    type === 'office' ? 'البيان للمقاولة' : 'البنيان للمقاولات';
-
-  return (
-    <View className="flex-1">
-      <FormInput
-        control={control}
-        name="name"
-        label={nameLabel}
-        placeholder={namePlaceholder}
-        // Letters and spaces only (QA: numbers and symbols got through)
-        sanitize={keepBusinessNameChars}
-      />
-      {/* Owner: the name alone made a bare first step, and «التخصص» a bare
-          last one; a company has both here, in two steps */}
-      {type === 'company' && onOpenSpecialtySheet && (
-        <SpecialtyField control={control} onPress={onOpenSpecialtySheet} />
-      )}
-      {includeAccountFields && (
-        <>
-          {/* One field, as an individual's sign-up (QA: an email and a phone
-              field read as both being needed). The code goes by email or SMS */}
-          <FormInput
-            control={control}
-            name="identifier"
-            label="البريد الإلكتروني أو رقم الهاتف"
-            placeholder="alisalem@gmail.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            testID="company-signup-identifier-input"
-          />
-          <FormInput
-            control={control}
-            name="password"
-            label="كلمة المرور"
-            placeholder="**************"
-            isPassword={true}
-          />
-          <FormInput
-            control={control}
-            name="confirmPassword"
-            label="تأكيد كلمة المرور"
-            placeholder="**************"
-            isPassword={true}
-          />
-        </>
-      )}
-    </View>
-  );
-};
+}) => (
+  <View className="w-full">
+    <FormInput
+      variant="new"
+      control={control}
+      name="name"
+      label={type === 'office' ? 'اسم المكتب' : 'اسم الشركة'}
+      placeholder={type === 'office' ? 'اسم المكتب' : 'اسم الشركة'}
+      // Letters and spaces only (QA: numbers and symbols got through)
+      sanitize={keepBusinessNameChars}
+    />
+    {includeAccountFields && (
+      <>
+        {/* One field, as an individual's sign-up (QA: an email and a phone
+            field read as both being needed). The code goes by email or SMS */}
+        <FormInput
+          variant="new"
+          control={control}
+          name="identifier"
+          label="رقم الهاتف أو البريد الالكتروني"
+          placeholder="alisalem@gmail.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          testID="company-signup-identifier-input"
+        />
+        <FormInput
+          variant="new"
+          control={control}
+          name="password"
+          label="كلمة المرور"
+          placeholder="**************"
+          isPassword={true}
+        />
+        <FormInput
+          variant="new"
+          control={control}
+          name="confirmPassword"
+          label="تأكيد كلمة المرور"
+          placeholder="**************"
+          isPassword={true}
+        />
+      </>
+    )}
+  </View>
+);
 
 interface Step2Props extends StepProps {
   logoFile: PickedImage | null;
   pickLogo: () => void;
+  onOpenSpecialtySheet?: () => void;
   onOpenServiceAreasSheet?: () => void;
   onOpenLocationSheet?: () => void;
   hqAddressLabel?: string;
+  // Adding a company to a logged-in account (Figma 8782:32221): «الخدمات»
+  // in a secondary tone, «مناطق تقديم الخدمة» optional
+  addingIdentity?: boolean;
 }
 
+/** Figma 5550:132507 (sign-up, step 2) and 8782:32221 (adding a company). */
 export const SignupStep2: React.FC<Step2Props> = ({
   control,
   type,
   logoFile,
   pickLogo,
+  onOpenSpecialtySheet,
   onOpenServiceAreasSheet,
   onOpenLocationSheet,
   hqAddressLabel,
+  addingIdentity = false,
 }) => {
-  const aboutLabel = type === 'office' ? 'نبذة عن المكتب' : 'نبذة عن الشركة';
-  const logoLabel = type === 'office' ? 'لوجو المكتب' : 'لوجو الشركة';
+  const isCompany = type === 'company';
+  const aboutLabel = isCompany ? 'نبذة عن الشركة' : 'نبذة عن المكتب';
+  const logoLabel = isCompany ? 'لوجو الشركة' : 'لوجو المكتب';
 
   return (
-    <View className="flex-1">
+    <View className="w-full">
+      {isCompany && onOpenSpecialtySheet && (
+        <SpecialtyField control={control} onPress={onOpenSpecialtySheet} />
+      )}
+
       <FormInput
+        variant="new"
         control={control}
         name="services"
         label="الخدمات"
-        placeholder="اختر الخدمات التي تقدمها.."
         isRequired={false}
+        {...(addingIdentity
+          ? {
+              labelColor: '#6B6A6A',
+              placeholder: 'اختر من تصميم داخلي،تنفيذ،صيانة،إشراف',
+              placeholderColor: '#A0A0A0',
+            }
+          : { placeholder: 'تصميم داخلي،تنفيذ،صيانة،إشراف' })}
       />
+
       <Controller
         control={control}
         name="hqLocation"
-        render={({
-          field: { onChange, value },
-          fieldState: { error, isTouched },
-        }) => {
-          const hasError = !!error;
-          const isSuccess =
-            isTouched && !hasError && value !== undefined && value !== '';
-
-          let borderColorClass = 'border-gray-200';
-          let iconColor = '#6B6A6A';
-
-          if (hasError) {
-            borderColorClass = 'border-red-500';
-            iconColor = '#EF4444';
-          } else if (isSuccess) {
-            borderColorClass = 'border-green-500';
-            iconColor = '#22C55E';
-          }
-
-          const handleMapPress = () => {
-            if (onOpenLocationSheet) {
-              onOpenLocationSheet();
-            }
-          };
-
-          return (
-            <View className="mb-4 w-full">
-              {/* Label */}
-              <View className="mb-1 flex-row items-center justify-start">
-                <Text className="font-cairo-semibold text-sm tracking-tight text-charcoal">
-                  المقر الرئيسي
-                </Text>
-              </View>
-
-              {/* Clickable Field */}
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={handleMapPress}
-                className={`h-14 flex-row items-center rounded-xl border-[1.5px] bg-white px-4 ${borderColorClass}`}
+        render={({ fieldState: { error } }) => (
+          <View className="mb-5 w-full">
+            <Text
+              className="mb-3 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
+              style={{ writingDirection: 'rtl' }}
+            >
+              المقر الرئيسي
+              {isCompany && <Text style={{ color: '#D12121' }}>*</Text>}
+            </Text>
+            <TouchableOpacity
+              testID="signup-hq-location"
+              activeOpacity={0.8}
+              onPress={onOpenLocationSheet}
+              className="h-[46px] w-full flex-row items-center rounded-lg border bg-white px-3"
+              style={{ borderColor: error ? '#EF4444' : '#ECECEC' }}
+            >
+              <Text
+                numberOfLines={1}
+                className="flex-1 font-cairo text-[14px]"
+                style={{
+                  color: hqAddressLabel ? '#111111' : '#979797',
+                  textAlign: 'right',
+                  writingDirection: 'rtl',
+                }}
               >
-                {/* Value Text */}
-                <Text
-                  className={`flex-1 font-cairo-medium text-base tracking-normal ${
-                    hqAddressLabel ? 'text-charcoal' : 'text-gray-400'
-                  }`}
-                  style={{
-                    writingDirection: 'rtl',
-                    paddingTop: Platform.OS === 'ios' ? 4 : 0,
-                  }}
-                >
-                  {hqAddressLabel ||
-                    (type === 'office'
-                      ? 'أين يقع مقر المكتب ؟'
-                      : 'أين يقع مقر الشركة ؟')}
-                </Text>
-
-                {/* Map Pin Icon (Leading/Left) */}
-                <View style={{ marginStart: 12 }}>
-                  <Feather name="map-pin" size={20} color={iconColor} />
-                </View>
-
-                {/* Validation Success Icon */}
-                {isSuccess && (
-                  <View className="p-1" style={{ marginStart: 12 }}>
-                    <Feather name="check" size={20} color={iconColor} />
-                  </View>
-                )}
-              </TouchableOpacity>
-
-              {/* Error Message */}
-              {hasError && (
-                <View className="mt-1.5 w-full flex-row justify-start">
-                  <Text
-                    className="font-cairo-medium text-xs text-red-500"
-                    style={{ textAlign: 'right', writingDirection: 'rtl' }}
-                  >
-                    {error?.message}
-                  </Text>
-                </View>
-              )}
-            </View>
-          );
-        }}
+                {hqAddressLabel ||
+                  (isCompany ? 'أين يقع مقر الشركة ؟' : 'أين يقع مقر المكتب ؟')}
+              </Text>
+              <View style={{ marginStart: 8 }}>
+                <LocationPin />
+              </View>
+            </TouchableOpacity>
+            {error && (
+              <Text
+                className="mt-1.5 font-cairo-medium text-xs text-red-500"
+                style={{ textAlign: 'right', writingDirection: 'rtl' }}
+              >
+                {error.message}
+              </Text>
+            )}
+          </View>
+        )}
       />
 
-      {type === 'company' && onOpenServiceAreasSheet && (
-        <TouchableOpacity activeOpacity={1} onPress={onOpenServiceAreasSheet}>
+      {isCompany && onOpenServiceAreasSheet && (
+        <TouchableOpacity
+          testID="signup-service-areas"
+          activeOpacity={1}
+          onPress={onOpenServiceAreasSheet}
+        >
           <FormInput
+            variant="new"
             control={control}
             name="serviceAreas"
             label="مناطق تقديم الخدمة"
             placeholder="اختر نطاقات الخدمة"
             editable={false}
             pointerEvents="none"
-            isRequired={false}
-            rightIcon={
-              <Feather name="chevron-down" size={20} color="#6B6A6A" />
-            }
+            isRequired={!addingIdentity}
+            rightIcon={<ChevronDown />}
           />
         </TouchableOpacity>
       )}
 
       <FormInput
+        variant="new"
         control={control}
         name="about"
         label={aboutLabel}
-        placeholder={
-          type === 'office'
-            ? 'نبذة تعريفية عن المكتب...'
-            : 'نبذة تعريفية عن الشركة...'
-        }
+        placeholder={isCompany ? 'نبذة تعريفية عن الشركة...' : 'نبذة تعريفية عن المكتب...'}
         multiline={true}
-        numberOfLines={6}
         maxLength={ABOUT_MAX_LENGTH}
-        className="h-40 items-start"
         isRequired={false}
       />
 
-      <View className="mb-4 w-full">
-        <View className="mb-1 flex-row justify-start">
-          <Text className="font-cairo-semibold text-sm text-charcoal">
-            {logoLabel}
-          </Text>
-        </View>
+      <View className="mb-5 w-full">
+        <Text
+          className="mb-3 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
+          style={{ writingDirection: 'rtl' }}
+        >
+          {logoLabel}
+        </Text>
         <TouchableOpacity
+          testID="signup-logo"
           activeOpacity={0.7}
           onPress={pickLogo}
-          className={`h-40 w-full items-center justify-center rounded-3xl border-2 border-dashed ${logoFile ? 'border-[#22C55E] bg-green-50' : 'border-gray-200 bg-white'}`}
+          className="w-full items-center justify-center rounded border border-dashed bg-white px-6 py-4"
+          style={{ borderColor: logoFile ? '#22C55E' : '#D7D7D7' }}
         >
-          {logoFile ? (
-            <>
-              <Feather
-                name="check-circle"
-                size={28}
-                color="#22C55E"
-                className="mb-2"
-              />
-              <Text className="mb-1 font-bold text-[#111111]">
+          <View className="w-full items-center justify-center gap-2">
+            <View className="size-12 items-center justify-center rounded-full bg-[#F5F7F9]">
+              {logoFile ? (
+                <Feather name="check" size={22} color="#22C55E" />
+              ) : (
+                <Image
+                  source={require('@/assets/icons/company-signup/file-arrow-up.svg')}
+                  style={{ width: 24, height: 24 }}
+                />
+              )}
+            </View>
+            {logoFile ? (
+              <Text numberOfLines={1} className="font-cairo-bold text-[14px] text-[#111111]">
                 {logoFile.name}
               </Text>
-            </>
-          ) : (
-            <>
-              <View className="mb-3 h-12 w-12 items-center justify-center rounded-full bg-[#F0F5FA]">
-                <Feather name="file-text" size={22} color="#15304D" />
-              </View>
-              <Text className="mb-1 font-cairo-medium text-sm text-charcoal">
-                <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
-                لرفع ملفك
-              </Text>
-              <Text className="font-cairo-medium text-xs text-slate-400" style={{ writingDirection: 'rtl' }}>
-                {uploadFormatsHint()}
-              </Text>
-            </>
-          )}
+            ) : (
+              <>
+                <Text className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#111111]">
+                  <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text> لرفع ملفك
+                </Text>
+                <Text
+                  className="w-full text-center font-cairo-medium text-[12px] leading-[14px] text-[#6B6A6A]"
+                  style={{ writingDirection: 'rtl' }}
+                >
+                  الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+                </Text>
+              </>
+            )}
+          </View>
         </TouchableOpacity>
       </View>
     </View>

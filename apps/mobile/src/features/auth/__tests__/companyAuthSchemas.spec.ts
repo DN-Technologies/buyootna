@@ -10,13 +10,37 @@ const messages = (data: object) => {
 
 describe('company sign-up step 3', () => {
   // The licence moved to «طلب التوثيق»; sign-up asks «التخصص»
-  it('a company needs its specialty, not a licence', () => {
+  it('a company needs its specialty and head office, not a licence', () => {
     expect(messages({ type: 'company', name: 'شركة البناء' })).toEqual([
       'التخصص مطلوب',
+      'المقر الرئيسي مطلوب',
     ]);
     expect(
-      messages({ type: 'company', name: 'شركة البناء', specialty: 'مقاول عام' }),
+      messages({
+        type: 'company',
+        name: 'شركة البناء',
+        specialty: 'مقاول عام',
+        hqLocation: 'حولي',
+      }),
     ).toEqual([]);
+  });
+
+  // Figma: «مناطق تقديم الخدمة» has its * on sign-up, not on adding a company
+  it('service areas are required on sign-up only', () => {
+    const company = {
+      type: 'company',
+      name: 'شركة البناء',
+      specialty: 'مقاول عام',
+      hqLocation: 'حولي',
+      identifier: 'a@b.com',
+      password: 'Secret123!',
+      confirmPassword: 'Secret123!',
+    };
+    const signupIssues = createCompanySignupSchema(true).safeParse(company);
+    expect(signupIssues.success ? [] : signupIssues.error.issues.map((i) => i.message)).toContain(
+      'مناطق تقديم الخدمة مطلوبة',
+    );
+    expect(messages(company)).toEqual([]);
   });
 
   // Owner: an office signs up without its licence, as a company
@@ -28,7 +52,7 @@ describe('company sign-up step 3', () => {
 // QA: «اسم الشركة» took numbers, emojis and symbols
 describe('company or office name', () => {
   const company = (name: string) =>
-    messages({ type: 'company', name, specialty: 'مقاول عام' });
+    messages({ type: 'company', name, specialty: 'مقاول عام', hqLocation: 'حولي' });
 
   it('takes Arabic or English letters and spaces', () => {
     expect(company('البنيان للمقاولات')).toEqual([]);

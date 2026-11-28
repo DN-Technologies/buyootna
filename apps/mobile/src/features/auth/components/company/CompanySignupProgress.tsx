@@ -1,33 +1,34 @@
-import { Text,View } from 'react-native';
+import { Text, View } from 'react-native';
 
 interface CompanySignupProgressProps {
   step: number;
   totalSteps: number;
 }
 
+/**
+ * «خطوة 2/1» over a bar (Figma 8782:31955): green from the right, a third
+ * of the way on the first step and full on the last.
+ */
 export const CompanySignupProgress: React.FC<CompanySignupProgressProps> = ({
   step,
   totalSteps,
 }) => {
+  const filled = step >= totalSteps ? 1 : step / (totalSteps + 1);
   return (
-    <View className="mb-6">
-      <View className="mb-2 flex-row justify-end">
-        <Text className="font-cairo-semibold text-xs text-gray-medium">
-          {`خطوة ${step}/${totalSteps}`}
-        </Text>
-      </View>
-      <View
-        className="h-1.5 w-full flex-row overflow-hidden rounded-full bg-gray-200"
-        style={{ direction: 'rtl' }}
+    <View className="mb-3 w-full" style={{ gap: 5 }}>
+      <Text
+        testID="company-signup-progress"
+        className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
+        style={{ writingDirection: 'rtl' }}
       >
+        {`خطوة ${totalSteps}/${step}`}
+      </Text>
+      {/* Right to left in this RTL app: the bar fills from the start */}
+      <View className="h-1 w-full flex-row overflow-hidden rounded bg-[#D7D7D7]">
         <View
-          className={`h-full bg-[#22C55E] ${step >= 1 ? 'w-1/3' : 'w-0'}`}
-        />
-        <View
-          className={`h-full bg-[#22C55E] ${step >= 2 ? 'w-1/3' : 'w-0'}`}
-        />
-        <View
-          className={`h-full bg-[#22C55E] ${step >= 3 ? 'w-1/3' : 'w-0'}`}
+          testID="company-signup-progress-fill"
+          className="h-full rounded bg-[#00A447]"
+          style={{ width: `${filled * 100}%` }}
         />
       </View>
     </View>
