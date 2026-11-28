@@ -9,6 +9,43 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "company-signup-figma-redesign",
+      title: {
+        en: "Company sign-up and adding a company follow the Figma design (two steps; one page)",
+        ar: "تسجيل الشركة وإضافة هوية شركة حسب تصميم فيجما (خطوتان؛ وصفحة واحدة)",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: make the company sign-up exactly like Figma, and adding a company identity too. Sign-up (8782:31934 → 5550:132507): step 2/1 is the company name, phone or email, password and its confirmation with «التالي»; step 2/2 is «التخصص» (moved from step 1), «الخدمات», «المقر الرئيسي», «مناطق تقديم الخدمة», «نبذة عن الشركة» and «لوجو الشركة», with «إنشاء حساب» and «السابق» at its left; the progress reads «خطوة 2/1» / «خطوة 2/2» on a green (#00A447) bar. Adding a company to a logged-in account (8782:32221) is one page: name, specialty, services, head office, service areas, about, logo and «إنشاء حساب». Inputs use Figma's NewInput (46px, 8px radius, #ECECEC border, #D12121 *) through FormInput's opt-in variant, so other forms are unchanged; the design's icons (location, chevron, eye-off, file upload). «المقر الرئيسي» is now required for a company, and «مناطق تقديم الخدمة» on sign-up (as starred in the design). An office keeps its two steps, restyled. The terms box stays above the last button.",
+        ar: "المالك: جعل تسجيل الشركة مطابقاً لفيجما، وكذلك إضافة هوية شركة. التسجيل: الخطوة 2/1 اسم الشركة ورقم الهاتف أو البريد وكلمة المرور وتأكيدها مع «التالي»؛ والخطوة 2/2 «التخصص» ثم «الخدمات» و«المقر الرئيسي» و«مناطق تقديم الخدمة» و«نبذة عن الشركة» و«لوجو الشركة» مع «إنشاء حساب» و«السابق». وإضافة شركة لحساب مسجل صفحة واحدة. الحقول بتصميم NewInput دون تغيير باقي النماذج. صار «المقر الرئيسي» مطلوباً للشركة، و«مناطق تقديم الخدمة» عند التسجيل. والمكتب يبقى بخطوتين بالتصميم الجديد.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Company sign-up step 2/1 matches Figma 8782:31934; «التالي» checks the name and account fields.",
+          "Step 2/2 matches 5550:132507: «التخصص» first; «المقر الرئيسي» and «مناطق تقديم الخدمة» required; «السابق» goes back to 2/1.",
+          "المزيد → إضافة حساب → شركة is one page like 8782:32221, with «إنشاء حساب»; service areas optional there.",
+          "Other forms (login, add listing, profile) look unchanged.",
+        ],
+        ar: [
+          "الخطوة 2/1 مطابقة للتصميم، و«التالي» يتحقق من الاسم وبيانات الحساب.",
+          "الخطوة 2/2 مطابقة: «التخصص» أولاً، و«المقر الرئيسي» و«مناطق تقديم الخدمة» مطلوبان، و«السابق» يعود.",
+          "إضافة هوية شركة صفحة واحدة مع «إنشاء حساب»، ومناطق الخدمة اختيارية فيها.",
+          "باقي النماذج دون تغيير.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Sign up a new company end to end (code, success sheet); add a company from المزيد; compare each screen with Figma.",
+          "Automated: CompanySignupForm.steps.spec, CompanySignupForm.terms.spec, companyAuthSchemas.spec.",
+        ],
+        ar: [
+          "سجّل شركة جديدة حتى النهاية، وأضف هوية شركة من المزيد، وقارن كل شاشة بالتصميم.",
+          "آلياً: CompanySignupForm.steps.spec وCompanySignupForm.terms.spec وcompanyAuthSchemas.spec.",
+        ],
+      },
+      updatedIn: "feat/company-signup-figma",
+    },
+    {
       id: "verification-sheet-resets-on-close",
       title: {
         en: "Verification request: closing the sheet without sending clears what was typed",

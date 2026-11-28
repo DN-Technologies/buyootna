@@ -82,6 +82,18 @@ export function createCompanySignupSchema(includeAccountFields: boolean) {
         path: ['specialty'],
       });
     }
+    // Figma (company sign-up and adding a company): «المقر الرئيسي» is
+    // required; «مناطق تقديم الخدمة» too on sign-up
+    if (data.type === 'company' && !data.hqLocation?.trim()) {
+      ctx.addIssue({ code: 'custom', message: 'المقر الرئيسي مطلوب', path: ['hqLocation'] });
+    }
+    if (data.type === 'company' && includeAccountFields && !data.serviceAreas?.trim()) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'مناطق تقديم الخدمة مطلوبة',
+        path: ['serviceAreas'],
+      });
+    }
   });
 
   return includeAccountFields

@@ -66,11 +66,12 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   onResendOtp,
 }) => {
   const [step, setStep] = useState(1);
-  // A company: name and «التخصص», then its details (owner: the name alone
-  // looked bare). An office: name, details, then its licence
-  // An office too, as a company (owner): its licence comes with «طلب
-  // التوثيق» from المزيد, not at sign-up
-  const lastStep = 2;
+  // Figma: a new sign-up is the name and the account (1/2), then the
+  // company's details with «التخصص» first (2/2). Adding a company to a
+  // logged-in account is one page (Figma 8782:32221). An office keeps its
+  // two steps; its licence comes with «طلب التوثيق» from المزيد
+  const singlePage = !includeAccountFields && type === 'company';
+  const lastStep = singlePage ? 1 : 2;
   const [hqAddressLabel, setHqAddressLabel] = useState<string>('');
   const [showMapPicker, setShowMapPicker] = useState(false);
 
@@ -99,10 +100,7 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   const handleNextStep = async () => {
     let isStepValid = false;
     if (step === 1) {
-      isStepValid = await trigger([
-        ...getStep1Fields(includeAccountFields),
-        ...(type === 'company' ? (['specialty'] as const) : []),
-      ]);
+      isStepValid = await trigger(getStep1Fields(includeAccountFields));
     } else if (step === 2) {
       isStepValid = await trigger(STEP_2_FIELDS);
     }
@@ -160,15 +158,16 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           control={control}
           type={type}
           includeAccountFields={includeAccountFields}
-          onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
         />
       )}
-      {step === 2 && (
+      {(step === 2 || (singlePage && step === 1)) && (
         <SignupStep2
           control={control}
           type={type}
           logoFile={logoFile}
           pickLogo={pickLogo}
+          addingIdentity={!includeAccountFields}
+          onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
           onOpenServiceAreasSheet={() =>
             serviceAreasSheetRef.current?.present()
           }
@@ -189,44 +188,47 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           }}
         />
       ) : (
-      /* Footer Actions */
+      /* Footer (Figma): the progress, then the main button with «السابق»
+         at its left */
       <View className="mt-auto pt-6">
         {step === lastStep && <TermsAgreement />}
-        <CompanySignupProgress step={step} totalSteps={lastStep} />
+        {!singlePage && <CompanySignupProgress step={step} totalSteps={lastStep} />}
 
-        <View className="w-full flex-row items-center justify-between">
-          {step > 1 && (
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={handlePrevStep}
-              className="h-[48px] items-center justify-center px-6 py-4"
-            >
-              <Text className="font-cairo-semibold text-[14px] leading-[24px] text-charcoal">
-                السابق
-              </Text>
-            </TouchableOpacity>
-          )}
-
+        <View className="w-full flex-row items-center" style={{ gap: 8 }}>
           <TouchableOpacity
+            testID="company-signup-submit"
             activeOpacity={0.8}
             onPress={
               step < lastStep ? handleNextStep : handleSubmit(handleFinalSubmit)
             }
             disabled={step === lastStep && isLoading}
-            className={`h-[48px] flex-1 items-center justify-center rounded-3xl ${step === lastStep && isLoading ? 'bg-primary/70' : 'bg-primary'}`}
+            className={`h-[48px] flex-1 items-center justify-center rounded-3xl border border-[#15304D] ${step === lastStep && isLoading ? 'bg-primary/70' : 'bg-primary'}`}
           >
             {step === lastStep && isLoading ? (
               <ActivityIndicator color="white" size="small" />
             ) : (
-              <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
+              <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
                 {step < lastStep
                   ? 'التالي'
-                  : includeAccountFields
+                  : includeAccountFields || type === 'company'
                     ? 'إنشاء حساب'
                     : 'إضافة الهوية'}
               </Text>
             )}
           </TouchableOpacity>
+
+          {step > 1 && (
+            <TouchableOpacity
+              testID="company-signup-back"
+              activeOpacity={0.8}
+              onPress={handlePrevStep}
+              className="h-[46px] w-[91px] items-center justify-center rounded-3xl"
+            >
+              <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]">
+                السابق
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
       )}

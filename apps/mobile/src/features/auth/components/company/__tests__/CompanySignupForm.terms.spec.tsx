@@ -41,8 +41,9 @@ async function reachLastStep(includeAccountFields: boolean) {
       includeAccountFields={includeAccountFields}
     />,
   );
-  // A company: two steps (name and «التخصص», then its details)
-  await act(async () => fireEvent.press(screen.getByText('التالي')));
+  // Sign-up: two steps (the name and account, then the details); adding a
+  // company to a logged-in account is one page (Figma)
+  if (includeAccountFields) await act(async () => fireEvent.press(screen.getByText('التالي')));
   return { screen, onSubmit };
 }
 
@@ -56,7 +57,7 @@ describe('CompanySignupForm terms', () => {
   afterEach(() => jest.restoreAllMocks());
 
   it.each([
-    ['«إضافة حساب» (a logged-in account)', false, 'إضافة الهوية'],
+    ['«إضافة حساب» (a logged-in account)', false, 'إنشاء حساب'],
     ['sign-up', true, 'إنشاء حساب'],
   ])('%s: unticked, nothing is sent and it says why', async (_, include, label) => {
     const { screen, onSubmit } = await reachLastStep(include);
@@ -74,7 +75,7 @@ describe('CompanySignupForm terms', () => {
     await act(async () =>
       fireEvent.press(screen.getByTestId('terms-agreement-checkbox')),
     );
-    await act(async () => fireEvent.press(screen.getByText('إضافة الهوية')));
+    await act(async () => fireEvent.press(screen.getByText('إنشاء حساب')));
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
@@ -86,7 +87,7 @@ describe('CompanySignupForm terms', () => {
     expect(
       screen.getByTestId('terms-agreement-checkbox').props.accessibilityState,
     ).toEqual({ checked: false });
-    await act(async () => fireEvent.press(screen.getByText('إضافة الهوية')));
+    await act(async () => fireEvent.press(screen.getByText('إنشاء حساب')));
     expect(onSubmit).not.toHaveBeenCalled();
   });
 });
