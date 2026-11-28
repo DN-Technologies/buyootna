@@ -9,6 +9,27 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "logout-reopens-right-after-cancel",
+      title: {
+        en: "«تسجيل الخروج» opens the confirmation on the first tap, even right after «تراجع»",
+        ar: "«تسجيل الخروج» يفتح التأكيد من أول ضغطة حتى بعد «تراجع» مباشرة",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (Medium): after «تراجع» on the logout confirmation, tapping «تسجيل الخروج» again straight away did nothing; a second tap was needed. The sheet was still sliding away, and opening a closing sheet is ignored. LogoutBottomSheet (المزيد for individuals, companies and offices) now keeps a tap made while it is closing and opens as soon as it has closed — also when closed by a drag or a tap outside.",
+        ar: "QA (متوسط): بعد «تراجع» في تأكيد تسجيل الخروج، الضغط على «تسجيل الخروج» مباشرة لم يفعل شيئاً وتحتاج ضغطة ثانية، لأن النافذة كانت ما زالت تُغلق. صارت تحفظ الضغطة أثناء الإغلاق وتُفتح فور انتهائه، في «المزيد» للأفراد والشركات والمكاتب.",
+      },
+      acceptanceCriteria: {
+        en: ["Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.", "«تسجيل الخروج» in the confirmation still logs out."],
+        ar: ["اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.", "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج."],
+      },
+      testScenarios: {
+        en: ["As an individual, a company and an office: المزيد → the steps above, quickly.", "Automated: LogoutBottomSheet.spec (fails without the fix)."],
+        ar: ["كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.", "آلياً: LogoutBottomSheet.spec."],
+      },
+      updatedIn: "fix/logout-sheet-reopen",
+    },
+    {
       id: "ota-back-to-1-7-0",
       title: {
         en: "Updates go to app 1.7.0 again while the 1.8.0 iOS build waits for Apple",
