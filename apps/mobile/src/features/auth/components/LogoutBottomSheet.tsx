@@ -3,8 +3,9 @@ import {
   BottomSheetBackdrop,
   BottomSheetModal,
 } from '@gorhom/bottom-sheet';
-import { forwardRef, useCallback, useMemo } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
 interface LogoutBottomSheetProps {
@@ -15,6 +16,41 @@ interface LogoutBottomSheetProps {
 const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
   ({ onLogout, onCancel }, ref) => {
     const snapPoints = useMemo(() => ['42%'], []);
+    const sheetRef = useRef<BottomSheetModal>(null);
+    // QA: «تسجيل الخروج» tapped right after «تراجع» did nothing — the sheet
+    // was still sliding away, and opening a closing sheet is ignored. A tap
+    // in that moment is kept and the sheet opens once it has closed.
+    const closing = useRef(false);
+    const reopen = useRef(false);
+    useImperativeHandle(
+      ref,
+      () =>
+        ({
+          close: () => sheetRef.current?.close(),
+          forceClose: () => sheetRef.current?.forceClose(),
+          snapToIndex: (i: number) => sheetRef.current?.snapToIndex(i),
+          snapToPosition: (p: number | string) => sheetRef.current?.snapToPosition(p),
+          expand: () => sheetRef.current?.expand(),
+          collapse: () => sheetRef.current?.collapse(),
+          present: () => {
+            if (closing.current) reopen.current = true;
+            else sheetRef.current?.present();
+          },
+          dismiss: () => {
+            reopen.current = false;
+            closing.current = true;
+            sheetRef.current?.dismiss();
+          },
+        }) as BottomSheetModal,
+      [],
+    );
+    const onDismiss = useCallback(() => {
+      closing.current = false;
+      if (reopen.current) {
+        reopen.current = false;
+        sheetRef.current?.present();
+      }
+    }, []);
 
     const renderBackdrop = useCallback(
       (props: any) => (
@@ -30,7 +66,12 @@ const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
 
     return (
       <BottomSheetModal
-        ref={ref}
+        ref={sheetRef}
+        // Closing by a drag or the backdrop counts too
+        onAnimate={(_from, to) => {
+          if (to === -1) closing.current = true;
+        }}
+        onDismiss={onDismiss}
         index={0}
         snapPoints={snapPoints}
         backdropComponent={renderBackdrop}
