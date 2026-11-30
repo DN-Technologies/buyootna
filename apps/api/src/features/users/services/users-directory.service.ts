@@ -123,19 +123,41 @@ export class UsersDirectoryService {
     let totalCount: number;
 
     if (sort === 'NEWEST') {
-      const [identities, count] = await Promise.all([
-        this.prisma.identity.findMany({
-          where: whereClause,
-          skip,
-          take: limit,
-          orderBy: { createdAt: 'desc' },
-          include: { companyData: true, user: true },
+      // The default («الكل», owner): verified companies first, then the
+      // highest rated (the cards' rating, from the reviews), then the
+      // newest. Worked out over every match before paging
+      const candidates = await this.prisma.identity.findMany({
+        where: whereClause,
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, companyData: { select: { isVerified: true } } },
+      });
+      const stats = await this.identityStats.getStats(
+        candidates.map((c) => c.id),
+      );
+      const pageIds = orderOfficesForDirectory(
+        candidates.map((c) => ({
+          id: c.id,
+          isVerified: !!c.companyData?.isVerified,
+          rating: stats.get(c.id)?.rating ?? 0,
+          reviewsCount: stats.get(c.id)?.reviewsCount ?? 0,
+        })),
+      )
+        .slice(skip, skip + limit)
+        .map((c) => c.id);
+      const found = pageIds.length
+        ? await this.prisma.identity.findMany({
+            where: { id: { in: pageIds } },
+            include: { companyData: true, user: true },
+          })
+        : [];
+      const byId = new Map(found.map((i) => [i.id, i]));
+      formattedCompanies = await this.providerCards.formatCompanyCards(
+        pageIds.flatMap((id) => {
+          const identity = byId.get(id);
+          return identity ? [identity] : [];
         }),
-        this.prisma.identity.count({ where: whereClause }),
-      ]);
-      formattedCompanies =
-        await this.providerCards.formatCompanyCards(identities);
-      totalCount = count;
+      );
+      totalCount = candidates.length;
     } else {
       // Rating and projects are aggregates computed per card (reviews,
       // properties), not columns, so the DB can't order by them: score
@@ -199,16 +221,40 @@ export class UsersDirectoryService {
       },
     };
 
-    const [identities, totalCount] = await Promise.all([
-      this.prisma.identity.findMany({
-        where: whereClause,
-        skip,
-        take: limit,
-        orderBy: { createdAt: 'desc' },
-        include: { officeData: true, user: true },
-      }),
-      this.prisma.identity.count({ where: whereClause }),
-    ]);
+    // Owner: verified offices first, then the highest rated (the same
+    // rating the cards show), then the newest. The rating comes from the
+    // reviews, so the order is worked out before paging, over all offices
+    // that match
+    const candidates = await this.prisma.identity.findMany({
+      where: whereClause,
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, officeData: { select: { isVerified: true } } },
+    });
+    const stats = await this.identityStats.getStats(
+      candidates.map((c) => c.id),
+    );
+    const pageIds = orderOfficesForDirectory(
+      candidates.map((c) => ({
+        id: c.id,
+        isVerified: !!c.officeData?.isVerified,
+        rating: stats.get(c.id)?.rating ?? 0,
+        reviewsCount: stats.get(c.id)?.reviewsCount ?? 0,
+      })),
+    )
+      .slice(skip, skip + limit)
+      .map((c) => c.id);
+    const totalCount = candidates.length;
+    const found = pageIds.length
+      ? await this.prisma.identity.findMany({
+          where: { id: { in: pageIds } },
+          include: { officeData: true, user: true },
+        })
+      : [];
+    const byId = new Map(found.map((i) => [i.id, i]));
+    const identities = pageIds.flatMap((id) => {
+      const identity = byId.get(id);
+      return identity ? [identity] : [];
+    });
 
     const formattedOffices =
       await this.providerCards.formatOfficeCards(identities);
@@ -440,4 +486,20 @@ export function sortCompanyCards(
   };
   const fn = compare[sort];
   return fn ? [...cards].sort(fn) : cards;
+}
+
+/**
+ * «مكاتب عقارية» and «شركات» by default (owner): verified first, then the
+ * highest rated, then the most reviewed. Stable, so ties keep the
+ * newest-first order they arrive in.
+ */
+export function orderOfficesForDirectory<
+  T extends { isVerified: boolean; rating: number; reviewsCount: number },
+>(offices: T[]): T[] {
+  return [...offices].sort(
+    (a, b) =>
+      Number(b.isVerified) - Number(a.isVerified) ||
+      b.rating - a.rating ||
+      b.reviewsCount - a.reviewsCount,
+  );
 }

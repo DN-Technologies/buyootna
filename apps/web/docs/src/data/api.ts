@@ -9,6 +9,27 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "offices-verified-then-rating",
+      title: {
+        en: "«مكاتب عقارية» and «شركات»: verified first, then the highest rated",
+        ar: "«مكاتب عقارية» و«شركات»: الموثق أولاً، ثم الأعلى تقييماً",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: on the home «مكاتب عقارية» tab an unverified office sat between verified ones — the list was newest first. GET /offices now orders verified offices first, then by rating (the same rating the cards show, from the reviews), then by number of reviews, newest first on ties. The order is worked out over all matching offices before paging, so page 2 continues it. Search and the area filter are unchanged. «شركات» (GET /users/companies) does the same by default («الكل» = sort NEWEST): verified first, then the highest rated, then the newest; the explicit sorts (الأعلى تقييماً, الأقل تقييماً, الأكثر مشاريع) are unchanged.",
+        ar: "المالك: في تبويب «مكاتب عقارية» ظهر مكتب غير موثق بين مكاتب موثقة لأن الترتيب كان حسب الأحدث. صار الترتيب: الموثقة أولاً، ثم الأعلى تقييماً (نفس التقييم الظاهر)، ثم الأكثر تقييمات، ثم الأحدث. ويُحسب قبل تقسيم الصفحات فتكمله الصفحة الثانية. البحث وفلتر المنطقة دون تغيير. و«شركات» بنفس الترتيب افتراضياً («الكل»): الموثقة أولاً ثم الأعلى تقييماً ثم الأحدث، وخيارات الترتيب الأخرى دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: ["Every verified office comes before any unverified one.", "Within each group, a higher rating comes first.", "Scrolling to the next page continues the same order."],
+        ar: ["كل مكتب موثق يظهر قبل أي مكتب غير موثق.", "داخل كل مجموعة، الأعلى تقييماً أولاً.", "التمرير للصفحة التالية يكمل نفس الترتيب."],
+      },
+      testScenarios: {
+        en: ["Open الرئيسية → مكاتب عقارية; scroll the list.", "Automated: users-directory.offices.spec, users-directory.service.spec (companies)."],
+        ar: ["افتح الرئيسية ← مكاتب عقارية ومرّر القائمة.", "آلياً: users-directory.offices.spec."],
+      },
+      updatedIn: "fix/offices-verified-first",
+    },
+    {
       id: "api-stories-bahrain-bucket",
       title: {
         en: "Stories stored in the UAE (me-central-1) when configured; old ones keep loading from Stockholm",

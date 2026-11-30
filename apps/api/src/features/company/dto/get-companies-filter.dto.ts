@@ -29,7 +29,8 @@ export class GetCompaniesFilterDto {
   @IsString()
   location?: string;
 
-  // الترتيب حسب; NEWEST (the default) keeps the plain createdAt order
+  // الترتيب حسب; NEWEST («الكل», the default): verified first, then the
+  // highest rated, then the newest (owner)
   @IsOptional()
   @IsIn(COMPANY_SORTS)
   sort?: CompanySort;
