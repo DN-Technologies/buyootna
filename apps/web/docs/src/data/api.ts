@@ -9,6 +9,27 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-map-pins-real-rating",
+      title: {
+        en: "Map pins: a company's real rating and name, and «مميز» on listings",
+        ar: "دبابيس الخريطة: التقييم الحقيقي للشركة واسمها، و«مميز» للإعلانات",
+      },
+      priority: "P2",
+      story: {
+        en: "GET /map/discover?type=company returned a fixed «4.5 ★» on every company pin. It now returns each company's real rating (one decimal, «3.5») and reviewsCount from the same stats as its profile (IdentityStatsService), and none before its first review, plus the company's name for pins without a logo. Listing pins carry isFeatured: true when featured. The app draws the star itself and strips a «★» from older responses.",
+        ar: "كان GET /map/discover?type=company يعيد «4.5 ★» ثابتة لكل شركة. صار يعيد تقييمها الحقيقي (برقم عشري واحد «3.5») و reviewsCount من نفس إحصاءات ملفها، ولا تقييم قبل أول مراجعة، واسم الشركة للدبابيس بلا شعار. ودبابيس الإعلانات تحمل isFeatured: true للمميز. التطبيق يرسم النجمة بنفسه ويحذف «★» من الردود القديمة.",
+      },
+      acceptanceCriteria: {
+        en: ["A company with reviews: its pin's rating equals its profile's.", "A company with none: no rating field.", "A featured listing's pin has isFeatured: true; others have none."],
+        ar: ["شركة لها مراجعات: تقييم دبوسها يساوي تقييم ملفها.", "شركة بلا مراجعات: لا حقل تقييم.", "دبوس الإعلان المميز فيه isFeatured: true، وغيره بلا الحقل."],
+      },
+      testScenarios: {
+        en: ["curl /map/discover with type=company over Kuwait and compare a company's rating with its profile.", "Automated: map.service.spec."],
+        ar: ["استدعِ /map/discover بـ type=company فوق الكويت وقارن تقييم شركة بملفها.", "آلياً: map.service.spec."],
+      },
+      updatedIn: "feat/map-figma",
+    },
+    {
       id: "offices-verified-then-rating",
       title: {
         en: "«مكاتب عقارية» and «شركات»: verified first, then the highest rated",

@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { IdentityStatsService } from '../../core/trust-signals/identity-stats.service';
 import { GetMapBoundsDto } from './dto/get-map-bounds.dto';
 import { MapService } from './map.service';
 
@@ -15,6 +16,7 @@ describe('MapService location filter', () => {
     area: { findMany: jest.Mock };
   };
   let service: MapService;
+  let stats: { getStats: jest.Mock };
 
   const propertyWhere = () =>
     (
@@ -44,7 +46,17 @@ describe('MapService location filter', () => {
           .mockResolvedValue([{ name: 'القرين' }, { name: 'العدان' }]),
       },
     };
-    service = new MapService(prisma as unknown as PrismaService);
+    stats = {
+      getStats: jest
+        .fn()
+        .mockResolvedValue(
+          new Map([['c1', { rating: 3.456, reviewsCount: 4 }]]),
+        ),
+    };
+    service = new MapService(
+      prisma as unknown as PrismaService,
+      stats as unknown as IdentityStatsService,
+    );
   });
 
   it('reads several ids from a comma-separated or repeated query param', () => {
@@ -128,12 +140,72 @@ describe('MapService location filter', () => {
   });
 
   it('refuses a category that does not exist, and adds none of these by default', async () => {
-    const bad = plainToInstance(GetMapBoundsDto, { ...bounds, category: 'NOPE' });
+    const bad = plainToInstance(GetMapBoundsDto, {
+      ...bounds,
+      category: 'NOPE',
+    });
     expect(validateSync(bad)).not.toEqual([]);
 
     await service.discover({ ...bounds, type: 'sell' });
     for (const key of ['category', 'price', 'requestYear', 'requiredYear']) {
       expect(propertyWhere()).not.toHaveProperty(key);
     }
+  });
+
+  it('puts the real rating and name on company pins, none before a review', async () => {
+    prisma.companyIdentityData.findMany.mockResolvedValue([
+      {
+        identityId: 'c1',
+        name: 'مسار',
+        latitude: 29.3,
+        longitude: 47.9,
+        logoUrl: null,
+      },
+      {
+        identityId: 'c2',
+        name: 'اركان',
+        latitude: 29.3,
+        longitude: 47.9,
+        logoUrl: 'l.png',
+      },
+    ]);
+    const res = await service.discover(
+      plainToInstance(GetMapBoundsDto, { ...bounds, type: 'company' }),
+    );
+    expect(stats.getStats).toHaveBeenCalledWith(['c1', 'c2']);
+    expect(res.features[0].properties).toMatchObject({
+      id: 'c1',
+      name: 'مسار',
+      rating: '3.5',
+      reviewsCount: 4,
+    });
+    expect(res.features[1].properties.rating).toBeUndefined();
+    expect(res.features[1].properties.logoId).toBe('l.png');
+  });
+
+  it('marks featured listings', async () => {
+    prisma.property.findMany.mockResolvedValue([
+      {
+        id: 'p1',
+        type: 'SALE',
+        price: 150000,
+        isFeatured: true,
+        latitude: 29.3,
+        longitude: 47.9,
+      },
+      {
+        id: 'p2',
+        type: 'SALE',
+        price: 90000,
+        isFeatured: false,
+        latitude: 29.3,
+        longitude: 47.9,
+      },
+    ]);
+    const res = await service.discover(
+      plainToInstance(GetMapBoundsDto, { ...bounds }),
+    );
+    expect(res.features[0].properties.isFeatured).toBe(true);
+    expect(res.features[1].properties.isFeatured).toBeUndefined();
   });
 });

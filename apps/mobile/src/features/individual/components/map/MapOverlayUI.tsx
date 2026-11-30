@@ -1,178 +1,236 @@
-import { Feather } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { useMemo, useRef } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FilterHorizontalIcon } from '@/assets/icons/home/header';
-import SelectionDrawer, {
-  type SelectionItem,
-} from '@/shared/components/filters/SelectionDrawer';
+import MapDropdownMenu from '@/features/individual/components/map/MapDropdownMenu';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
-const CATEGORIES = ['بيع', 'ايجار', 'بدل', 'شركات'];
+export const MAP_CATEGORIES = ['بيع', 'ايجار', 'بدل', 'شركات'] as const;
 
-// "حولي" for one choice, "حولي +2" for three
-function selectionLabel(items: SelectionItem[], placeholder: string) {
-  if (!items.length) return placeholder;
-  return items.length === 1
-    ? items[0].label
-    : `${items[0].label} +${items.length - 1}`;
-}
+const FILTER_ICON = require('@/assets/icons/map/filter.svg');
+const LIST_ICON = require('@/assets/icons/map/list-view.svg');
+const CHEVRON = require('@/assets/icons/map/chevron-down.svg');
 
 interface MapOverlayUIProps {
   activeCategory: string;
   onCategoryChange: (category: string) => void;
-  searchQuery: string;
-  onSearchQueryChange: (value: string) => void;
-  selectedGovernorates: SelectionItem[];
-  selectedAreas: SelectionItem[];
-  onGovernoratesChange: (items: SelectionItem[]) => void;
-  onAreasChange: (items: SelectionItem[]) => void;
-  onOpenFilters: () => void;
+  // One governorate and one area ('' for «الكل»), as in the design
+  governorateId: string;
+  areaId: string;
+  onGovernorateChange: (id: string) => void;
+  onAreaChange: (id: string) => void;
+  // Opens the filter sheet; without it (شركات) the button opens المحافظة
+  onOpenFilters?: () => void;
+  // The red count on the filter button (211:51307)
+  activeFilters: number;
 }
 
+type OpenMenu = 'gov' | 'area' | null;
+
+/**
+ * Figma «Map filtter» (5210:104348): the filter button, the tabs in a pill
+ * and the list switch; under it, over the map, the المحافظة / المنطقة chips
+ * with their menus (221:16943, 221:17068).
+ */
 export default function MapOverlayUI({
   activeCategory,
   onCategoryChange,
-  searchQuery,
-  onSearchQueryChange,
-  selectedGovernorates,
-  selectedAreas,
-  onGovernoratesChange,
-  onAreasChange,
+  governorateId,
+  areaId,
+  onGovernorateChange,
+  onAreaChange,
   onOpenFilters,
+  activeFilters,
 }: MapOverlayUIProps) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const govDrawerRef = useRef<any>(null);
-  const areaDrawerRef = useRef<any>(null);
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
 
-  // Areas of every chosen governorate (all areas when none is chosen)
-  const areasToDisplay = useMemo(() => {
-    if (!selectedGovernorates.length) {
-      return Object.values(AREAS).flat();
-    }
-    return selectedGovernorates.flatMap((gov) => AREAS[gov.id] || []);
-  }, [selectedGovernorates]);
+  const governorates = useMemo(
+    () => GOVERNORATES.map((g) => ({ id: g.id, label: g.label })),
+    [],
+  );
+  const areas = useMemo(
+    () => (governorateId ? (AREAS[governorateId] ?? []) : []).map((a) => ({ id: a.id, label: a.label })),
+    [governorateId],
+  );
+  const govLabel = governorates.find((g) => g.id === governorateId)?.label;
+  const areaLabel = areas.find((a) => a.id === areaId)?.label;
+  // المنطقة waits for a governorate (muted until then)
+  const areaEnabled = !!governorateId;
+
+  // The list switch: back to where the map was opened (the home list)
+  const toList = () =>
+    router.canGoBack() ? router.back() : router.replace('/(individual)/home');
 
   return (
-    <View className="pointer-events-box-none absolute left-0 right-0 top-0 z-10">
-      <View
-        className="pointer-events-auto border-b border-gray-100 bg-white pb-3.5 shadow-sm shadow-gray-100/50"
-        style={{ paddingTop: Math.max(insets.top, 12) }}
-      >
-        <View className="flex-row items-center gap-2 px-5 py-1.5">
-          {/* Back: the map has no tab bar, and a "layers" icon here wasn't
-              read as the way out (QA: a dead end). Back to where it was
-              opened; home if it was opened by a link */}
+    <View pointerEvents="box-none" className="absolute inset-x-0 top-0 z-10">
+      {/* Tapping outside an open menu closes it */}
+      {openMenu ? (
+        <Pressable
+          testID="map-menu-backdrop"
+          onPress={() => setOpenMenu(null)}
+          className="absolute inset-0"
+          style={{ height: 2000 }}
+        />
+      ) : null}
+
+      <View className="bg-white pb-3" style={{ paddingTop: insets.top + 8 }}>
+        <View className="h-10 flex-row items-center gap-2 px-4">
+          {/* Right: the list switch (Figma «saved») */}
           <TouchableOpacity
-            activeOpacity={0.7}
-            testID="map-back"
+            testID="map-list-view"
             accessibilityRole="button"
-            accessibilityLabel="رجوع"
-            onPress={() =>
-              router.canGoBack()
-                ? router.back()
-                : router.replace('/(individual)/home')
-            }
-            className="h-[45px] w-[45px] items-center justify-center rounded-full border border-gray-100 bg-[#F8FAFC]"
+            accessibilityLabel="عرض القائمة"
+            activeOpacity={0.7}
+            onPress={toList}
+            className="h-[42px] w-8 items-center justify-center"
           >
-            <Feather name="chevron-right" size={22} color="#111111" />
+            <Image source={LIST_ICON} style={{ width: 22, height: 22 }} />
           </TouchableOpacity>
 
-          {/* Tab Pill Container */}
-          <View className="h-[45px] flex-1 flex-row items-center justify-between rounded-full border border-gray-100 bg-[#F8FAFC] px-1">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
+          {/* The tabs, بيع on the right */}
+          <View className="h-10 flex-1 flex-row items-center gap-2 rounded-full border border-[#ECECEC] bg-[#F9FAFE] px-[18px]">
+            {MAP_CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
               return (
                 <TouchableOpacity
                   key={cat}
-                  onPress={() => onCategoryChange(cat)}
-                  className="h-full flex-1 items-center justify-center rounded-full"
+                  testID={`map-tab-${cat}`}
                   activeOpacity={0.7}
+                  onPress={() => onCategoryChange(cat)}
+                  className="h-10 flex-1 items-center justify-between pt-[11px]"
                 >
-                  <View className="items-center justify-center">
-                    <Text
-                      className={`${
-                        isActive
-                          ? 'font-cairo-bold text-[#15304D]'
-                          : 'font-cairo text-[#6B6A6A]'
-                      } text-sm leading-[22px]`}
-                    >
-                      {cat}
-                    </Text>
-                    {isActive && (
-                      <View className="absolute bottom-[-10px] h-[2px] w-12 rounded-full bg-[#15304D]" />
-                    )}
-                  </View>
+                  <Text
+                    className={`text-[14px] leading-[17px] ${
+                      active ? 'font-cairo-bold text-[#15304D]' : 'font-cairo text-[#6B6A6A]'
+                    }`}
+                  >
+                    {cat}
+                  </Text>
+                  <View
+                    className="h-[2px] w-full rounded-t-[6px]"
+                    style={{ backgroundColor: active ? '#15304D' : 'transparent' }}
+                  />
                 </TouchableOpacity>
               );
             })}
           </View>
 
-          {/* Filter Button */}
+          {/* Left: filters, with how many are on */}
           <TouchableOpacity
+            testID="map-filters"
+            accessibilityRole="button"
+            accessibilityLabel="الفلاتر"
             activeOpacity={0.7}
-            onPress={onOpenFilters}
-            className="h-[45px] w-[45px] items-center justify-center rounded-full border border-gray-100 bg-[#F8FAFC]"
+            onPress={onOpenFilters ?? (() => setOpenMenu('gov'))}
+            className="size-8 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
           >
-            <FilterHorizontalIcon size={18} color="#111111" />
-          </TouchableOpacity>
-        </View>
-
-        <View className="mt-3 flex-row items-center justify-between gap-3 px-5">
-          {/* Governorate Dropdown (Left) */}
-          <TouchableOpacity
-            className="flex-1 flex-row items-center justify-between rounded-xl border border-gray-200 bg-white px-3 py-2.5"
-            onPress={() => govDrawerRef.current?.present()}
-          >
-            <Text
-              className={`font-cairo-medium text-[13px] ${
-                selectedGovernorates.length ? 'text-[#111111]' : 'text-[#64748B]'
-              }`}
-              numberOfLines={1}
-            >
-              {selectionLabel(selectedGovernorates, 'المحافظة')}
-            </Text>
-            <Feather name="chevron-down" size={16} color="#64748B" />
-          </TouchableOpacity>
-
-          {/* Area Dropdown (Right) */}
-          <TouchableOpacity
-            className="flex-1 flex-row items-center justify-between rounded-xl border border-gray-200 bg-white px-3 py-2.5"
-            onPress={() => areaDrawerRef.current?.present()}
-          >
-            <Text
-              className={`font-cairo-medium text-[13px] ${
-                selectedAreas.length ? 'text-[#111111]' : 'text-[#64748B]'
-              }`}
-              numberOfLines={1}
-            >
-              {selectionLabel(selectedAreas, 'المنطقة')}
-            </Text>
-            <Feather name="chevron-down" size={16} color="#64748B" />
+            <Image source={FILTER_ICON} style={{ width: 17.6, height: 17.6 }} />
+            {activeFilters > 0 ? (
+              <View
+                testID="map-filters-count"
+                className="absolute -left-[1.6px] top-0 size-[12.8px] items-center justify-center rounded-full bg-[#D12121]"
+              >
+                <Text className="font-cairo-bold text-[8px] leading-[10px] text-white">{activeFilters}</Text>
+              </View>
+            ) : null}
           </TouchableOpacity>
         </View>
       </View>
 
-      <SelectionDrawer
-        ref={govDrawerRef}
-        title="اختر المحافظة"
-        data={GOVERNORATES}
-        multiSelect
-        selectedItems={selectedGovernorates}
-        onSelectMultiple={onGovernoratesChange}
-      />
-
-      <SelectionDrawer
-        ref={areaDrawerRef}
-        title="اختر المنطقة"
-        data={areasToDisplay}
-        multiSelect
-        selectedItems={selectedAreas}
-        onSelectMultiple={onAreasChange}
-      />
+      {/* Over the map: المحافظة on the right, المنطقة on the left */}
+      <View pointerEvents="box-none" className="mt-3 flex-row justify-center gap-2 px-4">
+        <View className="w-[160px]">
+          <Chip
+            testID="map-chip-governorate"
+            label={govLabel ?? 'المحافظة'}
+            filled
+            onPress={() => setOpenMenu((m) => (m === 'gov' ? null : 'gov'))}
+          />
+          {openMenu === 'gov' ? (
+            <View className="absolute right-0 top-[42px]">
+              <MapDropdownMenu
+                testID="map-menu-governorate"
+                options={governorates}
+                selectedId={governorateId}
+                onSelect={(id) => {
+                  setOpenMenu(null);
+                  onGovernorateChange(id);
+                }}
+              />
+            </View>
+          ) : null}
+        </View>
+        <View className="w-[160px]">
+          <Chip
+            testID="map-chip-area"
+            label={areaLabel ?? 'المنطقة'}
+            filled={areaEnabled}
+            onPress={() => areaEnabled && setOpenMenu((m) => (m === 'area' ? null : 'area'))}
+          />
+          {openMenu === 'area' ? (
+            <View className="absolute right-0 top-[42px]">
+              <MapDropdownMenu
+                testID="map-menu-area"
+                options={areas}
+                selectedId={areaId}
+                onSelect={(id) => {
+                  setOpenMenu(null);
+                  onAreaChange(id);
+                }}
+              />
+            </View>
+          ) : null}
+        </View>
+      </View>
     </View>
+  );
+}
+
+/** A chip: its value in the middle, the chevron on the left. */
+function Chip({
+  label,
+  filled,
+  onPress,
+  testID,
+}: {
+  label: string;
+  // Dark text and chevron; muted while it can't be used
+  filled: boolean;
+  onPress: () => void;
+  testID?: string;
+}) {
+  return (
+    <TouchableOpacity
+      testID={testID}
+      activeOpacity={0.8}
+      onPress={onPress}
+      className="h-9 w-[160px] flex-row items-center justify-between rounded-[16px] border border-[#E2E8F0] bg-white px-3"
+      style={{
+        shadowColor: '#3D3D3D',
+        shadowOpacity: 0.25,
+        shadowRadius: 0.6,
+        shadowOffset: { width: 0, height: 0 },
+      }}
+    >
+      {/* Same width as the chevron, so the label sits in the middle */}
+      <View style={{ width: 15 }} />
+      <Text
+        numberOfLines={1}
+        className="flex-1 text-center font-cairo-medium text-[13px]"
+        // Cairo's line box sits high: lowered to the chip's middle
+        style={{ color: filled ? '#111111' : '#A0A0A0', lineHeight: 18, includeFontPadding: false, marginTop: 6 }}
+      >
+        {label}
+      </Text>
+      <Image
+        source={CHEVRON}
+        style={{ width: 15, height: 15 }}
+        tintColor={filled ? '#111111' : undefined}
+      />
+    </TouchableOpacity>
   );
 }

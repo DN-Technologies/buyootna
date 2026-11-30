@@ -1,50 +1,76 @@
+import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
+
+const ICONS: Record<string, number> = {
+  بيع: require('@/assets/icons/map/empty-sale.svg'),
+  ايجار: require('@/assets/icons/map/empty-rent.svg'),
+  بدل: require('@/assets/icons/map/empty-exchange.svg'),
+  شركات: require('@/assets/icons/map/empty-company.svg'),
+};
+
+/** The line on each tab's empty card (Figma 211:50254, 50270, 50285, 50262). */
+export function emptyMessage(category: string, specialty?: string): string {
+  switch (category) {
+    case 'ايجار':
+      return 'لا توجد بيوت للايجار في هذه المنطقة حالياً.';
+    case 'بدل':
+      return 'لا توجد عقارات للبدل في هذه المنطقة حالياً.';
+    case 'شركات':
+      return `لا توجد شركات${specialty ? ` ${specialty}` : ''} في هذه المنطقة حالياً.`;
+    default:
+      return 'لا توجد عقارات للبيع في هذه المنطقة حالياً.';
+  }
+}
 
 interface EmptySearchSheetProps {
   activeCategory: string;
+  // شركات: the specialty searched for («تصميم هندسي»)
+  specialty?: string;
   onModifyFilters: () => void;
   onShowAll: () => void;
 }
 
+/**
+ * Nothing here (Figma 211:49972): the tab's icon and line, then
+ * «تعديل الفلاتر» and «عرض كل العقارات».
+ */
 export function EmptySearchSheet({
   activeCategory,
+  specialty,
   onModifyFilters,
   onShowAll,
 }: EmptySearchSheetProps) {
-  // Dynamically generate the localized empty message based on the active tab
-  const getEmptyMessage = () => {
-    switch (activeCategory) {
-      case 'ايجار':
-        return 'لا توجد عقارات للايجار في هذه المنطقة حالياً';
-      case 'بدل':
-        return 'لا توجد عقارات للبدل في هذه المنطقة حالياً';
-      case 'شركات':
-        return 'لا توجد شركات هندسية في هذه المنطقة حالياً';
-      case 'بيع':
-      default:
-        return 'لا توجد عقارات للبيع في هذه المنطقة حالياً';
-    }
-  };
-
   return (
-    <View className="mx-5 items-start rounded-2xl border border-gray-100 bg-white p-5 shadow-lg shadow-gray-400/30">
-      {/* Title */}
-      <Text className="mb-4 text-right font-cairo-bold text-[15px] text-[#111111]">
-        {getEmptyMessage()}
-      </Text>
-
-      {/* Action Buttons */}
-      <View className="w-full flex-row items-center gap-4">
-        <TouchableOpacity activeOpacity={0.7} onPress={onShowAll}>
-          <Text className="font-cairo-bold text-[13px] text-[#64748B]">
-            عرض كل العقارات
-          </Text>
+    <View
+      testID="map-empty-card"
+      className="mx-4 rounded-[8px] bg-white px-3 py-3"
+      style={{
+        gap: 12,
+        shadowColor: '#212529',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 4,
+        elevation: 3,
+      }}
+    >
+      <View className="flex-row items-center" style={{ gap: 8 }}>
+        <Image
+          source={ICONS[activeCategory] ?? ICONS['بيع']}
+          style={{ width: 16, height: 16 }}
+        />
+        <Text
+          className="flex-1 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
+          style={{ writingDirection: 'rtl' }}
+        >
+          {emptyMessage(activeCategory, specialty)}
+        </Text>
+      </View>
+      <View className="flex-row items-center" style={{ gap: 24 }}>
+        <TouchableOpacity testID="map-empty-modify" activeOpacity={0.7} onPress={onModifyFilters}>
+          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#15304D]">تعديل الفلاتر</Text>
         </TouchableOpacity>
-
-        <TouchableOpacity activeOpacity={0.7} onPress={onModifyFilters}>
-          <Text className="font-cairo-bold text-[13px] text-[#15304D]">
-            تعديل الفلاتر
-          </Text>
+        <TouchableOpacity testID="map-empty-show-all" activeOpacity={0.7} onPress={onShowAll}>
+          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#111111]">عرض كل العقارات</Text>
         </TouchableOpacity>
       </View>
     </View>
