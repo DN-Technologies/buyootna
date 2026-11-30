@@ -34,6 +34,7 @@ describe('UsersDirectoryService', () => {
       presence: { isOnline: false, lastSeenAt: null },
     }),
     getResponseTime: jest.fn().mockResolvedValue(null),
+    getStats: jest.fn().mockResolvedValue(new Map()),
   };
   const providerCards = { formatCompanyCards: jest.fn() };
 
@@ -64,17 +65,46 @@ describe('UsersDirectoryService', () => {
     }) as never;
 
   describe('findCompanies sort', () => {
-    it('NEWEST pages in the DB (skip/take) like before', async () => {
-      prisma.identity.findMany.mockResolvedValue([{ id: 'a' }]);
-      prisma.identity.count.mockResolvedValue(11);
-      providerCards.formatCompanyCards.mockResolvedValue([card('a', 4, 1)]);
-
-      const res = await service.findCompanies({ page: 2, limit: 10 });
-
-      expect(prisma.identity.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({ skip: 10, take: 10 }),
+    // Owner: «الكل» shows verified companies first, then the highest rated
+    it('the default («الكل») is verified first, then the highest rated, paged in that order', async () => {
+      // Newest first, as the database returns them
+      prisma.identity.findMany.mockImplementation(
+        (args: { select?: unknown; where: { id?: { in: string[] } } }) =>
+          Promise.resolve(
+            args.select
+              ? [
+                  { id: 'new-unverified', companyData: { isVerified: false } },
+                  { id: 'verified-unrated', companyData: { isVerified: true } },
+                  { id: 'verified-4', companyData: { isVerified: true } },
+                ]
+              : (args.where.id?.in ?? []).map((id) => ({ id })).reverse(),
+          ),
       );
-      expect(res.meta).toMatchObject({ total: 11, hasNextPage: false });
+      identityStats.getStats.mockResolvedValue(
+        new Map([
+          ['new-unverified', { rating: 5, reviewsCount: 3 }],
+          ['verified-unrated', { rating: 0, reviewsCount: 0 }],
+          ['verified-4', { rating: 4, reviewsCount: 2 }],
+        ]),
+      );
+      providerCards.formatCompanyCards.mockImplementation(
+        (ids: { id: string }[]) =>
+          Promise.resolve(ids.map((i) => card(i.id, 0, 0))),
+      );
+
+      const first = await service.findCompanies({ page: 1, limit: 2 });
+      expect(first.data.map((c) => c.id)).toEqual([
+        'verified-4',
+        'verified-unrated',
+      ]);
+      expect(first.meta).toMatchObject({ total: 3, hasNextPage: true });
+
+      const second = await service.findCompanies({ page: 2, limit: 2 });
+      expect(second.data.map((c) => c.id)).toEqual(['new-unverified']);
+
+      prisma.identity.findMany.mockReset();
+      identityStats.getStats.mockResolvedValue(new Map());
+      providerCards.formatCompanyCards.mockReset();
     });
 
     it('RATING_DESC sorts every match, then pages', async () => {
