@@ -1,12 +1,33 @@
-import Mapbox, { Camera, MapView, MarkerView, ShapeSource } from '@rnmapbox/maps';
+import Mapbox, { Camera, FillExtrusionLayer, MapView, MarkerView, ShapeSource } from '@rnmapbox/maps';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MapLayers, {
   CLUSTER_LAYER,
   POINT_LAYER,
 } from '@/features/individual/components/map/MapLayers';
 import {
+  BUILDINGS_MIN_ZOOM,
+  cameraMode,
+  clusterZoom,
+  FLY_CLUSTER_MS,
+  FLY_SELECT_MS,
+  MAP_FADE_MS,
+  MAP_STYLE_URL,
+  SELECT_PITCH,
+  selectionPadding,
+  selectZoom,
+  ZERO_PADDING,
+} from '@/features/individual/components/map/mapMotion';
+import {
+  AnimatedPin,
   ClusterPin,
   CompanyPin,
   ExchangePin,
@@ -55,6 +76,11 @@ export default function DiscoveryMap({
   companies = false,
   onMapPress,
 }: DiscoveryMapProps) {
+  const insets = useSafeAreaInsets();
+  const reduced = useReducedMotion();
+  // A cover over the map's blank first frames; fades out once it has loaded
+  const cover = useSharedValue(1);
+  const coverStyle = useAnimatedStyle(() => ({ opacity: cover.value }));
   const mapRef = useRef<MapView>(null);
   const sourceRef = useRef<ShapeSource>(null);
   const cameraRef = useRef<Camera>(null);
@@ -124,6 +150,7 @@ export default function DiscoveryMap({
 
   const handleMapReady = async () => {
     setIsMapReady(true);
+    cover.value = reduced ? 0 : withTiming(0, { duration: MAP_FADE_MS });
     await emitBounds();
   };
 
@@ -134,13 +161,48 @@ export default function DiscoveryMap({
         sourceRef.current?.getClusterExpansionZoom(cluster).catch(() => undefined),
         mapRef.current?.getZoom(),
       ]);
-      // Always in: where the group splits, and at least 2 levels closer
-      const zoom = Math.min(18, Math.max(expansion ?? 0, (current ?? 11) + 2));
       cameraRef.current?.setCamera({
         centerCoordinate: cluster.geometry.coordinates,
-        zoomLevel: zoom,
-        animationMode: 'easeTo',
-        animationDuration: 400,
+        zoomLevel: clusterZoom(expansion, current),
+        // Padding stays on the camera: a group opens at the map's centre
+        padding: ZERO_PADDING,
+        pitch: 0,
+        animationMode: cameraMode(reduced),
+        animationDuration: FLY_CLUSTER_MS,
+      });
+    } catch {
+      // Leave the camera where it is
+    }
+  };
+
+  // Closing the card levels the map and drops the card's padding
+  const hadSelection = useRef(false);
+  useEffect(() => {
+    if (selectedId) {
+      hadSelection.current = true;
+      return;
+    }
+    if (!hadSelection.current) return;
+    hadSelection.current = false;
+    cameraRef.current?.setCamera({
+      pitch: 0,
+      padding: ZERO_PADDING,
+      animationMode: cameraMode(reduced) === 'none' ? 'none' : 'easeTo',
+      animationDuration: FLY_CLUSTER_MS,
+    });
+  }, [selectedId, reduced]);
+
+  // The tapped pin flies to the clear part of the map, above its card
+  const focusPin = async (pin: PinFeature) => {
+    try {
+      const current = await mapRef.current?.getZoom();
+      cameraRef.current?.setCamera({
+        centerCoordinate: pin.geometry.coordinates,
+        zoomLevel: selectZoom(current),
+        padding: selectionPadding(insets.top),
+        pitch: SELECT_PITCH,
+        animationMode: cameraMode(reduced),
+        animationDuration: FLY_SELECT_MS,
       });
     } catch {
       // Leave the camera where it is
@@ -152,7 +214,9 @@ export default function DiscoveryMap({
       <MapView
         ref={mapRef}
         style={styles.map}
-        styleURL="mapbox://styles/mapbox/light-v11"
+        styleURL={MAP_STYLE_URL}
+        // Street names in Arabic (delete this line to roll back)
+        localizeLabels={{ locale: 'ar' }}
         logoEnabled={false}
         compassEnabled={false}
         attributionEnabled={false}
@@ -171,37 +235,77 @@ export default function DiscoveryMap({
           maxZoomLevel={18}
         />
 
+        {/* Under the street labels; grows with the zoom (height 0 at 14.5) */}
+        <FillExtrusionLayer
+          id="buildings-3d"
+          sourceID="composite"
+          sourceLayerID="building"
+          belowLayerID="road-label"
+          minZoomLevel={BUILDINGS_MIN_ZOOM}
+          maxZoomLevel={24}
+          filter={['==', ['get', 'extrude'], 'true']}
+          style={{
+            fillExtrusionColor: '#E2E8F0',
+            fillExtrusionOpacity: 0.75,
+            fillExtrusionHeight: [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              BUILDINGS_MIN_ZOOM,
+              0,
+              BUILDINGS_MIN_ZOOM + 0.7,
+              ['get', 'height'],
+            ],
+            fillExtrusionBase: [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              BUILDINGS_MIN_ZOOM,
+              0,
+              BUILDINGS_MIN_ZOOM + 0.7,
+              ['get', 'min_height'],
+            ],
+          }}
+        />
+
         {isMapReady && <MapLayers ref={sourceRef} geoJSON={geoJSON} />}
 
-        {clusters.map((cluster) => (
+        {clusters.map((cluster, index) => (
           <MarkerView
             key={`c${cluster.properties.cluster_id}`}
             coordinate={cluster.geometry.coordinates}
             anchor={{ x: 0.5, y: 0.5 }}
             allowOverlap
           >
-            <ClusterPin
-              testID="map-cluster"
-              count={cluster.properties.point_count}
-              companies={companies}
-              onPress={() => void openCluster(cluster)}
-            />
+            <AnimatedPin selected={false} index={index}>
+              <ClusterPin
+                testID="map-cluster"
+                count={cluster.properties.point_count}
+                companies={companies}
+                onPress={() => void openCluster(cluster)}
+              />
+            </AnimatedPin>
           </MarkerView>
         ))}
 
-        {pins.map((pin) => {
+        {pins.map((pin, index) => {
           const p = pin.properties;
           const selected = p.id === selectedId;
-          const press = () => onMarkerPress(pin);
+          const press = () => {
+            onMarkerPress(pin);
+            void focusPin(pin);
+          };
+          const priceType = p.type === 'sell' || p.type === 'rent';
           return (
             <MarkerView
               key={p.id}
               coordinate={pin.geometry.coordinates}
               // A price pin hangs from its stem's top; the others are centred
-              anchor={p.type === 'sell' || p.type === 'rent' ? { x: 0.5, y: 0 } : { x: 0.5, y: 0.5 }}
+              anchor={priceType ? { x: 0.5, y: 0 } : { x: 0.5, y: 0.5 }}
               allowOverlap
               isSelected={selected}
             >
+              <AnimatedPin selected={selected} index={index} anchorTop={priceType}>
               {p.type === 'company' ? (
                 <CompanyPin
                   testID={`map-pin-${p.id}`}
@@ -221,10 +325,15 @@ export default function DiscoveryMap({
                   onPress={press}
                 />
               )}
+              </AnimatedPin>
             </MarkerView>
           );
         })}
       </MapView>
+      <Animated.View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: '#F8FAFC' }, coverStyle]}
+      />
     </View>
   );
 }

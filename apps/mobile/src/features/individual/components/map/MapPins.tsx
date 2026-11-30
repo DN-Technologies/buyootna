@@ -1,6 +1,17 @@
 import { Image } from 'expo-image';
+import { type ReactNode,useEffect, useRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
+import { POP_IN, POP_SPRING, SELECT_DIP, staggerDelay } from '@/features/individual/components/map/mapMotion';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 
 // Figma (Map filtter 5210:104348 and the selected states 211:51307,
@@ -27,6 +38,61 @@ export function splitPrice(label?: string): { amount: string; currency: string }
   const text = (label ?? '').trim();
   const currency = 'د.ك';
   return { amount: text.replace(currency, '').trim(), currency };
+}
+
+/**
+ * Pops a pin in when it first appears (staggered by `index`) and gives it a
+ * spring when it becomes the selected one. UI-thread only; Reduce Motion
+ * shows it at once.
+ */
+export function AnimatedPin({
+  selected,
+  index,
+  anchorTop,
+  children,
+}: {
+  selected: boolean;
+  index: number;
+  // Price pins hang from their stem's top: they scale from there
+  anchorTop?: boolean;
+  children: ReactNode;
+}) {
+  const reduced = useReducedMotion();
+  const appear = useSharedValue(reduced ? 1 : 0);
+  const fade = useSharedValue(reduced ? 1 : 0);
+  const pop = useSharedValue(1);
+  const wasSelected = useRef(selected);
+
+  useEffect(() => {
+    if (reduced) return;
+    const delay = staggerDelay(index);
+    appear.value = withDelay(delay, withSpring(1, POP_SPRING));
+    fade.value = withDelay(delay, withTiming(1, { duration: POP_IN.fadeMs }));
+    // Mount only: a pin keeps its place when the list around it changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    // Only a change to selected pops it, not mounting already selected
+    if (selected && !wasSelected.current && !reduced) {
+      pop.value = withSequence(
+        withTiming(SELECT_DIP.to, { duration: SELECT_DIP.ms }),
+        withSpring(1, POP_SPRING),
+      );
+    }
+    wasSelected.current = selected;
+  }, [selected, reduced, pop]);
+
+  const style = useAnimatedStyle(() => ({
+    opacity: fade.value,
+    transform: [{ scale: (POP_IN.from + (1 - POP_IN.from) * appear.value) * pop.value }],
+  }));
+
+  return (
+    <Animated.View style={[style, { transformOrigin: anchorTop ? 'top' : 'center' }]}>
+      {children}
+    </Animated.View>
+  );
 }
 
 interface PinProps {
