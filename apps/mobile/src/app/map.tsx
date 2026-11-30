@@ -20,6 +20,7 @@ import {
   CompanyPreviewCard,
   PropertyPreviewCard,
 } from '@/features/individual/components/map/FloatingPreviewCards';
+import MapCardPresence from '@/features/individual/components/map/MapCardPresence';
 import MapOverlayUI from '@/features/individual/components/map/MapOverlayUI';
 import {
   boundsToParams,
@@ -127,7 +128,11 @@ export default function MapDashboardScreen() {
   const openAdd = () => presentSheet(token ? plusSheetRef : authSheetRef);
 
   const showEmpty = hasFetched && !isLoading && geoJSON.features.length === 0 && !selected;
-  const selectedType = selected?.properties.type;
+  // The card stays drawn while it slides out after a tap on the map
+  const lastSelected = useRef<PinFeature | null>(null);
+  if (selected) lastSelected.current = selected;
+  const cardFeature = selected ?? lastSelected.current;
+  const cardType = cardFeature?.properties.type;
 
   return (
     <View className="flex-1 bg-[#F8FAFC]">
@@ -161,21 +166,26 @@ export default function MapDashboardScreen() {
       {!selected && !showEmpty ? <AddPropertyFAB onPress={openAdd} /> : null}
 
       <View pointerEvents="box-none" className="absolute inset-x-0 bottom-[30px] z-20">
-        {selected ? (
-          selectedType === 'company' ? (
-            <CompanyPreviewCard companyId={selected.properties.id} />
-          ) : (
-            <PropertyPreviewCard propertyId={selected.properties.id} />
-          )
-        ) : showEmpty ? (
-          <View>
-            <EmptySearchSheet
-              activeCategory={activeCategory}
-              onModifyFilters={filterTab ? openFilters : showAll}
-              onShowAll={showAll}
-            />
-          </View>
-        ) : null}
+        <MapCardPresence
+          visible={!!selected}
+          contentKey={selected?.properties.id}
+          testID="map-card-presence"
+        >
+          {cardFeature ? (
+            cardType === 'company' ? (
+              <CompanyPreviewCard companyId={cardFeature.properties.id} />
+            ) : (
+              <PropertyPreviewCard propertyId={cardFeature.properties.id} />
+            )
+          ) : null}
+        </MapCardPresence>
+        <MapCardPresence visible={showEmpty} testID="map-empty-presence">
+          <EmptySearchSheet
+            activeCategory={activeCategory}
+            onModifyFilters={filterTab ? openFilters : showAll}
+            onShowAll={showAll}
+          />
+        </MapCardPresence>
       </View>
 
       <HomeFilterSheet
