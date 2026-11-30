@@ -9,6 +9,51 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-map-figma-redesign",
+      title: {
+        en: "The map screen matches the design: pins, header, menus, cards and «إضافة»",
+        ar: "شاشة الخريطة مطابقة للتصميم: الدبابيس والشريط والقوائم والبطاقات و«إضافة»",
+      },
+      priority: "P1",
+      story: {
+        en: "The map (/map, from home's map icon) is rebuilt to the Figma frames, with every icon taken from Figma. Header: the filter button on the left with a red count of the filters on, the بيع / ايجار / بدل / شركات tabs in a pill (the active one bold navy, underlined), and the list switch on the right (back to the list). Over the map: «المحافظة» and «المنطقة» chips, each opening a menu with «الكل» first; «المنطقة» stays grey until a governorate is chosen. The filter button opens the home filter sheet (فئة العقار, السعر, and on بدل الحالة and the years), which filters the pins; on شركات it opens «المحافظة». Pins: a white price pill under a navy stem («د.ك» and the amount) on بيع / ايجار, «بدل» under the swap arrows on بدل, and on شركات the company's round logo (or its name) over its real rating with a star (none before its first review). The tapped pin turns gold and bigger. Close pins group into navy circles reading «18+» («18+ شركة» on شركات); a tap zooms into them. A tap on a pin shows its card at the bottom, loaded from the listing or company itself (no placeholder text): photo on the right with «مميز» when featured, the price, the advertiser, the type and size, bedrooms and bathrooms (on بدل the request and required years), the address and the heart; for a company its logo, name, services, where it works and its completed projects. A tap on the card opens the ad or the company; a tap on the map closes it. With nothing in view, a card per tab says so («لا توجد عقارات للبيع في هذه المنطقة حالياً.» …) with «تعديل الفلاتر» and «عرض كل العقارات» (clears the filters). «إضافة» at the bottom left opens the same choices as the tab bar's «+» (إضافة إعلان / إضافة تنبيه / تقديم عرض سعر), or sign-in when signed out.",
+        ar: "أُعيد بناء الخريطة (/map، من أيقونة الخريطة في الرئيسية) وفق إطارات Figma وكل الأيقونات من Figma. الشريط: زر الفلاتر على اليسار مع رقم أحمر لعدد الفلاتر المفعّلة، وتبويبات بيع / ايجار / بدل / شركات في كبسولة (النشط عريض كحلي وتحته خط)، وزر عرض القائمة على اليمين (رجوع للقائمة). فوق الخريطة: شريحتا «المحافظة» و«المنطقة»، كل منهما تفتح قائمة أولها «الكل»؛ و«المنطقة» رمادية حتى تُختار محافظة. زر الفلاتر يفتح نافذة فلاتر الرئيسية (فئة العقار، السعر، وفي البدل الحالة والسنوات) فتُصفّى الدبابيس؛ وفي الشركات يفتح «المحافظة». الدبابيس: كبسولة سعر بيضاء تحت ساق كحلية («د.ك» والمبلغ) في البيع والإيجار، و«بدل» تحت سهمي التبادل في البدل، وفي الشركات شعار الشركة الدائري (أو اسمها) فوق تقييمها الحقيقي بنجمة (لا تقييم قبل أول مراجعة). الدبوس المضغوط يصبح ذهبياً وأكبر. الدبابيس المتقاربة تتجمع في دوائر كحلية «18+» («18+ شركة» في الشركات)، والضغط عليها يقرّب. الضغط على دبوس يعرض بطاقته أسفل الشاشة محمّلة من الإعلان أو الشركة نفسها (بلا نص وهمي): الصورة على اليمين و«مميز» إن كان مميزاً، والسعر، والمعلن، والنوع والمساحة، والغرف والحمامات (وفي البدل سنتا الطلب والمطلوبة)، والعنوان والقلب؛ وللشركة شعارها واسمها وخدماتها ونطاقها ومشاريعها المكتملة. الضغط على البطاقة يفتح الإعلان أو الشركة؛ والضغط على الخريطة يغلقها. وإن لم يظهر شيء، تقول بطاقة لكل تبويب ذلك («لا توجد عقارات للبيع في هذه المنطقة حالياً.» …) مع «تعديل الفلاتر» و«عرض كل العقارات» (تمسح الفلاتر). «إضافة» أسفل اليسار يفتح نفس خيارات «+» في شريط التبويبات (إضافة إعلان / إضافة تنبيه / تقديم عرض سعر)، أو تسجيل الدخول لغير المسجّل.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Each tab shows its pins as in the design: price pills, «بدل» pills, company logos with their rating; groups as «N+» («N+ شركة» on شركات).",
+          "A company with no review shows no rating; one with reviews shows the same rating as its profile.",
+          "Tapping a pin turns it gold and shows its real card; the card opens the ad / company; tapping the map closes it.",
+          "«المحافظة» / «المنطقة» menus start with «الكل»; المنطقة lists the chosen governorate's areas.",
+          "Filters from the filter button narrow the pins and the red count matches what is on.",
+          "With no pins in view the tab's empty card shows; «عرض كل العقارات» clears every filter.",
+          "«إضافة» opens إضافة إعلان / إضافة تنبيه / تقديم عرض سعر (sign-in when signed out).",
+        ],
+        ar: [
+          "كل تبويب يعرض دبابيسه كما في التصميم: كبسولات السعر، كبسولات «بدل»، شعارات الشركات بتقييمها؛ والتجمعات «N+» («N+ شركة» في الشركات).",
+          "الشركة بلا مراجعات لا يظهر لها تقييم؛ وذات المراجعات يظهر نفس تقييم ملفها.",
+          "الضغط على دبوس يجعله ذهبياً ويعرض بطاقته الحقيقية؛ البطاقة تفتح الإعلان / الشركة؛ والضغط على الخريطة يغلقها.",
+          "قائمتا «المحافظة» / «المنطقة» تبدآن بـ«الكل»؛ و«المنطقة» تعرض مناطق المحافظة المختارة.",
+          "فلاتر زر الفلاتر تضيّق الدبابيس والرقم الأحمر يطابق المفعّل منها.",
+          "بلا دبابيس في العرض تظهر بطاقة التبويب الفارغة؛ و«عرض كل العقارات» تمسح كل الفلاتر.",
+          "«إضافة» يفتح إضافة إعلان / إضافة تنبيه / تقديم عرض سعر (وتسجيل الدخول لغير المسجّل).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Home → map icon: compare each tab, a selected pin with its card, both menus, the empty card and the «إضافة» sheet with the Figma frames (3578:125732, 5210:104657, 5210:105514, 211:51067, 211:50938, 211:50645, 211:49972, 221:16943, 221:17068, 221:17091).",
+          "Filter بيع by فئة شقة and a top price: fewer pins, count 2 on the button.",
+          "Automated: MapOverlayUI.spec, MapPins.spec, MapBottom.spec; API: map.service.spec.",
+        ],
+        ar: [
+          "الرئيسية ← أيقونة الخريطة: قارن كل تبويب، ودبوساً مختاراً مع بطاقته، والقائمتين، والبطاقة الفارغة، ونافذة «إضافة» بإطارات Figma.",
+          "صفِّ البيع بفئة شقة وسعر أعلى: دبابيس أقل، والرقم 2 على الزر.",
+          "آلياً: MapOverlayUI.spec و MapPins.spec و MapBottom.spec؛ والـ API: map.service.spec.",
+        ],
+      },
+      updatedIn: "feat/map-figma",
+    },
+    {
       id: "logout-reopens-right-after-cancel",
       title: {
         en: "«تسجيل الخروج» opens the confirmation on the first tap, even right after «تراجع»",
@@ -2323,29 +2368,29 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Verify the map's governorate and area pickers allow several choices (checkboxes and chips; the drawer stays open while picking). GET /map/discover receives governorateIds/areaIds; chosen areas narrow the pins further than their governorates; company pins match companies based in or serving any chosen place. The area list shows the areas of every chosen governorate, and removing a governorate drops its areas. The button reads 'حولي' for one choice and 'حولي +2' for three.",
-        ar: "تحقق من أن منتقيي المحافظة والمنطقة في الخريطة يسمحان بعدة اختيارات (مربعات اختيار وشرائح؛ وتبقى النافذة مفتوحة أثناء الاختيار). يستقبل GET /map/discover المعاملين governorateIds/areaIds؛ والمناطق المختارة تضيّق الدبابيس أكثر من محافظاتها؛ ودبابيس الشركات تطابق الشركات الموجودة أو التي تخدم أي مكان مختار. قائمة المناطق تعرض مناطق كل محافظة مختارة، وإزالة محافظة تزيل مناطقها. يعرض الزر 'حولي' لاختيار واحد و'حولي +2' لثلاثة.",
+        en: "Since the map redesign (mobile-map-figma-redesign) the app picks one governorate and one area, from the «المحافظة» / «المنطقة» menus over the map, as in the design; the API still takes several. GET /map/discover receives governorateIds/areaIds (or the single governorateId/areaId); chosen areas narrow the pins further than their governorates; company pins match companies based in or serving any chosen place.",
+        ar: "منذ إعادة تصميم الخريطة (mobile-map-figma-redesign) يختار التطبيق محافظة واحدة ومنطقة واحدة من قائمتي «المحافظة» / «المنطقة» فوق الخريطة كما في التصميم؛ وما زال الـ API يقبل عدة اختيارات. يستقبل GET /map/discover المعاملين governorateIds/areaIds (أو governorateId/areaId المفردين)؛ والمناطق المختارة تضيّق الدبابيس أكثر من محافظاتها؛ ودبابيس الشركات تطابق الشركات الموجودة أو التي تخدم أي مكان مختار.",
       },
       acceptanceCriteria: {
         en: [
-          "Two governorates show the pins of both; one area inside them shows only that area's pins.",
-          "Removing a governorate removes its selected areas.",
+          "A governorate shows its pins; an area inside it shows only that area's pins.",
+          "Choosing another governorate clears the area.",
           "Older app builds sending one governorateId/areaId still get filtered pins.",
         ],
         ar: [
-          "اختيار محافظتين يعرض دبابيس كلتيهما؛ واختيار منطقة داخلهما يعرض دبابيس تلك المنطقة فقط.",
-          "إزالة محافظة تزيل مناطقها المختارة.",
+          "اختيار محافظة يعرض دبابيسها؛ واختيار منطقة داخلها يعرض دبابيس تلك المنطقة فقط.",
+          "اختيار محافظة أخرى يمسح المنطقة.",
           "نسخ التطبيق القديمة التي ترسل governorateId/areaId واحداً ما زالت تحصل على دبابيس مصفّاة.",
         ],
       },
       testScenarios: {
         en: [
-          "Pick العاصمة and الفروانية, then one area in each — pin counts drop accordingly.",
-          "Clear filters — all pins return.",
+          "Pick الفروانية, then one of its areas — pin counts drop accordingly.",
+          "«الكل» in both menus — all pins return.",
         ],
         ar: [
-          "اختر العاصمة والفروانية ثم منطقة في كل منهما — ينخفض عدد الدبابيس تبعاً لذلك.",
-          "امسح الفلاتر — تعود كل الدبابيس.",
+          "اختر الفروانية ثم إحدى مناطقها — ينخفض عدد الدبابيس تبعاً لذلك.",
+          "«الكل» في القائمتين — تعود كل الدبابيس.",
         ],
       },
       updatedIn:
@@ -2584,28 +2629,28 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Home's map icon opened the map as a hidden tab with no tab bar; its only way out was a «layers» icon that wasn't read as one, so users were stuck (QA). The first button of the map's top bar is now a back chevron («رجوع») that returns to where the map was opened, or to home when it was opened by a link. The map moved from the individual tabs into the main stack (the /map path is unchanged), so it opens like other pushed screens and the iOS edge swipe can go back.",
-        ar: "كانت أيقونة الخريطة في الرئيسية تفتحها كتبويب مخفي بلا شريط تبويبات، ومخرجها الوحيد أيقونة «طبقات» لا تُفهم كرجوع، فيعلق المستخدم. أصبح أول زر في شريط الخريطة سهم رجوع («رجوع») يعيد إلى حيث فُتحت، أو إلى الرئيسية إن فُتحت من رابط. ونُقلت الخريطة من تبويبات الفرد إلى المكدس الرئيسي (المسار /map كما هو)، فتُفتح كغيرها من الشاشات ويمكن الرجوع بالسحب من حافة الشاشة على iOS.",
+        en: "Home's map icon opened the map as a hidden tab with no tab bar; its only way out was a «layers» icon that wasn't read as one, so users were stuck (QA). The map's top bar now has a way back: since the redesign (mobile-map-figma-redesign) it is the design's list switch («عرض القائمة», on the right), which returns to where the map was opened, or to home when it was opened by a link. The map moved from the individual tabs into the main stack (the /map path is unchanged), so it opens like other pushed screens and the iOS edge swipe can go back.",
+        ar: "كانت أيقونة الخريطة في الرئيسية تفتحها كتبويب مخفي بلا شريط تبويبات، ومخرجها الوحيد أيقونة «طبقات» لا تُفهم كرجوع، فيعلق المستخدم. صار في شريط الخريطة طريق للرجوع: منذ إعادة التصميم (mobile-map-figma-redesign) هو زر عرض القائمة في التصميم («عرض القائمة»، على اليمين) يعيد إلى حيث فُتحت، أو إلى الرئيسية إن فُتحت من رابط. ونُقلت الخريطة من تبويبات الفرد إلى المكدس الرئيسي (المسار /map كما هو)، فتُفتح كغيرها من الشاشات ويمكن الرجوع بالسحب من حافة الشاشة على iOS.",
       },
       acceptanceCriteria: {
         en: [
-          "Home → map icon → the map shows a back chevron at the start of its top bar.",
-          "The chevron returns to home.",
+          "Home → map icon → the map shows the list switch on the right of its top bar.",
+          "The list switch returns to home.",
           "On iOS, swiping from the screen edge goes back (panning the map elsewhere still moves the map).",
         ],
         ar: [
-          "الرئيسية ← أيقونة الخريطة ← يظهر سهم رجوع في بداية شريط الخريطة.",
-          "السهم يعيد إلى الرئيسية.",
+          "الرئيسية ← أيقونة الخريطة ← يظهر زر عرض القائمة على يمين شريط الخريطة.",
+          "زر عرض القائمة يعيد إلى الرئيسية.",
           "على iOS، السحب من حافة الشاشة يرجع (وتحريك الخريطة في غير ذلك يحرك الخريطة).",
         ],
       },
       testScenarios: {
         en: [
-          "Open the map from home and tap the back chevron.",
+          "Open the map from home and tap the list switch.",
           "Open it again and swipe from the screen edge on a real iPhone.",
         ],
         ar: [
-          "افتح الخريطة من الرئيسية واضغط سهم الرجوع.",
+          "افتح الخريطة من الرئيسية واضغط زر عرض القائمة.",
           "افتحها مرة أخرى واسحب من حافة الشاشة على iPhone حقيقي.",
         ],
       },

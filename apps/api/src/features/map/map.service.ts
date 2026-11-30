@@ -6,6 +6,7 @@ import {
   Prisma,
 } from '@prisma/client';
 import { PrismaService } from 'src/core/prisma/prisma.service';
+import { IdentityStatsService } from 'src/core/trust-signals/identity-stats.service';
 import {
   notExpiredWhere,
   ownerActiveWhere,
@@ -27,7 +28,10 @@ const PIN_TO_LISTING: Record<Exclude<MapPinType, 'company'>, ListingType> = {
 
 @Injectable()
 export class MapService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly stats: IdentityStatsService,
+  ) {}
 
   // viewerUserId: the signed-in caller, whose blocked accounts' pins are
   // left out (Guideline 1.2)
@@ -97,6 +101,7 @@ export class MapService {
         id: true,
         type: true,
         price: true,
+        isFeatured: true,
         latitude: true,
         longitude: true,
       },
@@ -180,6 +185,7 @@ export class MapService {
       where: profileWhere,
       select: {
         identityId: true,
+        name: true,
         latitude: true,
         longitude: true,
         logoUrl: true,
@@ -188,8 +194,15 @@ export class MapService {
       take: MAP_LIMIT,
     });
 
+    // The rating under each logo, as on the company's profile
+    const stats = await this.stats.getStats(companies.map((c) => c.identityId));
     return companiesToFeatureCollection(
-      companies.map(({ identityId, ...pin }) => ({ id: identityId, ...pin })),
+      companies.map(({ identityId, ...pin }) => ({
+        id: identityId,
+        ...pin,
+        rating: stats.get(identityId)?.rating,
+        reviewsCount: stats.get(identityId)?.reviewsCount,
+      })),
     );
   }
 }

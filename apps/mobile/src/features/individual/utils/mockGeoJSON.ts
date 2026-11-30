@@ -5,7 +5,12 @@ export interface MapFeatureProperties {
   type: 'sell' | 'rent' | 'exchange' | 'company';
   priceLabel?: string; // e.g., "150,000 د.ك"
   rating?: string; // e.g., "3.5 ★"
-  logoId?: string; // Reference to an image asset loaded in Mapbox
+  logoId?: string; // A company's logo URL
+  // A company: its name (shown when it has no logo) and how many reviews
+  name?: string;
+  reviewsCount?: number;
+  // A listing: «مميز»
+  isFeatured?: boolean;
   isSelected: boolean;
 }
 

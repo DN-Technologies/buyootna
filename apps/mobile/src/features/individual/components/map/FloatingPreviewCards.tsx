@@ -1,131 +1,203 @@
+import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
-import {
-  BathIcon,
-  BedIcon,
-  HeartIcon,
-  LocationIcon,
-} from '@/assets/icons/home/cards';
-import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { companyService } from '@/shared/api/company.service';
+import { propertiesService } from '@/shared/api/properties.service';
+import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { formatNumber } from '@/shared/utils/formatNumber';
+import { getArabicCategoryLabel, getArabicTypeLabel } from '@/shared/utils/helpers/property';
 
-// --- 1. Property Preview Card ---
-export function PropertyPreviewCard({
-  property,
-  onClose,
-}: {
-  property: any;
-  onClose: () => void;
-}) {
+const HEART = require('@/assets/icons/map/heart.svg');
+const BATH = require('@/assets/icons/map/bath.svg');
+const BED = require('@/assets/icons/map/bed.svg');
+const LOCATION = require('@/assets/icons/map/location.svg');
+
+// Figma Shadow/Low
+// RTL: the first child (the photo) sits on the right, as in the design
+const CARD = 'mx-4 flex-row overflow-hidden rounded-[2px] bg-white';
+const CARD_SHADOW = {
+  shadowColor: '#212529',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.06,
+  shadowRadius: 2,
+  elevation: 3,
+} as const;
+
+function Heart({ on, onPress, testID }: { on: boolean; onPress: () => void; testID: string }) {
+  return (
+    <TouchableOpacity testID={testID} onPress={onPress} hitSlop={8} accessibilityLabel="المفضلة">
+      <Image
+        source={HEART}
+        style={{ width: 24, height: 24 }}
+        tintColor={on ? '#D12121' : undefined}
+      />
+    </TouchableOpacity>
+  );
+}
+
+function CardShell({ children, onPress, testID }: { children: React.ReactNode; onPress: () => void; testID: string }) {
+  return (
+    <TouchableOpacity testID={testID} activeOpacity={0.9} onPress={onPress} className={CARD} style={[CARD_SHADOW, { minHeight: 126 }]}>
+      {children}
+    </TouchableOpacity>
+  );
+}
+
+function Loading({ testID }: { testID: string }) {
+  return (
+    <View testID={testID} className={`${CARD} h-[126px] items-center justify-center`} style={CARD_SHADOW}>
+      <ActivityIndicator color="#15304D" />
+    </View>
+  );
+}
+
+/** «د.ك» small, then the amount (Figma: 12 / 22 semibold navy). */
+function Price({ value }: { value: number }) {
+  return (
+    <View className="flex-row items-end" style={{ direction: 'ltr', gap: 2 }}>
+      <Text className="font-cairo-semibold text-[12px] leading-[20px] text-[#15304D]" style={{ marginBottom: 4 }}>د.ك</Text>
+      <Text className="font-cairo-semibold text-[22px] leading-[32px] text-[#15304D]">{formatNumber(value)}</Text>
+    </View>
+  );
+}
+
+/**
+ * The listing under a tapped pin (Figma 211:51227, and 211:50938 for a
+ * «بدل»): its photo with «مميز», price, advertiser, what it is, rooms and
+ * where. Loaded from the listing itself, never placeholder text.
+ */
+export function PropertyPreviewCard({ propertyId }: { propertyId: string }) {
   const router = useRouter();
+  const { isFavorited, toggleFavorite } = useFavorites();
+  const { data: p, isLoading } = useQuery({
+    queryKey: ['map-preview', 'property', propertyId],
+    queryFn: () => propertiesService.getPropertyById(propertyId),
+  });
+  if (isLoading || !p) return <Loading testID="map-card-loading" />;
 
-  const typeLabel =
-    property.type === 'rent'
-      ? 'شقة للايجار'
-      : property.type === 'exchange'
-        ? 'شقة للبدل'
-        : 'شقة للبيع';
+  const exchange = p.type === 'EXCHANGE';
+  const what = `${getArabicCategoryLabel(p.category)} ${getArabicTypeLabel(p.type)}`.trim();
+  // The API sends the size as areaSize (older payloads: area)
+  const size = p.areaSize ?? p.area;
 
   return (
-    <TouchableOpacity
-      activeOpacity={0.95}
-      onPress={() => router.push(`/property/${property.id}`)}
-      className="mx-5 min-h-[126px] flex-row items-center justify-between rounded-sm bg-white shadow-lg shadow-gray-400/30"
-    >
-      {/* Right Side: Image with Featured Badge */}
-      <View className="relative h-[126px] w-[117px] overflow-hidden">
-        <Image
-          source={{
-            uri: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=300',
-          }}
-          className="h-full w-full"
-          contentFit="cover"
-        />
-        {/* Featured Badge */}
-        <LinearGradient
-          colors={['#FF8D28', '#FACC15']}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          className="absolute left-2 top-2 rounded-lg px-2.5 py-0.5 shadow-sm"
-        >
-          <Text className="font-cairo-bold text-[9px] text-[#111111]">مميز</Text>
-        </LinearGradient>
-      </View>
-
-      {/* Left Side: Details & Actions */}
-      <View className="mx-3 flex-1 items-start justify-between">
-        {/* Top Row: Price & Favorite */}
-        <View className="w-full flex-row items-center justify-between">
-          <View className="flex-row items-baseline gap-1">
-            <Text className="font-cairo-bold text-[22px] text-[#15304D]">
-              {property.priceLabel
-                ? property.priceLabel.replace(' د.ك', '')
-                : '150,000'}
-            </Text>
-            <Text className="font-cairo text-xs text-[#6B6A6A]">د.ك</Text>
-          </View>
-          <TouchableOpacity onPress={onClose} className="p-1">
-            <HeartIcon color="#15304D" size={20} />
-          </TouchableOpacity>
-        </View>
-
-        {/* Middle 1: Company Name */}
-        <Text
-          className="mb-1 w-full font-cairo text-[12px] text-[#111]"
-          style={{ writingDirection: 'rtl' }}
-        >
-          {property.companyName ?? 'شركة يعقوب عبد العقارية'}
-        </Text>
-
-        {/* Middle 2: Specs with Custom Icons (Styled like PropertyCard.tsx) */}
-        <View className="my-1.5 w-full flex-row items-center gap-3">
-          <View className="flex-row items-center gap-1">
-            <Text className="font-cairo-semibold text-sm text-[#111111]">
-              {typeLabel} •
-            </Text>
-            <Text className="font-cairo-semibold text-sm text-[#111111]">
-              {property.area ?? 200} م²
-            </Text>
-          </View>
-
-          {/* Land and farms have no rooms or baths */}
-          {property.beds != null && (
-            <>
-              <View className="h-3 w-[1px] bg-[#111111]" />
-              <View className="flex-row items-center gap-1.5">
-                <BedIcon color="#111111" size={16} />
-                <Text className="text-sm font-normal text-[#111111]">
-                  {property.beds}
-                </Text>
-              </View>
-            </>
-          )}
-
-          {property.baths != null && (
-            <>
-              <View className="h-3 w-[1px] bg-[#111111]" />
-              <View className="flex-row items-center gap-1.5">
-                <BathIcon color="#111111" size={16} />
-                <Text className="text-sm font-normal text-[#111111]">
-                  {property.baths}
-                </Text>
-              </View>
-            </>
-          )}
-        </View>
-
-        {/* Bottom Row: Location (Styled like PropertyCard.tsx) */}
-        <View className="w-full flex-row items-center gap-1.5">
-          <LocationIcon color="#6B6A6A" size={16} />
-          <Text
-            className="font-cairo-medium text-sm leading-[23px] text-[#6B6A6A]"
-            numberOfLines={1}
+    <CardShell testID="map-card-property" onPress={() => router.push(`/property/${p.id}`)}>
+      <View className="w-[117px]">
+        <SafeImage source={{ uri: p.images?.[0] }} style={{ width: 117, height: '100%' }} contentFit="cover" />
+        {p.isFeatured ? (
+          <View
+            testID="map-card-featured"
+            className="absolute left-[3px] top-[3px] h-5 w-12 items-center justify-center rounded-r-[10px] rounded-tl-[4px] bg-[#FACC15]"
           >
-            {property.location ?? 'السالمية، شارع 2، بناية 10، شقة 4'}
+            <Text className="font-cairo text-[12px] leading-[14px] text-[#111111]">مميز</Text>
+          </View>
+        ) : null}
+      </View>
+      <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
+        <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>
+          <Heart testID="map-card-heart" on={isFavorited(p.id)} onPress={() => toggleFavorite(p.id)} />
+          {p.price != null ? <Price value={p.price} /> : null}
+        </View>
+        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#111111]" style={{ writingDirection: 'rtl' }}>
+          {p.host?.name}
+        </Text>
+        <View className="flex-row items-center" style={{ gap: 10 }}>
+          <Text className="font-cairo text-[14px] leading-[21px] text-[#111111]">
+            {size != null ? `${what} • ${formatNumber(size)} م` : what}
+          </Text>
+          {exchange ? (
+            p.requestYear && p.requiredYear ? (
+              <>
+                <View className="h-[18px] w-px bg-[#D7D7D7]" />
+                <Text className="font-cairo-medium text-[12px] text-[#111111]">{`${p.requestYear} مع ${p.requiredYear}`}</Text>
+              </>
+            ) : null
+          ) : (
+            <>
+              {p.beds != null ? (
+                <>
+                  <View className="h-[18px] w-px bg-[#D7D7D7]" />
+                  <View className="flex-row items-center" style={{ gap: 4 }}>
+                    <Image source={BED} style={{ width: 18, height: 18 }} />
+                    <Text className="font-cairo-medium text-[12px] text-[#111111]">{p.beds}</Text>
+                  </View>
+                </>
+              ) : null}
+              {p.baths != null ? (
+                <>
+                  <View className="h-[18px] w-px bg-[#D7D7D7]" />
+                  <View className="flex-row items-center" style={{ gap: 4 }}>
+                    <Image source={BATH} style={{ width: 18, height: 18 }} />
+                    <Text className="font-cairo-medium text-[12px] text-[#111111]">{p.baths}</Text>
+                  </View>
+                </>
+              ) : null}
+            </>
+          )}
+        </View>
+        <View className="flex-row items-center" style={{ gap: 2 }}>
+          <Image source={LOCATION} style={{ width: 16, height: 16 }} />
+          <Text numberOfLines={1} className="flex-1 font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+            {p.location}
           </Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </CardShell>
+  );
+}
+
+/**
+ * The company under a tapped pin (Figma 211:50645): its logo, name, what it
+ * does, where it works and how many projects it completed.
+ */
+export function CompanyPreviewCard({ companyId }: { companyId: string }) {
+  const router = useRouter();
+  const { isFavorited, toggleFavorite } = useProviderFavorites();
+  const { data: c, isLoading } = useQuery({
+    queryKey: ['map-preview', 'company', companyId],
+    queryFn: () => companyService.getCompanyDetails(companyId),
+  });
+  if (isLoading || !c) return <Loading testID="map-card-loading" />;
+
+  const services = (c.services ?? [])
+    .map((s) => s.title)
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(' • ');
+
+  return (
+    <CardShell testID="map-card-company" onPress={() => router.push(`/company/${c.id}` as never)}>
+      <View className="w-[117px] items-center justify-center bg-[#F9FAFE]">
+        <SafeImage source={{ uri: c.logoUrl }} style={{ width: 117, height: '100%' }} contentFit="cover" />
+      </View>
+      <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
+        <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>
+          <Heart testID="map-card-heart" on={isFavorited(c.id)} onPress={() => toggleFavorite(c.id)} />
+          <Text numberOfLines={1} className="flex-1 text-right font-cairo-semibold text-[16px] leading-[24px] text-[#111111]">
+            {c.name}
+          </Text>
+        </View>
+        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+          {services || c.specialty || ''}
+        </Text>
+        <View className="mt-1 flex-row items-center justify-between border-t border-[#ECECEC] pt-2">
+          <View>
+            <Text numberOfLines={1} className="font-cairo-medium text-[13px] leading-[18px] text-[#111111]">
+              {c.location || 'يخدم جميع المناطق'}
+            </Text>
+            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">النطاق</Text>
+          </View>
+          <View className="h-8 w-px bg-[#ECECEC]" />
+          <View className="items-center">
+            <Text className="font-cairo-semibold text-[13px] leading-[18px] text-[#111111]">{`${c.projectsCount}+`}</Text>
+            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">مشاريع مكتملة</Text>
+          </View>
+        </View>
+      </View>
+    </CardShell>
   );
 }

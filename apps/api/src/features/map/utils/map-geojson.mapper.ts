@@ -6,8 +6,15 @@ export interface MapFeatureProperties {
   id: string;
   type: MapPinType;
   priceLabel?: string;
+  // A company's real rating ("3.5") and how many reviews it rests on; no
+  // rating until it has a review
   rating?: string;
+  reviewsCount?: number;
   logoId?: string;
+  // A company's name, shown on its pin when it has no logo
+  name?: string;
+  // A listing's «مميز»
+  isFeatured?: boolean;
   isSelected: boolean;
 }
 
@@ -15,15 +22,20 @@ interface PropertyPinRow {
   id: string;
   type: ListingType;
   price: number | null;
+  isFeatured?: boolean;
   latitude: number | null;
   longitude: number | null;
 }
 
 interface CompanyPinRow {
   id: string;
+  name?: string | null;
   latitude: number | null;
   longitude: number | null;
   logoUrl: string | null;
+  // From IdentityStatsService (the numbers shown everywhere else)
+  rating?: number;
+  reviewsCount?: number;
 }
 
 const LISTING_TO_PIN: Partial<Record<ListingType, MapPinType>> = {
@@ -70,6 +82,7 @@ export function propertiesToFeatureCollection(rows: PropertyPinRow[]) {
           pinType === 'sell' || pinType === 'rent'
             ? formatPriceLabel(row.price)
             : undefined,
+        ...(row.isFeatured ? { isFeatured: true } : {}),
         isSelected: false,
       });
     });
@@ -84,7 +97,10 @@ export function companiesToFeatureCollection(rows: CompanyPinRow[]) {
       toFeature(row.id, row.longitude!, row.latitude!, {
         id: row.id,
         type: 'company',
-        rating: '4.5 ★', // placeholder until ratings exist
+        ...(row.reviewsCount
+          ? { rating: row.rating!.toFixed(1), reviewsCount: row.reviewsCount }
+          : {}),
+        ...(row.name ? { name: row.name } : {}),
         logoId: row.logoUrl ?? undefined,
         isSelected: false,
       }),
