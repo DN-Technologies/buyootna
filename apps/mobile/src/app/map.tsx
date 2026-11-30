@@ -1,13 +1,25 @@
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useQuery } from '@tanstack/react-query';
-import { useCallback, useRef, useState } from 'react';
-import { Animated, View } from 'react-native';
+import { router } from 'expo-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { View } from 'react-native';
 
+import {
+  EMPTY_FILTERS_BY_TAB,
+  EMPTY_HOME_FILTERS,
+  type HomeFilters,
+  type HomeFiltersByTab,
+  type HomeFilterTab,
+  toPropertyFilterParams,
+} from '@/features/individual/components/home/filter/homeFilter';
+import HomeFilterSheet from '@/features/individual/components/home/filter/HomeFilterSheet';
 import AddPropertyFAB from '@/features/individual/components/map/AddPropertyFAB';
-import DiscoveryMap, {
-  MapBounds,
-} from '@/features/individual/components/map/DiscoveryMap';
+import DiscoveryMap, { MapBounds } from '@/features/individual/components/map/DiscoveryMap';
 import { EmptySearchSheet } from '@/features/individual/components/map/EmptySearchSheet';
-import { PropertyPreviewCard } from '@/features/individual/components/map/FloatingPreviewCards';
+import {
+  CompanyPreviewCard,
+  PropertyPreviewCard,
+} from '@/features/individual/components/map/FloatingPreviewCards';
 import MapOverlayUI from '@/features/individual/components/map/MapOverlayUI';
 import {
   boundsToParams,
@@ -15,35 +27,58 @@ import {
   MapDiscoverResponse,
   mapService,
 } from '@/features/individual/services/map.service';
+import { countMapFilters } from '@/features/individual/utils/mapFilters';
 import type { MapFeatureProperties } from '@/features/individual/utils/mockGeoJSON';
-import type { SelectionItem } from '@/shared/components/filters/SelectionDrawer';
+import PlusActionsSheet from '@/shared/components/add-listing/PlusActionsSheet';
+import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
+import AuthGuardSheet from '@/shared/components/auth/AuthGuardSheet';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
-import { AREAS } from '@/shared/utils/data/locations';
+import { useAuthStore } from '@/shared/store/useAuthStore';
+import { presentSheet } from '@/shared/utils/presentSheet';
 
-const EMPTY_GEOJSON: GeoJSON.FeatureCollection<
-  GeoJSON.Point,
-  MapFeatureProperties
-> = {
-  type: 'FeatureCollection',
-  features: [],
+type PinFeature = GeoJSON.Feature<GeoJSON.Point, MapFeatureProperties>;
+type PropertyTab = Exclude<HomeFilterTab, 'offices'>;
+
+const EMPTY_GEOJSON: MapDiscoverResponse = { type: 'FeatureCollection', features: [] };
+
+// The map's tabs and the filter sheet's
+const CATEGORY_TO_FILTER_TAB: Record<string, PropertyTab | undefined> = {
+  بيع: 'sale',
+  ايجار: 'rent',
+  بدل: 'exchange',
 };
 
 export default function MapDashboardScreen() {
+  const token = useAuthStore((state) => state.token);
   const [currentBounds, setCurrentBounds] = useState<MapBounds | null>(null);
-
   const [activeCategory, setActiveCategory] = useState('بيع');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedGovernorates, setSelectedGovernorates] = useState<
-    SelectionItem[]
-  >([]);
-  const [selectedAreas, setSelectedAreas] = useState<SelectionItem[]>([]);
+  // The chips' place, shared by every tab (and the sheet's المحافظة/المنطقة)
+  const [location, setLocation] = useState({ governorateId: '', areaId: '' });
+  // The rest of each tab's filters, from the filter sheet
+  const [filters, setFilters] = useState<HomeFiltersByTab>(EMPTY_FILTERS_BY_TAB);
+  const [selected, setSelected] = useState<PinFeature | null>(null);
 
-  const [selectedFeature, setSelectedFeature] = useState<any | null>(null);
-
-  const slideAnim = useRef(new Animated.Value(200)).current;
+  const filterSheetRef = useRef<BottomSheetModal>(null);
+  const plusSheetRef = useRef<BottomSheetModal>(null);
+  const quotaSheetRef = useRef<BottomSheetModal>(null);
+  const authSheetRef = useRef<BottomSheetModal>(null);
 
   const debouncedBounds = useDebounce(currentBounds, 400);
-  const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const filterTab = CATEGORY_TO_FILTER_TAB[activeCategory];
+  const tabFilters: HomeFilters = useMemo(
+    () => ({ ...(filterTab ? filters[filterTab] : EMPTY_HOME_FILTERS), ...location }),
+    [filterTab, filters, location],
+  );
+  // What the sheet opens with: each tab's filters at the chips' place
+  const sheetApplied = useMemo<HomeFiltersByTab>(
+    () => ({
+      sale: { ...filters.sale, ...location },
+      rent: { ...filters.rent, ...location },
+      exchange: { ...filters.exchange, ...location },
+      offices: { ...filters.offices, ...location },
+    }),
+    [filters, location],
+  );
 
   const handleBoundsChanged = useCallback((bounds: MapBounds) => {
     setCurrentBounds(bounds);
@@ -51,31 +86,21 @@ export default function MapDashboardScreen() {
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
-    setSelectedFeature(null);
+    setSelected(null);
   };
 
-  const handleGovernoratesChange = (items: SelectionItem[]) => {
-    setSelectedGovernorates(items);
-    // Keep only the areas that still belong to a chosen governorate
-    const allowed = new Set(
-      items.flatMap((gov) => (AREAS[gov.id] ?? []).map((area) => area.id)),
-    );
-    setSelectedAreas((areas) =>
-      items.length ? areas.filter((area) => allowed.has(area.id)) : areas,
-    );
-    setSelectedFeature(null);
+  const showAll = () => {
+    setLocation({ governorateId: '', areaId: '' });
+    setFilters(EMPTY_FILTERS_BY_TAB);
+    setSelected(null);
   };
 
-  const handleAreasChange = (items: SelectionItem[]) => {
-    setSelectedAreas(items);
-    setSelectedFeature(null);
-  };
+  const openFilters = () => presentSheet(filterSheetRef);
 
-  const handleClearFilters = () => {
-    setSearchQuery('');
-    setSelectedGovernorates([]);
-    setSelectedAreas([]);
-    setSelectedFeature(null);
+  const filterParams = filterTab ? toPropertyFilterParams(filterTab, tabFilters) : {};
+  const companyParams = {
+    ...(location.governorateId ? { governorateId: location.governorateId } : {}),
+    ...(location.areaId ? { areaId: location.areaId } : {}),
   };
 
   const {
@@ -83,28 +108,13 @@ export default function MapDashboardScreen() {
     isFetching: isLoading,
     isFetched: hasFetched,
   } = useQuery<MapDiscoverResponse>({
-    queryKey: [
-      'mapDiscover',
-      debouncedBounds,
-      activeCategory,
-      selectedGovernorates.map((g) => g.id).join(','),
-      selectedAreas.map((a) => a.id).join(','),
-      debouncedSearchQuery,
-    ],
+    queryKey: ['mapDiscover', debouncedBounds, activeCategory, filterTab ? filterParams : companyParams],
     queryFn: async () => {
       try {
         return await mapService.discover({
           ...boundsToParams(debouncedBounds!),
           type: categoryToMapType(activeCategory),
-          ...(selectedGovernorates.length
-            ? { governorateIds: selectedGovernorates.map((g) => g.id).join(',') }
-            : {}),
-          ...(selectedAreas.length
-            ? { areaIds: selectedAreas.map((a) => a.id).join(',') }
-            : {}),
-          ...(debouncedSearchQuery.trim()
-            ? { searchQuery: debouncedSearchQuery.trim() }
-            : {}),
+          ...(filterTab ? filterParams : companyParams),
         });
       } catch (error) {
         console.warn('Failed to fetch map data:', error);
@@ -114,82 +124,82 @@ export default function MapDashboardScreen() {
     enabled: !!debouncedBounds,
   });
 
-  const handleMarkerPress = useCallback(
-    (feature: any) => {
-      setSelectedFeature(feature);
+  const openAdd = () => presentSheet(token ? plusSheetRef : authSheetRef);
 
-      Animated.spring(slideAnim, {
-        toValue: 0,
-        useNativeDriver: true,
-        tension: 50,
-        friction: 8,
-      }).start();
-    },
-    [slideAnim],
-  );
-
-  const handleCloseCard = useCallback(() => {
-    Animated.timing(slideAnim, {
-      toValue: 200,
-      duration: 200,
-      useNativeDriver: true,
-    }).start(() => {
-      setSelectedFeature(null);
-    });
-  }, [slideAnim]);
-
-  const showEmptySheet =
-    hasFetched &&
-    !isLoading &&
-    geoJSON.features.length === 0 &&
-    !selectedFeature;
+  const showEmpty = hasFetched && !isLoading && geoJSON.features.length === 0 && !selected;
+  const selectedType = selected?.properties.type;
 
   return (
     <View className="flex-1 bg-[#F8FAFC]">
       <DiscoveryMap
         geoJSON={geoJSON}
         onBoundsChanged={handleBoundsChanged}
-        selectedId={selectedFeature?.properties?.id || null}
-        onMarkerPress={handleMarkerPress}
+        selectedId={selected?.properties.id ?? null}
+        onMarkerPress={setSelected}
+        onMapPress={() => setSelected(null)}
+        companies={activeCategory === 'شركات'}
       />
 
       <MapOverlayUI
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        selectedGovernorates={selectedGovernorates}
-        selectedAreas={selectedAreas}
-        onGovernoratesChange={handleGovernoratesChange}
-        onAreasChange={handleAreasChange}
-        onOpenFilters={() => console.log('Open Detailed Filters Sheet')}
+        governorateId={location.governorateId}
+        areaId={location.areaId}
+        onGovernorateChange={(governorateId) => {
+          setLocation({ governorateId, areaId: '' });
+          setSelected(null);
+        }}
+        onAreaChange={(areaId) => {
+          setLocation((l) => ({ ...l, areaId }));
+          setSelected(null);
+        }}
+        onOpenFilters={filterTab ? openFilters : undefined}
+        activeFilters={countMapFilters(filterTab, tabFilters)}
       />
 
-      {!selectedFeature && (
-        <View pointerEvents="box-none" className="absolute inset-0 z-10">
-          <AddPropertyFAB />
-          {/* <MapListToggle /> */}
-        </View>
-      )}
+      {/* RTL: «right» is the screen's left, where the design has it */}
+      {!selected && !showEmpty ? <AddPropertyFAB onPress={openAdd} /> : null}
 
-      <Animated.View
-        pointerEvents="box-none"
-        className="absolute bottom-[30px] left-0 right-0 z-20"
-        style={{ transform: [{ translateY: selectedFeature ? slideAnim : 0 }] }}
-      >
-        {selectedFeature ? (
-          <PropertyPreviewCard
-            property={selectedFeature.properties}
-            onClose={handleCloseCard}
-          />
-        ) : showEmptySheet ? (
-          <EmptySearchSheet
-            activeCategory={activeCategory}
-            onModifyFilters={handleClearFilters}
-            onShowAll={handleClearFilters}
-          />
+      <View pointerEvents="box-none" className="absolute inset-x-0 bottom-[30px] z-20">
+        {selected ? (
+          selectedType === 'company' ? (
+            <CompanyPreviewCard companyId={selected.properties.id} />
+          ) : (
+            <PropertyPreviewCard propertyId={selected.properties.id} />
+          )
+        ) : showEmpty ? (
+          <View>
+            <EmptySearchSheet
+              activeCategory={activeCategory}
+              onModifyFilters={filterTab ? openFilters : showAll}
+              onShowAll={showAll}
+            />
+          </View>
         ) : null}
-      </Animated.View>
+      </View>
+
+      <HomeFilterSheet
+        ref={filterSheetRef}
+        initialTab={filterTab ?? 'sale'}
+        applied={sheetApplied}
+        tabs={['sale', 'rent', 'exchange']}
+        onApply={(tab, value) => {
+          const { governorateId, areaId, ...rest } = value;
+          setFilters((prev) => ({ ...prev, [tab]: { ...EMPTY_HOME_FILTERS, ...rest } }));
+          setLocation({ governorateId, areaId });
+          setSelected(null);
+          // The sheet's tab becomes the map's
+          const label = Object.entries(CATEGORY_TO_FILTER_TAB).find(([, t]) => t === tab)?.[0];
+          if (label) setActiveCategory(label);
+        }}
+        onReset={(tab) => {
+          setFilters((prev) => ({ ...prev, [tab]: EMPTY_HOME_FILTERS }));
+          setLocation({ governorateId: '', areaId: '' });
+        }}
+      />
+      <PlusActionsSheet ref={plusSheetRef} onQuotaExhausted={() => presentSheet(quotaSheetRef)} />
+      <QuotaExhaustedSheet ref={quotaSheetRef} onBrowsePackages={() => router.push('/plans')} />
+      <AuthGuardSheet ref={authSheetRef} />
     </View>
   );
 }

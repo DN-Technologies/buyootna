@@ -1,5 +1,5 @@
-import apiClient from '@/shared/api/api';
 import type { MapFeatureProperties } from '@/features/individual/utils/mockGeoJSON';
+import apiClient from '@/shared/api/api';
 
 export type MapPinType = 'sell' | 'rent' | 'exchange' | 'company';
 
@@ -18,6 +18,14 @@ export interface MapDiscoverParams {
   governorateIds?: string;
   areaIds?: string;
   searchQuery?: string;
+  // From the filter sheet (toPropertyFilterParams): one place, فئة العقار
+  // (comma-separated), the top price and the بدل years
+  governorateId?: string;
+  areaId?: string;
+  category?: string;
+  maxPrice?: string;
+  requestYear?: string;
+  requiredYear?: string;
 }
 
 export type MapDiscoverResponse = GeoJSON.FeatureCollection<
