@@ -1,6 +1,12 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { ClusterPin, CompanyPin, ExchangePin, PricePin, splitPrice } from '../MapPins';
+import { AnimatedPin, ClusterPin, CompanyPin, ExchangePin, PricePin, splitPrice } from '../MapPins';
+
+let mockReducedMotion = false;
+jest.mock('react-native-reanimated', () => ({
+  ...jest.requireActual('react-native-reanimated/mock'),
+  useReducedMotion: () => mockReducedMotion,
+}));
 
 // Figma 5210:104348 / 104657 / 105514
 describe('map pins', () => {
@@ -35,5 +41,26 @@ describe('map pins', () => {
     expect(screen.getByText('شركة')).toBeTruthy();
     const plain = await render(<ClusterPin count={7} onPress={jest.fn()} />);
     expect(plain.queryByText('شركة')).toBeNull();
+  });
+
+  it.each([false, true])('AnimatedPin shows its pin and passes a tap through (reduced motion: %s)', async (reduced) => {
+    mockReducedMotion = reduced;
+    const press = jest.fn();
+    const screen = await render(
+      <AnimatedPin selected={false} index={3} anchorTop>
+        <PricePin testID="pin" label="150,000 د.ك" selected={false} onPress={press} />
+      </AnimatedPin>,
+    );
+    expect(screen.getByText('150,000')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('pin'));
+    expect(press).toHaveBeenCalledTimes(1);
+    // Becoming selected re-renders it without trouble
+    await screen.rerender(
+      <AnimatedPin selected index={3} anchorTop>
+        <PricePin testID="pin" label="150,000 د.ك" selected onPress={press} />
+      </AnimatedPin>,
+    );
+    expect(screen.getByText('150,000')).toBeTruthy();
+    mockReducedMotion = false;
   });
 });
