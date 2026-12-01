@@ -960,7 +960,7 @@ export async function runDevSeed(
     {
       slug: 'gold',
       name: 'الذهبية',
-      price: 7,
+      price: 3,
       originalPrice: null,
       discountText: null,
       badge: 'موصى به',
@@ -980,8 +980,8 @@ export async function runDevSeed(
       sortOrder: 3,
       isActive: true,
       packages: [
-        { adsCount: 1, price: 7, sortOrder: 1 },
-        { adsCount: 3, price: 17.5, sortOrder: 2 },
+        { adsCount: 1, price: 3, sortOrder: 1 },
+        { adsCount: 3, price: 9, sortOrder: 2 },
       ],
     },
   ];

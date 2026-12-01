@@ -53,8 +53,8 @@ describe('tierOptions', () => {
     expect(tierOptions(GOLD_TIER, [])).toBe(GOLD_TIER.options);
     expect(tierOptions(GOLD_TIER, [plan('gold', [])])).toBe(GOLD_TIER.options);
     expect(GOLD_TIER.options.map((o) => [o.adsCount, o.price])).toEqual([
-      [1, '7 د.ك'],
-      [3, '17.5 د.ك'],
+      [1, '3 د.ك'],
+      [3, '9 د.ك'],
     ]);
     expect(BASIC_TIER.options.map((o) => [o.adsCount, o.price])).toEqual([
       [1, '2 د.ك'],

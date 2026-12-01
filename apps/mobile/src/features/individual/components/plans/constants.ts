@@ -64,14 +64,14 @@ export const GOLD_TIER: PlanTier = {
       slug: 'gold',
       adsCount: 1,
       label: 'باقة 1 اعلان',
-      price: '7 د.ك',
+      price: '3 د.ك',
     },
     {
       id: 'gold-3',
       slug: 'gold',
       adsCount: 3,
       label: 'باقة 3 اعلانات',
-      price: '17.5 د.ك',
+      price: '9 د.ك',
     },
   ],
 };

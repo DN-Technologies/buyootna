@@ -9,6 +9,27 @@ export const mobileIndividual: DocSection = {
   },
   stories: [
     {
+      id: "plans-gold-3-9",
+      title: {
+        en: "«الباقة الذهبية» costs 3 KD for 1 ad and 9 KD for 3 ads",
+        ar: "«الباقة الذهبية» بـ 3 د.ك لإعلان و 9 د.ك لـ 3 إعلانات",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: الذهبية was 7 KD (1 ad) and 17.5 KD (3 ads); it is now 3 KD and 9 KD. A data migration sets the gold plan's packages (and its «from» price); the app shows what the backend sells, so it needs no update, and its built-in fallback (shown only while loading) has the new prices too. الاساسية (2 / 6 KD) and company subscriptions are unchanged. Past purchases and invoices keep the price they were paid at.",
+        ar: "المالك: كانت الذهبية 7 د.ك (إعلان) و17.5 د.ك (3 إعلانات)، وصارت 3 د.ك و9 د.ك. ترحيل بيانات يضبط باقات الذهبية (وسعرها «من»)؛ والتطبيق يعرض ما يبيعه الخادم فلا يحتاج تحديثاً، وأسعاره الاحتياطية (أثناء التحميل فقط) محدّثة أيضاً. الاساسية (2 / 6 د.ك) واشتراكات الشركات دون تغيير. والمشتريات والفواتير السابقة تبقى بسعرها.",
+      },
+      acceptanceCriteria: {
+        en: ["الباقات › الباقة الذهبية shows باقة 1 اعلان 3 د.ك and باقة 3 اعلانات 9 د.ك.", "Buying either charges 3 / 9 KD (before any discount code).", "الاساسية still shows 2 / 6 د.ك."],
+        ar: ["الباقات ← الباقة الذهبية تعرض باقة 1 اعلان 3 د.ك وباقة 3 اعلانات 9 د.ك.", "الشراء يحسب 3 / 9 د.ك (قبل أي كود خصم).", "الاساسية ما زالت 2 / 6 د.ك."],
+      },
+      testScenarios: {
+        en: ["Open المزيد › الباقات and check both gold options; start a purchase and check the amount on the payment page.", "Admin › plans shows the gold packages at 3 and 9.", "Automated: planPricing.spec."],
+        ar: ["افتح المزيد ← الباقات وتحقق من خياري الذهبية؛ ابدأ الشراء وتحقق من المبلغ في صفحة الدفع.", "لوحة الإدارة ← الباقات تعرض الذهبية 3 و9.", "آلياً: planPricing.spec."],
+      },
+      updatedIn: "fix/gold-plan-prices",
+    },
+    {
       id: "mobile-company-logo-rounded-rectangle",
       title: {
         en: "Company logos on cards are rounded rectangles, not circles",
@@ -107,12 +128,12 @@ export const mobileIndividual: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "«الباقات» (Figma 10180:55265) now sells الاساسية 1 ad 2 KD / 3 ads 6 KD and الذهبية 1 ad 7 KD / 3 ads 17.5 KD (a data migration; the old 2/5-ad packages are switched off, kept for past invoices). The app shows exactly the packages and feature lines the backend sells (it had 2/5 and 1/5 ads built in and only borrowed the price), so later changes in admin need no app update. A code marked «إظهار في صفحة الباقات» in admin shows above the plans: «خصم 10% عند استخدامك كود “BYOUTNA10”.» (or «خصم 1 د.ك …»), only while it can be used.",
-        ar: "أصبحت «الباقات» (Figma 10180:55265) تبيع الاساسية: إعلان 2 د.ك / 3 إعلانات 6 د.ك، والذهبية: إعلان 7 د.ك / 3 إعلانات 17.5 د.ك (عبر ترحيل بيانات؛ الباقات القديمة 2/5 أُوقفت وبقيت للفواتير السابقة). ويعرض التطبيق الباقات والمزايا كما يبيعها الخادم تماماً (كانت 2/5 و1/5 مدمجة فيه)، فلا يحتاج أي تغيير لاحق من لوحة الإدارة تحديثاً للتطبيق. والكود المحدد بـ«إظهار في صفحة الباقات» يظهر أعلى الباقات: «خصم 10% عند استخدامك كود “BYOUTNA10”.» (أو «خصم 1 د.ك …») ما دام صالحاً.",
+        en: "«الباقات» (Figma 10180:55265) now sells الاساسية 1 ad 2 KD / 3 ads 6 KD and الذهبية 1 ad 7 KD / 3 ads 17.5 KD (since lowered to 3 / 9 KD, see plans-gold-3-9) (a data migration; the old 2/5-ad packages are switched off, kept for past invoices). The app shows exactly the packages and feature lines the backend sells (it had 2/5 and 1/5 ads built in and only borrowed the price), so later changes in admin need no app update. A code marked «إظهار في صفحة الباقات» in admin shows above the plans: «خصم 10% عند استخدامك كود “BYOUTNA10”.» (or «خصم 1 د.ك …»), only while it can be used.",
+        ar: "أصبحت «الباقات» (Figma 10180:55265) تبيع الاساسية: إعلان 2 د.ك / 3 إعلانات 6 د.ك، والذهبية: إعلان 7 د.ك / 3 إعلانات 17.5 د.ك (خُفضت لاحقاً إلى 3 / 9 د.ك، راجع plans-gold-3-9) (عبر ترحيل بيانات؛ الباقات القديمة 2/5 أُوقفت وبقيت للفواتير السابقة). ويعرض التطبيق الباقات والمزايا كما يبيعها الخادم تماماً (كانت 2/5 و1/5 مدمجة فيه)، فلا يحتاج أي تغيير لاحق من لوحة الإدارة تحديثاً للتطبيق. والكود المحدد بـ«إظهار في صفحة الباقات» يظهر أعلى الباقات: «خصم 10% عند استخدامك كود “BYOUTNA10”.» (أو «خصم 1 د.ك …») ما دام صالحاً.",
       },
       acceptanceCriteria: {
         en: [
-          "الاساسية offers باقة 1 اعلان 2 د.ك and باقة 3 اعلانات 6 د.ك; الذهبية 7 د.ك and 17.5 د.ك; 1 ad is selected first.",
+          "الاساسية offers باقة 1 اعلان 2 د.ك and باقة 3 اعلانات 6 د.ك; الذهبية 3 د.ك and 9 د.ك (plans-gold-3-9); 1 ad is selected first.",
           "«اشتر الان» opens الدفع with that package (adsCount 1 or 3).",
           "With an advertised, usable code the banner shows its amount and code; with none, no banner.",
         ],
