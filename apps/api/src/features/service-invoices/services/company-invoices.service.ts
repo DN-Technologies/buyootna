@@ -98,6 +98,11 @@ export class CompanyInvoicesService {
     if (!clientName) {
       throw new BadRequestException('اسم العميل مطلوب');
     }
+    if (dto.dueDate && new Date(dto.dueDate) < new Date(dto.issueDate)) {
+      throw new BadRequestException(
+        'تاريخ الاستحقاق يجب ألا يسبق تاريخ الاصدار',
+      );
+    }
 
     // Server-side totals -- the client's numbers are never trusted
     const subtotal = dto.items.reduce(
@@ -117,6 +122,9 @@ export class CompanyInvoicesService {
         title: dto.title,
         warrantyMonths: dto.warrantyMonths,
         issueDate: new Date(dto.issueDate),
+        dueDate: dto.dueDate ? new Date(dto.dueDate) : null,
+        project: dto.project || null,
+        clientLocation: dto.clientLocation || null,
         items: dto.items as unknown as Prisma.InputJsonValue,
         subtotal,
         discount,

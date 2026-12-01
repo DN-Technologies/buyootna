@@ -92,6 +92,40 @@ describe('company forms close the keyboard when their button is pressed', () => 
     expect(mockEvents).toEqual(['keyboard', 'send', 'sheet']);
   });
 
+  // The invoice design (BUYOOTNA IVC1): المشروع, موقع العميل, تاريخ الاستحقاق
+  it('اصدار فاتورة: sends the project, client location and due date', async () => {
+    (companyService.createInvoice as jest.Mock).mockResolvedValue({
+      success: true,
+      invoice: { invoiceNo: 'INV-2026-000024', total: 0 },
+    });
+    const { result } = await renderHook(() => useCreateInvoice());
+    (result.current.successSheetRef as { current: unknown }).current = sheet();
+    await act(async () => result.current.setClientName('خالد العتيبي'));
+    await act(async () => result.current.setTitle('إعداد مخططات هندسية'));
+    await act(async () => result.current.setProject(' فيلا سكنية خاصة '));
+    await act(async () => result.current.setClientLocation('السالمية، الكويت'));
+    const due = new Date(Date.now() + 7 * 86400000);
+    await act(async () => result.current.setDueDate(due));
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+
+    expect(companyService.createInvoice).toHaveBeenCalledWith(
+      expect.objectContaining({
+        project: 'فيلا سكنية خاصة',
+        clientLocation: 'السالمية، الكويت',
+        dueDate: due.toISOString(),
+      }),
+    );
+  });
+
+  it('اصدار فاتورة: moving the issue date past the due date drops the due date', async () => {
+    const { result } = await renderHook(() => useCreateInvoice());
+    await act(async () => result.current.setDueDate(new Date('2027-01-05')));
+    await act(async () => result.current.setIssueDate(new Date('2027-01-10')));
+    expect(result.current.dueDate).toBeNull();
+  });
+
   it('إضافة مشروع: before uploading, so the success sheet is in view', async () => {
     (companyService.createProject as jest.Mock).mockImplementation(
       recordCall('send'),
