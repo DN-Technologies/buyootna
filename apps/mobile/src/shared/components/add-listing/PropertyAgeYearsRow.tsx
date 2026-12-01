@@ -7,6 +7,7 @@ import FormField, {
 } from '@/shared/components/add-listing/FormField';
 import type { ListingType } from '@/shared/store/useListingStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface PropertyAgeYearsRowProps {
   listingType: ListingType;
@@ -51,7 +52,7 @@ function NumberField({
           placeholder={placeholder}
           keyboardType="numeric"
           value={value}
-          onChangeText={(text) => onChange(toWesternDigits(text))}
+          onChangeText={(text) => ((text) => onChange(toWesternDigits(text)))(latinDigits(text))}
         />
         {trailing}
       </View>

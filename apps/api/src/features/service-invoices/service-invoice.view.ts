@@ -47,13 +47,26 @@ export function clientNumber(invoice: {
   return `CUS-${String(n).padStart(5, '0')}`;
 }
 
-/** «حالة الفاتورة»: paid, past its due date, or waiting. */
+const DAY_MS = 86_400_000;
+// Kuwait is UTC+3 all year (no daylight saving)
+const KUWAIT_OFFSET_MS = 3 * 3_600_000;
+
+/** The Kuwait calendar day a moment falls on, as a day number. */
+export function kuwaitDay(date: Date): number {
+  return Math.floor((date.getTime() + KUWAIT_OFFSET_MS) / DAY_MS);
+}
+
+/**
+ * «حالة الفاتورة»: paid; overdue once its due day has ended in Kuwait (due
+ * today is still waiting — owner saw «متأخرة» on the due day); or waiting.
+ */
 export function invoiceStatus(
   invoice: { paidAt: Date | null; dueDate: Date | null },
   now = new Date(),
 ): 'PAID' | 'OVERDUE' | 'PENDING' {
   if (invoice.paidAt) return 'PAID';
-  if (invoice.dueDate && invoice.dueDate < now) return 'OVERDUE';
+  if (invoice.dueDate && kuwaitDay(now) > kuwaitDay(invoice.dueDate))
+    return 'OVERDUE';
   return 'PENDING';
 }
 

@@ -11,6 +11,7 @@ import { AppNotification } from '@/shared/api/notifications.service';
 import NotificationDotsIcon from './icons/NotificationDotsIcon';
 import NotificationHomeIcon from './icons/NotificationHomeIcon';
 import NotificationReceiptIcon from './icons/NotificationReceiptIcon';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export function formatRelativeTime(dateString: string): string {
   const date = new Date(dateString);
@@ -50,11 +51,11 @@ export function formatRelativeTime(dateString: string): string {
   if (diffInDays < 30) {
     return `منذ ${diffInDays} أيام`;
   }
-  return date.toLocaleDateString('ar-KW-u-nu-latn', {
+  return latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  });
+  }));
 }
 
 interface NotificationCardProps {

@@ -52,6 +52,7 @@ import {
   Notice,
 } from './VerificationParts';
 import VerificationResultSheet from './VerificationResultSheet';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const FIELDS: VerificationField[] = [
   'licenseFile',
@@ -296,7 +297,7 @@ export default function CompleteVerificationScreen() {
                       <TextInput
                         testID="verification-new-license-number"
                         value={licenseNumber}
-                        onChangeText={(text) => setLicenseNumber(licenseNumberInput(text))}
+                        onChangeText={(text) => ((text) => setLicenseNumber(licenseNumberInput(text)))(latinDigits(text))}
                         maxLength={LICENSE_NUMBER_MAX}
                         placeholder="6743963845"
                         placeholderTextColor="#979797"

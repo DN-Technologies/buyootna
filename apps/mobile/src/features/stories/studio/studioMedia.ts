@@ -1,4 +1,5 @@
 import type { ViewerStory } from '../types';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export const GOLD = '#C5A36D';
 export const NAVY = '#15304D';
@@ -21,8 +22,8 @@ export function isLive(story: ViewerStory, now = Date.now()): boolean {
 
 /** «23 أكتوبر»: the day a story was posted. */
 export function postedDay(story: ViewerStory): string {
-  return new Date(story.publishedAt).toLocaleDateString('ar-KW-u-nu-latn', {
+  return latinDigits(new Date(story.publishedAt).toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
-  });
+  }));
 }

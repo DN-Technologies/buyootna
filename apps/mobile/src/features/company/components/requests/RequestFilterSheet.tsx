@@ -19,6 +19,7 @@ import { listedTypes, SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 import type { RequestListFilters } from './types';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 // What the sheet edits; turned into the API's filters on عرض النتائج
 export interface RequestFilterDraft {
@@ -185,9 +186,8 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
       <BottomSheetTextInput
         testID={`request-filter-${key}`}
         value={draft[key]}
-        onChangeText={(text) =>
-          setDraft((current) => ({ ...current, [key]: text }))
-        }
+        onChangeText={(text) => ((text) =>
+          setDraft((current) => ({ ...current, [key]: text })))(latinDigits(text))}
         placeholder={placeholder}
         placeholderTextColor="#979797"
         keyboardType="numeric"

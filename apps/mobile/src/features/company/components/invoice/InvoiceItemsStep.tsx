@@ -22,15 +22,15 @@ interface InvoiceItemsStepProps {
 const HEAD = 'font-cairo text-[14px] leading-[21px] text-[#979797]';
 const CELL = 'font-cairo text-[13px] leading-[20px] text-[#111111]';
 const SECTION_TITLE = 'font-cairo-semibold text-[16px] leading-[20px] text-black';
-// The last column holds the 22px delete button; its header is "اجراء"
-const ACTION_COLUMN = 'w-[34px] items-center';
-// One rule per column for the header and every row (QA: Arabic headings sat
-// right and numbers left, so values looked shifted under their headings).
-// البند reads from the right, whatever language the name is in; the numbers
-// are centred under theirs.
-const NAME_COLUMN = 'flex-[1.6]';
-const NUMBER_COLUMN = 'flex-1 text-center';
-const NAME_STYLE = { writingDirection: 'rtl', textAlign: 'right' } as const;
+// One size per column for the header and every row, as plain styles: the
+// arbitrary «flex-[1.6]» class didn't reach the header's texts, so the
+// headings sat off their columns (owner, QA). البند reads from the right,
+// the numbers are centred under theirs, the 22px delete button last.
+// «left» on purpose: the app is RTL (I18nManager.forceRTL) and React
+// Native swaps left/right there, so 'right' sat at the column's left edge
+const NAME_STYLE = { flex: 1.6, writingDirection: 'rtl', textAlign: 'left' } as const;
+const NUMBER_STYLE = { flex: 1, textAlign: 'center' } as const;
+const ACTION_STYLE = { width: 34, alignItems: 'center' } as const;
 // The header gets the rows' 1px border (transparent) so the columns line up
 const ROW = 'flex-row items-center gap-2 rounded-[8px] border px-3';
 
@@ -60,13 +60,13 @@ export default function InvoiceItemsStep({
               testID="invoice-items-head"
               className={`${ROW} border-transparent bg-[#F9FAFE] py-[14px]`}
             >
-              <Text className={`${NAME_COLUMN} ${HEAD}`} style={NAME_STYLE}>
+              <Text className={HEAD} style={NAME_STYLE}>
                 البند
               </Text>
-              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>السعر</Text>
-              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>الكمية</Text>
-              <Text className={`${NUMBER_COLUMN} ${HEAD}`}>الاجمالي</Text>
-              <View className={ACTION_COLUMN}>
+              <Text className={HEAD} style={NUMBER_STYLE}>السعر</Text>
+              <Text className={HEAD} style={NUMBER_STYLE}>الكمية</Text>
+              <Text className={HEAD} style={NUMBER_STYLE}>الاجمالي</Text>
+              <View testID="invoice-items-head-action" style={ACTION_STYLE}>
                 <Text className={HEAD}>اجراء</Text>
               </View>
             </View>
@@ -80,22 +80,22 @@ export default function InvoiceItemsStep({
                 {/* A long name wraps to two lines instead of being cut */}
                 <Text
                   testID={`invoice-item-name-${index}`}
-                  className={`${NAME_COLUMN} ${CELL}`}
+                  className={CELL}
                   style={NAME_STYLE}
                   numberOfLines={2}
                 >
                   {item.name}
                 </Text>
-                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1} adjustsFontSizeToFit>
+                <Text className={CELL} style={NUMBER_STYLE} numberOfLines={1}>
                   {formatNumber(item.price)}
                 </Text>
-                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1}>
+                <Text className={CELL} style={NUMBER_STYLE} numberOfLines={1}>
                   {item.qty}
                 </Text>
-                <Text className={`${NUMBER_COLUMN} ${CELL}`} numberOfLines={1} adjustsFontSizeToFit>
+                <Text className={CELL} style={NUMBER_STYLE} numberOfLines={1}>
                   {formatNumber(item.price * item.qty)}
                 </Text>
-                <View className={ACTION_COLUMN}>
+                <View style={ACTION_STYLE}>
                   <TouchableOpacity
                     testID={`invoice-item-remove-${index}`}
                     accessibilityLabel="حذف البند"

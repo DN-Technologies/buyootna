@@ -1,5 +1,6 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Text, View } from 'react-native';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface RangeInputGroupProps {
   title: string;
@@ -37,7 +38,7 @@ export default function RangeInputGroup({
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"
             value={maxValue}
-            onChangeText={onMaxChange}
+            onChangeText={(text) => (onMaxChange)(latinDigits(text))}
           />
           <Text className="font-cairo text-xs leading-[22px] text-[#989898]">
             {placeholderSuffix}
@@ -53,7 +54,7 @@ export default function RangeInputGroup({
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"
             value={minValue}
-            onChangeText={onMinChange}
+            onChangeText={(text) => (onMinChange)(latinDigits(text))}
           />
           <Text className="font-cairo text-xs leading-[22px] text-[#989898]">
             {placeholderSuffix}

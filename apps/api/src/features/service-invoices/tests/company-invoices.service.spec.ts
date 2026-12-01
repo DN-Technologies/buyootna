@@ -183,6 +183,15 @@ describe('CompanyInvoicesService', () => {
     });
   });
 
+  it('takes a due date on the issue day, earlier in that day', async () => {
+    await service.create('co-1', {
+      ...dto,
+      clientName: 'عميل',
+      dueDate: '2026-07-05T06:00:00.000Z',
+    });
+    expect(prisma.companyInvoice.create).toHaveBeenCalled();
+  });
+
   it('refuses a due date before the issue date', async () => {
     await expect(
       service.create('co-1', {

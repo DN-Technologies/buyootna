@@ -7,6 +7,7 @@ import PillGroup from '@/shared/components/filters/PillGroup';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { useFilterStore } from '@/shared/store/useFilterStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 // --- Category options matching Figma design ---
 const CATEGORY_OPTIONS = [
@@ -124,7 +125,7 @@ export default function StandardPropertyTab({
                   placeholderTextColor="#D1D5DB"
                   keyboardType="numeric"
                   value={tabState.maxPrice}
-                  onChangeText={(value) => setField('maxPrice', value)}
+                  onChangeText={(text) => ((value) => setField('maxPrice', value))(latinDigits(text))}
                   style={{ writingDirection: 'rtl' }}
                 />
               </View>
