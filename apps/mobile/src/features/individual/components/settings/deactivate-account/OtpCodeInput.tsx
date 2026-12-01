@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { OTP_LENGTH } from './constants';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface OtpCodeInputProps {
   value: string;
@@ -47,10 +48,10 @@ const OtpCodeInput = forwardRef<TextInput, OtpCodeInputProps>(
           ref={ref}
           testID="deactivate-otp-input"
           value={value}
-          onChangeText={(text) => {
+          onChangeText={(text) => ((text) => {
             const clean = text.replace(/[^0-9]/g, '');
             if (clean.length <= OTP_LENGTH) onChange(clean);
-          }}
+          })(latinDigits(text))}
           keyboardType="number-pad"
           textContentType="oneTimeCode"
           maxLength={OTP_LENGTH}

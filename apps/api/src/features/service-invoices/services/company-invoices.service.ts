@@ -9,7 +9,11 @@ import { CreateCompanyInvoiceDto } from '../../company/dto/create-company-invoic
 import { assertActiveCompanySubscription } from '../../company-subscriptions/company-subscription.rules';
 import { assertApprovedProvider } from '../../identities/persona-rules';
 import { ListServiceInvoicesDto } from '../dto/list-service-invoices.dto';
-import { INVOICE_INCLUDE, toInvoiceView } from '../service-invoice.view';
+import {
+  INVOICE_INCLUDE,
+  toInvoiceView,
+  kuwaitDay,
+} from '../service-invoice.view';
 import { invoiceListQuery } from './invoice-search';
 import { InvoiceNotifierService } from './invoice-notifier.service';
 
@@ -98,7 +102,11 @@ export class CompanyInvoicesService {
     if (!clientName) {
       throw new BadRequestException('اسم العميل مطلوب');
     }
-    if (dto.dueDate && new Date(dto.dueDate) < new Date(dto.issueDate)) {
+    // Compared as Kuwait calendar days: due the same day is fine
+    if (
+      dto.dueDate &&
+      kuwaitDay(new Date(dto.dueDate)) < kuwaitDay(new Date(dto.issueDate))
+    ) {
       throw new BadRequestException(
         'تاريخ الاستحقاق يجب ألا يسبق تاريخ الاصدار',
       );

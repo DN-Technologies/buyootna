@@ -3,6 +3,7 @@ import type {
   PaymentMethod,
   PaymentStatusResponse,
 } from '@/shared/api/payments.service';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /** «5 د.ك», «3.75 د.ك», «-2 د.ك»: KWD keeps up to 3 decimals (fils). */
 export function formatKwd(amount: number, negative = false): string {
@@ -35,10 +36,10 @@ export function methodsForPlatform(
 }
 
 const dayMonth = (iso: string) =>
-  new Date(iso).toLocaleDateString('ar-KW-u-nu-latn', {
+  latinDigits(new Date(iso).toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
-  });
+  }));
 
 /** «تم الدفع بنجاح»'s text (Figma 5576:144886), from what was bought. */
 export function successMessage(

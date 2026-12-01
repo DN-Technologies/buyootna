@@ -291,23 +291,21 @@ export default function InvoicesScreen() {
                         invoice.delayDays &&
                         `متأخرة منذ ${invoice.delayDays} أيام!`}
                     </Text>
-                    {invoice.status === 'OVERDUE' && (
-                      <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() =>
-                          showAlert('الدفع', 'سيتم تحويلك إلى صفحة الدفع')
-                        }
-                      >
-                        <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                          ادفع الان
-                        </Text>
-                      </TouchableOpacity>
-                    )}
-
-                    {invoice.status === 'CANCELLED' && <View />}
-
-                    {/* Action Link (Left) */}
-                    {invoice.status === 'PAID' && (
+                    {/* Left: pay (when due) and download, which every
+                        invoice has, not only paid ones (owner) */}
+                    <View className="flex-row items-center gap-4">
+                      {invoice.status === 'OVERDUE' && (
+                        <TouchableOpacity
+                          activeOpacity={0.7}
+                          onPress={() =>
+                            showAlert('الدفع', 'سيتم تحويلك إلى صفحة الدفع')
+                          }
+                        >
+                          <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
+                            ادفع الان
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                       <TouchableOpacity
                         testID={`invoice-download-${invoice.id}`}
                         activeOpacity={0.7}
@@ -324,7 +322,7 @@ export default function InvoicesScreen() {
                           تحميل
                         </Text>
                       </TouchableOpacity>
-                    )}
+                    </View>
                   </View>
                 </View>
               );

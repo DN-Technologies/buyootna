@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface ChangePasswordOtpSheetProps {
   otpInputRef?: React.RefObject<TextInput | null>;
@@ -150,10 +151,10 @@ export const ChangePasswordOtpSheet = forwardRef<
               ref={otpInputRef}
               testID="otp-hidden-input"
               value={otp}
-              onChangeText={(text) => {
+              onChangeText={(text) => ((text) => {
                 const clean = text.replace(/[^0-9]/g, '');
                 if (clean.length <= 6) onOtpChange(clean);
-              }}
+              })(latinDigits(text))}
               keyboardType="number-pad"
               maxLength={6}
               style={{

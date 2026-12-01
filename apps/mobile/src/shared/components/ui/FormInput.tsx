@@ -11,6 +11,8 @@ import {
   View,
 } from 'react-native';
 
+import { latinDigits } from '@/shared/utils/latinDigits';
+
 // Keyboards for digits-only fields (phone numbers, amounts)
 const NUMBER_KEYBOARDS: TextInputProps['keyboardType'][] = [
   'phone-pad',
@@ -18,6 +20,17 @@ const NUMBER_KEYBOARDS: TextInputProps['keyboardType'][] = [
   'numeric',
   'decimal-pad',
 ];
+
+/**
+ * English digits whatever the keyboard typed (owner), then the field's own
+ * rule. Passwords are kept exactly as typed: they must match at sign-in.
+ */
+function cleaner(sanitize: ((text: string) => string) | undefined, isPassword?: boolean) {
+  return (text: string) => {
+    const latin = isPassword ? text : latinDigits(text);
+    return sanitize ? sanitize(latin) : latin;
+  };
+}
 
 interface FormInputProps<T extends FieldValues> extends TextInputProps {
   control: Control<T>;
@@ -63,6 +76,7 @@ export default function FormInput<T extends FieldValues>({
 }: FormInputProps<T>) {
   const [isFocused, setIsFocused] = useState(false);
   const [isSecureText, setIsSecureText] = useState(isPassword);
+  const clean = cleaner(sanitize, isPassword);
 
   if (variant === 'new') {
     return (
@@ -109,7 +123,7 @@ export default function FormInput<T extends FieldValues>({
                     onBlur();
                   }}
                   onFocus={() => setIsFocused(true)}
-                  onChangeText={sanitize ? (text) => onChange(sanitize(text)) : onChange}
+                  onChangeText={(text) => onChange(clean(text))}
                   value={value}
                   secureTextEntry={isSecureText}
                   placeholderTextColor={placeholderColor ?? NEW.placeholder}
@@ -226,9 +240,7 @@ export default function FormInput<T extends FieldValues>({
                   onBlur();
                 }}
                 onFocus={() => setIsFocused(true)}
-                onChangeText={
-                  sanitize ? (text) => onChange(sanitize(text)) : onChange
-                }
+                onChangeText={(text) => onChange(clean(text))}
                 value={value}
                 secureTextEntry={isSecureText}
                 placeholderTextColor="#9CA3AF"

@@ -16,6 +16,7 @@ import {
 import { useOtpVerification } from '@/shared/hooks/verification/useOtpVerification';
 import { localPhone } from '@/shared/hooks/verification/usePhoneVerification';
 import { showAlert } from '@/shared/utils/alert';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
  * رقم التواصل for the active persona: by default people reach it on the
@@ -146,7 +147,7 @@ export default function IdentityContactPhone() {
               testID="identity-contact-phone-input"
               className="flex-1 rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]"
               value={ownNumber}
-              onChangeText={setOwnNumber}
+              onChangeText={(text) => (setOwnNumber)(latinDigits(text))}
               keyboardType="phone-pad"
               textAlign="right"
               maxLength={8}

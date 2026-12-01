@@ -5,6 +5,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import FieldLabel from './FieldLabel';
 import type { ProfileFormData } from './types';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface KuwaitPhoneFieldProps {
   control: Control<ProfileFormData>;
@@ -73,7 +74,7 @@ export default function KuwaitPhoneField({
                 } rounded-xl bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]`
               }`}
               onBlur={onBlur}
-              onChangeText={onChange}
+              onChangeText={(text) => (onChange)(latinDigits(text))}
               value={value}
               keyboardType="phone-pad"
               textAlign="right"

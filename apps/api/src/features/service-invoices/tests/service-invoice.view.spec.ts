@@ -82,6 +82,24 @@ describe('service invoice view', () => {
     ).not.toBe(typed);
   });
 
+  it('is still waiting on its due day, overdue only once that day has ended (Kuwait)', () => {
+    // Due 1 Dec (Kuwait); it is 22:58 Kuwait time on 1 Dec
+    const due = new Date('2026-12-01T06:00:00Z');
+    expect(
+      invoiceStatus(
+        { paidAt: null, dueDate: due },
+        new Date('2026-12-01T19:58:00Z'),
+      ),
+    ).toBe('PENDING');
+    // 00:30 Kuwait on 2 Dec
+    expect(
+      invoiceStatus(
+        { paidAt: null, dueDate: due },
+        new Date('2026-12-01T21:30:00Z'),
+      ),
+    ).toBe('OVERDUE');
+  });
+
   it('is paid, overdue past its due date, or waiting', () => {
     const now = new Date('2026-12-10');
     expect(invoiceStatus({ paidAt: new Date(), dueDate: null }, now)).toBe(

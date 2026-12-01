@@ -1,4 +1,5 @@
 import type { WalletSlot } from '@/shared/api/plans.service';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface WalletTierBalance {
   planSlug: string;
@@ -46,10 +47,10 @@ export function groupWalletSlots(slots: WalletSlot[]): WalletTierBalance[] {
 
 /** «تنتهي في 11 يناير 2027»: when a tier's unused ads are lost. */
 export function walletExpiryText(expiresAt: string): string {
-  const date = new Date(expiresAt).toLocaleDateString('ar-KW-u-nu-latn', {
+  const date = latinDigits(new Date(expiresAt).toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  });
+  }));
   return `تنتهي في ${date}`;
 }

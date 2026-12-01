@@ -38,6 +38,7 @@ import {
   SHEET_HANDLE,
   SheetHeader,
 } from './VerificationParts';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 // «صورة الرخصة»: from the photo library, the camera or Files (pickLicense)
 export { pickLicenseFile };
@@ -264,7 +265,7 @@ const SubmitVerificationSheet = forwardRef<BottomSheetModal, Props>(
                   <BottomSheetTextInput
                     testID="verification-license-number"
                     value={licenseNumber}
-                    onChangeText={(text) => setLicenseNumber(licenseNumberInput(text))}
+                    onChangeText={(text) => ((text) => setLicenseNumber(licenseNumberInput(text)))(latinDigits(text))}
                     onBlur={() => setLicenseTouched(true)}
                     maxLength={LICENSE_NUMBER_MAX}
                     placeholder="6743963845"

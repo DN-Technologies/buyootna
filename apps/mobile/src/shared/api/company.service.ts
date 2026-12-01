@@ -1,3 +1,4 @@
+import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import apiClient from '@/shared/api/api';
 import { CompanyProjectItemData } from '@/shared/components/company/CompanyGalleryTab';
 import { CompanyHeaderData } from '@/shared/components/company/CompanyHeaderCard';
@@ -211,7 +212,8 @@ export const companyService = {
     discount?: number;
   }): Promise<{
     success: boolean;
-    invoice: { invoiceNo: string; total: number };
+    // The issued invoice as every invoice view (its PDF is shared from it)
+    invoice: ServiceInvoice;
   }> => {
     const response = await apiClient.post('/users/profile/invoices', data);
     return response.data;

@@ -16,6 +16,7 @@ import { ChatProposal, OfferPeriod, ProposalInput } from '@/shared/api/chat.serv
 import { formatMessageTime } from '@/shared/utils/chatDate';
 import { formatDayShort, OFFER_PERIOD_LABELS } from '@/shared/utils/chatProposals';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface ProposalSheetProps {
   kind: 'APPOINTMENT' | 'OFFER';
@@ -183,7 +184,7 @@ export default function ProposalSheet({
               <TextInput
                 testID="proposal-amount"
                 value={amount ? formatNumber(amount) : amountText}
-                onChangeText={setAmountText}
+                onChangeText={(text) => (setAmountText)(latinDigits(text))}
                 keyboardType="numeric"
                 placeholder="مثال: 250,000"
                 placeholderTextColor="#979797"

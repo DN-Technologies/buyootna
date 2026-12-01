@@ -6,6 +6,7 @@ import {
 } from '@/shared/components/add-listing/FormField';
 import ToggleField from '@/shared/components/add-listing/ToggleField';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface PriceToggleFieldProps {
   label?: string;
@@ -41,7 +42,7 @@ export default function PriceToggleField({
           placeholder={placeholder}
           keyboardType="numeric"
           value={price}
-          onChangeText={(text) => onChangePrice(toWesternDigits(text))}
+          onChangeText={(text) => ((text) => onChangePrice(toWesternDigits(text)))(latinDigits(text))}
         />
       </View>
     </ToggleField>

@@ -95,6 +95,29 @@ async function shareOnIos(
   return 'shared';
 }
 
+/**
+ * The PDF in the system share sheet (WhatsApp, mail…), under its own name.
+ * Used after issuing an invoice: the owner wanted the invoice itself shared,
+ * not a text summary.
+ */
+export async function sharePdf(
+  html: string,
+  fileName: string,
+  page?: { width: number; height: number },
+): Promise<void> {
+  const { uri } = await Print.printToFileAsync({ html, ...page });
+  const bytes = await new File(uri).bytes();
+  const named = new File(Paths.cache, fileName);
+  if (named.exists) named.delete();
+  named.create();
+  named.write(bytes);
+  await Sharing.shareAsync(named.uri, {
+    mimeType: 'application/pdf',
+    UTI: 'com.adobe.pdf',
+    dialogTitle: fileName,
+  });
+}
+
 /** Tells the user where it went (QA expected a "download complete" message). */
 export function confirmPdfSaved(what: 'الفاتورة' | 'كشف الفواتير') {
   showAlert('تم التحميل', `تم حفظ ${what} في المجلد الذي اخترته.`);

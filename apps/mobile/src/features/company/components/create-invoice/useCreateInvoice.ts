@@ -7,11 +7,15 @@ import { Keyboard, Share } from 'react-native';
 import type { InvoiceItem } from '@/features/company/components/invoice/InvoiceItemsStep';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyService } from '@/shared/api/company.service';
+import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
+import { PAGE } from '@/shared/utils/invoicePdf/kit';
+import { sharePdf } from '@/shared/utils/savePdfToDevice';
 
 type WizardStep = 1 | 2 | 3;
 
@@ -120,8 +124,8 @@ export function useCreateInvoice() {
       });
       setIsSubmitting(false);
 
-      shareInvoice(response?.invoice?.invoiceNo ?? invoiceNo);
       successSheetRef.current?.present();
+      void shareInvoice(response?.invoice);
     } catch (error) {
       setIsSubmitting(false);
       if (handleSubscriptionRequired(error, router)) return;
@@ -133,7 +137,26 @@ export function useCreateInvoice() {
     }
   };
 
-  const shareInvoice = (finalInvoiceNo: string) => {
+  // The issued invoice as its PDF (owner); the text summary only if the PDF
+  // can't be made (an older API answer without the full invoice, a print
+  // error)
+  const shareInvoice = async (issued?: ServiceInvoice) => {
+    if (issued?.items && issued.company) {
+      try {
+        await sharePdf(
+          clientInvoiceHtml(issued),
+          `فاتورة-${issued.invoiceNo}.pdf`,
+          PAGE.short,
+        );
+        return;
+      } catch {
+        // Falls back to the text below
+      }
+    }
+    shareInvoiceText(issued?.invoiceNo ?? invoiceNo);
+  };
+
+  const shareInvoiceText = (finalInvoiceNo: string) => {
     const summaryLines = [
       `فاتورة ${finalInvoiceNo}`,
       `من: ${displayName ?? 'شركة'}`,

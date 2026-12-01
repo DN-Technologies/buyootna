@@ -4,6 +4,7 @@ import {
   LOGO_PNG,
   PATTERN_JPG,
 } from '@/shared/utils/invoicePdf/assets.generated';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
  * The «BUYOOTNA IVC1» invoice design (owner, Illustrator): an A4 billing
@@ -22,9 +23,10 @@ export const INK = '#111111';
 export const MUTED = '#6B6A6A';
 export const GOLD = '#C9A46A';
 
-// Values come from users (names, services): never raw into HTML
+// Values come from users (names, services): never raw into HTML; and in
+// English digits, also when they were typed on an Arabic keyboard (١٥)
 export const esc = (value: unknown) =>
-  String(value ?? '')
+  latinDigits(String(value ?? ''))
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

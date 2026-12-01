@@ -9,6 +9,49 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "invoice-qa-share-download-digits",
+      title: {
+        en: "Invoices: share the PDF after issuing, «تحميل» on every invoice, items table from the right, «د.ك» after the number, English digits",
+        ar: "الفواتير: مشاركة ملف PDF بعد الإصدار، و«تحميل» على كل فاتورة، وجدول البنود من اليمين، و«د.ك» بعد الرقم، وأرقام إنجليزية",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner's QA after the invoice design release. (1) After «ارسال الفاتورة» the share sheet now carries the invoice's PDF (the design, as downloaded), not a text summary; the text is only a fallback if the PDF can't be made. (2) المزيد › الفواتير: every invoice has «تحميل», not only paid ones; an overdue one shows «ادفع الان» beside it. (3) اصدار فاتورة › بنود الفاتورة: the headings and the rows share the same column sizes, and البند starts from the right (the app is RTL, where React Native swaps left/right, so 'right' had sat at the left). (4) The client invoice PDF writes amounts as «4,500.000 د.ك» (the number, then د.ك). (5) Numbers are English digits whatever the keyboard: every numeric field (prices, quantities, phone numbers, OTP codes, areas, years, filters) and the form fields (except passwords) turn ٠-٩ / ۰-۹ into 0-9 as they are typed, the app's Arabic dates print 0-9, and the invoice PDFs print stored Arabic digits as English (a warranty of ١٥ reads «15 شهراً»). (6) An invoice due today reads «بانتظار الدفع»; «متأخرة» only once its due day has ended (Kuwait time), and a due date on the issue day is accepted.",
+        ar: "ملاحظات المالك بعد إطلاق تصميم الفواتير. (1) بعد «ارسال الفاتورة» تُشارك الفاتورة كملف PDF (بالتصميم) بدل النص، والنص احتياطي فقط إن تعذر الملف. (2) المزيد ← الفواتير: «تحميل» على كل فاتورة وليس المدفوعة فقط، و«ادفع الان» بجانبه للمتأخرة. (3) اصدار فاتورة ← بنود الفاتورة: العناوين والصفوف بنفس أحجام الأعمدة، والبند يبدأ من اليمين. (4) فاتورة العميل PDF تكتب المبالغ «4,500.000 د.ك» (الرقم ثم د.ك). (5) الأرقام إنجليزية مهما كانت لغة لوحة المفاتيح: كل الحقول الرقمية (الأسعار والكميات والهواتف ورموز التحقق والمساحات والسنوات والفلاتر) وحقول النماذج (عدا كلمات المرور) تحوّل ٠-٩ إلى 0-9 عند الكتابة، وتواريخ التطبيق العربية بأرقام 0-9، وملفات الفواتير تطبع الأرقام العربية المخزنة بالإنجليزية (كفالة ١٥ تظهر «15 شهراً»). (6) الفاتورة المستحقة اليوم «بانتظار الدفع»، و«متأخرة» فقط بعد انتهاء يوم الاستحقاق (بتوقيت الكويت)، ويُقبل تاريخ استحقاق في يوم الإصدار.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Issue an invoice: the share sheet offers «فاتورة-INV-….pdf».",
+          "المزيد › الفواتير: a pending invoice has «تحميل» and it downloads.",
+          "بنود الفاتورة: البند and each item name start at the right edge; prices, quantities and totals sit under their headings.",
+          "The downloaded client invoice reads «4,500.000 د.ك».",
+          "With an Arabic keyboard, typing ١٥٠٠ in a price shows and saves 1500; a phone number typed in Arabic digits is accepted.",
+          "An invoice due today reads «بانتظار الدفع», «متأخرة» the next day.",
+        ],
+        ar: [
+          "أصدر فاتورة: نافذة المشاركة تعرض «فاتورة-INV-….pdf».",
+          "المزيد ← الفواتير: الفاتورة المعلقة فيها «تحميل» وتُحمّل.",
+          "بنود الفاتورة: البند وأسماء البنود تبدأ من الحافة اليمنى، والأرقام تحت عناوينها.",
+          "فاتورة العميل المحمّلة تكتب «4,500.000 د.ك».",
+          "بلوحة مفاتيح عربية، كتابة ١٥٠٠ في السعر تظهر وتُحفظ 1500؛ ورقم الهاتف بأرقام عربية يُقبل.",
+          "الفاتورة المستحقة اليوم «بانتظار الدفع»، و«متأخرة» في اليوم التالي.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company, with the Arabic keyboard: اصدار فاتورة with a warranty of ١٥ and items priced in Arabic digits, send, share the PDF to WhatsApp and open it.",
+          "المزيد › الفواتير as an individual: download a pending invoice.",
+          "Automated: latinDigits.spec, invoicePdf.spec, InvoiceSteps.spec, invoices.spec, formsDismissKeyboard.spec; API: service-invoice.view.spec, company-invoices.service.spec.",
+        ],
+        ar: [
+          "كشركة وبلوحة مفاتيح عربية: اصدار فاتورة بكفالة ١٥ وأسعار بأرقام عربية، أرسل وشارك الملف في واتساب وافتحه.",
+          "المزيد ← الفواتير كفرد: حمّل فاتورة معلقة.",
+          "آلياً: latinDigits.spec و invoicePdf.spec و InvoiceSteps.spec و invoices.spec و formsDismissKeyboard.spec؛ والـ API: service-invoice.view.spec و company-invoices.service.spec.",
+        ],
+      },
+      updatedIn: "fix/invoice-qa",
+    },
+    {
       id: "invoice-pdf-design",
       title: {
         en: "Invoice PDFs follow the BUYOOTNA invoice design (statement and client invoice)",
