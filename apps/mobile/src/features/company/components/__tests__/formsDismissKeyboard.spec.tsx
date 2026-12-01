@@ -38,6 +38,10 @@ jest.mock('@/shared/api/company.service', () => ({
     createInvoice: jest.fn(),
   },
 }));
+const mockSharePdf = jest.fn((..._args: unknown[]) => Promise.resolve());
+jest.mock('@/shared/utils/savePdfToDevice', () => ({
+  sharePdf: (...args: unknown[]) => mockSharePdf(...args),
+}));
 jest.mock('@/shared/api/properties.service', () => ({
   propertiesService: { uploadImages: jest.fn() },
 }));
@@ -117,6 +121,59 @@ describe('company forms close the keyboard when their button is pressed', () => 
         dueDate: due.toISOString(),
       }),
     );
+  });
+
+  // Owner: share the invoice itself (its PDF), not a text summary
+  it('اصدار فاتورة: shares the issued invoice as a PDF', async () => {
+    const issued = {
+      id: 'inv-5',
+      invoiceNo: 'INV-2026-000005',
+      title: 'تجربة',
+      clientName: 'ابراهيم',
+      linkedToClient: false,
+      warrantyMonths: null,
+      issueDate: '2026-12-01T10:00:00Z',
+      items: [{ name: 'نجارة', price: 1500, qty: 3 }],
+      subtotal: 4500,
+      discount: 0,
+      total: 4500,
+      paidAt: null,
+      createdAt: '2026-12-01T10:00:00Z',
+      company: { name: 'المجد', logoUrl: null, specialty: null },
+    };
+    (companyService.createInvoice as jest.Mock).mockResolvedValue({ success: true, invoice: issued });
+    const { result } = await renderHook(() => useCreateInvoice());
+    (result.current.successSheetRef as { current: unknown }).current = sheet();
+    await act(async () => result.current.setClientName('ابراهيم'));
+    await act(async () => result.current.setTitle('تجربة'));
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+
+    expect(mockSharePdf).toHaveBeenCalledWith(
+      expect.stringContaining('INV-2026-000005'),
+      'فاتورة-INV-2026-000005.pdf',
+      { width: 595, height: 664 },
+    );
+    expect(Share.share).not.toHaveBeenCalled();
+  });
+
+  it('اصدار فاتورة: falls back to the text when the PDF fails', async () => {
+    mockSharePdf.mockRejectedValueOnce(new Error('print'));
+    (companyService.createInvoice as jest.Mock).mockResolvedValue({
+      success: true,
+      invoice: { invoiceNo: 'INV-2026-000006', items: [], company: { name: 'x' }, total: 0, discount: 0 },
+    });
+    const { result } = await renderHook(() => useCreateInvoice());
+    (result.current.successSheetRef as { current: unknown }).current = sheet();
+    await act(async () => result.current.setClientName('أحمد'));
+    await act(async () => result.current.setTitle('صيانة'));
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    expect(Share.share).toHaveBeenCalledWith({
+      message: expect.stringContaining('INV-2026-000006'),
+    });
   });
 
   it('اصدار فاتورة: moving the issue date past the due date drops the due date', async () => {

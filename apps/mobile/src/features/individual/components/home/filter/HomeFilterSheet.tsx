@@ -24,6 +24,7 @@ import {
   type HomeFilterTab,
   SALE_RENT_CATEGORIES,
 } from './homeFilter';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface HomeFilterSheetProps {
   // The tab it opens on: the list showing on the home
@@ -154,7 +155,7 @@ function NumberField({
         <BottomSheetTextInput
           testID={testID}
           value={format ? format(value) : value}
-          onChangeText={(text) => onChange(text.replace(/[^\d]/g, ''))}
+          onChangeText={(text) => ((text) => onChange(text.replace(/[^\d]/g, '')))(latinDigits(text))}
           placeholder={placeholder}
           placeholderTextColor="#979797"
           keyboardType="number-pad"

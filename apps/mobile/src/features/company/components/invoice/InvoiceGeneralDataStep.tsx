@@ -6,16 +6,17 @@ import { CalendarIcon } from '@/assets/icons/company-add';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
 
 import FieldLabel from './FieldLabel';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const inputClassName =
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
 
 const formatKwDate = (date: Date) =>
-  date.toLocaleDateString('ar-KW-u-nu-latn', {
+  latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  });
+  }));
 
 interface InvoiceGeneralDataStepProps {
   clientName: string;
@@ -86,7 +87,7 @@ export default function InvoiceGeneralDataStep({
           <TextInput
             testID="invoice-client-name"
             value={clientName}
-            onChangeText={handleClientNameChange}
+            onChangeText={(text) => handleClientNameChange(latinDigits(text))}
             placeholder="اسم العميل"
             placeholderTextColor="#979797"
             className={inputClassName}
@@ -116,7 +117,7 @@ export default function InvoiceGeneralDataStep({
           <FieldLabel text="عنوان الفاتورة" />
           <TextInput
             value={title}
-            onChangeText={onChangeTitle}
+            onChangeText={(text) => onChangeTitle(latinDigits(text))}
             placeholder="اكتب عنوان للفاتورة حسب ما تم عمله"
             placeholderTextColor="#979797"
             className={inputClassName}
@@ -128,7 +129,7 @@ export default function InvoiceGeneralDataStep({
           <FieldLabel text="كفالة الخدمة (ضمان)" required={false} />
           <TextInput
             value={warrantyMonths}
-            onChangeText={onChangeWarrantyMonths}
+            onChangeText={(text) => (onChangeWarrantyMonths)(latinDigits(text))}
             placeholder="اكتب فترة بالشهور"
             placeholderTextColor="#979797"
             keyboardType="number-pad"
@@ -172,7 +173,7 @@ export default function InvoiceGeneralDataStep({
           <TextInput
             testID="invoice-project"
             value={project}
-            onChangeText={onChangeProject}
+            onChangeText={(text) => onChangeProject(latinDigits(text))}
             placeholder="مثال: فيلا سكنية خاصة"
             placeholderTextColor="#979797"
             maxLength={100}
@@ -186,7 +187,7 @@ export default function InvoiceGeneralDataStep({
           <TextInput
             testID="invoice-client-location"
             value={clientLocation}
-            onChangeText={onChangeClientLocation}
+            onChangeText={(text) => onChangeClientLocation(latinDigits(text))}
             placeholder="مثال: السالمية، الكويت"
             placeholderTextColor="#979797"
             maxLength={100}

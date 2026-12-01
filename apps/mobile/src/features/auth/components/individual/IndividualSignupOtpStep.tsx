@@ -12,6 +12,7 @@ import {
   ResendOtpResult,
   useOtpResendTimer,
 } from '@/shared/hooks/verification/useOtpResendTimer';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface IndividualSignupOtpStepProps {
   identifier: string;
@@ -142,7 +143,7 @@ export const IndividualSignupOtpStep: React.FC<IndividualSignupOtpStepProps> = (
                 ref={otpInputRef}
                 testID="individual-signup-otp-input"
                 value={value}
-                onChangeText={(text) => {
+                onChangeText={(text) => ((text) => {
                   const clean = text.replace(/[^0-9]/g, '');
                   if (clean.length <= 6) onChange(clean);
                   // Dismiss once all 6 digits are in — otherwise the
@@ -150,7 +151,7 @@ export const IndividualSignupOtpStep: React.FC<IndividualSignupOtpStepProps> = (
                   // leaving the submit button permanently covered/pushed up
                   // by KeyboardAvoidingView until the user taps elsewhere.
                   if (clean.length === 6) Keyboard.dismiss();
-                }}
+                })(latinDigits(text))}
                 keyboardType="number-pad"
                 maxLength={6}
                 style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0 }}

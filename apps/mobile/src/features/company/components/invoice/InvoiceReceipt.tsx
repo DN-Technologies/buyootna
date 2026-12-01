@@ -4,18 +4,19 @@ import { Image, Text, View } from 'react-native';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 import type { InvoiceItem } from './InvoiceItemsStep';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const formatReceiptDate = (date: Date) => {
-  const datePart = date.toLocaleDateString('ar-KW-u-nu-latn', {
+  const datePart = latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  });
-  const timePart = date.toLocaleTimeString('ar-KW-u-nu-latn', {
+  }));
+  const timePart = latinDigits(date.toLocaleTimeString('ar-KW-u-nu-latn', {
     hour: '2-digit',
     minute: '2-digit',
-  });
+  }));
   return `${datePart} • ${timePart}`;
 };
 

@@ -7,6 +7,7 @@ import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface OfficeGeneralInfoSectionProps {
   name: string;
@@ -107,7 +108,7 @@ export default function OfficeGeneralInfoSection({
             <View className="h-[46px] flex-1 rounded-[8px] border border-[#ECECEC] bg-white px-3 justify-center">
               <TextInput
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={(text) => (setPhone)(latinDigits(text))}
                 placeholder="58094586"
                 placeholderTextColor="#979797"
                 keyboardType="phone-pad"

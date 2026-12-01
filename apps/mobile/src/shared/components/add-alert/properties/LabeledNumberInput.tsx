@@ -1,6 +1,7 @@
 import { Text, TextInput, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface LabeledNumberInputProps {
   label: string;
@@ -44,7 +45,7 @@ export default function LabeledNumberInput({
           importantForAutofill="no"
           maxLength={maxLength}
           value={value}
-          onChangeText={onChangeText}
+          onChangeText={(text) => (onChangeText)(latinDigits(text))}
           style={{ writingDirection: 'rtl' }}
         />
       </View>

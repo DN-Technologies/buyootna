@@ -7,6 +7,7 @@ import PillGroup from '@/shared/components/filters/PillGroup';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { useFilterStore } from '@/shared/store/useFilterStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 // --- Configuration Constants ---
 const STATUS_OPTIONS = [
@@ -109,7 +110,7 @@ export default function ExchangePropertyTab() {
                 keyboardType="numeric"
                 maxLength={4}
                 value={tabState.requestYear}
-                onChangeText={(value) => setField('requestYear', value)}
+                onChangeText={(text) => ((value) => setField('requestYear', value))(latinDigits(text))}
                 style={{ writingDirection: 'rtl' }}
               />
             </View>
@@ -130,7 +131,7 @@ export default function ExchangePropertyTab() {
                 keyboardType="numeric"
                 maxLength={4}
                 value={tabState.requiredYear}
-                onChangeText={(value) => setField('requiredYear', value)}
+                onChangeText={(text) => ((value) => setField('requiredYear', value))(latinDigits(text))}
                 style={{ writingDirection: 'rtl' }}
               />
             </View>
@@ -161,7 +162,7 @@ export default function ExchangePropertyTab() {
               placeholderTextColor="#D1D5DB"
               keyboardType="numeric"
               value={tabState.areaSize}
-              onChangeText={(value) => setField('areaSize', value)}
+              onChangeText={(text) => ((value) => setField('areaSize', value))(latinDigits(text))}
               style={{ writingDirection: 'rtl' }}
             />
             <Text className="font-cairo text-xs leading-[22px] text-[#989898]">

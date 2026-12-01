@@ -171,9 +171,24 @@ describe('InvoiceItemsStep', () => {
   it('reads every name from the right and wraps a long one to two lines', async () => {
     const { getByTestId } = await setup().utils;
     const name = getByTestId('invoice-item-name-0');
-    expect(name).toHaveStyle({ textAlign: 'right', writingDirection: 'rtl' });
+    expect(name).toHaveStyle({ textAlign: 'left', writingDirection: 'rtl' });
     expect(name.props.numberOfLines).toBe(2);
     expect(getByTestId('invoice-items-head')).toBeTruthy();
+  });
+
+  // Owner: the headings sat off their columns; every column now has the
+  // same plain size in the header and in each row, starting from the right
+  it('sizes the header columns exactly like the rows', async () => {
+    const { getByText, getAllByText, getByTestId } = await setup().utils;
+    // 'left' is the start (right) in the app's forced RTL
+    expect(getByText('البند')).toHaveStyle({ flex: 1.6, textAlign: 'left' });
+    expect(getByTestId('invoice-item-name-0')).toHaveStyle({ flex: 1.6, textAlign: 'left' });
+    for (const header of ['السعر', 'الكمية', 'الاجمالي']) {
+      // «الاجمالي» is also in the totals below: the header's comes first
+      expect(getAllByText(header)[0]).toHaveStyle({ flex: 1, textAlign: 'center' });
+    }
+    expect(getByText('200')).toHaveStyle({ flex: 1, textAlign: 'center' });
+    expect(getByTestId('invoice-items-head-action')).toHaveStyle({ width: 34 });
   });
 
   it('lists the items and the totals', async () => {
@@ -228,6 +243,19 @@ describe('AddItemSheet', () => {
 
     await fireEvent.press(getByTestId('invoice-item-submit'));
     expect(onAdd).toHaveBeenCalledWith({ name: 'دهانات', price: 200, qty: 1 });
+  });
+});
+
+describe('AddItemSheet on an Arabic keyboard', () => {
+  it('keeps the price and name in English digits', async () => {
+    const onAdd = jest.fn();
+    const { getByTestId } = await render(
+      <AddItemSheet ref={createRef<BottomSheetModal>()} onAdd={onAdd} />,
+    );
+    await fireEvent.changeText(getByTestId('invoice-item-name'), 'بند ٢');
+    await fireEvent.changeText(getByTestId('invoice-item-price'), '١٥٠٠');
+    await fireEvent.press(getByTestId('invoice-item-submit'));
+    expect(onAdd).toHaveBeenCalledWith({ name: 'بند 2', price: 1500, qty: 1 });
   });
 });
 

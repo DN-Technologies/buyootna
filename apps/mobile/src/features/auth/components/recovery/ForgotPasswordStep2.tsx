@@ -12,6 +12,7 @@ import {
   ResendOtpResult,
   useOtpResendTimer,
 } from '@/shared/hooks/verification/useOtpResendTimer';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface ForgotPasswordStep2Props {
   identifier: string;
@@ -120,10 +121,10 @@ export const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
                 ref={otpInputRef}
                 testID="forgot-password-otp-input"
                 value={value}
-                onChangeText={(text) => {
+                onChangeText={(text) => ((text) => {
                   const clean = text.replace(/[^0-9]/g, '');
                   if (clean.length <= 6) onChange(clean);
-                }}
+                })(latinDigits(text))}
                 keyboardType="number-pad"
                 maxLength={6}
                 style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0 }}

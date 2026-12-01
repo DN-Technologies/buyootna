@@ -14,6 +14,7 @@ import { formatNumber } from '@/shared/utils/formatNumber';
 
 import FieldLabel from './FieldLabel';
 import type { InvoiceItem } from './InvoiceItemsStep';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const inputClassName =
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
@@ -100,7 +101,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                 <FieldLabel text="اسم البند" />
                 <BottomSheetTextInput
                   value={name}
-                  onChangeText={setName}
+                  onChangeText={(text) => setName(latinDigits(text))}
                   testID="invoice-item-name"
                   placeholder="اكتب اسم الخدمة او الخامة"
                   placeholderTextColor="#979797"
@@ -113,7 +114,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                 <FieldLabel text="السعر" />
                 <BottomSheetTextInput
                   value={price}
-                  onChangeText={setPrice}
+                  onChangeText={(text) => (setPrice)(latinDigits(text))}
                   testID="invoice-item-price"
                   placeholder="اكتب السعر بالدينار الكويتي"
                   placeholderTextColor="#979797"

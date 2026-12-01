@@ -6,6 +6,7 @@ import {
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface PhoneInputFieldProps {
   value: string;
@@ -27,7 +28,7 @@ export default function PhoneInputField({
           placeholder="58094586"
           keyboardType="phone-pad"
           value={value}
-          onChangeText={(text) => onChangeText(toWesternDigits(text))}
+          onChangeText={(text) => ((text) => onChangeText(toWesternDigits(text)))(latinDigits(text))}
         />
       </View>
       <View

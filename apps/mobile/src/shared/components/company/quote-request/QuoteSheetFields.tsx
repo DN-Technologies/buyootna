@@ -13,6 +13,7 @@ import {
   requestQuoteInputStyle,
 } from '@/features/individual/components/request-quote/styles';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 // The popup's text fields use BottomSheetTextInput, so the sheet moves
 // with the keyboard; they share the quote screen's input style
@@ -51,7 +52,7 @@ export function QuotePriceRangeFields({
         <View className="flex-1">
           <BottomSheetTextInput
             value={priceFrom}
-            onChangeText={onPriceFromChange}
+            onChangeText={(text) => (onPriceFromChange)(latinDigits(text))}
             placeholder="من"
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
@@ -64,7 +65,7 @@ export function QuotePriceRangeFields({
         <View className="flex-1">
           <BottomSheetTextInput
             value={priceTo}
-            onChangeText={onPriceToChange}
+            onChangeText={(text) => (onPriceToChange)(latinDigits(text))}
             placeholder="الى"
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"

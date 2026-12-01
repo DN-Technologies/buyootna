@@ -10,6 +10,7 @@ import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { showAlert } from '@/shared/utils/alert';
 
 import FieldLabel from './FieldLabel';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const inputClassName =
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
@@ -77,7 +78,7 @@ const DiscountSheet = forwardRef<BottomSheetModal, DiscountSheetProps>(
                 <FieldLabel text="اكتب مقدار الخصم" />
                 <TextInput
                   value={value}
-                  onChangeText={setValue}
+                  onChangeText={(text) => (setValue)(latinDigits(text))}
                   testID="invoice-discount-input"
                   placeholder="بالدينار الكويتي"
                   placeholderTextColor="#979797"

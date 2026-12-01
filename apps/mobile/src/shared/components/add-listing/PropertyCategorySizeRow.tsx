@@ -7,6 +7,7 @@ import FormField, {
 } from '@/shared/components/add-listing/FormField';
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface SelectionItem {
   id: string;
@@ -53,7 +54,7 @@ export default function PropertyCategorySizeRow({
             placeholder="300 م2"
             keyboardType="numeric"
             value={areaSize}
-            onChangeText={(text) => onChangeAreaSize(toWesternDigits(text))}
+            onChangeText={(text) => ((text) => onChangeAreaSize(toWesternDigits(text)))(latinDigits(text))}
             editable={!sizeLocked}
           />
           {!!areaSize && (

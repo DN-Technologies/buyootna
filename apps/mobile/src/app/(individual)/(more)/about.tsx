@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BuyootnaLogoDark, CompanyLogo } from '@/assets/icons';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 const appVersion = Constants.expoConfig?.version;
 
@@ -16,7 +17,7 @@ const appVersion = Constants.expoConfig?.version;
 const otaStatusLabel = Updates.isEmbeddedLaunch
   ? 'النسخة المدمجة بالتطبيق (بدون تحديث OTA)'
   : `تحديث OTA${
-      Updates.createdAt ? ' بتاريخ ' + Updates.createdAt.toLocaleString('ar-KW-u-nu-latn') : ''
+      Updates.createdAt ? ' بتاريخ ' + latinDigits(Updates.createdAt.toLocaleString('ar-KW-u-nu-latn')) : ''
     }`;
 const otaUpdateId = !Updates.isEmbeddedLaunch ? Updates.updateId : null;
 

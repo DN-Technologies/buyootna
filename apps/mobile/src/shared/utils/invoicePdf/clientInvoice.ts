@@ -1,6 +1,7 @@
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { BAND_FOOT_JPG, BAND_HEAD_JPG } from '@/shared/utils/invoicePdf/assets.generated';
 import { day, document, esc, GOLD, money, NAVY } from '@/shared/utils/invoicePdf/kit';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
  * A company's invoice to its client (design pages 3 / 5): the company top
@@ -25,10 +26,11 @@ const STYLE = `
   table.items tbody tr:nth-child(odd) td { background: #FAFAFA; }
   table.items tbody tr:nth-child(even) td { background: #E6E9ED; }
   table.items .qty { text-align: right; width: 28%; }
-  table.items .amount { text-align: left; font-weight: 700; color: #1F3550; width: 24%; direction: ltr; }
-  table.items th.amount { color: #FFFFFF; text-align: left; direction: rtl; }
+  /* «4,500.000 د.ك»: the number, then د.ك (owner) */
+  table.items .amount { text-align: left; font-weight: 700; color: #1F3550; width: 24%; }
+  table.items th.amount { color: #FFFFFF; text-align: left; }
   .totals { background: url(data:image/jpeg;base64,${BAND_FOOT_JPG}) center / 100% 100% no-repeat ${NAVY}; color: #FFFFFF; font-weight: 700; font-size: 10pt; line-height: 1.55; padding: 8pt 16pt; display: flex; flex-direction: row; justify-content: space-between; }
-  .totals .values { text-align: left; direction: ltr; }
+  .totals .values { text-align: left; }
   .sign { margin-top: 22pt; text-align: right; font-size: 6.8pt; color: #222222; }
   .sign .name { color: ${NAVY}; font-weight: 700; font-size: 8pt; }
   .gold { color: ${GOLD}; }
@@ -42,9 +44,10 @@ const serviceLine = (label: string, value: string | null | undefined) =>
 
 /** «3 أشهر» from the stored months («3»); other text as typed. */
 function warranty(value: string | null): string | null {
-  if (!value?.trim()) return null;
-  const n = Number(value.trim());
-  if (!Number.isFinite(n)) return value.trim();
+  const text = latinDigits(value?.trim() ?? '');
+  if (!text) return null;
+  const n = Number(text);
+  if (!Number.isFinite(n)) return text;
   if (n === 1) return 'شهر واحد';
   if (n === 2) return 'شهران';
   return n >= 3 && n <= 10 ? `${n} أشهر` : `${n} شهراً`;

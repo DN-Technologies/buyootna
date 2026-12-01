@@ -13,6 +13,7 @@ import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 
 import { OfficePlanQuotaSelector } from './OfficePlanQuotaSelector';
 import type { OfficeAddListing } from './useOfficeAddListing';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
  * السعر والتفاصيل (Figma 4494:141833 / 4494:142107): the price, the income
@@ -57,7 +58,7 @@ export default function OfficePriceDetailsSection({
               placeholder="بالدينار الكويتي"
               keyboardType="numeric"
               value={priceValue}
-              onChangeText={setPrice}
+              onChangeText={(text) => (setPrice)(latinDigits(text))}
             />
           </View>
         </FormField>

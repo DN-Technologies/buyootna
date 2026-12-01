@@ -12,8 +12,9 @@ jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Pa
 
 // The «BUYOOTNA IVC1» invoice design
 describe('invoice PDF kit', () => {
-  it('escapes user text', () => {
+  it('escapes user text, in English digits', () => {
     expect(esc('<b>"A&B"</b>')).toBe('&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;');
+    expect(esc('١٢')).toBe('12');
   });
 
   it('writes amounts with three decimals and dates in Arabic with Latin digits', () => {
@@ -140,6 +141,20 @@ describe('client invoice', () => {
     expect(own).not.toContain('data:image/png;base64,');
     const none = clientInvoiceHtml(invoice);
     expect(none).toContain('<img class="logo" src="data:image/png;base64,');
+  });
+
+  // Owner: «د.ك» after the number; months typed on an Arabic keyboard (١٥)
+  it('writes amounts as «4,500.000 د.ك» and months in English digits', () => {
+    const html = clientInvoiceHtml({
+      ...invoice,
+      warrantyMonths: '١٥',
+      items: [{ name: 'نجارة ٣', price: 1500, qty: 3 }],
+    });
+    expect(html).toContain('4,500.000 د.ك');
+    expect(html).not.toMatch(/direction: ltr/);
+    expect(html).toContain('15 شهراً');
+    expect(html).toContain('نجارة 3');
+    expect(html).not.toMatch(/[\u0660-\u0669]/);
   });
 
   it('leaves out what an older invoice does not have', () => {

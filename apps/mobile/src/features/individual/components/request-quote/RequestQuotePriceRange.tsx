@@ -4,6 +4,7 @@ import { Keyboard, Platform, Text, TextInput, View } from 'react-native';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
 
 import { PLACEHOLDER_COLOR,requestQuoteInputStyle } from './styles';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface RequestQuotePriceRangeProps {
   priceFrom: string;
@@ -38,7 +39,7 @@ export default function RequestQuotePriceRange({
         <View className="flex-1">
           <TextInput
             value={priceFrom}
-            onChangeText={onPriceFromChange}
+            onChangeText={(text) => (onPriceFromChange)(latinDigits(text))}
             placeholder="من"
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
@@ -53,7 +54,7 @@ export default function RequestQuotePriceRange({
         <View className="flex-1">
           <TextInput
             value={priceTo}
-            onChangeText={onPriceToChange}
+            onChangeText={(text) => (onPriceToChange)(latinDigits(text))}
             placeholder="الى"
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"

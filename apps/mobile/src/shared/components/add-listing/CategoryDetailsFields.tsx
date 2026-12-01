@@ -13,6 +13,7 @@ import {
   LAND_USES,
   RENTAL_STATUSES,
 } from '@/shared/utils/data/propertyCategories';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 /** One choice among a few, as chips (نوع التخصيص, حالة التأجير). */
 function ChoiceChips({
@@ -79,7 +80,7 @@ function AmountInput({
         placeholder="0"
         placeholderTextColor={PLACEHOLDER_COLOR}
         value={value}
-        onChangeText={(text) => onChangeText(text.replace(/[^\d.]/g, ''))}
+        onChangeText={(text) => ((text) => onChangeText(text.replace(/[^\d.]/g, '')))(latinDigits(text))}
       />
       <Text className="font-cairo text-sm text-[#6B6A6A]">د.ك</Text>
     </View>
