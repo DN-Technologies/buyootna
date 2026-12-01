@@ -48,6 +48,10 @@ export function useCreateInvoice() {
   const [title, setTitle] = useState('');
   const [warrantyMonths, setWarrantyMonths] = useState('');
   const [issueDate, setIssueDate] = useState(new Date());
+  // The invoice design's «المشروع», «الموقع» and «تاريخ الاستحقاق» (optional)
+  const [project, setProject] = useState('');
+  const [clientLocation, setClientLocation] = useState('');
+  const [dueDate, setDueDate] = useState<Date | null>(null);
   const [items, setItems] = useState<InvoiceItem[]>([]);
   const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,6 +108,9 @@ export function useCreateInvoice() {
         title: title.trim(),
         warrantyMonths: warrantyMonths.trim() || undefined,
         issueDate: issueDate.toISOString(),
+        project: project.trim() || undefined,
+        clientLocation: clientLocation.trim() || undefined,
+        dueDate: dueDate ? dueDate.toISOString() : undefined,
         items,
         discount: appliedDiscount || undefined,
       });
@@ -153,6 +160,9 @@ export function useCreateInvoice() {
     setTitle('');
     setWarrantyMonths('');
     setIssueDate(new Date());
+    setProject('');
+    setClientLocation('');
+    setDueDate(null);
     setItems([]);
     setDiscount(0);
   };
@@ -189,7 +199,17 @@ export function useCreateInvoice() {
     warrantyMonths,
     setWarrantyMonths,
     issueDate,
-    setIssueDate,
+    // A due date before the new issue date is dropped
+    setIssueDate: (date: Date) => {
+      setIssueDate(date);
+      setDueDate((due) => (due && due < date ? null : due));
+    },
+    project,
+    setProject,
+    clientLocation,
+    setClientLocation,
+    dueDate,
+    setDueDate,
     // Step 2 items & totals
     items,
     addItem,

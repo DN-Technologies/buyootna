@@ -58,7 +58,11 @@ describe('InvoiceProgressBar', () => {
 });
 
 describe('InvoiceGeneralDataStep', () => {
+  let dueDate: Date | null = null;
   const setup = (requestId: string | null, clientName = '') => {
+    const onChangeProject = jest.fn();
+    const onChangeClientLocation = jest.fn();
+    const onChangeDueDate = jest.fn();
     const onChangeClientName = jest.fn();
     const onSelectClient = jest.fn();
     const utils = render(
@@ -74,10 +78,40 @@ describe('InvoiceGeneralDataStep', () => {
         onChangeWarrantyMonths={jest.fn()}
         issueDate={new Date('2027-04-15T09:00:00Z')}
         onChangeIssueDate={jest.fn()}
+        project=""
+        onChangeProject={onChangeProject}
+        clientLocation=""
+        onChangeClientLocation={onChangeClientLocation}
+        dueDate={dueDate}
+        onChangeDueDate={onChangeDueDate}
       />,
     );
-    return { utils, onChangeClientName, onSelectClient };
+    return { utils, onChangeClientName, onSelectClient, onChangeProject, onChangeClientLocation, onChangeDueDate };
   };
+
+  // The invoice design (BUYOOTNA IVC1): optional المشروع, موقع العميل, تاريخ الاستحقاق
+  it('takes a project and the client location', async () => {
+    const { utils, onChangeProject, onChangeClientLocation } = setup(null);
+    const screen = await utils;
+    await fireEvent.changeText(screen.getByTestId('invoice-project'), 'فيلا سكنية خاصة');
+    await fireEvent.changeText(screen.getByTestId('invoice-client-location'), 'السالمية، الكويت');
+    expect(onChangeProject).toHaveBeenCalledWith('فيلا سكنية خاصة');
+    expect(onChangeClientLocation).toHaveBeenCalledWith('السالمية، الكويت');
+  });
+
+  it('asks for a due date until one is picked, which can be removed', async () => {
+    const empty = await setup(null).utils;
+    expect(empty.getByText('اختر تاريخ الاستحقاق')).toBeTruthy();
+    expect(empty.queryByTestId('invoice-due-date-clear')).toBeNull();
+
+    dueDate = new Date('2027-04-22T09:00:00Z');
+    const { utils, onChangeDueDate } = setup(null);
+    const picked = await utils;
+    expect(picked.queryByText('اختر تاريخ الاستحقاق')).toBeNull();
+    await fireEvent.press(picked.getByTestId('invoice-due-date-clear'));
+    expect(onChangeDueDate).toHaveBeenCalledWith(null);
+    dueDate = null;
+  });
 
   it('shows the five fields of بيانات عامة', async () => {
     const { getByText, getByPlaceholderText, getByDisplayValue } =

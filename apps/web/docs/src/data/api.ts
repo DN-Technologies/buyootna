@@ -9,6 +9,27 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-company-invoice-design-fields",
+      title: {
+        en: "Company invoices: due date, project, client location; the view adds client type, client number and status",
+        ar: "فواتير الشركات: تاريخ الاستحقاق والمشروع وموقع العميل؛ والعرض يضيف نوع العميل ورقمه والحالة",
+      },
+      priority: "P2",
+      story: {
+        en: "For the invoice design, CompanyInvoice gets nullable dueDate, project and clientLocation (migration 20261201120000). POST /users/profile/invoices accepts them (optional; project/location trimmed, max 100; a dueDate before issueDate is refused with «تاريخ الاستحقاق يجب ألا يسبق تاريخ الاصدار»). Every invoice view (company and client lists, one invoice) adds dueDate, project, clientLocation, clientType («فرد» / «شركة» / «مكتب» from the client's persona, «عميل خارجي» for a typed name), clientNo («CUS-00248»: the same for the same client of a company, from a hash — no new table) and paymentStatus (PAID / OVERDUE past the due date / PENDING). The stored status column is unchanged.",
+        ar: "لأجل تصميم الفاتورة، أُضيف إلى CompanyInvoice تاريخ الاستحقاق والمشروع وموقع العميل (اختيارية). يقبلها POST /users/profile/invoices (اختيارية؛ ويرفض تاريخ استحقاق قبل تاريخ الاصدار). وكل عرض للفاتورة يضيفها مع نوع العميل («فرد» / «شركة» / «مكتب»، أو «عميل خارجي» للاسم المكتوب) ورقم العميل («CUS-00248»، ثابت لنفس العميل لدى الشركة) وحالة الدفع (PAID / OVERDUE / PENDING).",
+      },
+      acceptanceCriteria: {
+        en: ["Creating with the three fields stores and returns them; without them, null.", "dueDate < issueDate → 400.", "clientNo is stable per client; clientType follows the client's persona."],
+        ar: ["الإنشاء بالحقول الثلاثة يحفظها ويعيدها؛ ودونها null.", "تاريخ استحقاق قبل الاصدار ← 400.", "رقم العميل ثابت لكل عميل؛ ونوعه حسب حسابه."],
+      },
+      testScenarios: {
+        en: ["Automated: company-invoices.service.spec, service-invoice.view.spec."],
+        ar: ["آلياً: company-invoices.service.spec و service-invoice.view.spec."],
+      },
+      updatedIn: "feat/invoice-design",
+    },
+    {
       id: "api-map-pins-real-rating",
       title: {
         en: "Map pins: a company's real rating and name, and «مميز» on listings",

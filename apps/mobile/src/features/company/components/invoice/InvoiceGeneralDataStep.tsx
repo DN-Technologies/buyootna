@@ -30,6 +30,13 @@ interface InvoiceGeneralDataStepProps {
   onChangeWarrantyMonths: (value: string) => void;
   issueDate: Date;
   onChangeIssueDate: (date: Date) => void;
+  // Optional, shown on the invoice PDF (the BUYOOTNA IVC1 design)
+  project: string;
+  onChangeProject: (value: string) => void;
+  clientLocation: string;
+  onChangeClientLocation: (value: string) => void;
+  dueDate: Date | null;
+  onChangeDueDate: (date: Date | null) => void;
 }
 
 /**
@@ -49,8 +56,15 @@ export default function InvoiceGeneralDataStep({
   onChangeWarrantyMonths,
   issueDate,
   onChangeIssueDate,
+  project,
+  onChangeProject,
+  clientLocation,
+  onChangeClientLocation,
+  dueDate,
+  onChangeDueDate,
 }: InvoiceGeneralDataStepProps) {
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showDuePicker, setShowDuePicker] = useState(false);
 
   const handleClientNameChange = (value: string) => {
     if (requestId) onSelectClient(null);
@@ -148,6 +162,78 @@ export default function InvoiceGeneralDataStep({
               onChange={(_event, selectedDate) => {
                 if (selectedDate) onChangeIssueDate(selectedDate);
                 if (Platform.OS === 'android') setShowDatePicker(false);
+              }}
+            />
+          )}
+        </View>
+
+        <View className="gap-1.5">
+          <FieldLabel text="المشروع" required={false} />
+          <TextInput
+            testID="invoice-project"
+            value={project}
+            onChangeText={onChangeProject}
+            placeholder="مثال: فيلا سكنية خاصة"
+            placeholderTextColor="#979797"
+            maxLength={100}
+            className={inputClassName}
+            style={{ writingDirection: 'rtl' }}
+          />
+        </View>
+
+        <View className="gap-1.5">
+          <FieldLabel text="موقع العميل" required={false} />
+          <TextInput
+            testID="invoice-client-location"
+            value={clientLocation}
+            onChangeText={onChangeClientLocation}
+            placeholder="مثال: السالمية، الكويت"
+            placeholderTextColor="#979797"
+            maxLength={100}
+            className={inputClassName}
+            style={{ writingDirection: 'rtl' }}
+          />
+        </View>
+
+        <View className="gap-1.5">
+          <FieldLabel text="تاريخ الاستحقاق" required={false} />
+          <TouchableOpacity
+            testID="invoice-due-date"
+            activeOpacity={0.7}
+            onPress={() => setShowDuePicker(!showDuePicker)}
+            className="h-[46px] w-full flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-white px-3"
+          >
+            <Text
+              className={`flex-1 font-cairo text-[14px] ${dueDate ? 'text-[#111111]' : 'text-[#979797]'}`}
+              style={{ writingDirection: 'rtl' }}
+            >
+              {dueDate ? formatKwDate(dueDate) : 'اختر تاريخ الاستحقاق'}
+            </Text>
+            <CalendarIcon />
+          </TouchableOpacity>
+          {dueDate ? (
+            <TouchableOpacity
+              testID="invoice-due-date-clear"
+              onPress={() => {
+                onChangeDueDate(null);
+                setShowDuePicker(false);
+              }}
+              hitSlop={8}
+            >
+              <Text className="font-cairo text-[12px] text-[#15304D]" style={{ writingDirection: 'rtl' }}>
+                إزالة تاريخ الاستحقاق
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+          {showDuePicker && (
+            <DateTimePicker
+              value={dueDate ?? issueDate}
+              minimumDate={issueDate}
+              mode="date"
+              display={Platform.OS === 'ios' ? 'compact' : 'default'}
+              onChange={(_event, selectedDate) => {
+                if (selectedDate) onChangeDueDate(selectedDate);
+                if (Platform.OS === 'android') setShowDuePicker(false);
               }}
             />
           )}

@@ -18,6 +18,13 @@ export interface ServiceInvoice {
   linkedToClient: boolean;
   warrantyMonths: string | null;
   issueDate: string;
+  // The invoice design's fields; older invoices / API builds have none
+  dueDate?: string | null;
+  project?: string | null;
+  clientLocation?: string | null;
+  clientType?: string;
+  clientNo?: string;
+  paymentStatus?: 'PAID' | 'OVERDUE' | 'PENDING';
   items: ServiceInvoiceItem[];
   subtotal: number;
   discount: number;

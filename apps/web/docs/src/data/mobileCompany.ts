@@ -9,6 +9,27 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "company-invoice-project-location-due",
+      title: {
+        en: "«اصدار فاتورة» asks for the project, the client's location and the due date (optional)",
+        ar: "«اصدار فاتورة» يطلب المشروع وموقع العميل وتاريخ الاستحقاق (اختيارية)",
+      },
+      priority: "P2",
+      story: {
+        en: "The invoice design shows «المشروع», the client's «الموقع» and «تاريخ الاستحقاق». Step 1 (بيانات عامة) adds three optional fields after تاريخ الاصدار: المشروع, موقع العميل (up to 100 characters each) and تاريخ الاستحقاق (a date picker that can't go before the issue date; «إزالة تاريخ الاستحقاق» clears it; moving the issue date after it drops it). They are sent with the invoice and printed on its PDF; past its due date an unpaid invoice reads «متأخرة».",
+        ar: "يعرض تصميم الفاتورة «المشروع» و«الموقع» و«تاريخ الاستحقاق». الخطوة 1 (بيانات عامة) تضيف ثلاثة حقول اختيارية بعد تاريخ الاصدار: المشروع، موقع العميل (حتى 100 حرف لكل منهما)، وتاريخ الاستحقاق (لا يسبق تاريخ الاصدار؛ و«إزالة تاريخ الاستحقاق» تمسحه؛ ونقل تاريخ الاصدار بعده يمسحه). تُرسل مع الفاتورة وتُطبع في ملفها؛ وبعد تاريخ الاستحقاق تظهر الفاتورة غير المدفوعة «متأخرة».",
+      },
+      acceptanceCriteria: {
+        en: ["The three fields are optional; an invoice without them is issued as before.", "A due date before the issue date can't be picked (and the API refuses it).", "The downloaded invoice shows them."],
+        ar: ["الحقول الثلاثة اختيارية؛ والفاتورة دونها تصدر كما كانت.", "لا يمكن اختيار تاريخ استحقاق قبل تاريخ الاصدار (والخادم يرفضه).", "الفاتورة المحمّلة تعرضها."],
+      },
+      testScenarios: {
+        en: ["المزيد › اصدار فاتورة: fill المشروع, موقع العميل and تاريخ الاستحقاق, send, then تحميل the invoice.", "Automated: InvoiceSteps.spec, formsDismissKeyboard.spec; API: company-invoices.service.spec."],
+        ar: ["المزيد ← اصدار فاتورة: املأ المشروع وموقع العميل وتاريخ الاستحقاق وأرسل، ثم حمّل الفاتورة.", "آلياً: InvoiceSteps.spec و formsDismissKeyboard.spec؛ والـ API: company-invoices.service.spec."],
+      },
+      updatedIn: "feat/invoice-design",
+    },
+    {
       id: "verification-license-number-length",
       title: {
         en: "Verification request: «رقم الرخصة» takes 5 to 10 digits (inline error under 5, typing stops at 10)",

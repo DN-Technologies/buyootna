@@ -62,6 +62,24 @@ export class CreateCompanyInvoiceDto {
   @IsDateString({}, { message: 'تاريخ الاصدار غير صالح' })
   issueDate: string;
 
+  // «تاريخ الاستحقاق»: not before the issue date (checked by the service)
+  @IsOptional()
+  @IsDateString({}, { message: 'تاريخ الاستحقاق غير صالح' })
+  dueDate?: string;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100, { message: 'اسم المشروع يجب ألا يتجاوز 100 حرف' })
+  project?: string;
+
+  // «الموقع» of the client, as the company typed it
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100, { message: 'موقع العميل يجب ألا يتجاوز 100 حرف' })
+  clientLocation?: string;
+
   @IsArray()
   @ArrayMinSize(1, { message: 'يجب إضافة بند واحد على الأقل' })
   @ValidateNested({ each: true })

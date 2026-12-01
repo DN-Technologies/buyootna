@@ -1,106 +1,52 @@
-
-import {
-  formatDay,
-  formatDayTime,
-  formatMoney,
-  formatWarranty,
-  paymentLine,
-} from '@/features/service-invoices/format';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
-import { savePdfToDevice,type SaveResult } from '@/shared/utils/savePdfToDevice';
+import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
+import { day, money, PAGE } from '@/shared/utils/invoicePdf/kit';
+import { statementHtml } from '@/shared/utils/invoicePdf/statement';
+import { savePdfToDevice, type SaveResult } from '@/shared/utils/savePdfToDevice';
 
-// Values come from users (service names, client names): never raw into HTML
-const esc = (value: unknown) =>
-  String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-
-const STYLE = `
-  body { font-family: -apple-system, 'Segoe UI', Tahoma, sans-serif; direction: rtl; color: #111111; padding: 28px; }
-  .header { text-align: center; margin-bottom: 18px; }
-  .logo { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
-  .company { font-size: 18px; font-weight: bold; margin-top: 8px; }
-  .muted { color: #6B6A6A; font-size: 12px; }
-  .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
-  .sep { border-top: 1px dashed #D7D7D7; margin: 10px 0; }
-  .total { font-size: 15px; font-weight: bold; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th { background: #15304D; color: #FFFFFF; padding: 10px 8px; text-align: right; }
-  td { padding: 10px 8px; border-bottom: 1px solid #E2E8F0; }
-  .footer { margin-top: 28px; text-align: center; color: #94A3B8; font-size: 11px; }
-`;
-
-const page = (body: string) => `
-  <html dir="rtl" lang="ar"><head><meta charset="utf-8" /><style>${STYLE}</style></head>
-  <body>${body}<div class="footer">بيوتنا • فواتير الخدمات</div></body></html>`;
-
-// Saved into a folder the user picks: a download, not the share sheet (QA)
-const save = (html: string, fileName: string): Promise<SaveResult> =>
-  savePdfToDevice(html, fileName);
-
-const row = (label: string, value: string) =>
-  `<div class="row"><span class="muted">${esc(label)}</span><span>${esc(value)}</span></div>`;
-
-/** One invoice as a receipt-style PDF, saved to the device. */
-export function exportServiceInvoicePdf(invoice: ServiceInvoice) {
-  const warranty = formatWarranty(invoice.warrantyMonths);
-  const items = invoice.items
-    .map((item) =>
-      row(
-        item.qty > 1 ? `${item.qty} ${item.name}` : item.name,
-        formatMoney(item.price * item.qty),
-      ),
-    )
-    .join('');
-  const html = page(`
-    <div class="header">
-      ${invoice.company.logoUrl ? `<img class="logo" src="${esc(invoice.company.logoUrl)}" />` : ''}
-      <div class="company">${esc(invoice.company.name)}</div>
-      ${invoice.company.specialty ? `<div class="muted">${esc(invoice.company.specialty)}</div>` : ''}
-    </div>
-    ${row('رقم الفاتورة', invoice.invoiceNo)}
-    ${row('تاريخ الاصدار', formatDayTime(invoice.issueDate))}
-    ${row('موجهة الى', invoice.clientName)}
-    <div class="sep"></div>
-    ${row('الخدمة', invoice.title)}
-    ${warranty ? row('كفالة الخدمة (ضمان)', warranty) : ''}
-    <div class="sep"></div>
-    ${items}
-    ${row('الخصم', formatMoney(invoice.discount))}
-    <div class="sep"></div>
-    <div class="row total"><span>الاجمالي</span><span>${esc(formatMoney(invoice.total))}</span></div>
-    <div class="row"><span class="muted">${esc(paymentLine(invoice.paidAt))}</span><span></span></div>
-  `);
-  return save(html, `فاتورة-${invoice.invoiceNo}.pdf`);
+/** One invoice in the «BUYOOTNA IVC1» client-invoice design, saved to the device. */
+export function exportServiceInvoicePdf(invoice: ServiceInvoice): Promise<SaveResult> {
+  return savePdfToDevice(
+    clientInvoiceHtml(invoice),
+    `فاتورة-${invoice.invoiceNo}.pdf`,
+    PAGE.short,
+  );
 }
 
-/** Every invoice in the current list as one table PDF. */
-export function exportServiceInvoicesPdf(invoices: ServiceInvoice[]) {
+const STATUS = { PAID: 'مدفوعة', OVERDUE: 'متأخرة', PENDING: 'بانتظار الدفع' } as const;
+
+/** The statement HTML for a list of service invoices (the design's page 1 layout). */
+export function serviceInvoicesStatementHtml(invoices: ServiceInvoice[], now = new Date()) {
   const total = invoices.reduce((sum, inv) => sum + inv.total, 0);
-  const rows = invoices
-    .map(
-      (inv, i) => `<tr>
-        <td>${i + 1}</td>
-        <td>${esc(inv.invoiceNo)}</td>
-        <td>${esc(inv.title)}</td>
-        <td>${esc(inv.company.name)}</td>
-        <td>${esc(formatDay(inv.issueDate))}</td>
-        <td>${esc(inv.paidAt ? formatDay(inv.paidAt) : 'بانتظار الدفع')}</td>
-        <td>${esc(formatMoney(inv.total))}</td>
-      </tr>`,
-    )
-    .join('');
-  const html = page(`
-    <div class="header">
-      <div class="company">فواتير الخدمات</div>
-      <div class="muted">${invoices.length} فاتورة • الإجمالي ${esc(formatMoney(total))} • ${esc(formatDay(new Date()))}</div>
-    </div>
-    <table>
-      <thead><tr><th>#</th><th>رقم الفاتورة</th><th>الخدمة</th><th>الشركة</th><th>تاريخ الاصدار</th><th>الدفع</th><th>المبلغ</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-  `);
-  return save(html, 'فواتير-الخدمات.pdf');
+  const paid = invoices.filter((inv) => inv.paidAt).length;
+  return statementHtml({
+    title: 'كشف فواتير الخدمات',
+    titleEn: 'SERVICE INVOICES STATEMENT',
+    dates: invoices.map((inv) => inv.issueDate),
+    cards: [
+      { label: 'إجمالي الفواتير', value: String(invoices.length) },
+      { label: 'الفواتير المدفوعة', value: String(paid) },
+      { label: 'المبلغ الإجمالي', value: money(total) },
+    ],
+    columns: ['رقم الفاتورة', 'الخدمة', 'الشركة', 'العميل', 'المبلغ', 'التاريخ', 'الحالة'],
+    rows: invoices.map((inv) => [
+      inv.invoiceNo,
+      inv.title,
+      inv.company.name,
+      inv.clientName,
+      money(inv.total),
+      day(inv.issueDate) || '-',
+      STATUS[inv.paymentStatus ?? (inv.paidAt ? 'PAID' : 'PENDING')],
+    ]),
+    now,
+  });
+}
+
+/** Every invoice in the current list as one statement PDF. */
+export function exportServiceInvoicesPdf(invoices: ServiceInvoice[]): Promise<SaveResult> {
+  return savePdfToDevice(
+    serviceInvoicesStatementHtml(invoices),
+    'فواتير-الخدمات.pdf',
+    PAGE.a4,
+  );
 }

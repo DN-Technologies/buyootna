@@ -204,6 +204,9 @@ export const companyService = {
     title: string;
     warrantyMonths?: string;
     issueDate: string;
+    project?: string;
+    clientLocation?: string;
+    dueDate?: string;
     items: { name: string; price: number; qty: number }[];
     discount?: number;
   }): Promise<{

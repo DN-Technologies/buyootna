@@ -58,6 +58,12 @@ export default function CreateInvoiceScreen() {
                 onChangeWarrantyMonths={wizard.setWarrantyMonths}
                 issueDate={wizard.issueDate}
                 onChangeIssueDate={wizard.setIssueDate}
+                project={wizard.project}
+                onChangeProject={wizard.setProject}
+                clientLocation={wizard.clientLocation}
+                onChangeClientLocation={wizard.setClientLocation}
+                dueDate={wizard.dueDate}
+                onChangeDueDate={wizard.setDueDate}
               />
             )}
 
