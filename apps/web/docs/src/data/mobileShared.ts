@@ -9,6 +9,45 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "invoice-pdf-design",
+      title: {
+        en: "Invoice PDFs follow the BUYOOTNA invoice design (statement and client invoice)",
+        ar: "ملفات الفواتير PDF وفق تصميم فواتير بيوتنا (الكشف وفاتورة العميل)",
+      },
+      priority: "P1",
+      story: {
+        en: "The owner's invoice design (BUYOOTNA IVC1) replaces the plain PDFs. «كشف الفواتير» (المزيد › الفواتير, for individuals, companies and offices) and one invoice from it print on A4: the Buyootna logo top left, «بيوتنا | Buyootna — منصة بيوتنا العقارية» top right, «كشف تفصيلي بجميع الفواتير والاشتراكات / DETAILED BILLING STATEMENT», the report date, «الفترة» (first to last invoice) and «رقم التقرير» (RPT-year-number), three navy cards (إجمالي الفواتير, الفواتير المدفوعة, المبلغ الإجمالي), then a light row per invoice (رقم الفاتورة, الباقة, التفاصيل, المبلغ, التاريخ, الحالة) and «تم إنشاء هذا التقرير تلقائياً…». A company's client invoice (تحميل on an invoice, for the company and the client) prints on the design's shorter page: the issuing company's own logo top left (Buyootna's when it has none), the company top right with «تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna», رقم الفاتورة / تاريخ الإصدار / تاريخ الاستحقاق / حالة الفاتورة beside اسم العميل / نوع العميل / الموقع / رقم العميل, then الخدمة الرئيسية, المشروع and مدة كفالة الخدمة, the items between the navy-and-gold bands with الخصم and الإجمالي المستحق, and «بيوتنا | Buyootna — منصة تجمع العقار والخدمات والفرص في مكان واحد.». Amounts show three decimals (600.000 د.ك). Both use Cairo and the faint logo pattern along the bottom of each page; everything is inside the file (works offline). The list of service invoices prints on the statement page. Lines an older invoice has no value for are left out.",
+        ar: "تصميم الفواتير من المالك (BUYOOTNA IVC1) يحل محل ملفات PDF البسيطة. «كشف الفواتير» (المزيد ← الفواتير، للأفراد والشركات والمكاتب) وفاتورة واحدة منه تُطبع على A4: شعار بيوتنا أعلى اليسار، و«بيوتنا | Buyootna — منصة بيوتنا العقارية» أعلى اليمين، و«كشف تفصيلي بجميع الفواتير والاشتراكات / DETAILED BILLING STATEMENT»، وتاريخ التقرير و«الفترة» (من أول فاتورة لآخرها) و«رقم التقرير»، وثلاث بطاقات كحلية (إجمالي الفواتير، الفواتير المدفوعة، المبلغ الإجمالي)، ثم صف فاتح لكل فاتورة و«تم إنشاء هذا التقرير تلقائياً…». فاتورة الشركة للعميل (تحميل، للشركة والعميل) تُطبع على صفحة التصميم الأقصر: شعار الشركة المصدرة أعلى اليسار (وشعار بيوتنا إن لم يكن لها شعار)، والشركة أعلى اليمين مع «تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna»، ورقم الفاتورة / تاريخ الإصدار / تاريخ الاستحقاق / حالة الفاتورة بجانب اسم العميل / نوع العميل / الموقع / رقم العميل، ثم الخدمة الرئيسية والمشروع ومدة كفالة الخدمة، والبنود بين الشريطين الكحلي والذهبي مع الخصم والإجمالي المستحق، و«بيوتنا | Buyootna — منصة تجمع العقار والخدمات والفرص في مكان واحد.». المبالغ بثلاث خانات عشرية (600.000 د.ك). كلاهما بخط Cairo ونقش الشعار الخفيف أسفل كل صفحة، وكل شيء داخل الملف (يعمل دون اتصال). وقائمة فواتير الخدمات تُطبع على صفحة الكشف. والسطور التي لا قيمة لها في فاتورة قديمة تُترك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المزيد › الفواتير › export: the PDF matches the design's statement page (logo, header block, title, three cards, rows, footer, logo pattern).",
+          "تحميل on a client invoice (company and client): the PDF matches the design's invoice page, with the client type, client number, status and, when set, the due date, project and location.",
+          "Long statements continue on the next page with the pattern at the bottom of each.",
+          "Arabic text and amounts read correctly (Cairo), also with no connection.",
+        ],
+        ar: [
+          "المزيد ← الفواتير ← تصدير: الملف يطابق صفحة الكشف في التصميم.",
+          "تحميل فاتورة عميل (الشركة والعميل): الملف يطابق صفحة الفاتورة في التصميم، مع نوع العميل ورقمه والحالة، وتاريخ الاستحقاق والمشروع والموقع عند وجودها.",
+          "الكشف الطويل يكمل في الصفحة التالية والنقش أسفل كل صفحة.",
+          "النص العربي والمبالغ صحيحة (Cairo)، حتى دون اتصال.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Export the statement as an individual, a company and an office; download one invoice; open the PDFs on iPhone and Android and compare with the design (BUYOOTNA IVC1 pages 1 and 5).",
+          "As a company, issue an invoice with project, location and due date and download it; then download an older invoice (those lines absent).",
+          "Automated: invoicePdf.spec.",
+        ],
+        ar: [
+          "صدّر الكشف كفرد وشركة ومكتب، وحمّل فاتورة، وافتح الملفات على iPhone وAndroid وقارنها بالتصميم.",
+          "كشركة، أصدر فاتورة بمشروع وموقع وتاريخ استحقاق وحمّلها؛ ثم حمّل فاتورة قديمة.",
+          "آلياً: invoicePdf.spec.",
+        ],
+      },
+      updatedIn: "feat/invoice-design",
+    },
+    {
       id: "mobile-map-figma-redesign",
       title: {
         en: "The map screen matches the design: pins, header, menus, cards and «إضافة»",

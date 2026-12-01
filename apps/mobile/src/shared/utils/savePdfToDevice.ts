@@ -49,8 +49,10 @@ function writeInto(directory: Directory, fileName: string, bytes: Uint8Array) {
 export async function savePdfToDevice(
   html: string,
   fileName: string,
+  // The page in points (the invoice design's A4 / short page); default Letter
+  page?: { width: number; height: number },
 ): Promise<SaveResult> {
-  const { uri } = await Print.printToFileAsync({ html });
+  const { uri } = await Print.printToFileAsync({ html, ...page });
   const bytes = await new File(uri).bytes();
 
   if (Platform.OS === 'ios') return shareOnIos(fileName, bytes);

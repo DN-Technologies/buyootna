@@ -151,6 +151,49 @@ describe('CompanyInvoicesService', () => {
     expect(result.invoice.linkedToClient).toBe(false);
   });
 
+  // The invoice design (BUYOOTNA IVC1)
+  it('keeps the due date, project and client location', async () => {
+    const result = await service.create('co-1', {
+      ...dto,
+      clientName: 'خالد العتيبي',
+      dueDate: '2026-07-12T00:00:00.000Z',
+      project: 'فيلا سكنية خاصة',
+      clientLocation: 'السالمية، الكويت',
+    });
+
+    expect(firstArg(prisma.companyInvoice.create).data).toMatchObject({
+      dueDate: new Date('2026-07-12T00:00:00.000Z'),
+      project: 'فيلا سكنية خاصة',
+      clientLocation: 'السالمية، الكويت',
+    });
+    expect(result.invoice).toMatchObject({
+      project: 'فيلا سكنية خاصة',
+      clientLocation: 'السالمية، الكويت',
+      clientType: 'عميل خارجي',
+    });
+    expect(result.invoice.clientNo).toMatch(/^CUS-\d{5}$/);
+  });
+
+  it('stores none of them when left empty', async () => {
+    await service.create('co-1', { ...dto, clientName: 'عميل' });
+    expect(firstArg(prisma.companyInvoice.create).data).toMatchObject({
+      dueDate: null,
+      project: null,
+      clientLocation: null,
+    });
+  });
+
+  it('refuses a due date before the issue date', async () => {
+    await expect(
+      service.create('co-1', {
+        ...dto,
+        clientName: 'عميل',
+        dueDate: '2026-07-01T00:00:00.000Z',
+      }),
+    ).rejects.toThrow('تاريخ الاستحقاق يجب ألا يسبق تاريخ الاصدار');
+    expect(prisma.companyInvoice.create).not.toHaveBeenCalled();
+  });
+
   it('without a request, a client name is required', async () => {
     await expect(service.create('co-1', dto)).rejects.toThrow(
       'اسم العميل مطلوب',

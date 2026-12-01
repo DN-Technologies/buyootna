@@ -216,6 +216,11 @@ model CompanyInvoice {
   title          String
   warrantyMonths String?
   issueDate      DateTime
+  // The invoice design's «تاريخ الاستحقاق», «المشروع» and the client's
+  // «الموقع»; optional (older invoices have none)
+  dueDate        DateTime?
+  project        String?
+  clientLocation String?
   items          Json
   subtotal       Float
   discount       Float    @default(0)
