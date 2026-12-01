@@ -109,7 +109,7 @@ export default function FavoriteCompanyCard({
 
         {/* Projects Column (Center) */}
         <View className="flex-1 items-center">
-          <Text className="font-cairo-medium text-xs text-right text-[#111111]">
+          <Text className="font-cairo-medium text-xs text-left text-[#111111]">
             {projectsCount}
           </Text>
           <Text className="font-cairo text-[11px] text-[#6B6A6A]">

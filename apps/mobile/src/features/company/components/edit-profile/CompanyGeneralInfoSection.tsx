@@ -21,6 +21,7 @@ import type { CompanyIdentityFields } from './useCompanyEditProfile';
 // their style-override props so both screens stay visually on-design.
 const LABEL_CLASS = 'mb-1.5 font-cairo-medium text-[14px] text-[#111111]';
 const INPUT_CLASS =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'h-[46px] rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo-regular text-[14px] text-[#111111]';
 const PILL_CLASS =
   'h-[46px] flex-row items-center justify-center gap-1.5 rounded-[8px] border border-[#ECECEC] bg-white px-3';

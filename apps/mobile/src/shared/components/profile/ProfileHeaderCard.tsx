@@ -69,7 +69,7 @@ export default function ProfileHeaderCard({
               style={{ flexDirection: 'row' }}
               className="items-center gap-1"
             >
-              <Text className="text-right font-cairo-bold text-lg text-[#111111]">
+              <Text className="text-left font-cairo-bold text-lg text-[#111111]">
                 {userProfile.name}
               </Text>
               {userProfile.role !== 'INDIVIDUAL' && (

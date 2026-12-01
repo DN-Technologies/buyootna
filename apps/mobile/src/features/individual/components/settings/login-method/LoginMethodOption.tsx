@@ -55,7 +55,7 @@ export default function LoginMethodOption({
       </View>
       {!!subtitle && (
         <Text
-          className="mt-1 text-right font-cairo text-[12px] text-[#6B6A6A]"
+          className="mt-1 text-left font-cairo text-[12px] text-[#6B6A6A]"
           style={{ writingDirection: 'ltr' }}
         >
           {subtitle}

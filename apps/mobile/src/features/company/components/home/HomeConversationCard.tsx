@@ -56,7 +56,7 @@ export default function HomeConversationCard({
 
           <View className="h-[22px] w-full flex-row items-center justify-between">
             <Text
-              className="flex-1 text-right font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
+              className="flex-1 text-left font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
               style={{ writingDirection: 'rtl' }}
               numberOfLines={1}
               ellipsizeMode="tail"

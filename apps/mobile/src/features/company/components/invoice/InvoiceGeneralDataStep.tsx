@@ -4,11 +4,12 @@ import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
 import { CalendarIcon } from '@/assets/icons/company-add';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
-
-import FieldLabel from './FieldLabel';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
+import FieldLabel from './FieldLabel';
+
 const inputClassName =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
 
 const formatKwDate = (date: Date) =>

@@ -49,6 +49,9 @@ pnpm --filter buyootna test --passWithNoTests
 
 # Type Check Mobile App
 npx --prefix apps/mobile tsc --noEmit
+
+# RTL text alignment check (also in CI; see docs/ai/context.md rule 6)
+pnpm --filter buyootna lint:rtl
 ```
 
 ### Database Operations

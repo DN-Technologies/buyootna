@@ -2,6 +2,7 @@ const { defineConfig } = require("eslint/config");
 const expoConfig = require("eslint-config-expo/flat");
 const simpleImportSort = require("eslint-plugin-simple-import-sort");
 const globals = require("globals");
+const rtlAlignment = require("./eslint.rtl-rule");
 
 module.exports = defineConfig([
   ...expoConfig,
@@ -39,4 +40,5 @@ module.exports = defineConfig([
       "simple-import-sort/exports": "error",
     },
   },
+  rtlAlignment,
 ]);

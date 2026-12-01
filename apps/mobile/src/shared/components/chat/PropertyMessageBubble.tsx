@@ -169,7 +169,7 @@ export default function PropertyMessageBubble({
             <View className="flex-row items-center gap-1.5">
               <LocationIcon size={12} color="#7E8A97" />
               <Text
-                className="text-right font-cairo-medium text-[11px] text-[#7E8A97]"
+                className="text-left font-cairo-medium text-[11px] text-[#7E8A97]"
                 numberOfLines={1}
               >
                 {property.location}

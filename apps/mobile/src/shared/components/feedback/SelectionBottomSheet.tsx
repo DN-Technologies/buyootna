@@ -88,7 +88,7 @@ const SelectionBottomSheet = forwardRef<
                 className={`flex-row items-center justify-between border-b border-gray-100 py-4 ${isSelected ? 'rounded-xl border-transparent bg-blue-50 px-3' : ''}`}
               >
                 <Text
-                  className={`text-right font-cairo-medium text-base ${isSelected ? 'font-cairo-bold text-[#15304D]' : 'text-[#111111]'}`}
+                  className={`text-left font-cairo-medium text-base ${isSelected ? 'font-cairo-bold text-[#15304D]' : 'text-[#111111]'}`}
                 >
                   {option}
                 </Text>
