@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   BillIcon,
   ChatIcon,
+  ClientsIcon,
   LogoutDoorIcon,
   MoneyIcon,
   PortfolioIcon,
@@ -148,6 +149,13 @@ export default function CompanyMoreScreen() {
                   compact
                   chevronColor="#6B6A6A"
                   onPress={() => router.push('/company-service-invoices')}
+                />
+                <MenuItem
+                  icon={ClientsIcon}
+                  title="قائمة العملاء"
+                  compact
+                  chevronColor="#6B6A6A"
+                  onPress={() => router.push('/company-clients' as never)}
                 />
               </View>
             </View>

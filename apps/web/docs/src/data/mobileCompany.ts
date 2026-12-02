@@ -9,6 +9,133 @@ export const mobileCompany: DocSection = {
   },
   stories: [
     {
+      id: "company-client-list",
+      title: {
+        en: "«قائمة العملاء»: the company's own client book",
+        ar: "«قائمة العملاء»: دفتر عملاء الشركة",
+      },
+      story: {
+        en: "المزيد › ادارة الأعمال › «قائمة العملاء» lists the company's clients: search by name, phone or email; the pills الكل / نشطون / خارجيون / مميزون; the sort button (الكل = pinned first then by last dealing, الأحدث / الأقدم أولاً by date added); four cards (إجمالي العملاء, عملاء جدد هذا الشهر — since the 1st in Kuwait time, لديهم طلبات نشطة, خارجيون). A row shows the photo, the internal name (else the name), «N طلبات · N فواتير», the status (نشط / مميز / خارج التطبيق), its colour dot and a pin when pinned. «اضافة عميل» adds someone the company dealt with (gold «+», with «تراجع» in the toast) or «اضافة عميل خارجي» (a name and a phone or email). A client's page has نظرة عامة / الطلبات / الفواتير / الملاحظات: four cards, the details (internal name, status, phone, email, client type, date added, last dealing, total invoice value), call and chat buttons for app users, the requests by status, the invoices and the notes; «اصدار فاتورة» and «ابدأ المحادثة» (app users) at the bottom. ⋮ (or a long press on a row) opens «اضافة اسم داخلي» / «تمييز العميل» (name and colour), «تغيير الحالة», pin / unpin (toast with «تراجع»), «اضافة ملاحظة» and «الحذف من قائمة العملاء» (asks first; invoices and requests stay, the notes go). A request opened from the client's page has تفاصيل الطلب / الفواتير / الملاحظات: the request's invoice count and value, its invoices and notes (added notes are tied to the request), and the usual accept / reject / invoice actions. All of this is private to the company.",
+        ar: "المزيد ← ادارة الأعمال ← «قائمة العملاء» تعرض عملاء الشركة: بحث بالاسم أو الهاتف أو البريد؛ الكل / نشطون / خارجيون / مميزون؛ زر الترتيب (الكل = المثبّتون أولاً ثم بآخر تعامل، الأحدث / الأقدم أولاً بتاريخ الإضافة)؛ أربع بطاقات (إجمالي العملاء، عملاء جدد هذا الشهر — منذ أول الشهر بتوقيت الكويت، لديهم طلبات نشطة، خارجيون). الصف: الصورة، الاسم الداخلي (وإلا الاسم)، «N طلبات · N فواتير»، الحالة (نشط / مميز / خارج التطبيق)، نقطة اللون ودبوس عند التثبيت. «اضافة عميل» تضيف من تعاملت معه الشركة («+» ذهبي مع «تراجع») أو «اضافة عميل خارجي» (اسم وهاتف أو بريد). صفحة العميل: نظرة عامة / الطلبات / الفواتير / الملاحظات مع البطاقات والتفاصيل وأزرار الاتصال والمحادثة لمستخدمي التطبيق، وفي الأسفل «اصدار فاتورة» و«ابدأ المحادثة». ⋮ (أو ضغطة مطوّلة على الصف): «اضافة اسم داخلي» / «تمييز العميل»، «تغيير الحالة»، التثبيت وإلغاؤه (مع «تراجع»)، «اضافة ملاحظة»، «الحذف من قائمة العملاء» (بعد التأكيد؛ تبقى الفواتير والطلبات وتُحذف الملاحظات). الطلب المفتوح من صفحة العميل: تفاصيل الطلب / الفواتير / الملاحظات مع عدد فواتير الطلب وقيمتها وملاحظاته وإجراءات القبول والرفض والفاتورة المعتادة. كل ذلك خاص بالشركة.",
+      },
+      priority: "P1",
+      acceptanceCriteria: {
+        en: [
+          "Only people the company dealt with can be added from the app; anyone else is added as an outside client.",
+          "Pinned clients come first; a pin, name, colour, status or note shows at once on the list and the page.",
+          "Removing a client keeps its invoices and requests.",
+          "Another company (or the client) never sees this list.",
+        ],
+        ar: [
+          "لا يُضاف من التطبيق إلا من تعاملت معهم الشركة؛ وغيرهم كعميل خارجي.",
+          "المثبّتون أولاً؛ والاسم واللون والحالة والملاحظة تظهر فوراً في القائمة والصفحة.",
+          "حذف العميل يُبقي فواتيره وطلباته.",
+          "لا ترى القائمة شركة أخرى ولا العميل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Add a client with «+» and undo it; add an outside client; pin, name and colour one; change its status; add, edit and delete a note; remove it.",
+          "Filter and sort the list; search by phone in Arabic digits.",
+          "Open a request from a client's page: its invoices and notes; add a note there.",
+          "Automated: companyClients.spec; API: company-clients.service.spec, clients-invoices.e2e-spec.",
+        ],
+        ar: [
+          "أضف عميلاً بـ «+» ثم تراجع؛ أضف عميلاً خارجياً؛ ثبّت وسمِّ ولوّن عميلاً؛ غيّر حالته؛ أضف ملاحظة وعدّلها واحذفها؛ احذفه.",
+          "صفِّ القائمة ورتّبها؛ ابحث برقم هاتف بأرقام عربية.",
+          "افتح طلباً من صفحة العميل: فواتيره وملاحظاته؛ أضف ملاحظة.",
+          "آلياً: companyClients.spec؛ والـ API: company-clients.service.spec و clients-invoices.e2e-spec.",
+        ],
+      },
+      figmaFrameUrls: [
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11012-44629", label: { en: "The list", ar: "القائمة" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11071-151310", label: { en: "A client", ar: "صفحة العميل" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11168-31816", label: { en: "The row menu", ar: "قائمة الإجراءات" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11180-33943", label: { en: "A request from a client", ar: "طلب من صفحة العميل" } },
+      ],
+      updatedIn: "feat/company-clients-app",
+    },
+    {
+      id: "company-invoice-to-clients",
+      title: {
+        en: "«اصدار فاتورة» picks a client, can link a request, and emails / texts outside clients",
+        ar: "«اصدار فاتورة» يختار العميل ويربط الطلب ويرسل للعميل الخارجي بالبريد أو الرسائل",
+      },
+      story: {
+        en: "Step 1's «العميل» drops down the company's clients and the people it dealt with (badges قائمة العملاء / فاتورة سابقة / طلب خدمة, «2 فاتورة · 3 طلبات», «آخر تعامل»; typing searches); «+» adds one to the list with «تراجع»; «اضافة عميل خارجي» takes a name and a phone or email (and «حفظه في قائمة العملاء»). «الفاتورة إلى» then shows the client; for app users «طلب الخدمة المرتبط» links one of their accepted or completed requests or «بدون ربط بطلب خدمة» (an app user gets the invoice in the app either way). «الاسم في الفاتورة» is the name printed on it (starts as the client's name). رقم الفاتورة is locked. Sending to an outside client with a contact first asks: البريد الالكتروني / رسالة نصية SMS («متبقي N رسالة» from the plan) / both / إنشاء فقط — options without the contact or with no SMS left are off. The success sheet says how it went (and what didn't go out), with عرض الفواتير / انشاء فاتورة جديدة / «مشاركة الفاتورة» (shares the PDF); the share sheet no longer opens by itself. Opened from a client's page or an accepted request, the client (and request) are already picked.",
+        ar: "«العميل» في الخطوة الأولى يعرض عملاء الشركة ومن تعاملت معهم (قائمة العملاء / فاتورة سابقة / طلب خدمة، «2 فاتورة · 3 طلبات»، «آخر تعامل»؛ والكتابة تبحث)؛ «+» يضيفه للقائمة مع «تراجع»؛ «اضافة عميل خارجي» اسم وهاتف أو بريد (و«حفظه في قائمة العملاء»). ثم «الفاتورة إلى» تعرض العميل، ولمستخدم التطبيق «طلب الخدمة المرتبط» لربط طلب مقبول أو مكتمل أو «بدون ربط بطلب خدمة» (وتصله الفاتورة في التطبيق في الحالتين). «الاسم في الفاتورة» هو المطبوع عليها. رقم الفاتورة مقفل. للعميل الخارجي: البريد / رسالة SMS («متبقي N رسالة» من الباقة) / الاثنين / إنشاء فقط، وتتعطل الخيارات بلا وسيلة تواصل أو رصيد. شاشة النجاح تذكر ما أُرسل وما لم يُرسل، مع عرض الفواتير / انشاء فاتورة جديدة / «مشاركة الفاتورة» (ملف PDF)؛ ولم تعد المشاركة تفتح وحدها. ومن صفحة العميل أو طلب مقبول يكون العميل (والطلب) مختاراً.",
+      },
+      priority: "P1",
+      acceptanceCriteria: {
+        en: [
+          "An app user gets the invoice in «فواتير الخدمات» with or without a linked request.",
+          "Only the client's accepted or completed requests can be linked.",
+          "SMS is offered only with a phone and SMS left this period; it uses one from the allowance.",
+          "The printed name is «الاسم في الفاتورة».",
+        ],
+        ar: [
+          "تصل الفاتورة لمستخدم التطبيق مع ربط طلب أو بدونه.",
+          "لا يُربط إلا طلب مقبول أو مكتمل لنفس العميل.",
+          "الرسالة النصية فقط مع رقم هاتف ورصيد في الفترة، وتُخصم من الرصيد.",
+          "الاسم المطبوع هو «الاسم في الفاتورة».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Invoice an app user without a request; check their فواتير الخدمات.",
+          "Invoice an outside client by SMS: «متبقي N رسالة» drops by one; the text carries the private link.",
+          "Use up the SMS allowance: SMS is off and the success sheet says it wasn't sent.",
+          "Automated: InvoiceSteps.spec, formsDismissKeyboard.spec, companyClients.spec.",
+        ],
+        ar: [
+          "أصدر فاتورة لمستخدم تطبيق بلا طلب وتحقق من فواتير الخدمات لديه.",
+          "أصدر فاتورة لعميل خارجي برسالة نصية: ينقص «متبقي N رسالة» واحدة والرسالة فيها الرابط الخاص.",
+          "عند نفاد الرصيد: يتعطل الخيار وتذكر شاشة النجاح أنها لم تُرسل.",
+          "آلياً: InvoiceSteps.spec و formsDismissKeyboard.spec و companyClients.spec.",
+        ],
+      },
+      figmaFrameUrls: [
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11057-13426", label: { en: "The client picker", ar: "اختيار العميل" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11057-13559", label: { en: "Step 1 with a request", ar: "الخطوة الأولى مع طلب" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11057-13762", label: { en: "Linking a request", ar: "ربط طلب" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11057-13478", label: { en: "An outside client", ar: "عميل خارجي" } },
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10981-186698", label: { en: "Sent", ar: "تم الإرسال" } },
+      ],
+      updatedIn: "feat/company-clients-app",
+    },
+    {
+      id: "company-invoice-details-cancel",
+      title: {
+        en: "Invoice details: تحميل / مشاركة / حذف (cancel) and تحديد كمدفوعة",
+        ar: "تفاصيل الفاتورة: تحميل / مشاركة / حذف (إلغاء) وتحديد كمدفوعة",
+      },
+      story: {
+        en: "A company's invoice (فواتير الخدمات, a client's page, a request) opens تفاصيل الفاتورة with تحميل (saves the PDF), مشاركة (shares the PDF) and, while unpaid, حذف and «تحديد كمدفوعة». حذف asks first, then cancels it: it leaves the company's list, the client sees it «ملغاة» and is notified, its number is never reused. A cancelled one shows «ملغاة» on top.",
+        ar: "فاتورة الشركة (فواتير الخدمات، صفحة العميل، الطلب) تفتح تفاصيل الفاتورة مع تحميل (حفظ PDF) ومشاركة (مشاركة PDF)، وما دامت غير مدفوعة: حذف و«تحديد كمدفوعة». حذف يسأل أولاً ثم يلغيها: تختفي من قائمة الشركة، ويراها العميل «ملغاة» ويُبلّغ، ولا يُعاد استخدام رقمها. والملغاة تظهر «ملغاة» أعلاها.",
+      },
+      priority: "P1",
+      acceptanceCriteria: {
+        en: ["A paid invoice has no حذف.", "Nothing is cancelled without the confirmation.", "The client sees «ملغاة»."],
+        ar: ["لا حذف للفاتورة المدفوعة.", "لا إلغاء بلا تأكيد.", "يرى العميل «ملغاة»."],
+      },
+      testScenarios: {
+        en: [
+          "Cancel an unpaid invoice; check the client's view and notification.",
+          "Share an invoice: the PDF opens in the share sheet.",
+          "Automated: ServiceInvoicesScreen.spec; API: clients-invoices.e2e-spec.",
+        ],
+        ar: [
+          "ألغِ فاتورة غير مدفوعة وتحقق من عرض العميل وإشعاره.",
+          "شارك فاتورة: يظهر ملف PDF في المشاركة.",
+          "آلياً: ServiceInvoicesScreen.spec؛ والـ API: clients-invoices.e2e-spec.",
+        ],
+      },
+      figmaFrameUrls: [
+        { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11180-36351", label: { en: "Invoice details", ar: "تفاصيل الفاتورة" } },
+      ],
+      updatedIn: "feat/company-clients-app",
+    },
+    {
       id: "company-invoice-project-location-due",
       title: {
         en: "«اصدار فاتورة» asks for the project, the client's location and the due date (optional)",

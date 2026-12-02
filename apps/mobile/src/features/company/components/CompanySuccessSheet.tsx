@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
 import { forwardRef, useCallback } from 'react';
@@ -12,6 +13,12 @@ interface CompanySuccessSheetProps {
   onPrimary: () => void;
   secondaryLabel: string;
   onSecondary: () => void;
+  // A third, outlined action (the invoice's «مشاركة الفاتورة»)
+  tertiaryLabel?: string;
+  onTertiary?: () => void;
+  tertiaryLoading?: boolean;
+  // A line under the description (how an invoice went out)
+  note?: string | null;
 }
 
 /**
@@ -24,7 +31,18 @@ const CompanySuccessSheet = forwardRef<
   CompanySuccessSheetProps
 >(
   (
-    { title, description, primaryLabel, onPrimary, secondaryLabel, onSecondary },
+    {
+      title,
+      description,
+      primaryLabel,
+      onPrimary,
+      secondaryLabel,
+      onSecondary,
+      tertiaryLabel,
+      onTertiary,
+      tertiaryLoading = false,
+      note,
+    },
     ref,
   ) => {
     const renderBackdrop = useCallback(
@@ -72,6 +90,15 @@ const CompanySuccessSheet = forwardRef<
                 >
                   {description}
                 </Text>
+                {note ? (
+                  <Text
+                    testID="company-success-note"
+                    className="text-center font-cairo-medium text-[13px] leading-[20px] text-[#B97500]"
+                    style={{ writingDirection: 'rtl' }}
+                  >
+                    {note}
+                  </Text>
+                ) : null}
               </View>
             </View>
 
@@ -102,6 +129,23 @@ const CompanySuccessSheet = forwardRef<
                   {secondaryLabel}
                 </Text>
               </TouchableOpacity>
+              {tertiaryLabel && onTertiary ? (
+                <TouchableOpacity
+                  testID="company-success-tertiary"
+                  activeOpacity={0.85}
+                  disabled={tertiaryLoading}
+                  onPress={onTertiary}
+                  className="h-12 w-full flex-row items-center justify-center gap-2 rounded-[24px] border border-[#15304D] bg-white"
+                >
+                  <Feather name="share-2" size={16} color="#15304D" />
+                  <Text
+                    className="font-cairo-semibold text-[14px] leading-[21px] text-[#15304D]"
+                    style={{ letterSpacing: 0.28 }}
+                  >
+                    {tertiaryLoading ? '...' : tertiaryLabel}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           </View>
         </SafeBottomSheetView>

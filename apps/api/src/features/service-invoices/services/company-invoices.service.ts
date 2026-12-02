@@ -359,6 +359,8 @@ export class CompanyInvoicesService {
         id: true,
         title: true,
         updatedAt: true,
+        completedAt: true,
+        clientIdentityId: true,
         clientIdentity: {
           select: {
             individualData: { select: { name: true } },
@@ -374,6 +376,9 @@ export class CompanyInvoicesService {
       title: r.title,
       clientName: personaName(r.clientIdentity),
       acceptedAt: r.updatedAt,
+      // «طلب الخدمة المرتبط»: whose request it is, and «مكتمل»
+      clientIdentityId: r.clientIdentityId,
+      completedAt: r.completedAt,
     }));
   }
 

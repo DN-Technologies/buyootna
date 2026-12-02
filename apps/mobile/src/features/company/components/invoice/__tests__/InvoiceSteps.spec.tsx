@@ -36,6 +36,47 @@ jest.mock('@react-native-community/datetimepicker', () => 'DateTimePicker');
 
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 
+// «العميل»'s dropdown reads the company's clients
+jest.mock('@/features/company-clients/hooks/useCompanyClients', () => ({
+  useClientCandidates: () => ({
+    isLoading: false,
+    candidates: [
+      {
+        clientId: 'cl-1',
+        identityId: 'p-1',
+        name: 'محمد خالد',
+        internalName: null,
+        avatarUrl: null,
+        phone: null,
+        email: null,
+        isExternal: false,
+        inList: true,
+        hasRequest: true,
+        requestsCount: 3,
+        invoicesCount: 2,
+        lastDealtAt: '2026-11-20T10:00:00Z',
+        lastInvoiceAt: '2026-11-20T10:00:00Z',
+      },
+      {
+        clientId: null,
+        identityId: 'p-2',
+        name: 'سالم',
+        internalName: null,
+        avatarUrl: null,
+        phone: null,
+        email: null,
+        isExternal: false,
+        inList: false,
+        hasRequest: true,
+        requestsCount: 1,
+        invoicesCount: 0,
+        lastDealtAt: null,
+        lastInvoiceAt: null,
+      },
+    ],
+  }),
+}));
+
 const ITEMS = [
   { name: 'دهانات', price: 200, qty: 2 },
   { name: 'ارضيات', price: 900, qty: 1 },
@@ -59,18 +100,28 @@ describe('InvoiceProgressBar', () => {
 
 describe('InvoiceGeneralDataStep', () => {
   let dueDate: Date | null = null;
-  const setup = (requestId: string | null, clientName = '') => {
-    const onChangeProject = jest.fn();
-    const onChangeClientLocation = jest.fn();
-    const onChangeDueDate = jest.fn();
-    const onChangeClientName = jest.fn();
-    const onSelectClient = jest.fn();
+  type Client = Parameters<typeof InvoiceGeneralDataStep>[0]['client'];
+  const setup = (client: Client = null, contactError: string | null = null) => {
+    const handlers = {
+      onChangeProject: jest.fn(),
+      onChangeClientLocation: jest.fn(),
+      onChangeDueDate: jest.fn(),
+      onPickCandidate: jest.fn(),
+      onAddCandidate: jest.fn(),
+      onOpenExternal: jest.fn(),
+      onChangeContact: jest.fn(),
+      onChangeBilledName: jest.fn(),
+      onChangeRequest: jest.fn(),
+    };
     const utils = render(
       <InvoiceGeneralDataStep
-        clientName={clientName}
-        onChangeClientName={onChangeClientName}
-        requestId={requestId}
-        onSelectClient={onSelectClient}
+        client={client}
+        addingId={null}
+        contact=""
+        contactError={contactError}
+        billedName={client?.name ?? ''}
+        linkable={client?.kind === 'list' || client?.kind === 'user'}
+        linkedRequest={null}
         invoiceNo="INV-2026-000245"
         title=""
         onChangeTitle={jest.fn()}
@@ -79,19 +130,17 @@ describe('InvoiceGeneralDataStep', () => {
         issueDate={new Date('2027-04-15T09:00:00Z')}
         onChangeIssueDate={jest.fn()}
         project=""
-        onChangeProject={onChangeProject}
         clientLocation=""
-        onChangeClientLocation={onChangeClientLocation}
         dueDate={dueDate}
-        onChangeDueDate={onChangeDueDate}
+        {...handlers}
       />,
     );
-    return { utils, onChangeClientName, onSelectClient, onChangeProject, onChangeClientLocation, onChangeDueDate };
+    return { utils, ...handlers };
   };
 
   // The invoice design (BUYOOTNA IVC1): optional المشروع, موقع العميل, تاريخ الاستحقاق
   it('takes a project and the client location', async () => {
-    const { utils, onChangeProject, onChangeClientLocation } = setup(null);
+    const { utils, onChangeProject, onChangeClientLocation } = setup();
     const screen = await utils;
     await fireEvent.changeText(screen.getByTestId('invoice-project'), 'فيلا سكنية خاصة');
     await fireEvent.changeText(screen.getByTestId('invoice-client-location'), 'السالمية، الكويت');
@@ -100,12 +149,12 @@ describe('InvoiceGeneralDataStep', () => {
   });
 
   it('asks for a due date until one is picked, which can be removed', async () => {
-    const empty = await setup(null).utils;
+    const empty = await setup().utils;
     expect(empty.getByText('اختر تاريخ الاستحقاق')).toBeTruthy();
     expect(empty.queryByTestId('invoice-due-date-clear')).toBeNull();
 
     dueDate = new Date('2027-04-22T09:00:00Z');
-    const { utils, onChangeDueDate } = setup(null);
+    const { utils, onChangeDueDate } = setup();
     const picked = await utils;
     expect(picked.queryByText('اختر تاريخ الاستحقاق')).toBeNull();
     await fireEvent.press(picked.getByTestId('invoice-due-date-clear'));
@@ -113,37 +162,73 @@ describe('InvoiceGeneralDataStep', () => {
     dueDate = null;
   });
 
-  it('shows the five fields of بيانات عامة', async () => {
-    const { getByText, getByPlaceholderText, getByDisplayValue } =
-      await setup(null).utils;
+  it('shows the fields of بيانات عامة (Figma 10981-186338)', async () => {
+    const { getByText, getByPlaceholderText, getByDisplayValue } = await setup().utils;
 
     expect(getByText('بيانات عامة')).toBeTruthy();
-    expect(getByPlaceholderText('اسم العميل')).toBeTruthy();
+    expect(getByPlaceholderText('اختر العميل')).toBeTruthy();
+    expect(getByPlaceholderText('الاسم في الفاتورة')).toBeTruthy();
     expect(getByDisplayValue('INV-2026-000245')).toBeTruthy();
-    expect(
-      getByPlaceholderText('اكتب عنوان للفاتورة حسب ما تم عمله'),
-    ).toBeTruthy();
+    expect(getByPlaceholderText('اكتب عنوان للفاتورة حسب ما تم عمله')).toBeTruthy();
     expect(getByPlaceholderText('اكتب فترة بالشهور')).toBeTruthy();
     expect(getByText(/^تاريخ الاصدار/)).toBeTruthy();
   });
 
-  it('warns that a typed client will not get the invoice in the app', async () => {
-    const { getByText } = await setup(null, 'محمد').utils;
+  // Frames 11059-14230 / 11057-13426: the list drops down; «+» adds
+  it('drops down the clients with their badges, «+» and «اضافة عميل خارجي»', async () => {
+    const { utils, onPickCandidate, onAddCandidate, onOpenExternal } = setup();
+    const s = await utils;
+    expect(s.queryByTestId('invoice-client-dropdown')).toBeNull();
+    await fireEvent(s.getByTestId('invoice-client-field'), 'focus');
+    expect(s.getByText('قائمة العملاء')).toBeTruthy();
+    expect(s.getByText('طلب خدمة')).toBeTruthy();
+    expect(s.getByText('2 فاتورة · 3 طلبات')).toBeTruthy();
 
-    expect(getByText('لن تصل الفاتورة لحساب العميل في التطبيق')).toBeTruthy();
+    await fireEvent.press(s.getByTestId('candidate-add-p-2'));
+    expect(onAddCandidate).toHaveBeenCalledWith(expect.objectContaining({ identityId: 'p-2' }));
+    // Already in the list: its «+» is off
+    expect(s.getByTestId('candidate-add-cl-1')).toBeDisabled();
+
+    await fireEvent.press(s.getByTestId('candidate-cl-1'));
+    expect(onPickCandidate).toHaveBeenCalledWith(expect.objectContaining({ clientId: 'cl-1' }));
+    expect(s.queryByTestId('invoice-client-dropdown')).toBeNull();
+
+    await fireEvent(s.getByTestId('invoice-client-field'), 'focus');
+    await fireEvent.press(s.getByTestId('candidate-external'));
+    expect(onOpenExternal).toHaveBeenCalled();
   });
 
-  it('unlinks the picked client when its name is typed over', async () => {
-    const { utils, onChangeClientName, onSelectClient } = setup(
-      'req-1',
-      'محمد علي',
-    );
-    const { getByTestId, queryByText } = await utils;
+  // Frame 11057-13559: «الفاتورة إلى» and «طلب الخدمة المرتبط»
+  it('shows who it is for and the linked request, with «تغيير»', async () => {
+    const { utils, onChangeRequest } = setup({
+      kind: 'list',
+      clientId: 'cl-1',
+      identityId: 'p-1',
+      name: 'محمد خالد',
+      avatarUrl: null,
+      isExternal: false,
+      phone: null,
+      email: null,
+      lastInvoiceAt: '2026-11-20T10:00:00Z',
+    });
+    const s = await utils;
+    expect(s.getByText('الفاتورة إلى')).toBeTruthy();
+    expect(s.getByText('آخر فاتورة: 20 نوفمبر 2026')).toBeTruthy();
+    expect(s.getByText('بدون ربط بطلب خدمة')).toBeTruthy();
+    await fireEvent.press(s.getByTestId('invoice-request-change'));
+    expect(onChangeRequest).toHaveBeenCalled();
+  });
 
-    expect(queryByText('لن تصل الفاتورة لحساب العميل في التطبيق')).toBeNull();
-    await fireEvent.changeText(getByTestId('invoice-client-name'), 'سالم');
-    expect(onSelectClient).toHaveBeenCalledWith(null);
-    expect(onChangeClientName).toHaveBeenCalledWith('سالم');
+  // Frame 11064-14357: an outside client's contact, no request to link
+  it('asks an outside client for a phone or email', async () => {
+    const s = await setup(
+      { kind: 'external', name: 'ابراهيم', email: 'ib@example.com', saveToClients: false },
+      'رقم الهاتف غير صحيح',
+    ).utils;
+    expect(s.getByTestId('invoice-client-contact')).toBeTruthy();
+    expect(s.getByText('عميل خارجي')).toBeTruthy();
+    expect(s.getByText('رقم الهاتف غير صحيح')).toBeTruthy();
+    expect(s.queryByText('طلب الخدمة المرتبط')).toBeNull();
   });
 });
 

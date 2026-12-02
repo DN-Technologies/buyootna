@@ -9,7 +9,12 @@ import { latinDigits } from '@/shared/utils/latinDigits';
  * items between the navy-and-gold bands.
  */
 
-const STATUS = { PAID: 'مدفوعة', OVERDUE: 'متأخرة', PENDING: 'بانتظار الدفع' } as const;
+const STATUS = {
+  PAID: 'مدفوعة',
+  OVERDUE: 'متأخرة',
+  PENDING: 'بانتظار الدفع',
+  CANCELLED: 'ملغاة',
+} as const;
 
 const STYLE = `
   .brand-block .name { font-size: 8.5pt; }

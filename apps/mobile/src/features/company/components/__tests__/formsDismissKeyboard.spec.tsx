@@ -16,6 +16,7 @@ const mockEvents: string[] = [];
 
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: jest.fn() }),
+  useQuery: () => ({ data: undefined }),
 }));
 jest.mock('@/shared/hooks/auth/useIdentity', () => ({
   useIdentity: () => ({
@@ -62,6 +63,23 @@ const failCall = (label: string) => () => {
   mockEvents.push(label);
   return Promise.reject(new Error('down'));
 };
+// «العميل»: an app user the company dealt with
+const appUser = (name: string) => ({
+  clientId: null,
+  identityId: 'persona-1',
+  name,
+  internalName: null,
+  avatarUrl: null,
+  phone: null,
+  email: null,
+  isExternal: false,
+  inList: false,
+  hasRequest: true,
+  requestsCount: 1,
+  invoicesCount: 0,
+  lastDealtAt: null,
+  lastInvoiceAt: null,
+});
 const sheet = () => ({
   present: jest.fn(() => mockEvents.push('sheet')),
   dismiss: jest.fn(),
@@ -87,7 +105,7 @@ describe('company forms close the keyboard when their button is pressed', () => 
     );
     const { result } = await renderHook(() => useCreateInvoice());
     (result.current.successSheetRef as { current: unknown }).current = sheet();
-    await act(async () => result.current.setClientName('أحمد'));
+    await act(async () => result.current.pickCandidate(appUser('أحمد')));
     await act(async () => result.current.setTitle('صيانة'));
     await act(async () => result.current.primaryAction());
     await act(async () => result.current.primaryAction());
@@ -104,7 +122,7 @@ describe('company forms close the keyboard when their button is pressed', () => 
     });
     const { result } = await renderHook(() => useCreateInvoice());
     (result.current.successSheetRef as { current: unknown }).current = sheet();
-    await act(async () => result.current.setClientName('خالد العتيبي'));
+    await act(async () => result.current.pickCandidate(appUser('خالد العتيبي')));
     await act(async () => result.current.setTitle('إعداد مخططات هندسية'));
     await act(async () => result.current.setProject(' فيلا سكنية خاصة '));
     await act(async () => result.current.setClientLocation('السالمية، الكويت'));
@@ -123,14 +141,15 @@ describe('company forms close the keyboard when their button is pressed', () => 
     );
   });
 
-  // Owner: share the invoice itself (its PDF), not a text summary
-  it('اصدار فاتورة: shares the issued invoice as a PDF', async () => {
+  // Owner: the success sheet, then «مشاركة الفاتورة» shares its PDF; the
+  // share sheet no longer opens by itself
+  it('اصدار فاتورة: shares the issued invoice as a PDF from the success sheet', async () => {
     const issued = {
       id: 'inv-5',
       invoiceNo: 'INV-2026-000005',
       title: 'تجربة',
       clientName: 'ابراهيم',
-      linkedToClient: false,
+      linkedToClient: true,
       warrantyMonths: null,
       issueDate: '2026-12-01T10:00:00Z',
       items: [{ name: 'نجارة', price: 1500, qty: 3 }],
@@ -144,12 +163,19 @@ describe('company forms close the keyboard when their button is pressed', () => 
     (companyService.createInvoice as jest.Mock).mockResolvedValue({ success: true, invoice: issued });
     const { result } = await renderHook(() => useCreateInvoice());
     (result.current.successSheetRef as { current: unknown }).current = sheet();
-    await act(async () => result.current.setClientName('ابراهيم'));
+    await act(async () => result.current.pickCandidate(appUser('ابراهيم')));
     await act(async () => result.current.setTitle('تجربة'));
     await act(async () => result.current.primaryAction());
     await act(async () => result.current.primaryAction());
     await act(async () => result.current.primaryAction());
 
+    expect(companyService.createInvoice).toHaveBeenCalledWith(
+      expect.objectContaining({ identityId: 'persona-1', clientName: 'ابراهيم' }),
+    );
+    expect(mockSharePdf).not.toHaveBeenCalled();
+    expect(result.current.canShare).toBe(true);
+
+    await act(async () => result.current.shareIssued());
     expect(mockSharePdf).toHaveBeenCalledWith(
       expect.stringContaining('INV-2026-000005'),
       'فاتورة-INV-2026-000005.pdf',
@@ -158,22 +184,56 @@ describe('company forms close the keyboard when their button is pressed', () => 
     expect(Share.share).not.toHaveBeenCalled();
   });
 
-  it('اصدار فاتورة: falls back to the text when the PDF fails', async () => {
-    mockSharePdf.mockRejectedValueOnce(new Error('print'));
-    (companyService.createInvoice as jest.Mock).mockResolvedValue({
-      success: true,
-      invoice: { invoiceNo: 'INV-2026-000006', items: [], company: { name: 'x' }, total: 0, discount: 0 },
-    });
+  // «الاسم في الفاتورة» is what's printed: it starts as the client's name
+  it('اصدار فاتورة: prints «الاسم في الفاتورة», edited or not', async () => {
+    (companyService.createInvoice as jest.Mock).mockResolvedValue({ success: true, invoice: { invoiceNo: 'INV-7' } });
     const { result } = await renderHook(() => useCreateInvoice());
     (result.current.successSheetRef as { current: unknown }).current = sheet();
-    await act(async () => result.current.setClientName('أحمد'));
+    await act(async () => result.current.pickCandidate(appUser('محمد خالد')));
+    expect(result.current.billedName).toBe('محمد خالد');
+    await act(async () => result.current.setBilledName('مؤسسة محمد'));
     await act(async () => result.current.setTitle('صيانة'));
     await act(async () => result.current.primaryAction());
     await act(async () => result.current.primaryAction());
     await act(async () => result.current.primaryAction());
-    expect(Share.share).toHaveBeenCalledWith({
-      message: expect.stringContaining('INV-2026-000006'),
+    expect(companyService.createInvoice).toHaveBeenCalledWith(
+      expect.objectContaining({ clientName: 'مؤسسة محمد' }),
+    );
+  });
+
+  // A client outside the app with a contact: first how to send it
+  it('اصدار فاتورة: asks an outside client\'s way of sending, then sends it', async () => {
+    (companyService.createInvoice as jest.Mock).mockClear();
+    (companyService.createInvoice as jest.Mock).mockResolvedValue({
+      success: true,
+      invoice: { invoiceNo: 'INV-8' },
+      sent: { email: 'skipped', sms: 'no_allowance' },
     });
+    const { result } = await renderHook(() => useCreateInvoice());
+    (result.current.successSheetRef as { current: unknown }).current = sheet();
+    const send = sheet();
+    (result.current.sendSheetRef as { current: unknown }).current = send;
+    await act(async () =>
+      result.current.pickExternal({ name: 'ابراهيم', phone: '99887766', saveToClients: true }),
+    );
+    await act(async () => result.current.setTitle('صيانة'));
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    await act(async () => result.current.primaryAction());
+    expect(send.present).toHaveBeenCalled();
+    expect(companyService.createInvoice).not.toHaveBeenCalled();
+
+    await act(async () => result.current.submitWith({ sms: true }));
+    expect(companyService.createInvoice).toHaveBeenCalledWith(
+      expect.objectContaining({
+        clientName: 'ابراهيم',
+        clientPhone: '99887766',
+        saveToClients: true,
+        send: { sms: true },
+      }),
+    );
+    expect(result.current.successTitle).toBe('تم انشاء الفاتورة بنجاح!');
+    expect(result.current.successNote).toContain('لا يوجد رصيد رسائل');
   });
 
   it('اصدار فاتورة: moving the issue date past the due date drops the due date', async () => {

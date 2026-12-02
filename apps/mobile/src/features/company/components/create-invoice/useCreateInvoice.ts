@@ -1,131 +1,100 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { Keyboard, Share } from 'react-native';
+import { useRef, useState } from 'react';
+import { Keyboard } from 'react-native';
 
-import type { InvoiceItem } from '@/features/company/components/invoice/InvoiceItemsStep';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyService } from '@/shared/api/company.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
-import { formatNumber } from '@/shared/utils/formatNumber';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
 import { PAGE } from '@/shared/utils/invoicePdf/kit';
 import { sharePdf } from '@/shared/utils/savePdfToDevice';
 
+import { type SendResult, successCopy } from './invoiceSuccess';
+import { type InvoiceClientParams, useInvoiceClient } from './useInvoiceClient';
+import { useInvoiceDetails } from './useInvoiceDetails';
+import { useInvoiceItems } from './useInvoiceItems';
+
+export { deliveryNote } from './invoiceSuccess';
+
 type WizardStep = 1 | 2 | 3;
 
-function generateProvisionalInvoiceNo() {
-  const year = new Date().getFullYear();
-  const serial = 1 + Math.floor(Math.random() * 999999);
-  return `INV-${year}-${String(serial).padStart(6, '0')}`;
-}
+const STEP_CTA: Record<WizardStep, string> = {
+  1: 'متابعة للبنود',
+  2: 'مراجعة وارسال',
+  3: 'ارسال الفاتورة',
+};
 
 /**
  * اصدار فاتورة's three-step wizard: بيانات عامة → بنود الفاتورة →
- * مراجعة الفاتورة. The invoice is either tied to an accepted request
- * (its client receives it in-app) or issued to a typed name.
+ * مراجعة الفاتورة (Figma 10981-11064). The client is picked from «قائمة
+ * العملاء» / the people it dealt with (it reaches them in the app, with or
+ * without a request), or typed as a client outside the app, who can get
+ * the private link by email / SMS. Each step's state lives in its own hook
+ * (useInvoiceClient, useInvoiceDetails, useInvoiceItems); this one runs the
+ * steps, sending and the success sheet.
  */
 export function useCreateInvoice() {
   const router = useRouter();
   const { displayName, avatarUrl, activeIdentity } = useIdentity();
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
   const queryClient = useQueryClient();
-
-  // Opened from an accepted request's اصدار فاتورة: its client is picked
-  const params = useLocalSearchParams<{
-    requestId?: string;
-    clientName?: string;
-  }>();
-
-  const [step, setStep] = useState<WizardStep>(1);
-  const [clientName, setClientName] = useState(params.clientName ?? '');
-  // Set when the client was picked from an accepted request
-  const [requestId, setRequestId] = useState<string | null>(
-    params.requestId ?? null,
-  );
-  const [invoiceNo] = useState(generateProvisionalInvoiceNo);
-  const [title, setTitle] = useState('');
-  const [warrantyMonths, setWarrantyMonths] = useState('');
-  const [issueDate, setIssueDate] = useState(new Date());
-  // The invoice design's «المشروع», «الموقع» and «تاريخ الاستحقاق» (optional)
-  const [project, setProject] = useState('');
-  const [clientLocation, setClientLocation] = useState('');
-  const [dueDate, setDueDate] = useState<Date | null>(null);
-  const [items, setItems] = useState<InvoiceItem[]>([]);
-  const [discount, setDiscount] = useState(0);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const params = useLocalSearchParams<InvoiceClientParams>();
 
   const successSheetRef = useRef<BottomSheetModal>(null);
   const itemSheetRef = useRef<BottomSheetModal>(null);
   const discountSheetRef = useRef<BottomSheetModal>(null);
-  const clientPickerSheetRef = useRef<BottomSheetModal>(null);
+  const externalSheetRef = useRef<BottomSheetModal>(null);
+  const requestSheetRef = useRef<BottomSheetModal>(null);
+  const sendSheetRef = useRef<BottomSheetModal>(null);
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.qty, 0),
-    [items],
-  );
-  const appliedDiscount = Math.min(discount, subtotal);
-  const total = subtotal - appliedDiscount;
+  const who = useInvoiceClient(params, activeIdentity?.id, externalSheetRef);
+  const details = useInvoiceDetails();
+  const lines = useInvoiceItems();
 
-  const isStep1Valid =
-    clientName.trim().length > 0 &&
-    title.trim().length > 0 &&
-    issueDate instanceof Date;
+  const [step, setStep] = useState<WizardStep>(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sendOpen, setSendOpen] = useState(false);
+  const [issued, setIssued] = useState<ServiceInvoice | null>(null);
+  const [sent, setSent] = useState<SendResult>();
+  const [isSharing, setIsSharing] = useState(false);
+
   const isCtaDisabled =
-    (step === 1 && !isStep1Valid) ||
-    (step === 2 && items.length === 0) ||
+    (step === 1 && !(who.isValid && details.isValid)) ||
+    (step === 2 && lines.items.length === 0) ||
     isSubmitting;
 
-  const selectClient = (client: { requestId?: string; clientName?: string } | null) => {
-    setRequestId(client?.requestId ?? null);
-    setClientName(client?.clientName ?? '');
-  };
-
-  const addItem = (item: InvoiceItem) => {
-    setItems((prev) => [...prev, item]);
-  };
-
-  const removeItem = (index: number) => {
-    setItems((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const applyDiscount = (value: number) => {
-    setDiscount(value);
-  };
-
-  const handleSubmit = async () => {
-    if (isSubmitting) return;
+  const submit = async (send?: { email?: boolean; sms?: boolean }) => {
+    if (isSubmitting || !who.client) return;
     // The keyboard closes as the button is pressed: what follows (the
     // success sheet, an error, the subscription prompt) opened under it (QA)
     Keyboard.dismiss();
     setIsSubmitting(true);
     try {
       const response = await companyService.createInvoice({
-        ...(requestId
-          ? { requestId }
-          : { clientName: clientName.trim() }),
-        title: title.trim(),
-        warrantyMonths: warrantyMonths.trim() || undefined,
-        issueDate: issueDate.toISOString(),
-        project: project.trim() || undefined,
-        clientLocation: clientLocation.trim() || undefined,
-        dueDate: dueDate ? dueDate.toISOString() : undefined,
-        items,
-        discount: appliedDiscount || undefined,
+        ...who.recipient(),
+        clientName: who.billedName.trim(),
+        requestId: who.requestId ?? undefined,
+        send: send && (send.email || send.sms) ? send : undefined,
+        ...details.payload(),
+        items: lines.items,
+        discount: lines.appliedDiscount || undefined,
       });
       refreshProfile();
-      void queryClient.invalidateQueries({
-        queryKey: ['service-invoices', 'company'],
-      });
+      void queryClient.invalidateQueries({ queryKey: ['service-invoices', 'company'] });
+      void queryClient.invalidateQueries({ queryKey: ['company-clients'] });
+      setIssued(response?.invoice ?? null);
+      setSent(response?.sent);
       setIsSubmitting(false);
-
+      sendSheetRef.current?.dismiss();
+      setSendOpen(false);
+      // The share sheet only opens from «مشاركة الفاتورة» (owner)
       successSheetRef.current?.present();
-      void shareInvoice(response?.invoice);
     } catch (error) {
       setIsSubmitting(false);
       if (handleSubscriptionRequired(error, router)) return;
@@ -137,57 +106,39 @@ export function useCreateInvoice() {
     }
   };
 
-  // The issued invoice as its PDF (owner); the text summary only if the PDF
-  // can't be made (an older API answer without the full invoice, a print
-  // error)
-  const shareInvoice = async (issued?: ServiceInvoice) => {
-    if (issued?.items && issued.company) {
-      try {
-        await sharePdf(
-          clientInvoiceHtml(issued),
-          `فاتورة-${issued.invoiceNo}.pdf`,
-          PAGE.short,
-        );
-        return;
-      } catch {
-        // Falls back to the text below
-      }
+  // A client outside the app with a contact first picks email / SMS /
+  // both / just create
+  const handleSubmit = () => {
+    const { phone, email } = who.outsideContact();
+    if (who.isOutside && (phone || email)) {
+      Keyboard.dismiss();
+      setSendOpen(true);
+      sendSheetRef.current?.present();
+      return;
     }
-    shareInvoiceText(issued?.invoiceNo ?? invoiceNo);
+    void submit();
   };
 
-  const shareInvoiceText = (finalInvoiceNo: string) => {
-    const summaryLines = [
-      `فاتورة ${finalInvoiceNo}`,
-      `من: ${displayName ?? 'شركة'}`,
-      `الى: ${clientName.trim()}`,
-      `العنوان: ${title.trim()}`,
-      ...items.map(
-        (item) =>
-          `- ${item.name} × ${item.qty}: ${formatNumber(item.price * item.qty)} د.ك`,
-      ),
-      appliedDiscount > 0
-        ? `الخصم: ${formatNumber(appliedDiscount)} د.ك`
-        : null,
-      `الاجمالي: ${formatNumber(total)} د.ك`,
-    ].filter(Boolean);
-
-    Share.share({ message: summaryLines.join('\n') });
+  const shareIssued = async () => {
+    if (!issued || isSharing) return;
+    setIsSharing(true);
+    try {
+      await sharePdf(clientInvoiceHtml(issued), `فاتورة-${issued.invoiceNo}.pdf`, PAGE.short);
+    } catch {
+      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+    } finally {
+      setIsSharing(false);
+    }
   };
 
   const handleReset = () => {
     successSheetRef.current?.dismiss();
     setStep(1);
-    setClientName('');
-    setRequestId(null);
-    setTitle('');
-    setWarrantyMonths('');
-    setIssueDate(new Date());
-    setProject('');
-    setClientLocation('');
-    setDueDate(null);
-    setItems([]);
-    setDiscount(0);
+    who.reset();
+    details.reset();
+    lines.reset();
+    setIssued(null);
+    setSent(undefined);
   };
 
   const primaryAction = () => {
@@ -200,64 +151,85 @@ export function useCreateInvoice() {
     // Wizard navigation
     step,
     headerTitle: step === 3 ? 'مراجعة الفاتورة' : 'اصدار فاتورة',
-    ctaLabel:
-      step === 1
-        ? 'متابعة للبنود'
-        : step === 2
-          ? 'مراجعة وارسال'
-          : 'ارسال الفاتورة',
+    ctaLabel: STEP_CTA[step],
     isCtaDisabled,
     goBack: () => router.back(),
     goToPreviousStep: () => setStep((step - 1) as WizardStep),
     primaryAction,
+    // Step 1: the client
+    client: who.client,
+    pickCandidate: who.pickCandidate,
+    addCandidate: who.addCandidate,
+    addingId: who.addingId,
+    pickExternal: who.pickExternal,
+    openExternalSheet: () => externalSheetRef.current?.present(),
+    billedName: who.billedName,
+    setBilledName: who.setBilledName,
+    contact: who.contact,
+    setContact: who.setContact,
+    contactError: who.contactError,
+    linkable: who.linkable,
+    linkableRequests: who.linkableRequests,
+    linkedRequest: who.linkedRequest,
+    requestId: who.requestId,
+    setLinkedRequest: who.setLinkedRequest,
+    openRequestSheet: () => requestSheetRef.current?.present(),
+    toast: who.toast,
+    dismissToast: who.dismissToast,
     // Step 1 fields
-    clientName,
-    setClientName,
-    requestId,
-    selectClient,
-    openClientPicker: () => clientPickerSheetRef.current?.present(),
-    invoiceNo,
-    title,
-    setTitle,
-    warrantyMonths,
-    setWarrantyMonths,
-    issueDate,
-    // A due date before the new issue date is dropped
-    setIssueDate: (date: Date) => {
-      setIssueDate(date);
-      setDueDate((due) => (due && due < date ? null : due));
-    },
-    project,
-    setProject,
-    clientLocation,
-    setClientLocation,
-    dueDate,
-    setDueDate,
+    invoiceNo: details.invoiceNo,
+    title: details.title,
+    setTitle: details.setTitle,
+    warrantyMonths: details.warrantyMonths,
+    setWarrantyMonths: details.setWarrantyMonths,
+    issueDate: details.issueDate,
+    setIssueDate: details.setIssueDate,
+    project: details.project,
+    setProject: details.setProject,
+    clientLocation: details.clientLocation,
+    setClientLocation: details.setClientLocation,
+    dueDate: details.dueDate,
+    setDueDate: details.setDueDate,
     // Step 2 items & totals
-    items,
-    addItem,
-    removeItem,
+    items: lines.items,
+    addItem: lines.addItem,
+    removeItem: lines.removeItem,
     openAddItemSheet: () => itemSheetRef.current?.present(),
     openDiscountSheet: () => discountSheetRef.current?.present(),
-    applyDiscount,
-    subtotal,
-    appliedDiscount,
-    total,
+    applyDiscount: lines.applyDiscount,
+    subtotal: lines.subtotal,
+    appliedDiscount: lines.appliedDiscount,
+    total: lines.total,
     // Step 3 receipt data
     companyName: displayName,
     logoUrl: avatarUrl,
     companySpecialty: activeIdentity?.companyData?.specialty ?? null,
+    // Sending to an outside client
+    sendOpen,
+    sendContact: who.outsideContact(),
+    submitWith: submit,
+    isSubmitting,
     // Sheets
     successSheetRef,
     itemSheetRef,
     discountSheetRef,
-    clientPickerSheetRef,
+    externalSheetRef,
+    requestSheetRef,
+    sendSheetRef,
     viewInvoices: () => {
       successSheetRef.current?.dismiss();
       router.push('/(company)/company-service-invoices');
     },
     resetAndDismiss: handleReset,
+    shareIssued,
+    isSharing,
+    canShare: !!issued,
     // Success copy
-    successDescription: `تم ارسال فاتورة ${title.trim()} الى “${clientName.trim()}”`,
+    ...successCopy({
+      outside: who.isOutside,
+      sent,
+      title: details.title,
+      billedName: who.billedName,
+    }),
   };
 }

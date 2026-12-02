@@ -2,13 +2,13 @@ import { Feather } from '@expo/vector-icons';
 import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { forwardRef, useCallback, useMemo } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 
 import type { InvoicesMode } from '../types';
 import InvoiceReceipt from './InvoiceReceipt';
 import SheetBackdrop from './SheetBackdrop';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface InvoiceDetailsSheetProps {
   invoice: ServiceInvoice | null;
@@ -21,6 +21,9 @@ interface InvoiceDetailsSheetProps {
   // Company only: record the payment
   onMarkPaid?: (invoice: ServiceInvoice) => void;
   isMarkingPaid?: boolean;
+  // Company only: «حذف» cancels an unpaid invoice (asks first)
+  onCancel?: (invoice: ServiceInvoice) => void;
+  isCancelling?: boolean;
 }
 
 function ActionButton({
@@ -72,8 +75,9 @@ function ActionButton({
   );
 }
 
-// تفاصيل الفاتورة: the receipt, then تحميل / مشاركة and حذف (client) or
-// تم الدفع (company, until it's paid)
+// تفاصيل الفاتورة (Figma 11180-36351): the receipt, then تحميل / مشاركة
+// and حذف: the client removes it from their list; the company cancels it
+// (unpaid only) and can mark it paid. A cancelled one says «ملغاة».
 const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProps>(
   (
     {
@@ -85,6 +89,8 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
       onDelete,
       onMarkPaid,
       isMarkingPaid = false,
+      onCancel,
+      isCancelling = false,
     },
     ref,
   ) => {
@@ -124,49 +130,82 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
               contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 16 }}
               showsVerticalScrollIndicator={false}
             >
+              {invoice.cancelledAt && (
+                <View
+                  testID="invoice-details-cancelled"
+                  className="mb-3 flex-row items-center justify-center gap-1.5 rounded-lg bg-[#FDECEC] py-2"
+                >
+                  <Feather name="slash" size={14} color="#9C1E28" />
+                  <Text className="font-cairo-semibold text-[13px] text-[#9C1E28]">
+                    ملغاة
+                  </Text>
+                </View>
+              )}
               <InvoiceReceipt invoice={invoice} />
             </BottomSheetScrollView>
 
             {/* Clear of the home indicator / nav bar */}
             <View
-              className="flex-row gap-2 border-t border-[#F1F1F1] px-5 pt-3"
+              className="gap-2 border-t border-[#F1F1F1] px-5 pt-3"
               style={{ paddingBottom: insets.bottom + 16 }}
             >
-              <ActionButton
-                testID="invoice-details-download"
-                label="تحميل"
-                icon="download"
-                variant="primary"
-                loading={isExporting}
-                onPress={() => onDownload(invoice)}
-              />
-              <ActionButton
-                testID="invoice-details-share"
-                label="مشاركة"
-                icon="share-2"
-                variant="outline"
-                disabled={isExporting}
-                onPress={() => onShare(invoice)}
-              />
-              {mode === 'client' && onDelete && (
+              {mode === 'company' &&
+                onMarkPaid &&
+                !invoice.paidAt &&
+                !invoice.cancelledAt && (
+                  <View className="flex-row">
+                    <ActionButton
+                      testID="invoice-details-mark-paid"
+                      label="تحديد كمدفوعة"
+                      icon="check-circle"
+                      variant="outline"
+                      loading={isMarkingPaid}
+                      disabled={isCancelling}
+                      onPress={() => onMarkPaid(invoice)}
+                    />
+                  </View>
+                )}
+              <View className="flex-row gap-2">
                 <ActionButton
-                  testID="invoice-details-delete"
-                  label="حذف"
-                  icon="trash-2"
-                  variant="danger"
-                  onPress={() => onDelete(invoice)}
+                  testID="invoice-details-download"
+                  label="تحميل"
+                  icon="download"
+                  variant="primary"
+                  loading={isExporting}
+                  onPress={() => onDownload(invoice)}
                 />
-              )}
-              {mode === 'company' && onMarkPaid && !invoice.paidAt && (
                 <ActionButton
-                  testID="invoice-details-mark-paid"
-                  label="تم الدفع"
-                  icon="check-circle"
+                  testID="invoice-details-share"
+                  label="مشاركة"
+                  icon="share-2"
                   variant="outline"
-                  loading={isMarkingPaid}
-                  onPress={() => onMarkPaid(invoice)}
+                  disabled={isExporting}
+                  onPress={() => onShare(invoice)}
                 />
-              )}
+                {mode === 'client' && onDelete && (
+                  <ActionButton
+                    testID="invoice-details-delete"
+                    label="حذف"
+                    icon="trash-2"
+                    variant="danger"
+                    onPress={() => onDelete(invoice)}
+                  />
+                )}
+                {mode === 'company' &&
+                  onCancel &&
+                  !invoice.paidAt &&
+                  !invoice.cancelledAt && (
+                    <ActionButton
+                      testID="invoice-details-cancel"
+                      label="حذف"
+                      icon="trash-2"
+                      variant="danger"
+                      loading={isCancelling}
+                      disabled={isMarkingPaid}
+                      onPress={() => onCancel(invoice)}
+                    />
+                  )}
+              </View>
             </View>
           </>
         )}
