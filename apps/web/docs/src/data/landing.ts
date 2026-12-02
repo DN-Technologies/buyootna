@@ -9,6 +9,27 @@ export const landing: DocSection = {
   },
   stories: [
     {
+      id: "landing-public-invoice",
+      title: {
+        en: "/invoice/<code>: the invoice a company sent a client outside the app",
+        ar: "/invoice/<الرمز>: الفاتورة التي أرسلتها شركة لعميل خارج التطبيق",
+      },
+      story: {
+        en: "The email / SMS a company sends a client outside the app links to buyootna.cloud/invoice/<a 32-character private code>. The page shows the invoice in the «BUYOOTNA IVC1» sections: the company (logo, name, specialty, «تم إصدار الفاتورة عبر منصة بيوتنا»), its status (مدفوعة / بانتظار الدفع / متأخرة / ملغاة), رقم الفاتورة and the dates, the client, the service, the items and «الإجمالي المستحق», and «تحميل / طباعة» (the browser's print, to save a PDF). A cancelled invoice says «ألغت الشركة هذه الفاتورة» on top. The page is never indexed or cached and shows no phone, email or delivery details; an unknown or malformed code is not found. It works for as long as the invoice exists.",
+        ar: "رسالة البريد أو الـ SMS التي ترسلها الشركة للعميل الخارجي فيها رابط buyootna.cloud/invoice/<رمز خاص من 32 حرفاً>. تعرض الصفحة الفاتورة بأقسام تصميم «BUYOOTNA IVC1»: الشركة (الشعار والاسم والتخصص و«تم إصدار الفاتورة عبر منصة بيوتنا»)، حالتها (مدفوعة / بانتظار الدفع / متأخرة / ملغاة)، رقم الفاتورة والتواريخ، العميل، الخدمة، البنود و«الإجمالي المستحق»، و«تحميل / طباعة» (طباعة المتصفح لحفظ PDF). الفاتورة الملغاة يظهر أعلاها «ألغت الشركة هذه الفاتورة». لا تُفهرس الصفحة ولا تُخزّن ولا تعرض هاتفاً أو بريداً أو تفاصيل الإرسال؛ والرمز غير المعروف أو غير الصحيح يعطي «غير موجود». ويعمل الرابط ما دامت الفاتورة موجودة.",
+      },
+      priority: "P1",
+      acceptanceCriteria: {
+        en: ["noindex, nofollow, no cache.", "No contact or delivery details on the page.", "Paid / cancelled show at once (no cache)."],
+        ar: ["noindex و nofollow وبلا تخزين.", "لا بيانات تواصل أو إرسال في الصفحة.", "يظهر الدفع أو الإلغاء فوراً."],
+      },
+      testScenarios: {
+        en: ["Send an invoice to an outside client by email; open the link on a phone and a desktop; print it.", "Cancel it in the app and reload: «ألغت الشركة هذه الفاتورة».", "A wrong code shows the not-found page."],
+        ar: ["أرسل فاتورة لعميل خارجي بالبريد وافتح الرابط على الجوال والكمبيوتر واطبعها.", "ألغِها من التطبيق وأعد التحميل: «ألغت الشركة هذه الفاتورة».", "الرمز الخاطئ يعرض صفحة غير موجود."],
+      },
+      updatedIn: "feat/company-clients-web",
+    },
+    {
       id: "landing-refund-policy-page-and-www-com",
       title: {
         en: "The refund policy has its own page, and www.buyootna.com is served",
