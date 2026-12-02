@@ -75,7 +75,7 @@ function Row({
     >
       <View className="flex-1 pr-3">
         <Text
-          className="text-right font-cairo-semibold text-sm text-[#111111]"
+          className="text-left font-cairo-semibold text-sm text-[#111111]"
           style={{ writingDirection: 'rtl' }}
           numberOfLines={1}
         >
@@ -83,7 +83,7 @@ function Row({
         </Text>
         {!!subtitle && (
           <Text
-            className="text-right font-cairo text-xs text-gray-500"
+            className="text-left font-cairo text-xs text-gray-500"
             numberOfLines={1}
             style={{ writingDirection: 'rtl' }}
           >

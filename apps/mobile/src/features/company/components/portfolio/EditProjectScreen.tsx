@@ -25,6 +25,7 @@ import { formatCreatedDate } from './portfolio.utils';
 import { useEditProject } from './useEditProject';
 
 const inputClassName =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
 
 /** تعديل المشروع (Figma 4410:169654 / 8464:26503). */

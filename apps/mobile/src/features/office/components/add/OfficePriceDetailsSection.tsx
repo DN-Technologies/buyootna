@@ -10,10 +10,10 @@ import PriceToggleField from '@/shared/components/add-listing/PriceToggleField';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 import { OfficePlanQuotaSelector } from './OfficePlanQuotaSelector';
 import type { OfficeAddListing } from './useOfficeAddListing';
-import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
  * السعر والتفاصيل (Figma 4494:141833 / 4494:142107): the price, the income
@@ -140,7 +140,7 @@ export default function OfficePriceDetailsSection({
       />
       {!office.isWalletLoading && office.totalQuota === 0 && (
         <Text
-          className="text-right font-cairo-medium text-xs text-[#D12121]"
+          className="text-left font-cairo-medium text-xs text-[#D12121]"
           style={{ writingDirection: 'rtl' }}
         >
           لا توجد إعلانات متبقية في باقتك، يرجى شراء باقة إعلانية لنشر عقار جديد.

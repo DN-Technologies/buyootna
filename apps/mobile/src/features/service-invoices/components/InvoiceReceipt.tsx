@@ -103,7 +103,7 @@ export default function InvoiceReceipt({ invoice }: { invoice: ServiceInvoice })
         <Dashed />
         <Row label="الاجمالي" value={formatMoney(invoice.total)} strong />
         <Text
-          className={`mt-1 text-right font-cairo-medium text-[11px] ${
+          className={`mt-1 text-left font-cairo-medium text-[11px] ${
             invoice.paidAt ? 'text-[#018B1B]' : 'text-[#B97500]'
           }`}
         >

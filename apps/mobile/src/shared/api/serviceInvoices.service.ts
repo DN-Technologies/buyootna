@@ -24,7 +24,15 @@ export interface ServiceInvoice {
   clientLocation?: string | null;
   clientType?: string;
   clientNo?: string;
-  paymentStatus?: 'PAID' | 'OVERDUE' | 'PENDING';
+  paymentStatus?: 'PAID' | 'OVERDUE' | 'PENDING' | 'CANCELLED';
+  // «حذف» cancels: kept, shown «ملغاة» to the client
+  cancelledAt?: string | null;
+  // A client outside the app (company side only): their contact, the
+  // private link the email / SMS carried, and how it went
+  clientPhone?: string | null;
+  clientEmail?: string | null;
+  publicUrl?: string | null;
+  sentVia?: string[];
   items: ServiceInvoiceItem[];
   subtotal: number;
   discount: number;
@@ -40,6 +48,8 @@ export interface InvoiceableClient {
   title: string;
   clientName: string;
   acceptedAt: string;
+  clientIdentityId?: string;
+  completedAt?: string | null;
 }
 
 export interface ServiceInvoiceQuery {
@@ -89,6 +99,14 @@ export const serviceInvoicesService = {
   invoiceableClients: async (): Promise<InvoiceableClient[]> => {
     const response = await apiClient.get<InvoiceableClient[]>(
       '/users/profile/invoices/clients',
+    );
+    return response.data;
+  },
+
+  /** «حذف»: cancels an unpaid invoice (kept, «ملغاة» for the client). */
+  cancel: async (id: string): Promise<ServiceInvoice> => {
+    const response = await apiClient.patch<ServiceInvoice>(
+      `/users/profile/invoices/${id}/cancel`,
     );
     return response.data;
   },

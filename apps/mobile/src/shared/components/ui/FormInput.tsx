@@ -151,7 +151,7 @@ export default function FormInput<T extends FieldValues>({
               {error && (
                 <Text
                   className="mt-1.5 font-cairo-medium text-xs text-red-500"
-                  style={{ textAlign: 'right', writingDirection: 'rtl' }}
+                  style={{ textAlign: 'left', writingDirection: 'rtl' }}
                 >
                   {error.message as string}
                 </Text>
@@ -286,7 +286,7 @@ export default function FormInput<T extends FieldValues>({
                 <Text
                   className="font-cairo-medium text-xs text-red-500"
                   // Forcing native RTL alignment for Arabic punctuation
-                  style={{ textAlign: 'right', writingDirection: 'rtl' }}
+                  style={{ textAlign: 'left', writingDirection: 'rtl' }}
                 >
                   {error?.message as string}
                 </Text>

@@ -33,6 +33,7 @@ import { AdminRequestsService } from './services/user-profile/admin-requests.ser
 import { AdminExhibitionService } from './services/user-profile/admin-exhibition.service';
 import { AdminPlansService } from './services/billing/admin-plans.service';
 import { AdminPlanCatalogService } from './services/billing/admin-plan-catalog.service';
+import { AdminUpdateCompanyPlanDto } from './dto/admin-update-company-plan.dto';
 import { AdminUpdatePlanDto } from './dto/admin-update-plan.dto';
 import { AdminInvoicesService } from './services/billing/admin-invoices.service';
 import { AdminBillingListService } from './services/billing/admin-billing-list.service';
@@ -300,6 +301,18 @@ export class AdminService {
 
   updatePlan(id: string, dto: AdminUpdatePlanDto, adminUserId: string) {
     return this.adminPlanCatalogService.update(id, dto, adminUserId);
+  }
+
+  getCompanyPlans() {
+    return this.adminPlanCatalogService.listCompanyPlans();
+  }
+
+  updateCompanyPlan(
+    id: string,
+    dto: AdminUpdateCompanyPlanDto,
+    adminUserId: string,
+  ) {
+    return this.adminPlanCatalogService.updateCompanyPlan(id, dto, adminUserId);
   }
 
   // --- FEATURE AD PRICE LIST ---

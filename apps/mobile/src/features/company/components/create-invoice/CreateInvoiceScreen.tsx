@@ -2,13 +2,15 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AddItemSheet from '@/features/company/components/invoice/AddItemSheet';
-import ClientPickerSheet from '@/features/company/components/invoice/ClientPickerSheet';
 import DiscountSheet from '@/features/company/components/invoice/DiscountSheet';
-import InvoiceClientSearch from '@/features/company/components/invoice/InvoiceClientSearch';
 import InvoiceGeneralDataStep from '@/features/company/components/invoice/InvoiceGeneralDataStep';
 import InvoiceItemsStep from '@/features/company/components/invoice/InvoiceItemsStep';
 import InvoiceProgressBar from '@/features/company/components/invoice/InvoiceProgressBar';
 import InvoiceReceipt from '@/features/company/components/invoice/InvoiceReceipt';
+import RequestLinkSheet from '@/features/company/components/invoice/RequestLinkSheet';
+import SendOptionsSheet from '@/features/company/components/invoice/SendOptionsSheet';
+import ExternalClientSheet from '@/features/company-clients/components/ExternalClientSheet';
+import UndoToast from '@/shared/components/ui/UndoToast';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -30,11 +32,6 @@ export default function CreateInvoiceScreen() {
           title={wizard.headerTitle}
         />
 
-        {/* --- Client search, step 1 only --- */}
-        {wizard.step === 1 && (
-          <InvoiceClientSearch onPress={wizard.openClientPicker} />
-        )}
-
         <ScrollView
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -47,10 +44,19 @@ export default function CreateInvoiceScreen() {
 
             {wizard.step === 1 && (
               <InvoiceGeneralDataStep
-                clientName={wizard.clientName}
-                onChangeClientName={wizard.setClientName}
-                requestId={wizard.requestId}
-                onSelectClient={wizard.selectClient}
+                client={wizard.client}
+                onPickCandidate={wizard.pickCandidate}
+                onAddCandidate={wizard.addCandidate}
+                addingId={wizard.addingId}
+                onOpenExternal={wizard.openExternalSheet}
+                contact={wizard.contact}
+                onChangeContact={wizard.setContact}
+                contactError={wizard.contactError}
+                billedName={wizard.billedName}
+                onChangeBilledName={wizard.setBilledName}
+                linkable={wizard.linkable}
+                linkedRequest={wizard.linkedRequest}
+                onChangeRequest={wizard.openRequestSheet}
                 invoiceNo={wizard.invoiceNo}
                 title={wizard.title}
                 onChangeTitle={wizard.setTitle}
@@ -82,7 +88,7 @@ export default function CreateInvoiceScreen() {
             {wizard.step === 3 && (
               <InvoiceReceipt
                 invoiceNo={wizard.invoiceNo}
-                clientName={wizard.clientName}
+                clientName={wizard.billedName}
                 title={wizard.title}
                 issueDate={wizard.issueDate}
                 items={wizard.items}
@@ -107,11 +113,21 @@ export default function CreateInvoiceScreen() {
         </View>
       </KeyboardAvoidingView>
 
-      {/* --- Client picker bottom sheet --- */}
-      <ClientPickerSheet
-        ref={wizard.clientPickerSheetRef}
-        selectedRequestId={wizard.requestId}
-        onSelect={wizard.selectClient}
+      {/* --- Client outside the app, the linked request, how it's sent --- */}
+      <ExternalClientSheet ref={wizard.externalSheetRef} onSubmit={wizard.pickExternal} />
+      <RequestLinkSheet
+        ref={wizard.requestSheetRef}
+        requests={wizard.linkableRequests}
+        selectedId={wizard.requestId}
+        onSelect={wizard.setLinkedRequest}
+      />
+      <SendOptionsSheet
+        ref={wizard.sendSheetRef}
+        open={wizard.sendOpen}
+        phone={wizard.sendContact.phone}
+        email={wizard.sendContact.email}
+        sending={wizard.isSubmitting}
+        onSend={(send) => void wizard.submitWith(send)}
       />
 
       {/* --- Add item bottom sheet --- */}
@@ -123,12 +139,28 @@ export default function CreateInvoiceScreen() {
       {/* --- Success bottom sheet --- */}
       <CompanySuccessSheet
         ref={wizard.successSheetRef}
-        title="تم انشاء وارسال الفاتورة بنجاح!"
+        title={wizard.successTitle}
         description={wizard.successDescription}
+        note={wizard.successNote}
         primaryLabel="عرض الفواتير"
         onPrimary={wizard.viewInvoices}
         secondaryLabel="انشاء فاتورة جديدة"
         onSecondary={wizard.resetAndDismiss}
+        tertiaryLabel={wizard.canShare ? 'مشاركة الفاتورة' : undefined}
+        onTertiary={wizard.shareIssued}
+        tertiaryLoading={wizard.isSharing}
+      />
+
+      {/* «+» in the client list: added, with «تراجع» */}
+      <UndoToast
+        testID="invoice-client-toast"
+        visible={!!wizard.toast}
+        message={wizard.toast?.message ?? ''}
+        onUndo={() => {
+          wizard.toast?.undo();
+          wizard.dismissToast();
+        }}
+        onDismiss={wizard.dismissToast}
       />
     </SafeAreaView>
   );

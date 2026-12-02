@@ -94,6 +94,43 @@ export class TwilioService {
     return this.twilioClient !== null && this.sender !== null;
   }
 
+  /**
+   * Whether a plain text (not a code) can go out: needs our own sender
+   * (TWILIO_SMS_FROM; Verify only sends codes). In development without
+   * Twilio the text is only logged.
+   */
+  get canSendText(): boolean {
+    return this.sendsOwnSms || (!this.twilioClient && mockSmsAllowed());
+  }
+
+  /**
+   * A plain SMS (e.g. «فاتورة INV-… من شركة …» with its link), through
+   * TWILIO_SMS_FROM. Throws when it can't go; callers record the failure.
+   * QA test numbers and development without Twilio only log it.
+   */
+  async sendSms(phone: string, body: string): Promise<{ success: boolean }> {
+    const formattedPhone = this.formatPhoneNumber(phone);
+    if (
+      isTestNumber(formattedPhone) ||
+      (!this.twilioClient && mockSmsAllowed())
+    ) {
+      this.logger.warn(`[MOCK SMS] to ${formattedPhone}: ${body}`);
+      return { success: true };
+    }
+    if (!this.twilioClient || !this.sender) {
+      throw new ServiceUnavailableException(
+        'خدمة الرسائل النصية غير متاحة حالياً، يرجى المحاولة لاحقاً',
+      );
+    }
+    const message = await this.twilioClient.messages.create({
+      to: formattedPhone,
+      body,
+      ...this.sender,
+    });
+    this.logger.log(`SMS sent to ${formattedPhone}. Status: ${message.status}`);
+    return { success: true };
+  }
+
   /** Real SMS (Verify or our own), or mock codes in the log (false). */
   get isConfigured(): boolean {
     return (

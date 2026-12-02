@@ -570,3 +570,34 @@ describe('TwilioService QA test numbers (TESTING_SMS_TEST_NUMBERS)', () => {
     expect(sms).toHaveBeenCalledTimes(1);
   });
 });
+
+// Invoice texts to clients outside the app (company invoices, owner Q10)
+describe('TwilioService.sendSms', () => {
+  const env = { ...process.env };
+  afterEach(() => {
+    process.env = { ...env };
+  });
+
+  it('only logs in development without Twilio', async () => {
+    delete process.env.TWILIO_ACCOUNT_SID;
+    delete process.env.TWILIO_AUTH_TOKEN;
+    process.env.NODE_ENV = 'development';
+    const service = new TwilioService();
+    expect(service.canSendText).toBe(true);
+    await expect(service.sendSms('99887766', 'فاتورة')).resolves.toEqual({
+      success: true,
+    });
+  });
+
+  it('refuses in production without a sender', async () => {
+    delete process.env.TWILIO_ACCOUNT_SID;
+    delete process.env.TWILIO_AUTH_TOKEN;
+    delete process.env.ALLOW_MOCK_SMS;
+    process.env.NODE_ENV = 'production';
+    const service = new TwilioService();
+    expect(service.canSendText).toBe(false);
+    await expect(service.sendSms('99887766', 'فاتورة')).rejects.toThrow(
+      'خدمة الرسائل النصية غير متاحة حالياً',
+    );
+  });
+});

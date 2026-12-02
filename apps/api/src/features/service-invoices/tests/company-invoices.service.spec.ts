@@ -1,6 +1,7 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { CompanyInvoicesService } from '../services/company-invoices.service';
+import { InvoiceDeliveryService } from '../services/invoice-delivery.service';
 import { InvoiceNotifierService } from '../services/invoice-notifier.service';
 
 // The first call's argument, typed for the assertions below
@@ -32,7 +33,16 @@ describe('CompanyInvoicesService', () => {
   };
   const prisma = {
     identity: { findUnique: jest.fn() },
-    companyRequest: { findUnique: jest.fn(), findMany: jest.fn() },
+    companyRequest: {
+      findUnique: jest.fn(),
+      findMany: jest.fn(),
+      findFirst: jest.fn(),
+    },
+    companyClient: {
+      findFirst: jest.fn(),
+      findUnique: jest.fn(),
+      create: jest.fn(),
+    },
     companyInvoice: {
       create: jest.fn(),
       count: jest.fn().mockResolvedValue(0),
@@ -43,9 +53,14 @@ describe('CompanyInvoicesService', () => {
     },
   };
   const notifier = { notify: jest.fn() };
+  const delivery = {
+    send: jest.fn().mockResolvedValue({ email: 'sent', sms: 'sent' }),
+    smsAllowance: jest.fn(),
+  };
   const service = new CompanyInvoicesService(
     prisma as unknown as PrismaService,
     notifier as unknown as InvoiceNotifierService,
+    delivery as unknown as InvoiceDeliveryService,
   );
 
   const stored = (data: Record<string, unknown>) => ({
@@ -203,6 +218,213 @@ describe('CompanyInvoicesService', () => {
     expect(prisma.companyInvoice.create).not.toHaveBeenCalled();
   });
 
+  // «قائمة العملاء» (owner, Figma 11057-11191)
+  describe('the new invoice flow', () => {
+    const persona = {
+      individualData: { name: 'محمد خالد' },
+      companyData: null,
+      officeData: null,
+      user: { name: null },
+    };
+
+    it('reaches a persona from the client list without any request', async () => {
+      prisma.companyClient.findFirst.mockResolvedValue({
+        id: 'cc-1',
+        clientIdentityId: 'client-1',
+        name: 'محمد',
+        phone: null,
+        email: null,
+        clientIdentity: persona,
+      });
+      const result = await service.create('co-1', { ...dto, clientId: 'cc-1' });
+      expect(firstArg(prisma.companyInvoice.create).data).toMatchObject({
+        clientIdentityId: 'client-1',
+        companyClientId: 'cc-1',
+        clientName: 'محمد خالد',
+        requestId: null,
+        publicToken: null,
+      });
+      expect(notifier.notify).toHaveBeenCalledWith(
+        expect.objectContaining({ clientIdentityId: 'client-1' }),
+        'دار العقار الحديث',
+        'issued',
+      );
+      expect(delivery.send).not.toHaveBeenCalled();
+      expect(result.sent).toEqual({ email: 'skipped', sms: 'skipped' });
+    });
+
+    it('prints «الاسم في الفاتورة» when given', async () => {
+      prisma.companyClient.findFirst.mockResolvedValue({
+        id: 'cc-1',
+        clientIdentityId: 'client-1',
+        name: 'محمد',
+        clientIdentity: persona,
+      });
+      await service.create('co-1', {
+        ...dto,
+        clientId: 'cc-1',
+        clientName: 'مؤسسة محمد',
+      });
+      expect(firstArg(prisma.companyInvoice.create).data.clientName).toBe(
+        'مؤسسة محمد',
+      );
+    });
+
+    it("refuses another company's client entry", async () => {
+      prisma.companyClient.findFirst.mockResolvedValue(null);
+      await expect(
+        service.create('co-1', { ...dto, clientId: 'cc-x' }),
+      ).rejects.toThrow('العميل غير موجود في قائمة عملائك');
+    });
+
+    it('invoices a persona it dealt with, and only such a persona', async () => {
+      prisma.companyRequest.findFirst.mockResolvedValueOnce(null);
+      prisma.companyInvoice.findFirst.mockResolvedValueOnce(null);
+      await expect(
+        service.create('co-1', { ...dto, identityId: 'stranger' }),
+      ).rejects.toThrow('يمكن إصدار الفاتورة فقط لعميل تعاملت معه');
+
+      prisma.companyRequest.findFirst.mockResolvedValueOnce({ id: 'req-9' });
+      prisma.companyInvoice.findFirst.mockResolvedValueOnce(null);
+      prisma.identity.findUnique
+        .mockResolvedValueOnce(company)
+        .mockResolvedValueOnce(company);
+      prisma.identity.findUnique.mockResolvedValueOnce(persona);
+      prisma.companyClient.findUnique.mockResolvedValueOnce(null);
+      await service.create('co-1', { ...dto, identityId: 'client-2' });
+      expect(firstArg(prisma.companyInvoice.create).data).toMatchObject({
+        clientIdentityId: 'client-2',
+        companyClientId: null,
+      });
+    });
+
+    it("refuses linking a request that isn't the chosen client's", async () => {
+      prisma.companyClient.findFirst.mockResolvedValue({
+        id: 'cc-1',
+        clientIdentityId: 'client-1',
+        name: 'محمد',
+        clientIdentity: persona,
+      });
+      prisma.companyRequest.findUnique.mockResolvedValue({
+        id: 'req-2',
+        status: 'ACCEPTED',
+        acceptedByIdentityId: 'co-1',
+        clientIdentityId: 'client-OTHER',
+        clientIdentity: persona,
+      });
+      await expect(
+        service.create('co-1', {
+          ...dto,
+          clientId: 'cc-1',
+          requestId: 'req-2',
+        }),
+      ).rejects.toThrow('الطلب لا يخص هذا العميل');
+    });
+
+    it('an outside client gets a private link and is sent as the company chose', async () => {
+      const result = await service.create('co-1', {
+        ...dto,
+        clientName: 'ابراهيم',
+        clientPhone: '99887766',
+        clientEmail: 'ib@example.com',
+        send: { email: true, sms: true },
+      });
+      const { data } = firstArg(prisma.companyInvoice.create);
+      expect(data).toMatchObject({
+        clientIdentityId: null,
+        clientPhone: '99887766',
+        clientEmail: 'ib@example.com',
+      });
+      expect(data.publicToken).toMatch(/^[A-Za-z0-9_-]{32}$/);
+      expect(delivery.send).toHaveBeenCalledWith(
+        expect.objectContaining({ clientPhone: '99887766' }),
+        'دار العقار الحديث',
+        { email: true, sms: true },
+      );
+      expect(result.sent).toEqual({ email: 'sent', sms: 'sent' });
+    });
+
+    it('saves an outside client to the list when asked (reusing one with the same phone)', async () => {
+      prisma.companyClient.findFirst.mockResolvedValueOnce(null);
+      prisma.companyClient.create.mockResolvedValueOnce({ id: 'cc-new' });
+      await service.create('co-1', {
+        ...dto,
+        clientName: 'ابراهيم',
+        clientPhone: '99887766',
+        saveToClients: true,
+      });
+      expect(
+        (
+          prisma.companyClient.create.mock.calls as unknown as [
+            { data: unknown },
+          ][]
+        )[0][0].data,
+      ).toMatchObject({
+        name: 'ابراهيم',
+        phone: '99887766',
+        status: 'EXTERNAL',
+      });
+      expect(firstArg(prisma.companyInvoice.create).data.companyClientId).toBe(
+        'cc-new',
+      );
+
+      prisma.companyClient.findFirst.mockResolvedValueOnce({ id: 'cc-old' });
+      await service.create('co-1', {
+        ...dto,
+        clientName: 'ابراهيم',
+        clientPhone: '99887766',
+        saveToClients: true,
+      });
+      expect(prisma.companyClient.create).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses a bad outside contact', async () => {
+      await expect(
+        service.create('co-1', {
+          ...dto,
+          clientName: 'ابراهيم',
+          clientPhone: '123',
+        }),
+      ).rejects.toThrow('رقم الهاتف غير صحيح');
+    });
+  });
+
+  describe('cancel («حذف»)', () => {
+    it('cancels an unpaid invoice, keeps it, and tells the client', async () => {
+      prisma.companyInvoice.findFirst.mockResolvedValue(
+        stored({ clientIdentityId: 'client-1' }),
+      );
+      prisma.companyInvoice.update.mockImplementation(({ data }) =>
+        stored({ clientIdentityId: 'client-1', ...data }),
+      );
+      const view = await service.cancel('co-1', 'inv-1');
+      expect(firstArg(prisma.companyInvoice.update).data).toMatchObject({
+        status: 'CANCELLED',
+      });
+      expect(view.paymentStatus).toBe('CANCELLED');
+      expect(notifier.notify).toHaveBeenCalledWith(
+        expect.anything(),
+        'دار العقار الحديث',
+        'cancelled',
+      );
+    });
+
+    it('never a paid one; twice changes nothing', async () => {
+      prisma.companyInvoice.findFirst.mockResolvedValueOnce(
+        stored({ paidAt: new Date() }),
+      );
+      await expect(service.cancel('co-1', 'inv-1')).rejects.toThrow(
+        'لا يمكن حذف فاتورة مدفوعة',
+      );
+
+      prisma.companyInvoice.findFirst.mockResolvedValueOnce(
+        stored({ cancelledAt: new Date() }),
+      );
+      await service.cancel('co-1', 'inv-1');
+      expect(prisma.companyInvoice.update).not.toHaveBeenCalled();
+    });
+  });
+
   it('without a request, a client name is required', async () => {
     await expect(service.create('co-1', dto)).rejects.toThrow(
       'اسم العميل مطلوب',
@@ -234,6 +456,8 @@ describe('CompanyInvoicesService', () => {
         id: 'req-1',
         title: 'تشطيب محل تجاري',
         updatedAt: new Date(),
+        completedAt: null,
+        clientIdentityId: 'p-1',
         clientIdentity: {
           individualData: { name: 'سالم' },
           companyData: null,
@@ -250,7 +474,13 @@ describe('CompanyInvoicesService', () => {
       status: 'ACCEPTED',
     });
     expect(result).toEqual([
-      expect.objectContaining({ requestId: 'req-1', clientName: 'سالم' }),
+      // «طلب الخدمة المرتبط» filters them by client
+      expect.objectContaining({
+        requestId: 'req-1',
+        clientName: 'سالم',
+        clientIdentityId: 'p-1',
+        completedAt: null,
+      }),
     ]);
   });
 

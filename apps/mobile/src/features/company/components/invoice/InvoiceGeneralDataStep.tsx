@@ -1,14 +1,20 @@
+import { Feather } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useState } from 'react';
 import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { CalendarIcon } from '@/assets/icons/company-add';
+import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
-
-import FieldLabel from './FieldLabel';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
+import FieldLabel from './FieldLabel';
+import type { InvoiceClient } from './invoiceClient';
+import InvoiceClientField from './InvoiceClientField';
+import InvoiceToCard from './InvoiceToCard';
+
 const inputClassName =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
 
 const formatKwDate = (date: Date) =>
@@ -19,11 +25,21 @@ const formatKwDate = (date: Date) =>
   }));
 
 interface InvoiceGeneralDataStepProps {
-  clientName: string;
-  onChangeClientName: (value: string) => void;
-  // The accepted request the invoice is for (its client gets the invoice)
-  requestId: string | null;
-  onSelectClient: (client: InvoiceableClient | null) => void;
+  client: InvoiceClient | null;
+  onPickCandidate: (c: ClientCandidate) => void;
+  onAddCandidate: (c: ClientCandidate) => void;
+  addingId: string | null;
+  onOpenExternal: () => void;
+  // An outside client's «رقم الهاتف أو البريد الالكتروني»
+  contact: string;
+  onChangeContact: (value: string) => void;
+  contactError: string | null;
+  // «الاسم في الفاتورة»
+  billedName: string;
+  onChangeBilledName: (value: string) => void;
+  linkable: boolean;
+  linkedRequest: InvoiceableClient | null;
+  onChangeRequest: () => void;
   invoiceNo: string;
   title: string;
   onChangeTitle: (value: string) => void;
@@ -41,15 +57,25 @@ interface InvoiceGeneralDataStepProps {
 }
 
 /**
- * Step 1, "بيانات عامة" (Figma 4410:167377). The client is picked from the
- * search pill above the progress bar, or typed here for someone outside
- * the app; typing over a picked client unlinks it from its request.
+ * Step 1, "بيانات عامة" (Figma 11057-13559 / 11064-14357): «العميل» picks
+ * from «قائمة العملاء» and the people the company dealt with, or adds a
+ * client outside the app; «الفاتورة إلى» shows who it's for and the linked
+ * request; «الاسم في الفاتورة» is the name printed on it.
  */
 export default function InvoiceGeneralDataStep({
-  clientName,
-  onChangeClientName,
-  requestId,
-  onSelectClient,
+  client,
+  onPickCandidate,
+  onAddCandidate,
+  addingId,
+  onOpenExternal,
+  contact,
+  onChangeContact,
+  contactError,
+  billedName,
+  onChangeBilledName,
+  linkable,
+  linkedRequest,
+  onChangeRequest,
   invoiceNo,
   title,
   onChangeTitle,
@@ -67,11 +93,6 @@ export default function InvoiceGeneralDataStep({
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showDuePicker, setShowDuePicker] = useState(false);
 
-  const handleClientNameChange = (value: string) => {
-    if (requestId) onSelectClient(null);
-    onChangeClientName(value);
-  };
-
   return (
     <View className="gap-[14px]">
       <Text
@@ -82,35 +103,71 @@ export default function InvoiceGeneralDataStep({
       </Text>
 
       <View className="gap-5">
+        <View className="gap-2">
+          <InvoiceClientField
+            selectedName={client?.name ?? null}
+            onPick={onPickCandidate}
+            onAdd={onAddCandidate}
+            addingId={addingId}
+            onExternal={onOpenExternal}
+          />
+        </View>
+
+        {client?.kind === 'external' && (
+          <View className="gap-1.5">
+            <FieldLabel text="رقم الهاتف أو البريد الالكتروني" />
+            <TextInput
+              testID="invoice-client-contact"
+              value={contact}
+              onChangeText={(text) => onChangeContact(latinDigits(text))}
+              placeholder="رقم الهاتف أو البريد الالكتروني"
+              placeholderTextColor="#979797"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              className={inputClassName}
+              style={{ writingDirection: 'rtl' }}
+            />
+            {contactError ? (
+              <Text className="font-cairo text-[12px] text-[#EF4444]">{contactError}</Text>
+            ) : null}
+          </View>
+        )}
+
+        {client && (
+          <InvoiceToCard
+            client={client}
+            linkable={linkable}
+            request={linkedRequest}
+            onChangeRequest={onChangeRequest}
+          />
+        )}
+
         <View className="gap-1.5">
-          <FieldLabel text="العميل" />
+          <FieldLabel text="الاسم في الفاتورة" />
           <TextInput
-            testID="invoice-client-name"
-            value={clientName}
-            onChangeText={(text) => handleClientNameChange(latinDigits(text))}
-            placeholder="اسم العميل"
+            testID="invoice-billed-name"
+            value={billedName}
+            onChangeText={(text) => onChangeBilledName(latinDigits(text))}
+            placeholder="الاسم في الفاتورة"
             placeholderTextColor="#979797"
+            maxLength={100}
             className={inputClassName}
             style={{ writingDirection: 'rtl' }}
           />
-          {!requestId && !!clientName.trim() && (
-            <Text
-              className="font-cairo text-[11px] text-[#B97500]"
-              style={{ writingDirection: 'rtl' }}
-            >
-              لن تصل الفاتورة لحساب العميل في التطبيق
-            </Text>
-          )}
         </View>
 
         <View className="gap-1.5">
           <FieldLabel text="رقم الفاتورة" />
-          <TextInput
-            value={invoiceNo}
-            editable={false}
-            className={`${inputClassName} text-[#979797]`}
-            style={{ writingDirection: 'ltr' }}
-          />
+          {/* Locked: the server gives the final number */}
+          <View className="h-[46px] w-full flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-white px-3">
+            <TextInput
+              value={invoiceNo}
+              editable={false}
+              className="h-full flex-1 text-right font-cairo text-[14px] text-[#979797]"
+              style={{ writingDirection: 'ltr', textAlign: 'right' }}
+            />
+            <Feather name="lock" size={16} color="#6B6A6A" />
+          </View>
         </View>
 
         <View className="gap-1.5">

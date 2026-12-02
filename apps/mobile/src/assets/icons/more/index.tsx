@@ -418,3 +418,13 @@ export const FileUploadDropzoneIcon = ({
   </Svg>
 );
 
+
+// قائمة العملاء (Figma grommet-icons:group, 18x18)
+export const ClientsIcon = ({ color = '#111111', size = 18 }: IconProps) => (
+  <Svg width={size} height={size} viewBox="0 0 18 18" fill="none">
+    <Path
+      d="grommet-icons:group"
+      stroke={color}
+    />
+  </Svg>
+);

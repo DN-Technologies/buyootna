@@ -385,6 +385,33 @@ export class CompanyController {
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @Patch('profile/invoices/:id/cancel')
+  @ApiAuth()
+  @ApiOperation({
+    summary:
+      "«حذف» one of the company's unpaid invoices: cancelled and kept (the client sees ملغاة and is notified)",
+  })
+  @ApiCommonErrors()
+  async cancelInvoice(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.companyInvoices.cancel(reqUser.identityId, id);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Get('profile/sms-allowance')
+  @ApiAuth()
+  @ApiOperation({
+    summary:
+      'SMS invoices left in the current subscription period (total, used, remaining, periodEndsAt, available)',
+  })
+  @ApiCommonErrors()
+  async smsAllowance(@CurrentUser() reqUser: RequestUser) {
+    return this.companyInvoices.smsAllowance(reqUser.identityId);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
   @Patch('profile/invoices/:id/paid')
   @ApiAuth()
   @ApiOperation({

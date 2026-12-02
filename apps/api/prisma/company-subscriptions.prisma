@@ -1,17 +1,20 @@
 // A subscription period a company can buy (الباقات). Unlike individual
 // plans, which sell ad credits, a company pays for time.
 model CompanyPlan {
-  id             String   @id @default(uuid())
-  slug           String   @unique // 'quarterly', 'half-year', 'annual'
-  name           String // 'ثلاث شهور', '6 شهور', 'السنوية'
-  durationMonths Int
-  price          Float
-  features       String[]
-  badge          String? // e.g. 'الأكثر طلبا'
-  sortOrder      Int      @default(0)
-  isActive       Boolean  @default(true)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                  String   @id @default(uuid())
+  slug                String   @unique // 'quarterly', 'half-year', 'annual'
+  name                String // 'ثلاث شهور', '6 شهور', 'السنوية'
+  durationMonths      Int
+  price               Float
+  features            String[]
+  badge               String? // e.g. 'الأكثر طلبا'
+  // SMS invoices to clients outside the app, for the whole period (Buyootna
+  // pays Twilio); editable in admin
+  smsInvoiceAllowance Int      @default(0)
+  sortOrder           Int      @default(0)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 
   subscriptions CompanySubscription[]
   invoices      Invoice[]
@@ -34,6 +37,8 @@ model CompanySubscription {
   endsAt        DateTime
   // The paid invoice that bought it; one period per invoice
   invoiceId     String?                 @unique
+  // SMS invoices sent in this period (counted against the plan's allowance)
+  smsUsed       Int                     @default(0)
   createdAt     DateTime                @default(now())
 
   identity    Identity     @relation(fields: [identityId], references: [id], onDelete: Cascade)

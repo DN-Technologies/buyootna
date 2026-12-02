@@ -9,6 +9,45 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-rtl-text-alignment",
+      title: {
+        en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",
+        ar: "النص الذي يجب أن يبدأ من اليمين يبدأ منه (إصلاح المحاذاة في التطبيق كله، وفحص تلقائي)",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner: the invoice items table's headings started from the left, and other screens may do the same. The app is forced right-to-left, and React Native then swaps left and right on text (iOS and Android): «align right» puts text on the LEFT edge. Text inputs are not swapped. Every text that asked for «right» now asks for the start edge (32 places: contact numbers and email, the company sign-up location field, profile names, chat bubbles, search suggestions, error messages, headers…); input styles stay as they are. A check (pnpm --filter buyootna lint:rtl, also in CI) now fails on a new «right» alignment on text, so it can't come back.",
+        ar: "المالك: عناوين جدول بنود الفاتورة كانت تبدأ من اليسار، وقد يحدث ذلك في شاشات أخرى. التطبيق مضبوط على اتجاه من اليمين لليسار، وفيه يعكس React Native اليمين واليسار في النصوص (iOS وAndroid): «محاذاة لليمين» تضع النص على اليسار. حقول الإدخال لا تُعكس. كل نص طلب «اليمين» صار يطلب بداية السطر (32 موضعاً: أرقام وبريد تواصل معنا، حقل موقع المقر في تسجيل الشركة، أسماء الملفات، فقاعات المحادثة، اقتراحات البحث، رسائل الأخطاء، العناوين…)، وأنماط الحقول كما هي. وفحص تلقائي (pnpm --filter buyootna lint:rtl، وفي CI) يرفض أي محاذاة «يمين» جديدة على نص حتى لا تعود.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المزيد › تواصل معنا: the numbers and the email sit on the right under their labels.",
+          "Company sign-up step 2: «أين يقع مقر الشركة ؟» starts from the right.",
+          "Form errors, chat attachment captions, search suggestions and profile names start from the right.",
+          "Input fields (typing and placeholders) still start from the right.",
+          "CI fails on a new text-right / textAlign 'right' on text.",
+        ],
+        ar: [
+          "المزيد ← تواصل معنا: الأرقام والبريد على اليمين تحت عناوينها.",
+          "تسجيل الشركة الخطوة 2: «أين يقع مقر الشركة ؟» يبدأ من اليمين.",
+          "رسائل الأخطاء ونصوص المرفقات في المحادثة واقتراحات البحث وأسماء الملفات تبدأ من اليمين.",
+          "حقول الإدخال (الكتابة والنص التوضيحي) ما زالت تبدأ من اليمين.",
+          "CI يرفض أي text-right / textAlign 'right' جديد على نص.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone and an Android phone, open تواصل معنا, sign up as a company (step 2), trigger a form error, search, and open a chat with an attachment caption.",
+          "Automated: pnpm --filter buyootna lint:rtl.",
+        ],
+        ar: [
+          "على iPhone وAndroid: افتح تواصل معنا، وسجّل شركة (الخطوة 2)، وأظهر خطأ نموذج، وابحث، وافتح محادثة فيها مرفق بنص.",
+          "آلياً: pnpm --filter buyootna lint:rtl.",
+        ],
+      },
+      updatedIn: "chore/rtl-align-check",
+    },
+    {
       id: "invoice-qa-share-download-digits",
       title: {
         en: "Invoices: share the PDF after issuing, «تحميل» on every invoice, items table from the right, «د.ك» after the number, English digits",

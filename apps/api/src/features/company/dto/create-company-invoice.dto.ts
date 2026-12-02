@@ -2,6 +2,7 @@ import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
+  IsBoolean,
   IsDateString,
   IsInt,
   IsNumber,
@@ -14,6 +15,21 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { trim } from '../../../core/validators/trim.transform';
+import {
+  cleanEmail,
+  cleanPhone,
+} from '../../company-clients/dto/client-contact';
+
+/** Outside client only: send the private link by email and/or SMS. */
+export class InvoiceSendChoiceDto {
+  @IsOptional()
+  @IsBoolean()
+  email?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  sms?: boolean;
+}
 
 export class CreateInvoiceItemDto {
   @Transform(trim)
@@ -38,8 +54,42 @@ export class CreateCompanyInvoiceDto {
   @IsUUID('4', { message: 'الطلب غير صالح' })
   requestId?: string;
 
-  // A client outside the app, by name; required (by the service) only
-  // without requestId
+  // «قائمة العملاء» entry the invoice is for (a persona or an outside
+  // client); or a persona the company dealt with (identityId)
+  @IsOptional()
+  @IsUUID('4', { message: 'العميل غير صالح' })
+  clientId?: string;
+
+  @IsOptional()
+  @IsUUID('4', { message: 'العميل غير صالح' })
+  identityId?: string;
+
+  // An outside client's contact (with clientName), and whether to save
+  // them to «قائمة العملاء»
+  @IsOptional()
+  @Transform(cleanPhone)
+  @IsString()
+  @MaxLength(20)
+  clientPhone?: string;
+
+  @IsOptional()
+  @Transform(cleanEmail)
+  @IsString()
+  @MaxLength(120)
+  clientEmail?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  saveToClients?: boolean;
+
+  // Outside client: send by email / SMS (else just create)
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => InvoiceSendChoiceDto)
+  send?: InvoiceSendChoiceDto;
+
+  // «الاسم في الفاتورة» (the client's name by default). A client outside
+  // the app, by name; required (by the service) when there's no client
   @IsOptional()
   @Transform(trim)
   @IsString({ message: 'اسم العميل مطلوب' })

@@ -5,9 +5,12 @@ import Link from 'next/link'
 import { CheckCircle2, ChevronLeft } from 'lucide-react'
 import PlanDetailDrawer, { PlanDetailDrawerItem } from './PlanDetailDrawer'
 import EditPlanDrawer, { EditPlanDrawerItem } from './EditPlanDrawer'
+import CompanyPlansSms from './CompanyPlansSms'
 import {
   AdminCatalogPlan,
+  AdminCompanyPlan,
   buildPlanFeatures,
+  fetchCompanyPlans,
   fetchPlanCatalog,
   updatePlan,
 } from '@/lib/admin-plans'
@@ -69,11 +72,15 @@ export default function PlansPage() {
   const [editPlanOpen, setEditPlanOpen] = useState(false)
 
   const [catalog, setCatalog] = useState<AdminCatalogPlan[]>([])
+  // The companies' own plans (3 / 6 / 12 months) and their SMS allowance
+  const [companyPlans, setCompanyPlans] = useState<AdminCompanyPlan[]>([])
   const [loadError, setLoadError] = useState<string | null>(null)
 
   const loadPlans = useCallback(async () => {
     try {
-      setCatalog(await fetchPlanCatalog())
+      const [plans, company] = await Promise.all([fetchPlanCatalog(), fetchCompanyPlans()])
+      setCatalog(plans)
+      setCompanyPlans(company)
       setLoadError(null)
     } catch {
       setLoadError('تعذر تحميل الباقات')
@@ -290,7 +297,7 @@ export default function PlansPage() {
               : 'text-[#6B6A6A] hover:text-[#111111]'
           }`}
         >
-          <span>الشركات ({currentPlans.length})</span>
+          <span>الشركات ({companyPlans.length})</span>
           {selectedCategory === 'COMPANY' && (
             <div className="absolute bottom-0 inset-x-0 h-0.5 bg-primary rounded-full" />
           )}
@@ -301,8 +308,17 @@ export default function PlansPage() {
         <p className="text-[14px] font-medium text-red-600">{loadError}</p>
       )}
 
+      {selectedCategory === 'COMPANY' && (
+        <CompanyPlansSms
+          plans={companyPlans}
+          onSaved={(saved) =>
+            setCompanyPlans((list) => list.map((p) => (p.id === saved.id ? { ...p, ...saved } : p)))
+          }
+        />
+      )}
+
       {/* Plans Tier Cards Grid (Figma Node 4477:132001) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className={`grid grid-cols-1 md:grid-cols-3 gap-5 ${selectedCategory === 'COMPANY' ? 'hidden' : ''}`}>
         {currentPlans.map((plan) => (
           <div
             key={plan.id}

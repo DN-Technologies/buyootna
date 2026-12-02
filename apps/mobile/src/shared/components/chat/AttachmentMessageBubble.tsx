@@ -207,7 +207,7 @@ export default function AttachmentMessageBubble({
 
         {!!message.content && (
           <Text
-            className={`px-2 pt-1.5 text-right font-cairo-medium text-[14px] leading-6 ${
+            className={`px-2 pt-1.5 text-left font-cairo-medium text-[14px] leading-6 ${
               onLight ? 'text-[#111111]' : 'text-white'
             }`}
             style={{ writingDirection: 'rtl' }}

@@ -14,6 +14,7 @@ import {
 import {
   exportServiceInvoicePdf,
   exportServiceInvoicesPdf,
+  shareServiceInvoicePdf,
 } from '@/shared/utils/serviceInvoicePdf';
 
 import type { InvoicesMode,InvoiceSortOption } from '../types';
@@ -83,6 +84,38 @@ export function useServiceInvoices(mode: InvoicesMode) {
     }
   };
 
+  /**
+   * «حذف» on the company side: asks, then cancels (kept, «ملغاة» for the
+   * client); its list no longer shows it. `onCancelled` runs once it's done.
+   */
+  const [isCancelling, setIsCancelling] = useState(false);
+  const cancel = (invoice: ServiceInvoice, onCancelled?: () => void) => {
+    const run = async () => {
+      setIsCancelling(true);
+      try {
+        await serviceInvoicesService.cancel(invoice.id);
+        queryClient.setQueryData<ServiceInvoice[]>(queryKey, (list) =>
+          (list ?? []).filter((inv) => inv.id !== invoice.id),
+        );
+        void refresh();
+        void queryClient.invalidateQueries({ queryKey: ['company-clients'] });
+        onCancelled?.();
+      } catch (e) {
+        showAlert('خطأ', getApiErrorMessage(e, 'تعذر حذف الفاتورة'));
+      } finally {
+        setIsCancelling(false);
+      }
+    };
+    showAlert(
+      'حذف الفاتورة',
+      `سيتم إلغاء الفاتورة ${invoice.invoiceNo} وإشعار العميل بذلك، ولا يمكن التراجع عن ذلك.`,
+      [
+        { text: 'تراجع', style: 'cancel' },
+        { text: 'حذف', style: 'destructive', onPress: () => void run() },
+      ],
+    );
+  };
+
   const runExport = async (
     work: () => Promise<SaveResult>,
     what: 'الفاتورة' | 'كشف الفواتير',
@@ -100,6 +133,18 @@ export function useServiceInvoices(mode: InvoicesMode) {
 
   const exportOne = (invoice: ServiceInvoice) =>
     runExport(() => exportServiceInvoicePdf(invoice), 'الفاتورة');
+
+  const shareOne = async (invoice: ServiceInvoice) => {
+    if (isExporting) return;
+    setIsExporting(true);
+    try {
+      await shareServiceInvoicePdf(invoice);
+    } catch {
+      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const exportAll = () => {
     if (invoices.length === 0) {
@@ -124,7 +169,10 @@ export function useServiceInvoices(mode: InvoicesMode) {
     isExporting,
     remove,
     markPaid,
+    cancel,
+    isCancelling,
     exportOne,
+    shareOne,
     exportAll,
   };
 }

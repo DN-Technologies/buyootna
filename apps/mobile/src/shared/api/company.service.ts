@@ -1,9 +1,16 @@
-import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import apiClient from '@/shared/api/api';
+import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { CompanyProjectItemData } from '@/shared/components/company/CompanyGalleryTab';
 import { CompanyHeaderData } from '@/shared/components/company/CompanyHeaderCard';
 import { CompanyServiceItemData } from '@/shared/components/company/CompanyServicesTab';
 import type { WorkingDay } from '@/shared/utils/workingHours';
+
+export type InvoiceSendOutcome =
+  | 'sent'
+  | 'failed'
+  | 'skipped'
+  | 'no_allowance'
+  | 'limit';
 
 export interface CompanyDetailsResponse extends CompanyHeaderData {
   userId: string;
@@ -201,7 +208,16 @@ export const companyService = {
    */
   createInvoice: async (data: {
     requestId?: string;
+    // A client from «قائمة العملاء», or an app user it dealt with
+    clientId?: string;
+    identityId?: string;
+    // «الاسم في الفاتورة»; with neither id above, a client outside the app
     clientName?: string;
+    clientPhone?: string;
+    clientEmail?: string;
+    saveToClients?: boolean;
+    // Outside clients only: send the private link
+    send?: { email?: boolean; sms?: boolean };
     title: string;
     warrantyMonths?: string;
     issueDate: string;
@@ -214,6 +230,8 @@ export const companyService = {
     success: boolean;
     // The issued invoice as every invoice view (its PDF is shared from it)
     invoice: ServiceInvoice;
+    // What went out to an outside client
+    sent?: { email: InvoiceSendOutcome; sms: InvoiceSendOutcome };
   }> => {
     const response = await apiClient.post('/users/profile/invoices', data);
     return response.data;

@@ -13,6 +13,7 @@ import {
   AdminGrantCouponDto,
   AdminGrantBulkCouponDto,
 } from '../dto/admin-grant-coupon.dto';
+import { AdminUpdateCompanyPlanDto } from '../dto/admin-update-company-plan.dto';
 import { AdminUpdatePlanDto } from '../dto/admin-update-plan.dto';
 import {
   AdminCreateDiscountCodeDto,
@@ -147,6 +148,30 @@ export class AdminBillingController {
     @Body() dto: AdminUpdatePlanDto,
   ) {
     return this.adminService.updatePlan(id, dto, reqUser.userId);
+  }
+
+  @Get('company-plans')
+  @ApiOperation({
+    summary: 'Company subscriptions with their SMS invoice allowance',
+  })
+  @ApiCommonErrors()
+  getCompanyPlans() {
+    return this.adminService.getCompanyPlans();
+  }
+
+  @Patch('company-plans/:id')
+  @ApiOperation({
+    summary:
+      "Edit a company plan's SMS invoice allowance (messages per period); audit-logged",
+  })
+  @ApiParam({ name: 'id', description: 'Company plan ID' })
+  @ApiCommonErrors()
+  updateCompanyPlan(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') id: string,
+    @Body() dto: AdminUpdateCompanyPlanDto,
+  ) {
+    return this.adminService.updateCompanyPlan(id, dto, reqUser.userId);
   }
 
   @Get('feature-packages')
