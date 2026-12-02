@@ -29,12 +29,14 @@ model CompanyRequest {
   images         String[] @default([])
   description    String
 
-  status        RequestStatus      @default(PENDING)
+  status        RequestStatus       @default(PENDING)
   // انهاء الطلب: the accepting company marked the work finished, and where
   // the final agreement was made (in_app | outside)
   completedAt   DateTime?
   completedVia  String?
   invoices      CompanyInvoice[]
+  // The companies' private notes about it («قائمة العملاء»)
+  clientNotes   CompanyClientNote[]
   // The answers companies gave (one per company)
   offers        RequestOffer[]
   // Chats opened about this request
@@ -42,8 +44,8 @@ model CompanyRequest {
   // Companies that hid this public request, and that saved it
   dismissals    RequestDismissal[]
   bookmarks     RequestBookmark[]
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
 
   @@index([targetIdentityId])
   @@index([clientIdentityId])

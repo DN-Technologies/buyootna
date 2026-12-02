@@ -64,6 +64,9 @@ model Identity {
   companyInvoices      CompanyInvoice[]
   // Service invoices a company addressed to this persona (فواتير الخدمات)
   invoicesReceived     CompanyInvoice[]          @relation("InvoiceClient")
+  // «قائمة العملاء»: this company's clients, and the lists this persona is in
+  companyClients       CompanyClient[]           @relation("CompanyClients")
+  clientOfCompanies    CompanyClient[]           @relation("ClientOfCompanies")
   reportsFiled         Report[]                  @relation("ReporterIdentityReports")
   reportsAgainst       Report[]                  @relation("TargetIdentityReports")
   alerts               Alert[]
@@ -209,9 +212,9 @@ model CompanyService {
 }
 
 model CompanyInvoice {
-  id             String   @id @default(uuid())
+  id             String    @id @default(uuid())
   identityId     String
-  invoiceNo      String   @unique
+  invoiceNo      String    @unique
   clientName     String
   title          String
   warrantyMonths String?
@@ -223,11 +226,11 @@ model CompanyInvoice {
   clientLocation String?
   items          Json
   subtotal       Float
-  discount       Float    @default(0)
+  discount       Float     @default(0)
   total          Float
-  status         String   @default("SENT")
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  status         String    @default("SENT")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   // The client's persona, set when the company picked one of its accepted
   // requests; null for a client typed by name (outside the app)
@@ -237,6 +240,19 @@ model CompanyInvoice {
   request          CompanyRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
   // Set when the company marks it paid
   paidAt           DateTime?
+  // «حذف» by the company: cancelled, kept for the record (the client sees
+  // «ملغاة»); never for a paid invoice
+  cancelledAt      DateTime?
+  // The «قائمة العملاء» entry it was issued to (null if typed, or removed)
+  companyClientId  String?
+  companyClient    CompanyClient?  @relation(fields: [companyClientId], references: [id], onDelete: SetNull)
+  // A client outside the app: their contact at issuing, the private link's
+  // code (buyootna.com/invoice/<code>), and how it was sent
+  clientPhone      String?
+  clientEmail      String?
+  publicToken      String?         @unique
+  sentVia          String[]        @default([])
+  sendErrors       Json?
   // The client removed it from their own list; the company keeps it
   clientDeletedAt  DateTime?
 
@@ -244,4 +260,5 @@ model CompanyInvoice {
 
   @@index([identityId])
   @@index([clientIdentityId])
+  @@index([companyClientId])
 }

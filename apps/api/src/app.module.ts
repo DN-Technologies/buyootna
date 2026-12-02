@@ -46,6 +46,7 @@ import { ReportsModule } from './features/reports/reports.module';
 import { CompaniesModule } from './features/company/companies/companies.module';
 import { CompanyRequestsModule } from './features/company/company-requests/company-requests.module';
 import { CompanyModule } from './features/company/company.module';
+import { CompanyClientsModule } from './features/company-clients/company-clients.module';
 import { OfficeModule } from './features/office/office.module';
 import { AlertsModule } from './features/alerts/alerts.module';
 import { DocsPortalModule } from './features/docs-portal/docs-portal.module';
@@ -81,6 +82,7 @@ import { PulseModule } from './features/pulse/pulse.module';
     // they must be registered before UsersModule so Nest's router matches
     // the specific routes first instead of the catch-all shadowing them.
     CompanyModule,
+    CompanyClientsModule,
     OfficeModule,
     UsersModule,
     AuthModule,

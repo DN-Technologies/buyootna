@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AdminActionType } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { AdminUpdateCompanyPlanDto } from '../../dto/admin-update-company-plan.dto';
 import { AdminUpdatePlanDto } from '../../dto/admin-update-plan.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 
@@ -66,6 +67,49 @@ export class AdminPlanCatalogService {
           featuredDays: existing.featuredDays,
           prioritySearch: existing.prioritySearch,
         },
+        changes: { ...dto },
+      },
+    });
+    return updated;
+  }
+
+  /** The company subscriptions (ثلاث شهور / 6 شهور / السنوية) with their SMS allowance. */
+  listCompanyPlans() {
+    return this.prisma.companyPlan.findMany({
+      orderBy: { sortOrder: 'asc' },
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        durationMonths: true,
+        price: true,
+        isActive: true,
+        smsInvoiceAllowance: true,
+      },
+    });
+  }
+
+  /** The SMS invoice allowance per period (owner, Q28); audit-logged. */
+  async updateCompanyPlan(
+    id: string,
+    dto: AdminUpdateCompanyPlanDto,
+    adminUserId: string,
+  ) {
+    const existing = await this.prisma.companyPlan.findUnique({
+      where: { id },
+    });
+    if (!existing) throw new NotFoundException('الباقة غير موجودة');
+    const updated = await this.prisma.companyPlan.update({
+      where: { id },
+      data: { smsInvoiceAllowance: dto.smsInvoiceAllowance },
+    });
+    await this.auditLog.log({
+      actorAdminId: adminUserId,
+      action: AdminActionType.PLAN_UPDATED,
+      targetType: 'COMPANY_PLAN',
+      targetId: id,
+      metadata: {
+        before: { smsInvoiceAllowance: existing.smsInvoiceAllowance },
         changes: { ...dto },
       },
     });

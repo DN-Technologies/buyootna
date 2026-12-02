@@ -21,7 +21,7 @@ export class InvoiceNotifierService {
   async notify(
     invoice: { id: string; invoiceNo: string; clientIdentityId: string | null },
     companyName: string,
-    event: 'issued' | 'paid',
+    event: 'issued' | 'paid' | 'cancelled',
   ) {
     if (!invoice.clientIdentityId) return;
     try {
@@ -31,12 +31,16 @@ export class InvoiceNotifierService {
       });
       if (!client) return;
 
-      const title =
-        event === 'issued' ? 'فاتورة خدمة جديدة' : 'تم تأكيد دفع الفاتورة';
-      const body =
-        event === 'issued'
-          ? `أصدرت ${companyName} الفاتورة ${invoice.invoiceNo}`
-          : `أكدت ${companyName} استلام دفع الفاتورة ${invoice.invoiceNo}`;
+      const title = {
+        issued: 'فاتورة خدمة جديدة',
+        paid: 'تم تأكيد دفع الفاتورة',
+        cancelled: 'تم إلغاء فاتورة',
+      }[event];
+      const body = {
+        issued: `أصدرت ${companyName} الفاتورة ${invoice.invoiceNo}`,
+        paid: `أكدت ${companyName} استلام دفع الفاتورة ${invoice.invoiceNo}`,
+        cancelled: `ألغت ${companyName} الفاتورة ${invoice.invoiceNo}`,
+      }[event];
 
       await this.notifications.create({
         userId: client.userId,
