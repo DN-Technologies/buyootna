@@ -1,5 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import { createHash } from 'crypto';
+import { invoicePublicUrl } from './services/invoice-delivery.service';
 
 // What every invoice view needs: the invoice plus the issuing company's
 // header (name, logo, specialty) and the client persona's name
@@ -61,9 +62,15 @@ export function kuwaitDay(date: Date): number {
  * today is still waiting — owner saw «متأخرة» on the due day); or waiting.
  */
 export function invoiceStatus(
-  invoice: { paidAt: Date | null; dueDate: Date | null },
+  invoice: {
+    paidAt: Date | null;
+    dueDate: Date | null;
+    cancelledAt?: Date | null;
+  },
   now = new Date(),
-): 'PAID' | 'OVERDUE' | 'PENDING' {
+): 'PAID' | 'OVERDUE' | 'PENDING' | 'CANCELLED' {
+  // «حذف» by the company: «ملغاة» (owner, Q14)
+  if (invoice.cancelledAt) return 'CANCELLED';
   if (invoice.paidAt) return 'PAID';
   if (invoice.dueDate && kuwaitDay(now) > kuwaitDay(invoice.dueDate))
     return 'OVERDUE';
@@ -91,6 +98,15 @@ export function toInvoiceView(invoice: InvoiceWithCompany) {
       : 'عميل خارجي',
     clientNo: clientNumber(invoice),
     paymentStatus: invoiceStatus(invoice),
+    cancelledAt: invoice.cancelledAt,
+    // A client outside the app: their contact, the private link and how it
+    // went (email / sms)
+    clientPhone: invoice.clientPhone,
+    clientEmail: invoice.clientEmail,
+    publicUrl: invoice.publicToken
+      ? invoicePublicUrl(invoice.publicToken)
+      : null,
+    sentVia: invoice.sentVia ?? [],
     items: (invoice.items ?? []) as unknown as InvoiceItemView[],
     subtotal: invoice.subtotal,
     discount: invoice.discount,
@@ -106,3 +122,18 @@ export function toInvoiceView(invoice: InvoiceWithCompany) {
 }
 
 export type InvoiceView = ReturnType<typeof toInvoiceView>;
+
+/**
+ * The page an outside client opens from the private link (no sign-in): the
+ * invoice as printed, nothing about the company's own notes or other
+ * invoices, and not the link or delivery details.
+ */
+export function toPublicInvoiceView(invoice: InvoiceWithCompany) {
+  const view: Partial<InvoiceView> = { ...toInvoiceView(invoice) };
+  delete view.publicUrl;
+  delete view.sentVia;
+  delete view.linkedToClient;
+  delete view.clientEmail;
+  delete view.clientPhone;
+  return view;
+}

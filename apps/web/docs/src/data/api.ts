@@ -9,6 +9,47 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-company-clients-and-invoice-delivery",
+      title: {
+        en: "Company client list API; invoices to any dealt-with client, cancel, email/SMS to outside clients with a per-plan SMS allowance, private invoice link",
+        ar: "واجهة قائمة عملاء الشركة؛ فواتير لأي عميل تعاملت معه الشركة، والإلغاء، والإرسال بالبريد/الرسائل للعميل الخارجي برصيد رسائل لكل باقة، ورابط خاص للفاتورة",
+      },
+      priority: "P1",
+      story: {
+        en: "For «قائمة العملاء» and the reworked «اصدار فاتورة» (owner, Figma 11057-11191). New tables CompanyClient (a company's private entry for a Buyootna persona it dealt with, or an outside client with name + phone/email; internal name, colour, status ACTIVE/FEATURED/EXTERNAL, pin) and CompanyClientNote (optionally about one of the client's requests). Routes under /users/profile/clients (company persona only; another company's entry reads 404): GET list (cards total / new this month in Kuwait time / with active requests / external; search name, internal name, phone, email; filter all/active/external/featured; sort: pinned first, then last dealing, or newest/oldest added), GET candidates (the invoice picker: the list plus personas that sent the company a request, had one accepted by it or got its invoice — never blocked or disabled accounts), POST (add a dealt-with persona, or an outside client with a valid Kuwait phone or email; duplicates 409), GET :id (details, requests, invoices, notes), PATCH :id (internal name, colour from a fixed palette, status, pin), DELETE :id (the entry and its notes; invoices and requests stay), notes CRUD, GET :id/requests/:requestId (that request's invoices and notes). POST /users/profile/invoices now takes clientId (a list entry), identityId (a dealt-with persona), or an outside client (clientName + clientPhone/clientEmail, saveToClients, send {email, sms}); requestId is optional and must be this company's accepted/completed request of the same client; clientName is «الاسم في الفاتورة». A persona gets the invoice in فواتير الخدمات with a notification with or without a request. An outside client's invoice gets a private 24-byte code; email (Resend, at most 50 invoice emails a company per Kuwait day) and/or SMS (Twilio TWILIO_SMS_FROM; one SMS taken atomically from the current period's allowance, given back if it fails) carry https://buyootna.cloud/invoice/<code>; creating never fails because sending did, and the answer says sent / failed / skipped / no_allowance / limit. GET /public/invoices/:code (no sign-in) shows it without contact or delivery details. PATCH /users/profile/invoices/:id/cancel cancels an unpaid invoice (kept; the client sees CANCELLED and is notified; it leaves the company's lists). GET /users/profile/sms-allowance gives total / used / remaining / periodEndsAt / available. CompanyPlan.smsInvoiceAllowance (quarterly 30, half-year 75, annual 180; trial 0), editable via PATCH /admin/company-plans/:id (audit-logged); CompanySubscription.smsUsed counts per period.",
+        ar: "لأجل «قائمة العملاء» و«اصدار فاتورة» الجديدة (Figma 11057-11191). جداول جديدة: CompanyClient (بطاقة خاصة بالشركة لعميل من بيوتنا تعاملت معه أو لعميل خارجي بالاسم والهاتف/البريد؛ اسم داخلي ولون وحالة وتثبيت) وCompanyClientNote (ملاحظة قد تخص أحد طلباته). مسارات /users/profile/clients للشركة فقط: القائمة بالبطاقات الأربع والبحث والتصفية والترتيب (المثبت أولاً ثم آخر تعامل)، ومرشحو منتقي الفاتورة (القائمة + من أرسل طلباً للشركة أو قبلت طلبه أو أصدرت له فاتورة، دون المحظورين)، والإضافة، وصفحة العميل، والتعديل، والحذف من القائمة (تبقى الفواتير والطلبات)، والملاحظات. وPOST /users/profile/invoices يقبل clientId أو identityId أو عميلاً خارجياً مع خيار الإرسال؛ والطلب اختياري ويجب أن يكون مقبولاً/مكتملاً لنفس العميل. يصل الفاتورة لعميل بيوتنا حتى دون طلب. للعميل الخارجي رمز خاص؛ ويُرسل البريد (حتى 50 يومياً) و/أو الرسالة (من رصيد الباقة، وتعود إن فشل الإرسال) برابط https://buyootna.cloud/invoice/<code>؛ ولا يفشل الإنشاء بسبب الإرسال. GET /public/invoices/:code دون تسجيل دخول. وإلغاء الفاتورة غير المدفوعة (تبقى، والعميل يراها ملغاة ويُبلَّغ). ورصيد الرسائل في GET /users/profile/sms-allowance؛ ولكل باقة شركة رصيد (30/75/180، والتجربة 0) قابل للتعديل من لوحة الإدارة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Another company's client entry, note or invoice reads 404; a non-company persona gets 404 on /users/profile/clients.",
+          "Only dealt-with personas can be added or invoiced; blocked/disabled accounts are never offered.",
+          "An invoice to a listed app user without a request reaches their فواتير الخدمات.",
+          "An outside client's SMS takes one from the allowance; at 0 the answer is no_allowance and nothing is sent; a failed SMS gives it back.",
+          "The public link shows the invoice without phone/email; a cancelled one reads CANCELLED.",
+          "A paid invoice can't be cancelled.",
+        ],
+        ar: [
+          "بطاقة عميل أو ملاحظة أو فاتورة لشركة أخرى ترد 404.",
+          "لا يُضاف ولا يُفوتر إلا من تعاملت معه الشركة، ولا يظهر المحظور أو المعطل.",
+          "فاتورة لعميل في القائمة دون طلب تصل إلى فواتير الخدمات لديه.",
+          "رسالة العميل الخارجي تُخصم من الرصيد؛ وعند 0 لا تُرسل؛ والفاشلة تعود للرصيد.",
+          "الرابط الخاص يعرض الفاتورة دون الهاتف/البريد؛ والملغاة تظهر CANCELLED.",
+          "لا يمكن إلغاء فاتورة مدفوعة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: company-clients.service.spec, company-invoices.service.spec, invoice-delivery.service.spec, admin-company-plans.spec, twilio.service.spec; e2e: test/company/clients-invoices.e2e-spec.ts (real database, migrations from scratch).",
+          "Production after CD: GET /users/profile/sms-allowance as a company (available should be true if TWILIO_SMS_FROM is set).",
+        ],
+        ar: [
+          "آلياً: company-clients.service.spec و company-invoices.service.spec و invoice-delivery.service.spec و admin-company-plans.spec و twilio.service.spec؛ وتكامل: test/company/clients-invoices.e2e-spec.ts.",
+          "في الإنتاج بعد النشر: GET /users/profile/sms-allowance كشركة.",
+        ],
+      },
+      updatedIn: "feat/company-clients",
+    },
+    {
       id: "api-company-invoice-design-fields",
       title: {
         en: "Company invoices: due date, project, client location; the view adds client type, client number and status",

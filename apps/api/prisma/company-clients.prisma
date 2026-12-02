@@ -1,0 +1,64 @@
+// «قائمة العملاء»: a company's private client book (owner, Figma 11057-11191).
+// A client is a Buyootna persona the company dealt with, or someone outside
+// the app (name + phone / email). Everything here is only the company's.
+
+enum CompanyClientStatus {
+  ACTIVE // «نشط»
+  FEATURED // «مميز»
+  EXTERNAL // «خارج التطبيق»
+}
+
+model CompanyClient {
+  id String @id @default(uuid())
+
+  companyIdentityId String
+  company           Identity @relation("CompanyClients", fields: [companyIdentityId], references: [id], onDelete: Cascade)
+
+  // A Buyootna persona; null for a client outside the app
+  clientIdentityId String?
+  clientIdentity   Identity? @relation("ClientOfCompanies", fields: [clientIdentityId], references: [id], onDelete: SetNull)
+
+  // Outside the app: the name and contact the company typed. For an app
+  // persona, name keeps its name at adding (shown if the account goes)
+  name  String
+  phone String?
+  email String?
+
+  // The company's own marks: «الاسم الداخلي», «تمييز العميل» colour, status
+  // and «التثبيت في أعلى القائمة»
+  internalName String?
+  color        String?
+  status       CompanyClientStatus @default(ACTIVE)
+  pinnedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notes    CompanyClientNote[]
+  invoices CompanyInvoice[]
+
+  // One entry per persona per company (outside clients: checked by phone /
+  // email in the service)
+  @@unique([companyIdentityId, clientIdentityId])
+  @@index([companyIdentityId])
+}
+
+// «ملاحظات»: the company's private notes on a client, optionally about one
+// of its requests
+model CompanyClientNote {
+  id String @id @default(uuid())
+
+  companyClientId String
+  companyClient   CompanyClient @relation(fields: [companyClientId], references: [id], onDelete: Cascade)
+
+  requestId String?
+  request   CompanyRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  title String
+  body  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyClientId])
+}
