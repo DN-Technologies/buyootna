@@ -1,7 +1,7 @@
 import { DimensionValue, Text, TouchableOpacity, View } from 'react-native';
 
-import { HeartIcon, LocationIcon } from '@/assets/icons/home/cards';
-import { AreaIcon, ShareIcon } from '@/assets/icons/home/property';
+import { HeartIcon } from '@/assets/icons/home/cards';
+import { AreaIcon, LocationIcon, ShareIcon } from '@/assets/icons/home/property';
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { formatNumber } from '@/shared/utils/formatNumber';
@@ -30,6 +30,8 @@ export interface PropertyListItemProps {
   onShowDetails?: () => void;
   cardWidth?: DimensionValue;
 }
+
+const rtl = { writingDirection: 'rtl' as const };
 
 export default function PropertyListItem({
   price,
@@ -67,160 +69,154 @@ export default function PropertyListItem({
   const handleDetailsPress = onShowDetails || onPress;
 
   return (
+    // The text sizes, weights and spacing of عقارات السوق's card
+    // (OfficeMarketCard, Figma 4494:147645), with this card's own actions
     <TouchableOpacity
       activeOpacity={0.95}
       onPress={onPress}
-      className="mb-4 rounded-md border border-[#ECECEC] bg-[#FEFEFE] p-4"
-      style={{
-        width: cardWidth || '100%',
-        elevation: 1,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.04,
-        shadowRadius: 6,
-      }}
+      className="mb-4 gap-2.5 rounded-[6px] border border-[#ECECEC] bg-[#FEFEFE] p-3"
+      style={{ width: cardWidth || '100%' }}
     >
-      {/* Row 1: Price (Right) & "مميز" Badge (Left) */}
-      <View className="flex-row items-center justify-between">
-        {/* Right in RTL: Price */}
-        {hasPrice ? (
-          <View className="flex-row items-baseline gap-1">
-            <Text className="font-cairo-bold text-2xl text-[#15304D]">
-              {formattedPrice}
-            </Text>
-            <Text className="font-cairo text-sm text-[#6B6A6A]">
-              د.ك
-            </Text>
-          </View>
-        ) : hasYears ? (
-          // An exchange has no price: its two years take the price's place
-          <View className="min-w-0 flex-1">
-            <ExchangeYears requestYear={requestYear} requiredYear={requiredYear} />
-          </View>
-        ) : (
-          <Text className="font-cairo-semibold text-lg leading-[22px] text-[#15304D]">
-            السعر غير معلن
-          </Text>
-        )}
-
-        {/* Left in RTL: "مميز" Badge */}
-        {isFeatured && (
-          <SafeLinearGradient
-            colors={['#FF8D28', '#FACC15']}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 1, y: 0.5 }}
-            style={{
-              width: 57,
-              height: 20,
-              borderTopRightRadius: 4,
-              borderBottomRightRadius: 4,
-              borderTopLeftRadius: 10,
-              borderBottomLeftRadius: 10,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text className="font-almarai text-[12px] leading-[120%] text-[#111111]">
-              مميز
-            </Text>
-          </SafeLinearGradient>
-        )}
-      </View>
-
-      {/* Row 2: Category Badge, Location, Area & Beds */}
-      <View className="mt-3 flex-row items-center justify-between gap-2">
-        {/* Right: Category Tag */}
-        <View className="flex-row items-center gap-1.5 rounded-lg border border-gray-100/60 bg-[#F1F5F9] px-2.5 py-1">
-          {isHouseOrVilla ? (
-            <HomeIcon color="#15304D" size={13} />
+      <View className="gap-1.5">
+        {/* The price on the right, «مميز» on the left */}
+        <View className="min-h-5 flex-row items-center justify-between">
+          {hasPrice ? (
+            <View className="flex-row items-baseline gap-1">
+              <Text className="font-cairo-semibold text-[22px] leading-[30px] text-[#15304D]">
+                {formattedPrice}
+              </Text>
+              <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
+                د.ك
+              </Text>
+            </View>
+          ) : hasYears ? (
+            // An exchange has no price: its two years take the price's place
+            <View className="min-w-0 flex-1">
+              <ExchangeYears requestYear={requestYear} requiredYear={requiredYear} />
+            </View>
           ) : (
-            <PropertiesTabIcon color="#15304D" size={13} />
+            <Text
+              className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
+              style={rtl}
+            >
+              السعر غير معلن
+            </Text>
           )}
-          <Text className="font-cairo-semibold text-xs leading-[16px] text-[#15304D]">
-            {displayCategory}
-          </Text>
+
+          {isFeatured && (
+            <SafeLinearGradient
+              colors={['#FF8D28', '#FACC15']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              className="h-5 w-[57px] items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px]"
+            >
+              <Text className="font-almarai text-[12px] text-[#111111]">مميز</Text>
+            </SafeLinearGradient>
+          )}
         </View>
 
-        {/* Middle: Location */}
-        <View className="flex-1 flex-row items-center justify-center gap-1 px-1">
-          <LocationIcon color="#6B6A6A" size={14} />
+        {/* The category, the place, the size: right to left */}
+        <View className="mt-1 flex-row items-center gap-4">
+          <View className="flex-row items-center gap-1 rounded-[6px] bg-[#F5F7F9] px-2 py-1">
+            {isHouseOrVilla ? (
+              <HomeIcon color="#111111" size={14} />
+            ) : (
+              <PropertiesTabIcon color="#111111" size={14} />
+            )}
+            <Text
+              className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]"
+              style={rtl}
+            >
+              {displayCategory}
+            </Text>
+          </View>
+
           {/* Shrinks to the space left: unshrinkable, a long location ran
               past the card's edge on Android */}
-          <Text
-            className="font-cairo-medium text-xs leading-[18px] text-[#111111]"
-            numberOfLines={1}
-            style={{ flexShrink: 1 }}
-          >
-            {location}
-          </Text>
+          <View className="shrink flex-row items-center gap-0.5">
+            <LocationIcon size={14} color="#111111" />
+            <Text
+              className="shrink font-cairo text-[14px] leading-[22px] text-[#111111]"
+              style={rtl}
+              numberOfLines={1}
+            >
+              {location}
+            </Text>
+          </View>
+
+          <View className="flex-row items-center gap-0.5">
+            <AreaIcon size={16} color="#111111" />
+            <Text
+              className="font-cairo text-[14px] leading-[22px] text-[#111111]"
+              style={rtl}
+            >
+              {`${formatNumber(area ?? 200)} م²`}
+            </Text>
+          </View>
         </View>
 
-        {/* Left: Area & Beds */}
-        <View className="flex-row items-center gap-1">
-          <AreaIcon color="#6B6A6A" size={14} />
-          <Text className="font-cairo-medium text-xs leading-[18px] text-[#111111]">
-            {area ?? 200} م²
-          </Text>
-        </View>
+        {/* بيع: what the property earns */}
+        {propertyIncome !== undefined && propertyIncome !== null && propertyIncome > 0 && (
+          <View className="flex-row items-center gap-1.5 pt-[5px]">
+            <Text
+              className="font-cairo text-[14px] leading-[22px] text-[#111111]"
+              style={rtl}
+            >
+              مدخول العقار
+            </Text>
+            <View className="flex-row items-baseline gap-1">
+              <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
+                {formatNumber(propertyIncome)}
+              </Text>
+              <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
+                د.ك
+              </Text>
+            </View>
+          </View>
+        )}
+
+        {/* Exchange with a price too: its years under the facts */}
+        {hasPrice && (
+          <ExchangeYears
+            className="pt-0.5"
+            requestYear={requestYear}
+            requiredYear={requiredYear}
+          />
+        )}
       </View>
 
-      {/* Row 3: Property Income (مدخول العقار) */}
-      {propertyIncome !== undefined && propertyIncome !== null && propertyIncome > 0 && (
-        <View className="mt-2.5 flex-row items-center justify-start gap-1.5">
-          <Text className="font-cairo-bold text-sm text-[#111111]">
-            مدخول العقار
-          </Text>
-          <Text className="font-cairo-bold text-base text-[#10B981]">
-            {formatNumber(propertyIncome)} د.ك
-          </Text>
-        </View>
-      )}
-
-      {/* Exchange with a price too: its years under the facts */}
-      {hasPrice && (
-        <ExchangeYears
-          className="mt-2.5"
-          requestYear={requestYear}
-          requiredYear={requiredYear}
-        />
-      )}
-
-      {/* Row 4: Actions ("عرض تفاصيل" Button & Share/Heart Icons) */}
-      <View className="mt-3.5 flex-row items-center justify-between gap-3">
-        {/* Right in RTL: View Details Button */}
+      {/* «عرض تفاصيل» on the right, then share and the heart. Cairo needs
+          a 22px line at 14px, or the words are cut (owner) */}
+      <View className="flex-row items-center pt-1" style={{ gap: 10 }}>
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={handleDetailsPress}
-          className="flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4 py-2"
-          style={{ marginLeft: 12 }}
+          className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4"
         >
-          <Text className="font-cairo-semibold text-sm text-[#15304D]">
+          <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]">
             عرض تفاصيل
           </Text>
         </TouchableOpacity>
-
-        {/* Left in RTL: Share & Heart Icons */}
-        <View className="flex-row items-center gap-3">
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={onShare}
-            className="h-9 w-9 items-center justify-center"
-          >
-            <ShareIcon color="#111111" size={18} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={onFavorite}
-            className="h-9 w-9 items-center justify-center"
-          >
-            <HeartIcon
-              color={isFavorited ? '#DC2626' : '#111111'}
-              size={18}
-              filled={isFavorited}
-            />
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={onShare}
+          accessibilityLabel="مشاركة"
+          className="h-8 w-8 items-center justify-center rounded-[8px]"
+        >
+          <ShareIcon color="#111111" size={18} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={onFavorite}
+          accessibilityLabel={isFavorited ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+          className="h-8 w-8 items-center justify-center"
+        >
+          <HeartIcon
+            color={isFavorited ? '#BA0003' : '#111111'}
+            size={20}
+            filled={isFavorited}
+          />
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
