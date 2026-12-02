@@ -184,7 +184,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
                 className="flex-1 font-cairo text-[14px]"
                 style={{
                   color: hqAddressLabel ? '#111111' : '#979797',
-                  textAlign: 'right',
+                  textAlign: 'left',
                   writingDirection: 'rtl',
                 }}
               >
@@ -198,7 +198,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
             {error && (
               <Text
                 className="mt-1.5 font-cairo-medium text-xs text-red-500"
-                style={{ textAlign: 'right', writingDirection: 'rtl' }}
+                style={{ textAlign: 'left', writingDirection: 'rtl' }}
               >
                 {error.message}
               </Text>

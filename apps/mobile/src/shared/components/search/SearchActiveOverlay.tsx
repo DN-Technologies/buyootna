@@ -82,7 +82,7 @@ export default function SearchActiveOverlay({
                     className="p-1"
                     onPress={() => onSelectSearch(term)}
                   >
-                    <Text className="w-full text-right font-cairo-medium text-base text-[#111111]">
+                    <Text className="w-full text-left font-cairo-medium text-base text-[#111111]">
                       {term}
                     </Text>
                   </TouchableOpacity>

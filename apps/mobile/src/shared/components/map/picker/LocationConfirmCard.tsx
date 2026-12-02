@@ -109,7 +109,7 @@ export function LocationConfirmCard({
                     {summary}
                   </Text>
                 )}
-                <Text className="mt-0.5 text-right font-cairo text-[10px] text-gray-400">
+                <Text className="mt-0.5 text-left font-cairo text-[10px] text-gray-400">
                   {centerCoords[1].toFixed(5)}°N, {centerCoords[0].toFixed(5)}°E
                 </Text>
               </View>

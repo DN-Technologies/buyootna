@@ -177,6 +177,7 @@ export function CompanyPreviewCard({ companyId }: { companyId: string }) {
       <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
         <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>
           <Heart testID="map-card-heart" on={isFavorited(c.id)} onPress={() => toggleFavorite(c.id)} />
+          {/* eslint-disable-next-line no-restricted-syntax -- rtl-ok: this row is direction ltr, so nothing is swapped */}
           <Text numberOfLines={1} className="flex-1 text-right font-cairo-semibold text-[16px] leading-[24px] text-[#111111]">
             {c.name}
           </Text>

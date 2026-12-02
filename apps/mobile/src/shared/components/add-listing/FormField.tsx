@@ -6,6 +6,7 @@ import RequirementMark from '@/shared/components/ui/RequirementMark';
 // The add-ad form's input box (Figma NewInput: 46px, 6px radius)
 export const INPUT_BOX_CLASS =
   'h-[46px] w-full flex-row items-center rounded-md border border-[#ECECEC] bg-white px-3';
+// eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
 export const INPUT_TEXT_CLASS = 'flex-1 text-right font-cairo text-[14px] text-[#111111]';
 export const PLACEHOLDER_COLOR = '#979797';
 

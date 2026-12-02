@@ -37,7 +37,7 @@ export default function AdPreviewDetails({
         <SectionLabel>الموقع</SectionLabel>
         <View className="flex-row items-center gap-1.5">
           <LocationIcon size={18} color="#15304D" />
-          <Text className="font-cairo leading-[22px] text-sm text-[#111111] text-right">
+          <Text className="font-cairo leading-[22px] text-sm text-[#111111] text-left">
             {property.location || '-'}
           </Text>
         </View>
