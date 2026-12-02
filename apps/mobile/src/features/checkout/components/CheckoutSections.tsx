@@ -215,7 +215,7 @@ export function PaymentMethodList({ methods, selected, onSelect }: PaymentMethod
             >
               <Text
                 className="flex-1 text-[14px]"
-                style={{ fontWeight: '600', color: '#111111', textAlign: 'right', writingDirection: 'rtl' }}
+                style={{ fontWeight: '600', color: '#111111', textAlign: 'left', writingDirection: 'rtl' }}
               >
                 {METHOD_LABELS[method]}
               </Text>

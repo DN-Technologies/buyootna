@@ -88,7 +88,7 @@ export default function PulseQuickView({
                   className="size-[7px] rounded-full"
                   style={{ backgroundColor: PULSE_TONE_COLORS.gold }}
                 />
-                <Text className="text-right font-cairo-bold text-[14px] leading-[25px] text-[#15304D]">
+                <Text className="text-left font-cairo-bold text-[14px] leading-[25px] text-[#15304D]">
                   يحدث الآن
                 </Text>
               </View>

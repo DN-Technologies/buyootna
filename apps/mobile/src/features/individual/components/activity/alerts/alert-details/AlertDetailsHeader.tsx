@@ -20,7 +20,7 @@ export default function AlertDetailsHeader({
   return (
     <View className="flex-row items-center justify-between border-b border-[#F5F7F9] pb-3">
       <Text
-        className="text-right font-cairo-semibold text-[17px] leading-[24px] text-[#111111]"
+        className="text-left font-cairo-semibold text-[17px] leading-[24px] text-[#111111]"
         style={{ writingDirection: 'rtl' }}
         numberOfLines={1}
       >

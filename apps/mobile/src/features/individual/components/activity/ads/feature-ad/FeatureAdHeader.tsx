@@ -10,7 +10,7 @@ interface FeatureAdHeaderProps {
 export default function FeatureAdHeader({ onClose }: FeatureAdHeaderProps) {
   return (
     <View className="mb-4 flex-row items-center justify-between">
-      <Text className="font-cairo-semibold text-[18px] leading-[1.3] text-[#111111] text-right">
+      <Text className="font-cairo-semibold text-[18px] leading-[1.3] text-[#111111] text-left">
         تمييز الإعلان
       </Text>
       <TouchableOpacity

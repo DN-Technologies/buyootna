@@ -10,6 +10,7 @@ export const requestQuoteInputStyle: TextStyle = {
   fontFamily: 'Cairo_400Regular',
   fontSize: 13,
   color: '#111111',
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   textAlign: 'right',
 };
 

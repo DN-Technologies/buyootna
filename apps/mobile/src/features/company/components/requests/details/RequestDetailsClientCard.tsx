@@ -65,14 +65,14 @@ export default function RequestDetailsClientCard({
             <Text
               testID="request-details-client-name"
               className="font-cairo-bold text-[15px] text-[#111111]"
-              style={{ writingDirection: 'rtl', textAlign: 'right' }}
+              style={{ writingDirection: 'rtl', textAlign: 'left' }}
             >
               {client.name}
             </Text>
             <Text
               testID="request-details-client-meta"
               className="mt-0.5 font-cairo-medium text-[11px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl', textAlign: 'right' }}
+              style={{ writingDirection: 'rtl', textAlign: 'left' }}
             >
               {client.joinedDate} • {client.previousOffers} عروض سابقة
             </Text>
