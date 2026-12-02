@@ -9,6 +9,27 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-company-plans-sms",
+      title: {
+        en: "Plans › الشركات: each company plan's SMS invoice allowance",
+        ar: "الباقات ← الشركات: عدد رسائل الفواتير النصية لكل باقة شركة",
+      },
+      story: {
+        en: "The الشركات tab of the Plans page now shows the companies' own plans (3 / 6 / 12 months: price, duration, hidden or not) with «رسائل الفواتير النصية في الفترة»: how many invoices a company on that plan can text to clients outside the app per subscription period (Buyootna pays Twilio). Defaults 30 / 75 / 180; the free trial has none; unused messages don't carry over. Edit the number (0–10000) and حفظ; the change is audit-logged (COMPANY_PLAN) and applies to the current period at once.",
+        ar: "تبويب الشركات في صفحة الباقات يعرض باقات الشركات (3 / 6 / 12 شهراً: السعر والمدة والإخفاء) مع «رسائل الفواتير النصية في الفترة»: عدد الفواتير التي تستطيع الشركة إرسالها برسالة نصية لعملاء خارج التطبيق في كل فترة اشتراك (تدفع بيوتنا Twilio). الافتراضي 30 / 75 / 180، والتجربة المجانية بلا رسائل، ولا ترحّل المتبقية. عدّل الرقم (0–10000) واحفظ؛ يُسجّل التعديل في سجل التدقيق (COMPANY_PLAN) ويسري على الفترة الحالية فوراً.",
+      },
+      priority: "P2",
+      acceptanceCriteria: {
+        en: ["Only whole numbers 0–10000 are saved.", "The app's «متبقي N رسالة» follows the new number."],
+        ar: ["لا يُحفظ إلا عدد صحيح بين 0 و 10000.", "يتبع «متبقي N رسالة» في التطبيق الرقم الجديد."],
+      },
+      testScenarios: {
+        en: ["Change the 3-month plan to 40; a company on it sees «متبقي» grow by 10.", "Automated: admin-company-plans.spec."],
+        ar: ["غيّر باقة 3 شهور إلى 40؛ ترى الشركة المشتركة فيها «متبقي» يزيد 10.", "آلياً: admin-company-plans.spec."],
+      },
+      updatedIn: "feat/company-clients-web",
+    },
+    {
       id: "admin-office-verification",
       title: {
         en: "التحقق: offices are reviewed like companies (their «طلب التوثيق», per-field send back)",

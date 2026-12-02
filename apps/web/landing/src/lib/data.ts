@@ -128,3 +128,46 @@ export async function getProperty(id: string): Promise<PropertyDetails | null> {
     return null
   }
 }
+
+/** An invoice as its private link shows it (no contact or delivery details). */
+export interface PublicInvoice {
+  id: string
+  invoiceNo: string
+  title: string
+  clientName: string
+  clientType?: string
+  clientNo?: string
+  warrantyMonths: string | null
+  issueDate: string
+  dueDate: string | null
+  project: string | null
+  clientLocation: string | null
+  paymentStatus: 'PAID' | 'OVERDUE' | 'PENDING' | 'CANCELLED'
+  items: { name: string; price: number; qty: number }[]
+  subtotal: number
+  discount: number
+  total: number
+  paidAt: string | null
+  company: { name: string; logoUrl: string | null; specialty: string | null }
+}
+
+/**
+ * The invoice a company sent an outside client by email / SMS, by its
+ * private code; null when the code is unknown. Never cached: it's personal
+ * and can be paid or cancelled at any time.
+ */
+export async function getPublicInvoice(
+  token: string,
+): Promise<PublicInvoice | null> {
+  if (!/^[A-Za-z0-9_-]{32}$/.test(token)) return null
+  try {
+    const response = await fetch(
+      `${API_URL}/public/invoices/${encodeURIComponent(token)}`,
+      { cache: 'no-store' },
+    )
+    if (!response.ok) return null
+    return (await response.json()) as PublicInvoice
+  } catch {
+    return null
+  }
+}

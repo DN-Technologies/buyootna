@@ -166,3 +166,27 @@ export function buildPlanFeatures(
   )
   return lines
 }
+
+/** A company subscription plan, with its SMS invoice allowance per period. */
+export interface AdminCompanyPlan {
+  id: string
+  slug: string
+  name: string
+  durationMonths: number
+  price: number
+  isActive: boolean
+  smsInvoiceAllowance: number
+}
+
+export async function fetchCompanyPlans(): Promise<AdminCompanyPlan[]> {
+  const res = await api.get<AdminCompanyPlan[]>('/admin/company-plans')
+  return res.data
+}
+
+/** How many invoices by SMS a company gets per period (owner: 30 / 75 / 180). */
+export async function updateCompanySmsAllowance(id: string, smsInvoiceAllowance: number) {
+  const res = await api.patch<AdminCompanyPlan>(`/admin/company-plans/${id}`, {
+    smsInvoiceAllowance,
+  })
+  return res.data
+}
