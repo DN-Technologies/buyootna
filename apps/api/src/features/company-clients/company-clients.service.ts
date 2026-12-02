@@ -92,6 +92,8 @@ const CLIENT_REQUEST_SELECT = {
   status: true,
   completedAt: true,
   createdAt: true,
+  // «3 مرفقات» on the card
+  images: true,
   // This company's answer (a request it answered reads «تم الرد»)
   offers: { select: { status: true, providerIdentityId: true } },
 } satisfies Prisma.CompanyRequestSelect;
@@ -349,6 +351,11 @@ export class CompanyClientsService {
           select: PERSONA_SELECT,
         })
       : [];
+    // Their requests and invoices, as on a list row («2 فاتورة · 3 طلبات»)
+    const act = await this.activity(
+      identityId,
+      personas.map((p) => ({ id: p.id, clientIdentityId: p.id })),
+    );
 
     const items = [
       ...listed.map((r) => ({
@@ -362,23 +369,35 @@ export class CompanyClientsService {
         isExternal: r.isExternal,
         inList: true,
         hasRequest: r.requestsCount > 0,
+        requestsCount: r.requestsCount,
+        invoicesCount: r.invoicesCount,
+        lastDealtAt: r.lastDealtAt,
         lastInvoiceAt: r.clientIdentityId
           ? (dealt.lastInvoice.get(r.clientIdentityId) ?? null)
           : null,
       })),
-      ...personas.map((p) => ({
-        clientId: null,
-        identityId: p.id,
-        name: personaName(p),
-        internalName: null,
-        avatarUrl: personaPhoto(p),
-        phone: contactPhoneOf(p, p.user),
-        email: p.user.email,
-        isExternal: false,
-        inList: false,
-        hasRequest: dealt.withRequest.has(p.id),
-        lastInvoiceAt: dealt.lastInvoice.get(p.id) ?? null,
-      })),
+      ...personas.map((p) => {
+        const a = act.get(p.id) ?? { requests: [], invoices: [] };
+        const dates = [...a.requests, ...a.invoices].map((x) =>
+          x.createdAt.getTime(),
+        );
+        return {
+          clientId: null,
+          identityId: p.id,
+          name: personaName(p),
+          internalName: null,
+          avatarUrl: personaPhoto(p),
+          phone: contactPhoneOf(p, p.user),
+          email: p.user.email,
+          isExternal: false,
+          inList: false,
+          hasRequest: dealt.withRequest.has(p.id),
+          requestsCount: a.requests.length,
+          invoicesCount: a.invoices.length,
+          lastDealtAt: dates.length ? new Date(Math.max(...dates)) : null,
+          lastInvoiceAt: dealt.lastInvoice.get(p.id) ?? null,
+        };
+      }),
     ];
     const q = query.search?.trim().toLowerCase();
     return items.filter(
@@ -522,8 +541,9 @@ export class CompanyClientsService {
     ]);
     return {
       ...row,
-      requests: requests.map(({ offers, ...r }) => ({
+      requests: requests.map(({ offers, images, ...r }) => ({
         ...r,
+        attachmentsCount: images.length,
         myOfferStatus:
           offers.find((o) => o.providerIdentityId === identityId)?.status ??
           null,

@@ -456,6 +456,8 @@ describe('CompanyInvoicesService', () => {
         id: 'req-1',
         title: 'تشطيب محل تجاري',
         updatedAt: new Date(),
+        completedAt: null,
+        clientIdentityId: 'p-1',
         clientIdentity: {
           individualData: { name: 'سالم' },
           companyData: null,
@@ -472,7 +474,13 @@ describe('CompanyInvoicesService', () => {
       status: 'ACCEPTED',
     });
     expect(result).toEqual([
-      expect.objectContaining({ requestId: 'req-1', clientName: 'سالم' }),
+      // «طلب الخدمة المرتبط» filters them by client
+      expect.objectContaining({
+        requestId: 'req-1',
+        clientName: 'سالم',
+        clientIdentityId: 'p-1',
+        completedAt: null,
+      }),
     ]);
   });
 

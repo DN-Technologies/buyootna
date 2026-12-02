@@ -15,12 +15,14 @@ jest.mock('@/shared/api/serviceInvoices.service', () => ({
     listIssued: jest.fn(),
     remove: jest.fn(),
     markPaid: jest.fn(),
+    cancel: jest.fn(),
   },
 }));
 
 jest.mock('@/shared/utils/serviceInvoicePdf', () => ({
   exportServiceInvoicePdf: jest.fn().mockResolvedValue(true),
   exportServiceInvoicesPdf: jest.fn().mockResolvedValue(true),
+  shareServiceInvoicePdf: jest.fn().mockResolvedValue(undefined),
 }));
 
 const mockPush = jest.fn();
@@ -187,5 +189,43 @@ describe('ServiceInvoicesScreen', () => {
 
     await fireEvent.press(getByTestId('service-invoices-new'));
     expect(mockPush).toHaveBeenCalledWith('/create-invoice');
+  });
+
+  // «حذف» on the company side cancels (asks first); a paid one can't be
+  // cancelled; «مشاركة» shares the PDF (Figma 11180-36351)
+  it('the company cancels an unpaid invoice after confirming, and shares its PDF', async () => {
+    const { useAlertStore } = require('@/shared/store/useAlertStore');
+    const { shareServiceInvoicePdf } = require('@/shared/utils/serviceInvoicePdf');
+    const alert = jest.spyOn(useAlertStore.getState(), 'showAlert');
+    (serviceInvoicesService.listIssued as jest.Mock).mockResolvedValue([
+      invoice({ paidAt: null }),
+    ]);
+    (serviceInvoicesService.cancel as jest.Mock).mockResolvedValue(
+      invoice({ cancelledAt: '2026-12-01T10:00:00.000Z' }),
+    );
+    const { findByTestId, getByTestId } = await renderScreen('company');
+    await fireEvent.press(await findByTestId('service-invoice-inv-1'));
+
+    await fireEvent.press(getByTestId('invoice-details-share'));
+    await waitFor(() => expect(shareServiceInvoicePdf).toHaveBeenCalled());
+
+    await fireEvent.press(getByTestId('invoice-details-cancel'));
+    expect(serviceInvoicesService.cancel).not.toHaveBeenCalled();
+    const buttons = alert.mock.calls.at(-1)?.[2] as { text: string; onPress?: () => void }[];
+    await act(async () => buttons.find((b) => b.text === 'حذف')?.onPress?.());
+    await waitFor(() =>
+      expect(serviceInvoicesService.cancel).toHaveBeenCalledWith('inv-1'),
+    );
+    alert.mockRestore();
+  });
+
+  it('a paid invoice has no «حذف» for the company', async () => {
+    (serviceInvoicesService.listIssued as jest.Mock).mockResolvedValue([
+      invoice({ paidAt: '2026-10-01T10:00:00.000Z' }),
+    ]);
+    const { findByTestId, queryByTestId } = await renderScreen('company');
+    await fireEvent.press(await findByTestId('service-invoice-inv-1'));
+    expect(queryByTestId('invoice-details-cancel')).toBeNull();
+    expect(queryByTestId('invoice-details-mark-paid')).toBeNull();
   });
 });

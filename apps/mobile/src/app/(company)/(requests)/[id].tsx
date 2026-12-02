@@ -27,6 +27,10 @@ import {
 import { useCompanyRequestDetails } from '@/features/company/hooks/useCompanyRequestDetails';
 import { useOpenRequestChat } from '@/features/company/hooks/useOpenRequestChat';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
+import ClientRequestExtras, {
+  type ClientRequestTab,
+  ClientRequestTabs,
+} from '@/features/company-clients/components/ClientRequestExtras';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
@@ -45,7 +49,9 @@ function formatJoinedDate(isoDate: string): string {
 
 export default function CompanyRequestDetailsScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // From a client's page («قائمة العملاء»): its invoices and notes too
+  const { id, clientId } = useLocalSearchParams<{ id?: string; clientId?: string }>();
+  const [clientTab, setClientTab] = useState<ClientRequestTab>('details');
 
   const { data: request, isLoading, error, refetch } =
     useCompanyRequestDetails(id);
@@ -174,14 +180,20 @@ export default function CompanyRequestDetailsScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
       {/* 1. Header with Back Button & Options (none once rejected) */}
       <RequestDetailsHeader
-        title="تفاصيل الطلب"
+        title={clientId ? request.title : 'تفاصيل الطلب'}
         onBackPress={handleBack}
         onOptionsPress={
           request.status === 'rejected' ? undefined : () => setMenuOpen(true)
         }
       />
 
-      {/* 2. Scrollable Body Content */}
+      {clientId && <ClientRequestTabs tab={clientTab} onChange={setClientTab} />}
+      {clientId && id && clientTab !== 'details' ? (
+        <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+          <ClientRequestExtras clientId={clientId} requestId={id} mode={clientTab} />
+        </ScrollView>
+      ) : (
+      /* 2. Scrollable Body Content */
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
@@ -189,6 +201,10 @@ export default function CompanyRequestDetailsScreen() {
           paddingBottom: 24,
         }}
       >
+        {clientId && id && (
+          <ClientRequestExtras clientId={clientId} requestId={id} mode="stats" />
+        )}
+
         {/* Title & Status Badge */}
         <RequestDetailsTitleCard
           title={request.title}
@@ -239,7 +255,17 @@ export default function CompanyRequestDetailsScreen() {
 
         {/* تفاصيل الرد: the company's own offer */}
         <RequestDetailsReplySection reply={request.offers?.[0]?.reply} />
+
+        {clientId && id && (
+          <ClientRequestExtras
+            clientId={clientId}
+            requestId={id}
+            mode="lists"
+            onSeeAll={setClientTab}
+          />
+        )}
       </ScrollView>
+      )}
 
       {/* 3. Sticky actions by status (Figma): قيد الانتظار قبول / رفض;
           مقبولة اصدار فاتورة / انهاء الطلب until it's ended; none otherwise */}

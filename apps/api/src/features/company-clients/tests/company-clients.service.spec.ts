@@ -404,13 +404,23 @@ describe('CompanyClientsService', () => {
       ]);
       // The dealt-with queries run first (in parallel with the list):
       // a request from p-b, an invoice to p-a; then the list's activity
+      // …and the not-yet-added ones' activity («2 فاتورة · 3 طلبات»)
       prisma.companyRequest.findMany
         .mockResolvedValueOnce([{ clientIdentityId: 'p-b' }])
-        .mockResolvedValueOnce([]);
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([
+          {
+            clientIdentityId: 'p-b',
+            status: 'PENDING',
+            completedAt: null,
+            createdAt: new Date('2026-11-25'),
+          },
+        ]);
       prisma.companyInvoice.findMany
         .mockResolvedValueOnce([
           { clientIdentityId: 'p-a', createdAt: new Date('2026-11-20') },
         ])
+        .mockResolvedValueOnce([])
         .mockResolvedValueOnce([]);
       prisma.identity.findMany.mockResolvedValue([persona('p-b', 'بدر')]);
 
@@ -428,6 +438,9 @@ describe('CompanyClientsService', () => {
           inList: false,
           hasRequest: true,
           name: 'بدر',
+          requestsCount: 1,
+          invoicesCount: 0,
+          lastDealtAt: new Date('2026-11-25'),
         }),
       ]);
       expect(

@@ -74,6 +74,12 @@ export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) 
     if (paid) setSelected(paid);
   };
 
+  const cancelInvoice = (invoice: ServiceInvoice) =>
+    list.cancel(invoice, () => {
+      detailsSheetRef.current?.dismiss();
+      setSelected(null);
+    });
+
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <ServiceInvoicesHeader
@@ -150,7 +156,7 @@ export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) 
         mode={mode}
         isExporting={list.isExporting}
         onDownload={list.exportOne}
-        onShare={list.exportOne}
+        onShare={list.shareOne}
         onDelete={
           mode === 'client'
             ? () => deleteSheetRef.current?.present()
@@ -158,6 +164,8 @@ export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) 
         }
         onMarkPaid={mode === 'company' ? markPaid : undefined}
         isMarkingPaid={isMarkingPaid}
+        onCancel={mode === 'company' ? cancelInvoice : undefined}
+        isCancelling={list.isCancelling}
       />
       {mode === 'client' && (
         <DeleteInvoiceSheet

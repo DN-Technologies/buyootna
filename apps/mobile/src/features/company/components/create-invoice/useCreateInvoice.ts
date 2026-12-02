@@ -1,17 +1,31 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { Keyboard, Share } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Keyboard } from 'react-native';
 
+import {
+  contactOf,
+  type InvoiceClient,
+  isOutsideClient,
+} from '@/features/company/components/invoice/invoiceClient';
 import type { InvoiceItem } from '@/features/company/components/invoice/InvoiceItemsStep';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
-import { companyService } from '@/shared/api/company.service';
-import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { parseContact } from '@/features/company-clients/contact';
+import { useClientMutations } from '@/features/company-clients/hooks/useClientMutations';
+import { companyService, type InvoiceSendOutcome } from '@/shared/api/company.service';
+import {
+  type ClientCandidate,
+  companyClientsService,
+} from '@/shared/api/companyClients.service';
+import {
+  type InvoiceableClient,
+  type ServiceInvoice,
+  serviceInvoicesService,
+} from '@/shared/api/serviceInvoices.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
-import { formatNumber } from '@/shared/utils/formatNumber';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
 import { PAGE } from '@/shared/utils/invoicePdf/kit';
@@ -25,29 +39,63 @@ function generateProvisionalInvoiceNo() {
   return `INV-${year}-${String(serial).padStart(6, '0')}`;
 }
 
+/** What the success sheet says about an email / SMS that didn't go. */
+export function deliveryNote(sent?: {
+  email: InvoiceSendOutcome;
+  sms: InvoiceSendOutcome;
+}): string | null {
+  if (!sent) return null;
+  const lines: string[] = [];
+  if (sent.email === 'failed') lines.push('تعذر ارسال البريد الالكتروني.');
+  if (sent.email === 'limit')
+    lines.push('لم يُرسل البريد: بلغت الحد اليومي لرسائل الفواتير.');
+  if (sent.sms === 'failed') lines.push('تعذر ارسال الرسالة النصية.');
+  if (sent.sms === 'no_allowance')
+    lines.push('لم تُرسل الرسالة النصية: لا يوجد رصيد رسائل في باقتك.');
+  return lines.length ? `${lines.join(' ')} يمكنك مشاركة الفاتورة بنفسك.` : null;
+}
+
+const VIA = { email: 'البريد الالكتروني', sms: 'رسالة نصية' } as const;
+
 /**
  * اصدار فاتورة's three-step wizard: بيانات عامة → بنود الفاتورة →
- * مراجعة الفاتورة. The invoice is either tied to an accepted request
- * (its client receives it in-app) or issued to a typed name.
+ * مراجعة الفاتورة (Figma 10981-11064). The client is picked from «قائمة
+ * العملاء» / the people it dealt with (it reaches them in the app, with or
+ * without a request), or typed as a client outside the app, who can get
+ * the private link by email / SMS.
  */
 export function useCreateInvoice() {
   const router = useRouter();
   const { displayName, avatarUrl, activeIdentity } = useIdentity();
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
   const queryClient = useQueryClient();
+  const clients = useClientMutations();
 
-  // Opened from an accepted request's اصدار فاتورة: its client is picked
+  // From an accepted request's اصدار فاتورة (its client and request), or a
+  // client's page (that client)
   const params = useLocalSearchParams<{
     requestId?: string;
     clientName?: string;
+    clientId?: string;
   }>();
 
   const [step, setStep] = useState<WizardStep>(1);
-  const [clientName, setClientName] = useState(params.clientName ?? '');
-  // Set when the client was picked from an accepted request
-  const [requestId, setRequestId] = useState<string | null>(
-    params.requestId ?? null,
+  const [client, setClient] = useState<InvoiceClient | null>(
+    params.requestId && params.clientName
+      ? {
+          kind: 'user',
+          identityId: null,
+          name: params.clientName,
+          avatarUrl: null,
+          lastInvoiceAt: null,
+        }
+      : null,
   );
+  // «الاسم في الفاتورة»: the name printed on it
+  const [billedName, setBilledName] = useState(params.clientName ?? '');
+  // An outside client's «رقم الهاتف أو البريد الالكتروني»
+  const [contact, setContact] = useState('');
+  const [requestId, setRequestId] = useState<string | null>(params.requestId ?? null);
   const [invoiceNo] = useState(generateProvisionalInvoiceNo);
   const [title, setTitle] = useState('');
   const [warrantyMonths, setWarrantyMonths] = useState('');
@@ -59,11 +107,69 @@ export function useCreateInvoice() {
   const [items, setItems] = useState<InvoiceItem[]>([]);
   const [discount, setDiscount] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [issued, setIssued] = useState<ServiceInvoice | null>(null);
+  const [sent, setSent] = useState<{ email: InvoiceSendOutcome; sms: InvoiceSendOutcome }>();
+  const [isSharing, setIsSharing] = useState(false);
+  const [sendOpen, setSendOpen] = useState(false);
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; undo: () => void } | null>(null);
 
   const successSheetRef = useRef<BottomSheetModal>(null);
   const itemSheetRef = useRef<BottomSheetModal>(null);
   const discountSheetRef = useRef<BottomSheetModal>(null);
-  const clientPickerSheetRef = useRef<BottomSheetModal>(null);
+  const externalSheetRef = useRef<BottomSheetModal>(null);
+  const requestSheetRef = useRef<BottomSheetModal>(null);
+  const sendSheetRef = useRef<BottomSheetModal>(null);
+
+  // The company's accepted requests (linkable to an app user's invoice)
+  const invoiceable = useQuery({
+    queryKey: ['invoiceable-requests', activeIdentity?.id],
+    queryFn: serviceInvoicesService.invoiceableClients,
+    enabled: !!activeIdentity?.id,
+  });
+
+  // From a request: its client's account, once the requests are in
+  useEffect(() => {
+    if (!params.requestId || client?.kind !== 'user' || client.identityId) return;
+    const r = invoiceable.data?.find((x) => x.requestId === params.requestId);
+    if (r?.clientIdentityId)
+      setClient({ ...client, identityId: r.clientIdentityId });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [invoiceable.data]);
+
+  // From a client's page: that client
+  useEffect(() => {
+    if (!params.clientId) return;
+    void companyClientsService
+      .get(params.clientId)
+      .then((c) => {
+        setClient({
+          kind: 'list',
+          clientId: c.id,
+          identityId: c.clientIdentityId,
+          name: c.name,
+          avatarUrl: c.avatarUrl,
+          isExternal: c.isExternal,
+          phone: c.phone,
+          email: c.email,
+          lastInvoiceAt: c.invoices[0]?.issueDate ?? null,
+        });
+        setBilledName(c.name);
+      })
+      .catch(() => undefined);
+  }, [params.clientId]);
+
+  const clientIdentityId =
+    client && client.kind !== 'external' ? client.identityId : null;
+  const linkableRequests = useMemo(
+    () =>
+      clientIdentityId
+        ? (invoiceable.data ?? []).filter((r) => r.clientIdentityId === clientIdentityId)
+        : [],
+    [invoiceable.data, clientIdentityId],
+  );
+  const linkedRequest: InvoiceableClient | null =
+    (requestId && (invoiceable.data ?? []).find((r) => r.requestId === requestId)) || null;
 
   const subtotal = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.qty, 0),
@@ -72,18 +178,71 @@ export function useCreateInvoice() {
   const appliedDiscount = Math.min(discount, subtotal);
   const total = subtotal - appliedDiscount;
 
+  const contactCheck = client?.kind === 'external' ? parseContact(contact) : null;
+  const contactError =
+    contactCheck && 'error' in contactCheck && contact.trim() ? contactCheck.error : null;
   const isStep1Valid =
-    clientName.trim().length > 0 &&
+    !!client &&
+    billedName.trim().length > 0 &&
     title.trim().length > 0 &&
-    issueDate instanceof Date;
+    issueDate instanceof Date &&
+    (!contactCheck || !('error' in contactCheck));
   const isCtaDisabled =
     (step === 1 && !isStep1Valid) ||
     (step === 2 && items.length === 0) ||
     isSubmitting;
 
-  const selectClient = (client: { requestId?: string; clientName?: string } | null) => {
-    setRequestId(client?.requestId ?? null);
-    setClientName(client?.clientName ?? '');
+  const pickCandidate = (c: ClientCandidate) => {
+    setClient(
+      c.clientId
+        ? {
+            kind: 'list',
+            clientId: c.clientId,
+            identityId: c.identityId,
+            name: c.name,
+            avatarUrl: c.avatarUrl,
+            isExternal: c.isExternal,
+            phone: c.phone,
+            email: c.email,
+            lastInvoiceAt: c.lastInvoiceAt,
+          }
+        : {
+            kind: 'user',
+            identityId: c.identityId,
+            name: c.name,
+            avatarUrl: c.avatarUrl,
+            lastInvoiceAt: c.lastInvoiceAt,
+          },
+    );
+    setBilledName(c.name);
+    setContact('');
+    setRequestId(null);
+  };
+
+  // «+»: into «قائمة العملاء», with «تراجع»
+  const addCandidate = async (c: ClientCandidate) => {
+    if (!c.identityId) return;
+    setAddingId(c.identityId);
+    const entry = await clients.addUser(c.identityId);
+    setAddingId(null);
+    if (!entry) return;
+    setToast({
+      message: `تم اضافة "${c.name}" الى قائمة عملائك بنجاح.`,
+      undo: () => void clients.remove(entry.id),
+    });
+  };
+
+  const pickExternal = (input: {
+    name: string;
+    phone?: string;
+    email?: string;
+    saveToClients: boolean;
+  }) => {
+    setClient({ kind: 'external', ...input });
+    setBilledName(input.name);
+    setContact(input.phone ?? input.email ?? '');
+    setRequestId(null);
+    externalSheetRef.current?.dismiss();
   };
 
   const addItem = (item: InvoiceItem) => {
@@ -98,17 +257,42 @@ export function useCreateInvoice() {
     setDiscount(value);
   };
 
-  const handleSubmit = async () => {
-    if (isSubmitting) return;
+  // The outside client's contact as it stands (typed in step 1)
+  const outsideContact = () => {
+    if (client?.kind === 'external') {
+      const parsed = parseContact(contact);
+      return 'error' in parsed ? { phone: null, email: null } : {
+        phone: parsed.phone ?? null,
+        email: parsed.email ?? null,
+      };
+    }
+    return contactOf(client);
+  };
+
+  const submit = async (send?: { email?: boolean; sms?: boolean }) => {
+    if (isSubmitting || !client) return;
     // The keyboard closes as the button is pressed: what follows (the
     // success sheet, an error, the subscription prompt) opened under it (QA)
     Keyboard.dismiss();
     setIsSubmitting(true);
+    const who =
+      client.kind === 'list'
+        ? { clientId: client.clientId }
+        : client.kind === 'user'
+          ? client.identityId
+            ? { identityId: client.identityId }
+            : {}
+          : {
+              clientPhone: outsideContact().phone ?? undefined,
+              clientEmail: outsideContact().email ?? undefined,
+              saveToClients: client.saveToClients || undefined,
+            };
     try {
       const response = await companyService.createInvoice({
-        ...(requestId
-          ? { requestId }
-          : { clientName: clientName.trim() }),
+        ...who,
+        clientName: billedName.trim(),
+        requestId: requestId ?? undefined,
+        send: send && (send.email || send.sms) ? send : undefined,
         title: title.trim(),
         warrantyMonths: warrantyMonths.trim() || undefined,
         issueDate: issueDate.toISOString(),
@@ -119,13 +303,15 @@ export function useCreateInvoice() {
         discount: appliedDiscount || undefined,
       });
       refreshProfile();
-      void queryClient.invalidateQueries({
-        queryKey: ['service-invoices', 'company'],
-      });
+      void queryClient.invalidateQueries({ queryKey: ['service-invoices', 'company'] });
+      void queryClient.invalidateQueries({ queryKey: ['company-clients'] });
+      setIssued(response?.invoice ?? null);
+      setSent(response?.sent);
       setIsSubmitting(false);
-
+      sendSheetRef.current?.dismiss();
+      setSendOpen(false);
+      // The share sheet only opens from «مشاركة الفاتورة» (owner)
       successSheetRef.current?.present();
-      void shareInvoice(response?.invoice);
     } catch (error) {
       setIsSubmitting(false);
       if (handleSubscriptionRequired(error, router)) return;
@@ -137,48 +323,36 @@ export function useCreateInvoice() {
     }
   };
 
-  // The issued invoice as its PDF (owner); the text summary only if the PDF
-  // can't be made (an older API answer without the full invoice, a print
-  // error)
-  const shareInvoice = async (issued?: ServiceInvoice) => {
-    if (issued?.items && issued.company) {
-      try {
-        await sharePdf(
-          clientInvoiceHtml(issued),
-          `فاتورة-${issued.invoiceNo}.pdf`,
-          PAGE.short,
-        );
-        return;
-      } catch {
-        // Falls back to the text below
-      }
+  const handleSubmit = () => {
+    const { phone, email } = outsideContact();
+    // A client outside the app: email / SMS / both / just create
+    if (isOutsideClient(client) && (phone || email)) {
+      Keyboard.dismiss();
+      setSendOpen(true);
+      sendSheetRef.current?.present();
+      return;
     }
-    shareInvoiceText(issued?.invoiceNo ?? invoiceNo);
+    void submit();
   };
 
-  const shareInvoiceText = (finalInvoiceNo: string) => {
-    const summaryLines = [
-      `فاتورة ${finalInvoiceNo}`,
-      `من: ${displayName ?? 'شركة'}`,
-      `الى: ${clientName.trim()}`,
-      `العنوان: ${title.trim()}`,
-      ...items.map(
-        (item) =>
-          `- ${item.name} × ${item.qty}: ${formatNumber(item.price * item.qty)} د.ك`,
-      ),
-      appliedDiscount > 0
-        ? `الخصم: ${formatNumber(appliedDiscount)} د.ك`
-        : null,
-      `الاجمالي: ${formatNumber(total)} د.ك`,
-    ].filter(Boolean);
-
-    Share.share({ message: summaryLines.join('\n') });
+  const shareIssued = async () => {
+    if (!issued || isSharing) return;
+    setIsSharing(true);
+    try {
+      await sharePdf(clientInvoiceHtml(issued), `فاتورة-${issued.invoiceNo}.pdf`, PAGE.short);
+    } catch {
+      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+    } finally {
+      setIsSharing(false);
+    }
   };
 
   const handleReset = () => {
     successSheetRef.current?.dismiss();
     setStep(1);
-    setClientName('');
+    setClient(null);
+    setBilledName('');
+    setContact('');
     setRequestId(null);
     setTitle('');
     setWarrantyMonths('');
@@ -188,6 +362,8 @@ export function useCreateInvoice() {
     setDueDate(null);
     setItems([]);
     setDiscount(0);
+    setIssued(null);
+    setSent(undefined);
   };
 
   const primaryAction = () => {
@@ -195,6 +371,20 @@ export function useCreateInvoice() {
     else if (step === 2) setStep(3);
     else handleSubmit();
   };
+
+  const via = sent
+    ? (['email', 'sms'] as const).filter((k) => sent[k] === 'sent').map((k) => VIA[k])
+    : [];
+  const outside = isOutsideClient(client);
+  const successTitle =
+    outside && via.length === 0
+      ? 'تم انشاء الفاتورة بنجاح!'
+      : 'تم انشاء وارسال الفاتورة بنجاح!';
+  const successDescription = outside
+    ? via.length
+      ? `تم ارسال فاتورة ${title.trim()} الى “${billedName.trim()}” عبر ${via.join(' و')}`
+      : `يمكنك مشاركة فاتورة ${title.trim()} مع “${billedName.trim()}”`
+    : `تم ارسال فاتورة ${title.trim()} الى “${billedName.trim()}”`;
 
   return {
     // Wizard navigation
@@ -210,12 +400,27 @@ export function useCreateInvoice() {
     goBack: () => router.back(),
     goToPreviousStep: () => setStep((step - 1) as WizardStep),
     primaryAction,
-    // Step 1 fields
-    clientName,
-    setClientName,
+    // Step 1: the client
+    client,
+    pickCandidate,
+    addCandidate,
+    addingId,
+    pickExternal,
+    openExternalSheet: () => externalSheetRef.current?.present(),
+    billedName,
+    setBilledName,
+    contact,
+    setContact,
+    contactError,
+    linkable: !!clientIdentityId,
+    linkableRequests,
+    linkedRequest,
     requestId,
-    selectClient,
-    openClientPicker: () => clientPickerSheetRef.current?.present(),
+    setLinkedRequest: (r: InvoiceableClient | null) => setRequestId(r?.requestId ?? null),
+    openRequestSheet: () => requestSheetRef.current?.present(),
+    toast,
+    dismissToast: () => setToast(null),
+    // Step 1 fields
     invoiceNo,
     title,
     setTitle,
@@ -247,17 +452,29 @@ export function useCreateInvoice() {
     companyName: displayName,
     logoUrl: avatarUrl,
     companySpecialty: activeIdentity?.companyData?.specialty ?? null,
+    // Sending to an outside client
+    sendOpen,
+    sendContact: outsideContact(),
+    submitWith: submit,
+    isSubmitting,
     // Sheets
     successSheetRef,
     itemSheetRef,
     discountSheetRef,
-    clientPickerSheetRef,
+    externalSheetRef,
+    requestSheetRef,
+    sendSheetRef,
     viewInvoices: () => {
       successSheetRef.current?.dismiss();
       router.push('/(company)/company-service-invoices');
     },
     resetAndDismiss: handleReset,
+    shareIssued,
+    isSharing,
+    canShare: !!issued,
     // Success copy
-    successDescription: `تم ارسال فاتورة ${title.trim()} الى “${clientName.trim()}”`,
+    successTitle,
+    successDescription,
+    successNote: deliveryNote(sent),
   };
 }

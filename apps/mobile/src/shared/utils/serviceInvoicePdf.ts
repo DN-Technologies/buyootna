@@ -2,7 +2,11 @@ import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
 import { day, money, PAGE } from '@/shared/utils/invoicePdf/kit';
 import { statementHtml } from '@/shared/utils/invoicePdf/statement';
-import { savePdfToDevice, type SaveResult } from '@/shared/utils/savePdfToDevice';
+import {
+  savePdfToDevice,
+  type SaveResult,
+  sharePdf,
+} from '@/shared/utils/savePdfToDevice';
 
 /** One invoice in the «BUYOOTNA IVC1» client-invoice design, saved to the device. */
 export function exportServiceInvoicePdf(invoice: ServiceInvoice): Promise<SaveResult> {
@@ -13,7 +17,21 @@ export function exportServiceInvoicePdf(invoice: ServiceInvoice): Promise<SaveRe
   );
 }
 
-const STATUS = { PAID: 'مدفوعة', OVERDUE: 'متأخرة', PENDING: 'بانتظار الدفع' } as const;
+/** «مشاركة»: the same PDF in the system share sheet (WhatsApp, mail…). */
+export function shareServiceInvoicePdf(invoice: ServiceInvoice): Promise<void> {
+  return sharePdf(
+    clientInvoiceHtml(invoice),
+    `فاتورة-${invoice.invoiceNo}.pdf`,
+    PAGE.short,
+  );
+}
+
+const STATUS = {
+  PAID: 'مدفوعة',
+  OVERDUE: 'متأخرة',
+  PENDING: 'بانتظار الدفع',
+  CANCELLED: 'ملغاة',
+} as const;
 
 /** The statement HTML for a list of service invoices (the design's page 1 layout). */
 export function serviceInvoicesStatementHtml(invoices: ServiceInvoice[], now = new Date()) {
