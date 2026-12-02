@@ -9,6 +9,27 @@ export const mobileIndividual: DocSection = {
   },
   stories: [
     {
+      id: "mobile-home-list-card-like-market",
+      title: {
+        en: "The home's list card reads like «عقارات السوق»'s card",
+        ar: "بطاقة القائمة في الرئيسية مثل بطاقة «عقارات السوق»",
+      },
+      story: {
+        en: "Owner: the list view's ad card on the individual home (عرض القائمة) now uses the same text sizes, weights, padding and spacing as the office's «عقارات السوق» card: the price in Cairo SemiBold 22 with «د.ك» Bold 12 in navy; the category chip (grey, 6px corners, SemiBold 14), the place and the size in Regular 14 in one row with 16px between them; «مدخول العقار» Regular 14 with its amount Bold 16 in green; «عرض تفاصيل» 36px high, SemiBold 14; share and the heart (20px) at 10px apart; 12px padding and 6px corners, no shadow. Its buttons are unchanged (no «اقتراح لعميل»). The same card is used on a governorate's ads, an alert's matches and the office / profile listings, which change the same way.",
+        ar: "طلب المالك: بطاقة الإعلان في عرض القائمة بالرئيسية صارت بنفس أحجام الخطوط وأوزانها والهوامش والمسافات في بطاقة «عقارات السوق»: السعر Cairo SemiBold 22 و«د.ك» Bold 12 بالكحلي؛ وسم التصنيف (رمادي بزوايا 6px و SemiBold 14) والمنطقة والمساحة Regular 14 في صف واحد بينها 16px؛ «مدخول العقار» Regular 14 والمبلغ Bold 16 بالأخضر؛ «عرض تفاصيل» بارتفاع 36px و SemiBold 14؛ والمشاركة والقلب (20px) بمسافة 10px؛ وحشوة 12px وزوايا 6px بلا ظل. الأزرار كما هي (بلا «اقتراح لعميل»). ونفس البطاقة في إعلانات المحافظة ونتائج التنبيه وقوائم المكاتب والملف الشخصي فتتغير بالمثل.",
+      },
+      priority: "P2",
+      acceptanceCriteria: {
+        en: ["Side by side with «عقارات السوق», the price, chips, texts and gaps match.", "A long place name still shrinks inside the card."],
+        ar: ["بجانب «عقارات السوق» يتطابق السعر والوسوم والنصوص والمسافات.", "اسم المنطقة الطويل يبقى داخل البطاقة."],
+      },
+      testScenarios: {
+        en: ["Home › عرض القائمة: compare a sale, a rent and an exchange card with «عقارات السوق».", "Automated: PropertyListItem.spec."],
+        ar: ["الرئيسية ← عرض القائمة: قارن بطاقة بيع وإيجار وبدل مع «عقارات السوق».", "آلياً: PropertyListItem.spec."],
+      },
+      updatedIn: "fix/home-card-like-market",
+    },
+    {
       id: "plans-gold-3-9",
       title: {
         en: "«الباقة الذهبية» costs 3 KD for 1 ad and 9 KD for 3 ads",
