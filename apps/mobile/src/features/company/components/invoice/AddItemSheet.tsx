@@ -11,12 +11,13 @@ import CompanySheetHeader from '@/features/company/components/CompanySheetHeader
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { showAlert } from '@/shared/utils/alert';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 import FieldLabel from './FieldLabel';
 import type { InvoiceItem } from './InvoiceItemsStep';
-import { latinDigits } from '@/shared/utils/latinDigits';
 
 const inputClassName =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
 
 interface AddItemSheetProps {

@@ -75,6 +75,19 @@ Read extra docs only when relevant — don't load all of them for every task:
    that no longer applies is removed, not left stale. Pure refactors with no
    behaviour change are exempt, and the PR says so. Run
    `pnpm --filter @buyootna/web-docs check` before handing work back.
+6. **RTL text alignment (mobile).** The app is forced right-to-left
+   (`apps/mobile/src/shared/utils/rtl.ts`), and on `<Text>` React Native
+   swaps left and right, on iOS and Android alike: `textAlign: 'right'` /
+   `text-right` puts text on the **left** edge, and `'left'` / `text-left`
+   on the **right** (start) edge. Text inputs (`TextInput`,
+   `BottomSheetTextInput`…) are **not** swapped: `text-right` is right
+   there. Write `text-left` / `textAlign: 'left'` for "start from the
+   right" on text. `pnpm --filter buyootna lint:rtl` (also in CI) fails on
+   a `right` alignment outside an input; when it is truly meant (an input
+   style kept in a constant, an LTR row), keep it with
+   `// eslint-disable-next-line no-restricted-syntax -- rtl-ok: <why>`.
+   Verified on the iOS simulator and in React Native's Android
+   `TextLayoutManager` / `ReactTextInputManager` (owner QA, Dec 2026).
 
 ## If a task conflicts with a documented rule
 

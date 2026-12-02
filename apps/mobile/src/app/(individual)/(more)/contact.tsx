@@ -129,7 +129,7 @@ export default function ContactUsScreen() {
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
                 واتساب
               </Text>
-              <Text className="mt-1 text-right font-cairo-semibold text-[15px] text-[#111111]">
+              <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 99507399
               </Text>
             </View>
@@ -163,7 +163,7 @@ export default function ContactUsScreen() {
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
                 رقم الدعم
               </Text>
-              <Text className="mt-1 text-right font-cairo-semibold text-[15px] text-[#111111]">
+              <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 99507399
               </Text>
             </View>
@@ -205,7 +205,7 @@ export default function ContactUsScreen() {
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
                 البريد الالكتروني
               </Text>
-              <Text className="mt-1 text-right font-cairo-semibold text-[15px] text-[#111111]">
+              <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 buyootna@hotmail.com
               </Text>
             </View>

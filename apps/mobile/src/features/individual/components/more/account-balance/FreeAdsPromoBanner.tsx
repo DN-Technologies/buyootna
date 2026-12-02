@@ -41,7 +41,7 @@ export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps
         onPress={() => startNewAd()}
         className="mt-3"
       >
-        <Text className="text-right font-cairo-bold text-[14px] text-[#15304D]">
+        <Text className="text-left font-cairo-bold text-[14px] text-[#15304D]">
           أنشئ إعلانك المجاني الآن
         </Text>
       </TouchableOpacity>

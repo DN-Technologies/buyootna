@@ -74,7 +74,7 @@ export default function CompanyProfileCard({
             <Text
               numberOfLines={1}
               className="font-cairo-bold text-[18px] text-[#111111]"
-              style={{ writingDirection: 'rtl', textAlign: 'right' }}
+              style={{ writingDirection: 'rtl', textAlign: 'left' }}
             >
               {displayName}
             </Text>

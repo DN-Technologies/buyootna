@@ -116,7 +116,7 @@ export default function AddIdentityIndividualScreen() {
           }}
           showsVerticalScrollIndicator={false}
         >
-          <Text className="mb-6 text-right font-cairo-medium text-sm text-gray-medium">
+          <Text className="mb-6 text-left font-cairo-medium text-sm text-gray-medium">
             يرجى إدخال البيانات التالية لإنشاء الهوية الفردية الخاصة بك
           </Text>
 

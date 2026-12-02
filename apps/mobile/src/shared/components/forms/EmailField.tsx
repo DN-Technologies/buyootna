@@ -8,6 +8,7 @@ import type { ProfileFormData } from './types';
 export const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 const DEFAULT_INPUT_CLASS =
+  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'border border-gray-200 rounded-xl bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]';// Required or optional by the sign-in method (useEditProfile checks it on
 // save, since the method loads after the form). A new address is proven
 // with a code (see the hint passed as children).

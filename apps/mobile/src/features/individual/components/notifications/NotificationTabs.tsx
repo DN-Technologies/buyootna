@@ -45,7 +45,7 @@ export default function NotificationTabs({
           }`}
         >
           <Text
-            className={`text-right text-[14px] ${
+            className={`text-left text-[14px] ${
               activeTab === 'UNREAD'
                 ? 'font-almarai-bold text-[#15304D]'
                 : 'font-almarai-regular text-[#6B6A6A]'
