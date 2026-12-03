@@ -25,7 +25,7 @@ Buyootna runs in two fully separate environments. This page is the map: what eac
 | Server env (runtime) | `apps/api/.env` on each server, never committed | `APP_ENV`, `DATABASE_URL`, `MESSAGING_ALLOWLIST`, `SENTRY_DSN` | Edit on the server, restart the container |
 | Web build-time | `--build-arg NEXT_PUBLIC_API_URL` on the web Dockerfiles | dev images get `https://api.dev.buyootna.com`; production passes nothing | A new image |
 | App build-time | `eas.json` build profile `env` (and `APP_VARIANT`) | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_APP_ENV`, bundle IDs | A new native build; JS-only values also by OTA via `release-ota.js` |
-| Feature flags | *(planned, Phase 6)* a `FeatureFlag` table, toggled in admin | Unreleased features | Admin panel, no deploy |
+| Feature flags | The `FeatureFlag` table, toggled in each environment's admin («مفاتيح الميزات»); see [`feature-flags.md`](feature-flags.md) | Unreleased features, testers only, gradual rollout, kill switch | Admin panel, no deploy |
 | Secrets | Server `.env`, GitHub Environment secrets, EAS secrets | Keys, tokens, passwords | Never in git, logs or docs |
 
 ## API settings that differ by environment (names only)

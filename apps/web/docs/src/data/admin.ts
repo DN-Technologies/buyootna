@@ -9,6 +9,37 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-feature-flags",
+      title: {
+        en: "«مفاتيح الميزات»: create flags and switch them OFF / testers / percent / ON in this environment",
+        ar: "«مفاتيح الميزات»: إنشاء المفاتيح وتبديلها بين متوقف / المختبرون / نسبة / للجميع في هذه البيئة",
+      },
+      priority: "P2",
+      story: {
+        en: "New page /feature-flags (side nav, ادارة المنصة). Lists every flag with its key and description and four state buttons (متوقف / المختبرون فقط / نسبة من المستخدمين / مفعّل للجميع). TESTERS and PERCENT show a tester list (user IDs, one per line) with «حفظ المختبرين»; PERCENT also a 0-100 field with «حفظ النسبة». A form on top adds a flag (key lowercase-dashes, description); it starts OFF. Each admin panel changes its own environment's flags (admin.dev for dev, admin for production). Changes are audit-logged and show in سجل العمليات as «تعديل مفتاح ميزة».",
+        ar: "صفحة جديدة «مفاتيح الميزات» تعرض كل مفتاح ووصفه وأزرار حالاته الأربع، مع قائمة المختبرين والنسبة عند الحاجة، ونموذج لإضافة مفتاح جديد يبدأ متوقفاً. كل لوحة إدارة تغير مفاتيح بيئتها، وكل تغيير يظهر في سجل العمليات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Adding a key with capitals or spaces shows the key rule and creates nothing.",
+          "A new flag appears OFF; switching state saves at once and the button highlights.",
+          "Saving testers or percent is disabled until the value changes; percent outside 0-100 can't be saved.",
+          "سجل العمليات shows each change.",
+        ],
+        ar: [
+          "المفتاح بأحرف كبيرة أو مسافات يُرفض.",
+          "المفتاح الجديد متوقف، وتغيير الحالة يُحفظ فوراً.",
+          "حفظ المختبرين أو النسبة متاح بعد التغيير فقط، والنسبة بين 0 و100.",
+          "كل تغيير يظهر في سجل العمليات.",
+        ],
+      },
+      testScenarios: {
+        en: ["On admin.dev.buyootna.com: create `qa-check`, cycle its states, add a tester, set 25%, then check سجل العمليات."],
+        ar: ["على admin.dev.buyootna.com: إنشاء qa-check وتبديل حالاته وإضافة مختبر ونسبة 25%، ثم مراجعة سجل العمليات."],
+      },
+      updatedIn: "feat/feature-flags",
+    },
+    {
       id: "admin-company-plans-sms",
       title: {
         en: "Plans › الشركات: each company plan's SMS invoice allowance",

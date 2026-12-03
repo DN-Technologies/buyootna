@@ -9,6 +9,35 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-feature-flag-hook",
+      title: {
+        en: "useFeatureFlag('key'): the app hides unreleased features unless their flag is on for this account",
+        ar: "useFeatureFlag: التطبيق يخفي الميزات غير المطلقة ما لم يكن مفتاحها مفعلاً للحساب",
+      },
+      priority: "P2",
+      story: {
+        en: "useFeatureFlags() loads GET /config/flags once per account (react-query, fresh for 5 minutes); useFeatureFlag('key') is true only when the API says so. While loading, offline, after an error, or for an unknown key it is false, so an unfinished feature never shows by accident. No feature uses it yet; new unreleased work wraps its entry points in it (docs/architecture/feature-flags.md).",
+        ar: "يحمّل التطبيق المفاتيح مرة لكل حساب ويحدثها كل 5 دقائق؛ والمفتاح مفعّل فقط إذا قال الـ API ذلك. أثناء التحميل أو دون اتصال أو عند الخطأ أو لمفتاح غير موجود يكون متوقفاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Before /config/flags answers, the flag reads false.",
+          "A failed or offline load leaves every flag false.",
+          "Switching accounts loads that account's flags.",
+        ],
+        ar: [
+          "قبل وصول الرد يكون المفتاح متوقفاً.",
+          "فشل التحميل يبقي كل المفاتيح متوقفة.",
+          "تبديل الحساب يحمّل مفاتيحه.",
+        ],
+      },
+      testScenarios: {
+        en: ["Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx."],
+        ar: ["آلياً: useFeatureFlag.spec.tsx."],
+      },
+      updatedIn: "feat/feature-flags",
+    },
+    {
       id: "mobile-beta-app-variant",
       title: {
         en: "Buyootna Beta: a second app from the same code, on the development server and its own update channel",

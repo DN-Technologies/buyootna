@@ -53,6 +53,7 @@ import { DocsPortalModule } from './features/docs-portal/docs-portal.module';
 import { TestingPortalModule } from './features/testing-portal/testing-portal.module';
 import { PulseModule } from './features/pulse/pulse.module';
 import { HealthModule } from './core/health/health.module';
+import { FeatureFlagsModule } from './features/feature-flags/feature-flags.module';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 
 @Module({
@@ -73,6 +74,7 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     }),
     PrismaModule,
     HealthModule,
+    FeatureFlagsModule,
     ObservabilityModule,
     OtpFeedModule,
     TrustSignalsModule,
