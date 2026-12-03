@@ -100,6 +100,9 @@ jobs:
 
             [ -n "$PREVIOUS" ] && echo "$PREVIOUS" > .deployed.previous
             echo "$TAG" > .deployed
+            # Compose reads .env itself: plain `docker compose ...` by hand
+            # on the server then uses the running images
+            echo "TAG=$TAG" > .env
             echo "$(date -u +%FT%TZ) $TAG" >> deploys.log
             # Only Buyootna's own old images: the server is shared, so never
             # a global prune. Keeps the running and the previous tags.
