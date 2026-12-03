@@ -13,9 +13,9 @@ duplicated here — read them directly for the actual mechanics:
   semver decision rules (MAJOR/MINOR/PATCH), already written for an AI to
   follow directly; use it whenever a change needs a version bump.
 
-## Two rules not yet written down anywhere else — do not regress these
+## Rules not yet written down anywhere else — do not regress these
 
-Both were discovered and fixed the hard way in this repo's history.
+The first two were discovered and fixed the hard way in this repo's history.
 Reintroducing either will break production again.
 
 ### 1. `app.config.ts`'s `version` is authoritative, not `package.json`'s
@@ -49,6 +49,10 @@ three of those protections.** This exact gap — a publish silently
 shipping `localhost:8000` or leaking a dev-only feature flag to
 production — has already happened multiple times before these checks
 existed; don't reintroduce a path around them.
+
+### 3. Each OTA channel ships from one branch only
+
+`release-ota.js` publishes `--channel production` only when HEAD is `main`'s tip, and `--channel beta` (the «Buyootna Beta» app, `APP_VARIANT=beta`) only when HEAD is `dev`'s tip. Any other channel is refused. It also pins `APP_VARIANT` to the profile's, so a stray shell value can't turn a production bundle into the Beta app's. Environments overview: [`docs/architecture/environments.md`](../architecture/environments.md).
 
 ## Reel links opening the app (from app 1.8.0)
 

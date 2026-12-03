@@ -1,5 +1,7 @@
 import * as dotenv from 'dotenv';
 dotenv.config();
+// Error reporting first, before Nest loads (off without SENTRY_DSN)
+import './instrument';
 
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';

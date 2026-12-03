@@ -1,0 +1,161 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`app.config production (no APP_VARIANT) is exactly the shipped identity 1`] = `
+{
+  "android": {
+    "adaptiveIcon": {
+      "backgroundColor": "#E6F4FE",
+      "backgroundImage": "./src/assets/images/android-icon-background.png",
+      "foregroundImage": "./src/assets/images/android-icon-foreground.png",
+      "monochromeImage": "./src/assets/images/android-icon-monochrome.png",
+    },
+    "edgeToEdgeEnabled": true,
+    "googleServicesFile": "./google-services.json",
+    "intentFilters": [
+      {
+        "action": "VIEW",
+        "autoVerify": true,
+        "category": [
+          "BROWSABLE",
+          "DEFAULT",
+        ],
+        "data": [
+          {
+            "host": "buyootna.cloud",
+            "pathPrefix": "/reels/",
+            "scheme": "https",
+          },
+        ],
+      },
+    ],
+    "package": "com.constyoussef.buyootna.login",
+    "predictiveBackGestureEnabled": false,
+  },
+  "experiments": {
+    "reactCompiler": true,
+    "typedRoutes": true,
+  },
+  "extra": {
+    "eas": {
+      "projectId": "8c909bc9-87c4-4996-bf82-12f7759cc30a",
+    },
+    "router": {},
+  },
+  "icon": "./src/assets/images/icon.png",
+  "ios": {
+    "associatedDomains": [
+      "applinks:buyootna.cloud",
+    ],
+    "bundleIdentifier": "com.buyootna.app",
+    "infoPlist": {
+      "CFBundleDevelopmentRegion": "ar",
+      "CFBundleLocalizations": [
+        "ar",
+        "en",
+      ],
+      "ITSAppUsesNonExemptEncryption": false,
+      "NSLocationWhenInUseUsageDescription": "يستخدم التطبيق موقعك الجغرافي لتحديد مكانك وعرض العقارات والخدمات القريبة منك على الخريطة.",
+    },
+    "supportsTablet": true,
+    "usesAppleSignIn": true,
+  },
+  "name": "Buyootna",
+  "newArchEnabled": true,
+  "orientation": "portrait",
+  "plugins": [
+    [
+      "@react-native-google-signin/google-signin",
+      {
+        "iosUrlScheme": "com.googleusercontent.apps.104779825495-f3h8u785nsrrodidi3k61ndknbs76i9l",
+      },
+    ],
+    [
+      "@rnmapbox/maps",
+      {
+        "RNMapboxMapsImpl": "mapbox",
+      },
+    ],
+    "expo-router",
+    [
+      "expo-notifications",
+      {
+        "color": "#15304D",
+        "icon": "./src/assets/images/android-icon-monochrome.png",
+        "sounds": [
+          "./src/assets/sounds/buyootna_message.wav",
+        ],
+      },
+    ],
+    "./plugins/withPrebuiltDsyms",
+    "./plugins/withRtlFlags",
+    [
+      "@sentry/react-native/expo",
+      {
+        "organization": "buyootna",
+        "project": "buyootna-mobile",
+        "url": "https://sentry.io/",
+      },
+    ],
+    [
+      "expo-splash-screen",
+      {
+        "backgroundColor": "#0B2239",
+        "dark": {
+          "backgroundColor": "#0B2239",
+        },
+        "image": "./src/assets/images/splash-blank.png",
+        "imageWidth": 200,
+        "resizeMode": "contain",
+      },
+    ],
+    "expo-font",
+    "expo-web-browser",
+    "@react-native-community/datetimepicker",
+    "expo-secure-store",
+    [
+      "expo-image-picker",
+      {
+        "cameraPermission": "يحتاج التطبيق إلى الكاميرا لالتقاط صور وفيديوهات قصصك، وإرسال الصور في المحادثة، وإضافتها إلى إعلانك",
+        "microphonePermission": "يحتاج التطبيق إلى الميكروفون لتسجيل صوت فيديوهات قصصك والرسائل الصوتية في المحادثة",
+        "photosPermission": "يحتاج التطبيق للوصول إلى صورك لإضافتها إلى إعلانك",
+      },
+    ],
+    [
+      "expo-audio",
+      {
+        "microphonePermission": "يحتاج التطبيق إلى الميكروفون لتسجيل صوت فيديوهات قصصك والرسائل الصوتية في المحادثة",
+      },
+    ],
+    "expo-video",
+    [
+      "expo-camera",
+      {
+        "cameraPermission": "يحتاج التطبيق إلى الكاميرا لالتقاط صور وفيديوهات قصصك، وإرسال الصور في المحادثة، وإضافتها إلى إعلانك",
+        "microphonePermission": "يحتاج التطبيق إلى الميكروفون لتسجيل صوت فيديوهات قصصك والرسائل الصوتية في المحادثة",
+        "recordAudioAndroid": true,
+      },
+    ],
+    [
+      "expo-location",
+      {
+        "locationWhenInUsePermission": "يستخدم التطبيق موقعك الجغرافي لتحديد مكانك وعرض العقارات والخدمات القريبة منك على الخريطة.",
+      },
+    ],
+  ],
+  "runtimeVersion": {
+    "policy": "appVersion",
+  },
+  "scheme": "buyootnamobile",
+  "slug": "buyootna",
+  "updates": {
+    "checkAutomatically": "NEVER",
+    "url": "https://u.expo.dev/8c909bc9-87c4-4996-bf82-12f7759cc30a",
+  },
+  "userInterfaceStyle": "automatic",
+  "version": "1.7.0",
+  "web": {
+    "favicon": "./src/assets/images/favicon.png",
+    "output": "static",
+  },
+}
+`;
