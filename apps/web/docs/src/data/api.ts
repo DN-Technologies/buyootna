@@ -159,7 +159,7 @@ export const api: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Stories fast, step 2 (AWS declined CloudFront for now). Each story records its bucket (mediaBucket / mediaRegion, migration 20261124100000_story_media_bucket). With STORIES_S3_BUCKET and STORIES_S3_REGION set, new stories upload to that bucket in the UAE (me-central-1; Bahrain did not respond) — much closer to Kuwait than Stockholm — and their links, file checks, deletes and the daily orphan sweep use it. Stories without a bucket (all existing ones, and every story until it's configured) stay on the default bucket, so highlights keep working with no copying. StorageService.forBucket gives the same storage on another bucket with the same credentials; reels and every other feature are untouched.",
+        en: "Stories fast, step 2 (AWS declined CloudFront for now). Each story records its bucket (mediaBucket / mediaRegion, migration 20261124100000_story_media_bucket). With STORIES_S3_BUCKET and STORIES_S3_REGION set, new stories upload to that bucket in the UAE (me-central-1; Bahrain did not respond) — much closer to Kuwait than Stockholm — and their links, file checks, deletes and the daily orphan sweep use it. Stories without a bucket (all existing ones, and every story until it's configured) stay on the default bucket, so highlights keep working with no copying. StorageService.forBucket gives the same storage on another bucket with the same credentials; reels and every other feature are untouched. Production status (2026-12-03): switched off (the settings were removed from docker-compose.yaml) while AWS's UAE region is down; new stories go to Stockholm.",
         ar: "القصص السريعة، الخطوة الثانية (رفضت AWS خدمة CloudFront حالياً). تسجّل كل قصة مكان ملفاتها. عند ضبط STORIES_S3_BUCKET وSTORIES_S3_REGION تُرفع القصص الجديدة إلى ذلك المخزن في الإمارات (me-central-1؛ البحرين لم تستجب) — أقرب بكثير للكويت من ستوكهولم — وتستخدمه الروابط وفحص الملفات والحذف والتنظيف اليومي. والقصص دون مخزن (كل الحالية، وكل قصة حتى الإعداد) تبقى في المخزن الافتراضي، فتعمل المميزة دون نسخ. والريلز وباقي الخصائص دون تغيير.",
       },
       acceptanceCriteria: {
@@ -178,7 +178,7 @@ export const api: DocSection = {
         en: ["After the AWS setup (docs/stories-performance.md): post a story, open an old highlight.", "Automated: storage.service.spec (forBucket), stories-media.service.spec, stories.publishing.spec, stories-cleanup.service.spec."],
         ar: ["بعد إعداد AWS: انشر قصة وافتح مميزة قديمة.", "آلياً: storage.service.spec وstories-media.service.spec وstories.publishing.spec وstories-cleanup.service.spec."],
       },
-      updatedIn: "feat/stories-bahrain",
+      updatedIn: "hotfix/stories-back-to-stockholm",
     },
     {
       id: "api-profile-cover",
