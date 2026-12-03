@@ -20,12 +20,10 @@ services:
     expose: ["8000"]
     env_file:
       - ./apps/api/.env
-    # Stories are stored in the UAE (closer to Kuwait than Stockholm); not
-    # secrets, so kept here rather than in the server's .env. Old stories
-    # keep loading from the default bucket (docs/stories-performance.md)
-    environment:
-      STORIES_S3_BUCKET: buyootna-stories-me-central-1
-      STORIES_S3_REGION: me-central-1
+    # New stories go to the default bucket (Stockholm) again: AWS's UAE
+    # region (me-central-1) is down (2026-12-03, AWS Health). To store them
+    # in the UAE again once it's healthy, put back STORIES_S3_BUCKET /
+    # STORIES_S3_REGION here (docs/stories-performance.md, step 2).
     volumes:
       # MaxMind GeoLite2 database for device locations; kept across deploys
       # and refreshed weekly by the API (needs MAXMIND_* in apps/api/.env)

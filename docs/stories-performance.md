@@ -62,7 +62,10 @@
    6. Check: a story's `mediaUrl` starts with the CloudFront domain and the same story returns the same link twice.
 3. **Optional:** a Middle East bucket for stories (`me-central-1` UAE or `me-south-1` Bahrain). Less needed once CloudFront is on.
 
-## Step 2 (instead of CloudFront for now): stories stored in the UAE — status: code in PR #817; bucket created
+## Step 2 (instead of CloudFront for now): stories stored in the UAE — status: switched OFF on 2026-12-03
+
+> **2026-12-03:** AWS reported the UAE region (`me-central-1`) "unable to reliably support customer applications". Hotfix `hotfix/stories-back-to-stockholm` removed the two settings below from `docker-compose.yaml`, so **new stories go to Stockholm** again. Stories already stored in the UAE keep their bucket, so they load again by themselves when the region recovers; until then they fail to open, and they expire within 24 hours anyway. Highlights saved from UAE stories stay unavailable until then. To switch back: put the two settings back and run CD.
+
 
 AWS declined CloudFront for now (case 179545995100541: the account is too new; it will ask again after a few months of use). Story files move closer to Kuwait instead. Nothing needs approval for this.
 
