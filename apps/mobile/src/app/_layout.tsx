@@ -73,6 +73,9 @@ const routingInstrumentation = Sentry.reactNavigationIntegration({
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN || undefined,
   enabled: !!process.env.EXPO_PUBLIC_SENTRY_DSN,
+  // Beta app's errors apart from production's (eas.json's beta profile
+  // sets EXPO_PUBLIC_APP_ENV=beta; production builds leave it unset)
+  environment: process.env.EXPO_PUBLIC_APP_ENV || 'production',
   enableNativeCrashHandling: true,
   tracesSampleRate: __DEV__ ? 1.0 : 0.2,
   integrations: [

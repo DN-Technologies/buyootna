@@ -401,6 +401,25 @@ describe('TwilioService with its own SMS (TWILIO_SMS_FROM)', () => {
     );
   });
 
+  it('on the development server texts only MESSAGING_ALLOWLIST; the rest get a portal code', async () => {
+    const { service, sms, sent, feed } = serviceWith({
+      ...twilioEnv,
+      TWILIO_SMS_FROM: 'Buyootna',
+      APP_ENV: 'development',
+      MESSAGING_ALLOWLIST: '+96596111111',
+    });
+
+    await service.sendVerification('96222222', 'SIGNUP');
+    await service.sendSms('96222222', 'فاتورة');
+    expect(sms).not.toHaveBeenCalled();
+    expect(feed.recordSent).toHaveBeenCalledWith(
+      expect.objectContaining({ recipient: '+96596222222' }),
+    );
+
+    await service.sendSms('96111111', 'فاتورة');
+    expect(sent(0)).toMatchObject({ to: '+96596111111', body: 'فاتورة' });
+  });
+
   it('sends through a Messaging Service when given its SID', async () => {
     const mg = 'MG' + 'a'.repeat(32);
     const { service, sent } = ownSms(mg);

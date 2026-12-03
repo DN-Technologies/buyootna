@@ -32,3 +32,6 @@ backups/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Production/dev servers: the deploy record written by CD
+deploys.log

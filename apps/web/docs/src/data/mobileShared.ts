@@ -9,6 +9,45 @@ export const mobileShared: DocSection = {
   },
   stories: [
     {
+      id: "mobile-beta-app-variant",
+      title: {
+        en: "Buyootna Beta: a second app from the same code, on the development server and its own update channel",
+        ar: "Buyootna Beta: تطبيق ثانٍ من نفس الكود، على خادم التطوير وبقناة تحديث خاصة",
+      },
+      priority: "P1",
+      story: {
+        en: "app.config.ts builds Buyootna (default) or, with APP_VARIANT=beta (eas.json profiles beta / beta-apk), «Buyootna Beta»: iOS com.buyootna.app.beta, Android com.constyoussef.buyootna.login.beta, scheme buyootnabeta, reel links on dev.buyootna.com, Google Sign-In's iOS URL scheme from the beta profile's iOS client, API https://api.dev.buyootna.com, update channel beta, Sentry environment beta. It installs next to the real app. Production's resolved config is pinned by a snapshot test. release-ota.js now publishes production only when HEAD is main's tip and beta only when HEAD is dev's tip, refuses unknown channels, pins APP_VARIANT to the profile's, and works without a local .env (CI).",
+        ar: "app.config.ts يبني تطبيق بيوتنا افتراضياً، أو «Buyootna Beta» مع APP_VARIANT=beta: معرفات حزمة خاصة، ومخطط buyootnabeta، وروابط على dev.buyootna.com، وخادم api.dev.buyootna.com، وقناة التحديث beta، وبيئة Sentry باسم beta، ويُثبَّت بجانب التطبيق الأصلي. إعدادات الإنتاج مثبتة باختبار لقطة. وسكربت release-ota.js ينشر للإنتاج من main فقط وللنسخة التجريبية من dev فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Without APP_VARIANT the resolved config equals the snapshot (name, bundle IDs, scheme, domains, plugins unchanged).",
+          "With APP_VARIANT=beta the app is «Buyootna Beta» with the .beta IDs and dev.buyootna.com links.",
+          "release-ota.js --channel production from any commit other than main's tip refuses; --channel beta from anything but dev's tip refuses; an unknown channel refuses.",
+          "Beta builds report to Sentry as environment beta; production builds as production.",
+        ],
+        ar: [
+          "دون APP_VARIANT تطابق الإعدادات اللقطة.",
+          "مع APP_VARIANT=beta يصبح التطبيق «Buyootna Beta» بمعرفات .beta.",
+          "release-ota.js يرفض النشر للإنتاج من غير main وللتجريبي من غير dev، ويرفض القناة غير المعروفة.",
+          "أخطاء النسخة التجريبية في Sentry ببيئة beta.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: apps/mobile/__tests__/appConfig.spec.ts.",
+          "Manual: run release-ota.js --channel beta on a feature branch (clean tree) and see it refuse before any prompt.",
+          "After Phase 5: install the Beta build next to Buyootna; it signs in against the dev server and gets only beta OTAs.",
+        ],
+        ar: [
+          "آلياً: apps/mobile/__tests__/appConfig.spec.ts.",
+          "يدوياً: تشغيل release-ota.js --channel beta من فرع ميزة ورؤية الرفض.",
+          "بعد المرحلة 5: تثبيت النسخة التجريبية بجانب بيوتنا.",
+        ],
+      },
+      updatedIn: "chore/env-groundwork",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

@@ -9,6 +9,45 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-environment-health-and-dev-messaging",
+      title: {
+        en: "One API image for production and the development server: APP_ENV, a public /health, dev-only SMS/email allowlist, Sentry by environment",
+        ar: "صورة API واحدة للإنتاج ولخادم التطوير: APP_ENV وفحص /health العام وقائمة مسموح لها بالرسائل في التطوير وSentry لكل بيئة",
+      },
+      priority: "P1",
+      story: {
+        en: "Groundwork for the separate development environment (docs/architecture/environments.md). Both servers run the same production-built image with NODE_ENV=production, so APP_ENV tells them apart: \"development\" on the dev server; anything else or unset is production (a missing value never loosens production). GET /health (no sign-in, no-store) answers { status, environment, commit (GIT_SHA), database } with 200, or 503 when the database can't be reached; deploys and uptime monitors use it. The detailed check stays behind testing-portal/health. On APP_ENV=development, SMS (codes and plain texts) and emails go only to MESSAGING_ALLOWLIST (comma-separated E.164 phones and emails; spaces, dashes and case ignored); any other number is handled like a QA test number (no SMS; the code appears on the testing portal) and any other email is only logged. Production ignores the allowlist. Sentry (@sentry/nestjs) starts only when SENTRY_DSN is set, tagged with APP_ENV and the commit; it reports unexpected (non-HTTP) errors only.",
+        ar: "تمهيد لبيئة تطوير منفصلة. الخادمان يشغلان الصورة نفسها مع NODE_ENV=production، ويميز بينهما APP_ENV: القيمة development على خادم التطوير، وأي قيمة أخرى أو غيابها تعني الإنتاج. GET /health دون تسجيل دخول يعيد الحالة والبيئة ورقم النسخة وحالة قاعدة البيانات (200، أو 503 إن تعذر الوصول لقاعدة البيانات). في بيئة التطوير لا تُرسل الرسائل النصية والبريد إلا إلى MESSAGING_ALLOWLIST؛ وأي رقم آخر يُعامل كرقم اختبار (الرمز في بوابة الاختبار) وأي بريد آخر يُسجل فقط. الإنتاج لا يتأثر. Sentry يعمل فقط عند ضبط SENTRY_DSN ويُوسم بالبيئة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With APP_ENV unset, /health says environment production and SMS/email go to everyone as before.",
+          "/health answers 503 with database down when Postgres is unreachable.",
+          "With APP_ENV=development, a login code for a number outside MESSAGING_ALLOWLIST is not texted and shows on the testing portal; an allowlisted number gets the SMS.",
+          "With APP_ENV=development, an email to an address outside the allowlist is not sent; a mixed recipient list keeps only the allowlisted ones.",
+          "Without SENTRY_DSN nothing is reported and the API behaves as before.",
+        ],
+        ar: [
+          "دون APP_ENV يقول /health إن البيئة production وتُرسل الرسائل للجميع كما كانت.",
+          "/health يرد 503 عند تعذر الوصول لقاعدة البيانات.",
+          "في التطوير لا يُرسل رمز الدخول لرقم خارج القائمة ويظهر في بوابة الاختبار؛ والرقم المسموح يصله.",
+          "في التطوير لا يُرسل البريد لعنوان خارج القائمة.",
+          "دون SENTRY_DSN لا يُرسل شيء ويعمل الـ API كما كان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: core/environment/app-env.spec, core/health/health.controller.spec, core/mail/mail.service.spec, core/twilio/twilio.service.spec (development allowlist case).",
+          "Dev server: curl https://api.dev.buyootna.com/health shows environment development and the deployed commit; sign up with a non-allowlisted number and read the code on the dev testing portal.",
+        ],
+        ar: [
+          "آلياً: app-env.spec و health.controller.spec و mail.service.spec و twilio.service.spec.",
+          "خادم التطوير: curl https://api.dev.buyootna.com/health؛ والتسجيل برقم خارج القائمة وقراءة الرمز من بوابة الاختبار.",
+        ],
+      },
+      updatedIn: "chore/env-groundwork",
+    },
+    {
       id: "api-company-clients-and-invoice-delivery",
       title: {
         en: "Company client list API; invoices to any dealt-with client, cancel, email/SMS to outside clients with a per-plan SMS allowance, private invoice link",

@@ -52,9 +52,13 @@ import { AlertsModule } from './features/alerts/alerts.module';
 import { DocsPortalModule } from './features/docs-portal/docs-portal.module';
 import { TestingPortalModule } from './features/testing-portal/testing-portal.module';
 import { PulseModule } from './features/pulse/pulse.module';
+import { HealthModule } from './core/health/health.module';
+import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 
 @Module({
   imports: [
+    // Sentry (src/instrument.ts); inert without SENTRY_DSN
+    SentryModule.forRoot(),
     ScheduleModule.forRoot(),
     I18nModule.forRoot({
       fallbackLanguage: 'ar',
@@ -68,6 +72,7 @@ import { PulseModule } from './features/pulse/pulse.module';
       ],
     }),
     PrismaModule,
+    HealthModule,
     ObservabilityModule,
     OtpFeedModule,
     TrustSignalsModule,
@@ -120,6 +125,12 @@ import { PulseModule } from './features/pulse/pulse.module';
   controllers: [AppController],
   providers: [
     AppService,
+    // First, so it only gets what HttpExceptionFilter doesn't (unexpected
+    // errors: reported to Sentry when it's on, then Nest's usual 500)
+    {
+      provide: APP_FILTER,
+      useClass: SentryGlobalFilter,
+    },
     {
       provide: APP_FILTER,
       useClass: HttpExceptionFilter,

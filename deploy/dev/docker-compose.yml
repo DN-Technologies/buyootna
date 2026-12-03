@@ -1,0 +1,76 @@
+# Buyootna DEVELOPMENT server stack (docs/deployment/development.md).
+#
+# Runs on a shared VPS next to another project, so:
+# - its own compose project ("buyootna-dev") and network;
+# - nothing is built here: images come from GHCR (.github/workflows/images.yml),
+#   tagged by TAG (the commit SHA, set by the deploy);
+# - ports are published on 127.0.0.1 only; the host's nginx fronts them
+#   (deploy/dev/nginx/buyootna-dev.conf);
+# - memory limits keep it from starving the other project.
+# Lives at /opt/buyootna on the server with .env.api and .env.postgres
+# (created on the server, never committed).
+name: buyootna-dev
+
+x-web: &web
+  restart: always
+  mem_limit: 320m
+  environment:
+    NODE_ENV: production
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: always
+    env_file: ./.env.postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    mem_limit: 384m
+
+  postgres-backup:
+    image: prodrigestivill/postgres-backup-local
+    restart: always
+    depends_on: [postgres]
+    env_file: ./.env.postgres
+    environment:
+      SCHEDULE: "@daily"
+      BACKUP_KEEP_DAYS: "7"
+      BACKUP_KEEP_WEEKS: "2"
+      BACKUP_KEEP_MONTHS: "0"
+      POSTGRES_HOST: postgres
+    volumes:
+      - ./backups/postgres:/backups
+    mem_limit: 128m
+
+  api:
+    image: ghcr.io/dn-technologies/buyootna-api:${TAG:?set TAG to the commit SHA}
+    restart: always
+    depends_on: [postgres]
+    env_file: ./.env.api
+    ports: ["127.0.0.1:8100:8000"]
+    volumes:
+      - geoip_data:/app/apps/api/data/geoip
+    mem_limit: 640m
+
+  web-landing:
+    <<: *web
+    image: ghcr.io/dn-technologies/buyootna-web-landing:dev-${TAG:?}
+    ports: ["127.0.0.1:8101:3001"]
+
+  web-companies:
+    <<: *web
+    image: ghcr.io/dn-technologies/buyootna-web-companies:dev-${TAG:?}
+    ports: ["127.0.0.1:8102:3002"]
+
+  web-offices:
+    <<: *web
+    image: ghcr.io/dn-technologies/buyootna-web-offices:dev-${TAG:?}
+    ports: ["127.0.0.1:8103:3003"]
+
+  web-admin:
+    <<: *web
+    image: ghcr.io/dn-technologies/buyootna-web-admin:dev-${TAG:?}
+    ports: ["127.0.0.1:8105:3005"]
+
+volumes:
+  postgres_data:
+  geoip_data:

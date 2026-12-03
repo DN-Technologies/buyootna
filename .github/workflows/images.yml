@@ -1,0 +1,112 @@
+name: Build Images
+
+# Builds the Docker images once in GitHub Actions and pushes them to GitHub's
+# private registry (GHCR), so servers only pull and restart: nothing is
+# built on a server (docs/architecture/environments.md). Deploys nothing.
+#
+# Tags: the API image is the same for every environment,
+#   ghcr.io/dn-technologies/buyootna-api:<sha>
+# Web images inline their API address at build time, so they're per
+# environment:
+#   ghcr.io/dn-technologies/buyootna-web-<app>:<environment>-<sha>
+
+on:
+  # Every merge into dev builds through deploy-dev.yml, which calls this
+  workflow_call:
+    inputs:
+      environment:
+        description: "dev or prod"
+        type: string
+        required: true
+    outputs:
+      tag:
+        description: "The commit SHA the images were tagged with"
+        value: ${{ jobs.api.outputs.tag }}
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Which environment's web images to build"
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io/dn-technologies
+  # A push to dev has no inputs: dev
+  ENVIRONMENT: ${{ inputs.environment || 'dev' }}
+
+# A newer push to dev supersedes an older build still running
+concurrency:
+  group: images-${{ github.ref }}-${{ inputs.environment || 'dev' }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API image
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: |
+          echo "sha=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: ${{ env.REGISTRY }}/buyootna-api:${{ steps.meta.outputs.sha }}
+          build-args: |
+            GIT_SHA=${{ steps.meta.outputs.sha }}
+            BUILD_TIME=${{ steps.meta.outputs.time }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+
+  web:
+    name: Web image (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        # Dev runs only these four (the shared dev server is small);
+        # management, docs and testing are added when prod switches over
+        app: [landing, admin, companies, offices]
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: |
+          case "$ENVIRONMENT" in
+            dev) echo "api_url=https://api.dev.buyootna.com" >> "$GITHUB_OUTPUT" ;;
+            # Empty: the build keeps today's production fallback
+            prod) echo "api_url=" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unknown environment '$ENVIRONMENT'"; exit 1 ;;
+          esac
+          echo "sha=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/${{ matrix.app }}/Dockerfile
+          push: true
+          tags: ${{ env.REGISTRY }}/buyootna-web-${{ matrix.app }}:${{ env.ENVIRONMENT }}-${{ steps.meta.outputs.sha }}
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ steps.meta.outputs.api_url }}
+          cache-from: type=gha,scope=web-${{ matrix.app }}-${{ env.ENVIRONMENT }}
+          cache-to: type=gha,scope=web-${{ matrix.app }}-${{ env.ENVIRONMENT }},mode=max
