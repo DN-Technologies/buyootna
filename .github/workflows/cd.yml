@@ -2,6 +2,16 @@ name: CD Pipeline
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_sha:
+        description: "Type the first 7+ characters of main's latest commit (the one to deploy)"
+        required: true
+        type: string
+
+# Never two production deploys at once
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -14,6 +24,25 @@ jobs:
       # internet (Tap Payments' scan flagged it). Unset: as before.
       TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
     steps:
+      # Guards (docs/ai/release-policy.md): production only from main, and
+      # only the commit the person running this typed
+      - name: Check this is main and the confirmed commit
+        env:
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          CONFIRM: ${{ inputs.confirm_sha }}
+        run: |
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Production deploys only from main (this run is on $REF)."
+            exit 1
+          fi
+          CONFIRM=$(echo "$CONFIRM" | tr -d '[:space:]' | tr 'A-F' 'a-f')
+          if [ ${#CONFIRM} -lt 7 ] || [ "${SHA#"$CONFIRM"}" = "$SHA" ]; then
+            echo "::error::confirm_sha '$CONFIRM' doesn't match main's commit ${SHA:0:12}. Nothing was deployed."
+            exit 1
+          fi
+          echo "Deploying main at ${SHA:0:12}"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -27,7 +56,11 @@ jobs:
 
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          DEPLOYED_BY: ${{ github.actor }}
         with:
+          envs: EXPECTED_SHA,DEPLOYED_BY
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
@@ -41,7 +74,13 @@ jobs:
             set -e
             cd ${{ secrets.TARGET_DIR }}
             git pull origin main
-            # The API image records which build it is (testing portal)
+            # main may have moved since this run started: deploy only the
+            # commit that was confirmed
+            if [ "$(git rev-parse HEAD)" != "$EXPECTED_SHA" ]; then
+              echo "The server's main is $(git rev-parse --short=12 HEAD), not the confirmed ${EXPECTED_SHA}. Nothing was built; run CD again for the new commit."
+              exit 1
+            fi
+            # The API image records which build it is (testing portal, /health)
             export GIT_SHA=$(git rev-parse --short HEAD)
             export BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ)
             # Build images one service at a time. A plain `docker compose
@@ -73,3 +112,34 @@ jobs:
             fi
             docker compose up -d
             docker system prune -f
+
+            # The new API must answer /health with this commit
+            healthy=0
+            for i in $(seq 1 30); do
+              if curl -fsS https://api.buyootna.cloud/health | grep -q "\"commit\":\"$GIT_SHA\""; then
+                healthy=1; break
+              fi
+              sleep 5
+            done
+            if [ "$healthy" != 1 ]; then
+              echo "/health didn't report $GIT_SHA within 150s. Recent API logs:"
+              docker compose logs --tail=80 api || true
+              echo "$(date -u +%FT%TZ) $GIT_SHA $DEPLOYED_BY UNHEALTHY" >> deploys.log
+              exit 1
+            fi
+            echo "$(date -u +%FT%TZ) $GIT_SHA $DEPLOYED_BY ok" >> deploys.log
+            echo "Deployed $GIT_SHA (healthy)"
+
+      - name: Record the deploy
+        if: always()
+        env:
+          SHA: ${{ github.sha }}
+          OUTCOME: ${{ job.status }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          {
+            echo "### Production deploy: $OUTCOME"
+            echo "- Commit: \`${SHA:0:12}\` (main)"
+            echo "- By: $ACTOR"
+            echo "- Health: https://api.buyootna.cloud/health"
+          } >> "$GITHUB_STEP_SUMMARY"

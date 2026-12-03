@@ -91,6 +91,13 @@ deploys there and QA tests there before the release PR.
   Tailscale address (100.x). Admins SSH the same way. Without those
   secrets the job connects as before. Never reopen 22 publicly; Hostinger's
   browser console is the way in if Tailscale is down.
+- CD's guards (`cd.yml`):
+  - **Main only:** it refuses to run from anything but `main`.
+  - **Typed confirmation:** it asks for `confirm_sha`, the first 7 or more characters of `main`'s latest commit. A mismatch deploys nothing.
+  - **Pinned commit:** on the server, it builds only if `git pull` landed on exactly that commit.
+  - **Health check:** after `up -d`, it waits up to 150 s for `https://api.buyootna.cloud/health` to report that commit. Otherwise it prints the API logs and fails. There's no automatic rollback; see the rollback doc.
+  - **Deploy record:** it appends `<time> <sha> <who> ok|UNHEALTHY` to `deploys.log` in the server's checkout and writes a summary on the run.
+  - **One at a time:** only one production deploy runs at once.
 - CD pipeline (`cd.yml`) is `workflow_dispatch`-only — it does not run
   automatically on push to `main`. After a `dev` → `main` PR merges,
   someone with write access must manually trigger it from the Actions
