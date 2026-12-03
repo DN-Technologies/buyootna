@@ -26,7 +26,7 @@ Not on dev for now (the server is small): web-management, web-docs, web-testing.
 | `deploy/dev/docker-compose.yml` | `/opt/buyootna/docker-compose.yml` |
 | `deploy/dev/nginx/buyootna-dev.conf` | `/etc/nginx/sites-available/buyootna-dev.conf` (linked in `sites-enabled`) |
 | (never committed) | `/opt/buyootna/.env.api`, `/opt/buyootna/.env.postgres` (mode 600) |
-| | `/opt/buyootna/.deployed`: the SHA running now; `.deployed.previous` |
+| | `/opt/buyootna/.deployed`: the SHA running now; `.deployed.previous`; `.env` (`TAG=<sha>`, so plain `docker compose …` uses the running images) |
 
 `.env.api` holds the dev values from the table in `environments.md`: `APP_ENV=development`, `MESSAGING_ALLOWLIST`, the dev database URL (`postgres:5432`), the dev buckets, the Tap test key, and so on. Names only here; the values live on the server.
 
