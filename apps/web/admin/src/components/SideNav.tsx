@@ -15,7 +15,11 @@ import {
   PackagesIcon,
   ReportsNavIcon,
 } from '@/components/icons/AdminIcons'
-import { History as LogsNavIcon, TicketPercent as DiscountCodesIcon } from 'lucide-react'
+import {
+  History as LogsNavIcon,
+  TicketPercent as DiscountCodesIcon,
+  ToggleRight as FeatureFlagsIcon,
+} from 'lucide-react'
 
 interface NavItem {
   title: string
@@ -54,7 +58,11 @@ const navGroups: NavGroup[] = [
     items: [
       { title: 'الاشتراكات والفواتير', href: '/billing', icon: BillingIcon },
       { title: 'الباقات والأسعار', href: '/plans', icon: PackagesIcon },
-      { title: 'أكواد الخصم', href: '/discount-codes', icon: DiscountCodesIcon },
+      {
+        title: 'أكواد الخصم',
+        href: '/discount-codes',
+        icon: DiscountCodesIcon,
+      },
     ],
   },
   {
@@ -66,6 +74,11 @@ const navGroups: NavGroup[] = [
         icon: ReportsNavIcon,
       },
       { title: 'سجل العمليات', href: '/logs', icon: LogsNavIcon },
+      {
+        title: 'مفاتيح الميزات',
+        href: '/feature-flags',
+        icon: FeatureFlagsIcon,
+      },
     ],
   },
 ]

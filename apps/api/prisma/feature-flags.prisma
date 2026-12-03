@@ -1,0 +1,27 @@
+// Feature flags (docs/architecture/feature-flags.md): switch features on and
+// off per environment without a deploy or an app release. Each environment
+// has its own database, so a flag's state is per environment by itself.
+
+enum FeatureFlagState {
+  // Nobody (the default for a new flag)
+  OFF
+  // Only the accounts in testerUserIds
+  TESTERS
+  // Testers, plus a stable `percent` share of signed-in accounts
+  PERCENT
+  // Everyone, signed in or not
+  ON
+}
+
+model FeatureFlag {
+  // Stable code name, e.g. "reels" or "company-clients-v2"
+  key           String           @id
+  description   String           @default("")
+  state         FeatureFlagState @default(OFF)
+  // 0..100, used by PERCENT
+  percent       Int              @default(0)
+  // User IDs (not personas): a tester sees it on every persona
+  testerUserIds String[]         @default([])
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}

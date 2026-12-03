@@ -9,6 +9,47 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-feature-flags",
+      title: {
+        en: "Feature flags: OFF / testers / percent / ON per environment, resolved for the caller, admin-managed and audit-logged",
+        ar: "مفاتيح الميزات: متوقف / المختبرون / نسبة / للجميع لكل بيئة، تُحسب للمستخدم، وتُدار من لوحة الإدارة وتُسجل",
+      },
+      priority: "P1",
+      story: {
+        en: "Table FeatureFlag (key, description, state OFF|TESTERS|PERCENT|ON, percent 0-100, testerUserIds; migration 20261203120000_feature_flags, additive). GET /config/flags (sign-in optional) returns { [key]: boolean } for the caller: OFF nobody; TESTERS only listed user IDs; PERCENT the testers plus a stable percent of signed-in accounts (sha256 of key:userId mod 100, so raising it only adds people); ON everyone, signed out too. Unknown keys are absent (off). Admin: GET/POST /admin/feature-flags, PATCH /admin/feature-flags/:key (key: lowercase letters, digits, dashes, 2-50; new flags OFF; duplicate 409; unknown 404); each change writes an audit log FEATURE_FLAG_UPDATED with before/changes. Reads are cached 15 s per API instance; an admin change clears it. FeatureFlagsService.isEnabled(key, userId) for server-side checks. Each environment's database has its own flags.",
+        ar: "جدول FeatureFlag بحالات: متوقف، المختبرون، نسبة، للجميع. GET /config/flags (تسجيل الدخول اختياري) يعيد لكل مفتاح هل هو مفعل للمستخدم؛ والنسبة ثابتة للحساب نفسه، ورفعها يضيف أشخاصاً فقط. والمفتاح غير الموجود متوقف. لوحة الإدارة تنشئ المفاتيح وتعدلها، وكل تغيير يُسجل في سجل العمليات. لكل بيئة مفاتيحها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new flag is OFF; /config/flags lists it as false for everyone.",
+          "TESTERS: true only for the listed user IDs (on any of their personas); false signed out.",
+          "PERCENT 0 = only testers; 100 = every signed-in account; the same account keeps its answer between calls.",
+          "ON: true signed out too.",
+          "A non-admin gets 403 on /admin/feature-flags; a bad key 400; a duplicate 409.",
+          "Every create/change appears in سجل العمليات as «تعديل مفتاح ميزة».",
+        ],
+        ar: [
+          "المفتاح الجديد متوقف للجميع.",
+          "المختبرون فقط يرونه في حالة «المختبرون فقط».",
+          "النسبة 0 للمختبرين فقط و100 لكل المسجلين، والحساب نفسه يبقى على نتيجته.",
+          "«مفعّل للجميع» يشمل غير المسجلين.",
+          "غير المشرف يرد 403، والمفتاح غير الصالح 400، والمكرر 409.",
+          "كل تغيير يظهر في سجل العمليات.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: features/feature-flags/feature-flags.service.spec.ts.",
+          "Dev server: create a flag on admin.dev, set TESTERS with your user ID, GET https://api.dev.buyootna.com/config/flags signed in (true) and signed out (false).",
+        ],
+        ar: [
+          "آلياً: feature-flags.service.spec.ts.",
+          "خادم التطوير: إنشاء مفتاح من admin.dev وتجربة /config/flags مسجلاً وغير مسجل.",
+        ],
+      },
+      updatedIn: "feat/feature-flags",
+    },
+    {
       id: "api-environment-health-and-dev-messaging",
       title: {
         en: "One API image for production and the development server: APP_ENV, a public /health, dev-only SMS/email allowlist, Sentry by environment",
