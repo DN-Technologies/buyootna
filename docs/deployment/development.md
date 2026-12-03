@@ -32,14 +32,25 @@ Not on dev for now (the server is small): web-management, web-docs, web-testing.
 
 ## Images
 
-Nothing is built on this server. `.github/workflows/images.yml` builds on every push to `dev` and pushes these images to GHCR (private):
+Nothing is built on this server. `.github/workflows/images.yml` (called by the dev deploy on every push to `dev`) builds and pushes these images to GHCR (private):
 
 - `ghcr.io/dn-technologies/buyootna-api:<sha12>`, the same image production will use;
 - `ghcr.io/dn-technologies/buyootna-web-<app>:dev-<sha12>`, built with `NEXT_PUBLIC_API_URL=https://api.dev.buyootna.com`.
 
-The server pulls with a read-only GHCR token (`docker login ghcr.io`, a token with `read:packages`).
+The server stores no registry login. Each deploy logs in with the workflow run's own token and logs out after pulling. For a manual pull, log in with your own token (`read:packages`), then `docker logout ghcr.io`.
 
-## Deploying by hand (until the automatic deploy, phase 4)
+## Automatic deploy
+
+Every push to `dev` runs `.github/workflows/deploy-dev.yml`:
+1. It builds the images (`images.yml`).
+2. It joins Tailscale (`tag:ci`) and SSHes in as `deploy`. The key is the `development` environment's `DEV_SSH_KEY` secret and only works from Tailscale addresses.
+3. It logs in to GHCR with the run's own short-lived token, pulls, and logs out.
+4. It backs up, runs `prisma migrate deploy` and `up -d`.
+5. It waits for `https://api.dev.buyootna.com/health` to report the new commit.
+
+If that check fails, it brings back the previous images and fails the run. It also removes only Buyootna's old images, never anything global, because the server is shared. Re-run it by hand from Actions → Deploy Dev → Run workflow.
+
+## Deploying by hand
 
 ```sh
 cd /opt/buyootna
