@@ -11,7 +11,8 @@
  * Usage:
  *   pnpm --filter buyootna release:ota -- --channel production --message "Fix login validation"
  *
- * --channel defaults to "production". --message is required.
+ * --channel defaults to "production" (from main only); "beta" publishes to
+ * the Buyootna Beta app (from dev only). --message is required.
  */
 
 const { execFileSync, spawnSync } = require('node:child_process');
@@ -90,8 +91,32 @@ async function main() {
   console.log(`✓ EAS project ID: ${projectId}`);
   console.log(`✓ EAS account: ${account}`);
 
-  // 5. Verify channel.
-  console.log(`✓ Target channel: ${channel}`);
+  // 5. Verify channel, and that HEAD is what that channel ships from
+  // (docs/releases/release-workflow.md): production only from main, the
+  // Beta app only from dev. A feature branch can never reach either.
+  const CHANNEL_BRANCH = { production: 'main', beta: 'dev' };
+  const requiredBranch = CHANNEL_BRANCH[channel];
+  if (!requiredBranch) {
+    console.log(`✗ Unknown channel "${channel}". Use one of: ${Object.keys(CHANNEL_BRANCH).join(', ')}.`);
+    process.exit(1);
+  }
+  const headSha = git(['rev-parse', 'HEAD']);
+  const branchShas = git([
+    'for-each-ref',
+    '--format=%(objectname)',
+    `refs/heads/${requiredBranch}`,
+    `refs/remotes/*/${requiredBranch}`,
+  ])
+    .split('\n')
+    .filter(Boolean);
+  if (!branchShas.includes(headSha)) {
+    console.log(
+      `✗ The "${channel}" channel ships only from ${requiredBranch}, and HEAD (${headSha.slice(0, 8)}) isn't the tip of any local or fetched ${requiredBranch}.`,
+    );
+    console.log(`  Check out ${requiredBranch} (git fetch first) and publish from there.`);
+    process.exit(1);
+  }
+  console.log(`✓ Target channel: ${channel} (HEAD is ${requiredBranch}'s tip)`);
   console.log(`✓ Message: "${message}"`);
 
   // 6. Force the same runtime env eas.json's matching build profile uses,
@@ -135,8 +160,8 @@ async function main() {
   // file's real value. eas.json's build.<channel>.env remains the one
   // authoritative source for what should actually ship.
   const dotenvPath = path.join(__dirname, '..', '.env');
-  const dotenvKeys = fs
-    .readFileSync(dotenvPath, 'utf8')
+  // CI has no .env file: nothing local to neutralize then
+  const dotenvKeys = (fs.existsSync(dotenvPath) ? fs.readFileSync(dotenvPath, 'utf8') : '')
     .split('\n')
     .map((line) => line.match(/^([A-Za-z_][A-Za-z0-9_]*)=/))
     .filter(Boolean)
@@ -206,6 +231,10 @@ async function main() {
       cwd: path.join(__dirname, '..'),
       env: {
         ...cleanEnv,
+        // Which app's config the bundle is built against (app.config.ts):
+        // only the profile decides, never a stray APP_VARIANT in the shell,
+        // so a production publish can't come out as the Beta app's
+        APP_VARIANT: buildProfileEnv.APP_VARIANT ?? '',
         ...buildProfileEnv,
         EXPO_PUBLIC_OTA_RELEASE_NOTE: message,
         EXPO_PUBLIC_OTA_COMMIT: shortSha,

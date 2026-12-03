@@ -8,6 +8,7 @@ import { randomInt } from 'crypto';
 import Twilio from 'twilio';
 import { getOtpRateLimitConfig } from '../otp-rate-limiter/otp-rate-limiter.config';
 import { OtpFeedService, OtpPurpose } from '../otp-feed/otp-feed.service';
+import { mayMessage } from '../environment/app-env';
 
 const OTP_TTL_MS = () => getOtpRateLimitConfig().OTP_EXPIRY_MINUTES * 60 * 1000;
 
@@ -37,9 +38,13 @@ export const testNumberPrefixes = (): string[] =>
     .map((prefix) => prefix.replace(/[\s\-()]/g, ''))
     .filter((prefix) => /^\+\d+$/.test(prefix))
     .filter((prefix) => prefix.length >= MIN_TEST_PREFIX_LENGTH);
+// On the development server (APP_ENV=development) every number outside
+// MESSAGING_ALLOWLIST is handled like a test number: no SMS, the code only
+// on the testing portal. Production: unchanged (mayMessage is always true).
 const isTestNumber = (formattedPhone: string) =>
-  showSmsCodesOnPortal() &&
-  testNumberPrefixes().some((prefix) => formattedPhone.startsWith(prefix));
+  !mayMessage(formattedPhone) ||
+  (showSmsCodesOnPortal() &&
+    testNumberPrefixes().some((prefix) => formattedPhone.startsWith(prefix)));
 
 // Our own SMS, the way email codes go: the server makes the code, sends it
 // as a plain message and checks it, so the testing portal can show it with

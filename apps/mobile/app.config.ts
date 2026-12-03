@@ -57,8 +57,29 @@ function checkApiUrl(): void {
 
 checkApiUrl();
 
+// Two apps from one codebase (docs/architecture/environments.md):
+// Buyootna (production, the default) and, with APP_VARIANT=beta (eas.json's
+// "beta" profile), Buyootna Beta: its own bundle IDs so it installs next
+// to the real app, its own scheme and link domain, the dev server's API,
+// and the "beta" update channel. Production's values below are unchanged
+// (pinned by __tests__/appConfig.spec.ts).
+const IS_BETA = process.env.APP_VARIANT === 'beta';
+const LINK_HOST = IS_BETA ? 'dev.buyootna.com' : 'buyootna.cloud';
+// Google Sign-In's iOS URL scheme is the iOS OAuth client ID reversed. The
+// Beta app has its own client (EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID in the
+// beta profile); production keeps its fixed one.
+const PROD_GOOGLE_IOS_URL_SCHEME =
+  'com.googleusercontent.apps.104779825495-f3h8u785nsrrodidi3k61ndknbs76i9l';
+const betaGoogleIosUrlScheme = () => {
+  const id = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.replace(
+    /\.apps\.googleusercontent\.com$/,
+    '',
+  );
+  return id ? `com.googleusercontent.apps.${id}` : PROD_GOOGLE_IOS_URL_SCHEME;
+};
+
 const config: ExpoConfig = {
-  name: 'Buyootna',
+  name: IS_BETA ? 'Buyootna Beta' : 'Buyootna',
   slug: 'buyootna',
   // Back on 1.7.0 for OTAs (2026-11-28): Apple has disabled the developer
   // account's features, so 1.8.0 can't be built for iOS yet; every update
@@ -68,16 +89,16 @@ const config: ExpoConfig = {
   version: '1.7.0',
   orientation: 'portrait',
   icon: './src/assets/images/icon.png',
-  scheme: 'buyootnamobile',
+  scheme: IS_BETA ? 'buyootnabeta' : 'buyootnamobile',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
   ios: {
     supportsTablet: true,
-    bundleIdentifier: 'com.buyootna.app',
+    bundleIdentifier: IS_BETA ? 'com.buyootna.app.beta' : 'com.buyootna.app',
     usesAppleSignIn: true,
     // A shared reel link (https://buyootna.cloud/reels/<id>) opens the app;
     // the site serves /.well-known/apple-app-site-association (web landing)
-    associatedDomains: ['applinks:buyootna.cloud'],
+    associatedDomains: [`applinks:${LINK_HOST}`],
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       NSLocationWhenInUseUsageDescription:
@@ -95,14 +116,16 @@ const config: ExpoConfig = {
     },
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
-    package: 'com.constyoussef.buyootna.login',
+    package: IS_BETA
+      ? 'com.constyoussef.buyootna.login.beta'
+      : 'com.constyoussef.buyootna.login',
     // A shared reel link opens the app (verified by the site's
     // /.well-known/assetlinks.json); src/app/+native-intent.tsx routes it
     intentFilters: [
       {
         action: 'VIEW',
         autoVerify: true,
-        data: [{ scheme: 'https', host: 'buyootna.cloud', pathPrefix: '/reels/' }],
+        data: [{ scheme: 'https', host: LINK_HOST, pathPrefix: '/reels/' }],
         category: ['BROWSABLE', 'DEFAULT'],
       },
     ],
@@ -119,8 +142,9 @@ const config: ExpoConfig = {
     [
       '@react-native-google-signin/google-signin',
       {
-        iosUrlScheme:
-          'com.googleusercontent.apps.104779825495-f3h8u785nsrrodidi3k61ndknbs76i9l',
+        iosUrlScheme: IS_BETA
+          ? betaGoogleIosUrlScheme()
+          : PROD_GOOGLE_IOS_URL_SCHEME,
       },
     ],
     [

@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Resend } from 'resend';
 
+import { mayMessage } from '../environment/app-env';
+
 export interface SendMailOptions {
   to: string | string[];
   subject: string;
@@ -34,6 +36,23 @@ export class MailService {
   }
 
   async sendMail(options: SendMailOptions): Promise<{ success: boolean }> {
+    // The development server only emails MESSAGING_ALLOWLIST (app-env.ts);
+    // the rest is logged. Production: every recipient, as before.
+    const recipients = (
+      Array.isArray(options.to) ? options.to : [options.to]
+    ).filter((to) => {
+      if (mayMessage(to)) return true;
+      this.logger.warn(
+        `[DEV MAIL] Not on MESSAGING_ALLOWLIST, not sent: "${options.subject}" to ${to}`,
+      );
+      return false;
+    });
+    if (recipients.length === 0) return { success: true };
+    options = {
+      ...options,
+      to: Array.isArray(options.to) ? recipients : recipients[0],
+    };
+
     if (!this.resendClient) {
       this.logger.warn(
         `[MOCK MAIL] Resend is disabled or unconfigured. Would send "${options.subject}" to ${options.to}`,

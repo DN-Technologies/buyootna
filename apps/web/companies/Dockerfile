@@ -19,8 +19,16 @@ RUN pnpm install --frozen-lockfile
 COPY packages/ui ./packages/ui
 COPY apps/web/companies ./apps/web/companies
 
+# The API this build talks to, inlined by Next at build time. The
+# development server's images pass --build-arg
+# NEXT_PUBLIC_API_URL=https://api.dev.buyootna.com; production passes
+# nothing, and then it's unset for the build exactly as before (so an env
+# file on the server, or src/lib/api.ts's fallback, still decides).
+ARG NEXT_PUBLIC_API_URL=""
+
 # Build the standalone Next.js application
-RUN pnpm --filter @buyootna/web-companies build && mkdir -p apps/web/companies/public
+RUN if [ -z "$NEXT_PUBLIC_API_URL" ]; then unset NEXT_PUBLIC_API_URL; fi && \
+    pnpm --filter @buyootna/web-companies build && mkdir -p apps/web/companies/public
 
 # --- STAGE 2: Runner ---
 FROM node:20-alpine AS runner
