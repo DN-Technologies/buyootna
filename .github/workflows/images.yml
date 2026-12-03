@@ -11,9 +11,7 @@ name: Build Images
 #   ghcr.io/dn-technologies/buyootna-web-<app>:<environment>-<sha>
 
 on:
-  # Every merge into dev: the dev images (the dev deploy, phase 4, uses them)
-  push:
-    branches: [dev]
+  # Every merge into dev builds through deploy-dev.yml, which calls this
   workflow_call:
     inputs:
       environment:

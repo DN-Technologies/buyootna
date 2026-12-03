@@ -1,0 +1,111 @@
+name: Deploy Dev
+
+# Every merge into dev goes to the development server
+# (docs/deployment/development.md): build the images in Actions, then on the
+# server pull them, back up, migrate, restart and check /health reports the
+# new commit. If the check fails it goes back to the previous images and the
+# run fails. Never touches production.
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+# One deploy at a time; a newer merge waits for the running one
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    uses: ./.github/workflows/images.yml
+    with:
+      environment: dev
+
+  deploy:
+    name: Deploy to the development server
+    needs: images
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+      url: https://api.dev.buyootna.com/health
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Join the private network (Tailscale)
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Pull, migrate, restart, check
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          TAG: ${{ needs.images.outputs.tag }}
+          # This run's own token: read-only to packages, expires with the
+          # job; the server logs out right after pulling
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        with:
+          host: ${{ secrets.DEV_SSH_HOST }}
+          username: ${{ secrets.DEV_SSH_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          envs: TAG,GHCR_TOKEN,GHCR_USER
+          command_timeout: 30m
+          script: |
+            set -eu
+            cd /opt/buyootna
+            [ -n "$TAG" ] || { echo "No image tag"; exit 1; }
+            PREVIOUS=$(cat .deployed 2>/dev/null || true)
+            echo "Deploying $TAG (previous: ${PREVIOUS:-none})"
+
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            export TAG
+            pull_ok=0
+            docker compose pull --quiet && pull_ok=1
+            docker logout ghcr.io >/dev/null
+            [ "$pull_ok" = 1 ] || { echo "Pull failed"; exit 1; }
+
+            docker compose up -d postgres postgres-backup
+            # Back up before migrating (skipped on the very first deploy)
+            if [ -n "$PREVIOUS" ]; then
+              docker compose exec -T postgres-backup /backup.sh
+            fi
+            docker compose run --rm api npx prisma migrate deploy --schema=prisma
+            docker compose up -d --remove-orphans
+
+            healthy=0
+            for i in $(seq 1 30); do
+              if curl -fsS https://api.dev.buyootna.com/health | grep -q "\"commit\":\"$TAG\""; then
+                healthy=1; break
+              fi
+              sleep 5
+            done
+
+            if [ "$healthy" != 1 ]; then
+              echo "::error::/health didn't report $TAG"
+              docker compose logs --tail=80 api || true
+              if [ -n "$PREVIOUS" ]; then
+                echo "Rolling back to $PREVIOUS"
+                TAG="$PREVIOUS" docker compose up -d --remove-orphans
+              fi
+              exit 1
+            fi
+
+            [ -n "$PREVIOUS" ] && echo "$PREVIOUS" > .deployed.previous
+            echo "$TAG" > .deployed
+            echo "$(date -u +%FT%TZ) $TAG" >> deploys.log
+            # Only Buyootna's own old images: the server is shared, so never
+            # a global prune. Keeps the running and the previous tags.
+            docker images --format '{{.Repository}}:{{.Tag}}' \
+              | grep '^ghcr.io/dn-technologies/buyootna-' \
+              | grep -v -e ":$TAG\$" -e ":dev-$TAG\$" \
+              | { if [ -n "$PREVIOUS" ]; then grep -v -e ":$PREVIOUS\$" -e ":dev-$PREVIOUS\$"; else cat; fi; } \
+              | xargs -r docker rmi >/dev/null 2>&1 || true
+            echo "Deployed $TAG"
