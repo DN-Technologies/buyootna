@@ -31,6 +31,7 @@ Read extra docs only when relevant — don't load all of them for every task:
 - **Behavior changes / validation / new tests** → [`testing-policy.md`](./testing-policy.md)
 - **Auth / permissions / PII / admin / third-party integrations / DB access** → [`security-policy.md`](./security-policy.md)
 - **Release / OTA / native build / version bump / production-impacting change** → [`release-policy.md`](./release-policy.md)
+- **Environments (dev server, Beta app), feature flags, step-by-step release / hotfix / rollback** → [`docs/architecture/environments.md`](../architecture/environments.md), [`docs/architecture/feature-flags.md`](../architecture/feature-flags.md), [`docs/releases/`](../releases/)
 - **Code review tasks** → [`code-review.md`](./code-review.md)
 - **Unclear domain terms** → [`glossary.md`](./glossary.md)
 

@@ -81,12 +81,10 @@ const betaGoogleIosUrlScheme = () => {
 const config: ExpoConfig = {
   name: IS_BETA ? 'Buyootna Beta' : 'Buyootna',
   slug: 'buyootna',
-  // Back on 1.7.0 for OTAs (2026-11-28): Apple has disabled the developer
-  // account's features, so 1.8.0 can't be built for iOS yet; every update
-  // goes to the 1.7.0 binary until then. 1.8.0's code stays in (guarded:
-  // compression needs bitrateControl; reel links need the new binary) — bump
-  // to 1.8.0 again right before its EAS builds.
-  version: '1.7.0',
+  // 1.8.0 (2026-12-04, Apple restored the developer account): story video
+  // compression (bitrateControl) and reel links open the app. OTAs from main
+  // now reach 1.8.0 binaries only; 1.7.0 installs keep their last OTA.
+  version: '1.8.0',
   orientation: 'portrait',
   icon: './src/assets/images/icon.png',
   scheme: IS_BETA ? 'buyootnabeta' : 'buyootnamobile',

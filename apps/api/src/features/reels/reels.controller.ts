@@ -49,7 +49,8 @@ import { ReelsEnabledGuard } from './reels-enabled.guard';
 import { ReelsEngagementService } from './reels-engagement.service';
 import { ReelsFeedService, type ReelViewer } from './reels-feed.service';
 import { ReelsMediaService } from './reels-media.service';
-import { reelsEnabledFor } from './reels.switch';
+import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
+import { reelsOpenFor } from './reels.switch';
 import { ReelsService } from './reels.service';
 
 const viewerOf = (reqUser?: RequestUser): ReelViewer | null =>
@@ -62,12 +63,16 @@ const viewerOf = (reqUser?: RequestUser): ReelViewer | null =>
 @ApiTags('Reels')
 @Controller('reels')
 export class ReelsAvailabilityController {
+  constructor(private readonly flags: FeatureFlagsService) {}
+
   @Get('availability')
   @UseGuards(OptionalJwtGuard)
   @ApiOperation({ summary: 'Whether reels are on for this caller' })
   @ApiResponse({ status: 200, type: ReelAvailabilityDto })
-  availability(@CurrentUser() reqUser?: RequestUser): ReelAvailabilityDto {
-    return { enabled: reelsEnabledFor(reqUser?.userId) };
+  async availability(
+    @CurrentUser() reqUser?: RequestUser,
+  ): Promise<ReelAvailabilityDto> {
+    return { enabled: await reelsOpenFor(this.flags, reqUser?.userId) };
   }
 }
 
