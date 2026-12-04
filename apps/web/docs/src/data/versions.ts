@@ -14,14 +14,14 @@ export const appVersions: AppVersion[] = [
   {
     name: { en: "Mobile App", ar: "تطبيق الجوال" },
     packageName: "buyootna",
-    version: "1.5.0",
+    version: "1.8.0",
     platform: {
       en: "iOS & Android (Expo SDK ~54.0.33)",
       ar: "iOS و Android (Expo SDK ~54.0.33)",
     },
     notes: {
-      en: "The app version lives in apps/mobile/app.config.ts (package.json's is stale). iOS bundle com.buyootna.app from the next store build (previously com.constyoussef.buyootna, build 10 on TestFlight; the API's APPLE_CLIENT_ID takes a comma-separated list so Apple sign-in works on both while users move over). From that build the app lives in a new EAS project, @constyoussef_dev/buyootna (8c909bc9-87c4-4996-bf82-12f7759cc30a), on Apple team WQK745C8P6; builds made from the old project (@youssefdev-usf, 71d0c9e9-…) only receive OTA updates published there; Android package com.constyoussef.buyootna.login (versionCode 4 built on EAS). 1.5.0 is a native release (video tours, voice notes, the chat notification tone, camera / microphone permissions); its OTA updates target runtime 1.5.0, while builds still on 1.4.0 keep receiving runtime-1.4.0 updates — the latest production OTA was published from main (81cec03) on 2026-09-29. Build numbers auto-increment on EAS; check the EAS dashboard for the build tied to a report.",
-      ar: "رقم إصدار التطبيق موجود في apps/mobile/app.config.ts (رقم package.json قديم). معرّف iOS هو com.buyootna.app بدءاً من البناء القادم في المتجر (وكان com.constyoussef.buyootna، البناء 10 على TestFlight؛ ويقبل APPLE_CLIENT_ID في الـAPI قائمة مفصولة بفواصل ليعمل الدخول عبر Apple على المعرّفين خلال الانتقال). ومن ذلك البناء ينتقل التطبيق إلى مشروع EAS جديد هو @constyoussef_dev/buyootna ‏(8c909bc9-87c4-4996-bf82-12f7759cc30a) على فريق Apple ‏WQK745C8P6؛ والنسخ المبنية من المشروع القديم (@youssefdev-usf، ‏71d0c9e9-…) لا تستقبل إلا تحديثات OTA المنشورة هناك؛ وحزمة Android هي com.constyoussef.buyootna.login (versionCode 4 مبني على EAS). الإصدار 1.5.0 إصدار أصلي (فيديو، رسائل صوتية، نغمة إشعارات المحادثة، أذونات الكاميرا والميكروفون)، وتحديثات OTA له تستهدف 1.5.0، بينما تبقى النسخ التي على 1.4.0 تستقبل تحديثات 1.4.0 — آخر تحديث OTA للإنتاج نُشر من main (81cec03) بتاريخ 2026-09-29. أرقام البناء تزداد تلقائياً على EAS؛ راجع لوحة EAS لمعرفة البناء المرتبط بالبلاغ.",
+      en: "The app version lives in apps/mobile/app.config.ts (package.json's is stale) and is the OTA runtime. 1.8.0 (2026-12-04, after Apple restored the developer account) is a native release: story video compression (bitrateControl) and reel links opening the app. Production OTAs from main now target runtime 1.8.0; 1.7.0 installs keep their last OTA until updated from the store. Buyootna (iOS com.buyootna.app, Android com.constyoussef.buyootna.login, channel production) and Buyootna Beta (APP_VARIANT=beta: com.buyootna.app.beta / com.constyoussef.buyootna.login.beta, channel beta, dev server) share the EAS project @constyoussef/buyootna (8c909bc9-87c4-4996-bf82-12f7759cc30a), Apple team WQK745C8P6. Build numbers auto-increment on EAS.",
+      ar: "رقم إصدار التطبيق في apps/mobile/app.config.ts وهو نسخة التشغيل لتحديثات OTA. الإصدار 1.8.0 (2026-12-04 بعد استعادة حساب Apple) إصدار أصلي: ضغط فيديو القصص وفتح روابط الريلز في التطبيق. تحديثات OTA للإنتاج من main تستهدف 1.8.0، والنسخ على 1.7.0 تبقى على آخر تحديث حتى التحديث من المتجر. تطبيقا Buyootna وBuyootna Beta (خادم التطوير، قناة beta) في مشروع EAS واحد.",
     },
   },
   {
