@@ -6,6 +6,7 @@ import { StoriesModule } from '../stories/stories.module';
 
 import { ReelsCleanupService } from './reels-cleanup.service';
 import { ReelsCommentsService } from './reels-comments.service';
+import { FeatureFlagsModule } from '../feature-flags/feature-flags.module';
 import { ReelsEnabledGuard } from './reels-enabled.guard';
 import { ReelsEngagementService } from './reels-engagement.service';
 import { ReelsFeedService } from './reels-feed.service';
@@ -19,7 +20,13 @@ import { ReelsService } from './reels.service';
 
 // PrismaModule and StorageModule are global
 @Module({
-  imports: [StoriesModule, ReportsModule, NotificationsModule],
+  imports: [
+    StoriesModule,
+    ReportsModule,
+    NotificationsModule,
+    // The `reels` flag (reels.switch.ts)
+    FeatureFlagsModule,
+  ],
   controllers: [ReelsAvailabilityController, ReelsController],
   providers: [
     ReelsService,

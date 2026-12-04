@@ -52,6 +52,13 @@ if (!(await this.flags.isEnabled('company-invoices-v2', user.userId))) {
 
 **Retire a flag** once the feature is ON for everyone in production and stable. Remove the checks from the code, then leave the row in place (it does nothing) or switch it OFF.
 
-## Not yet moved
+## Reels: moving from env switches to the `reels` flag
 
-Reels still uses its own env switches (`REELS_ENABLED`, `REELS_TESTER_USER_IDS`). They move to a `reels` flag in a later PR.
+Reels is open to a caller when **the `reels` flag OR the old env switch** (`REELS_ENABLED`, `REELS_TESTER_USER_IDS` in the server's `apps/api/.env`) says so. Code: `apps/api/src/features/reels/reels.switch.ts`. Moving to the flag never closes reels for anyone. Migration `20261204100000_reels_flag` adds the flag, OFF.
+
+To finish the move on a server:
+1. In that server's admin («مفاتيح الميزات» → `reels`), set the flag to match the env:
+   - `REELS_ENABLED=true` → **ON**;
+   - only testers → **TESTERS** with the same user IDs.
+2. Remove `REELS_ENABLED` / `REELS_TESTER_USER_IDS` from that server's `.env` and restart the API (`docker compose up -d api`).
+3. From then on, reels is switched only in admin. Once every server is done, a later PR drops the env path.
