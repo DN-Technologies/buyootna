@@ -11,12 +11,12 @@ export const reels: DocSection = {
     {
       id: "reels-switch",
       title: {
-        en: "Reels stay hidden until the server switch is on",
-        ar: "تبقى الريلز مخفية حتى يُفعَّل المفتاح في الخادم",
+        en: "Reels stay hidden until the `reels` feature flag (or the old server switch) opens them",
+        ar: "تبقى الريلز مخفية حتى يفتحها مفتاح الميزة reels (أو مفتاح الخادم القديم)",
       },
       priority: "P0",
       story: {
-        en: "Verify that nobody can reach reels until the server turns them on, and that listed testers can reach them before everyone else.",
+        en: "Verify that nobody can reach reels until they're turned on, and that testers can reach them before everyone else. Reels opens when the `reels` feature flag (admin → «مفاتيح الميزات») is on for the caller OR the old env switch (REELS_ENABLED / REELS_TESTER_USER_IDS) says so; either one is enough, so moving to the flag closes nothing. Migration 20261204100000_reels_flag adds the flag OFF.",
         ar: "تحقق من أن لا أحد يستطيع الوصول إلى الريلز حتى يفعّلها الخادم، وأن المختبرين المدرجين يصلون إليها قبل الجميع.",
       },
       acceptanceCriteria: {
@@ -25,12 +25,16 @@ export const reels: DocSection = {
           "An account listed in REELS_TESTER_USER_IDS gets enabled: true and can use the routes; anyone else still gets 404.",
           "With REELS_ENABLED=true, availability answers enabled: true for everyone, guests included.",
           "Changing the switch needs an API restart but no app update.",
+          "With the env switch off, the `reels` flag set to TESTERS opens reels only for its listed user IDs, within 15 s and with no restart; ON opens it for everyone, guests included.",
+          "With REELS_ENABLED=true, turning the flag OFF does not close reels (the env still opens it).",
         ],
         ar: [
           "عند عدم ضبط REELS_ENABLED وعدم وجود قائمة مختبرين، يجيب GET /reels/availability بـ enabled: false ويجيب كل مسار آخر في /reels بـ 404، سواء كان المستخدم مسجلاً أم لا.",
           "الحساب المدرج في REELS_TESTER_USER_IDS يحصل على enabled: true ويستطيع استخدام المسارات؛ وأي حساب آخر يبقى يحصل على 404.",
           "عند REELS_ENABLED=true يجيب availability بـ enabled: true للجميع، بمن فيهم الزوار.",
           "تغيير المفتاح يحتاج إلى إعادة تشغيل الخادم دون تحديث التطبيق.",
+          "مع إيقاف مفتاح الخادم، يفتح مفتاح الميزة reels في حالة «المختبرون فقط» الريلز للمدرجين فقط خلال 15 ثانية دون إعادة تشغيل؛ و«مفعّل للجميع» يفتحها للجميع.",
+          "مع REELS_ENABLED=true لا يغلق إيقاف مفتاح الميزة الريلز.",
         ],
       },
       testScenarios: {
@@ -38,14 +42,18 @@ export const reels: DocSection = {
           "Leave the switch off and call POST /reels/uploads with a valid company token: confirm 404, not 401 or 403.",
           "Add a test account to REELS_TESTER_USER_IDS, restart the API, and repeat: confirm it works for that account and is still 404 for another.",
           "Set REELS_ENABLED=true, restart, and call availability with no token: confirm enabled: true.",
+          "Automated: features/reels/tests/reels-switch.spec.ts (flag OR env).",
+          "Dev server: on admin.dev set `reels` to TESTERS with your user ID, then GET /reels/availability signed in (true) and as another account (false).",
         ],
         ar: [
           "اترك المفتاح معطلاً واستدعِ POST /reels/uploads برمز شركة صالح: تأكد من 404 وليس 401 أو 403.",
           "أضف حساب اختبار إلى REELS_TESTER_USER_IDS وأعد تشغيل الخادم وكرر: تأكد أنه يعمل لهذا الحساب ويبقى 404 لحساب آخر.",
           "اضبط REELS_ENABLED=true وأعد التشغيل واستدعِ availability دون رمز: تأكد من enabled: true.",
+          "آلياً: reels-switch.spec.ts (مفتاح الميزة أو مفتاح الخادم).",
+          "خادم التطوير: من admin.dev اجعل reels «المختبرون فقط» بمعرفك، ثم /reels/availability بحسابك (true) وبحساب آخر (false).",
         ],
       },
-      updatedIn: "feat/reels-api-core",
+      updatedIn: "feat/reels-flag",
     },
     {
       id: "reels-api-publish",
