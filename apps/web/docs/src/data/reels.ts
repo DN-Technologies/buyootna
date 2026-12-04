@@ -49,6 +49,8 @@ export const reels: DocSection = {
           "اترك المفتاح معطلاً واستدعِ POST /reels/uploads برمز شركة صالح: تأكد من 404 وليس 401 أو 403.",
           "أضف حساب اختبار إلى REELS_TESTER_USER_IDS وأعد تشغيل الخادم وكرر: تأكد أنه يعمل لهذا الحساب ويبقى 404 لحساب آخر.",
           "اضبط REELS_ENABLED=true وأعد التشغيل واستدعِ availability دون رمز: تأكد من enabled: true.",
+          "آلياً: reels-switch.spec.ts (مفتاح الميزة أو مفتاح الخادم).",
+          "خادم التطوير: من admin.dev اجعل reels «المختبرون فقط» بمعرفك، ثم /reels/availability بحسابك (true) وبحساب آخر (false).",
         ],
       },
       updatedIn: "feat/reels-flag",
