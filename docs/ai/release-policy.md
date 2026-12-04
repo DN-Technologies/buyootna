@@ -66,7 +66,7 @@ A shared `https://buyootna.cloud/reels/:id` opens the app on 1.8.0 and later:
 
 ## Release flow (dev → main)
 
-The branch rule is `context.md` rule 3; this is how a change reaches users.
+The branch rule is `context.md` rule 3; this is how a change reaches users. Step-by-step guides with commands: [`docs/releases/release-workflow.md`](../releases/release-workflow.md), [`hotfix-workflow.md`](../releases/hotfix-workflow.md) and [`rollback.md`](../releases/rollback.md).
 
 1. **Into `dev`:** a branch off `dev`, a PR into `dev`, merged once CI passes.
 2. **Release PR:** a PR from `dev` into `main`, titled `Release: …` and
@@ -78,9 +78,9 @@ The branch rule is `context.md` rule 3; this is how a change reaches users.
    `main` and a PR into `main`, shipped as in step 3; then a PR from `main`
    into `dev` brings it back the same day.
 
-Until a dev environment (server and dev app) exists, step 2 follows step 1
-right away whenever a change is to ship. Once it exists, merging into `dev`
-deploys there and QA tests there before the release PR.
+Merging into `dev` deploys to the development server automatically
+(`deploy-dev.yml`), and QA tests there, with the Buyootna Beta app, before
+the release PR.
 
 ## Backend/web deploys
 
@@ -95,7 +95,7 @@ deploys there and QA tests there before the release PR.
   - **Main only:** it refuses to run from anything but `main`.
   - **Typed confirmation:** it asks for `confirm_sha`, the first 7 or more characters of `main`'s latest commit. A mismatch deploys nothing.
   - **Pinned commit:** on the server, it builds only if `git pull` landed on exactly that commit.
-  - **Health check:** after `up -d`, it waits up to 150 s for `https://api.buyootna.cloud/health` to report that commit. Otherwise it prints the API logs and fails. There's no automatic rollback; see the rollback doc.
+  - **Health check:** after `up -d`, it waits up to 150 s for `https://api.buyootna.cloud/health` to report that commit. Otherwise it prints the API logs and fails. There's no automatic rollback; see [`docs/releases/rollback.md`](../releases/rollback.md).
   - **Deploy record:** it appends `<time> <sha> <who> ok|UNHEALTHY` to `deploys.log` in the server's checkout and writes a summary on the run.
   - **One at a time:** only one production deploy runs at once.
 - CD pipeline (`cd.yml`) is `workflow_dispatch`-only — it does not run
