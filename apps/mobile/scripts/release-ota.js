@@ -202,8 +202,19 @@ async function main() {
   console.log('━'.repeat(38));
   console.log('');
   console.log(`About to run: eas update --channel ${channel} --message "${message}"`);
-  const answer = await ask('Type PUBLISH to confirm, anything else to abort: ');
-  if (answer !== 'PUBLISH') {
+  // Production reaches every real user's phone: confirm by typing the
+  // commit, like CD's confirm_sha (docs/ai/context.md rule 7). Beta keeps
+  // the plain PUBLISH.
+  const expected = channel === 'production' ? headSha.slice(0, 7) : 'PUBLISH';
+  if (channel === 'production') {
+    console.log('⚠️  PRODUCTION: this goes to every Buyootna user on this runtime.');
+  }
+  const answer = await ask(
+    channel === 'production'
+      ? `Type the commit ${expected} to publish to PRODUCTION, anything else to abort: `
+      : 'Type PUBLISH to confirm, anything else to abort: ',
+  );
+  if (answer !== expected) {
     console.log('Aborted. Nothing was published.');
     process.exit(1);
   }

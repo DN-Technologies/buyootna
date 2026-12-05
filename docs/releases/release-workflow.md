@@ -1,5 +1,7 @@
 # Release workflow: feature → dev → production
 
+> **Rule (`docs/ai/context.md` rule 7):** nothing reaches production without the owner asking for it explicitly, for that change. That covers merging into `main`, CD, a `production` OTA, a production build or store submission, and production data. "Go ahead" covers `dev` and Beta only.
+
 How a change reaches users. The branch rules are `docs/ai/context.md` rule 3; the protections that must not regress are in `docs/ai/release-policy.md`; the two environments are described in `docs/architecture/environments.md`.
 
 ```
@@ -71,7 +73,7 @@ CI and the **Release Source** check must pass. Merge it.
 git worktree add ../buyootna-ota org/main && cd ../buyootna-ota && pnpm install
 pnpm --filter buyootna release:ota -- --channel production --message "<what changed>"
 ```
-`release-ota.js` refuses unless HEAD is `main`'s tip. It uses only `eas.json`'s production env, and it reaches only the binaries on the same runtime (app version 1.7.0 today). What can and can't go by OTA is covered in `docs/OTA_RELEASE_WORKFLOW.md`.
+`release-ota.js` refuses unless HEAD is `main`'s tip, and asks you to type that commit's first 7 characters to confirm. It uses only `eas.json`'s production env, and it reaches only the binaries on the same runtime (app version 1.7.0 today). What can and can't go by OTA is covered in `docs/OTA_RELEASE_WORKFLOW.md`.
 
 **Check:**
 - `/health`;
