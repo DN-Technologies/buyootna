@@ -45,7 +45,7 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "app.config.ts builds Buyootna (default) or, with APP_VARIANT=beta (eas.json profiles beta / beta-apk), «Buyootna Beta»: iOS com.buyootna.app.beta, Android com.constyoussef.buyootna.login.beta, scheme buyootnabeta, reel links on dev.buyootna.com, Google Sign-In's iOS URL scheme from the beta profile's iOS client, API https://api.dev.buyootna.com, update channel beta, Sentry environment beta. It installs next to the real app. Production's resolved config is pinned by a snapshot test. release-ota.js now publishes production only when HEAD is main's tip and beta only when HEAD is dev's tip, refuses unknown channels, pins APP_VARIANT to the profile's, and works without a local .env (CI).",
+        en: "app.config.ts builds Buyootna (default) or, with APP_VARIANT=beta (eas.json profiles beta / beta-apk), «Buyootna Beta»: iOS com.buyootna.app.beta, Android com.constyoussef.buyootna.login.beta, scheme buyootnabeta, reel links on dev.buyootna.com, Google Sign-In's iOS URL scheme from the beta profile's iOS client, API https://api.dev.buyootna.com, update channel beta, Sentry environment beta. It installs next to the real app, with its own icon (the logo over an orange «BETA» band, built by scripts/gen-beta-icons.js) and an orange line plus a «BETA» tag on every screen (BetaBadge, only when EXPO_PUBLIC_APP_ENV=beta). Production's resolved config is pinned by a snapshot test. release-ota.js now publishes production only when HEAD is main's tip and beta only when HEAD is dev's tip, refuses unknown channels, pins APP_VARIANT to the profile's, and works without a local .env (CI).",
         ar: "app.config.ts يبني تطبيق بيوتنا افتراضياً، أو «Buyootna Beta» مع APP_VARIANT=beta: معرفات حزمة خاصة، ومخطط buyootnabeta، وروابط على dev.buyootna.com، وخادم api.dev.buyootna.com، وقناة التحديث beta، وبيئة Sentry باسم beta، ويُثبَّت بجانب التطبيق الأصلي. إعدادات الإنتاج مثبتة باختبار لقطة. وسكربت release-ota.js ينشر للإنتاج من main فقط وللنسخة التجريبية من dev فقط.",
       },
       acceptanceCriteria: {
@@ -54,12 +54,14 @@ export const mobileShared: DocSection = {
           "With APP_VARIANT=beta the app is «Buyootna Beta» with the .beta IDs and dev.buyootna.com links.",
           "release-ota.js --channel production from any commit other than main's tip refuses; --channel beta from anything but dev's tip refuses; an unknown channel refuses.",
           "Beta builds report to Sentry as environment beta; production builds as production.",
+          "The Beta app's icon carries the orange BETA band; every Beta screen shows the orange line and «BETA» tag; the production app shows neither.",
         ],
         ar: [
           "دون APP_VARIANT تطابق الإعدادات اللقطة.",
           "مع APP_VARIANT=beta يصبح التطبيق «Buyootna Beta» بمعرفات .beta.",
           "release-ota.js يرفض النشر للإنتاج من غير main وللتجريبي من غير dev، ويرفض القناة غير المعروفة.",
           "أخطاء النسخة التجريبية في Sentry ببيئة beta.",
+          "أيقونة النسخة التجريبية عليها شريط BETA البرتقالي، وكل شاشاتها تعرض الخط البرتقالي وعلامة BETA؛ والتطبيق الأصلي لا يعرض أياً منهما.",
         ],
       },
       testScenarios: {
@@ -74,7 +76,7 @@ export const mobileShared: DocSection = {
           "بعد المرحلة 5: تثبيت النسخة التجريبية بجانب بيوتنا.",
         ],
       },
-      updatedIn: "chore/env-groundwork",
+      updatedIn: "feat/beta-look",
     },
     {
       id: "mobile-rtl-text-alignment",

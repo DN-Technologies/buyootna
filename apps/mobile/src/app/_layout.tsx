@@ -29,6 +29,8 @@ import { Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import BetaBadge from '@/shared/components/environment/BetaBadge';
+
 import { favoritesService } from '@/shared/api/favorites.service';
 import { queryClient } from '@/shared/api/queryClient';
 import GlobalSignInPrompt from '@/shared/components/auth/GlobalSignInPrompt';
@@ -249,6 +251,8 @@ function RootLayout() {
                   />
                 </Stack>
                 <AppAlertModal />
+                {/* Buyootna Beta only: an orange line and «BETA» tag on every screen */}
+                <BetaBadge />
                 {/* «تسجيل الدخول» for a guest's tap from anywhere (favorites) */}
                 <GlobalSignInPrompt />
                 {/* The app is light everywhere, whatever the phone's theme:

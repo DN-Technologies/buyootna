@@ -86,7 +86,12 @@ const config: ExpoConfig = {
   // now reach 1.8.0 binaries only; 1.7.0 installs keep their last OTA.
   version: '1.8.0',
   orientation: 'portrait',
-  icon: './src/assets/images/icon.png',
+  // Beta: the same logo over an orange «BETA» band, so testers never mix
+  // it up with the real app (built from the production icons by
+  // scripts/gen-beta-icons.js)
+  icon: IS_BETA
+    ? './src/assets/images/icon-beta.png'
+    : './src/assets/images/icon.png',
   scheme: IS_BETA ? 'buyootnabeta' : 'buyootnamobile',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
@@ -108,8 +113,12 @@ const config: ExpoConfig = {
   android: {
     adaptiveIcon: {
       backgroundColor: '#E6F4FE',
-      foregroundImage: './src/assets/images/android-icon-foreground.png',
-      backgroundImage: './src/assets/images/android-icon-background.png',
+      foregroundImage: IS_BETA
+        ? './src/assets/images/android-icon-foreground-beta.png'
+        : './src/assets/images/android-icon-foreground.png',
+      backgroundImage: IS_BETA
+        ? './src/assets/images/android-icon-background-beta.png'
+        : './src/assets/images/android-icon-background.png',
       monochromeImage: './src/assets/images/android-icon-monochrome.png',
     },
     edgeToEdgeEnabled: true,
