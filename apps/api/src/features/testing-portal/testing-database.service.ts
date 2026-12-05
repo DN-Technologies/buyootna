@@ -12,7 +12,10 @@ import { rm, stat } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { pipeline } from 'stream/promises';
+import { IdentityType, Role } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 import { runDevSeed } from '../../core/demo-data/dev-seed';
+import { appEnv } from '../../core/environment/app-env';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { StorageService } from '../../core/storage/storage.service';
 import { DocsLoginLimiterService } from '../docs-portal/docs-login-limiter.service';
@@ -23,11 +26,39 @@ import { TestingPortalService } from './testing-portal.service';
 /** Typed in the wipe dialog, GitHub-style. */
 export const WIPE_CONFIRM = 'buyootna-production';
 
-// Kept by a wipe: the migration history and the portal's own tables
-// (its passwords, its audit log and the bug reports), so the portal still
-// works and shows who wiped
-const isKept = (table: string) =>
-  table === '_prisma_migrations' || table.startsWith('Testing');
+// Kept by a wipe: the platform's settings, which no person created and the
+// app can't work without (the plans and their prices, packages, discount
+// codes, governorates and areas, the FAQ, feature flags), the docs portal,
+// the migration history, and the testing portal's own tables (its
+// passwords, its audit log and the bug reports), so it still works and
+// shows who wiped. These only reference each other, so emptying the rest
+// never touches them. Everything people made goes: accounts, ads,
+// requests, chats, invoices, payments, stories, reels, reviews, sessions.
+export const KEPT_TABLES = [
+  '_prisma_migrations',
+  'Plan',
+  'PlanPackage',
+  'CompanyPlan',
+  'FeaturePackage',
+  'DiscountCode',
+  'Governorate',
+  'Area',
+  'FAQ',
+  'FeatureFlag',
+  'DocsRelease',
+  'DocsStoryResult',
+  'DocsComment',
+  'DocsRoleCredential',
+] as const;
+export const isKept = (table: string) =>
+  (KEPT_TABLES as readonly string[]).includes(table) ||
+  table.startsWith('Testing');
+
+/** The admin a wipe can leave behind, so the admin panel isn't locked out. */
+export interface WipeAdmin {
+  email: string;
+  password: string;
+}
 
 const MAX_LINES = 200;
 
@@ -99,7 +130,9 @@ export class TestingDatabaseService {
     ]);
     return {
       confirmPhrase: WIPE_CONFIRM,
-      environment: process.env.NODE_ENV ?? 'development',
+      // The development server runs NODE_ENV=production too: APP_ENV tells
+      environment: appEnv(),
+      kept: [...KEPT_TABLES],
       users,
       tables: tables.length,
       approxRows: Number(rows[0]?.total ?? 0),
@@ -162,11 +195,17 @@ export class TestingDatabaseService {
     }
   }
 
-  async wipe(confirm: string, dangerPassword: string, actor: Actor) {
+  async wipe(
+    confirm: string,
+    dangerPassword: string,
+    actor: Actor,
+    admin?: WipeAdmin,
+  ) {
     if (confirm !== WIPE_CONFIRM) {
       throw new BadRequestException(`اكتب ${WIPE_CONFIRM} للتأكيد`);
     }
     await this.assertDangerPassword(dangerPassword, actor);
+    if (admin) admin = { ...admin, email: admin.email.trim().toLowerCase() };
     const job = this.start('wipe', actor.tester.name);
     await this.audit.record({
       actorName: actor.tester.name,
@@ -184,17 +223,52 @@ export class TestingDatabaseService {
       );
       this.line(
         job,
-        '✓ All data deleted (migrations, portal passwords, audit log and bug reports kept)',
+        '✓ All data deleted (settings, migrations, the portal and its log kept)',
       );
+      if (admin) {
+        await this.createAdmin(admin);
+        // The password is never written to the job, which testers can read
+        this.line(job, `✓ Admin account created: ${admin.email}`);
+      }
       await this.audit.record({
         actorName: actor.tester.name,
         action: 'DATABASE_WIPED',
         target: backup.key,
-        metadata: { backupBytes: backup.bytes, tables: tables.length },
+        metadata: {
+          backupBytes: backup.bytes,
+          tables: tables.length,
+          adminCreated: admin?.email ?? null,
+        },
         ip: actor.ip,
       });
     });
     return job;
+  }
+
+  /** A fresh admin (individual persona) in the emptied database. */
+  private async createAdmin({ email, password }: WipeAdmin) {
+    const userId = randomUUID();
+    await this.prisma.user.create({
+      data: {
+        id: userId,
+        email,
+        password: await bcrypt.hash(password, 10),
+        role: Role.INDIVIDUAL,
+        isAdmin: true,
+      },
+    });
+    await this.prisma.individualProfile.create({
+      data: { id: randomUUID(), userId },
+    });
+    await this.prisma.identity.create({
+      data: {
+        id: randomUUID(),
+        userId,
+        type: IdentityType.INDIVIDUAL,
+        isActive: true,
+        individualData: { create: { name: 'Admin' } },
+      },
+    });
   }
 
   /** pg_dump (custom format) to a temp file, then to S3; throws unless S3 has all of it. */

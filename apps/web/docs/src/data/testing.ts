@@ -315,7 +315,7 @@ export const testing: DocSection = {
       },
       priority: "P0",
       story: {
-        en: "الأدوات › قاعدة البيانات shows the users, approximate rows and tables, and the current or last job line by line. تعبئة بيانات التطوير fills an empty database with the dev fixtures (governorates and areas, 500 companies with their listings, the App Store reviewer accounts, plans, FAQs, invoices) with a password the tester chooses, without the admin account; it refuses while any user exists. مسح كل البيانات asks for «buyootna-production» typed exactly and the DANGER password, then counts down 10 seconds (إلغاء stops it). The API then runs pg_dump, uploads it to S3 under backups/, checks S3 has every byte and that the backup can't be read anonymously, and only then empties every table except _prisma_migrations and the Testing* tables. One job runs at a time. Wrong DANGER passwords, the start, the wipe (with the backup key) and the seed go to سجل البوابة.",
+        en: "الأدوات › قاعدة البيانات shows the users, approximate rows and tables, and the current or last job line by line. تعبئة بيانات التطوير fills an empty database with the dev fixtures (governorates and areas, 500 companies with their listings, the App Store reviewer accounts, plans, FAQs, invoices) with a password the tester chooses, without the admin account; it refuses while any user exists. مسح كل البيانات asks for «buyootna-production» typed exactly and the DANGER password, then counts down 10 seconds (إلغاء stops it). The API then runs pg_dump, uploads it to S3 under backups/, checks S3 has every byte and that the backup can't be read anonymously, and only then empties every table except the platform settings (Plan, PlanPackage, CompanyPlan, FeaturePackage, DiscountCode, Governorate, Area, FAQ, FeatureFlag), the Docs* tables, _prisma_migrations and the Testing* tables. With an admin password (12+ characters; email defaults to admin@buyootna.com) it then creates a fresh admin account; the password is never written to the job, the log or the audit. One job runs at a time. The overview shows APP_ENV (development / production). Wrong DANGER passwords, the start, the wipe (with the backup key) and the seed go to سجل البوابة.",
         ar: "الأدوات › قاعدة البيانات تعرض عدد المستخدمين والصفوف التقريبي والجداول، والعملية الحالية أو الأخيرة سطراً بسطر. «تعبئة بيانات التطوير» تملأ قاعدة فارغة ببيانات التطوير (المحافظات والمناطق، 500 شركة بإعلاناتها، حسابات مراجعي آبل، الباقات، الأسئلة الشائعة، الفواتير) بكلمة مرور يختارها المختبر، بدون حساب المدير؛ وترفض ما دام هناك أي مستخدم. «مسح كل البيانات» يطلب كتابة «buyootna-production» كما هي وكلمة مرور الخطر، ثم عداً تنازلياً 10 ثوانٍ («إلغاء» يوقفه). بعدها يشغّل الـ API أداة pg_dump ويرفع النسخة إلى S3 تحت backups/، ويتحقق أن S3 استلمها كاملة وأنها لا تُقرأ بدون صلاحية، وعندها فقط يفرغ كل الجداول عدا _prisma_migrations وجداول Testing*. عملية واحدة في كل مرة. كلمات مرور الخطر الخاطئة وبدء المسح والمسح (مع مفتاح النسخة) والتعبئة تُسجَّل في سجل البوابة.",
       },
       acceptanceCriteria: {
@@ -324,6 +324,7 @@ export const testing: DocSection = {
           "A wrong DANGER password shows «كلمة مرور الخطر غير صحيحة» after the countdown, keeps the tester signed in, and deletes nothing.",
           "If pg_dump or the upload fails, or the backup would be public, the job shows فشل with the reason and every row is still there.",
           "After a wipe, the portal still signs in, سجل البوابة and الأخطاء keep their history, and the backup key is on the screen.",
+          "After a wipe the plans, prices, packages, areas, FAQ and feature flags are still there; with an admin password, that admin can sign in to the admin panel.",
           "Seeding refuses on a database with users; on an empty one it finishes and its accounts sign in with the chosen password; admin@buyootna.com doesn't exist.",
           "The backup restores with pg_restore --clean --if-exists --single-transaction (DEVELOPMENT_AND_DEPLOYMENT.md).",
         ],
@@ -334,6 +335,7 @@ export const testing: DocSection = {
           "بعد المسح، الدخول للبوابة يعمل، وسجل البوابة والأخطاء يحتفظان بتاريخهما، ومفتاح النسخة ظاهر على الشاشة.",
           "التعبئة ترفض قاعدة فيها مستخدمون؛ وعلى قاعدة فارغة تكتمل وتدخل حساباتها بكلمة المرور المختارة؛ ولا يوجد admin@buyootna.com.",
           "النسخة تُستعاد بـ pg_restore --clean --if-exists --single-transaction (DEVELOPMENT_AND_DEPLOYMENT.md).",
+          "بعد المسح تبقى الباقات والأسعار والمناطق والأسئلة الشائعة ومفاتيح الميزات؛ ومع كلمة مرور المشرف يمكن لهذا المشرف دخول لوحة الإدارة.",
         ],
       },
       testScenarios: {
@@ -348,7 +350,7 @@ export const testing: DocSection = {
           "على نسخة للتجربة: امسح، ثم «تعبئة» بكلمة مرور جديدة، ثم ادخل التطبيق بـ reviewer@buyootna.com بها.",
         ],
       },
-      updatedIn: "feat/testing-database",
+      updatedIn: "feat/safe-wipe",
     },
   ],
 };

@@ -34,14 +34,21 @@ export class TestingDatabaseController {
   @HttpCode(202)
   @ApiOperation({
     summary:
-      'Back up to S3 (pg_dump), then delete all data; needs the typed phrase and the DANGER password',
+      'Back up to S3 (pg_dump), then delete all data people made (settings kept); needs the typed phrase and the DANGER password; optionally creates a fresh admin',
   })
   wipe(
-    @Body() { confirm, dangerPassword }: TestingWipeDto,
+    @Body() { confirm, dangerPassword, adminEmail, adminPassword }: TestingWipeDto,
     @CurrentTester() tester: TestingUser,
     @Req() req: Request,
   ) {
-    return this.database.wipe(confirm, dangerPassword, { tester, ip: req.ip });
+    return this.database.wipe(
+      confirm,
+      dangerPassword,
+      { tester, ip: req.ip },
+      adminPassword
+        ? { email: adminEmail ?? 'admin@buyootna.com', password: adminPassword }
+        : undefined,
+    );
   }
 
   @Post('seed')

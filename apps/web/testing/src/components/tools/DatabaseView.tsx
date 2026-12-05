@@ -89,6 +89,8 @@ function WipeDialog({
 }) {
   const [typed, setTyped] = useState('')
   const [password, setPassword] = useState('')
+  const [adminEmail, setAdminEmail] = useState('admin@buyootna.com')
+  const [adminPassword, setAdminPassword] = useState('')
   const [countdown, setCountdown] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -98,6 +100,8 @@ function WipeDialog({
       mutate('database/wipe', 'POST', {
         confirm: typed,
         dangerPassword: password,
+        // A fresh admin, so the admin panel isn't locked out after the wipe
+        ...(adminPassword ? { adminEmail: adminEmail.trim(), adminPassword } : {}),
       })
         .then(onStarted)
         .catch((e: Error) => {
@@ -112,7 +116,8 @@ function WipeDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countdown])
 
-  const ready = typed === phrase && password.length > 0
+  const adminOk = adminPassword.length === 0 || adminPassword.length >= 12
+  const ready = typed === phrase && password.length > 0 && adminOk
   const counting = countdown !== null
 
   return (
@@ -123,9 +128,12 @@ function WipeDialog({
           مسح كل البيانات
         </p>
         <p className="mt-2 text-sm text-muted">
-          يحذف كل المستخدمين والإعلانات والمحادثات والفواتير وكل البيانات
-          الأخرى. تُحفظ نسخة احتياطية كاملة في S3 أولاً، وإن فشلت لا يُحذف شيء.
-          يبقى سجل الترحيلات وكلمات مرور البوابة وسجلها وبلاغات الأخطاء.
+          يحذف كل ما أنشأه الناس: الحسابات والإعلانات والطلبات والمحادثات
+          والفواتير والمدفوعات والقصص والريلز. تُحفظ نسخة احتياطية كاملة في S3
+          أولاً، وإن فشلت لا يُحذف شيء. تبقى إعدادات المنصة (الباقات وأسعارها،
+          أكواد الخصم، المحافظات والمناطق، الأسئلة الشائعة، مفاتيح الميزات)،
+          وسجل الترحيلات، وكلمات مرور البوابة وسجلها وبلاغات الأخطاء. كل من يستخدم
+          التطبيق يُسجَّل خروجه.
         </p>
         <label className="mt-3 block text-sm text-muted">
           اكتب{' '}
@@ -155,6 +163,34 @@ function WipeDialog({
             disabled={counting}
           />
         </label>
+        <p className="mt-3 text-sm font-bold text-white">حساب مشرف جديد بعد المسح</p>
+        <label className="mt-1 block text-sm text-muted">
+          البريد
+          <input
+            value={adminEmail}
+            onChange={(e) => setAdminEmail(e.target.value)}
+            className={`${inputClass} mt-1`}
+            dir="ltr"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            disabled={counting}
+          />
+        </label>
+        <label className="mt-2 block text-sm text-muted">
+          كلمة المرور (12 حرفاً على الأقل؛ اتركها فارغة لعدم إنشاء مشرف)
+          <input
+            type="password"
+            value={adminPassword}
+            onChange={(e) => setAdminPassword(e.target.value)}
+            className={`${inputClass} mt-1`}
+            autoComplete="new-password"
+            disabled={counting}
+          />
+        </label>
+        {!adminOk && (
+          <p className="mt-1 text-sm text-down">كلمة مرور المشرف 12 حرفاً على الأقل</p>
+        )}
         {error && <p className="mt-2 text-sm text-down">{error}</p>}
         <div className="mt-4 grid grid-cols-2 gap-2">
           {counting ? (
