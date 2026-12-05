@@ -89,6 +89,16 @@ the release flow in `docs/ai/release-policy.md`.
 
 ---
 
+## 🚦 Production only on an explicit instruction
+
+Merging into `main`, running CD, a `production` OTA, a production build or
+store submission, and any change to production data or settings each need
+the owner to ask for it explicitly, for that change. "Go ahead" / "merge"
+covers `dev`, the dev server and the Beta app only. Details:
+`docs/ai/context.md` rule 7.
+
+---
+
 ## Start here: `docs/ai/`
 
 Read [`docs/ai/context.md`](docs/ai/context.md) before starting any task.
