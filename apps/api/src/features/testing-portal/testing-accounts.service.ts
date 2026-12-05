@@ -7,6 +7,7 @@ import { IdentityType, Prisma, SlotStatus } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { OtpRateLimiterService } from '../../core/otp-rate-limiter/otp-rate-limiter.service';
 import { DemoCommand, runPulseDemo } from '../../core/demo-data/pulse-demo';
+import { isDevelopmentEnv } from '../../core/environment/app-env';
 import { AdminUsersService } from '../admin/services/users/admin-users.service';
 import { IdentitiesService } from '../identities/identities.service';
 import { PlansService } from '../plans/plans.service';
@@ -353,6 +354,14 @@ export class TestingAccountsService {
     days: number | undefined,
     actor: Actor,
   ) {
+    // Demo rows are real rows other accounts see (its public request showed
+    // up for every new company, owner QA 2026-12-05): only the development
+    // server adds them. Production may still `clear` what was added before.
+    if (!isDevelopmentEnv() && command !== 'clear') {
+      throw new BadRequestException(
+        'البيانات التجريبية تُضاف على خادم التطوير فقط؛ هنا يمكن حذفها فقط (clear)',
+      );
+    }
     let lines: string[];
     try {
       lines = await runPulseDemo(this.prisma, command, { userId, days });

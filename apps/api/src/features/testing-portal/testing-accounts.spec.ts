@@ -136,7 +136,20 @@ describe('TestingAccountsService', () => {
     );
   });
 
+  it('refuses to add demo data outside the development server (clear still runs)', async () => {
+    const saved = process.env.APP_ENV;
+    delete process.env.APP_ENV;
+    const { service } = setup();
+    await expect(service.runDemo('u1', 'company', undefined, actor)).rejects.toThrow(
+      'خادم التطوير فقط',
+    );
+    process.env.APP_ENV = saved;
+  });
+
   it('turns a demo failure (no individual profile) into a 400', async () => {
+    const saved = process.env.APP_ENV;
+    process.env.APP_ENV = 'development';
+    afterAllRestore.push(() => (process.env.APP_ENV = saved));
     const { service, prisma } = setup();
     // findMe finds no individual profile on the account
     (
@@ -147,6 +160,9 @@ describe('TestingAccountsService', () => {
     ).rejects.toThrow(BadRequestException);
   });
 });
+
+const afterAllRestore: (() => void)[] = [];
+afterAll(() => afterAllRestore.forEach((f) => f()));
 
 describe('OtpRateLimiterService.entries', () => {
   it('lists cooldowns by key with the wait and the daily count', () => {
