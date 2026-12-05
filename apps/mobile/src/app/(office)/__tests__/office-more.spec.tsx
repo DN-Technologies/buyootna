@@ -145,6 +145,32 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     expect(getByText('تم انشاء وتطوير التطبيق بواسطة دار النخبة')).toBeTruthy();
   });
 
+  it('a new office shows only what it entered: no made-up licence, bio, address or unread chats (owner QA)', async () => {
+    const fresh = {
+      ...mockIdentity,
+      officeData: { name: 'الفروانيه العقاريه', isVerified: false },
+    };
+    mockUseAuthStore.mockReturnValue({
+      user: { id: 'u1', email: 'test@example.com' },
+      activeIdentity: fresh,
+      identities: [fresh],
+      token: 'jwt-token',
+      refreshProfile: jest.fn(),
+      logout: jest.fn(),
+    });
+    mockUseChatStore.mockImplementation((selector: any) =>
+      selector({ conversations: [], loadConversations: jest.fn() }),
+    );
+    const { queryByText, queryByTestId, getAllByText } = await render(<OfficeMoreScreen />);
+
+    expect(getAllByText('الفروانيه العقاريه')[0]).toBeTruthy();
+    expect(queryByTestId('office-profile-license')).toBeNull();
+    expect(queryByText(/2454685/)).toBeNull();
+    expect(queryByTestId('office-profile-description')).toBeNull();
+    expect(queryByText(/صليبيخات/)).toBeNull();
+    expect(queryByText('3')).toBeNull();
+  });
+
   it('navigates when pressing menu items and edit profile', async () => {
     const { getByText } = await render(<OfficeMoreScreen />);
 

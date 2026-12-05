@@ -9,6 +9,35 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-more-own-details-only",
+      title: {
+        en: "An office's المزيد shows only its own details: no made-up licence, bio, address or unread count",
+        ar: "شاشة «المزيد» للمكتب تعرض بياناته فقط: دون رخصة أو نبذة أو عنوان أو عدد رسائل وهمية",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner QA (2026-12-05): a new office (no licence at sign-up) showed «الرخصة: 2454685», a stock bio, «السالمية • شمال غرب صليبيخات» and 3 unread chats. Those were placeholders in office-more.tsx. Now the card shows only the office's own name, licence (which comes with «طلب التوثيق»), about and HQ location, hiding each empty row; المحادثات shows the real unread count and no badge at 0. The edit screen no longer pre-fills «المنار» as the name.",
+        ar: "ملاحظة المالك: مكتب جديد دون رخصة كان يظهر له «الرخصة: 2454685» ونبذة وعنوان جاهزان و3 رسائل غير مقروءة. الآن تعرض البطاقة بيانات المكتب فقط وتخفي الحقول الفارغة، وتظهر الرخصة بعد «طلب التوثيق»، والمحادثات تعرض العدد الحقيقي ولا شارة عند الصفر.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new office without a licence shows no «الرخصة» row; after verification its licence appears.",
+          "No bio or address row when the office hasn't entered one.",
+          "المحادثات has no badge with no unread chats, and the real number otherwise.",
+        ],
+        ar: [
+          "المكتب الجديد دون رخصة لا يظهر له سطر «الرخصة»، ويظهر بعد التوثيق.",
+          "لا نبذة ولا عنوان إن لم يُدخلها المكتب.",
+          "لا شارة على المحادثات دون رسائل غير مقروءة، والعدد الحقيقي غير ذلك.",
+        ],
+      },
+      testScenarios: {
+        en: ["Sign up a new office with no licence; open المزيد.", "Automated: src/app/(office)/__tests__/office-more.spec.tsx."],
+        ar: ["سجّل مكتباً جديداً دون رخصة وافتح المزيد.", "آلياً: office-more.spec.tsx."],
+      },
+      updatedIn: "fix/new-account-demo-data",
+    },
+    {
       id: "mobile-office-ad-type-cards",
       title: {
         en: "Office add ad: «إعلان عادي» / «إعلان مميز» cards, as for companies and individuals",

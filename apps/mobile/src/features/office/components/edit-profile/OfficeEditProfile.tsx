@@ -35,7 +35,7 @@ export default function OfficeEditProfile() {
   // Initial values
   const initialValues = useMemo(
     () => ({
-      name: officeData?.name || displayName || 'المنار',
+      name: officeData?.name || displayName || '',
       email: user?.email || '',
       // Never a made-up number: empty when the account has none
       phone: stripKuwaitPrefix(user?.phone) || '',

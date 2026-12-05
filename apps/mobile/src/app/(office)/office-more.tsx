@@ -81,19 +81,18 @@ export default function OfficeMoreScreen() {
     ? getTypeLabel(activeIdentity.type)
     : 'مكتب';
 
-  const officeBio =
-    activeIdentity?.officeData?.about ||
-    'مكتب متخصص في بيع وتأجير العقارات السكنية والتجارية مع خدمات استشارية متكاملة.';
+  // Only the office's own details, never made-up ones (owner QA: a new
+  // office showed a licence, a bio and an address it never entered). The
+  // card hides each row that's empty; the licence comes with «طلب التوثيق».
+  const officeBio = activeIdentity?.officeData?.about || null;
 
   const officeLocation =
-    readableLocation(activeIdentity?.officeData?.hqLocation) ||
-    'السالمية • شمال غرب صليبيخات';
+    readableLocation(activeIdentity?.officeData?.hqLocation) || null;
 
-  const officeLicenseNumber =
-    activeIdentity?.officeData?.licenseNumber || '2454685';
+  const officeLicenseNumber = activeIdentity?.officeData?.licenseNumber || null;
 
   const finalDisplayName =
-    displayName || activeIdentity?.officeData?.name || 'المنار للعقارات';
+    displayName || activeIdentity?.officeData?.name || '';
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -164,7 +163,7 @@ export default function OfficeMoreScreen() {
                   title="المحادثات"
                   compact
                   chevronColor="#6B6A6A"
-                  badgeCount={unreadChatCount || 3}
+                  badgeCount={unreadChatCount}
                   badgeColor="#9C1E28"
                   onPress={() => router.push('/(office)/office-chats')}
                 />
