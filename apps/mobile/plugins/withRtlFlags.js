@@ -26,9 +26,12 @@ const withRtlFlags = (config) => {
   return withDangerousMod(config, [
     'ios',
     (config) => {
+      // The iOS project folder is the sanitized app name ("Buyootna Beta"
+      // -> ios/BuyootnaBeta), which prebuild passes as projectName; the
+      // display name itself only matched while it had no spaces.
       const appDelegatePath = path.join(
         config.modRequest.platformProjectRoot,
-        config.name,
+        config.modRequest.projectName ?? config.name,
         'AppDelegate.swift',
       );
 

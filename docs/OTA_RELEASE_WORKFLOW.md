@@ -106,7 +106,7 @@ embedded runtime version matches.
 Never run `eas update` directly from memory — use the checked-in script,
 which runs a pre-publish checklist (clean working tree, current
 commit/branch, runtime version target, EAS project/account, channel) and
-requires typing `PUBLISH` to confirm:
+requires typing the commit (its first 7 characters) for `production`, or `PUBLISH` for `beta`, to confirm:
 
 ```bash
 pnpm --filter buyootna release:ota -- --channel production --message "Fix login validation"
@@ -215,5 +215,5 @@ wired into this repo — recovery is always a deliberate, manual command.
   is not a substitute for judgment — review the analysis, don't rubber-stamp it.
 - Nothing in this workflow ever auto-publishes an OTA update or
   auto-builds/submits a native binary. Every publish requires a human
-  typing `PUBLISH` in `release-ota.js`; every native build/submit is a
+  typing the commit (production) or `PUBLISH` (beta) in `release-ota.js`; every native build/submit is a
   manual `eas build` / `eas submit` command you run yourself.

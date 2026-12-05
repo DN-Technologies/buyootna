@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsString, Length, MaxLength } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsEmail, IsOptional, IsString, Length, MaxLength } from 'class-validator';
 
 export class TestingWipeDto {
   @ApiProperty({ example: 'buyootna-production' })
@@ -11,6 +11,22 @@ export class TestingWipeDto {
   @IsString()
   @MaxLength(200)
   dangerPassword: string;
+
+  @ApiPropertyOptional({
+    description:
+      'With adminPassword: an admin account created after the wipe (default admin@buyootna.com)',
+  })
+  @IsOptional()
+  @IsEmail()
+  adminEmail?: string;
+
+  @ApiPropertyOptional({
+    description: 'The new admin password (12-72 characters); never shown back',
+  })
+  @IsOptional()
+  @IsString()
+  @Length(12, 72)
+  adminPassword?: string;
 }
 
 export class TestingSeedDto {

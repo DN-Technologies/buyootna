@@ -50,12 +50,18 @@ function setup({ dangerOk = true, users = 0 } = {}) {
       .mockResolvedValue([
         { tablename: 'User' },
         { tablename: 'Property' },
+        { tablename: 'Plan' },
+        { tablename: 'CompanyPlan' },
+        { tablename: 'Governorate' },
+        { tablename: 'FeatureFlag' },
         { tablename: '_prisma_migrations' },
         { tablename: 'TestingCredential' },
         { tablename: 'TestingAuditLog' },
       ]),
     $executeRawUnsafe: jest.fn(),
-    user: { count: jest.fn().mockResolvedValue(users) },
+    user: { count: jest.fn().mockResolvedValue(users), create: jest.fn() },
+    individualProfile: { create: jest.fn() },
+    identity: { create: jest.fn() },
   };
   const storage = {
     uploadPrivateFile: jest.fn(),
@@ -138,6 +144,40 @@ describe('TestingDatabaseService', () => {
         target: job.backupKey,
       }),
     );
+  });
+
+  it('keeps the settings tables (plans, prices, areas, flags)', async () => {
+    const { service, prisma, storage } = setup();
+    fakeDump('PGDMP-backup');
+    storage.uploadPrivateFile.mockResolvedValue('PGDMP-backup'.length);
+    const job = await service.wipe(WIPE_CONFIRM, 'danger', actor);
+    await settle(job);
+    const sql = prisma.$executeRawUnsafe.mock.calls[0][0] as string;
+    for (const kept of ['Plan', 'CompanyPlan', 'Governorate', 'FeatureFlag']) {
+      expect(sql).not.toContain(`"${kept}"`);
+    }
+    expect(prisma.user.create).not.toHaveBeenCalled();
+  });
+
+  it('creates the admin after the wipe, never writing its password to the job', async () => {
+    const { service, prisma, storage, audit } = setup();
+    fakeDump('PGDMP-backup');
+    storage.uploadPrivateFile.mockResolvedValue('PGDMP-backup'.length);
+    const job = await service.wipe(WIPE_CONFIRM, 'danger', actor, {
+      email: 'Admin@Buyootna.com',
+      password: 'a-very-long-secret',
+    });
+    await settle(job);
+    expect(job.state).toBe('done');
+    const created = prisma.user.create.mock.calls[0][0] as {
+      data: { email: string; password: string; isAdmin: boolean };
+    };
+    expect(created.data).toMatchObject({ email: 'admin@buyootna.com', isAdmin: true });
+    expect(created.data.password).not.toBe('a-very-long-secret');
+    expect(prisma.identity.create).toHaveBeenCalled();
+    expect(JSON.stringify(job)).not.toContain('a-very-long-secret');
+    expect(job.lines.join('\n')).toContain('Admin account created: admin@buyootna.com');
+    expect(JSON.stringify(audit.record.mock.calls)).not.toContain('a-very-long-secret');
   });
 
   it('deletes nothing when pg_dump fails', async () => {

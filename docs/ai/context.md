@@ -53,10 +53,15 @@ Read extra docs only when relevant — don't load all of them for every task:
    - `main` takes only a release PR from `dev`, or an urgent production fix
      from a `hotfix/*` branch cut from `main`, which is then merged back
      into `dev` the same day (a PR from `main` into `dev`).
-   - Nothing is pushed straight to either branch: the pre-push hook blocks
-     it, and GitHub's branch protection requires a PR whose CI checks pass.
-     A PR into `main` from any other branch fails the "Release Source"
-     check (`.github/workflows/branch-rules.yml`).
+   - Nothing is pushed straight to either branch, and neither branch is
+     ever deleted. The pre-push hook blocks direct pushes from this machine.
+     **GitHub does not enforce any of this today**: the organisation is on
+     GitHub Free with a private repo, which has no branch protection or
+     rulesets, so `main` and `dev` can be pushed to, force-pushed or deleted
+     by anyone with write access (`dev` was deleted by mistake on
+     2026-12-05 and restored). A PR into `main` from any other branch fails
+     the "Release Source" check (`.github/workflows/branch-rules.yml`), but
+     the check isn't required, so it only warns.
    - No review approval is required (the code owner can't approve their own
      PRs); the gate is CI plus the release PR itself. How a release ships
      (CD, OTA) is in `release-policy.md`.
@@ -89,6 +94,27 @@ Read extra docs only when relevant — don't load all of them for every task:
    `// eslint-disable-next-line no-restricted-syntax -- rtl-ok: <why>`.
    Verified on the iOS simulator and in React Native's Android
    `TextLayoutManager` / `ReactTextInputManager` (owner QA, Dec 2026).
+
+7. **Production only on an explicit instruction.** Production is real
+   users and real money; nothing reaches it as a side effect of other work.
+   Each of these needs the owner to ask for it **in so many words, for this
+   change, in the current conversation**:
+   - merging anything into `main` (release PRs and `hotfix/*` PRs);
+   - running CD (`cd.yml`) or anything else on the production server;
+   - publishing an OTA on the `production` channel;
+   - a production native build or a store submission (`eas build` /
+     `eas submit --profile production`);
+   - changing production data, settings, secrets, DNS, storage or payment
+     configuration (including the testing portal's wipe or seed there).
+
+   General approvals don't stretch to production: "go ahead", "merge",
+   "continue" or "do the next step" cover work in `dev`, the dev server and
+   the Beta app, and stop at the release PR. An approval covers the change
+   it was given for, not later ones. When in doubt, ask, naming exactly
+   what would reach production. A new feature goes to production either
+   approved, or merged behind a feature flag that is OFF there
+   (`docs/architecture/feature-flags.md`). The release steps are in
+   `docs/releases/release-workflow.md` and `hotfix-workflow.md`.
 
 ## If a task conflicts with a documented rule
 
