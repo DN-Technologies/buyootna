@@ -70,7 +70,8 @@ Nothing else: the same security defaults as production apply (`NODE_ENV=producti
 | API | `https://api.buyootna.cloud` | `https://api.dev.buyootna.com` |
 | EAS Update channel | `production` (from `main` only) | `beta` (from `dev` only) |
 | Sentry environment | `production` | `beta` |
+| Icon / look | the logo | the logo over an orange **BETA** band (`scripts/gen-beta-icons.js`), and an orange line plus a «BETA» tag on every screen (`BetaBadge`) |
 
 A test (`apps/mobile/__tests__/appConfig.spec.ts`) pins production's resolved config in a snapshot, so a change meant for Beta can't alter the real app unnoticed. `release-ota.js` refuses to publish `production` unless HEAD is `main`'s tip, and `beta` unless HEAD is `dev`'s tip.
 
-**Still to do for Beta (Phase 5):** its own icon, the App Store Connect record and `submit.beta`, the Firebase Android app (`google-services.json`), Google OAuth clients for the Beta IDs, and the Beta `.well-known` files on the dev landing site. The iOS Beta waits until Apple restores the developer account.
+**Still to do for Beta:** the iOS Google OAuth client ID in the `beta` profile (Google sign-in on iOS Beta), and the Beta `.well-known` files on the dev landing site (reel links opening Buyootna Beta).
