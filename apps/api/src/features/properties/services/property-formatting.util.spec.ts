@@ -31,7 +31,7 @@ describe('formatProperties', () => {
         showWhatsapp: false,
         phoneNumber: '+96550000000',
         whatsappNumber: '+96550000000',
-      } as never),
+      }),
     ]);
     expect(hidden).toMatchObject({
       showPhone: false,
@@ -41,9 +41,50 @@ describe('formatProperties', () => {
     });
 
     const [callOnly] = formatProperties([
-      property({ showPhone: true, showWhatsapp: false, phoneNumber: '+96550000000' } as never),
+      property({
+        showPhone: true,
+        showWhatsapp: false,
+        phoneNumber: '+96550000000',
+      }),
     ]);
-    expect(callOnly).toMatchObject({ showPhone: true, phoneNumber: '+96550000000' });
+    expect(callOnly).toMatchObject({
+      showPhone: true,
+      phoneNumber: '+96550000000',
+    });
+  });
+
+  // QA: «اظهار رقم الهاتف» off in settings still showed the number
+  it("the owner's privacy switches hide that contact on every card", () => {
+    const owned = (settings: object | null, type = 'INDIVIDUAL') =>
+      property({
+        showPhone: true,
+        showWhatsapp: true,
+        phoneNumber: '+96550000000',
+        whatsappNumber: '+96550000000',
+        identity: { id: 'i1', type, user: { settings } },
+      } as never);
+
+    const [both] = formatProperties([
+      owned({ showPhone: false, showWhatsapp: false }),
+    ]);
+    expect(both).toMatchObject({
+      showPhone: false,
+      showWhatsapp: false,
+      phoneNumber: null,
+      whatsappNumber: null,
+    });
+
+    const [noCall] = formatProperties([
+      owned({ showPhone: false, showWhatsapp: true }),
+    ]);
+    expect(noCall).toMatchObject({ showPhone: false, showWhatsapp: true });
+
+    // Never changed: as the ad was published
+    const [untouched] = formatProperties([owned(null)]);
+    expect(untouched).toMatchObject({
+      showPhone: true,
+      phoneNumber: '+96550000000',
+    });
   });
 
   it("returns the property's income, which the cards show as 'مدخول العقار'", () => {
