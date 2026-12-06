@@ -17,7 +17,11 @@ import { SvgXml } from 'react-native-svg';
 
 import type { StoryMedia } from '../../publishStory';
 import { STORY_CAPTION_MAX } from '../../storyPhoto';
-import type { TrimRange } from '../../videoEditor';
+import {
+  estimateStoryVideoBytes,
+  formatMegabytes,
+  type TrimRange,
+} from '../../videoEditor';
 import { STORY_GLASS, STORY_SCRIM } from './storyGlass';
 import { playArrowXml } from './storyIconXml';
 import VideoTrimBar from './VideoTrimBar';
@@ -42,6 +46,9 @@ interface ComposerPreviewProps {
   // For reels: the longest part that can be kept, and what send is called
   maxMs?: number;
   publishLabel?: string;
+  // Stories: whether the video is compressed before upload (1.8.0 on); given,
+  // the video shows about how big it uploads (WhatsApp style)
+  compress?: boolean;
 }
 
 /** The chosen video, playing only its kept part, looped. */
@@ -159,11 +166,22 @@ export default function ComposerPreview({
   onDiscard,
   maxMs,
   publishLabel = 'نشر القصة',
+  compress,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
   const busy = preparing || progress !== null;
   const isVideo = media.kind === 'VIDEO';
+  // «0:20 • 4.8 MB»: about what goes up once cut (and compressed). Without
+  // the trimmer the file goes as it is. Reels don't pass `compress`
+  const sizeLabel =
+    compress === undefined || media.kind !== 'VIDEO'
+      ? null
+      : formatMegabytes(
+          canTrim && media.durationMs
+            ? estimateStoryVideoBytes(media, trim, muted, compress)
+            : media.sizeBytes,
+        );
 
   return (
     <View className="flex-1 bg-black">
@@ -217,7 +235,23 @@ export default function ComposerPreview({
             muted={muted}
             onToggleMuted={onToggleMuted}
             maxMs={maxMs}
+            sizeLabel={sizeLabel ?? undefined}
           />
+        ) : sizeLabel && isVideo ? (
+          // No trimmer on this build: the file goes as it is
+          <View className="mt-3 items-center">
+            <View
+              className="h-[24px] items-center justify-center rounded-full px-[12px]"
+              style={STORY_GLASS}
+            >
+              <Text
+                testID="composer-video-size"
+                className="font-cairo-medium text-[12px] text-white"
+              >
+                {sizeLabel}
+              </Text>
+            </View>
+          </View>
         ) : null}
       </LinearGradient>
 

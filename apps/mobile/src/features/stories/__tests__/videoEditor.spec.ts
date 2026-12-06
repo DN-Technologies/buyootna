@@ -1,5 +1,12 @@
 import { clampTrim } from '../components/composer/VideoTrimBar';
-import { formatClock, initialTrim, needsEncode, needsTrim } from '../videoEditor';
+import {
+  estimateStoryVideoBytes,
+  formatClock,
+  formatMegabytes,
+  initialTrim,
+  needsEncode,
+  needsTrim,
+} from '../videoEditor';
 
 jest.mock('expo', () => ({ requireOptionalNativeModule: () => null }));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
@@ -78,5 +85,41 @@ describe('a longer limit (reels)', () => {
     expect(clampTrim({ startMs: 0, endMs: 90_000 }, 120_000, 'end').endMs).toBe(
       60_000,
     );
+  });
+});
+
+describe('the upload size shown before «نشر»', () => {
+  const MB = 1024 * 1024;
+  const minute = { startMs: 0, endMs: 60_000 };
+
+  it('a video sent as it is: its own size', () => {
+    const light = { durationMs: 20_000, sizeBytes: 4 * MB };
+    expect(estimateStoryVideoBytes(light, { startMs: 0, endMs: 20_000 }, false, true)).toBe(4 * MB);
+  });
+
+  it('compressed: the target bitrate for the kept part', () => {
+    const heavy = { durationMs: 120_000, sizeBytes: 90 * MB };
+    // (2.5 Mbps + 128 kbps) × 60 s
+    expect(estimateStoryVideoBytes(heavy, minute, false, true)).toBe(19_710_000);
+    // Muted: no sound track
+    expect(estimateStoryVideoBytes(heavy, minute, true, true)).toBe(18_750_000);
+  });
+
+  it('compressed never comes out bigger than its share of the source', () => {
+    const light = { durationMs: 60_000, sizeBytes: 6 * MB };
+    expect(
+      estimateStoryVideoBytes(light, { startMs: 10_000, endMs: 40_000 }, false, true),
+    ).toBe(3 * MB);
+  });
+
+  it('only cut (older builds): its share of the source', () => {
+    const heavy = { durationMs: 120_000, sizeBytes: 90 * MB };
+    expect(estimateStoryVideoBytes(heavy, minute, false, false)).toBe(45 * MB);
+  });
+
+  it('reads as megabytes', () => {
+    expect(formatMegabytes(4.84 * MB)).toBe('4.8 MB');
+    expect(formatMegabytes(18.8 * MB)).toBe('19 MB');
+    expect(formatMegabytes(1000)).toBe('0.1 MB');
   });
 });

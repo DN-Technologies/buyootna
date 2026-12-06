@@ -5,6 +5,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import type { AuthorStory } from '../types';
 import { hoursLeft, NAVY, stillOf } from './studioMedia';
+import StudioUploadCard from './StudioUploadCard';
 
 interface StudioLiveRowProps {
   stories: AuthorStory[];
@@ -37,6 +38,9 @@ export default function StudioLiveRow({ stories, identityId }: StudioLiveRowProp
           قصة جديدة
         </Text>
       </TouchableOpacity>
+
+      {/* The story being posted: its progress until it's live */}
+      <StudioUploadCard />
 
       {stories.map((story) => {
         const still = stillOf(story);
