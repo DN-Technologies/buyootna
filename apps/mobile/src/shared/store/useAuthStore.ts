@@ -61,6 +61,9 @@ export interface OfficeData {
   coverUrl?: string | null;
   services?: string | null;
   hqLocation?: string | null;
+  // The address's map pin; null: picked before pins were saved
+  latitude?: number | null;
+  longitude?: number | null;
   about?: string | null;
   // مواعيد العمل, as saved (see shared/utils/workingHours)
   workingHours?: WorkingDay[] | null;

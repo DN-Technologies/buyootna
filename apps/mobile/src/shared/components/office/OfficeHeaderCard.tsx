@@ -11,6 +11,7 @@ import {
   formatPresence,
   formatResponseTime,
 } from '@/shared/utils/helpers/activity';
+import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
 interface OfficeHeaderCardProps {
@@ -141,17 +142,28 @@ export default function OfficeHeaderCard({
           </Text>
         )}
 
-        {/* Location Row */}
+        {/* Location Row: opens the maps app at the office's pin, as on the
+            company card (QA: it wasn't tappable). An office that hasn't
+            picked its address on the map since gets the address searched */}
         {office.location && (
-          <View className="mb-4 flex-row items-center gap-1">
+          <TouchableOpacity
+            testID="office-location"
+            accessibilityRole="link"
+            accessibilityLabel={`افتح ${office.location} على الخريطة`}
+            activeOpacity={0.7}
+            onPress={() =>
+              openInMaps(office.location ?? '', office.latitude, office.longitude)
+            }
+            className="mb-4 flex-row items-center gap-1 self-start"
+          >
             {/* Raised to the text's middle, as on the company card */}
             <View style={{ transform: [{ translateY: -2 }] }}>
               <LocationIcon color="#15304D" size={16} />
             </View>
-            <Text className="font-cairo-medium text-xs text-[#6B6A6A]">
+            <Text className="font-cairo-medium text-xs text-[#6B6A6A] underline">
               {office.location}
             </Text>
-          </View>
+          </TouchableOpacity>
         )}
 
         {highlights}

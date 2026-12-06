@@ -6,8 +6,8 @@ import { LocationPinIcon } from '@/assets/icons/more';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
-import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
 
 interface OfficeGeneralInfoSectionProps {
   name: string;
@@ -18,6 +18,9 @@ interface OfficeGeneralInfoSectionProps {
   setPhone: (val: string) => void;
   hqLocation: string;
   setHqLocation: (val: string) => void;
+  // The address's map pin, saved with it (the profile opens the map there)
+  hqPin?: { latitude: number; longitude: number } | null;
+  setHqPin?: (pin: { latitude: number; longitude: number }) => void;
   about: string;
   setAbout: (val: string) => void;
   // مواعيد العمل as JSON text (WorkingDay[]); '' when not set
@@ -34,6 +37,8 @@ export default function OfficeGeneralInfoSection({
   setPhone,
   hqLocation,
   setHqLocation,
+  hqPin,
+  setHqPin,
   about,
   setAbout,
   workingHours,
@@ -159,10 +164,13 @@ export default function OfficeGeneralInfoSection({
           <MapPickerModal
             visible={showMap}
             onClose={() => setShowMap(false)}
-            onConfirm={(addressName) => {
+            onConfirm={(addressName, lat, lng) => {
               setHqLocation(addressName);
+              setHqPin?.({ latitude: lat, longitude: lng });
               setShowMap(false);
             }}
+            initialLat={hqPin?.latitude}
+            initialLng={hqPin?.longitude}
             initialAddressLabel={hqLocation || undefined}
           />
         </View>

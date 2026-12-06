@@ -18,6 +18,9 @@ export interface OfficeHeaderData {
   reviewsCount: number;
   bio?: string;
   location?: string;
+  // The address's map pin (null: not picked on the map yet)
+  latitude?: number | null;
+  longitude?: number | null;
   licenseNumber?: string;
   listingsCount: number;
   servicesCount: number;

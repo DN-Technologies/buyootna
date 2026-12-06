@@ -112,6 +112,8 @@ const IDENTITY_INCLUDE = {
       logoUrl: true,
       coverUrl: true,
       licenseFileUrl: true,
+      latitude: true,
+      longitude: true,
       isVerified: true,
       status: true,
     },
@@ -393,7 +395,12 @@ export class IdentitiesService {
           : {
               officeData: {
                 // Live at once, as a company; unverified until «طلب التوثيق»
-                create: { ...common, status: 'APPROVED' },
+                create: {
+                  ...common,
+                  status: 'APPROVED',
+                  latitude: toCoordinate(data.latitude),
+                  longitude: toCoordinate(data.longitude),
+                },
               },
             }),
       },
@@ -590,6 +597,9 @@ export class IdentitiesService {
             name: officeDto.name,
             services: officeDto.services,
             hqLocation: officeDto.hqLocation,
+            // Multipart bodies carry the map point as text
+            latitude: toCoordinate(officeDto.latitude),
+            longitude: toCoordinate(officeDto.longitude),
             about: officeDto.about,
             logoUrl: officeDto.logoUrl,
             coverUrl,

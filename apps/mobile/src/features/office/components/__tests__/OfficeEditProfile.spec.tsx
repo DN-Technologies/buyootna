@@ -1,4 +1,4 @@
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import apiClient from '@/shared/api/api';
 import { useAlertStore } from '@/shared/store/useAlertStore';
@@ -7,9 +7,18 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 import OfficeEditProfile from '../edit-profile/OfficeEditProfile';
 
 // The map picker pulls in the native map, which Jest can't load
+// Its props are kept so a test can "pick" a place
+let mockMapProps: {
+  onConfirm: (address: string, lat: number, lng: number) => void;
+  initialLat?: number;
+  initialLng?: number;
+} | null = null;
 jest.mock('@/shared/components/map/MapPickerModal', () => ({
   __esModule: true,
-  default: () => null,
+  default: (props: typeof mockMapProps) => {
+    mockMapProps = props;
+    return null;
+  },
 }));
 
 jest.mock('@/shared/api/api', () => ({
@@ -167,6 +176,61 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     expect(body.has('licenseExpiry')).toBe(false);
     // مواعيد العمل no longer overwrite the services text
     expect(body.has('services')).toBe(false);
+  });
+
+  // QA: only the address text was kept, so the profile's address could open
+  // the map in the wrong spot
+  const identityBody = (): FormData =>
+    (apiClient.patch as jest.Mock).mock.calls.find(([url]) =>
+      String(url).startsWith('/identities/'),
+    )[1];
+
+  it('saves the pin picked on the map with the address', async () => {
+    (apiClient.patch as jest.Mock).mockResolvedValue({ data: {} });
+    const { getByTestId } = await render(<OfficeEditProfile />);
+
+    await act(() => mockMapProps!.onConfirm('الشرق، قطعة 1', 29.38, 47.99));
+    await fireEvent.press(getByTestId('save-button'));
+
+    await waitFor(() => expect(mockRefreshProfile).toHaveBeenCalled());
+    const body = identityBody();
+    expect(body.get('hqLocation')).toBe('الشرق، قطعة 1');
+    expect(body.get('latitude')).toBe('29.38');
+    expect(body.get('longitude')).toBe('47.99');
+  });
+
+  it('opens the map at the saved pin and keeps it on other edits', async () => {
+    (apiClient.patch as jest.Mock).mockResolvedValue({ data: {} });
+    useAuthStore.setState({
+      activeIdentity: {
+        ...mockOfficeIdentity,
+        officeData: { ...mockOfficeIdentity.officeData, latitude: 29.3, longitude: 48 },
+      } as any,
+    });
+    const screen = await render(<OfficeEditProfile />);
+    expect(mockMapProps).toMatchObject({ initialLat: 29.3, initialLng: 48 });
+
+    await fireEvent.changeText(
+      screen.getByDisplayValue('المنار للعقارات'),
+      'مكتب المنار الحديث',
+    );
+    await fireEvent.press(screen.getByTestId('save-button'));
+
+    await waitFor(() => expect(mockRefreshProfile).toHaveBeenCalled());
+    expect(identityBody().get('latitude')).toBe('29.3');
+  });
+
+  it('sends no pin when none was ever picked', async () => {
+    (apiClient.patch as jest.Mock).mockResolvedValue({ data: {} });
+    const screen = await render(<OfficeEditProfile />);
+    await fireEvent.changeText(
+      screen.getByDisplayValue('المنار للعقارات'),
+      'مكتب المنار الحديث',
+    );
+    await fireEvent.press(screen.getByTestId('save-button'));
+
+    await waitFor(() => expect(mockRefreshProfile).toHaveBeenCalled());
+    expect(identityBody().has('latitude')).toBe(false);
   });
 
   // QA: an account that signs in by email, with no phone, was refused every

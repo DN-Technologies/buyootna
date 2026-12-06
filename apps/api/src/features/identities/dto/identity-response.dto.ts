@@ -101,6 +101,12 @@ export class OfficeDataDto {
   @ApiProperty({ nullable: true })
   licenseFileUrl: string | null;
 
+  @ApiProperty({ nullable: true, description: 'The address map pin' })
+  latitude: number | null;
+
+  @ApiProperty({ nullable: true })
+  longitude: number | null;
+
   @ApiProperty()
   isVerified: boolean;
 
