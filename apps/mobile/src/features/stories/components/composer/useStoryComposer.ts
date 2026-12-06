@@ -334,6 +334,8 @@ export function useStoryComposer() {
   return {
     isBusiness,
     canTrim: !!editor,
+    // The video is compressed before upload (1.8.0 on): its size is estimated so
+    compress: !!editor?.bitrateControl,
     media,
     clearMedia: () => setMedia(null),
     preparing,

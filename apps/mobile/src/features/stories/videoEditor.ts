@@ -5,7 +5,12 @@ import type {
   TrimmedVideo,
   TrimVideoOptions,
 } from '../../../modules/story-video-editor';
-import { STORY_VIDEO_MAX_BYTES, STORY_VIDEO_MAX_MS } from './storyPhoto';
+import {
+  STORY_AUDIO_BITRATE,
+  STORY_VIDEO_BITRATE,
+  STORY_VIDEO_MAX_BYTES,
+  STORY_VIDEO_MAX_MS,
+} from './storyPhoto';
 
 // Compressed when heavier than this on average (the target is 2.5 Mbps):
 // a lighter file is already small, and a second encode only loses quality
@@ -80,4 +85,33 @@ export function needsEncode(
 export function formatClock(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/**
+ * About how big the story's video will be to upload (WhatsApp shows it by
+ * the length): what encodeStoryVideo will make of it. Sent as it is when it
+ * isn't re-encoded; compressed (1.8.0 on) to the target bitrate, never more
+ * than its share of the source; only cut (older builds): its share of the
+ * source. The poster (under 1 MB) is left out.
+ */
+export function estimateStoryVideoBytes(
+  video: { durationMs: number | null; sizeBytes: number },
+  range: TrimRange,
+  muted: boolean,
+  compress: boolean,
+): number {
+  if (!needsEncode(video, range, muted, compress)) return video.sizeBytes;
+  const keptMs = Math.max(0, range.endMs - range.startMs);
+  const share = video.durationMs
+    ? (video.sizeBytes * keptMs) / video.durationMs
+    : video.sizeBytes;
+  if (!compress) return Math.round(share);
+  const bps = STORY_VIDEO_BITRATE + (muted ? 0 : STORY_AUDIO_BITRATE);
+  return Math.round(Math.min(share, (bps * keptMs) / 8 / 1000));
+}
+
+/** «4.8 MB», «12 MB», «0.1 MB» at the least. */
+export function formatMegabytes(bytes: number): string {
+  const mb = Math.max(0.1, bytes / (1024 * 1024));
+  return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
 }

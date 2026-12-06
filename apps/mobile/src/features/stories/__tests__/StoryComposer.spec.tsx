@@ -375,6 +375,13 @@ describe('StoryComposer', () => {
       expect(screen.queryByTestId('composer-trim')).toBeNull();
     });
 
+    // Owner: how big the video uploads, as WhatsApp shows it
+    it('without the trimmer, shows the size the file uploads as it is', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.getByTestId('composer-video-size')).toHaveTextContent('8.0 MB');
+    });
+
     it('publishes the video with its poster', async () => {
       const screen = await renderComposer();
       await pick(screen);
@@ -472,6 +479,17 @@ describe('StoryComposer', () => {
         expect(screen.getByTestId('composer-trim-range')).toHaveTextContent('0:00 - 1:00');
       });
 
+      it('shows about how big the kept part uploads, after the times', async () => {
+        (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
+          videoAsset({ duration: 120_000, fileSize: 90 * 1024 * 1024 }),
+        );
+        const screen = await renderComposer();
+        await pick(screen);
+        // Half of a 90 MB video, cut as it is (no compression on this build)
+        expect(screen.getByTestId('composer-trim-range')).toHaveTextContent('0:00 - 1:00');
+        expect(screen.getByTestId('composer-trim-size')).toHaveTextContent('45 MB');
+      });
+
       it('cuts it before upload and sends the cut file with its own poster', async () => {
         (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
           videoAsset({ duration: 120_000, fileSize: 90 * 1024 * 1024 }),
@@ -535,6 +553,15 @@ describe('StoryComposer', () => {
           if (mockEditor) mockEditor.bitrateControl = true;
         });
         const settle = () => act(() => new Promise((r) => setTimeout(r, 0)));
+
+        it('the size is what 60 s at 2.5 Mbps comes to, not the source', async () => {
+          (ImagePicker.launchImageLibraryAsync as jest.Mock).mockResolvedValue(
+            videoAsset({ duration: 120_000, fileSize: 90 * 1024 * 1024 }),
+          );
+          const screen = await renderComposer();
+          await pick(screen);
+          expect(screen.getByTestId('composer-trim-size')).toHaveTextContent('19 MB');
+        });
 
         it('the gallery hands over the original: it is encoded once, by us', async () => {
           const screen = await renderComposer();

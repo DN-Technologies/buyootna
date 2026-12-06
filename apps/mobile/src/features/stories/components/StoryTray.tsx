@@ -5,10 +5,9 @@ import { useCallback, useEffect } from 'react';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
-import { showAlert } from '@/shared/utils/alert';
 
 import { useMyStories, useStoriesFeed } from '../hooks/useStoriesQueries';
-import { useStoryUploadStore } from '../storyUploadStore';
+import { useStoryPostActions } from '../hooks/useStoryPostActions';
 import { warmTray } from '../storyWarmup';
 import StoryRing from './StoryRing';
 
@@ -30,8 +29,7 @@ export default function StoryTray({
     useIdentity();
   const mine = useMyStories(isBusiness);
   // A story being posted in the background (WhatsApp style)
-  const post = useStoryUploadStore((s) => s.post);
-  const { retry, discard } = useStoryUploadStore.getState();
+  const { post, askAboutFailed } = useStoryPostActions();
   const refetchMine = mine.refetch;
 
   useFocusEffect(
@@ -58,12 +56,6 @@ export default function StoryTray({
       params: { authorId: activeIdentity?.id ?? '', source: 'mine' },
     } as never);
 
-  const askAboutFailed = () =>
-    showAlert('تعذر نشر القصة', post?.error ?? undefined, [
-      { text: 'إعادة المحاولة', onPress: retry },
-      { text: 'حذف', style: 'destructive', onPress: discard },
-      { text: 'إلغاء', style: 'cancel' },
-    ]);
   const posting = post?.status === 'uploading';
   // A video being compressed, before its upload
   const preparing = post?.status === 'preparing';
