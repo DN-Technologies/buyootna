@@ -3,6 +3,7 @@ import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
 import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
@@ -19,6 +20,11 @@ interface CompanySuccessSheetProps {
   tertiaryLoading?: boolean;
   // A line under the description (how an invoice went out)
   note?: string | null;
+  // Floating 16 pt off the sides and the bottom (the office's «إضافة خدمة»,
+  // Figma 11104:54784); the company flows sit on the bottom edge
+  detached?: boolean;
+  // The handle's colour: black unless a design says otherwise
+  handleColor?: string;
 }
 
 /**
@@ -42,19 +48,22 @@ const CompanySuccessSheet = forwardRef<
       onTertiary,
       tertiaryLoading = false,
       note,
+      detached = false,
+      handleColor = '#000000',
     },
     ref,
   ) => {
+    const insets = useSafeAreaInsets();
     const renderBackdrop = useCallback(
       (props: any) => (
         <BottomSheetBackdrop
           {...props}
           disappearsOnIndex={-1}
           appearsOnIndex={0}
-          opacity={0.5}
+          opacity={detached ? 0.25 : 0.5}
         />
       ),
-      [],
+      [detached],
     );
 
     return (
@@ -63,8 +72,15 @@ const CompanySuccessSheet = forwardRef<
         index={0}
         enableDynamicSizing
         backdropComponent={renderBackdrop}
+        {...(detached
+          ? {
+              detached: true,
+              bottomInset: insets.bottom + 16,
+              style: { marginHorizontal: 16 },
+            }
+          : {})}
         handleIndicatorStyle={{
-          backgroundColor: '#000000',
+          backgroundColor: handleColor,
           width: 45,
           height: 5,
         }}

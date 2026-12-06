@@ -4,9 +4,8 @@ import { existsSync, promises as fs } from 'fs';
 import { isIP } from 'net';
 import { dirname, join } from 'path';
 import { Readable } from 'stream';
-import { pipeline } from 'stream/promises';
 import { CityResponse, open as openMmdb, Reader } from 'maxmind';
-import { x as extractTar } from 'tar';
+import { extractMmdb } from './mmdb-archive';
 
 const DEFAULT_DB_PATH = join(process.cwd(), 'data/geoip/GeoLite2-City.mmdb');
 const DOWNLOAD_URL =
@@ -134,19 +133,13 @@ export class GeoIpService implements OnModuleInit {
     await fs.mkdir(dir, { recursive: true });
     const tmpDir = await fs.mkdtemp(join(dir, '.geoip-'));
     try {
-      await pipeline(
+      const mmdb = join(tmpDir, 'GeoLite2-City.mmdb');
+      const found = await extractMmdb(
         Readable.fromWeb(response.body as never),
-        extractTar({
-          cwd: tmpDir,
-          strip: 1,
-          filter: (path) => path.endsWith('.mmdb'),
-        }),
+        mmdb,
       );
-      const [mmdb] = (await fs.readdir(tmpDir)).filter((f) =>
-        f.endsWith('.mmdb'),
-      );
-      if (!mmdb) throw new Error('GeoLite2 archive had no .mmdb file');
-      await fs.rename(join(tmpDir, mmdb), this.dbPath);
+      if (!found) throw new Error('GeoLite2 archive had no .mmdb file');
+      await fs.rename(mmdb, this.dbPath);
       this.logger.log('GeoLite2 database updated');
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true });

@@ -36,6 +36,14 @@ overrides:
   'js-yaml@^5.0.0': 5.4.3
   'fast-uri@^3.0.0': 3.1.9
   'browserslist@^4.0.0': 4.29.3
+  # Dependabot 2026-12-06 (#386-#389, #390, #400; engine.io, ws@7,
+  # node-forge and glob are bumped in their entries below)
+  'cross-spawn@^7.0.0': 7.1.0
+  'ws@^6.0.0': 6.2.7
+  'ws@^8.0.0': 8.23.0
+  'terser@^5.0.0': 5.51.3
+  # Fixes only #400: every other tar alert needs tar 8 (Node 22, a rewrite)
+  'tar@^7.0.0': 7.5.24
   'nanoid@^3.0.0': 3.3.20
   'multer@^2.0.0': 2.5.0
   'qs@^6.0.0': 6.16.1
@@ -43,12 +51,12 @@ overrides:
   '@grpc/grpc-js@^1.14.0': 1.14.5
   'mysql2@^3.0.0': 3.24.5
   'shell-quote@^1.0.0': 1.12.0
-  'engine.io@^6.6.0': 6.6.11
+  'engine.io@^6.6.0': 6.6.12
   'valibot@^1.0.0': 1.5.0
   'find-my-way@^9.0.0': 9.9.0
   'form-data@^4.0.0': 4.0.6
   '@babel/core@^7.0.0': 7.29.7
-  'ws@^7.0.0': 7.5.13
+  'ws@^7.0.0': 7.5.14
   'yaml@^1.0.0': 1.10.3
   'proxy-addr@^2.0.0': 2.0.8
   'source-map-js@^1.0.0': 1.2.2
@@ -56,7 +64,7 @@ overrides:
   'handlebars@^4.0.0': 4.7.10
   'vite@^6.0.0': 6.4.4
   'follow-redirects@^1.0.0': 1.16.2
-  'node-forge@^1.0.0': 1.4.3
+  'node-forge@^1.0.0': 1.4.4
   'body-parser@^2.0.0': 2.4.0
   'postcss-selector-parser@^6.0.0': 6.1.5
   'zod@^4.0.0': 4.6.6
@@ -65,7 +73,7 @@ overrides:
   # builds keep require() working. Kept only because every suite and build
   # passed with them (2026-11-11).
   'minimatch@>=7.0.0 <11.0.1': 11.0.8
-  'glob@>=9.0.0 <14.0.2': 14.0.4
+  'glob@>=9.0.0 <14.0.6': 14.0.6
 
 patchedDependencies:
   react-native@0.81.5: patches/react-native@0.81.5.patch
