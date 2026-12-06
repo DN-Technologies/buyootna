@@ -1,5 +1,8 @@
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRouter } from 'expo-router';
+import { useRef } from 'react';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -12,8 +15,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import DropdownField from '@/features/company/components/add-service/DropdownField';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
+import CompanySuccessSheet from '@/features/company/components/CompanySuccessSheet';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { OFFICE_SERVICE_TYPES } from '@/shared/api/office.service';
+import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
+import { presentSheet } from '@/shared/utils/presentSheet';
 
 import {
   OFFICE_SERVICE_DESCRIPTION_MAX,
@@ -22,33 +28,41 @@ import {
 
 const RTL = { writingDirection: 'rtl' as const };
 const PLACEHOLDER = 'اكتب نبذة عن الخدمة لاظهارها للعملاء...';
+// Figma 11104:54723: the page, and the fields' hairline borders
+const PAGE_BG = '#F8F8F8';
+const FIELD_BORDER = 0.5;
 
 /**
- * An office's «إضافة خدمة» (Figma 4494:142055, filled 4494:142068, the type
- * list 4494:142347). «اضافة الخدمة» opens its preview, where it's added.
+ * An office's «إضافة خدمة» (Figma 11104:91584 empty, 11104:91752 with the
+ * type list open, 11104:54723 the grey page with the success sheet over it).
+ * «إضافة الخدمة» adds the service straight away (there's no preview step any
+ * more) and shows «تمت إضافة الخدمة بنجاح!» (11104:54784).
  */
 export default function OfficeAddServiceScreen() {
   const router = useRouter();
-  const form = useOfficeAddService();
-
-  const openPreview = () => {
-    if (!form.canSubmit) return;
-    router.push({
-      pathname: '/(office)/(listing)/office-service-preview',
-      params: form.draft,
-    } as never);
-  };
+  const successRef = useRef<BottomSheetModal>(null);
+  const form = useOfficeAddService(() => presentSheet(successRef));
+  const enabled = form.canSubmit && !form.saving;
 
   return (
-    <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
-      <CompanyFormHeader title="إضافة خدمة" onBack={() => router.back()} />
+    <SafeAreaView
+      className="flex-1"
+      style={{ backgroundColor: PAGE_BG }}
+      edges={['top', 'bottom']}
+    >
+      <View
+        className="mb-4 border-b border-[#ECECEC]"
+        style={{ borderBottomWidth: FIELD_BORDER, backgroundColor: PAGE_BG }}
+      >
+        <CompanyFormHeader title="إضافة خدمة" onBack={() => router.back()} />
+      </View>
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 20, gap: 20 }}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 20, paddingBottom: 24 }}
         >
           <DropdownField
             testID="office-service-type"
@@ -57,6 +71,7 @@ export default function OfficeAddServiceScreen() {
             value={form.type}
             isOpen={form.typeOpen}
             onToggle={form.toggleType}
+            borderWidth={FIELD_BORDER}
           >
             {OFFICE_SERVICE_TYPES.map((type) => (
               <TouchableOpacity
@@ -86,8 +101,8 @@ export default function OfficeAddServiceScreen() {
               onChangeText={form.setTitle}
               placeholder={PLACEHOLDER}
               placeholderTextColor="#979797"
-              className="h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-              style={RTL}
+              className="h-[46px] w-full rounded-[8px] border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
+              style={{ borderWidth: FIELD_BORDER, ...RTL }}
             />
           </View>
 
@@ -103,40 +118,74 @@ export default function OfficeAddServiceScreen() {
                 multiline
                 maxLength={OFFICE_SERVICE_DESCRIPTION_MAX}
                 textAlignVertical="top"
-                className="h-[95px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 pb-8 pt-4 text-right font-cairo text-[14px] text-[#111111]"
-                style={RTL}
+                className="h-[95px] w-full rounded-[8px] border-[#ECECEC] bg-white px-3 pb-8 pt-4 text-right font-cairo text-[14px] text-[#111111]"
+                style={{ borderWidth: FIELD_BORDER, ...RTL }}
               />
             </View>
             <Text
-              className="font-cairo-medium text-[10px] text-[#111111]"
-              style={{ lineHeight: 16, ...RTL }}
+              testID="office-service-description-note"
+              className="font-cairo-medium text-[13px] text-[#111111]"
+              style={{ lineHeight: 19, ...RTL }}
             >
               يجب أن لا يتخطى الوصف {OFFICE_SERVICE_DESCRIPTION_MAX} حرف.
             </Text>
           </View>
         </ScrollView>
 
-        <View className="bg-white px-4 py-3">
-          <TouchableOpacity
-            testID="office-service-submit"
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !form.canSubmit }}
-            disabled={!form.canSubmit}
-            activeOpacity={0.8}
-            onPress={openPreview}
-            className={`h-12 items-center justify-center rounded-[24px] px-5 ${
-              form.canSubmit ? 'bg-[#15304D]' : 'bg-[#A6A6A6]'
-            }`}
-          >
-            <Text
-              className="font-cairo-semibold text-[14px] text-white"
-              style={{ lineHeight: 22 }}
+        {!form.added && (
+          // The floating bar (Figma 11104:54733): a white pill holding the button
+          <View className="items-center px-4 pb-2 pt-3">
+            <View
+              testID="office-service-actions"
+              className="w-full max-w-[343px] rounded-[44px] border-[#ECECEC] bg-white p-3"
+              style={{ borderWidth: 1.4 }}
             >
-              اضافة الخدمة
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <TouchableOpacity
+                testID="office-service-submit"
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !enabled, busy: form.saving }}
+                disabled={!enabled}
+                activeOpacity={0.8}
+                onPress={() => void form.submit()}
+                className="h-12 items-center justify-center rounded-[24px] px-2"
+                style={{
+                  backgroundColor: form.canSubmit ? '#15304D' : '#9FADBE',
+                }}
+              >
+                {form.saving ? (
+                  <ActivityIndicator color="#FFFFFF" />
+                ) : (
+                  <Text
+                    className="font-cairo-bold text-[14px] text-white"
+                    style={{ lineHeight: 22, letterSpacing: 0.28 }}
+                  >
+                    إضافة الخدمة
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
       </KeyboardAvoidingView>
+
+      <CompanySuccessSheet
+        ref={successRef}
+        detached
+        handleColor="#FAF2DB"
+        title="تمت إضافة الخدمة بنجاح!"
+        description="الخدمة الآن نشطة ومتاحة في ملفك العقاري. يمكن للمستخدمين تصفحها وبدء التواصل معك مباشرة عبر واتساب، الاتصال، أو المحادثات."
+        primaryLabel="عرض الخدمة"
+        onPrimary={() => {
+          successRef.current?.dismiss();
+          // The office's profile, as users see it
+          if (form.officeId) router.replace(`/office/${form.officeId}` as never);
+        }}
+        secondaryLabel="العودة للرئيسية"
+        onSecondary={() => {
+          successRef.current?.dismiss();
+          resetToIdentityHome('OFFICE');
+        }}
+      />
     </SafeAreaView>
   );
 }
