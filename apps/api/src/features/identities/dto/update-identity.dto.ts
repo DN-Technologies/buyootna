@@ -87,6 +87,15 @@ export class UpdateOfficeIdentityDto {
   @IsString()
   name?: string;
 
+  // The address's map pin (multipart sends it as text)
+  @IsOptional()
+  @IsNumber()
+  latitude?: number;
+
+  @IsOptional()
+  @IsNumber()
+  longitude?: number;
+
   @IsOptional()
   @IsString()
   licenseNumber?: string;

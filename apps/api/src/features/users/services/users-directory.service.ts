@@ -447,6 +447,10 @@ export class UsersDirectoryService {
       responseTime,
       bio: officeData.about,
       location: readableLocation(officeData.hqLocation),
+      // The address opens the map at this point; null when the address
+      // wasn't picked on the map
+      latitude: officeData.latitude ?? null,
+      longitude: officeData.longitude ?? null,
       licenseNumber: officeData.licenseNumber,
       listingsCount: identity.properties.length,
       servicesCount: formattedServices.length,

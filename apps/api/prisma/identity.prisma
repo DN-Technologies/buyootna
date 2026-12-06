@@ -153,6 +153,10 @@ model OfficeIdentityData {
   name            String
   services        String?
   hqLocation      String?
+  // The pin picked on the map with the address: the profile's address opens
+  // the map here (QA: the address text alone could land in the wrong spot)
+  latitude        Float?
+  longitude       Float?
   about           String?
   // مواعيد العمل: the week, Sunday first: { day, open, ranges: [{ from, to }] }
   workingHours    Json?
