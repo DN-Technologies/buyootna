@@ -47,7 +47,7 @@ export default function OfficeAboutTab({
 
       {/* Reviews Section Header: «الترتيب حسب» is in the summary below
           (QA: it showed twice) */}
-      <View className="mb-4">
+      <View className="mb-4 flex-row">
         <Text className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
           التقييمات
         </Text>

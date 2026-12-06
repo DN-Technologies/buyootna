@@ -435,6 +435,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/story-video-compress",
     },
     {
+      id: "story-video-size-and-upload-progress",
+      title: {
+        en: "Story video: its upload size before «نشر», and the upload % in the studio after (WhatsApp style)",
+        ar: "فيديو القصة: حجم الرفع قبل «نشر»، ونسبة الرفع في الاستوديو بعده (مثل واتساب)",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: show how big a story video uploads, as WhatsApp does, and the upload percentage after «نشر». In the composer, the trim bar now reads «0:00 - 0:20 • 4.8 MB»: about what the kept part uploads, updated as the handles move and sound is turned off. On 1.8.0 a re-encoded video counts at 2.5 Mbps video + 128 kbps sound (never more than its share of the source); a video light enough to go as it is shows its own size; a build that only cuts shows its share of the source. A build without the trimmer shows the file's size alone. After «نشر», companies and offices land on their home's «الاستوديو»: the «الآن» row now shows the story being posted right after «قصة جديدة», over its picture: «جاري التجهيز…» while the video is compressed, then «NN%» with a bar and «جاري النشر…», until the live story takes its place. Before this the progress was only drawn in a tray that no screen showed, so nothing was visible. A failed post shows «تعذر النشر»; tapping it offers «إعادة المحاولة» or «حذف». Reels are unchanged.",
+        ar: "المالك: إظهار حجم رفع فيديو القصة كما في واتساب، ونسبة الرفع بعد «نشر». في شاشة الإنشاء يعرض شريط القص الآن «0:00 - 0:20 • 4.8 MB»: نحو حجم الجزء المحفوظ عند الرفع، ويتغير مع تحريك المقابض وإيقاف الصوت. على 1.8.0 يُحسب الفيديو المعاد ترميزه بمعدل 2.5 ميغابت للصورة و128 كيلوبت للصوت (ولا يزيد عن نصيبه من الأصل)؛ والفيديو الخفيف الذي يُرسل كما هو يعرض حجمه؛ والنسخة التي تقص فقط تعرض نصيبه من الأصل. والنسخة دون أداة القص تعرض حجم الملف وحده. وبعد «نشر» تصل الشركات والمكاتب إلى «الاستوديو» في رئيستها: صف «الآن» يعرض القصة الجاري نشرها بعد «قصة جديدة» مباشرة فوق صورتها: «جاري التجهيز…» أثناء ضغط الفيديو، ثم «NN%» مع شريط و«جاري النشر…»، حتى تحل القصة المنشورة مكانها. قبل ذلك كانت النسبة مرسومة في شريط لا تعرضه أي شاشة فلم يظهر شيء. والنشر الفاشل يعرض «تعذر النشر»، والضغط عليه يعرض «إعادة المحاولة» أو «حذف». الريلز دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Pick a long gallery video: the trim bar shows the times then «• NN MB»; shortening the part lowers it, muting lowers it a little.",
+          "On 1.8.0, a 60 s 4K video shows about 19 MB, and a light 20 s clip shows its own size.",
+          "After «نشر», the studio's «الآن» row shows the post right after «قصة جديدة»: «جاري التجهيز…», then the percentage rising to 100%, then the live story.",
+          "A failed post shows «تعذر النشر»; tapping it offers «إعادة المحاولة» (posts again) and «حذف» (removes the card).",
+        ],
+        ar: [
+          "اختر فيديو طويلاً من المعرض: شريط القص يعرض الوقت ثم «• NN MB»؛ تقصير الجزء يخفضه، وإيقاف الصوت يخفضه قليلاً.",
+          "على 1.8.0 يعرض فيديو 4K مدته 60 ثانية نحو 19 ميغابايت، ومقطع خفيف مدته 20 ثانية حجمه نفسه.",
+          "بعد «نشر» يعرض صف «الآن» في الاستوديو المنشور بعد «قصة جديدة» مباشرة: «جاري التجهيز…» ثم النسبة حتى 100% ثم القصة المنشورة.",
+          "النشر الفاشل يعرض «تعذر النشر»؛ والضغط عليه يعرض «إعادة المحاولة» (ينشر من جديد) و«حذف» (يزيل البطاقة).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company and as an office on Beta: post a long 4K video trimmed to 30 s, watch the size while trimming, then the studio card through to the live story.",
+          "Turn on airplane mode during the upload: «تعذر النشر»; turn it off, tap it › إعادة المحاولة: it posts.",
+          "Automated: videoEditor.spec (size estimate, MB), StoryComposer.spec (size shown with and without the trimmer, compressed), StudioUploadCard.spec (%, preparing, failed actions).",
+        ],
+        ar: [
+          "كشركة وكمكتب على نسخة Beta: انشر فيديو 4K طويلاً مقصوصاً إلى 30 ثانية، وراقب الحجم أثناء القص، ثم بطاقة الاستوديو حتى القصة المنشورة.",
+          "شغّل وضع الطيران أثناء الرفع: «تعذر النشر»؛ أوقفه واضغطها › إعادة المحاولة: تُنشر.",
+          "آلياً: videoEditor.spec (تقدير الحجم والميغابايت)، StoryComposer.spec (الحجم مع أداة القص ودونها ومع الضغط)، StudioUploadCard.spec (النسبة والتجهيز وخيارات الفشل).",
+        ],
+      },
+      updatedIn: "feat/story-size-and-progress",
+    },
+    {
       id: "story-camera-bitrate",
       title: {
         en: "Story videos from the in-app camera are recorded at 2.5 Mbps: about 3× smaller, faster to post",

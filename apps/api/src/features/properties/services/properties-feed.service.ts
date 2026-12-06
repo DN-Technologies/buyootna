@@ -12,10 +12,14 @@ import {
   formatCompanies,
   formatDateToMonthYear,
   formatProperties,
+  PROPERTY_FEED_INCLUDE,
 } from './property-formatting.util';
 import { notExpiredWhere, ownerActiveWhere } from './property-expiry.util';
 import { isBlockedEitherWay } from '../../blocks/block.rules';
-import { adNumbersVisible } from './ad-contact.rules';
+import {
+  adContactWithOwnerPrefs,
+  OWNER_CONTACT_PREFS_SELECT,
+} from './ad-contact.rules';
 
 // Stable orders for paginated lists: the id tiebreaker keeps ads with the
 // same publish time from shifting between pages
@@ -94,17 +98,7 @@ export class PropertiesFeedService {
             { publishedAt: { sort: 'desc', nulls: 'last' } },
           ],
           take: 5,
-          include: {
-            identity: {
-              select: {
-                id: true,
-                type: true,
-                individualData: { select: { name: true } },
-                companyData: { select: { name: true } },
-                officeData: { select: { name: true } },
-              },
-            },
-          },
+          include: PROPERTY_FEED_INCLUDE,
         }),
 
         this.prisma.property.findMany({
@@ -121,17 +115,7 @@ export class PropertiesFeedService {
             { publishedAt: { sort: 'desc', nulls: 'last' } },
           ],
           take: 5,
-          include: {
-            identity: {
-              select: {
-                id: true,
-                type: true,
-                individualData: { select: { name: true } },
-                companyData: { select: { name: true } },
-                officeData: { select: { name: true } },
-              },
-            },
-          },
+          include: PROPERTY_FEED_INCLUDE,
         }),
 
         this.prisma.property.findMany({
@@ -148,17 +132,7 @@ export class PropertiesFeedService {
             { publishedAt: { sort: 'desc', nulls: 'last' } },
           ],
           take: 5,
-          include: {
-            identity: {
-              select: {
-                id: true,
-                type: true,
-                individualData: { select: { name: true } },
-                companyData: { select: { name: true } },
-                officeData: { select: { name: true } },
-              },
-            },
-          },
+          include: PROPERTY_FEED_INCLUDE,
         }),
 
         // Top companies - using identity-based query
@@ -253,17 +227,7 @@ export class PropertiesFeedService {
         skip: skip,
         take: limit,
         orderBy: listOrder(sort),
-        include: {
-          identity: {
-            select: {
-              id: true,
-              type: true,
-              individualData: { select: { name: true } },
-              companyData: { select: { name: true } },
-              officeData: { select: { name: true } },
-            },
-          },
-        },
+        include: PROPERTY_FEED_INCLUDE,
       }),
       this.prisma.property.count({ where: whereClause }),
     ]);
@@ -300,6 +264,7 @@ export class PropertiesFeedService {
                 name: true,
                 avatarUrl: true,
                 phone: true,
+                ...OWNER_CONTACT_PREFS_SELECT,
               },
             },
             individualData: {
@@ -361,11 +326,19 @@ export class PropertiesFeedService {
       identity?.companyData?.isVerified ||
       false;
 
-    // «طرق التواصل»: both off, no number is sent with the ad
-    const numbersVisible = adNumbersVisible(property);
+    // «طرق التواصل», under the owner's «الخصوصية» switches: what's off
+    // sends no number with the ad
+    const { numbersVisible, ...contact } = adContactWithOwnerPrefs(
+      property,
+      identity?.type,
+      identity?.user?.settings,
+    );
     return {
       ...property,
-      ...(numbersVisible ? {} : { phoneNumber: null, whatsappNumber: null }),
+      ...contact,
+      // The account's own phone, its persona number and its switches never
+      // go out raw: host.phone below is the one number people may see
+      identity: identity ? withoutPrivateContact(identity) : identity,
       host: {
         id: identity?.id,
         name: hostName,
@@ -401,4 +374,25 @@ export class PropertiesFeedService {
       return { success: false };
     }
   }
+}
+
+// The ad's identity as sent to viewers: no account phone, no persona
+// contact number, no privacy switches
+function withoutPrivateContact<
+  I extends {
+    contactPhone?: string | null;
+    user?: Record<string, unknown> | null;
+  },
+>(identity: I) {
+  const safe: Record<string, unknown> = { ...identity };
+  delete safe.contactPhone;
+  if (identity.user) {
+    const user = { ...identity.user };
+    delete user.phone;
+    delete user.settings;
+    safe.user = user;
+  }
+  return safe as Omit<I, 'contactPhone' | 'user'> & {
+    user?: Record<string, unknown> | null;
+  };
 }

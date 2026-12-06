@@ -53,6 +53,7 @@ export default function StoryComposer() {
         <ComposerPreview
           media={c.media}
           canTrim={c.canTrim}
+          compress={c.compress}
           trim={c.trim}
           onTrim={c.setTrim}
           muted={c.muted}

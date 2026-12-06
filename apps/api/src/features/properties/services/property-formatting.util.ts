@@ -1,6 +1,9 @@
 import { Prisma, PropertyCategory } from '@prisma/client';
 import { visibleServices } from '../../users/services/profile-formatting.util';
-import { adNumbersVisible } from './ad-contact.rules';
+import {
+  adContactWithOwnerPrefs,
+  OWNER_CONTACT_PREFS_SELECT,
+} from './ad-contact.rules';
 
 // "عمارة للبيع": the listing type after the category label
 export const LISTING_TYPE_LABELS: Record<string, string> = {
@@ -34,6 +37,8 @@ export const propertyFeedPayload =
         select: {
           id: true,
           type: true,
+          // The owner's «الخصوصية» switches (not sent: read below)
+          user: { select: OWNER_CONTACT_PREFS_SELECT },
           individualData: { select: { name: true } },
           companyData: { select: { name: true } },
           officeData: { select: { name: true } },
@@ -67,6 +72,12 @@ export function formatDateToMonthYear(date: Date): string {
   const month = (date.getMonth() + 1).toString().padStart(2, '0');
   const year = date.getFullYear();
   return `${month}/${year}`;
+}
+
+function contactOf(p: PropertyFeedPayload) {
+  const { showPhone, showWhatsapp, phoneNumber, whatsappNumber } =
+    adContactWithOwnerPrefs(p, p.identity?.type, p.identity?.user?.settings);
+  return { showPhone, showWhatsapp, phoneNumber, whatsappNumber };
 }
 
 export function formatProperties(properties: PropertyFeedPayload[]) {
@@ -104,11 +115,9 @@ export function formatProperties(properties: PropertyFeedPayload[]) {
       location: p.location,
       createdAt: p.createdAt,
       publishedAt: p.publishedAt,
-      // «طرق التواصل»: which buttons the ad shows; both off, no number
-      showPhone: p.showPhone,
-      showWhatsapp: p.showWhatsapp,
-      phoneNumber: adNumbersVisible(p) ? p.phoneNumber : null,
-      whatsappNumber: adNumbersVisible(p) ? p.whatsappNumber : null,
+      // «طرق التواصل» under the owner's «الخصوصية» switches: which
+      // buttons the ad shows; both off, no number
+      ...contactOf(p),
       identityId: identity?.id,
       identityType: identity?.type,
     };

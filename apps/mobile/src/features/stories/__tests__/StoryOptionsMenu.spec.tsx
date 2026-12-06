@@ -19,6 +19,23 @@ describe('StoryOptionsMenu', () => {
     expect(getByText('إبلاغ عن القصة')).toHaveStyle({ color: '#FF6B6B' });
   });
 
+  // Owner: on a profile the menu is in the app's colours, not the story's dark
+  it('the light menu (profiles): a white card, dark text, the app red', async () => {
+    const { getByText } = await render(
+      <StoryOptionsMenu visible top={100} items={items()} onClose={jest.fn()} tone="light" />,
+    );
+    expect(getByText('حظر الحساب')).toHaveStyle({ color: '#111111' });
+    expect(getByText('إبلاغ عن القصة')).toHaveStyle({ color: '#D12121' });
+  });
+
+  // Owner: the words sat above their icons
+  it('each label has a line as tall as its icon box', async () => {
+    const { getByText } = await render(
+      <StoryOptionsMenu visible top={100} items={items()} onClose={jest.fn()} />,
+    );
+    expect(getByText('حظر الحساب')).toHaveStyle({ lineHeight: 24 });
+  });
+
   it('a row closes the menu, then acts', async () => {
     const report = jest.fn();
     const onClose = jest.fn();

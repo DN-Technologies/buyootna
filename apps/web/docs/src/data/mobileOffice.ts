@@ -961,8 +961,8 @@ export const mobileOffice: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Three QA fixes on an office's profile (the company's has the same reviews and menu). Under «عن المكتب», «الترتيب حسب» showed twice: next to «التقييمات» and again above «شارك برأيك»; the upper one is gone, the one by «شارك برأيك» still sorts the reviews. The office's address under its name wasn't tappable, unlike the company's; it now opens the phone's maps app. An office now saves a map pin with its address, as a company does: picking «المقر الرئيسي» on the map in edit profile keeps the point (it used to keep the address text only), and the profile's address opens the map at that point. An office that hasn't picked its address on the map since gets the address searched, until it picks it again. The ⋮ menu (مشاركة الملف الشخصي, إبلاغ, حظر / إلغاء حظر) was a centred box with full-width buttons; it now opens as the story's ⋮ menu does: a small dark card right under ⋮, each option with its icon, إبلاغ and حظر in red, closed by a tap outside or back.",
-        ar: "ثلاثة إصلاحات من الفحص في ملف المكتب (وملف الشركة فيه التقييمات والقائمة نفسها). تحت «عن المكتب» ظهر «الترتيب حسب» مرتين: بجانب «التقييمات» ومرة فوق «شارك برأيك»؛ أُزيل الأعلى، ويبقى الذي عند «شارك برأيك» يرتب التقييمات. وعنوان المكتب تحت اسمه لم يكن قابلاً للضغط بخلاف عنوان الشركة؛ والآن يفتح تطبيق الخرائط. ويحفظ المكتب الآن موقع عنوانه على الخريطة كما تفعل الشركة: اختيار «المقر الرئيسي» على الخريطة في تعديل الملف يحفظ النقطة (كان يحفظ نص العنوان فقط)، وعنوان الملف يفتح الخريطة على تلك النقطة. والمكتب الذي لم يختر عنوانه على الخريطة بعد يُبحث عن عنوانه نصاً حتى يختاره من جديد. وقائمة ⋮ (مشاركة الملف الشخصي، إبلاغ، حظر / إلغاء حظر) كانت نافذة في الوسط بأزرار بعرض الشاشة؛ والآن تفتح كقائمة ⋮ في القصص: بطاقة داكنة صغيرة تحت ⋮ مباشرة، لكل خيار أيقونته، والإبلاغ والحظر بالأحمر، وتُغلق بالضغط خارجها أو بالرجوع.",
+        en: "Three QA fixes on an office's profile (the company's has the same reviews and menu). Under «عن المكتب», «الترتيب حسب» showed twice: next to «التقييمات» and again above «شارك برأيك»; the upper one is gone, the one by «شارك برأيك» still sorts the reviews. The office's address under its name wasn't tappable, unlike the company's; it now opens the phone's maps app. An office now saves a map pin with its address, as a company does: picking «المقر الرئيسي» on the map in edit profile keeps the point (it used to keep the address text only), and the profile's address opens the map at that point. An office that hasn't picked its address on the map since gets the address searched, until it picks it again. The ⋮ menu (مشاركة الملف الشخصي, إبلاغ, حظر / إلغاء حظر) was a centred box with full-width buttons; it now opens as the story's ⋮ menu does, in the app's colours: a small white card right under ⋮, each option with its navy icon and its words centred on it, إبلاغ and حظر in red, closed by a tap outside or back (the story's dark card didn't fit a white page, and the words sat above their icons).",
+        ar: "ثلاثة إصلاحات من الفحص في ملف المكتب (وملف الشركة فيه التقييمات والقائمة نفسها). تحت «عن المكتب» ظهر «الترتيب حسب» مرتين: بجانب «التقييمات» ومرة فوق «شارك برأيك»؛ أُزيل الأعلى، ويبقى الذي عند «شارك برأيك» يرتب التقييمات. وعنوان المكتب تحت اسمه لم يكن قابلاً للضغط بخلاف عنوان الشركة؛ والآن يفتح تطبيق الخرائط. ويحفظ المكتب الآن موقع عنوانه على الخريطة كما تفعل الشركة: اختيار «المقر الرئيسي» على الخريطة في تعديل الملف يحفظ النقطة (كان يحفظ نص العنوان فقط)، وعنوان الملف يفتح الخريطة على تلك النقطة. والمكتب الذي لم يختر عنوانه على الخريطة بعد يُبحث عن عنوانه نصاً حتى يختاره من جديد. وقائمة ⋮ (مشاركة الملف الشخصي، إبلاغ، حظر / إلغاء حظر) كانت نافذة في الوسط بأزرار بعرض الشاشة؛ والآن تفتح كقائمة ⋮ في القصص بألوان التطبيق: بطاقة بيضاء صغيرة تحت ⋮ مباشرة، لكل خيار أيقونته الكحلية ونصه في منتصفها، والإبلاغ والحظر بالأحمر، وتُغلق بالضغط خارجها أو بالرجوع (البطاقة الداكنة لم تناسب الصفحة البيضاء، وكان النص أعلى من أيقونته).",
       },
       acceptanceCriteria: {
         en: [
@@ -971,7 +971,7 @@ export const mobileOffice: DocSection = {
           "Edit profile › «المقر الرئيسي» › pick a place › حفظ: the profile's address opens the map at that exact point, not at a search of the address text.",
           "Edit profile with a saved pin: the map opens at it; saving another field keeps the pin.",
           "An office with no pin yet: its address opens the maps app searching the address.",
-          "⋮ opens a small dark card under ⋮ (as on a story), not a centred box; each option has an icon; «إبلاغ عن المكتب» and «حظر المكتب» are red, «إلغاء حظر المكتب» white; a tap outside closes it.",
+          "⋮ opens a small white card under ⋮ (shaped as on a story, in the app's colours), not a centred box; each option has a navy icon with its words level with it; «إبلاغ عن المكتب» and «حظر المكتب» are red, «إلغاء حظر المكتب» dark; a tap outside closes it.",
           "Each option still works: share opens the share sheet, إبلاغ the report sheet, حظر / إلغاء حظر its confirmation; a guest is asked to sign in for إبلاغ and حظر.",
         ],
         ar: [
@@ -980,7 +980,7 @@ export const mobileOffice: DocSection = {
           "تعديل الملف › «المقر الرئيسي» › اختر مكاناً › حفظ: عنوان الملف يفتح الخريطة على تلك النقطة بالضبط، لا على بحث بنص العنوان.",
           "تعديل الملف مع موقع محفوظ: تفتح الخريطة عليه؛ وحفظ حقل آخر يُبقي الموقع.",
           "مكتب بلا موقع بعد: عنوانه يفتح الخرائط بالبحث عن العنوان.",
-          "⋮ تفتح بطاقة داكنة صغيرة تحت ⋮ (كما في القصة) لا نافذة في الوسط؛ لكل خيار أيقونة؛ «إبلاغ عن المكتب» و«حظر المكتب» بالأحمر، و«إلغاء حظر المكتب» بالأبيض؛ والضغط خارجها يغلقها.",
+          "⋮ تفتح بطاقة بيضاء صغيرة تحت ⋮ (بشكل قائمة القصة وبألوان التطبيق) لا نافذة في الوسط؛ لكل خيار أيقونة كحلية ونصه على مستواها؛ «إبلاغ عن المكتب» و«حظر المكتب» بالأحمر، و«إلغاء حظر المكتب» بالأسود؛ والضغط خارجها يغلقها.",
           "كل خيار يعمل كما كان: المشاركة تفتح نافذة المشاركة، والإبلاغ نافذة البلاغ، والحظر / إلغاء الحظر تأكيده؛ والزائر يُطلب منه تسجيل الدخول للإبلاغ والحظر.",
         ],
       },
@@ -998,7 +998,7 @@ export const mobileOffice: DocSection = {
           "آلياً: OfficeHeaderCard.spec (العنوان › الخريطة على الموقع، أو البحث بالعنوان)، وOfficeEditProfile.spec (يُحفظ الموقع ويبقى)، وofficeProfile.spec / companyProfile.spec (خيارات قائمة ⋮).",
         ],
       },
-      updatedIn: "fix/office-profile-qa",
+      updatedIn: "fix/profile-menu-light",
     },
   ],
 };

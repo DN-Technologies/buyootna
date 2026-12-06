@@ -33,6 +33,8 @@ interface VideoTrimBarProps {
   onToggleMuted: () => void;
   // The longest part that can be kept: a story's 60 seconds unless told
   maxMs?: number;
+  // About how big the kept part uploads («4.8 MB»), after the times
+  sizeLabel?: string;
 }
 
 /** Keeps a range within the video, 1 second to `maxMs` long. */
@@ -66,6 +68,7 @@ export default function VideoTrimBar({
   muted,
   onToggleMuted,
   maxMs = STORY_VIDEO_MAX_MS,
+  sizeLabel,
 }: VideoTrimBarProps) {
   const [width, setWidth] = useState(0);
   const [frames, setFrames] = useState<string[]>([]);
@@ -206,8 +209,8 @@ export default function VideoTrimBar({
           )}
         </TouchableOpacity>
         <View
-          className="h-[24px] items-center justify-center rounded-full px-[12px]"
-          style={STORY_GLASS}
+          className="h-[24px] flex-row items-center justify-center rounded-full px-[12px]"
+          style={[STORY_GLASS, { gap: 6 }]}
         >
           <Text
             testID="composer-trim-range"
@@ -215,6 +218,17 @@ export default function VideoTrimBar({
           >
             {formatClock(value.startMs)} - {formatClock(value.endMs)}
           </Text>
+          {sizeLabel ? (
+            <>
+              <Text className="font-cairo-medium text-[12px] text-white/70">•</Text>
+              <Text
+                testID="composer-trim-size"
+                className="font-cairo-medium text-[12px] text-white"
+              >
+                {sizeLabel}
+              </Text>
+            </>
+          ) : null}
         </View>
       </View>
     </View>
