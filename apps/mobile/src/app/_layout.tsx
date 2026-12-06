@@ -29,11 +29,10 @@ import { Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import BetaBadge from '@/shared/components/environment/BetaBadge';
-
 import { favoritesService } from '@/shared/api/favorites.service';
 import { queryClient } from '@/shared/api/queryClient';
 import GlobalSignInPrompt from '@/shared/components/auth/GlobalSignInPrompt';
+import BetaBadge from '@/shared/components/environment/BetaBadge';
 import AppAlertModal from '@/shared/components/feedback/AppAlertModal';
 import LaunchOverlay from '@/shared/components/launch/LaunchOverlay';
 import { useAppBadge } from '@/shared/hooks/notifications/useAppBadge';
@@ -49,6 +48,7 @@ import {
 import { setRootNavigationRef } from '@/shared/navigation/rootNavigation';
 import { useLateIdentityRedirect } from '@/shared/navigation/useLateIdentityRedirect';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { useOtaResumeReload } from '@/shared/updates/useOtaResumeReload';
 import { ensureRtlDirection } from '@/shared/utils/rtl';
 
 // Guards every push/navigate/replace call in the app (both `router.push(...)`
@@ -143,6 +143,8 @@ function RootLayout() {
   useAppBadge(token);
   // A business profile that loaded after launch fell back to individual
   useLateIdentityRedirect();
+  // Back after 10+ minutes away: restarts into a new update (owner)
+  useOtaResumeReload();
   const navigationRef = useNavigationContainerRef();
   // For resetToIdentityHome, which runs outside components
   useEffect(() => {

@@ -3,7 +3,13 @@ import { StatusBar } from 'expo-status-bar';
 import * as Updates from 'expo-updates';
 import { verifyInstallation } from 'nativewind';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  InteractionManager,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { LAUNCH_NAVY } from '@/shared/components/launch/LaunchAnimation';
 import { useLaunchOverlay } from '@/shared/components/launch/LaunchOverlay';
@@ -11,11 +17,28 @@ import AppLogo from '@/shared/components/ui/AppLogo';
 import { finishLaunch } from '@/shared/hooks/notifications/usePushRegistration';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import {
+  autoReloadAllowed,
+  checkLastReload,
+  confirmReloadLanded,
+  reloadIntoUpdate,
+} from '@/shared/updates/otaReload';
 
 // A dead/slow network must never block launch indefinitely -- give each OTA
 // step a ceiling, then fall through to the already-installed app.
 const CHECK_TIMEOUT_MS = 6000;
 const FETCH_TIMEOUT_MS = 20000;
+
+// The reload waits for the screen to settle: reloading in the first launch
+// effect, splash still up, crashed on open (commit 09e8a363)
+const SETTLE_MS = 300;
+
+const settled = () =>
+  new Promise<void>((resolve) => {
+    InteractionManager.runAfterInteractions(() => {
+      setTimeout(resolve, SETTLE_MS);
+    });
+  });
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return Promise.race([
@@ -34,19 +57,20 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
  * screen (on the splash's own navy so the switch is seamless) showing
  * live download percentage via useUpdates().
  *
- * Deliberately does NOT call Updates.reloadAsync() -- forcing a full
- * JS-context reload this early in the launch lifecycle (before the app has
- * finished initializing) is a known crash risk on expo-updates. The
- * fetched update is left cached and expo-updates applies it automatically
- * on the next cold start, exactly like its default background-update
- * behavior -- this just adds visible feedback while the fetch happens
- * instead of doing it silently.
+ * Once downloaded, the app restarts itself into it (owner: the app reloads,
+ * not the user): «جاري تطبيق التحديث…», then reloadIntoUpdate behind a
+ * native navy screen. Not straight away: a reload in the first launch
+ * effect, with the splash still up, crashed on open (commit 09e8a363), so
+ * it waits for the screen to settle, and otaReload stops reloading on a
+ * phone where one didn't come back. Then (or if it can't reload) the update
+ * applies on the next cold start, as before.
  *
  * Silently gives up and lets launch continue on any error, timeout, or
  * when there's simply nothing to update (dev builds, no update found).
  */
 function UpdateGate({ onDone }: { onDone: () => void }) {
   const [isDownloadingUpdate, setIsDownloadingUpdate] = useState(false);
+  const [isApplying, setIsApplying] = useState(false);
   const { downloadProgress } = Updates.useUpdates();
 
   useEffect(() => {
@@ -58,6 +82,8 @@ function UpdateGate({ onDone }: { onDone: () => void }) {
         return;
       }
 
+      // Was the last reload a good one? (stops reloading if not)
+      await checkLastReload();
       try {
         const result = await withTimeout(
           Updates.checkForUpdateAsync(),
@@ -74,7 +100,19 @@ function UpdateGate({ onDone }: { onDone: () => void }) {
         // A real update exists -- only now do we switch to a visible
         // progress screen and actually fetch it.
         setIsDownloadingUpdate(true);
-        await withTimeout(Updates.fetchUpdateAsync(), FETCH_TIMEOUT_MS);
+        const fetched = await withTimeout(
+          Updates.fetchUpdateAsync(),
+          FETCH_TIMEOUT_MS,
+        );
+        if (cancelled || !fetched.isNew || !autoReloadAllowed()) return;
+        setIsApplying(true);
+        await settled();
+        if (cancelled) return;
+        // Resolves false if it can't reload: launch carries on below
+        if (await reloadIntoUpdate('launch')) {
+          cancelled = true; // Reloading: nothing else runs here
+          return;
+        }
       } catch {
         // No network, no update, check/download timed out, etc.
       } finally {
@@ -103,7 +141,9 @@ function UpdateGate({ onDone }: { onDone: () => void }) {
             style={styles.updateSpinner}
           />
           <Text style={styles.updateText}>
-            جاري تحميل التحديث... {Math.round((downloadProgress ?? 0) * 100)}%
+            {isApplying
+              ? 'جاري تطبيق التحديث…'
+              : `جاري تحميل التحديث... ${Math.round((downloadProgress ?? 0) * 100)}%`}
           </Text>
         </>
       )}
@@ -132,6 +172,8 @@ function InitialSplashSequence() {
       // A push that started the app opens now, on top of home. Not cleared
       // on unmount: the replace above is what unmounts this screen
       setTimeout(finishLaunch, 0);
+      // Home reached: a reload into an update (if any) landed
+      confirmReloadLanded();
     }
   }, [isLoading, activeIdentity]);
 
