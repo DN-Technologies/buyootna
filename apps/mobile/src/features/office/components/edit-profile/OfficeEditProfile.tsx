@@ -67,6 +67,14 @@ export default function OfficeEditProfile() {
       .catch(() => setPhoneRequired(false));
   }, []);
   const [hqLocation, setHqLocation] = useState(initialValues.hqLocation);
+  // The map pin picked with the address (QA: only the text was kept, so the
+  // profile's address could open the map in the wrong spot)
+  const initialPin =
+    typeof officeData?.latitude === 'number' &&
+    typeof officeData?.longitude === 'number'
+      ? { latitude: officeData.latitude, longitude: officeData.longitude }
+      : null;
+  const [hqPin, setHqPin] = useState(initialPin);
   const [about, setAbout] = useState(initialValues.about);
   const [workingHours, setWorkingHours] = useState(initialValues.workingHours);
 
@@ -85,6 +93,8 @@ export default function OfficeEditProfile() {
       email !== initialValues.email ||
       phone !== initialValues.phone ||
       hqLocation !== initialValues.hqLocation ||
+      hqPin?.latitude !== initialPin?.latitude ||
+      hqPin?.longitude !== initialPin?.longitude ||
       about !== initialValues.about ||
       workingHours !== initialValues.workingHours ||
       logoFile !== null ||
@@ -95,6 +105,9 @@ export default function OfficeEditProfile() {
     email,
     phone,
     hqLocation,
+    hqPin,
+    initialPin?.latitude,
+    initialPin?.longitude,
     about,
     workingHours,
     logoFile,
@@ -153,6 +166,10 @@ export default function OfficeEditProfile() {
       const formData = new FormData();
       formData.append('name', name);
       formData.append('hqLocation', hqLocation);
+      if (hqPin) {
+        formData.append('latitude', String(hqPin.latitude));
+        formData.append('longitude', String(hqPin.longitude));
+      }
       formData.append('about', about);
       if (workingHours) formData.append('workingHours', workingHours);
 
@@ -217,6 +234,8 @@ export default function OfficeEditProfile() {
             setPhone={setPhone}
             hqLocation={hqLocation}
             setHqLocation={setHqLocation}
+            hqPin={hqPin}
+            setHqPin={setHqPin}
             about={about}
             setAbout={setAbout}
             workingHours={workingHours}

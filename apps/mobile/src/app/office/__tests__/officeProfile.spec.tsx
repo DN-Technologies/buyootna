@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, render } from '@testing-library/react-native';
 
 import OfficeProfileScreen from '@/app/office/[id]';
 import { useOfficeDetails } from '@/shared/hooks/providers/useOfficeDetails';
@@ -99,13 +99,14 @@ jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 jest.mock('@/shared/utils/helpers/shareProfile', () => ({
   shareProfile: jest.fn(),
 }));
-type AlertButton = { text: string; onPress?: () => void };
-const alertButtons = (): AlertButton[] => {
-  const { showAlert } = jest.requireMock<{ showAlert: jest.Mock }>(
-    '@/shared/utils/alert',
-  );
-  const calls = showAlert.mock.calls;
-  return calls[calls.length - 1][2] as AlertButton[];
+// The ⋮ menu (drawn like the story's): tap an option by its label; its
+// action runs once the menu has closed
+const pickOption = async (
+  screen: { getByText: (text: string) => unknown },
+  label: string,
+) => {
+  await fireEvent.press(screen.getByText(label) as never);
+  await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
 };
 let mockStoryRing: { hasUnseen: boolean; onPress: jest.Mock } | null = null;
 const mockStoryRingFor = jest.fn();
@@ -448,9 +449,7 @@ describe('OfficeProfileScreen', () => {
       useAuthStore.setState({ token: null });
       const screen = await render(<OfficeProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      alertButtons()
-        .find((b) => b.text === 'حظر المكتب')
-        ?.onPress?.();
+      await pickOption(screen, 'حظر المكتب');
       expect(mockAskToBlock).not.toHaveBeenCalled();
       expect(mockAuthPresent).toHaveBeenCalledTimes(1);
     });
@@ -465,9 +464,7 @@ describe('OfficeProfileScreen', () => {
       });
       const screen = await render(<OfficeProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const report = alertButtons().find((b) => /إبلاغ/.test(b.text));
-      expect(report).toBeTruthy();
-      report?.onPress?.();
+      await pickOption(screen, 'إبلاغ عن المكتب');
       expect(handleOpenReport).not.toHaveBeenCalled();
       expect(mockAuthPresent).toHaveBeenCalledTimes(1);
     });
@@ -480,11 +477,7 @@ describe('OfficeProfileScreen', () => {
       shareProfile.mockClear();
       const screen = await render(<OfficeProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const share = alertButtons().find(
-        (b) => b.text === 'مشاركة الملف الشخصي',
-      );
-      expect(share).toBeTruthy();
-      share?.onPress?.();
+      await pickOption(screen, 'مشاركة الملف الشخصي');
       expect(shareProfile).toHaveBeenCalledWith(expect.any(String));
       expect(shareProfile.mock.calls[0][0]).not.toBe('');
     });
@@ -492,9 +485,7 @@ describe('OfficeProfileScreen', () => {
     it('offers «حظر المكتب», which asks to block the account and its profile', async () => {
       const screen = await render(<OfficeProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const block = alertButtons().find((b) => b.text === 'حظر المكتب');
-      expect(block).toBeTruthy();
-      block?.onPress?.();
+      await pickOption(screen, 'حظر المكتب');
       expect(mockAskToBlock).toHaveBeenCalledWith(
         { userId: 'user-off-1', identityId: 'off-ident-1' },
         expect.any(String),
@@ -517,12 +508,9 @@ describe('OfficeProfileScreen', () => {
       mockBlocked = true;
       const screen = await render(<OfficeProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const texts = alertButtons().map((b) => b.text);
-      expect(texts).toContain('إلغاء حظر المكتب');
-      expect(texts).not.toContain('حظر المكتب');
-      alertButtons()
-        .find((b) => b.text === 'إلغاء حظر المكتب')
-        ?.onPress?.();
+      expect(screen.getByText('إلغاء حظر المكتب')).toBeTruthy();
+      expect(screen.queryByText('حظر المكتب')).toBeNull();
+      await pickOption(screen, 'إلغاء حظر المكتب');
       expect(mockAskToUnblock).toHaveBeenCalledWith('user-off-1', expect.any(String));
     });
   });

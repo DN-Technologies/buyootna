@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, render } from '@testing-library/react-native';
 
 import CompanyProfileScreen from '@/app/company/[id]';
 import { useCompanyDetails } from '@/shared/hooks/providers/useCompanyDetails';
@@ -96,13 +96,14 @@ jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 jest.mock('@/shared/utils/helpers/shareProfile', () => ({
   shareProfile: jest.fn(),
 }));
-type AlertButton = { text: string; onPress?: () => void };
-const alertButtons = (): AlertButton[] => {
-  const { showAlert } = jest.requireMock<{ showAlert: jest.Mock }>(
-    '@/shared/utils/alert',
-  );
-  const calls = showAlert.mock.calls;
-  return calls[calls.length - 1][2] as AlertButton[];
+// The ⋮ menu (drawn like the story's): tap an option by its label; its
+// action runs once the menu has closed
+const pickOption = async (
+  screen: { getByText: (text: string) => unknown },
+  label: string,
+) => {
+  await fireEvent.press(screen.getByText(label) as never);
+  await act(() => new Promise((resolve) => setTimeout(resolve, 450)));
 };
 let mockStoryRing: { hasUnseen: boolean; onPress: jest.Mock } | null = null;
 const mockStoryRingFor = jest.fn();
@@ -410,9 +411,7 @@ describe('CompanyProfileScreen', () => {
       useAuthStore.setState({ token: null });
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      alertButtons()
-        .find((b) => b.text === 'حظر الشركة')
-        ?.onPress?.();
+      await pickOption(screen, 'حظر الشركة');
       expect(mockAskToBlock).not.toHaveBeenCalled();
       expect(mockAuthPresent).toHaveBeenCalledTimes(1);
     });
@@ -427,9 +426,7 @@ describe('CompanyProfileScreen', () => {
       });
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const report = alertButtons().find((b) => /إبلاغ/.test(b.text));
-      expect(report).toBeTruthy();
-      report?.onPress?.();
+      await pickOption(screen, 'إبلاغ عن الشركة');
       expect(handleOpenReport).not.toHaveBeenCalled();
       expect(mockAuthPresent).toHaveBeenCalledTimes(1);
     });
@@ -442,11 +439,7 @@ describe('CompanyProfileScreen', () => {
       shareProfile.mockClear();
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const share = alertButtons().find(
-        (b) => b.text === 'مشاركة الملف الشخصي',
-      );
-      expect(share).toBeTruthy();
-      share?.onPress?.();
+      await pickOption(screen, 'مشاركة الملف الشخصي');
       expect(shareProfile).toHaveBeenCalledWith(expect.any(String));
       expect(shareProfile.mock.calls[0][0]).not.toBe('');
     });
@@ -454,9 +447,7 @@ describe('CompanyProfileScreen', () => {
     it('offers «حظر الشركة», which asks to block the account and its profile', async () => {
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const block = alertButtons().find((b) => b.text === 'حظر الشركة');
-      expect(block).toBeTruthy();
-      block?.onPress?.();
+      await pickOption(screen, 'حظر الشركة');
       expect(mockAskToBlock).toHaveBeenCalledWith(
         { userId: 'user-1', identityId: 'comp-ident-1' },
         expect.any(String),
@@ -478,12 +469,9 @@ describe('CompanyProfileScreen', () => {
       mockBlocked = true;
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
-      const texts = alertButtons().map((b) => b.text);
-      expect(texts).toContain('إلغاء حظر الشركة');
-      expect(texts).not.toContain('حظر الشركة');
-      alertButtons()
-        .find((b) => b.text === 'إلغاء حظر الشركة')
-        ?.onPress?.();
+      expect(screen.getByText('إلغاء حظر الشركة')).toBeTruthy();
+      expect(screen.queryByText('حظر الشركة')).toBeNull();
+      await pickOption(screen, 'إلغاء حظر الشركة');
       expect(mockAskToUnblock).toHaveBeenCalledWith('user-1', expect.any(String));
     });
   });

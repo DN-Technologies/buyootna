@@ -1,4 +1,3 @@
-import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import CompanyWorkingHours from '@/shared/components/company/CompanyWorkingHours';
@@ -40,21 +39,12 @@ export default function CompanyAboutTab({
       {/* Working Hours */}
       <CompanyWorkingHours hours={workingHours} />
 
-      {/* Reviews Section Header & Toolbar */}
-      <View className="mb-4 flex-row items-center justify-between">
+      {/* Reviews Section Header: «الترتيب حسب» is in the summary below
+          (QA: it showed twice) */}
+      <View className="mb-4">
         <Text className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
           التقييمات
         </Text>
-        <TouchableOpacity
-          activeOpacity={0.7}
-          onPress={onOpenSort}
-          className="flex-row items-center gap-1.5"
-        >
-          <Feather name="sliders" size={14} color="#6B6A6A" />
-          <Text className="font-cairo-medium text-xs text-[#6B6A6A]">
-            الترتيب حسب
-          </Text>
-        </TouchableOpacity>
       </View>
 
       {/* Rating Breakdown & Share Opinion Button */}
