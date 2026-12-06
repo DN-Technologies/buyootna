@@ -4,9 +4,12 @@ import { Modal, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import StoryOptionsMenu, {
-  MENU_RED,
+  MENU_RED_LIGHT,
   type StoryMenuItem,
 } from '@/features/stories/components/StoryOptionsMenu';
+
+// The app's navy, for the menu's icons
+const ICON_NAVY = '#15304D';
 
 export interface ProfileOption {
   key: string;
@@ -23,7 +26,9 @@ interface ProfileOptionsButtonProps {
 /**
  * A profile's ⋮ and its menu, drawn the way the story's ⋮ menu is: a small
  * card right under ⋮, closed by a tap outside or back (QA: the centred
- * alert with full-width buttons didn't match the story's).
+ * alert with full-width buttons didn't match the story's). In the app's
+ * colours: a white card, navy icons, red for report and block (owner: the
+ * story's dark card didn't fit a white page).
  */
 export default function ProfileOptionsButton({
   options,
@@ -54,7 +59,7 @@ export default function ProfileOptionsButton({
   };
 
   const items: StoryMenuItem[] = options.map((option) => {
-    const color = option.destructive ? MENU_RED : '#FFFFFF';
+    const color = option.destructive ? MENU_RED_LIGHT : ICON_NAVY;
     return {
       key: option.key,
       label: option.label,
@@ -102,6 +107,7 @@ export default function ProfileOptionsButton({
           top={menuTop}
           items={items}
           onClose={close}
+          tone="light"
         />
       </Modal>
     </>
