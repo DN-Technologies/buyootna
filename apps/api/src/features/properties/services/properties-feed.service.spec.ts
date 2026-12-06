@@ -259,10 +259,64 @@ describe('PropertiesFeedService.findOne host card', () => {
     [{ showPhone: true, showWhatsapp: false }],
     [{ showPhone: false, showWhatsapp: true }],
     [{}],
-  ])('with either on (or an older ad) the number stays: %j', async (toggles) => {
-    withIdentity({ user: { phone: '+96550000000' } }, toggles);
+  ])(
+    'with either on (or an older ad) the number stays: %j',
+    async (toggles) => {
+      withIdentity({ user: { phone: '+96550000000' } }, toggles);
 
-    expect((await service.findOne('p1')).host.phone).toBe('+96550000000');
+      expect((await service.findOne('p1')).host.phone).toBe('+96550000000');
+    },
+  );
+
+  // QA: the ad's data carried the account's number with «اظهار رقم الهاتف» off
+  it("never sends the account's own phone or persona number in the raw identity", async () => {
+    withIdentity({
+      contactPhone: '+96551111111',
+      user: { phone: '+96550000000', settings: { showPhone: true } },
+    });
+
+    const ad = await service.findOne('p1');
+
+    const raw = JSON.stringify(ad.identity);
+    expect(raw).not.toContain('+96550000000');
+    expect(raw).not.toContain('+96551111111');
+    expect(ad.identity).not.toHaveProperty('contactPhone');
+    expect(ad.identity?.user).not.toHaveProperty('phone');
+    expect(ad.identity?.user).not.toHaveProperty('settings');
+  });
+
+  it("the owner's privacy switches off: nothing of the number goes out", async () => {
+    withIdentity(
+      {
+        user: {
+          phone: '+96550000000',
+          settings: { showPhone: false, showWhatsapp: false },
+        },
+      },
+      {
+        showPhone: true,
+        showWhatsapp: true,
+        phoneNumber: '+96550000000',
+        whatsappNumber: '+96550000000',
+      },
+    );
+
+    const ad = await service.findOne('p1');
+
+    expect(JSON.stringify(ad)).not.toContain('+96550000000');
+    expect(ad).toMatchObject({ showPhone: false, showWhatsapp: false });
+    expect(ad.host.phone).toBeNull();
+  });
+
+  it('only «اظهار رقم الهاتف» off: no call button, WhatsApp stays', async () => {
+    withIdentity(
+      { user: { phone: '+96550000000', settings: { showPhone: false } } },
+      { showPhone: true, showWhatsapp: true, phoneNumber: '+96550000000' },
+    );
+
+    const ad = await service.findOne('p1');
+
+    expect(ad).toMatchObject({ showPhone: false, showWhatsapp: true });
   });
 
   it('uses the user name when the identity has no name', async () => {
