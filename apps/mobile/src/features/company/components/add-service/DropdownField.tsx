@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useState, type ReactNode } from 'react';
+import { type ReactNode,useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { ChevronDownIcon } from '@/assets/icons/company-add';
@@ -13,6 +13,9 @@ interface DropdownFieldProps {
   onToggle: () => void;
   // A locked field shows its value greyed, with a padlock (Figma 8461:26357)
   locked?: boolean;
+  // The field's border: 1 unless a design says otherwise (the office's
+  // «إضافة خدمة», Figma 11104:54723, has 0.5)
+  borderWidth?: number;
   children: ReactNode;
 }
 
@@ -35,6 +38,7 @@ export default function DropdownField({
   isOpen,
   onToggle,
   locked = false,
+  borderWidth = 1,
   children,
 }: DropdownFieldProps) {
   const [panelHeight, setPanelHeight] = useState(0);
@@ -61,7 +65,8 @@ export default function DropdownField({
         activeOpacity={locked ? 1 : 0.7}
         disabled={locked}
         onPress={onToggle}
-        className="h-[46px] w-full flex-row items-center justify-between gap-2 rounded-[6px] border border-[#ECECEC] bg-white px-3"
+        className="h-[46px] w-full flex-row items-center justify-between gap-2 rounded-[6px] border-[#ECECEC] bg-white px-3"
+        style={{ borderWidth }}
       >
         <Text
           testID={`${testID}-value`}
