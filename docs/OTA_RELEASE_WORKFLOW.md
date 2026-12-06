@@ -30,6 +30,34 @@ subscribes to the `production` channel and will pull whatever was most
 recently published with `eas update --channel production` (subject to the
 runtime-version match above).
 
+### What users see when an update arrives
+
+The app drives its own checks (`checkAutomatically: 'NEVER'` in
+`app.config.ts`), and from this change on it **restarts itself into a
+downloaded update** (`src/shared/updates/otaReload.ts`):
+
+- **On launch** (`src/app/index.tsx`, `UpdateGate`): it checks (6 s), and
+  if there's an update it downloads it (20 s) behind the navy screen with
+  «جاري تحميل التحديث… NN%». Then «جاري تطبيق التحديث…», and once the
+  screen has settled it restarts behind a native navy screen
+  (`Updates.reloadAsync({ reloadScreenOptions })`). Home opens on the new
+  update.
+- **On return after 10+ minutes away**
+  (`src/shared/updates/useOtaResumeReload.ts`): the same check and
+  download, silently. It restarts only if the update is ready within 8 s
+  of the return, and never while a text field is focused, during
+  checkout / payment, or during a story upload. Otherwise the update waits
+  for the next return or launch.
+- **Guard:** a reload is marked in AsyncStorage before it runs and cleared
+  when home opens. A mark found long after, or a second start without
+  reaching home, means the reload didn't land. That phone then stops
+  restarting by itself (`ota-reload-disabled`, reported to Sentry) and goes
+  back to applying updates on its next cold start. An earlier version
+  reloaded inside the first launch effect and crashed on open (commit
+  `09e8a363`).
+- **The first OTA carrying this still needs one manual restart** to start
+  running. Every OTA after it restarts by itself.
+
 ## 2. Native binaries without `expo-updates` can't receive OTA — confirmed working otherwise
 
 `expo-updates` support requires a native build that includes it. Any
