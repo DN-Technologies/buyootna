@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { useStoryPostActions } from '../hooks/useStoryPostActions';
@@ -6,12 +7,13 @@ import { useStoryPostActions } from '../hooks/useStoryPostActions';
 /**
  * The story being posted, in «الآن» beside «قصة جديدة»: «جاري التجهيز…»
  * while its video is compressed, then the upload's percentage (WhatsApp
- * style; owner: nothing showed after «نشر»). A failed one offers
+ * style; owner: nothing showed after «نشر»). A tap opens it while it
+ * posts (/stories/pending, owner: like WhatsApp), where a failed one offers
  * «إعادة المحاولة» or «حذف». Once posted, the live story takes its place.
  */
 export default function StudioUploadCard() {
-  const { post, preparing, uploading, failed, percent, askAboutFailed } =
-    useStoryPostActions();
+  const router = useRouter();
+  const { post, preparing, uploading, failed, percent } = useStoryPostActions();
   if (!post) return null;
 
   const label = preparing ? 'جاري التجهيز…' : uploading ? 'جاري النشر…' : 'تعذر النشر';
@@ -22,8 +24,7 @@ export default function StudioUploadCard() {
       accessibilityRole="button"
       accessibilityLabel={uploading ? `${label} ${percent}%` : label}
       activeOpacity={0.85}
-      disabled={!failed}
-      onPress={askAboutFailed}
+      onPress={() => router.push('/stories/pending' as never)}
       className="h-[160px] w-[100px] overflow-hidden rounded-[18px] bg-[#F1F5F9]"
     >
       {post.previewUri ? (

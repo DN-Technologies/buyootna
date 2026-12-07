@@ -86,8 +86,13 @@ export async function publishStory(
 }
 
 const serverMessage = (error: unknown) => {
-  const message = (error as { response?: { data?: { message?: unknown } } })
-    ?.response?.data?.message;
+  const response = (
+    error as { response?: { status?: number; data?: { message?: unknown } } }
+  )?.response;
+  // A server fault says nothing useful to the author (QA: «Internal server
+  // error» in English): the generic Arabic message instead
+  if ((response?.status ?? 0) >= 500) return null;
+  const message = response?.data?.message;
   return typeof message === 'string' ? message : null;
 };
 

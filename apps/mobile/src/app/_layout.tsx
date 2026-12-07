@@ -243,6 +243,11 @@ function RootLayout() {
                     name="stories/new"
                     options={{ presentation: 'fullScreenModal' }}
                   />
+                  {/* The story being posted, opened while it uploads */}
+                  <Stack.Screen
+                    name="stories/pending"
+                    options={{ presentation: 'fullScreenModal', animation: 'fade' }}
+                  />
                   <Stack.Screen
                     name="reels/index"
                     options={{ presentation: 'fullScreenModal', animation: 'fade' }}
