@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import {
+  IsIn,
+  IsISO8601,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 
 /** «رقم الرخصة»: 5 to 10 digits. */
 export const LICENSE_NUMBER_PATTERN = /^\d{5,10}$/;
@@ -31,6 +38,23 @@ export class SubmitVerificationDto {
   @IsString()
   @MaxLength(50)
   licenseExpiry?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'The expiry as an ISO date (sent with licenseExpiry). Without it the text is read as a date',
+  })
+  @IsOptional()
+  @IsISO8601()
+  licenseExpiryDate?: string;
+
+  @ApiPropertyOptional({
+    enum: ['NEW', 'RENEWAL'],
+    description:
+      'RENEWAL: «تحديث البيانات» of a verified account whose licence expires within 30 days. Number and activity stay; licenseExpiry is required, the image optional',
+  })
+  @IsOptional()
+  @IsIn(['NEW', 'RENEWAL'])
+  kind?: 'NEW' | 'RENEWAL';
 }
 
 /** The admin's reason per field it sends back (any subset). */
@@ -70,9 +94,11 @@ export class VerificationRequestResponseDto {
   @ApiProperty() id!: string;
   @ApiProperty({ enum: ['PENDING', 'CHANGES_REQUESTED', 'APPROVED'] })
   status!: string;
+  @ApiProperty({ enum: ['NEW', 'RENEWAL'] }) kind!: string;
   @ApiProperty({ nullable: true }) licenseActivity!: string | null;
   @ApiProperty() licenseNumber!: string;
   @ApiProperty({ nullable: true }) licenseExpiry!: string | null;
+  @ApiProperty({ nullable: true }) licenseExpiresAt!: Date | null;
   @ApiProperty() licenseFileUrl!: string;
   @ApiProperty({ nullable: true }) licenseFileName!: string | null;
   @ApiProperty({ nullable: true }) licenseFileSize!: number | null;
@@ -88,8 +114,26 @@ export class VerificationRequestResponseDto {
   @ApiProperty() createdAt!: Date;
 }
 
+export class VerifiedLicenseDto {
+  @ApiProperty({ nullable: true }) licenseNumber!: string | null;
+  @ApiProperty({ nullable: true }) licenseActivity!: string | null;
+  @ApiProperty({ nullable: true }) licenseExpiry!: string | null;
+  @ApiProperty({ nullable: true }) licenseExpiresAt!: Date | null;
+}
+
 export class MyVerificationResponseDto {
   @ApiProperty() isVerified!: boolean;
+  @ApiProperty({
+    description:
+      'Verified, the licence expires within 30 days and no request is open: «تحديث البيانات»',
+  })
+  renewalDue!: boolean;
+  @ApiProperty({
+    nullable: true,
+    type: VerifiedLicenseDto,
+    description: 'The verified licence (null when not verified)',
+  })
+  license!: VerifiedLicenseDto | null;
   @ApiProperty({ nullable: true, type: VerificationRequestResponseDto })
   request!: VerificationRequestResponseDto | null;
 }

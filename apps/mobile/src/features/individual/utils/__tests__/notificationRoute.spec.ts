@@ -1,4 +1,7 @@
-import { getNotificationRoute } from '@/features/individual/utils/notificationRoute';
+import {
+  getNotificationRoute,
+  opensAsPersona,
+} from '@/features/individual/utils/notificationRoute';
 import type { AppNotification } from '@/shared/api/notifications.service';
 
 const notification = (overrides: Partial<AppNotification>): AppNotification => ({
@@ -58,5 +61,56 @@ describe('getNotificationRoute', () => {
         notification({ type: 'REQUEST_REPLY', data: { requestId: 'req-1' } }),
       ),
     ).toBe('/request-details/req-1');
+  });
+
+  // «طلب التوثيق»: tapping a notice used to do nothing
+  describe('verification notices', () => {
+    const typeOf = (id: string) =>
+      ({ 'company-1': 'COMPANY', 'office-1': 'OFFICE', 'person-1': 'INDIVIDUAL' })[
+        id
+      ];
+
+    it('open the screen the API names', () => {
+      expect(
+        getNotificationRoute(
+          notification({
+            type: 'IDENTITY_LICENSE_EXPIRING',
+            identityId: 'company-1',
+            data: { route: '/company-verification-submit?mode=renew' },
+          }),
+          typeOf,
+        ),
+      ).toBe('/company-verification-submit?mode=renew');
+    });
+
+    it.each([
+      ['IDENTITY_APPROVED', 'company-1', '/company-more'],
+      ['IDENTITY_REJECTED', 'company-1', '/company-verification'],
+      ['IDENTITY_EDIT_REQUESTED', 'office-1', '/(office)/(more)/office-verification'],
+      [
+        'IDENTITY_LICENSE_EXPIRING',
+        'office-1',
+        '/(office)/(more)/office-verification-submit?mode=renew',
+      ],
+    ] as const)('older %s for %s opens %s', (type, identityId, route) => {
+      expect(
+        getNotificationRoute(notification({ type, identityId, data: null }), typeOf),
+      ).toBe(route);
+    });
+
+    it("open nothing for a persona that isn't a company or office", () => {
+      expect(
+        getNotificationRoute(
+          notification({ type: 'IDENTITY_APPROVED', identityId: 'person-1' }),
+          typeOf,
+        ),
+      ).toBeNull();
+    });
+  });
+
+  it('opens verification notices and requests as their persona', () => {
+    expect(opensAsPersona('IDENTITY_REJECTED')).toBe(true);
+    expect(opensAsPersona('REQUEST_RECEIVED')).toBe(true);
+    expect(opensAsPersona('ALERT_MATCH')).toBe(false);
   });
 });

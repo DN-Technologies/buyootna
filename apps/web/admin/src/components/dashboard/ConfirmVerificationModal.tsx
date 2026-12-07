@@ -16,8 +16,9 @@ export default function ConfirmVerificationModal({
   onConfirm,
   isLoading = false,
 }: ConfirmVerificationModalProps) {
-  const [notifyEmail, setNotifyEmail] = useState(false)
-  const [notifyInApp, setNotifyInApp] = useState(false)
+  // On by default (owner): the company hears the decision unless unticked
+  const [notifyEmail, setNotifyEmail] = useState(true)
+  const [notifyInApp, setNotifyInApp] = useState(true)
 
   if (!isOpen) return null
 

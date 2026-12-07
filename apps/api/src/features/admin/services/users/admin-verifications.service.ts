@@ -185,6 +185,10 @@ export class AdminVerificationsService {
       const request = row.identity.verificationRequests[0] ?? null;
       const licence = request ?? row;
       const displayStatus = providerDisplayStatus(row);
+      // «تحديث البيانات» of a verified account: still «موثق», but waiting
+      const reviewable =
+        displayStatus !== 'موثق' ||
+        request?.status === VerificationStatus.PENDING;
       return {
         identityId: row.identityId,
         userId: user.id,
@@ -198,8 +202,7 @@ export class AdminVerificationsService {
             : ('نشط' as const),
         attachmentsText: licence.licenseFileUrl ? '1' : '0',
         sentAt: (request?.submittedAt ?? row.createdAt).toISOString(),
-        actionLabel:
-          displayStatus === 'موثق' ? ('عرض' as const) : ('مراجعة' as const),
+        actionLabel: reviewable ? ('مراجعة' as const) : ('عرض' as const),
         licenseNumber: licence.licenseNumber,
         licenseActivity: licence.licenseActivity,
         licenseExpiry: licence.licenseExpiry,
@@ -207,6 +210,9 @@ export class AdminVerificationsService {
         // The «طلب التوثيق» (null: none sent)
         verificationRequestId: request?.id ?? null,
         verificationRequestStatus: request?.status ?? null,
+        // RENEWAL: «تجديد»; currentLicenseExpiry is the expiry it replaces
+        verificationRequestKind: request?.kind ?? null,
+        currentLicenseExpiry: row.isVerified ? row.licenseExpiry : null,
         verificationIssues: request?.issues ?? null,
         logoUrl: row.logoUrl,
         createdAt: row.createdAt.toISOString(),

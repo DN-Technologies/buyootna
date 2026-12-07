@@ -172,10 +172,10 @@ export const mobileCompany: DocSection = {
         ar: ["كتابة 50 رقماً تُبقي 10.", "رقم واحد ثم «ارسال الطلب»: الرسالة تحت الحقل ولا يُرسل.", "5 أو 10 أرقام: يُرسل كما كان."],
       },
       testScenarios: {
-        en: ["As an unverified company: المزيد → طلب التوثيق; try 1, 4, 5, 10 and 50 digits, and Arabic digits.", "Automated: CompanyVerification.spec, company-verification.dto.spec."],
-        ar: ["كشركة غير موثقة: جرّب 1 و4 و5 و10 و50 رقماً وأرقاماً عربية.", "آلياً: CompanyVerification.spec وcompany-verification.dto.spec."],
+        en: ["As an unverified company: المزيد → طلب التوثيق; try 1, 4, 5, 10 and 50 digits, and Arabic digits.", "Automated: SubmitVerificationScreen.spec, company-verification.dto.spec."],
+        ar: ["كشركة غير موثقة: جرّب 1 و4 و5 و10 و50 رقماً وأرقاماً عربية.", "آلياً: SubmitVerificationScreen.spec وcompany-verification.dto.spec."],
       },
-      updatedIn: "fix/license-number-length",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "company-signup-figma-redesign",
@@ -217,23 +217,23 @@ export const mobileCompany: DocSection = {
     {
       id: "verification-sheet-resets-on-close",
       title: {
-        en: "Verification request: closing the sheet without sending clears what was typed",
-        ar: "طلب التوثيق: إغلاق النافذة دون إرسال يمسح ما تم إدخاله",
+        en: "Verification request: leaving the form without sending clears what was typed",
+        ar: "طلب التوثيق: الخروج من النموذج دون إرسال يمسح ما تم إدخاله",
       },
       priority: "P2",
       story: {
-        en: "QA (Low): «طلب التوثيق» kept the licence number, image, activity and date typed in it after being closed without sending (swipe down, tap outside, ×), so it reopened with the old inputs. The form was only cleared after a successful send. It is now cleared whenever the sheet closes (the sheet's onDismiss), so it always reopens empty. The registered specialty (shown fixed) still comes from the profile.",
-        ar: "QA (منخفض): كانت نافذة «طلب التوثيق» تحتفظ برقم الرخصة والصورة والنشاط والتاريخ بعد إغلاقها دون إرسال (السحب للأسفل، الضغط خارجها، ×)، فتُفتح بالبيانات القديمة. كان النموذج يُمسح فقط بعد الإرسال الناجح. صار يُمسح كلما أُغلقت النافذة، فتُفتح فارغة دائماً. ويبقى التخصص المسجل كما هو من الملف.",
+        en: "QA (Low): «طلب التوثيق» kept the licence number, image, activity and date typed in it after being closed without sending (swipe down, tap outside, ×), so it reopened with the old inputs. The form was only cleared after a successful send. It was then cleared whenever the sheet closed. «تقديم طلب توثيق» is now a page (Figma 10541:181051): going back leaves it, and it always opens empty. The registered specialty (shown fixed) still comes from the profile.",
+        ar: "QA (منخفض): كانت نافذة «طلب التوثيق» تحتفظ برقم الرخصة والصورة والنشاط والتاريخ بعد إغلاقها دون إرسال (السحب للأسفل، الضغط خارجها، ×)، فتُفتح بالبيانات القديمة. كان النموذج يُمسح فقط بعد الإرسال الناجح. ثم صار يُمسح كلما أُغلقت النافذة. و«تقديم طلب توثيق» الآن صفحة: الرجوع يتركها وتُفتح فارغة دائماً. ويبقى التخصص المسجل كما هو من الملف.",
       },
       acceptanceCriteria: {
-        en: ["Type a licence number and pick an image, close the sheet (swipe, outside or ×), reopen: the form is empty.", "Sending still works and the sheet reopens empty after it."],
-        ar: ["أدخل رقم رخصة واختر صورة ثم أغلق النافذة وأعد فتحها: النموذج فارغ.", "الإرسال ما زال يعمل وتُفتح النافذة فارغة بعده."],
+        en: ["Type a licence number and pick an image, go back, reopen «طلب توثيق»: the form is empty.", "Sending still works and the page opens empty after it."],
+        ar: ["أدخل رقم رخصة واختر صورة ثم ارجع وأعد فتح «طلب توثيق»: النموذج فارغ.", "الإرسال ما زال يعمل وتُفتح الصفحة فارغة بعده."],
       },
       testScenarios: {
-        en: ["As an unverified company: المزيد → طلب التوثيق; fill, close each way, reopen.", "Automated: CompanyVerification.spec (closed without sending, it opens empty)."],
-        ar: ["كشركة غير موثقة: املأ النموذج وأغلقه بكل طريقة وأعد فتحه.", "آلياً: CompanyVerification.spec."],
+        en: ["As an unverified company: المزيد → طلب التوثيق; fill, go back, reopen.", "Automated: SubmitVerificationScreen.spec."],
+        ar: ["كشركة غير موثقة: املأ النموذج ثم ارجع وأعد فتحه.", "آلياً: SubmitVerificationScreen.spec."],
       },
-      updatedIn: "fix/verification-sheet-reset",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "verification-image-required-mark",
@@ -243,18 +243,18 @@ export const mobileCompany: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "QA (Low): in «طلب التوثيق» the licence image is required — the request can't be sent without it («صورة الرخصة مطلوبة») — but its label «الصورة» had no *, so it looked optional until sending. It now uses the sheet's FieldLabel with the red *, like «رقم الرخصة» (and an office's «النشاط»). A company's «النشاط» and «تاريخ انتهاء» stay unmarked: they may be left empty.",
-        ar: "QA (منخفض): في «طلب التوثيق» صورة الرخصة مطلوبة — لا يُرسل الطلب دونها — لكن عنوانها «الصورة» كان بلا *، فبدت اختيارية حتى الإرسال. صار يظهر بعلامة * الحمراء مثل «رقم الرخصة» (و«النشاط» للمكتب). ويبقى «النشاط» للشركة و«تاريخ انتهاء» دون علامة لأنهما اختياريان.",
+        en: "QA (Low): in «طلب التوثيق» the licence image is required — the request can't be sent without it («صورة الرخصة مطلوبة») — but its label «الصورة» had no *, so it looked optional until sending. It now has the red *, like «رقم الرخصة» (and an office's «النشاط»); on the page (Figma 10541:181051) the label reads «صورة الرخصة». A company's «النشاط» and «تاريخ انتهاء» stay unmarked: they may be left empty. On a renewal («تحديث البيانات») the image is optional and unmarked, and the expiry is marked.",
+        ar: "QA (منخفض): في «طلب التوثيق» صورة الرخصة مطلوبة — لا يُرسل الطلب دونها — لكن عنوانها «الصورة» كان بلا *، فبدت اختيارية حتى الإرسال. صار يظهر بعلامة * الحمراء مثل «رقم الرخصة» (و«النشاط» للمكتب)، وعنوانه في الصفحة «صورة الرخصة». وفي التجديد («تحديث البيانات») الصورة اختيارية دون علامة وتاريخ الانتهاء بعلامة. ويبقى «النشاط» للشركة و«تاريخ انتهاء» دون علامة لأنهما اختياريان.",
       },
       acceptanceCriteria: {
-        en: ["«الصورة» shows a red * in the verification request sheet, as «رقم الرخصة» does.", "Sending without an image still says «صورة الرخصة مطلوبة»."],
-        ar: ["«الصورة» تظهر بعلامة * حمراء في نافذة طلب التوثيق مثل «رقم الرخصة».", "الإرسال دون صورة ما زال يُظهر «صورة الرخصة مطلوبة»."],
+        en: ["«صورة الرخصة» shows a red * on the verification request page, as «رقم الرخصة» does.", "Sending without an image still says «صورة الرخصة مطلوبة»."],
+        ar: ["«صورة الرخصة» تظهر بعلامة * حمراء في صفحة طلب التوثيق مثل «رقم الرخصة».", "الإرسال دون صورة ما زال يُظهر «صورة الرخصة مطلوبة»."],
       },
       testScenarios: {
-        en: ["As an unverified company: المزيد → طلب التوثيق; check the labels.", "Automated: CompanyVerification.spec (required marks)."],
-        ar: ["كشركة غير موثقة: المزيد ← طلب التوثيق وتحقق من العناوين.", "آلياً: CompanyVerification.spec."],
+        en: ["As an unverified company: المزيد → طلب التوثيق; check the labels.", "Automated: SubmitVerificationScreen.spec (required marks)."],
+        ar: ["كشركة غير موثقة: المزيد ← طلب التوثيق وتحقق من العناوين.", "آلياً: SubmitVerificationScreen.spec."],
       },
-      updatedIn: "fix/verification-license-required",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-profile-cover",
@@ -315,10 +315,10 @@ export const mobileCompany: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["المزيد › طلب التوثيق › صورة الرخصة: try each source.", "Automated: pickLicense.spec, CompanyVerification.spec."],
-        ar: ["المزيد › طلب التوثيق › صورة الرخصة: جرّب كل مصدر.", "آلياً: pickLicense.spec وCompanyVerification.spec."],
+        en: ["المزيد › طلب التوثيق › صورة الرخصة: try each source.", "Automated: pickLicense.spec, SubmitVerificationScreen.spec."],
+        ar: ["المزيد › طلب التوثيق › صورة الرخصة: جرّب كل مصدر.", "آلياً: pickLicense.spec وSubmitVerificationScreen.spec."],
       },
-      updatedIn: "fix/license-upload-source",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-verification-expiry-picker-window",
@@ -344,10 +344,10 @@ export const mobileCompany: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["المزيد › طلب التوثيق › تاريخ الانتهاء on an iPhone with a notch.", "Automated: ExpiryDatePicker.spec, CompanyVerification.spec."],
-        ar: ["المزيد › طلب التوثيق › تاريخ الانتهاء على آيفون بنتوء.", "آلياً: ExpiryDatePicker.spec وCompanyVerification.spec."],
+        en: ["المزيد › طلب التوثيق › تاريخ الانتهاء on an iPhone with a notch.", "Automated: ExpiryDatePicker.spec, SubmitVerificationScreen.spec."],
+        ar: ["المزيد › طلب التوثيق › تاريخ الانتهاء على آيفون بنتوء.", "آلياً: ExpiryDatePicker.spec وSubmitVerificationScreen.spec."],
       },
-      updatedIn: "fix/verification-sheet-safe-area",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-provider-signup-phone-verified",
@@ -825,38 +825,156 @@ export const mobileCompany: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "On المزيد the company card has a second button beside تعديل that follows its verification (Figma 10305:134994 – 10312:142425). «طلب توثيق» opens «تقديم طلب توثيق»: النشاط, رقم الرخصة (required), تاريخ انتهاء and the licence image (required, up to 10 MB); «ارسال الطلب» shows «تم إرسال طلبك بنجاح». The button then reads «طلبك قيد المراجعة» and opens «تفاصيل طلب التوثيق» with what was sent. If the admin sends fields back it reads «استكمال البيانات» and opens «استكمال بيانات طلب التوثيق»: each field sent back with the admin's reason and a way to fix it, the rest listed as accepted, and «اعادة ارسال الطلب». Once approved it reads «حساب موثق», the badge shows next to the name, and «حسابك موثق بنجاح» shows once. Company edit profile no longer edits the licence; it keeps «التخصص».",
-        ar: "في المزيد أصبح لبطاقة الشركة زر ثانٍ بجانب تعديل يتبع حالة التوثيق. «طلب توثيق» يفتح «تقديم طلب توثيق»: النشاط ورقم الرخصة (مطلوب) وتاريخ الانتهاء وصورة الرخصة (مطلوبة، حتى 10 ميجا)؛ و«ارسال الطلب» يظهر «تم إرسال طلبك بنجاح». ثم يصبح الزر «طلبك قيد المراجعة» ويفتح «تفاصيل طلب التوثيق». وإن أعاد المشرف حقولاً يصبح «استكمال البيانات» ويفتح «استكمال بيانات طلب التوثيق»: كل حقل مع سببه وطريقة تعديله، والباقي مقبول، ثم «اعادة ارسال الطلب». وعند الاعتماد يصبح «حساب موثق» وتظهر الشارة بجانب الاسم و«حسابك موثق بنجاح» مرة واحدة. ولم يعد تعديل الملف يعدّل الرخصة؛ يبقى فيه «التخصص».",
+        en: "On المزيد the company card has a second button beside تعديل that follows its verification (Figma 11312:200011 – 10541:181179). «طلب توثيق» opens the «تقديم طلب توثيق» page (no longer a sheet): the blue badge and «أكمل بيانات شركتك…», then النشاط (a company's registered specialty, locked; an office ticks its activities in a dropdown), رقم الرخصة (required, 5–10 digits), تاريخ انتهاء and صورة الرخصة (required, up to 10 MB; once picked, the file and «استبدال صورة الرخصة»), and «ارسال الطلب» in a floating bar. Sent, the page closes and «تم إرسال طلبك بنجاح» shows over المزيد. The button then reads «طلبك قيد المراجعة» (blue) and opens «تفاصيل طلب التوثيق»: the blue clock, «تم استلام بياناتك بنجاح…», and «بيانات الرخصة» with the send time. If the admin sends fields back it reads «استكمال البيانات» (yellow) and opens «استكمال بيانات طلب التوثيق»: the amber warning, each field sent back in its card with the admin's reason (the image with a drop zone, the number with «ادخل رقم الرخصة»), «بيانات أخرى مقبولة», and «اعادة ارسال الطلب». Once approved it reads «حساب موثق» greyed out (nothing to press), the badge shows next to the name, and «حسابك موثق بنجاح» shows once. Company edit profile no longer edits the licence; it keeps «التخصص».",
+        ar: "في المزيد لبطاقة الشركة زر ثانٍ بجانب تعديل يتبع حالة التوثيق. «طلب توثيق» يفتح صفحة «تقديم طلب توثيق» (لم تعد نافذة): الشارة الزرقاء و«أكمل بيانات شركتك…»، ثم النشاط (تخصص الشركة المسجل مقفلاً؛ والمكتب يختار أنشطته من قائمة منسدلة) ورقم الرخصة (مطلوب، 5–10 أرقام) وتاريخ الانتهاء وصورة الرخصة (مطلوبة، حتى 10 ميجا؛ وبعد اختيارها يظهر الملف و«استبدال صورة الرخصة»)، و«ارسال الطلب» في شريط عائم. بعد الإرسال تُغلق الصفحة ويظهر «تم إرسال طلبك بنجاح» فوق المزيد. ثم يصبح الزر «طلبك قيد المراجعة» (أزرق) ويفتح «تفاصيل طلب التوثيق»: الساعة الزرقاء و«تم استلام بياناتك بنجاح…» و«بيانات الرخصة» مع وقت الإرسال. وإن أعاد المشرف حقولاً يصبح «استكمال البيانات» (أصفر) ويفتح «استكمال بيانات طلب التوثيق»: علامة التنبيه، وكل حقل معاد في بطاقته مع سبب المشرف (الصورة مع منطقة الرفع، والرقم مع «ادخل رقم الرخصة»)، و«بيانات أخرى مقبولة»، و«اعادة ارسال الطلب». وعند الاعتماد يصبح «حساب موثق» رمادياً لا يُضغط، وتظهر الشارة بجانب الاسم و«حسابك موثق بنجاح» مرة واحدة. ولم يعد تعديل الملف يعدّل الرخصة؛ يبقى فيه «التخصص».",
       },
       acceptanceCriteria: {
         en: [
-          "The button shows the right state: طلب توثيق / طلبك قيد المراجعة / استكمال البيانات / حساب موثق.",
-          "The form can't be sent without the licence number and image.",
-          "«استكمال البيانات» asks only the fields sent back and sends only those.",
+          "The button shows the right state: طلب توثيق / طلبك قيد المراجعة / استكمال البيانات / حساب موثق (grey, disabled) / تحديث البيانات.",
+          "«تقديم طلب توثيق» is a full page as Figma 10541:181051 and can't be sent without the licence number and image.",
+          "After sending, the page closes and «تم إرسال طلبك بنجاح» shows over المزيد.",
+          "«استكمال البيانات» asks only the fields sent back and sends only those; a sent-back image shows the drop zone, then the file and «استبدال صورة الرخصة».",
           "«حسابك موثق بنجاح» shows once after approval.",
           "Company edit profile has «التخصص» and no licence fields.",
         ],
         ar: [
-          "الزر يعرض الحالة الصحيحة: طلب توثيق / طلبك قيد المراجعة / استكمال البيانات / حساب موثق.",
-          "لا يُرسل النموذج دون رقم الرخصة وصورتها.",
-          "«استكمال البيانات» يطلب الحقول المعادة فقط ويرسلها فقط.",
+          "الزر يعرض الحالة الصحيحة: طلب توثيق / طلبك قيد المراجعة / استكمال البيانات / حساب موثق (رمادي معطّل) / تحديث البيانات.",
+          "«تقديم طلب توثيق» صفحة كاملة كما في Figma 10541:181051 ولا تُرسل دون رقم الرخصة وصورتها.",
+          "بعد الإرسال تُغلق الصفحة ويظهر «تم إرسال طلبك بنجاح» فوق المزيد.",
+          "«استكمال البيانات» يطلب الحقول المعادة فقط ويرسلها فقط؛ والصورة المعادة تعرض منطقة الرفع ثم الملف و«استبدال صورة الرخصة».",
           "«حسابك موثق بنجاح» يظهر مرة واحدة بعد الاعتماد.",
           "تعديل ملف الشركة فيه «التخصص» دون حقول الرخصة.",
         ],
       },
       testScenarios: {
         en: [
-          "New company: المزيد → «طلب توثيق» → fill and send → «تم إرسال طلبك بنجاح»; the button reads «طلبك قيد المراجعة» and opens the details.",
-          "In the admin, request edits on رقم الرخصة only: the app shows «استكمال البيانات»; fix the number and resend.",
-          "Approve in the admin: «حساب موثق», the badge by the name, and «حسابك موثق بنجاح» once.",
+          "New company: المزيد → «طلب توثيق» → fill and send → back on المزيد, «تم إرسال طلبك بنجاح»; the button reads «طلبك قيد المراجعة» and opens the details. Compare each screen with its frame.",
+          "In the admin, request edits on صورة الرخصة and رقم الرخصة: the app shows «استكمال البيانات»; pick a new image (the file and «استبدال صورة الرخصة» appear), type the number, resend.",
+          "Approve in the admin: «حساب موثق» greyed and not pressable, the badge by the name, and «حسابك موثق بنجاح» once.",
+          "Automated: CompanyVerificationAction.spec, SubmitVerificationScreen.spec, CompleteVerificationScreen.spec, verificationState.spec.",
         ],
         ar: [
-          "شركة جديدة: المزيد ← «طلب توثيق» ← املأ وأرسل ← «تم إرسال طلبك بنجاح»؛ ويصبح الزر «طلبك قيد المراجعة» ويفتح التفاصيل.",
-          "في لوحة الإدارة اطلب تعديل رقم الرخصة فقط: يظهر في التطبيق «استكمال البيانات»؛ عدّل الرقم وأعد الإرسال.",
-          "اعتمد في لوحة الإدارة: «حساب موثق» والشارة بجانب الاسم و«حسابك موثق بنجاح» مرة واحدة.",
+          "شركة جديدة: المزيد ← «طلب توثيق» ← املأ وأرسل ← في المزيد يظهر «تم إرسال طلبك بنجاح»؛ ويصبح الزر «طلبك قيد المراجعة» ويفتح التفاصيل. قارن كل شاشة بتصميمها.",
+          "في لوحة الإدارة اطلب تعديل صورة الرخصة ورقمها: يظهر في التطبيق «استكمال البيانات»؛ اختر صورة جديدة (يظهر الملف و«استبدال صورة الرخصة») واكتب الرقم وأعد الإرسال.",
+          "اعتمد في لوحة الإدارة: «حساب موثق» رمادي لا يُضغط والشارة بجانب الاسم و«حسابك موثق بنجاح» مرة واحدة.",
+          "آلياً: CompanyVerificationAction.spec وSubmitVerificationScreen.spec وCompleteVerificationScreen.spec وverificationState.spec.",
         ],
       },
-      updatedIn: "feat/company-verification-request",
+      figmaFrameUrls: [
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181051&m=dev",
+          label: { en: "Submit page", ar: "صفحة الإرسال" },
+        },
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181199&m=dev",
+          label: { en: "Request details", ar: "تفاصيل الطلب" },
+        },
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-180969&m=dev",
+          label: { en: "Complete the request", ar: "استكمال الطلب" },
+        },
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181179&m=dev",
+          label: { en: "Verified", ar: "تم التوثيق" },
+        },
+      ],
+      updatedIn: "feat/verification-figma",
+    },
+    {
+      id: "mobile-verification-renewal",
+      title: {
+        en: "«تحديث البيانات»: a verified company or office renews its licence before it expires",
+        ar: "«تحديث البيانات»: الشركة أو المكتب الموثق يجدد رخصته قبل انتهائها",
+      },
+      priority: "P1",
+      story: {
+        en: "New (owner, Figma 10541:181264, 10541:181414, 10541:181415). From 30 days before a verified account's licence expires, its card's second button reads «تحديث البيانات» (yellow, the book-and-pen icon) instead of the grey «حساب موثق». It opens «تقديم طلب توثيق» in renewal mode: «اقترب موعد انتهاء رخصة شركتك…» (مكتبك for an office), النشاط and رقم الرخصة greyed with a padlock (they stay as verified), تاريخ انتهاء required, and صورة الرخصة optional (the verified image is kept unless a new one is picked). Sent, the button reads «طلبك قيد المراجعة» and the «موثق» badge stays while it is reviewed; if the admin sends fields back it reads «استكمال البيانات» as for a first request. Approved, the new expiry is the licence's and the button is «حساب موثق» again. What happens when a licence actually expires without renewal is not decided yet: the badge stays. Behind the `license-renewal` feature flag, OFF on every server until an admin turns it on («مفاتيح الميزات»; testers first): while off, the button stays «حساب موثق» and no reminder is sent.",
+        ar: "جديد (المالك). قبل انتهاء رخصة الحساب الموثق بـ30 يوماً يصبح الزر الثاني في بطاقته «تحديث البيانات» (أصفر، أيقونة الكتاب والقلم) بدل «حساب موثق» الرمادي. ويفتح «تقديم طلب توثيق» في وضع التجديد: «اقترب موعد انتهاء رخصة شركتك…» (مكتبك للمكتب)، والنشاط ورقم الرخصة رماديان بقفل (يبقيان كما وُثّقا)، وتاريخ الانتهاء مطلوب، وصورة الرخصة اختيارية (تبقى الصورة الموثقة ما لم تُختر جديدة). بعد الإرسال يصبح الزر «طلبك قيد المراجعة» وتبقى شارة «موثق» أثناء المراجعة؛ وإن أعاد المشرف حقولاً يصبح «استكمال البيانات» كالطلب الأول. وعند الاعتماد يصبح تاريخ الانتهاء الجديد هو تاريخ الرخصة ويعود الزر «حساب موثق». ولم يُحدد بعد ما يحدث عند انتهاء الرخصة دون تجديد: تبقى الشارة. والميزة خلف مفتاح `license-renewal`، مطفأ على كل خادم حتى يشغّله المشرف («مفاتيح الميزات»؛ للمختبرين أولاً): ما دام مطفأً يبقى الزر «حساب موثق» ولا يُرسل تذكير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A verified account whose licence expires within 30 days sees «تحديث البيانات»; more than 30 days away, «حساب موثق».",
+          "The renewal form shows النشاط and رقم الرخصة locked, and needs only the new expiry.",
+          "Sent without a new image, the verified image is kept.",
+          "While it is reviewed the button reads «طلبك قيد المراجعة» and the badge stays.",
+          "Approved: the new expiry shows in the admin and the button is «حساب موثق».",
+        ],
+        ar: [
+          "الحساب الموثق الذي تنتهي رخصته خلال 30 يوماً يرى «تحديث البيانات»؛ وأبعد من ذلك «حساب موثق».",
+          "نموذج التجديد يعرض النشاط ورقم الرخصة مقفلين ويطلب تاريخ الانتهاء الجديد فقط.",
+          "عند الإرسال دون صورة جديدة تبقى الصورة الموثقة.",
+          "أثناء المراجعة يصبح الزر «طلبك قيد المراجعة» وتبقى الشارة.",
+          "عند الاعتماد يظهر تاريخ الانتهاء الجديد في لوحة الإدارة ويصبح الزر «حساب موثق».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server, set `license-renewal` to TESTERS with your account, verify a company whose licence expires in under 30 days: «تحديث البيانات» shows; send a renewal with a new date; approve it in the admin (tagged «تجديد»).",
+          "The same for an office: the texts say «مكتبك».",
+          "Automated: SubmitVerificationScreen.spec (the renewal form), CompanyVerificationAction.spec, verificationState.spec; API company-verification.service.spec and verification-review.service.spec.",
+        ],
+        ar: [
+          "على خادم التطوير اجعل `license-renewal` للمختبرين بحسابك، ثم وثّق شركة تنتهي رخصتها خلال أقل من 30 يوماً: يظهر «تحديث البيانات»؛ أرسل تجديداً بتاريخ جديد واعتمده من الإدارة (بوسم «تجديد»).",
+          "الأمر نفسه لمكتب: النصوص تقول «مكتبك».",
+          "آلياً: SubmitVerificationScreen.spec وCompanyVerificationAction.spec وverificationState.spec؛ وفي الواجهة company-verification.service.spec وverification-review.service.spec.",
+        ],
+      },
+      figmaFrameUrls: [
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181264&m=dev",
+          label: { en: "«تحديث البيانات» button", ar: "زر «تحديث البيانات»" },
+        },
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181415&m=dev",
+          label: { en: "Renewal form", ar: "نموذج التجديد" },
+        },
+      ],
+      updatedIn: "feat/verification-figma",
+    },
+    {
+      id: "mobile-verification-notification-taps",
+      title: {
+        en: "Verification notifications open their screen, as the company or office they're for",
+        ar: "إشعارات التوثيق تفتح شاشتها، باسم الشركة أو المكتب المعني",
+      },
+      priority: "P1",
+      story: {
+        en: "Tapping a «طلب التوثيق» notification did nothing. Now, in الإشعارات and from the phone's notification tray, «حسابك موثق بنجاح» opens المزيد, «طلب مراجعة بيانات توثيق شركتك» (Figma 10541:181178) opens «استكمال بيانات طلب التوثيق», and «جدّد رخصة شركتك للحفاظ على التوثيق» (10541:181414) opens the renewal form — each as the company or office it is for, switching to it first if another profile is in use. The admin's notices now also arrive as a push.",
+        ar: "كان الضغط على إشعار «طلب التوثيق» لا يفعل شيئاً. الآن، في الإشعارات ومن إشعارات الهاتف، «حسابك موثق بنجاح» يفتح المزيد، و«طلب مراجعة بيانات توثيق شركتك» يفتح «استكمال بيانات طلب التوثيق»، و«جدّد رخصة شركتك للحفاظ على التوثيق» يفتح نموذج التجديد — كلٌّ باسم الشركة أو المكتب المعني، مع التبديل إليه أولاً إن كان ملف آخر مستخدماً. وصارت إشعارات المشرف تصل كإشعار فوري أيضاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Each of the three notices opens its screen from الإشعارات and from a push.",
+          "Opened while on the individual profile, the app switches to the company/office first.",
+          "Older notices without a route still open the right screen for the company or office.",
+        ],
+        ar: [
+          "كل من الإشعارات الثلاثة يفتح شاشته من الإشعارات ومن الإشعار الفوري.",
+          "عند فتحه من ملف الفرد يبدّل التطبيق إلى الشركة/المكتب أولاً.",
+          "الإشعارات الأقدم دون مسار تفتح الشاشة الصحيحة للشركة أو المكتب.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Send a request back from the admin (in-app and email are ticked by default): tap the push and the notification; then approve and tap again.",
+          "Automated: notificationRoute.spec (verification notices); API admin-identity.service.spec (route and push).",
+        ],
+        ar: [
+          "أعد طلباً من لوحة الإدارة (الإشعار والبريد محددان افتراضياً): اضغط الإشعار الفوري والإشعار؛ ثم اعتمد واضغط مجدداً.",
+          "آلياً: notificationRoute.spec؛ وفي الواجهة admin-identity.service.spec.",
+        ],
+      },
+      figmaFrameUrls: [
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181178&m=dev",
+          label: { en: "Sent back", ar: "طلب مراجعة" },
+        },
+        {
+          url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=10541-181414&m=dev",
+          label: { en: "Renew the licence", ar: "تجديد الرخصة" },
+        },
+      ],
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-selection-sheet-scrolls-to-end",

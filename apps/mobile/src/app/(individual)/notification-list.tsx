@@ -16,7 +16,10 @@ import NotificationOptionsMenu from '@/features/individual/components/notificati
 import NotificationsEmptyState from '@/features/individual/components/notifications/NotificationsEmptyState';
 import NotificationTabs from '@/features/individual/components/notifications/NotificationTabs';
 import { useNotificationList } from '@/features/individual/hooks/useNotificationList';
-import { getNotificationRoute } from '@/features/individual/utils/notificationRoute';
+import {
+  getNotificationRoute,
+  opensAsPersona,
+} from '@/features/individual/utils/notificationRoute';
 import { AppNotification } from '@/shared/api/notifications.service';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
@@ -28,6 +31,8 @@ export default function NotificationListScreen() {
   const router = useRouter();
   const token = useAuthStore((state) => state.token);
   const identityType = useAuthStore((state) => state.activeIdentity?.type);
+  // The account's personas: a notice for one opens its own screens
+  const identities = useAuthStore((state) => state.identities);
 
   const {
     notifications,
@@ -55,11 +60,14 @@ export default function NotificationListScreen() {
   // Tapping marks it read and opens what it points at (e.g. the matched listing)
   const handleOpenNotification = (notification: AppNotification) => {
     handleMarkAsRead(notification);
-    const route = getNotificationRoute(notification);
+    const route = getNotificationRoute(
+      notification,
+      (id) => identities?.find((identity) => identity.id === id)?.type,
+    );
     if (!route) return;
-    // A request sent to the company opens as the company, whichever profile
-    // is in use
-    if (notification.type === 'REQUEST_RECEIVED') {
+    // A request sent to the company, or a «طلب التوثيق» notice, opens as
+    // the company/office it's for, whichever profile is in use
+    if (opensAsPersona(notification.type)) {
       void openAsPersona(route, notification.identityId);
       return;
     }

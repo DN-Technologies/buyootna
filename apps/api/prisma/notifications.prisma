@@ -17,6 +17,9 @@ enum NotificationType {
   REQUEST_RECEIVED
   // Someone commented on a company's or office's reel
   REEL_COMMENT
+  // A verified company's/office's licence expires within 30 days: renew it
+  // («تحديث البيانات») to keep the «موثق» badge
+  IDENTITY_LICENSE_EXPIRING
 }
 
 model Notification {
