@@ -69,7 +69,7 @@ export default function VerificationButton({
       <Text
         numberOfLines={1}
         className="font-cairo-bold"
-        style={{ color: look.color, fontSize: look.size, letterSpacing: 0.28 }}
+        style={{ color: look.color, fontSize: look.size }}
       >
         {look.label}
       </Text>

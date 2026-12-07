@@ -66,7 +66,7 @@ export default function LicenseFilePicker({
       >
         <Text
           className="font-cairo-bold text-[14px] text-[#111111]"
-          style={{ lineHeight: 21, letterSpacing: -0.408 }}
+          style={{ lineHeight: 21 }}
         >
           استبدال صورة الرخصة
         </Text>

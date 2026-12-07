@@ -36,6 +36,15 @@ describe('«تقديم طلب توثيق»', () => {
     expect(screen.getByText('license.jpg')).toBeTruthy();
   };
 
+  // QA: the intro's two lines overlapped and its letters came apart (letter
+  // spacing breaks Arabic on iOS; the paragraph wrapped left to right)
+  it('lays the intro out right to left, without letter spacing', async () => {
+    const { getByTestId } = await render(<SubmitVerificationScreen />);
+    const intro = getByTestId('verification-intro');
+    expect(intro).toHaveStyle({ writingDirection: 'rtl' });
+    expect(intro.props.style).not.toHaveProperty('letterSpacing');
+  });
+
   // QA: the image is required but its label had no *, so it looked optional
   it('marks what it requires with *, the image included; the rest has none', async () => {
     const { getByText } = await render(<SubmitVerificationScreen />);

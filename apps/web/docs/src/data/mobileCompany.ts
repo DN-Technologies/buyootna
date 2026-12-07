@@ -835,6 +835,7 @@ export const mobileCompany: DocSection = {
           "After sending, the page closes and «تم إرسال طلبك بنجاح» shows over المزيد.",
           "«استكمال البيانات» asks only the fields sent back and sends only those; a sent-back image shows the drop zone, then the file and «استبدال صورة الرخصة».",
           "«حسابك موثق بنجاح» shows once after approval.",
+          "The line under each page's mark («أكمل بيانات مكتبك…», the renewal's, the amber one on «استكمال») and the details sheet's blue notice read right to left with joined letters, their lines not overlapping (QA: on iPhone letter spacing broke the Arabic apart).",
           "Company edit profile has «التخصص» and no licence fields.",
         ],
         ar: [
@@ -843,6 +844,7 @@ export const mobileCompany: DocSection = {
           "بعد الإرسال تُغلق الصفحة ويظهر «تم إرسال طلبك بنجاح» فوق المزيد.",
           "«استكمال البيانات» يطلب الحقول المعادة فقط ويرسلها فقط؛ والصورة المعادة تعرض منطقة الرفع ثم الملف و«استبدال صورة الرخصة».",
           "«حسابك موثق بنجاح» يظهر مرة واحدة بعد الاعتماد.",
+          "السطر تحت علامة كل صفحة («أكمل بيانات مكتبك…» وسطر التجديد والسطر البرتقالي في «استكمال») وتنبيه نافذة التفاصيل الأزرق تُقرأ من اليمين بحروف متصلة دون تداخل الأسطر (QA: تباعد الحروف فكّك العربية على آيفون).",
           "تعديل ملف الشركة فيه «التخصص» دون حقول الرخصة.",
         ],
       },
@@ -878,7 +880,7 @@ export const mobileCompany: DocSection = {
           label: { en: "Verified", ar: "تم التوثيق" },
         },
       ],
-      updatedIn: "feat/verification-figma",
+      updatedIn: "fix/verification-intro-text",
     },
     {
       id: "mobile-verification-renewal",
