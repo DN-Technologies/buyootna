@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
-/** The mark over the page and the line under it. */
+/**
+ * The mark over the page and the line under it. No letter spacing: on iOS
+ * any spacing breaks Arabic letters apart, and a centred paragraph wraps
+ * right-to-left only when told so (QA: the lines overlapped and the words
+ * came apart).
+ */
 export default function PageIntro({
   icon,
   text,
@@ -19,7 +24,7 @@ export default function PageIntro({
       <Text
         testID="verification-intro"
         className={`w-full text-center text-[14px] ${semibold ? 'font-cairo-semibold' : 'font-cairo-medium'}`}
-        style={{ color, lineHeight: 21, letterSpacing: semibold ? 0.28 : -0.408 }}
+        style={{ color, lineHeight: 22, writingDirection: 'rtl' }}
       >
         {text}
       </Text>

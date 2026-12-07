@@ -34,7 +34,7 @@ export default function FormBar({
           ) : (
             <Text
               className="font-cairo-bold text-[14px] text-white"
-              style={{ lineHeight: 22, letterSpacing: 0.28 }}
+              style={{ lineHeight: 22 }}
             >
               {label}
             </Text>

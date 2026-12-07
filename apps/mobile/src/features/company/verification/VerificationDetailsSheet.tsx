@@ -99,7 +99,8 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                 <Text
                   testID="verification-details-notice"
                   className="w-full text-center font-cairo-semibold text-[14px] text-[#1849A9]"
-                  style={{ lineHeight: 21, letterSpacing: 0.28 }}
+                  // No letter spacing: it breaks Arabic letters apart on iOS
+                  style={{ lineHeight: 22, writingDirection: 'rtl' }}
                 >
                   تم استلام بياناتك بنجاح. جاري مراجعة المستندات، وسيتم إبلاغك
                   بالنتيجة خلال24ساعة.
@@ -116,7 +117,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                   </Text>
                   <Text
                     className="font-cairo-medium text-[14px] text-[#6B6A6A]"
-                    style={{ lineHeight: 21, letterSpacing: -0.408 }}
+                    style={{ lineHeight: 21 }}
                   >
                     {formatSubmittedAt(request.submittedAt)}
                   </Text>
