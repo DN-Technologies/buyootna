@@ -5,6 +5,7 @@ import { ReportsService } from '../../reports/reports.service';
 import { StoriesFeedService } from '../stories-feed.service';
 import { StoriesController } from '../stories.controller';
 import { StoriesService } from '../stories.service';
+import { StoryListingCardsService } from '../story-listing-cards.service';
 
 describe('StoriesController', () => {
   let controller: StoriesController;
@@ -30,6 +31,11 @@ describe('StoriesController', () => {
         { provide: StoriesService, useValue: stories },
         { provide: StoriesFeedService, useValue: feedService },
         { provide: ReportsService, useValue: reports },
+        // Business Stories B1: with the flag off it hands the answer back as is
+        {
+          provide: StoryListingCardsService,
+          useValue: { fill: (_userId: string, answer: unknown) => answer },
+        },
       ],
     }).compile();
     controller = module.get(StoriesController);

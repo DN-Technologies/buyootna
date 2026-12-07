@@ -25,6 +25,12 @@ export interface StoryPropertyLink {
   category: string;
   location: string;
   coverUrl: string | null;
+  // The listing card (Business Stories B1); only sent while the
+  // `business-stories` flag is on for this account
+  price?: number | null;
+  areaSize?: number | null;
+  beds?: number | null;
+  baths?: number | null;
 }
 
 export interface ViewerStory {

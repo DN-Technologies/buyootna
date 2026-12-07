@@ -94,6 +94,11 @@ jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: jest.fn() }),
 }));
 
+// Business Stories off: the listing shows as today's «عرض الإعلان» pill
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: () => false,
+}));
+
 jest.mock('../hooks/useStoriesQueries', () => ({
   storiesKeys: { rings: () => ['rings'] },
   useActiveIdentityId: () => mockIdentityId,

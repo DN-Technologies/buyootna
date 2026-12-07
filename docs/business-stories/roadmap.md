@@ -27,12 +27,13 @@ Step 0 (flag, docs)
 Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 
 ### 0 · Step 0
-- ◐ Docs set (`docs/business-stories/*`)
-- ◐ `business-stories` flag migration (OFF)
-- ◐ QA section `businessStories` in docs portal
+- ☑ Docs set (`docs/business-stories/*`) — #910
+- ☑ `business-stories` flag migration (OFF) — #910
+- ☑ QA section `businessStories` in docs portal — #910
 
 ### 1 · B1 Interactive property cards
-- ☐ Story payload `property` card (flag-gated) · ☐ attach picker in composer · ☐ card in viewer · ☐ «عرض العقار» · ☐ closed/hidden states · ☐ `StoryEvent` table (PROPERTY_OPENED, CARD_TAPPED) · ☐ tests · ☐ QA story
+- ◐ Story payload card fields (flag-gated, per caller) · ☑ attach picker in composer (existed) · ◐ card in viewer · ◐ tap opens listing · ◐ tests · ◐ QA story
+- Moved: closed listing «غير متاح» → B6; `StoryEvent` table → C1
 
 ### 2 · A3 Customer lists (+ F-1 office client book)
 - ☐ Client book open to offices (API + navigation) · ☐ lists CRUD · ☐ default lists · ☐ add/remove, bulk · ☐ lists tab and list screen · ☐ tests · ☐ QA
@@ -47,7 +48,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☐ Preview endpoint · ☐ preview sheet with reasons and external clients · ☐ parity test · ☐ QA
 
 ### 6 · C1 Interested button
-- ☐ Interest endpoint + rate limit · ☐ Lead + LeadActivity tables · ☐ button + undo · ☐ «المهتمون» tab · ☐ grouped notification · ☐ notification categories · ☐ tests · ☐ QA
+- ☐ `StoryEvent` table (from B1) · ☐ Interest endpoint + rate limit · ☐ Lead + LeadActivity tables · ☐ button + undo · ☐ «المهتمون» tab · ☐ grouped notification · ☐ notification categories · ☐ tests · ☐ QA
 
 ### 7 · C2 Request more details
 - ☐ Endpoint → chat message with story+property · ☐ sheet (prefilled) · ☐ lead → CONVERSATION · ☐ tests · ☐ QA
@@ -65,7 +66,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☐ Availability settings · ☐ free slots · ☐ request → chat appointment · ☐ double-booking index · ☐ lead stage · ☐ closed-listing auto-decline · ☐ tests · ☐ QA · ☐ owner: availability model
 
 ### 12 · B6 Sold / rented
-- ☐ `closedReason` · ☐ close sheet with live stories · ☐ refuse actions on closed listings · ☐ hourly sweep + notification · ☐ «تم البيع» ribbon/story · ☐ tests · ☐ QA
+- ☐ `closedReason` · ☐ closed listing card «غير متاح» (from B1) · ☐ close sheet with live stories · ☐ refuse actions on closed listings · ☐ hourly sweep + notification · ☐ «تم البيع» ribbon/story · ☐ tests · ☐ QA
 
 ### 13 · B5 Price drop
 - ☐ Price history · ☐ suggestion endpoint · ☐ toast + prefilled composer · ☐ server-verified overlay · ☐ tests · ☐ QA
