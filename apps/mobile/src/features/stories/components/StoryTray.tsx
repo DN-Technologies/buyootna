@@ -29,7 +29,7 @@ export default function StoryTray({
     useIdentity();
   const mine = useMyStories(isBusiness);
   // A story being posted in the background (WhatsApp style)
-  const { post, askAboutFailed } = useStoryPostActions();
+  const { post } = useStoryPostActions();
   const refetchMine = mine.refetch;
 
   useFocusEffect(
@@ -50,6 +50,8 @@ export default function StoryTray({
 
   const hasMine = (mine.data?.stories.length ?? 0) > 0;
   const openComposer = () => router.push('/stories/new' as never);
+  // The story being posted, opened while it uploads (WhatsApp style)
+  const openPending = () => router.push('/stories/pending' as never);
   const openMine = () =>
     router.push({
       pathname: '/stories/[authorId]',
@@ -69,7 +71,7 @@ export default function StoryTray({
             testID="story-ring-mine"
             author={{ name: displayName, logoUrl: avatarUrl ?? null }}
             hasUnseen={hasMine}
-            onPress={failed ? askAboutFailed : hasMine ? openMine : openComposer}
+            onPress={post ? openPending : hasMine ? openMine : openComposer}
           />
           {preparing ? (
             <View

@@ -491,28 +491,71 @@ export const mobileShared: DocSection = {
           "Pick a long gallery video: the trim bar shows the times then «• NN MB»; shortening the part lowers it, muting lowers it a little.",
           "On 1.8.0, a 60 s 4K video shows about 19 MB, and a light 20 s clip shows its own size.",
           "After «نشر», the studio's «الآن» row shows the post right after «قصة جديدة»: «جاري التجهيز…», then the percentage rising to 100%, then the live story.",
-          "A failed post shows «تعذر النشر»; tapping it offers «إعادة المحاولة» (posts again) and «حذف» (removes the card).",
+          "A failed post shows «تعذر النشر»; tapping it opens the story, with «إعادة المحاولة» (posts again) and «حذف» (removes it) (story-open-while-posting).",
         ],
         ar: [
           "اختر فيديو طويلاً من المعرض: شريط القص يعرض الوقت ثم «• NN MB»؛ تقصير الجزء يخفضه، وإيقاف الصوت يخفضه قليلاً.",
           "على 1.8.0 يعرض فيديو 4K مدته 60 ثانية نحو 19 ميغابايت، ومقطع خفيف مدته 20 ثانية حجمه نفسه.",
           "بعد «نشر» يعرض صف «الآن» في الاستوديو المنشور بعد «قصة جديدة» مباشرة: «جاري التجهيز…» ثم النسبة حتى 100% ثم القصة المنشورة.",
-          "النشر الفاشل يعرض «تعذر النشر»؛ والضغط عليه يعرض «إعادة المحاولة» (ينشر من جديد) و«حذف» (يزيل البطاقة).",
+          "النشر الفاشل يعرض «تعذر النشر»؛ والضغط عليه يفتح القصة مع «إعادة المحاولة» (ينشر من جديد) و«حذف» (يزيلها).",
         ],
       },
       testScenarios: {
         en: [
           "As a company and as an office on Beta: post a long 4K video trimmed to 30 s, watch the size while trimming, then the studio card through to the live story.",
           "Turn on airplane mode during the upload: «تعذر النشر»; turn it off, tap it › إعادة المحاولة: it posts.",
-          "Automated: videoEditor.spec (size estimate, MB), StoryComposer.spec (size shown with and without the trimmer, compressed), StudioUploadCard.spec (%, preparing, failed actions).",
+          "Automated: videoEditor.spec (size estimate, MB), StoryComposer.spec (size shown with and without the trimmer, compressed), StudioUploadCard.spec (%, preparing, opens the story).",
         ],
         ar: [
           "كشركة وكمكتب على نسخة Beta: انشر فيديو 4K طويلاً مقصوصاً إلى 30 ثانية، وراقب الحجم أثناء القص، ثم بطاقة الاستوديو حتى القصة المنشورة.",
           "شغّل وضع الطيران أثناء الرفع: «تعذر النشر»؛ أوقفه واضغطها › إعادة المحاولة: تُنشر.",
-          "آلياً: videoEditor.spec (تقدير الحجم والميغابايت)، StoryComposer.spec (الحجم مع أداة القص ودونها ومع الضغط)، StudioUploadCard.spec (النسبة والتجهيز وخيارات الفشل).",
+          "آلياً: videoEditor.spec (تقدير الحجم والميغابايت)، StoryComposer.spec (الحجم مع أداة القص ودونها ومع الضغط)، StudioUploadCard.spec (النسبة والتجهيز وفتح القصة).",
         ],
       },
-      updatedIn: "feat/story-size-and-progress",
+      updatedIn: "feat/story-open-while-uploading",
+    },
+    {
+      id: "story-open-while-posting",
+      title: {
+        en: "A story opens while it posts (WhatsApp style), and a failed post says why in Arabic",
+        ar: "القصة تُفتح أثناء نشرها (مثل واتساب)، والنشر الفاشل يوضح السبب بالعربية",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: open the story while it's uploading, as WhatsApp does. Tapping the post's card in the studio's «الآن», or «قصتك» in the stories tray, while it is being prepared, uploaded or has failed opens it full screen: the photo or video from the phone (the video loops), its caption, a progress bar, and where it is — «جاري التجهيز…», «جاري النشر… NN%» or «تعذر النشر». Once posted it turns into the live story in the viewer; a failed one shows why with «إعادة المحاولة» and «حذف» (deleting closes it). QA: a server fault showed «Internal server error» in English; it now reads «تعذر نشر القصة، حاول مرة أخرى».",
+        ar: "المالك: فتح القصة أثناء رفعها كما في واتساب. الضغط على بطاقة المنشور في «الآن» بالاستوديو، أو على «قصتك» في شريط القصص، أثناء التجهيز أو الرفع أو بعد الفشل يفتحها بملء الشاشة: الصورة أو الفيديو من الهاتف (الفيديو يتكرر)، ونصها، وشريط التقدم، وحالتها — «جاري التجهيز…» أو «جاري النشر… NN%» أو «تعذر النشر». وبعد النشر تصبح القصة المنشورة في العارض؛ والفاشلة توضح السبب مع «إعادة المحاولة» و«حذف» (الحذف يغلقها). QA: خطأ الخادم كان يظهر «Internal server error» بالإنجليزية؛ صار «تعذر نشر القصة، حاول مرة أخرى».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "While posting, tapping the studio card or «قصتك» opens the story full screen with its media and caption.",
+          "The status follows the post: «جاري التجهيز…», then «جاري النشر… NN%» with the bar, then the live story opens in its place.",
+          "Failed: the reason, «إعادة المحاولة» posts again, «حذف» removes it and closes.",
+          "✕ closes it; posting carries on.",
+          "A server error reads «تعذر نشر القصة، حاول مرة أخرى», never English.",
+        ],
+        ar: [
+          "أثناء النشر، الضغط على بطاقة الاستوديو أو «قصتك» يفتح القصة بملء الشاشة بوسائطها ونصها.",
+          "الحالة تتبع النشر: «جاري التجهيز…» ثم «جاري النشر… NN%» مع الشريط ثم تُفتح القصة المنشورة مكانها.",
+          "عند الفشل: السبب، و«إعادة المحاولة» تنشر من جديد، و«حذف» يزيلها ويغلق.",
+          "✕ يغلقها؛ ويستمر النشر.",
+          "خطأ الخادم يظهر «تعذر نشر القصة، حاول مرة أخرى» وليس بالإنجليزية.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company on Beta: post a video, tap the studio card at once: «جاري التجهيز…», then the %; wait: the live story replaces it.",
+          "Post a photo with a caption, open it from «قصتك» in the home tray; close with ✕ and reopen.",
+          "Airplane mode during the upload: «تعذر النشر» with the reason; retry after turning it off; and delete another.",
+          "Automated: PendingStoryPreview.spec, StudioUploadCard.spec, StoryTray.spec, publishStory.spec (server error message).",
+        ],
+        ar: [
+          "كشركة على Beta: انشر فيديو واضغط بطاقة الاستوديو فوراً: «جاري التجهيز…» ثم النسبة؛ انتظر: تحل القصة المنشورة محلها.",
+          "انشر صورة بنص وافتحها من «قصتك» في الرئيسية؛ أغلقها بـ✕ وأعد فتحها.",
+          "وضع الطيران أثناء الرفع: «تعذر النشر» مع السبب؛ أعد المحاولة بعد إيقافه؛ واحذف أخرى.",
+          "آلياً: PendingStoryPreview.spec وStudioUploadCard.spec وStoryTray.spec وpublishStory.spec.",
+        ],
+      },
+      updatedIn: "feat/story-open-while-uploading",
     },
     {
       id: "story-camera-bitrate",

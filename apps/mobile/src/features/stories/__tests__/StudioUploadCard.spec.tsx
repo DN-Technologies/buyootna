@@ -1,19 +1,19 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { showAlert } from '@/shared/utils/alert';
-
 import { type PendingStoryPost, useStoryUploadStore } from '../storyUploadStore';
 import StudioUploadCard from '../studio/StudioUploadCard';
 
 jest.mock('expo-image', () => ({ Image: 'Image' }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock('@/shared/api/stories.service', () => ({ storiesService: {} }));
-jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 
 const post = (over: Partial<PendingStoryPost> = {}): PendingStoryPost => ({
   id: 'p1',
   kind: 'VIDEO',
   previewUri: 'file:///poster.jpg',
+  mediaUri: 'file:///video.mp4',
+  caption: null,
   progress: 0,
   status: 'uploading',
   error: null,
@@ -44,20 +44,22 @@ describe('StudioUploadCard', () => {
     expect(screen.queryByTestId('studio-upload-progress')).toBeNull();
   });
 
-  it('a failed post offers to try again or delete it', async () => {
+  // Owner: like WhatsApp, the story opens while it posts
+  it('opens the story while it uploads', async () => {
+    useStoryUploadStore.setState({ post: post({ progress: 0.3 }) });
+    const screen = await render(<StudioUploadCard />);
+    await fireEvent.press(screen.getByTestId('studio-upload-card'));
+    expect(mockPush).toHaveBeenCalledWith('/stories/pending');
+  });
+
+  // Its retry and delete are on the opened story
+  it('a failed post shows «تعذر النشر» and opens the story too', async () => {
     useStoryUploadStore.setState({
       post: post({ status: 'failed', error: 'تعذر رفع الفيديو' }),
     });
     const screen = await render(<StudioUploadCard />);
     expect(screen.getByText('تعذر النشر')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('studio-upload-card'));
-    const [title, message, buttons] = (showAlert as jest.Mock).mock.calls[0];
-    expect(title).toBe('تعذر نشر القصة');
-    expect(message).toBe('تعذر رفع الفيديو');
-    expect(buttons.map((b: { text: string }) => b.text)).toEqual([
-      'إعادة المحاولة',
-      'حذف',
-      'إلغاء',
-    ]);
+    expect(mockPush).toHaveBeenCalledWith('/stories/pending');
   });
 });

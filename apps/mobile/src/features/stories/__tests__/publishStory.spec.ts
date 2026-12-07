@@ -187,6 +187,11 @@ describe('storyPublishErrorMessage', () => {
     [apiError('STORY_PROPERTY_INVALID'), 'يمكن ربط القصة بإعلاناتك النشطة فقط'],
     [apiError('OTHER', 'رسالة الخادم'), 'رسالة الخادم'],
     [new Error('x'), 'تعذر نشر القصة، حاول مرة أخرى'],
+    // QA: a server fault showed «Internal server error» in English
+    [
+      { response: { status: 500, data: { message: 'Internal server error' } } },
+      'تعذر نشر القصة، حاول مرة أخرى',
+    ],
   ])('%#', (error, message) => {
     expect(storyPublishErrorMessage(error)).toBe(message);
   });
