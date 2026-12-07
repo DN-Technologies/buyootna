@@ -15,7 +15,7 @@ How Business Stories fits the existing API (`apps/api`, NestJS + Prisma) and app
 
 - Key `business-stories`, migration `20261208120000_business_stories_flag`, OFF.
 - API: a guard `BusinessStoriesEnabledGuard` (uses `FeatureFlagsService.isEnabled(key, userId)`) on every new controller → **404** when off, as reels does.
-- Existing story routes keep working when the flag is off. New fields on existing responses (e.g. `property` card, `poll`) are only filled when the flag is on for the caller, so the production app sees exactly today's payload.
+- Existing story routes keep working when the flag is off. New fields on existing responses (e.g. `property` card, `poll`) are only filled when the flag is on for the caller, so the production app sees exactly today's payload. Pattern (B1): leave the mapper alone and fill the extra fields in the controller with a small service (`StoryListingCardsService.fill`) that returns the answer untouched, with no query, when the flag is off.
 - Data rules are **not** gated by the flag: once a story is private, the server filters it for everybody, flag or not. (A flag is about visibility of features, never about security — `feature-flags.md`.)
 - App: `useFeatureFlag('business-stories')`; while loading or offline it reads OFF, so the old UI shows.
 

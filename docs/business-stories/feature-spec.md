@@ -100,19 +100,19 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 ### B1 · Interactive property cards
 1. B1 · 2. Property card (بطاقة العقار)
 3. Turn the existing listing link into a live, tappable card.
-4. As a customer I see price, area, type, size, rooms, status and can open the listing or tap «مهتم». As a biz I attach one of my listings in the composer.
-5. Composer → «إرفاق عقار» → own active listings picker → card preview → publish. Viewer: card at the bottom → «عرض العقار» / «مهتم».
-6. Glass card (`STORY_GLASS`), first photo thumb, price in KWD, «للبيع/للإيجار» chip, «غير متاح» greyed when closed.
-7. `StoryPropertyCard`, `PropertyAttachSheet`; reuses listing formatters from `shared/components/property`.
-8. Story responses include `property` (live from `Property`, only when flag on); `PROPERTY_OPENED` / `CARD_TAPPED` events (F-3 created here, minimal).
-9. Reuses `Story.propertyId`; `StoryEvent` table (first part).
-10. Attach only own ACTIVE listing (existing `assertOwnListing`).
+4. As a customer I see the listing's photo, type, area, price, size, rooms and bathrooms on the story and open the listing with one tap. As a biz I attach one of my listings in the composer (existing picker).
+5. Composer → existing «ربط إعلان» picker → publish. Viewer: card at the bottom → tap → listing.
+6. Glass card (`STORY_GLASS`): cover photo at the start, «<category> <type> · <location>», price in KWD with Western digits (or «السعر غير معلن»), facts line «350 م² · 5 غرف · 1 حمام» with only what the listing has, chevron.
+7. `StoryPropertyCard` (+ `storyCardFacts`, `hasStoryCard`), shown by `StoryFooter` instead of the «عرض الإعلان» pill when the flag is on **and** the server sent the card fields; otherwise the pill (app/API mismatch never shows a wrong «السعر غير معلن»).
+8. `StoryListingCardsService.fill(userId, answer)` in the stories controller: with the flag on for the caller, one query fills `price`, `areaSize`, `beds`, `baths` on every `property` link of the answer (feed, mine, author, archive, highlights, publish). With it off it returns the answer untouched, with no query.
+9. None (reads `Property`).
+10. Unchanged: a card only for the author's own ACTIVE listing (existing mapper rule).
 11. None.
-12. Listing deleted → card hidden (SetNull already); listing closed → «غير متاح», actions disabled (server enforces in C1/B3); hidden listing → card hidden.
+12. Listing deleted / no longer active / moved → no card (existing rule). **Moved to B6:** showing a closed listing as «غير متاح» (needs the per-caller flag in the mapper; B6 changes those rules anyway). **Moved to C1:** the `StoryEvent` table and the «مهتم» button (first feature that needs events).
 13. Step 0.
-14. Mapper tests (flag on/off payload), event idempotence.
-15. Card shows current price after the listing's price is edited; tapping opens the listing; production payload unchanged with flag off.
-16. M · 17. Card covering media on small phones (collapsible).
+14. API: `story-listing-cards.service.spec.ts` (flag off: identical answer and no query; flag on: one query fills every link; nested highlights). App: `StoryFooter.spec.tsx` (flag off pill, flag on card, missing fields fall back to pill, missing facts, no listing). Simulator check (iPhone 17 Pro, local API).
+15. Flag off: story answers byte-identical to before and the app shows the pill. Flag on: card shows the listing's current price/size/rooms; tapping it opens the listing.
+16. M · 17. Card covering media on small phones (watch in Beta).
 
 ### B2 · Story polls
 1. B2 · 2. Polls (استطلاع)
