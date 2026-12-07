@@ -1,6 +1,7 @@
 // With the real router: QA (High) — after editing an ad, «إضافة إعلان»
-// opened on that ad's data until a restart. The edit screen stays mounted
-// in the tabs; a refresh of the ad there refilled the shared form.
+// opened on that ad's data until a restart: a refresh of the ad refilled
+// the shared form. The edit screen is at the root (not in the
+// individual's tabs) and saving goes back to where it was opened.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { router, Stack, Tabs } from 'expo-router';
 import { act, fireEvent, renderRouter } from 'expo-router/testing-library';
@@ -69,7 +70,7 @@ const routes = {
     </Tabs>
   ),
   '(individual)/activity': () => <Text>activity-screen</Text>,
-  '(individual)/edit-listing/[id]': EditScreen,
+  'edit-listing/[id]': EditScreen,
   '(individual)/add-listing/index': AddScreen,
 };
 
@@ -85,14 +86,14 @@ describe('edit an ad, save, then start a new one', () => {
     const screen = await renderRouter(routes, {
       initialUrl: '/(individual)/activity',
     });
-    await act(async () => router.push('/(individual)/edit-listing/p1'));
+    await act(async () => router.push('/edit-listing/p1'));
     expect(await screen.findByText('بيت بموقع مميز')).toBeTruthy();
 
     await act(async () => fireEvent.press(screen.getByText('حفظ')));
     expect(screen.getByText('activity-screen')).toBeTruthy();
     expect(useListingStore.getState().adDetails).toBe('');
 
-    // The saved ad refreshes while the edit screen sits hidden in the tabs
+    // The saved ad refreshes after the edit screen closed
     await act(async () => {
       queryClient.setQueryData(['editListingProperty', 'p1'], ad('بيت بموقع مميز'));
     });
@@ -108,7 +109,7 @@ describe('edit an ad, save, then start a new one', () => {
     const screen = await renderRouter(routes, {
       initialUrl: '/(individual)/activity',
     });
-    await act(async () => router.push('/(individual)/edit-listing/p1'));
+    await act(async () => router.push('/edit-listing/p1'));
     expect(await screen.findByText('بيت بموقع مميز')).toBeTruthy();
 
     await act(async () => router.back());
