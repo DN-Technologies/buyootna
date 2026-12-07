@@ -1,0 +1,214 @@
+# Data model
+
+All changes are **additive**: new tables, nullable or defaulted new columns, new enum values. Nothing existing is renamed or dropped (production has real users). Each feature adds only its own part, in its own migration.
+
+## What exists (and is reused)
+
+```
+User 1─* Identity (INDIVIDUAL | COMPANY | OFFICE)
+Identity(company/office) 1─* Story ─? Property            (story links to one own ACTIVE listing)
+                         1─* StoryHighlight 1─* StoryHighlightItem ─ Story
+                         1─* CompanyClient ─? Identity     (client book; app persona or external)
+                                          1─* CompanyClientNote
+Story 1─* StoryView (one per viewer identity)
+Story 1─* Message (chat replies, Message.storyId)
+Identity 1─* Alert 1─* AlertMatch ─ Property               (customer saved searches)
+Message 1─1 ChatProposal (APPOINTMENT | OFFER)              (appointments with accept/decline/counter)
+Notification (userId, type, data JSON) + NotificationPreferences (global app/email/phone)
+FeatureFlag (key, state OFF/TESTERS/PERCENT/ON, testerUserIds)
+```
+
+## New, by feature
+
+`biz` = the business persona (company or office identity). All `*IdentityId` columns are `Identity.id`.
+
+### Step 0
+- `FeatureFlag` row `business-stories` (OFF).
+
+### F-1 Office client book (with A3)
+- No schema change: `CompanyClient.companyIdentityId` already points at any `Identity`; the COMPANY-only check moves to COMPANY|OFFICE in the service.
+
+### A3 Customer lists
+```prisma
+model ClientList {
+  id String @id @default(uuid())
+  businessIdentityId String          // biz
+  name String @db.VarChar(40)
+  kind ClientListKind @default(CUSTOM) // VIP | INVESTORS | READY_TO_BUY | RENTAL | NEW_LEADS | CUSTOM
+  color String?
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+  members ClientListMember[]
+  @@unique([businessIdentityId, name])
+  @@index([businessIdentityId])
+}
+model ClientListMember {
+  listId String; clientId String      // CompanyClient.id
+  addedAt DateTime @default(now())
+  @@id([listId, clientId]) @@index([clientId])
+}
+```
+
+### A1 / A4 / A5 Private stories, exclusions, preview
+```prisma
+enum StoryAudience { EVERYONE  ALL_CLIENTS  SELECTED }
+// on Story:
+audience          StoryAudience @default(EVERYONE)
+audienceSpec      Json?          // what the author chose (for "edit" and analytics)
+publicAt          DateTime?      // B7 early access: becomes EVERYONE at this time
+createdByUserId   String?        // F1 groundwork (the owner's userId until teams exist)
+
+model StoryAudienceMember {          // resolved at publish
+  storyId String; viewerIdentityId String
+  reason  String                     // "list:VIP", "client", "segment:<id>", "match"
+  @@id([storyId, viewerIdentityId]) @@index([viewerIdentityId, storyId])
+}
+```
+
+### F-3 Events (with C1)
+```prisma
+enum StoryEventKind { INTERESTED DETAILS_REQUESTED POLL_VOTE QUESTION VIEWING_REQUESTED PROPERTY_OPENED CARD_TAPPED }
+model StoryEvent {
+  id String @id @default(uuid())
+  storyId String; actorIdentityId String; businessIdentityId String
+  kind StoryEventKind; propertyId String?; campaignId String?
+  createdAt DateTime @default(now())
+  @@index([storyId, kind]) @@index([businessIdentityId, createdAt]) @@index([campaignId])
+}
+// one INTERESTED per (story, actor): partial unique index in SQL
+model StoryStatsDaily {
+  storyId String; day DateTime @db.Date
+  views Int; uniqueViewers Int; interested Int; details Int; votes Int; questions Int; viewings Int
+  @@id([storyId, day])
+}
+```
+
+### F-4 / C4 Leads
+```prisma
+enum LeadStatus { VIEWED INTERESTED CONVERSATION VIEWING_REQUESTED QUALIFIED CONVERTED LOST }
+model Lead {
+  id String @id @default(uuid())
+  businessIdentityId String; customerIdentityId String; propertyId String?
+  firstStoryId String?; campaignId String?
+  status LeadStatus; lostReason String?
+  clientId String?                  // CompanyClient once added to the book
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+  activities LeadActivity[]
+  @@index([businessIdentityId, status, updatedAt])
+}
+// unique (business, customer, property) with NULL property treated as one: partial unique index in SQL
+model LeadActivity {
+  id String @id @default(uuid()); leadId String
+  from LeadStatus?; to LeadStatus; byUserId String?; sourceEventId String?; note String?
+  createdAt DateTime @default(now())
+  @@index([leadId, createdAt])
+}
+```
+
+### B2 Polls
+```prisma
+model StoryPoll { storyId String @id; question String @db.VarChar(80); options String[]; showResults Boolean @default(true) }
+model StoryPollVote { storyId String; voterIdentityId String; option Int; createdAt DateTime @default(now()); @@id([storyId, voterIdentityId]) }
+```
+
+### C3 Q&A
+```prisma
+enum StoryQuestionState { PENDING ANSWERED_PRIVATE ANSWERED_PUBLIC HIDDEN }
+model StoryQuestion {
+  id String @id @default(uuid()); storyId String; askerIdentityId String
+  body String @db.VarChar(300); answer String? @db.VarChar(500)
+  state StoryQuestionState @default(PENDING); anonymous Boolean @default(true)
+  createdAt DateTime @default(now()); answeredAt DateTime?
+  @@index([storyId, state]) @@index([askerIdentityId])
+}
+// on Story: questionsEnabled Boolean @default(false)
+```
+
+### B3 Viewings
+```prisma
+model ViewingAvailability {            // weekly windows per business (optionally per property)
+  id String @id @default(uuid()); businessIdentityId String; propertyId String?
+  weekday Int; from String; to String; slotMinutes Int @default(30)
+}
+// a request is a ChatProposal APPOINTMENT; link it:
+// on ChatProposal: propertyId String?, storyId String?, businessIdentityId String?
+// conflict check: no two ACCEPTED/PENDING proposals of one business at the same scheduledAt (partial unique index)
+```
+
+### B6 / B5 Listing changes
+```prisma
+enum ListingCloseReason { SOLD RENTED OTHER }
+// on Property: closedReason ListingCloseReason?
+model PropertyPriceChange { id String @id @default(uuid()); propertyId String; oldPrice Float; newPrice Float; changedAt DateTime @default(now()); @@index([propertyId, changedAt]) }
+// on Story: kind StoryKind @default(STANDARD)   // STANDARD PRICE_DROP CLOSED_DEAL INVESTMENT TOUR
+```
+
+### D1 Preferences
+```prisma
+model ClientPreference {               // recorded by the business on its client
+  clientId String @id                 // CompanyClient.id
+  intent ListingType?; categories PropertyCategory[]; governorateIds String[]; areaIds String[]
+  budgetMin Float?; budgetMax Float?; bedsMin Int?; notes String?
+  updatedAt DateTime @updatedAt
+}
+model PreferenceShare {                // the customer's opt-in, per business, revocable
+  customerIdentityId String; businessIdentityId String
+  sharedAt DateTime @default(now()); revokedAt DateTime?
+  @@id([customerIdentityId, businessIdentityId])
+}
+// a shared preference = the customer's own Alerts, read only while the share is active
+```
+
+### A2 Smart audiences
+```prisma
+model AudienceSegment {
+  id String @id @default(uuid()); businessIdentityId String; name String @db.VarChar(40)
+  rules Json                           // { op: AND|OR, conditions: [{ field, cmp, value }] }, validated
+  cachedCount Int?; countedAt DateTime?
+  @@index([businessIdentityId])
+}
+```
+
+### B8 / B4 / F4
+```prisma
+// on Story: overlay Json?   // { template, title, priceTag, tags[], investment{ price, expectedRent, yieldPct, isEstimate } }
+// on Story: chapters Json?  // [{ atMs, label }] for video tours
+model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?; key String; name String; overlay Json; createdAt DateTime @default(now()) }
+// businessIdentityId null = built-in
+```
+
+### F3 Scheduling
+```prisma
+// StoryStatus gains SCHEDULED; on Story: publishAt DateTime?, scheduleError String?
+// @@index([status, publishAt])
+```
+
+### E1 / E3 / E2 / F5 Campaigns and collections
+```prisma
+enum CampaignStatus { DRAFT SCHEDULED ACTIVE PAUSED COMPLETED ARCHIVED }
+model Campaign {
+  id String @id @default(uuid()); businessIdentityId String
+  name String @db.VarChar(60); description String? @db.VarChar(500)
+  audienceSpec Json?; startsAt DateTime?; endsAt DateTime?; status CampaignStatus @default(DRAFT)
+  propertyIds String[]; createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+  @@index([businessIdentityId, status])
+}
+model StoryCollection { id String @id @default(uuid()); businessIdentityId String; campaignId String?; title String @db.VarChar(60); createdAt DateTime @default(now()) }
+// on Story: campaignId String?, collectionId String?
+```
+
+### F1 / F2 Team and approvals
+```prisma
+enum BusinessRole { OWNER MANAGER EDITOR }
+enum MemberStatus { INVITED ACTIVE REMOVED }
+model BusinessMember {
+  id String @id @default(uuid()); businessIdentityId String; userId String
+  role BusinessRole; status MemberStatus @default(INVITED); invitedByUserId String
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+  @@unique([businessIdentityId, userId])
+}
+enum StoryReviewState { NONE IN_REVIEW APPROVED REJECTED CHANGES_REQUESTED }
+// on Story: reviewState StoryReviewState @default(NONE), publishedByUserId String?, reviewedByUserId String?
+model StoryReview { id String @id @default(uuid()); storyId String; byUserId String; action String; reason String?; createdAt DateTime @default(now()); @@index([storyId, createdAt]) }
+```
+
+The shapes above are the plan; each feature's PR finalises its own part (names, indexes, `onDelete`) and updates this file.

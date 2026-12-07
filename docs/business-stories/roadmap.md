@@ -1,0 +1,116 @@
+# Roadmap
+
+Order chosen to build foundations inside the first feature that needs them and to avoid rework. No feature leaves this list without the owner's approval. Each line is one PR into `dev` (branch `feat/bstories-<id>`), shipped to Buyootna Beta behind `business-stories`.
+
+## Dependency map
+
+```
+Step 0 (flag, docs)
+ ├─ B1 property card ──┬─ C1 interested ── C2 details ── C4 leads ── B3 viewings
+ │                     ├─ B6 sold/rented ── B5 price drop
+ │                     ├─ B8 investment (also C2)
+ │                     └─ F4 templates
+ ├─ F-1 office book ── A3 lists ── A1 private (+F-2 predicate) ── A4 exclusions ── A5 preview
+ │                                  │
+ │                    D1 prefs ── A2 segments ── D2 matching ── D3 insights
+ │                                  │
+ ├─ F3 scheduling ── B7 early access (also A1)
+ │        └──────── E1 campaigns ── E3 management ── E2 analytics (also C4)
+ │                       └──────── F5 collections
+ ├─ B2 polls, C3 Q&A (need F-3 events, from C1)
+ ├─ B4 video tours (independent)
+ └─ F1 team (last, owner decision) ── F2 approvals
+```
+
+## Checklist
+
+Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
+
+### 0 · Step 0
+- ◐ Docs set (`docs/business-stories/*`)
+- ◐ `business-stories` flag migration (OFF)
+- ◐ QA section `businessStories` in docs portal
+
+### 1 · B1 Interactive property cards
+- ☐ Story payload `property` card (flag-gated) · ☐ attach picker in composer · ☐ card in viewer · ☐ «عرض العقار» · ☐ closed/hidden states · ☐ `StoryEvent` table (PROPERTY_OPENED, CARD_TAPPED) · ☐ tests · ☐ QA story
+
+### 2 · A3 Customer lists (+ F-1 office client book)
+- ☐ Client book open to offices (API + navigation) · ☐ lists CRUD · ☐ default lists · ☐ add/remove, bulk · ☐ lists tab and list screen · ☐ tests · ☐ QA
+
+### 3 · A1 Private stories (+ F-2 predicate)
+- ☐ Predicate (SQL + Prisma) · ☐ feed · ☐ rings · ☐ by author · ☐ views · ☐ reports · ☐ chat reply · ☐ pulse · ☐ highlights refusal · ☐ audience on publish + members · ☐ audience sheet (everyone/all clients/selected clients/lists) · ☐ lock badges · ☐ per-path specs · ☐ EXPLAIN check · ☐ QA
+
+### 4 · A4 Exclusions
+- ☐ Resolver precedence · ☐ exclude UI · ☐ tests · ☐ QA
+
+### 5 · A5 Audience preview
+- ☐ Preview endpoint · ☐ preview sheet with reasons and external clients · ☐ parity test · ☐ QA
+
+### 6 · C1 Interested button
+- ☐ Interest endpoint + rate limit · ☐ Lead + LeadActivity tables · ☐ button + undo · ☐ «المهتمون» tab · ☐ grouped notification · ☐ notification categories · ☐ tests · ☐ QA
+
+### 7 · C2 Request more details
+- ☐ Endpoint → chat message with story+property · ☐ sheet (prefilled) · ☐ lead → CONVERSATION · ☐ tests · ☐ QA
+
+### 8 · C4 Lead tracking
+- ☐ Leads list/detail/status API · ☐ auto forward moves · ☐ leads screens · ☐ add to client book · ☐ tests · ☐ QA
+
+### 9 · B2 Polls
+- ☐ Poll + votes · ☐ editor sticker · ☐ viewer voting + results · ☐ voters list · ☐ tests · ☐ QA · ☐ owner: results visible to voters?
+
+### 10 · C3 Q&A
+- ☐ Questions API + moderation + rate limit · ☐ ask sheet · ☐ inbox · ☐ private (chat) / public answers · ☐ anonymity serializer test · ☐ notifications · ☐ QA
+
+### 11 · B3 Book a viewing
+- ☐ Availability settings · ☐ free slots · ☐ request → chat appointment · ☐ double-booking index · ☐ lead stage · ☐ closed-listing auto-decline · ☐ tests · ☐ QA · ☐ owner: availability model
+
+### 12 · B6 Sold / rented
+- ☐ `closedReason` · ☐ close sheet with live stories · ☐ refuse actions on closed listings · ☐ hourly sweep + notification · ☐ «تم البيع» ribbon/story · ☐ tests · ☐ QA
+
+### 13 · B5 Price drop
+- ☐ Price history · ☐ suggestion endpoint · ☐ toast + prefilled composer · ☐ server-verified overlay · ☐ tests · ☐ QA
+
+### 14 · D1 Preferences
+- ☐ Business-recorded preferences · ☐ customer share/revoke · ☐ consent sheet · ☐ settings screen · ☐ tests · ☐ QA
+
+### 15 · A2 Smart audiences
+- ☐ Segment rules schema + SQL builder · ☐ CRUD + count · ☐ editor · ☐ segments in audience sheet · ☐ tests · ☐ QA
+
+### 16 · D2 Matching
+- ☐ Matching service · ☐ «عملاء مطابقون» sheet · ☐ add to audience with reason · ☐ tests · ☐ QA
+
+### 17 · D3 Matching insights
+- ☐ Aggregates · ☐ insights screen · ☐ tests · ☐ QA
+
+### 18 · F3 Scheduled stories
+- ☐ SCHEDULED status + `publishAt` · ☐ cron with row claim · ☐ failure handling + notification · ☐ schedule sheet · ☐ studio «مجدولة» (edit/cancel) · ☐ cleanup keeps scheduled media · ☐ tests · ☐ QA
+
+### 19 · B7 Early access
+- ☐ `publicAt` in predicate · ☐ public follow-up story via scheduler · ☐ toggle + badges · ☐ tests · ☐ QA · ☐ owner: listing visibility during exclusivity
+
+### 20 · B8 Investment stories
+- ☐ Overlay schema + server yield · ☐ editor + overlay · ☐ «تقديري» labels + disclaimer · ☐ tests · ☐ QA
+
+### 21 · B4 Video tours
+- ☐ Chapters validation · ☐ editor · ☐ chips + seek in viewer · ☐ tests · ☐ QA
+
+### 22 · F4 Templates
+- ☐ Template table + built-ins · ☐ gallery · ☐ auto-fill from listing · ☐ save custom · ☐ tests · ☐ QA · ☐ owner: template list
+
+### 23 · E1 Campaigns
+- ☐ Campaign CRUD · ☐ story → campaign · ☐ screens · ☐ tests · ☐ QA
+
+### 24 · E3 Campaign management
+- ☐ State machine + cron · ☐ pause hides stories · ☐ actions UI · ☐ tests · ☐ QA
+
+### 25 · E2 Campaign analytics
+- ☐ Daily rollup cron · ☐ campaign stats API · ☐ performance tab · ☐ tests · ☐ QA
+
+### 26 · F5 Collections
+- ☐ Collection + atomic batch publish · ☐ collection composer · ☐ aggregate stats · ☐ tests · ☐ QA
+
+### 27 · F1 Team stories
+- ☐ Membership + invites · ☐ acting as business (auth) · ☐ role checks everywhere · ☐ team screens · ☐ creator/publisher tracking · ☐ security review · ☐ sub-flag `bstories-team` · ☐ tests · ☐ QA
+
+### 28 · F2 Approval workflow
+- ☐ Review states + history · ☐ submit/approve/reject/changes/resubmit · ☐ review inbox · ☐ notifications · ☐ media retention for drafts · ☐ tests · ☐ QA
