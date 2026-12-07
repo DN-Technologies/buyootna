@@ -435,6 +435,47 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/story-video-compress",
     },
     {
+      id: "ota-auto-reload",
+      title: {
+        en: "Updates: the app restarts itself into a downloaded update (launch, and return after 10+ minutes)",
+        ar: "التحديثات: التطبيق يعيد تشغيل نفسه على التحديث المحمّل (عند الفتح، وعند العودة بعد 10 دقائق أو أكثر)",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: after an update downloads, the app should restart into it, not wait for the user to close and reopen it. On launch, after «جاري تحميل التحديث… NN%», the screen shows «جاري تطبيق التحديث…» and, once settled, the app restarts behind a navy screen and opens home on the new update. Back in the app after 10+ minutes away, it checks and downloads silently, and restarts the same way if the update is ready within 8 seconds. It never restarts while a text field is focused, during checkout or payment, or during a story upload; then the update waits for the next return or launch. An earlier version restarted during the first launch moment and crashed on open (commit 09e8a363). So it now waits for the screen to settle, and a phone where a restart didn't come back stops restarting by itself (reported to Sentry) and goes back to applying updates on its next cold start. The first OTA carrying this still needs one manual restart.",
+        ar: "المالك: بعد تحميل التحديث يجب أن يعيد التطبيق تشغيل نفسه عليه، لا أن ينتظر المستخدم ليغلقه ويفتحه. عند الفتح، بعد «جاري تحميل التحديث… NN%» تعرض الشاشة «جاري تطبيق التحديث…» ثم يعيد التطبيق تشغيل نفسه خلف شاشة كحلية ويفتح الرئيسية على التحديث الجديد. وعند العودة إلى التطبيق بعد 10 دقائق أو أكثر يتحقق ويحمّل بصمت، ويعيد التشغيل بالطريقة نفسها إن جهز التحديث خلال 8 ثوانٍ. ولا يعيد التشغيل أبداً وحقل نص مفتوح للكتابة، ولا أثناء الدفع، ولا أثناء رفع قصة؛ فينتظر التحديث العودة التالية أو الفتح التالي. نسخة سابقة كانت تعيد التشغيل في أول لحظة من الفتح فتعطّل التطبيق (commit 09e8a363)، لذلك صار ينتظر استقرار الشاشة، والجهاز الذي لم يعد فيه التشغيل يتوقف عن إعادة التشغيل تلقائياً (ويُبلَّغ Sentry) ويعود لتطبيق التحديث عند الفتح التالي. وأول تحديث يحمل هذا يحتاج إعادة تشغيل يدوية مرة واحدة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Launch with a new update: «جاري تحميل التحديث… NN%», then «جاري تطبيق التحديث…», then home on the new update (المزيد › عن بيوتنا shows its id), with no crash, on iOS and Android.",
+          "Launch with no update: nothing different from a normal launch.",
+          "Back after 10+ minutes with a new update: the app restarts behind the navy screen within seconds; after a shorter time away, nothing happens.",
+          "No restart while typing in a field, on checkout or payment, or while a story uploads.",
+        ],
+        ar: [
+          "الفتح مع تحديث جديد: «جاري تحميل التحديث… NN%» ثم «جاري تطبيق التحديث…» ثم الرئيسية على التحديث الجديد (المزيد › عن بيوتنا تعرض رقمه) دون تعطّل، على iOS وأندرويد.",
+          "الفتح دون تحديث: لا شيء مختلف عن الفتح العادي.",
+          "العودة بعد 10 دقائق أو أكثر مع تحديث جديد: يعيد التطبيق تشغيل نفسه خلف الشاشة الكحلية خلال ثوانٍ؛ وبعد غياب أقصر لا يحدث شيء.",
+          "لا إعادة تشغيل أثناء الكتابة في حقل، أو في الدفع، أو أثناء رفع قصة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta, iOS and Android: install this OTA and restart once by hand. Publish a second small Beta OTA; open the app and watch it apply and restart by itself.",
+          "Leave the app in the background 10+ minutes, publish a third Beta OTA, return: it restarts. Repeat with a text field focused: no restart.",
+          "Check Sentry for 'OTA auto-reload' messages or reload errors.",
+          "Automated: otaReload.spec (reload, guard), useOtaResumeReload.spec (10 min, 8 s, focused input, payment, upload), updateGate.spec (launch).",
+        ],
+        ar: [
+          "Beta على iOS وأندرويد: ثبّت هذا التحديث وأعد التشغيل يدوياً مرة. انشر تحديث Beta صغيراً ثانياً؛ افتح التطبيق وراقبه يطبّقه ويعيد التشغيل وحده.",
+          "اترك التطبيق في الخلفية 10 دقائق أو أكثر، انشر تحديث Beta ثالثاً، ثم عد: يعيد التشغيل. كرّر وحقل نص مفتوح: لا إعادة تشغيل.",
+          "تحقق في Sentry من رسائل 'OTA auto-reload' أو أخطاء إعادة التشغيل.",
+          "آلياً: otaReload.spec وuseOtaResumeReload.spec وupdateGate.spec.",
+        ],
+      },
+      updatedIn: "feat/ota-auto-reload",
+    },
+    {
       id: "story-video-size-and-upload-progress",
       title: {
         en: "Story video: its upload size before «نشر», and the upload % in the studio after (WhatsApp style)",
