@@ -158,6 +158,52 @@ describe('AdminVerificationsService', () => {
       expect(result.stats.approvedTodayCount).toBe(1);
     });
 
+    // «تحديث البيانات»: still «موثق», but waiting for the admin
+    it('a verified office renewing its licence is to review, tagged as a renewal', async () => {
+      prisma.companyIdentityData.findMany.mockResolvedValue([]);
+      prisma.officeIdentityData.findMany.mockResolvedValue([
+        {
+          ...mockOffice,
+          identity: {
+            ...mockOffice.identity,
+            verificationRequests: [
+              {
+                id: 'vr-2',
+                status: 'PENDING',
+                kind: 'RENEWAL',
+                licenseNumber: 'LIC-67890',
+                licenseActivity: 'تسويق عقاري',
+                licenseExpiry: '1 يناير 2028',
+                licenseFileUrl: 'https://example.com/new.pdf',
+                issues: null,
+                submittedAt: new Date('2026-12-05T10:00:00Z'),
+              },
+            ],
+          },
+        },
+      ]);
+      prisma.companyIdentityData.count.mockResolvedValue(0);
+      (prisma.officeIdentityData as any).count = jest.fn().mockResolvedValue(1);
+      prisma.companyVerificationRequest.count.mockResolvedValue(0);
+
+      const [row] = (
+        await service.getVerifications({
+          status: 'ALL',
+          sortOrder: 'NEWEST',
+          page: 1,
+          limit: 10,
+        })
+      ).data;
+
+      expect(row).toMatchObject({
+        status: 'موثق',
+        actionLabel: 'مراجعة',
+        verificationRequestKind: 'RENEWAL',
+        licenseExpiry: '1 يناير 2028',
+        currentLicenseExpiry: '2027-01-01',
+      });
+    });
+
     it('filters exclusively by accountType when specified', async () => {
       prisma.companyIdentityData.findMany.mockResolvedValue([mockCompany]);
       prisma.officeIdentityData.findMany.mockResolvedValue([]);

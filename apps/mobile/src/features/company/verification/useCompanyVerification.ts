@@ -9,7 +9,9 @@ export type VerificationState =
   | 'none'
   | 'pending'
   | 'changes-requested'
-  | 'verified';
+  | 'verified'
+  // Verified, the licence expires within 30 days: «تحديث البيانات»
+  | 'renewal-due';
 
 export const verificationQueryKey = (identityId?: string) => [
   'company-verification',
@@ -19,15 +21,17 @@ export const verificationQueryKey = (identityId?: string) => [
 export function verificationStateOf(
   data: MyVerification | undefined,
 ): VerificationState {
-  if (data?.isVerified) return 'verified';
+  // An open request comes first, a renewal's too (the badge stays on)
   switch (data?.request?.status) {
     case 'PENDING':
       return 'pending';
     case 'CHANGES_REQUESTED':
       return 'changes-requested';
     default:
-      return 'none';
+      break;
   }
+  if (data?.isVerified) return data.renewalDue ? 'renewal-due' : 'verified';
+  return 'none';
 }
 
 /** The active company's «طلب التوثيق» and the badge. */

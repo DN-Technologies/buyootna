@@ -55,15 +55,16 @@ export default function RequestEditModal({
 }: RequestEditModalProps) {
   const [notes, setNotes] = useState('')
   const [issues, setIssues] = useState<VerificationIssues>({})
-  const [notifyEmail, setNotifyEmail] = useState(false)
-  const [notifyInApp, setNotifyInApp] = useState(false)
+  // On by default (owner): the company hears the decision unless unticked
+  const [notifyEmail, setNotifyEmail] = useState(true)
+  const [notifyInApp, setNotifyInApp] = useState(true)
 
   useEffect(() => {
     if (isOpen) {
       setNotes('')
       setIssues({})
-      setNotifyEmail(false)
-      setNotifyInApp(false)
+      setNotifyEmail(true)
+      setNotifyInApp(true)
     }
   }, [isOpen])
 
@@ -147,7 +148,10 @@ export default function RequestEditModal({
                 {FIELDS.map((field) => {
                   const checked = field.key in issues
                   return (
-                    <div key={field.key} className="flex flex-col gap-1.5 w-full">
+                    <div
+                      key={field.key}
+                      className="flex flex-col gap-1.5 w-full"
+                    >
                       <label className="flex items-center gap-2 py-1 cursor-pointer select-none">
                         <input
                           type="checkbox"

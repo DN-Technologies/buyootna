@@ -69,23 +69,23 @@ export const mobileOffice: DocSection = {
     {
       id: "mobile-office-verification-activities",
       title: {
-        en: "Office «طلب التوثيق»: النشاط is three checkboxes (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
-        ar: "«طلب التوثيق» للمكتب: النشاط ثلاث خانات اختيار (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
+        en: "Office «طلب التوثيق»: النشاط is a dropdown of three checkboxes (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
+        ar: "«طلب التوثيق» للمكتب: النشاط قائمة منسدلة بثلاث خانات اختيار (إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري)",
       },
       priority: "P2",
       story: {
-        en: "QA: an office's «تقديم طلب توثيق» offered the contractors' النشاط list (تشطيبات، بناء، ديكور، كهرباء…). An office now ticks one or more of its own activities — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — and must tick at least one («اختر نشاط المكتب»). They are sent as one text in the list's order, so the admin sees them in the request's النشاط. When the admin sends النشاط back, «استكمال البيانات» shows the same checkboxes, starting from what was sent. The licence number, image and expiry are unchanged; companies keep their field.",
-        ar: "QA: كان «تقديم طلب توثيق» للمكتب يعرض قائمة نشاط المقاولين (تشطيبات، بناء، ديكور، كهرباء…). صار المكتب يختار نشاطاً أو أكثر من أنشطته — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — ويجب اختيار واحد على الأقل («اختر نشاط المكتب»). تُرسل نصاً واحداً بترتيب القائمة فيراها المشرف في النشاط. وعندما يعيد المشرف النشاط للتعديل، يعرض «استكمال البيانات» الخانات نفسها بدءاً مما أُرسل. رقم الرخصة وصورتها وتاريخ الانتهاء دون تغيير، والشركات تحتفظ بحقلها.",
+        en: "QA: an office's «تقديم طلب توثيق» offered the contractors' النشاط list (تشطيبات، بناء، ديكور، كهرباء…). An office now ticks one or more of its own activities — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — and must tick at least one («اختر نشاط المكتب»). Per Figma 11312:200447 / 11313:200628 they sit in a dropdown: the closed field reads «اختر نشاط المكتب», then the ticked ones «، »-joined; the open panel lists them as bordered checkbox rows. They are sent as one text in the list's order, so the admin sees them in the request's النشاط. When the admin sends النشاط back, «استكمال البيانات» shows the same checkboxes, starting from what was sent. The licence number, image and expiry are unchanged; companies keep their field.",
+        ar: "QA: كان «تقديم طلب توثيق» للمكتب يعرض قائمة نشاط المقاولين (تشطيبات، بناء، ديكور، كهرباء…). صار المكتب يختار نشاطاً أو أكثر من أنشطته — إدارة أملاك الغير، بيع وشراء وتأجير، تقييم عقاري — ويجب اختيار واحد على الأقل («اختر نشاط المكتب»). وهي في قائمة منسدلة: الحقل المغلق يعرض «اختر نشاط المكتب» ثم المختارة مفصولة بـ«، »، واللوحة المفتوحة تعرضها صفوفاً بإطار وخانة اختيار. تُرسل نصاً واحداً بترتيب القائمة فيراها المشرف في النشاط. وعندما يعيد المشرف النشاط للتعديل، يعرض «استكمال البيانات» الخانات نفسها بدءاً مما أُرسل. رقم الرخصة وصورتها وتاريخ الانتهاء دون تغيير، والشركات تحتفظ بحقلها.",
       },
       acceptanceCriteria: {
         en: [
-          "An office's form shows the three activities as checkboxes, not the contractors' list.",
+          "An office's form shows النشاط as a dropdown of the three activities, not the contractors' list; the closed field shows the ticked ones.",
           "Sending without a ticked activity says «اختر نشاط المكتب».",
           "The admin sees the ticked activities in the request's النشاط.",
           "Sent back, «استكمال البيانات» shows the checkboxes with the previous ticks.",
         ],
         ar: [
-          "نموذج المكتب يعرض الأنشطة الثلاثة كخانات اختيار، لا قائمة المقاولين.",
+          "نموذج المكتب يعرض النشاط قائمة منسدلة بالأنشطة الثلاثة، لا قائمة المقاولين؛ والحقل المغلق يعرض المختارة.",
           "الإرسال دون نشاط يعرض «اختر نشاط المكتب».",
           "يرى المشرف الأنشطة المختارة في نشاط الطلب.",
           "عند الإعادة للتعديل، يعرض «استكمال البيانات» الخانات بالاختيارات السابقة.",
@@ -94,14 +94,14 @@ export const mobileOffice: DocSection = {
       testScenarios: {
         en: [
           "As an office: المزيد › طلب التوثيق, tick activities and send; check the admin request.",
-          "Automated: CompanyVerification.spec (an office's النشاط).",
+          "Automated: SubmitVerificationScreen.spec and CompleteVerificationScreen.spec (an office's النشاط).",
         ],
         ar: [
           "كمكتب: المزيد › طلب التوثيق، اختر الأنشطة وأرسل؛ وتحقق من الطلب في لوحة المشرف.",
-          "آلياً: CompanyVerification.spec (نشاط المكتب).",
+          "آلياً: SubmitVerificationScreen.spec وCompleteVerificationScreen.spec (نشاط المكتب).",
         ],
       },
-      updatedIn: "feat/office-verification-activities",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-office-signup-success-text",
@@ -230,14 +230,14 @@ export const mobileOffice: DocSection = {
       testScenarios: {
         en: [
           "Sign up a new office; check المكاتب; send «طلب توثيق»; in admin send it back, fix it, approve it.",
-          "Automated: CompanySignupForm.steps.spec, CompanyVerification.spec, useCompanyVerification.spec, OfficeEditProfile.spec, office-more.spec.",
+          "Automated: CompanySignupForm.steps.spec, SubmitVerificationScreen.spec, CompleteVerificationScreen.spec, useCompanyVerification.spec, OfficeEditProfile.spec, office-more.spec.",
         ],
         ar: [
           "سجّل مكتباً جديداً؛ تحقق من المكاتب؛ أرسل «طلب توثيق»؛ ومن الإدارة أعده ثم عدّله ثم اقبله.",
-          "آلياً: CompanySignupForm.steps.spec وCompanyVerification.spec وuseCompanyVerification.spec وOfficeEditProfile.spec وoffice-more.spec.",
+          "آلياً: CompanySignupForm.steps.spec وSubmitVerificationScreen.spec وCompleteVerificationScreen.spec وuseCompanyVerification.spec وOfficeEditProfile.spec وoffice-more.spec.",
         ],
       },
-      updatedIn: "feat/office-verification",
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "mobile-office-ad-level-cards",

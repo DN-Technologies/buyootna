@@ -110,36 +110,42 @@ model IndividualIdentityData {
 }
 
 model CompanyIdentityData {
-  id              String         @id @default(uuid())
-  identityId      String         @unique
-  name            String
-  services        String?
-  hqLocation      String?
-  serviceAreas    String?
-  about           String?
+  id                       String         @id @default(uuid())
+  identityId               String         @unique
+  name                     String
+  services                 String?
+  hqLocation               String?
+  serviceAreas             String?
+  about                    String?
   // مواعيد العمل: the week, Sunday first: { day, open, ranges: [{ from, to }] }
-  workingHours    Json?
-  licenseActivity String?
+  workingHours             Json?
+  licenseActivity          String?
   // Normalised (no spaces, Western digits); unique across companies AND
   // offices -- the cross-table half is enforced in IdentitiesService
   // Optional for a company: it signs up without one and adds it in its
   // «طلب التوثيق» (the unique index allows many NULLs)
-  licenseNumber   String?        @unique
-  licenseExpiry   String?
-  logoUrl         String?
+  licenseNumber            String?        @unique
+  licenseExpiry            String?
+  // licenseExpiry as a date: «تحديث البيانات» opens 30 days before it.
+  // Null when unknown (no reminder then)
+  licenseExpiresAt         DateTime?
+  // When «جدّد رخصة ...» went out for the current expiry (once per licence;
+  // cleared when a renewal is approved)
+  licenseRenewalNotifiedAt DateTime?
+  logoUrl                  String?
   // Profile cover (3:1), shown behind the logo; null: the navy band
-  coverUrl        String?
-  licenseFileUrl  String?
-  latitude        Float?
-  longitude       Float?
-  specialty       String?
+  coverUrl                 String?
+  licenseFileUrl           String?
+  latitude                 Float?
+  longitude                Float?
+  specialty                String?
   // «اخفاء الخدمة»: its services are off the profile, cards and search;
   // requests still match the specialty
-  servicesHidden  Boolean        @default(false)
-  isVerified      Boolean        @default(false)
-  status          ApprovalStatus @default(PENDING)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  servicesHidden           Boolean        @default(false)
+  isVerified               Boolean        @default(false)
+  status                   ApprovalStatus @default(PENDING)
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
 
   identity       Identity        @relation(fields: [identityId], references: [id], onDelete: Cascade)
   reviewRequests ReviewRequest[] @relation("CompanyReviewRequests")
@@ -148,32 +154,38 @@ model CompanyIdentityData {
 }
 
 model OfficeIdentityData {
-  id              String         @id @default(uuid())
-  identityId      String         @unique
-  name            String
-  services        String?
-  hqLocation      String?
+  id                       String         @id @default(uuid())
+  identityId               String         @unique
+  name                     String
+  services                 String?
+  hqLocation               String?
   // The pin picked on the map with the address: the profile's address opens
   // the map here (QA: the address text alone could land in the wrong spot)
-  latitude        Float?
-  longitude       Float?
-  about           String?
+  latitude                 Float?
+  longitude                Float?
+  about                    String?
   // مواعيد العمل: the week, Sunday first: { day, open, ranges: [{ from, to }] }
-  workingHours    Json?
-  licenseActivity String?
+  workingHours             Json?
+  licenseActivity          String?
   // Normalised (no spaces, Western digits); unique across companies AND
   // offices -- the cross-table half is enforced in IdentitiesService. An
   // office signs up without it, as a company: it comes with «طلب التوثيق»
-  licenseNumber   String?        @unique
-  licenseExpiry   String?
-  logoUrl         String?
+  licenseNumber            String?        @unique
+  licenseExpiry            String?
+  // licenseExpiry as a date: «تحديث البيانات» opens 30 days before it.
+  // Null when unknown (no reminder then)
+  licenseExpiresAt         DateTime?
+  // When «جدّد رخصة ...» went out for the current expiry (once per licence;
+  // cleared when a renewal is approved)
+  licenseRenewalNotifiedAt DateTime?
+  logoUrl                  String?
   // Profile cover (3:1), shown behind the logo; null: the navy band
-  coverUrl        String?
-  licenseFileUrl  String?
-  isVerified      Boolean        @default(false)
-  status          ApprovalStatus @default(PENDING)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  coverUrl                 String?
+  licenseFileUrl           String?
+  isVerified               Boolean        @default(false)
+  status                   ApprovalStatus @default(PENDING)
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
 
   identity       Identity        @relation(fields: [identityId], references: [id], onDelete: Cascade)
   reviewRequests ReviewRequest[] @relation("OfficeReviewRequests")

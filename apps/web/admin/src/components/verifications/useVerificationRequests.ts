@@ -112,6 +112,10 @@ export function useVerificationRequests() {
     licenseActivity: r.licenseActivity || undefined,
     licenseExpiry: r.licenseExpiry || undefined,
     licenseFileUrl: r.licenseFileUrl || undefined,
+    renewal:
+      r.verificationRequestKind === 'RENEWAL' &&
+      r.verificationRequestStatus === 'PENDING',
+    currentLicenseExpiry: r.currentLicenseExpiry || undefined,
     logoUrl: r.logoUrl || undefined,
   }))
 
@@ -167,6 +171,8 @@ export function useVerificationRequests() {
       createdAt: row.sentAt,
       status: row.status,
       sentAt: row.sentAt,
+      renewal: row.renewal,
+      currentLicenseExpiry: row.currentLicenseExpiry || null,
     }
     setSelectedForReview(pendingItem)
     setReviewDrawerOpen(true)

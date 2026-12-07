@@ -16,6 +16,11 @@ interface DropdownFieldProps {
   // The field's border: 1 unless a design says otherwise (the office's
   // «إضافة خدمة», Figma 11104:54723, has 0.5)
   borderWidth?: number;
+  // The field's corners: 6 unless a design says otherwise (the verification
+  // forms, Figma 10541:181051, have 8)
+  radius?: number;
+  // The red * after the label (a locked field has none, Figma 10541:181415)
+  required?: boolean;
   children: ReactNode;
 }
 
@@ -39,6 +44,8 @@ export default function DropdownField({
   onToggle,
   locked = false,
   borderWidth = 1,
+  radius = 6,
+  required = true,
   children,
 }: DropdownFieldProps) {
   const [panelHeight, setPanelHeight] = useState(0);
@@ -57,7 +64,7 @@ export default function DropdownField({
         style={{ writingDirection: 'rtl' }}
       >
         {label}
-        <Text className="text-[#D12121]"> *</Text>
+        {required && <Text className="text-[#D12121]"> *</Text>}
       </Text>
 
       <TouchableOpacity
@@ -65,8 +72,8 @@ export default function DropdownField({
         activeOpacity={locked ? 1 : 0.7}
         disabled={locked}
         onPress={onToggle}
-        className="h-[46px] w-full flex-row items-center justify-between gap-2 rounded-[6px] border-[#ECECEC] bg-white px-3"
-        style={{ borderWidth }}
+        className="h-[46px] w-full flex-row items-center justify-between gap-2 border-[#ECECEC] bg-white px-3"
+        style={{ borderWidth, borderRadius: radius }}
       >
         <Text
           testID={`${testID}-value`}

@@ -8,7 +8,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { CloseIcon } from '@/assets/icons/home/property';
 
 import { formatFileMeta, isPdf } from './format';
-import { CheckSmallIcon, ClockInfoIcon, InfoWarningIcon } from './icons';
+import { CheckSmallIcon } from './icons';
 
 // The «طلب التوثيق» sheets' shared look (Figma 10305:136105 and siblings)
 export const SHEET_HANDLE = {
@@ -54,59 +54,6 @@ export function SheetHeader({
       >
         <CloseIcon size={20} color="#111111" />
       </TouchableOpacity>
-    </View>
-  );
-}
-
-const NOTICE = {
-  info: {
-    bg: '#E0EAF9',
-    accent: '#1849A9',
-    icon: <ClockInfoIcon width={20} height={20} />,
-    size: 13,
-    radius: 8,
-  },
-  warning: {
-    bg: '#FFF9DA',
-    accent: '#B97500',
-    icon: <InfoWarningIcon width={24} height={24} />,
-    size: 14,
-    radius: 6,
-  },
-};
-
-/** A tinted notice with an accent bar on the right. */
-export function Notice({
-  variant,
-  children,
-}: {
-  variant: keyof typeof NOTICE;
-  children: ReactNode;
-}) {
-  const style = NOTICE[variant];
-  return (
-    <View
-      className="w-full items-start gap-1 px-3 pb-3 pt-2.5"
-      style={{
-        backgroundColor: style.bg,
-        borderRadius: style.radius,
-        // The right side: RTL start
-        borderStartWidth: 2,
-        borderStartColor: style.accent,
-      }}
-    >
-      {style.icon}
-      <Text
-        className="w-full font-cairo-medium leading-[1.5]"
-        style={{
-          color: style.accent,
-          fontSize: style.size,
-          lineHeight: style.size * 1.5,
-          writingDirection: 'rtl',
-        }}
-      >
-        {children}
-      </Text>
     </View>
   );
 }

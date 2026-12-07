@@ -5,7 +5,9 @@ import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { MailService } from '../../../../core/mail/mail.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
-import { CompanyVerificationService } from '../../../identities/verification/company-verification.service';
+import { VerificationReviewService } from '../../../identities/verification/verification-review.service';
+import { VerificationNotifierService } from '../../../identities/verification/verification-notifier.service';
+import { PushService } from '../../../../core/push/push.service';
 
 interface MockPrismaService {
   identity: {
@@ -19,6 +21,9 @@ interface MockPrismaService {
   };
   reviewRequest: {
     create: jest.Mock;
+  };
+  session: {
+    findMany: jest.Mock;
   };
 }
 
@@ -50,6 +55,7 @@ describe('AdminIdentityService', () => {
   let mail: MockMailService;
   let auditLog: { log: jest.Mock };
   let verification: { approve: jest.Mock; requestChanges: jest.Mock };
+  let push: { sendToTokens: jest.Mock };
 
   beforeEach(async () => {
     prisma = {
@@ -65,7 +71,11 @@ describe('AdminIdentityService', () => {
       reviewRequest: {
         create: jest.fn().mockResolvedValue({ id: 'review-request-1' }),
       },
+      session: {
+        findMany: jest.fn().mockResolvedValue([{ pushToken: 'expo-token-1' }]),
+      },
     };
+    push = { sendToTokens: jest.fn().mockResolvedValue(undefined) };
 
     notifications = {
       create: jest.fn().mockResolvedValue({ id: 'notif-1' }),
@@ -101,7 +111,9 @@ describe('AdminIdentityService', () => {
           provide: AdminAuditLogService,
           useValue: auditLog,
         },
-        { provide: CompanyVerificationService, useValue: verification },
+        { provide: VerificationReviewService, useValue: verification },
+        { provide: PushService, useValue: push },
+        VerificationNotifierService,
       ],
     }).compile();
 
@@ -317,7 +329,10 @@ describe('AdminIdentityService', () => {
           data: { status: 'APPROVED', isVerified: true },
         });
         expect(notifications.create).toHaveBeenCalledWith(
-          expect.objectContaining({ title: 'حسابك موثق بنجاح' }),
+          expect.objectContaining({
+            title: 'حسابك موثق بنجاح',
+            data: { route: '/office-more' },
+          }),
         );
       });
 
@@ -356,9 +371,23 @@ describe('AdminIdentityService', () => {
         { licenseNumber: 'غير مطابق لصورة الرخصة', note: undefined },
         'admin-1',
       );
+      // Figma 10541:181178, then the reasons; tapping opens the form
       expect(notifications.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          body: 'رقم الرخصة: غير مطابق لصورة الرخصة',
+          title: 'طلب مراجعة بيانات توثيق شركتك',
+          body: 'بعد مراجعة طلبك من ادارة بيوتنا، تحتاج إلى تحديث بعض البيانات لاستكمال عملية التوثيق.\nرقم الرخصة: غير مطابق لصورة الرخصة',
+          data: { route: '/company-verification' },
+        }),
+      );
+      // The push opens the same screen, as the company
+      expect(push.sendToTokens).toHaveBeenCalledWith(
+        ['expo-token-1'],
+        expect.objectContaining({
+          data: {
+            type: 'IDENTITY_EDIT_REQUESTED',
+            route: '/company-verification',
+            identityId: 'identity-company-1',
+          },
         }),
       );
     });

@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 
-import { ClockBlueIcon, EditWarningIcon, VerifyGreenIcon } from './icons';
+import { BookEditIcon, ClockBlueIcon, VerifyWhiteIcon } from './icons';
 import type { VerificationState } from './useCompanyVerification';
 
-// The card's second button by state (Figma 10305:135030, 10305:137528,
-// 10306:138043, 10307:141180)
+// The card's second button by state: «طلب توثيق» (Figma 11312:200011),
+// «طلبك قيد المراجعة» (10541:179964), «استكمال البيانات» (10541:180114),
+// «حساب موثق» (10665:35520, greyed: nothing to do) and «تحديث البيانات»
+// (10665:35698, the licence expires within 30 days)
 const LOOK: Record<
   VerificationState,
   { label: string; bg: string; color: string; size: number; icon?: ReactNode }
@@ -23,14 +25,21 @@ const LOOK: Record<
     bg: '#FFF9DA',
     color: '#B97500',
     size: 14,
-    icon: <EditWarningIcon width={14} height={14} />,
+    icon: <BookEditIcon width={18} height={18} />,
   },
   verified: {
     label: 'حساب موثق',
-    bg: '#E5FFE8',
-    color: '#018B1B',
+    bg: '#A6A6A6',
+    color: '#FFFFFF',
     size: 14,
-    icon: <VerifyGreenIcon width={13.263} height={14} />,
+    icon: <VerifyWhiteIcon width={13.263} height={14} />,
+  },
+  'renewal-due': {
+    label: 'تحديث البيانات',
+    bg: '#FFF9DA',
+    color: '#B97500',
+    size: 14,
+    icon: <BookEditIcon width={18} height={18} />,
   },
 };
 
@@ -42,9 +51,14 @@ export default function VerificationButton({
   onPress: () => void;
 }) {
   const look = LOOK[state];
+  // Verified: shown, not pressed
+  const disabled = state === 'verified';
   return (
     <TouchableOpacity
       testID={`verification-button-${state}`}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       activeOpacity={0.7}
       onPress={onPress}
       className="h-9 flex-1 flex-row items-center justify-center gap-1 rounded-[24px] px-2"

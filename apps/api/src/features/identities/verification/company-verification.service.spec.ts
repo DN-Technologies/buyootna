@@ -3,91 +3,25 @@ import {
   ConflictException,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from 'src/core/prisma/prisma.service';
-import { StorageService } from 'src/core/storage/storage.service';
 import { CompanyVerificationService } from './company-verification.service';
-
-const file = {
-  originalname: 'license.jpg',
-  size: 204800,
-  mimetype: 'image/jpeg',
-} as Express.Multer.File;
-
-const request = (over: Record<string, unknown> = {}) => ({
-  id: 'vr-1',
-  identityId: 'company-1',
-  status: 'PENDING',
-  licenseActivity: 'مقاول عام',
-  licenseNumber: '6743963845',
-  licenseExpiry: '15 ابريل 2027',
-  licenseFileUrl: 'https://cdn/old.jpg',
-  licenseFileName: 'license.jpg',
-  licenseFileSize: 204800,
-  licenseFileType: 'image/jpeg',
-  issues: null,
-  submittedAt: new Date('2026-11-07T09:35:00Z'),
-  reviewedAt: null,
-  reviewedById: null,
-  createdAt: new Date('2026-11-07T09:35:00Z'),
-  updatedAt: new Date('2026-11-07T09:35:00Z'),
-  ...over,
-});
-
-type Row = ReturnType<typeof request>;
-
-const makePrisma = () => {
-  const db = {
-    identity: {
-      findFirst: jest.fn().mockResolvedValue({
-        id: 'company-1',
-        type: 'COMPANY',
-        companyData: { isVerified: false },
-      }),
-      findUnique: jest.fn().mockResolvedValue({ type: 'COMPANY' }),
-    },
-    companyVerificationRequest: {
-      findFirst: jest.fn().mockResolvedValue(null),
-      create: jest.fn(({ data }: { data: Partial<Row> }) => request(data)),
-      update: jest.fn(({ data }: { data: Partial<Row> }) => request(data)),
-    },
-    companyIdentityData: {
-      findFirst: jest.fn().mockResolvedValue(null),
-      update: jest.fn(),
-    },
-    officeIdentityData: {
-      findFirst: jest.fn().mockResolvedValue(null),
-      update: jest.fn(),
-    },
-    $transaction: jest.fn(),
-  };
-  db.$transaction.mockImplementation((fn: (tx: typeof db) => unknown) =>
-    fn(db),
-  );
-  return db;
-};
+import {
+  createdData,
+  file,
+  makeServices,
+  request,
+  updatedData,
+} from './verification.test-utils';
 
 describe('CompanyVerificationService («طلب التوثيق»)', () => {
-  let prisma: ReturnType<typeof makePrisma>;
-  let storage: { uploadFile: jest.Mock; deleteFile: jest.Mock };
+  let prisma: ReturnType<typeof makeServices>['prisma'];
+  let storage: ReturnType<typeof makeServices>['storage'];
   let service: CompanyVerificationService;
-  // What the last update wrote
-  const updated = () =>
-    (
-      prisma.companyVerificationRequest.update.mock.calls[0] as [
-        { data: Record<string, unknown> },
-      ]
-    )[0].data;
+  let flags: ReturnType<typeof makeServices>['flags'];
+  // What the first update wrote
+  const updated = () => updatedData(prisma);
 
   beforeEach(() => {
-    prisma = makePrisma();
-    storage = {
-      uploadFile: jest.fn().mockResolvedValue('https://cdn/new.jpg'),
-      deleteFile: jest.fn().mockResolvedValue(undefined),
-    };
-    service = new CompanyVerificationService(
-      prisma as unknown as PrismaService,
-      storage as unknown as StorageService,
-    );
+    ({ prisma, storage, flags, owner: service } = makeServices());
   });
 
   describe('submit', () => {
@@ -299,76 +233,137 @@ describe('CompanyVerificationService («طلب التوثيق»)', () => {
     });
   });
 
-  describe('admin', () => {
-    it('approving copies the licence onto the company and verifies it', async () => {
-      prisma.companyVerificationRequest.findFirst.mockResolvedValue(request());
+  // «تحديث البيانات»: a verified account renews its licence before expiry
+  describe('renewal', () => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const verified = (expiresInDays: number | null) => ({
+      id: 'company-1',
+      type: 'COMPANY',
+      companyData: {
+        isVerified: true,
+        specialty: 'مقاولات',
+        licenseNumber: '6743963845',
+        licenseActivity: 'مقاولات',
+        licenseExpiry: '15 ابريل 2027',
+        licenseExpiresAt:
+          expiresInDays === null
+            ? null
+            : new Date(Date.now() + expiresInDays * DAY),
+        licenseFileUrl: 'https://cdn/verified.jpg',
+      },
+    });
+    const renew = (dto: Record<string, string> = {}, f?: Express.Multer.File) =>
+      service.submit(
+        'user-1',
+        'company-1',
+        { kind: 'RENEWAL', licenseExpiry: '20 مايو 2028', ...dto },
+        f,
+      );
 
-      await service.approve('company-1', 'admin-1');
-
-      expect(prisma.companyIdentityData.update).toHaveBeenCalledWith({
-        where: { identityId: 'company-1' },
-        data: {
-          licenseNumber: '6743963845',
-          licenseActivity: 'مقاول عام',
-          licenseExpiry: '15 ابريل 2027',
-          licenseFileUrl: 'https://cdn/old.jpg',
-          isVerified: true,
-        },
+    it('is due within 30 days of expiry, with nothing open', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      expect(await service.getMine('user-1', 'company-1')).toMatchObject({
+        isVerified: true,
+        renewalDue: true,
+        license: { licenseNumber: '6743963845', licenseActivity: 'مقاولات' },
       });
-      expect(updated()).toMatchObject({
-        status: 'APPROVED',
-        reviewedById: 'admin-1',
+
+      prisma.identity.findFirst.mockResolvedValue(verified(60));
+      expect((await service.getMine('user-1', 'company-1')).renewalDue).toBe(
+        false,
+      );
+
+      // An expiry that couldn't be read: never due
+      prisma.identity.findFirst.mockResolvedValue(verified(null));
+      expect((await service.getMine('user-1', 'company-1')).renewalDue).toBe(
+        false,
+      );
+    });
+
+    it('is not due while a renewal is under review', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      prisma.companyVerificationRequest.findFirst.mockResolvedValue(
+        request({ kind: 'RENEWAL', status: 'PENDING' }),
+      );
+      expect((await service.getMine('user-1', 'company-1')).renewalDue).toBe(
+        false,
+      );
+    });
+
+    it('keeps the number and النشاط, takes the new expiry, reuses the image', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      await renew({
+        licenseNumber: '11111',
+        licenseActivity: 'وساطة',
+        licenseExpiryDate: '2028-05-20',
+      });
+
+      expect(storage.uploadFile).not.toHaveBeenCalled();
+      expect(createdData(prisma)).toMatchObject({
+        kind: 'RENEWAL',
+        licenseNumber: '6743963845',
+        licenseActivity: 'مقاولات',
+        licenseExpiry: '20 مايو 2028',
+        licenseExpiresAt: new Date('2028-05-20'),
+        licenseFileUrl: 'https://cdn/verified.jpg',
       });
     });
 
-    // Owner: an office is verified like a company
-    it("approving an office's request copies the licence onto the office", async () => {
-      prisma.identity.findUnique.mockResolvedValue({ type: 'OFFICE' });
-      prisma.companyVerificationRequest.findFirst.mockResolvedValue(request());
+    it('stores a new image when one is sent', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      await renew({}, file);
+      expect(createdData(prisma)).toMatchObject({
+        licenseFileUrl: 'https://cdn/new.jpg',
+        licenseFileName: 'license.jpg',
+      });
+    });
 
-      await service.approve('office-1', 'admin-1');
+    // OFF until an admin turns it on (production has real accounts)
+    it('is neither due nor accepted while the license-renewal flag is off', async () => {
+      flags.isEnabled.mockResolvedValue(false);
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      expect((await service.getMine('user-1', 'company-1')).renewalDue).toBe(
+        false,
+      );
+      await expect(renew()).rejects.toThrow('تجديد الرخصة غير متاح حالياً');
+      expect(prisma.companyVerificationRequest.create).not.toHaveBeenCalled();
+    });
 
-      expect(prisma.officeIdentityData.update).toHaveBeenCalledWith({
-        where: { identityId: 'office-1' },
-        data: expect.objectContaining({
-          licenseNumber: '6743963845',
-          isVerified: true,
+    it('needs the new expiry', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      await expect(renew({ licenseExpiry: '' })).rejects.toThrow(
+        'تاريخ الانتهاء مطلوب',
+      );
+    });
+
+    it('is refused before the 30 days and for an unverified account', async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(60));
+      await expect(renew()).rejects.toThrow(BadRequestException);
+
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'company-1',
+        type: 'COMPANY',
+        companyData: { isVerified: false },
+      });
+      await expect(renew()).rejects.toThrow(
+        'تجديد الرخصة متاح للحسابات الموثقة فقط',
+      );
+      expect(prisma.companyVerificationRequest.create).not.toHaveBeenCalled();
+    });
+
+    it("a renewal sent back for its image keeps the verified licence's file", async () => {
+      prisma.identity.findFirst.mockResolvedValue(verified(10));
+      prisma.companyVerificationRequest.findFirst.mockResolvedValue(
+        request({
+          kind: 'RENEWAL',
+          status: 'CHANGES_REQUESTED',
+          licenseFileUrl: 'https://cdn/verified.jpg',
+          issues: { licenseFile: 'غير واضحة' },
         }),
-      });
-      expect(prisma.companyIdentityData.update).not.toHaveBeenCalled();
-    });
-
-    it('approving without a pending request does nothing', async () => {
-      expect(await service.approve('company-1')).toBeNull();
-      expect(prisma.companyIdentityData.update).not.toHaveBeenCalled();
-    });
-
-    it('sends chosen fields back with their reasons', async () => {
-      prisma.companyVerificationRequest.findFirst.mockResolvedValue(request());
-
-      await service.requestChanges('company-1', {
-        licenseNumber: ' غير مطابق ',
-        licenseExpiry: '',
-      });
-
-      expect(updated()).toMatchObject({
-        status: 'CHANGES_REQUESTED',
-        issues: { licenseNumber: 'غير مطابق' },
-      });
-    });
-
-    it('a general note alone asks for the whole licence again', async () => {
-      prisma.companyVerificationRequest.findFirst.mockResolvedValue(request());
-
-      await service.requestChanges('company-1', { note: 'الرخصة منتهية' });
-
-      expect(updated().issues).toEqual({
-        note: 'الرخصة منتهية',
-        licenseFile: 'الرخصة منتهية',
-        licenseNumber: 'الرخصة منتهية',
-        licenseActivity: 'الرخصة منتهية',
-        licenseExpiry: 'الرخصة منتهية',
-      });
+      );
+      await service.resubmit('user-1', 'company-1', {}, file);
+      expect(updated().licenseFileUrl).toBe('https://cdn/new.jpg');
+      expect(storage.deleteFile).not.toHaveBeenCalled();
     });
   });
 });
