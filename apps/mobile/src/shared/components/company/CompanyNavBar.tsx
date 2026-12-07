@@ -21,7 +21,7 @@ export default function CompanyNavBar({
   blocked = false,
   onShareProfile,
 }: CompanyNavBarProps) {
-  // Drawn like the story's ⋮ menu (QA)
+  // The profile's own ⋮ menu (ProfileOptionsMenu)
   const options: ProfileOption[] = [
     // Only when the page can share: a no-op here was a dead tap (QA)
     ...(onShareProfile
