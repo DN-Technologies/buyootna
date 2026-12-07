@@ -1,0 +1,114 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import StoryFooter from '../components/StoryFooter';
+import { storyCardFacts } from '../components/StoryPropertyCard';
+import type { StoryPropertyLink, ViewerStory } from '../types';
+
+let mockFlagOn = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockFlagOn,
+}));
+jest.mock('expo-image', () => {
+  const { View } = jest.requireActual('react-native');
+  return { Image: View };
+});
+
+const link: StoryPropertyLink = {
+  id: 'p1',
+  type: 'SALE',
+  category: 'APARTMENT',
+  location: 'حولي',
+  coverUrl: null,
+};
+const card: StoryPropertyLink = {
+  ...link,
+  price: 85000,
+  areaSize: 120.4,
+  beds: 3,
+  baths: 1,
+};
+
+const story = (property: StoryPropertyLink | null): ViewerStory => ({
+  id: 's1',
+  mediaType: 'IMAGE',
+  mediaUrl: 'https://s3/x.jpg',
+  posterUrl: null,
+  urlExpiresAt: '2026-12-08T12:00:00.000Z',
+  width: 1080,
+  height: 1920,
+  durationMs: null,
+  caption: null,
+  property,
+  publishedAt: '2026-12-08T10:00:00.000Z',
+  expiresAt: '2026-12-09T10:00:00.000Z',
+  viewed: false,
+});
+
+async function renderFooter(property: StoryPropertyLink | null) {
+  const onOpenProperty = jest.fn();
+  await render(
+    <StoryFooter
+      story={story(property)}
+      onOpenProperty={onOpenProperty}
+      onReply={jest.fn()}
+      replying={false}
+    />,
+  );
+  return { onOpenProperty };
+}
+
+describe('StoryFooter listing (Business Stories B1)', () => {
+  afterEach(() => {
+    mockFlagOn = false;
+  });
+
+  it('keeps today’s pill while the flag is off, even with card fields', async () => {
+    await renderFooter(card);
+    expect(screen.getByTestId('story-open-property')).toBeTruthy();
+    expect(screen.queryByTestId('story-property-card')).toBeNull();
+  });
+
+  it('shows the card with price and facts while the flag is on', async () => {
+    mockFlagOn = true;
+    const { onOpenProperty } = await renderFooter(card);
+    expect(screen.queryByTestId('story-open-property')).toBeNull();
+    expect(screen.getByTestId('story-property-price').props.children).toEqual([
+      '85,000',
+      ' د.ك',
+    ]);
+    expect(screen.getByText('شقة للبيع · حولي')).toBeTruthy();
+    expect(screen.getByText('120 م² · 3 غرف · 1 حمام')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('story-property-card'));
+    expect(onOpenProperty).toHaveBeenCalledWith('p1');
+  });
+
+  it('falls back to the pill when the server sent no card fields', async () => {
+    mockFlagOn = true;
+    await renderFooter(link);
+    expect(screen.getByTestId('story-open-property')).toBeTruthy();
+    expect(screen.queryByTestId('story-property-card')).toBeNull();
+  });
+
+  it('shows «السعر غير معلن» and only the facts the listing has', async () => {
+    mockFlagOn = true;
+    await renderFooter({ ...card, price: null, areaSize: null, baths: null });
+    expect(screen.getByText('السعر غير معلن')).toBeTruthy();
+    expect(screen.getByText('3 غرف')).toBeTruthy();
+  });
+
+  it('shows no listing when the story has none', async () => {
+    mockFlagOn = true;
+    await renderFooter(null);
+    expect(screen.queryByTestId('story-property-card')).toBeNull();
+    expect(screen.queryByTestId('story-open-property')).toBeNull();
+  });
+});
+
+describe('storyCardFacts', () => {
+  it('uses singular words for one room and one bathroom', async () => {
+    expect(storyCardFacts({ ...link, beds: 1, baths: 2 })).toEqual([
+      '1 غرفة',
+      '2 حمامات',
+    ]);
+  });
+});

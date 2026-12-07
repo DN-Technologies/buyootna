@@ -50,6 +50,20 @@ export class StoryPropertyLinkDto {
 
   @ApiProperty({ nullable: true })
   coverUrl: string | null;
+
+  // The listing card (Business Stories B1): only sent while the
+  // `business-stories` flag is on for the caller (StoryListingCardsService)
+  @ApiPropertyOptional({ nullable: true, description: 'KWD' })
+  price?: number | null;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Square metres' })
+  areaSize?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  beds?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  baths?: number | null;
 }
 
 export class StoryAuthorDto {

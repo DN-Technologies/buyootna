@@ -2,8 +2,11 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+
 import type { ViewerStory } from '../types';
 import { eyeXml, shareXml } from './composer/storyIconXml';
+import StoryPropertyCard, { hasStoryCard } from './StoryPropertyCard';
 
 // Figma's glassy circles over the story
 const GLASS = {
@@ -29,6 +32,12 @@ export default function StoryFooter({
   replying,
   own,
 }: StoryFooterProps) {
+  // Business Stories B1: the listing as a card instead of the pill
+  const cardsOn = useFeatureFlag('business-stories');
+  const card =
+    cardsOn && story.property && hasStoryCard(story.property)
+      ? story.property
+      : null;
   return (
     <View className="gap-3">
       {!!story.caption && (
@@ -40,8 +49,9 @@ export default function StoryFooter({
           {story.caption}
         </Text>
       )}
+      {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
       <View className="flex-row items-center gap-2">
-        {story.property && (
+        {story.property && !card && (
           <TouchableOpacity
             testID="story-open-property"
             onPress={() => story.property && onOpenProperty(story.property.id)}
