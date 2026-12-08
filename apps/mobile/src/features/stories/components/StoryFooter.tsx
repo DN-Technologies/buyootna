@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { DETAILS_TEXT } from '@/features/business-stories/details/strings';
 import InterestButton from '@/features/business-stories/interest/InterestButton';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
@@ -32,6 +33,8 @@ interface StoryFooterProps {
   };
   // Business Stories C1 «مهتم» (someone else's story, flag on)
   interest?: { on: boolean; onToggle: () => void };
+  // Business Stories C2 «اطلب تفاصيل» under the card (someone else's)
+  onRequestDetails?: () => void;
 }
 
 /** The caption, the linked listing, and a reply that opens the chat. */
@@ -42,6 +45,7 @@ export default function StoryFooter({
   replying,
   own,
   interest,
+  onRequestDetails,
 }: StoryFooterProps) {
   // Business Stories B1: the listing as a card instead of the pill
   const cardsOn = useFeatureFlag('business-stories');
@@ -61,6 +65,20 @@ export default function StoryFooter({
         </Text>
       )}
       {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
+      {card && onRequestDetails && (
+        <TouchableOpacity
+          testID="story-request-details"
+          onPress={onRequestDetails}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          className="h-10 flex-row items-center justify-center gap-2 self-start rounded-full bg-white px-4"
+        >
+          <Feather name="help-circle" size={16} color="#15304D" />
+          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
+            {DETAILS_TEXT.button}
+          </Text>
+        </TouchableOpacity>
+      )}
       <View className="flex-row items-center gap-2">
         {story.property && !card && (
           <TouchableOpacity

@@ -7,6 +7,7 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Body,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -18,11 +19,13 @@ import { ApiAuth } from '../../../core/swagger/api-auth.decorator';
 import { ApiCommonErrors } from '../../../core/swagger/api-common-errors.decorator';
 import type { RequestUser } from '../../auth/strategies/jwt.strategy';
 import { BusinessStoriesGuard } from '../business-stories.guard';
+import { RequestDetailsDto } from './details.dto';
+import { DetailsService } from './details.service';
 import { InterestMineQueryDto } from './interest.dto';
 import { InterestService } from './interest.service';
 
 /**
- * Business Stories C1 «مهتم». 404 while the `business-stories` flag is
+ * Business Stories C1 «مهتم» and C2 «اطلب تفاصيل». 404 while the `business-stories` flag is
  * off for the caller.
  */
 @ApiTags('Business Stories: interest')
@@ -30,7 +33,10 @@ import { InterestService } from './interest.service';
 @UseGuards(AuthGuard('jwt'), BusinessStoriesGuard)
 @Controller('business-stories/stories')
 export class InterestController {
-  constructor(private readonly interest: InterestService) {}
+  constructor(
+    private readonly interest: InterestService,
+    private readonly details: DetailsService,
+  ) {}
 
   @Get('interest')
   @ApiOperation({
@@ -76,5 +82,20 @@ export class InterestController {
     @Param('id', ParseUUIDPipe) id: string,
   ) {
     return this.interest.interested(u.identityId, id);
+  }
+
+  @Post(':id/details')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      '«اطلب تفاصيل» (C2): one chat message to the business with the story and listing; lead → CONVERSATION; the same request within a minute only returns the chat',
+  })
+  @ApiCommonErrors()
+  requestDetails(
+    @CurrentUser() u: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: RequestDetailsDto,
+  ) {
+    return this.details.request(u, id, dto);
   }
 }

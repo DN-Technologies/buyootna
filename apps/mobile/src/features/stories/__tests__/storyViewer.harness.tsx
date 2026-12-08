@@ -125,6 +125,9 @@ jest.mock('@tanstack/react-query', () => ({
 jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
   useFeatureFlag: () => false,
 }));
+jest.mock('@/features/business-stories/details/useStoryDetails', () => ({
+  useStoryDetails: () => ({ phone: null, sending: false, send: jest.fn() }),
+}));
 jest.mock('@/features/business-stories/interest/useStoryInterest', () => ({
   useStoryInterest: () => ({ isInterested: () => false, toggle: jest.fn() }),
   useInterestedPeople: () => ({ data: undefined, isLoading: false }),
