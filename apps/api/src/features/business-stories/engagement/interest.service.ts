@@ -14,6 +14,7 @@ import {
 } from '../../company-clients/company-clients.view';
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
+import { advanceLead } from '../leads/lead-progress';
 import { InterestNotifier } from './interest.notifier';
 
 /** «مهتم» taps a persona may make per hour (spam guard). */
@@ -110,47 +111,15 @@ export class InterestService {
           },
           select: { id: true },
         });
-        const lead = await tx.lead.findFirst({
-          where: {
-            businessIdentityId: story.identityId,
-            customerIdentityId: actor.identityId,
-            propertyId,
-          },
-          select: { id: true, status: true },
+        // Opens the lead, or moves it forward (from VIEWED only)
+        await advanceLead(tx, {
+          businessIdentityId: story.identityId,
+          customerIdentityId: actor.identityId,
+          propertyId,
+          storyId,
+          to: 'INTERESTED',
+          sourceEventId: event.id,
         });
-        if (!lead) {
-          await tx.lead.create({
-            data: {
-              businessIdentityId: story.identityId,
-              customerIdentityId: actor.identityId,
-              propertyId,
-              firstStoryId: storyId,
-              status: 'INTERESTED',
-              activities: {
-                create: {
-                  from: null,
-                  to: 'INTERESTED',
-                  sourceEventId: event.id,
-                },
-              },
-            },
-          });
-        } else if (lead.status === 'VIEWED') {
-          // Forward only: a lead further along stays where it is
-          await tx.lead.update({
-            where: { id: lead.id },
-            data: {
-              status: 'INTERESTED',
-              activities: {
-                create: {
-                  from: 'VIEWED',
-                  to: 'INTERESTED',
-                  sourceEventId: event.id,
-                },
-              },
-            },
-          });
-        }
       });
     } catch (error) {
       // A parallel tap won the unique index: same answer

@@ -25,6 +25,10 @@ interface SocketIdentity {
   identityId?: string;
 }
 
+type SendResult = Awaited<ReturnType<ChatService['sendMessage']>>;
+type SentMessage = Omit<SendResult, 'countered'>;
+type CounteredProposal = NonNullable<SendResult['countered']>;
+
 @WebSocketGateway({
   namespace: 'chat',
   cors: {
@@ -215,6 +219,85 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       .emit('message_updated', { conversationId, ...update });
   }
 
+  /**
+   * After a message is saved: both sides see it at once, recipients not
+   * looking at the conversation get a push, connected ones get it marked
+   * delivered, and everyone's inbox moves it up. Used for messages sent
+   * over the socket and those sent by the server for a person (Business
+   * Stories C2 «اطلب تفاصيل»).
+   */
+  async publishSent(
+    identityId: string,
+    conversationId: string,
+    message: SentMessage,
+    countered?: CounteredProposal,
+  ): Promise<void> {
+    // Broadcast the message to all participants in this conversation
+    const room = `conversation:${conversationId}`;
+    this.server.to(room).emit('new_message', message);
+    // A counter-offer: the offer it answers is now COUNTERED
+    if (countered) this.emitMessageUpdated(conversationId, countered);
+
+    // Push to recipients who aren't looking at this conversation right now
+    // (fire-and-forget: a push problem never fails the send)
+    void this.server
+      .in(room)
+      .fetchSockets()
+      .then((sockets) =>
+        this.chatPush.notifyRecipients({
+          conversationId: conversationId,
+          senderIdentityId: identityId,
+          message: {
+            type: message.type,
+            content: message.content,
+            attachments: message.attachments,
+            location: message.location,
+            proposal: message.proposal,
+          },
+          viewingIdentityIds: new Set(
+            sockets
+              .map((s) => (s.data as SocketIdentity)?.identityId)
+              .filter((id): id is string => !!id),
+          ),
+        }),
+      )
+      .catch(() => undefined);
+
+    // Broadcast an update to all other participants' user rooms (for updating their inbox list)
+    const conversation = await this.prisma.conversation.findUnique({
+      where: { id: conversationId },
+      include: { participants: true },
+    });
+
+    if (conversation) {
+      // Delivered at once to recipients whose app is connected
+      const recipients = conversation.participants
+        .map((p) => p.identityId)
+        .filter((id) => id !== identityId);
+      const connected: string[] = [];
+      for (const id of recipients) {
+        const sockets = await this.server.in(`identity:${id}`).fetchSockets();
+        if (sockets.length > 0) connected.push(id);
+      }
+      const delivered = await this.receipts.markDeliveredTo(
+        connected,
+        conversationId,
+      );
+      delivered.forEach((r) => this.emitReceipt(r));
+
+      for (const participant of conversation.participants) {
+        if (participant.identityId !== identityId) {
+          this.server
+            .to(`identity:${participant.identityId}`)
+            .emit('conversation_updated', {
+              conversationId: conversationId,
+              lastMessage: message,
+            });
+        }
+      }
+    }
+  }
+
   @SubscribeMessage('send_message')
   async handleSendMessage(
     client: Socket,
@@ -232,71 +315,12 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         payload.conversationId,
         payload,
       );
-
-      // Broadcast the message to all participants in this conversation
-      const room = `conversation:${payload.conversationId}`;
-      this.server.to(room).emit('new_message', message);
-      // A counter-offer: the offer it answers is now COUNTERED
-      if (countered) this.emitMessageUpdated(payload.conversationId, countered);
-
-      // Push to recipients who aren't looking at this conversation right now
-      // (fire-and-forget: a push problem never fails the send)
-      void this.server
-        .in(room)
-        .fetchSockets()
-        .then((sockets) =>
-          this.chatPush.notifyRecipients({
-            conversationId: payload.conversationId,
-            senderIdentityId: identityId,
-            message: {
-              type: message.type,
-              content: message.content,
-              attachments: message.attachments,
-              location: message.location,
-              proposal: message.proposal,
-            },
-            viewingIdentityIds: new Set(
-              sockets
-                .map((s) => (s.data as SocketIdentity)?.identityId)
-                .filter((id): id is string => !!id),
-            ),
-          }),
-        )
-        .catch(() => undefined);
-
-      // Broadcast an update to all other participants' user rooms (for updating their inbox list)
-      const conversation = await this.prisma.conversation.findUnique({
-        where: { id: payload.conversationId },
-        include: { participants: true },
-      });
-
-      if (conversation) {
-        // Delivered at once to recipients whose app is connected
-        const recipients = conversation.participants
-          .map((p) => p.identityId)
-          .filter((id) => id !== identityId);
-        const connected: string[] = [];
-        for (const id of recipients) {
-          const sockets = await this.server.in(`identity:${id}`).fetchSockets();
-          if (sockets.length > 0) connected.push(id);
-        }
-        const delivered = await this.receipts.markDeliveredTo(
-          connected,
-          payload.conversationId,
-        );
-        delivered.forEach((r) => this.emitReceipt(r));
-
-        for (const participant of conversation.participants) {
-          if (participant.identityId !== identityId) {
-            this.server
-              .to(`identity:${participant.identityId}`)
-              .emit('conversation_updated', {
-                conversationId: payload.conversationId,
-                lastMessage: message,
-              });
-          }
-        }
-      }
+      await this.publishSent(
+        identityId,
+        payload.conversationId,
+        message,
+        countered,
+      );
     } catch (error) {
       console.error(
         'Failed to handle send_message socket event:',

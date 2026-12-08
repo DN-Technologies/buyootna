@@ -34,5 +34,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     ChatService,
     ChatGateway,
   ],
+  // Business Stories C2 sends a chat message for a person
+  exports: [ChatService, ChatGateway],
 })
 export class ChatModule {}
