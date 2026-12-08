@@ -10,8 +10,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TrashOutlineIcon, WarningTriangleIcon } from '@/assets/icons/activity';
 import { StarIcon } from '@/assets/icons/more';
+import { useStoryInterest } from '@/features/business-stories/interest/useStoryInterest';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { BLOCK_CONSEQUENCES, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
 import { useStoryActions } from '../hooks/useStoryActions';
@@ -125,6 +127,13 @@ export default function StoryViewer({
     close,
   });
   const { position, current, author, progress } = playback;
+  // Business Stories C1 «مهتم» on someone else's stories (flag on)
+  const bstoriesOn = useFeatureFlag('business-stories');
+  const interest = useStoryInterest(
+    (author?.stories ?? []).map((s) => s.id),
+    bstoriesOn && !isMine,
+    setToast,
+  );
   const actions = useStoryActions({
     author,
     current,
@@ -266,6 +275,14 @@ export default function StoryViewer({
               story={current}
               replying={replying}
               onReply={() => void actions.reply()}
+              interest={
+                bstoriesOn && !isMine
+                  ? {
+                      on: interest.isInterested(current.id),
+                      onToggle: () => interest.toggle(current.id, author.author.name),
+                    }
+                  : undefined
+              }
               onOpenProperty={(id) => router.push(`/property/${id}` as never)}
               own={
                 showsViews

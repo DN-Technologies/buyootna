@@ -52,7 +52,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not done: the «preview older than 10 min → toast on publish» edge case; publish always re-resolves, so the count used is always the current one
 
 ### 6 · C1 Interested button
-- ☐ `StoryEvent` table (from B1) · ☐ Interest endpoint + rate limit · ☐ Lead + LeadActivity tables · ☐ button + undo · ☐ «المهتمون» tab · ☐ grouped notification · ☐ notification categories · ☐ tests · ☐ QA
+- ◐ `StoryEvent` table (from B1) · ◐ Interest endpoint + rate limit · ◐ Lead + LeadActivity tables · ◐ button (toggle instead of 5 s undo, decision 19) · ◐ «المهتمون» tab · ◐ grouped notification · ☐ notification categories (decision 20, before production) · ◐ tests · ◐ QA
 
 ### 7 · C2 Request more details
 - ☐ Endpoint → chat message with story+property · ☐ sheet (prefilled) · ☐ lead → CONVERSATION · ☐ tests · ☐ QA

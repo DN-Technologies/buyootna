@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import InterestButton from '@/features/business-stories/interest/InterestButton';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
 import type { ViewerStory } from '../types';
@@ -29,6 +30,8 @@ interface StoryFooterProps {
     // Business Stories A1: a private story, and how many it is for
     privateCount?: number;
   };
+  // Business Stories C1 «مهتم» (someone else's story, flag on)
+  interest?: { on: boolean; onToggle: () => void };
 }
 
 /** The caption, the linked listing, and a reply that opens the chat. */
@@ -38,6 +41,7 @@ export default function StoryFooter({
   onReply,
   replying,
   own,
+  interest,
 }: StoryFooterProps) {
   // Business Stories B1: the listing as a card instead of the pill
   const cardsOn = useFeatureFlag('business-stories');
@@ -111,6 +115,8 @@ export default function StoryFooter({
             </TouchableOpacity>
           </View>
         ) : (
+          <>
+          {interest && <InterestButton on={interest.on} onPress={interest.onToggle} />}
           <TouchableOpacity
             testID="story-reply"
             onPress={onReply}
@@ -123,6 +129,7 @@ export default function StoryFooter({
               إرسال رسالة
             </Text>
           </TouchableOpacity>
+          </>
         )}
       </View>
     </View>
