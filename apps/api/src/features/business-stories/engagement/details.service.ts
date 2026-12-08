@@ -42,7 +42,9 @@ export function detailsMessage(
     DETAILS_TEXT.title,
     `${DETAILS_TEXT.wants}: ${wanted.join('، ')}`,
     ...(note?.trim() ? [`${DETAILS_TEXT.note}: ${note.trim()}`] : []),
-    ...(phone ? [`${DETAILS_TEXT.phone}: ${phone}`] : []),
+    // Kept left to right inside the Arabic line (else «+965…» shows as
+    // «…965+»)
+    ...(phone ? [`${DETAILS_TEXT.phone}: \u2066${phone}\u2069`] : []),
   ].join('\n');
 }
 

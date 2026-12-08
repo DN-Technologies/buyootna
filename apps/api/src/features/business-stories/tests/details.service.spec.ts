@@ -60,7 +60,7 @@ describe('detailsMessage (C2)', () => {
     expect(
       detailsMessage(['PRICE', 'VIEWING', 'PRICE'], '  عاجل ', '96655502'),
     ).toBe(
-      'طلب تفاصيل\nالمطلوب: السعر، المعاينة\nملاحظة: عاجل\nللتواصل: 96655502',
+      'طلب تفاصيل\nالمطلوب: السعر، المعاينة\nملاحظة: عاجل\nللتواصل: \u206696655502\u2069',
     );
     expect(detailsMessage(['OTHER'], '  ', null)).toBe(
       'طلب تفاصيل\nالمطلوب: أخرى',
@@ -96,7 +96,7 @@ describe('DetailsService.request (C2)', () => {
     expect(chat.sendMessage).toHaveBeenCalledWith(actor, 'conv-1', {
       type: 'TEXT',
       content:
-        'طلب تفاصيل\nالمطلوب: السعر\nملاحظة: هل يوجد خصم؟\nللتواصل: 96655502',
+        'طلب تفاصيل\nالمطلوب: السعر\nملاحظة: هل يوجد خصم؟\nللتواصل: \u206696655502\u2069',
       storyId: STORY,
       propertyId: 'prop',
     });

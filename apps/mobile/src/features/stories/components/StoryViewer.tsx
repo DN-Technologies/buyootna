@@ -10,8 +10,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TrashOutlineIcon, WarningTriangleIcon } from '@/assets/icons/activity';
 import { StarIcon } from '@/assets/icons/more';
+import DetailsRequestSheet from '@/features/business-stories/details/DetailsRequestSheet';
+import { useStoryDetails } from '@/features/business-stories/details/useStoryDetails';
 import { useStoryInterest } from '@/features/business-stories/interest/useStoryInterest';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
+import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { BLOCK_CONSEQUENCES, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
@@ -134,6 +137,11 @@ export default function StoryViewer({
     bstoriesOn && !isMine,
     setToast,
   );
+  // Business Stories C2 «اطلب تفاصيل»: its sheet keeps the story paused
+  const detailsSheet = useRef<BottomSheetModal>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const details = useStoryDetails(detailsOpen, setToast);
+  const { displayName } = useIdentity();
   const actions = useStoryActions({
     author,
     current,
@@ -275,6 +283,14 @@ export default function StoryViewer({
               story={current}
               replying={replying}
               onReply={() => void actions.reply()}
+              onRequestDetails={
+                bstoriesOn && !isMine
+                  ? () => {
+                      setDetailsOpen(true);
+                      openSheet(detailsSheet);
+                    }
+                  : undefined
+              }
               interest={
                 bstoriesOn && !isMine
                   ? {
@@ -310,6 +326,21 @@ export default function StoryViewer({
         onClose={closeMenu}
       />
       <StoryToast message={toast} bottom={insets.bottom + 96} onHide={hideToast} />
+      {bstoriesOn && !isMine && (
+        <DetailsRequestSheet
+          ref={detailsSheet}
+          name={displayName}
+          phone={details.phone}
+          sending={details.sending}
+          onSend={(request) =>
+            void details.send(current.id, request, () => detailsSheet.current?.dismiss())
+          }
+          onDismiss={() => {
+            setDetailsOpen(false);
+            setSheetOpen(false);
+          }}
+        />
+      )}
 
       {!isMine && (
         <ConfirmActionSheet

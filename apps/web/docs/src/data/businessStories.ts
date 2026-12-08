@@ -376,5 +376,50 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-c1-interested",
     },
+    {
+      id: "business-stories-request-details",
+      title: {
+        en: "«اطلب تفاصيل» on a story's listing sends one chat message to the business (flag on)",
+        ar: "«اطلب تفاصيل» على إعلان القصة يرسل رسالة واحدة في المحادثة مع النشاط (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories C2. Under the property card of someone else's story, «اطلب تفاصيل» opens a sheet: the profile's name and contact number (read only, nothing to retype), «إظهار رقمي للشركة» (on by default), what they want to know (السعر، الموقع، المعاينة، أخرى) and an optional note. «إرسال الطلب» sends one message in their chat with the business (opened if new), quoting the story with the listing banner, then opens that chat. The business's lead for that customer and listing moves to CONVERSATION. Sending the same again within a minute only opens the chat.",
+        ar: "قصص الأعمال C2. تحت بطاقة الإعلان في قصة نشاط آخر، يفتح «اطلب تفاصيل» نافذة: اسم الحساب ورقم التواصل (للعرض فقط، لا حاجة لإعادة الكتابة)، و«إظهار رقمي للشركة» (مفعّل افتراضياً)، وما يريد معرفته (السعر، الموقع، المعاينة، أخرى) وملاحظة اختيارية. «إرسال الطلب» يرسل رسالة واحدة في محادثته مع النشاط (تُنشأ إن لم توجد) مع اقتباس القصة وشريط الإعلان، ثم تفتح المحادثة. وينتقل العميل المحتمل لذلك العميل والإعلان إلى CONVERSATION. وإرسال الطلب نفسه خلال دقيقة يفتح المحادثة فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no pill; POST /business-stories/stories/:id/details answers 404.",
+          "Only on a live story the person may see whose listing is still the author's and active (else 400 «لا يوجد إعلان مرتبط بهذه القصة»); the person's own account's stories and private stories outside the audience are 404.",
+          "One message through the normal chat path: blocked or unavailable accounts are refused as in chat; the message carries the story (quoted) and the listing (banner); the number reads left to right («+965…»).",
+          "The number is included only while «إظهار رقمي للشركة» is on; a profile with its own contact number sends that one.",
+          "Lead for that customer and listing → CONVERSATION (opened if none; never moved back, never out of LOST).",
+          "The same request within a minute answers sent:false with the same conversation and sends nothing.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا زر؛ و POST /business-stories/stories/:id/details يجيب 404.",
+          "فقط على قصة حية يحق للشخص رؤيتها وإعلانها ما زال للناشر ونشطاً (وإلا 400 «لا يوجد إعلان مرتبط بهذه القصة»)؛ وقصص حسابه هو والقصص الخاصة خارج جمهورها 404.",
+          "رسالة واحدة عبر مسار المحادثة المعتاد: الحساب المحظور أو غير المتاح يُرفض كما في المحادثة؛ وتحمل الرسالة القصة (مقتبسة) والإعلان (شريط)؛ ويظهر الرقم من اليسار لليمين («+965…»).",
+          "يُرفق الرقم فقط ما دام «إظهار رقمي للشركة» مفعّلاً؛ والحساب الذي له رقم تواصل خاص يرسل ذلك الرقم.",
+          "العميل المحتمل لذلك العميل والإعلان ← CONVERSATION (يُنشأ إن لم يوجد؛ لا يعود للخلف ولا يخرج من LOST).",
+          "الطلب نفسه خلال دقيقة يجيب sent:false مع المحادثة نفسها ولا يرسل شيئاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: details.service.spec.ts and lead-progress.spec.ts (API); business-stories/__tests__/details.spec.tsx (app).",
+          "Beta, flag on: as a customer open a tester business's story with a listing → «اطلب تفاصيل» → pick «السعر» and «المعاينة», add a note → «إرسال الطلب»: the chat opens with the listing banner and the message quoting the story; the number reads «+965…».",
+          "As the business: the chat message arrives with a push like any message.",
+          "Send again at once: the chat opens, no second message.",
+        ],
+        ar: [
+          "آلياً: details.service.spec.ts و lead-progress.spec.ts في الخادم؛ و details.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كعميل افتح قصة نشاط مختبر بها إعلان ← «اطلب تفاصيل» ← اختر «السعر» و«المعاينة» وأضف ملاحظة ← «إرسال الطلب»: تفتح المحادثة بشريط الإعلان والرسالة مقتبسة القصة؛ ويظهر الرقم «+965…».",
+          "كالنشاط: تصل الرسالة مع تنبيه كأي رسالة.",
+          "أرسل مرة أخرى فوراً: تفتح المحادثة دون رسالة ثانية.",
+        ],
+      },
+      updatedIn: "feat/bstories-c2-details",
+    },
   ],
 };

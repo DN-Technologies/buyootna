@@ -52,10 +52,10 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not done: the «preview older than 10 min → toast on publish» edge case; publish always re-resolves, so the count used is always the current one
 
 ### 6 · C1 Interested button
-- ◐ `StoryEvent` table (from B1) · ◐ Interest endpoint + rate limit · ◐ Lead + LeadActivity tables · ◐ button (toggle instead of 5 s undo, decision 19) · ◐ «المهتمون» tab · ◐ grouped notification · ☐ notification categories (decision 20, before production) · ◐ tests · ◐ QA
+- ☑ `StoryEvent` table (from B1) · ☑ Interest endpoint + rate limit · ☑ Lead + LeadActivity tables · ☑ button (toggle instead of 5 s undo, decision 19) · ☑ «المهتمون» tab · ☑ grouped notification · ☐ notification categories (decision 20, before production) · ☑ tests · ☑ QA — #920
 
 ### 7 · C2 Request more details
-- ☐ Endpoint → chat message with story+property · ☐ sheet (prefilled) · ☐ lead → CONVERSATION · ☐ tests · ☐ QA
+- ◐ `POST …/stories/:id/details` (chat message with story + listing, lead → CONVERSATION, 1-minute repeat guard) · ◐ `ChatGateway.publishSent` (shared fan-out) · ◐ `advanceLead` (shared, forward only) · ◐ «اطلب تفاصيل» pill under the card · ◐ request sheet (read-only name and number, share switch, topics, note) · ◐ tests · ◐ QA
 
 ### 8 · C4 Lead tracking
 - ☐ Leads list/detail/status API · ☐ auto forward moves · ☐ leads screens · ☐ add to client book · ☐ tests · ☐ QA
