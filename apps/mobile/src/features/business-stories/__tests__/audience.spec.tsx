@@ -149,3 +149,61 @@ describe('AudienceSheet', () => {
     expect(screen.getByText('لا يوجد عملاء لديهم التطبيق في قائمتك')).toBeTruthy();
   });
 });
+
+describe('exclusions (A4)', () => {
+  beforeEach(() => {
+    mockLists = [list('l-1', 'VIP'), list('l-2', 'إيجار')];
+    mockClients = [client('c-1', 'سارة'), client('c-3', 'خالد')];
+  });
+
+  it('labels and sends what is left out, only when something is', () => {
+    expect(
+      audienceLabel({ mode: 'ALL_CLIENTS', exclude: { listIds: ['l-2'], clientIds: ['c-1'] } }),
+    ).toBe('كل العملاء · مستثنى 2');
+    expect(audienceLabel({ mode: 'ALL_CLIENTS', exclude: {} })).toBe('كل العملاء');
+    expect(audienceBody({ mode: 'ALL_CLIENTS', exclude: { listIds: ['l-2'] } })).toEqual({
+      audience: { mode: 'ALL_CLIENTS', exclude: { clientIds: [], listIds: ['l-2'] } },
+    });
+    expect(audienceBody({ mode: 'ALL_CLIENTS', exclude: { listIds: [] } })).toEqual({
+      audience: { mode: 'ALL_CLIENTS' },
+    });
+    // Never sent for everyone
+    expect(audienceBody({ mode: 'EVERYONE', exclude: { listIds: ['l-2'] } })).toEqual({});
+  });
+
+  it('closed by default; all clients except a list and a client', async () => {
+    const onChange = jest.fn();
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'EVERYONE' }} onChange={onChange} />);
+    // No exclusions for a story for everyone
+    expect(screen.queryByTestId('audience-exclude-toggle')).toBeNull();
+    await fireEvent.press(screen.getByTestId('audience-mode-ALL_CLIENTS'));
+    expect(screen.queryByTestId('audience-exclude-list-l-2')).toBeNull();
+
+    await fireEvent.press(screen.getByTestId('audience-exclude-toggle'));
+    await fireEvent.press(screen.getByTestId('audience-exclude-list-l-2'));
+    await fireEvent.press(screen.getByTestId('audience-exclude-client-c-3'));
+    expect(screen.getByText('استثناء · مستثنى 2')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenCalledWith({
+      mode: 'ALL_CLIENTS',
+      exclude: { listIds: ['l-2'], clientIds: ['c-3'] },
+    });
+  });
+
+  it('opens on what was excluded before; switching to everyone drops it', async () => {
+    const onChange = jest.fn();
+    await render(
+      <AudienceSheet
+        ref={createRef()}
+        value={{ mode: 'SELECTED', listIds: ['l-1'], exclude: { clientIds: ['c-1'] } }}
+        onChange={onChange}
+      />,
+    );
+    expect(
+      screen.getByTestId('audience-exclude-client-c-1').props.accessibilityState,
+    ).toMatchObject({ checked: true });
+    await fireEvent.press(screen.getByTestId('audience-mode-EVERYONE'));
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenCalledWith({ mode: 'EVERYONE' });
+  });
+});

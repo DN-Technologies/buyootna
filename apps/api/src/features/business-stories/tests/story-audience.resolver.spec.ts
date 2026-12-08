@@ -27,6 +27,10 @@ type FindManyArgs = {
   select: Record<string, unknown>;
 };
 
+/** The where/select of the n-th client-book query. */
+const findManyArgs = (db: ReturnType<typeof setup>['db'], n: number) =>
+  (db.companyClient.findMany.mock.calls as unknown as [FindManyArgs][])[n][0];
+
 describe('resolveStoryAudience (A1)', () => {
   it('everyone: nothing to resolve', async () => {
     const { db, client } = setup();
@@ -46,7 +50,7 @@ describe('resolveStoryAudience (A1)', () => {
       mode: 'ALL_CLIENTS',
     });
 
-    const args = db.companyClient.findMany.mock.calls[0][0] as FindManyArgs;
+    const args = findManyArgs(db, 0);
     expect(args.where).toEqual({
       companyIdentityId: BIZ,
       clientIdentity: {
@@ -62,6 +66,7 @@ describe('resolveStoryAudience (A1)', () => {
     expect(result).toEqual({
       audience: 'ALL_CLIENTS',
       spec: { mode: 'ALL_CLIENTS', clientIds: [], listIds: [] },
+      excludedCount: 0,
       members: [
         { viewerIdentityId: 'p1', reason: 'all' },
         { viewerIdentityId: 'p2', reason: 'all' },
@@ -92,7 +97,7 @@ describe('resolveStoryAudience (A1)', () => {
     expect(db.clientList.count).toHaveBeenCalledWith({
       where: { id: { in: [L1] }, businessIdentityId: BIZ },
     });
-    const args = db.companyClient.findMany.mock.calls[0][0] as FindManyArgs;
+    const args = findManyArgs(db, 0);
     expect(args.where.OR).toEqual([
       { id: { in: [C1] } },
       { listMemberships: { some: { listId: { in: [L1] } } } },
@@ -140,6 +145,121 @@ describe('resolveStoryAudience (A1)', () => {
     await expect(attempt).rejects.toThrow(BadRequestException);
     await expect(
       resolveStoryAudience(client, BIZ, { mode: 'ALL_CLIENTS' }),
+    ).rejects.toThrow(AUDIENCE_TEXT.empty);
+  });
+});
+
+describe('resolveStoryAudience: exclusions (A4)', () => {
+  const L2 = '44444444-4444-4444-8444-444444444444';
+
+  it('taken out last: an excluded client in an included list is left out', async () => {
+    const { db, client } = setup();
+    db.companyClient.count.mockResolvedValue(1);
+    db.clientList.count.mockResolvedValue(1);
+    db.companyClient.findMany
+      .mockResolvedValueOnce([
+        { id: C1, clientIdentityId: 'p1', listMemberships: [{ listId: L1 }] },
+        { id: C2, clientIdentityId: 'p2', listMemberships: [{ listId: L1 }] },
+      ])
+      // Who the exclusions cover
+      .mockResolvedValueOnce([{ clientIdentityId: 'p2' }]);
+    const result = await resolveStoryAudience(client, BIZ, {
+      mode: 'SELECTED',
+      listIds: [L1],
+      exclude: { clientIds: [C2] },
+    });
+
+    expect(result?.members).toEqual([
+      { viewerIdentityId: 'p1', reason: `list:${L1}` },
+    ]);
+    expect(result?.excludedCount).toBe(1);
+    expect(result?.spec.exclude).toEqual({ clientIds: [C2], listIds: [] });
+    const args = findManyArgs(db, 1);
+    expect(args.where).toEqual({
+      companyIdentityId: BIZ,
+      clientIdentityId: { not: null },
+      OR: [{ id: { in: [C2] } }],
+    });
+  });
+
+  it('all clients except a list: its members are out, even if chosen too', async () => {
+    const { db, client } = setup();
+    db.clientList.count.mockResolvedValue(1);
+    db.companyClient.findMany
+      .mockResolvedValueOnce([
+        { id: C1, clientIdentityId: 'p1' },
+        { id: C2, clientIdentityId: 'p2' },
+      ])
+      .mockResolvedValueOnce([
+        { clientIdentityId: 'p1' },
+        { clientIdentityId: 'gone' },
+      ]);
+    const result = await resolveStoryAudience(client, BIZ, {
+      mode: 'ALL_CLIENTS',
+      exclude: { listIds: [L2] },
+    });
+    expect(result?.members).toEqual([
+      { viewerIdentityId: 'p2', reason: 'all' },
+    ]);
+    // Only people who were in the audience count as excluded
+    expect(result?.excludedCount).toBe(1);
+    const args = findManyArgs(db, 1);
+    expect(args.where.OR).toEqual([
+      { listMemberships: { some: { listId: { in: [L2] } } } },
+    ]);
+  });
+
+  it("excluding another business's list or client is refused, like including it", async () => {
+    const { db, client } = setup();
+    db.clientList.count.mockResolvedValue(0);
+    await expect(
+      resolveStoryAudience(client, BIZ, {
+        mode: 'ALL_CLIENTS',
+        exclude: { listIds: [L2] },
+      }),
+    ).rejects.toThrow(AUDIENCE_TEXT.listNotFound);
+    db.companyClient.count.mockResolvedValue(0);
+    await expect(
+      resolveStoryAudience(client, BIZ, {
+        mode: 'ALL_CLIENTS',
+        exclude: { clientIds: [C1] },
+      }),
+    ).rejects.toThrow(AUDIENCE_TEXT.clientNotFound);
+    expect(db.companyClient.findMany).not.toHaveBeenCalled();
+  });
+
+  it('ownership is checked once for included and excluded ids together', async () => {
+    const { db, client } = setup();
+    db.companyClient.count.mockResolvedValue(2);
+    db.companyClient.findMany
+      .mockResolvedValueOnce([
+        { id: C1, clientIdentityId: 'p1', listMemberships: [] },
+      ])
+      .mockResolvedValueOnce([]);
+    await resolveStoryAudience(client, BIZ, {
+      mode: 'SELECTED',
+      clientIds: [C1],
+      exclude: { clientIds: [C2, C1] },
+    }).catch(() => undefined);
+    expect(db.companyClient.count).toHaveBeenCalledWith({
+      where: { id: { in: [C1, C2] }, companyIdentityId: BIZ },
+    });
+  });
+
+  it('excluding everyone: the empty-audience refusal', async () => {
+    const { db, client } = setup();
+    db.companyClient.count.mockResolvedValue(1);
+    db.companyClient.findMany
+      .mockResolvedValueOnce([
+        { id: C1, clientIdentityId: 'p1', listMemberships: [] },
+      ])
+      .mockResolvedValueOnce([{ clientIdentityId: 'p1' }]);
+    await expect(
+      resolveStoryAudience(client, BIZ, {
+        mode: 'SELECTED',
+        clientIds: [C1],
+        exclude: { clientIds: [C1] },
+      }),
     ).rejects.toThrow(AUDIENCE_TEXT.empty);
   });
 });

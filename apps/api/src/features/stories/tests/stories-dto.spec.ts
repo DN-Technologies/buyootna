@@ -195,6 +195,7 @@ describe('story mapping', () => {
     height: 1,
     durationMs: null,
     caption: null,
+    audience: 'EVERYONE',
     publishedAt: new Date('2026-10-20T10:00:00.000Z'),
     expiresAt: new Date('2026-10-21T10:00:00.000Z'),
     property,
