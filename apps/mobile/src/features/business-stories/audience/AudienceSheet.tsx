@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { forwardRef, useState } from 'react';
+import { forwardRef, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
@@ -12,7 +12,9 @@ import type { ClientList } from '@/shared/api/clientLists.service';
 import { clientDisplayName, type CompanyClient } from '@/shared/api/companyClients.service';
 
 import type { StoryAudienceChoice } from './audience';
+import AudiencePreviewSheet from './AudiencePreviewSheet';
 import { AUDIENCE_TEXT } from './strings';
+import { useAudiencePreview } from './useAudiencePreview';
 
 const NAVY = '#15304D';
 const GOLD = '#C5A36D';
@@ -134,6 +136,16 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const dismiss = () => {
     if (ref && 'current' in ref) ref.current?.dismiss();
   };
+  // A5: the draft as it stands, counted live; «عرض الجمهور» shows who
+  const exclude = excluded > 0 ? { exclude: { listIds: exListIds, clientIds: exClientIds } } : {};
+  const draft: StoryAudienceChoice =
+    mode === 'SELECTED'
+      ? { mode, listIds, clientIds, ...exclude }
+      : mode === 'ALL_CLIENTS'
+        ? { mode, ...exclude }
+        : { mode };
+  const live = useAudiencePreview(draft, isPrivate);
+  const previewSheet = useRef<BottomSheetModal>(null);
   // Opened again: start from what the composer has
   const reset = () => {
     setMode(value.mode);
@@ -145,18 +157,12 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   };
 
   const done = () => {
-    const exclude = excluded > 0 ? { exclude: { listIds: exListIds, clientIds: exClientIds } } : {};
-    onChange(
-      mode === 'SELECTED'
-        ? { mode, listIds, clientIds, ...exclude }
-        : mode === 'ALL_CLIENTS'
-          ? { mode, ...exclude }
-          : { mode },
-    );
+    onChange(draft);
     dismiss();
   };
 
   return (
+    <>
     <ClientSheet ref={ref} testID="audience-sheet" title={AUDIENCE_TEXT.title} onDismiss={reset}>
       {MODES.map((m) => {
         const on = mode === m.mode;
@@ -246,6 +252,32 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
         </ScrollView>
       )}
 
+      {isPrivate && (selecting ? chosen > 0 : true) && (
+        <View className="mt-2 flex-row items-center gap-2">
+          <Text
+            testID="audience-count"
+            className="flex-1 text-left font-cairo-semibold text-[14px] text-[#15304D]"
+          >
+            {live.preview
+              ? AUDIENCE_TEXT.willSee(live.preview.total)
+              : live.isLoading
+                ? '…'
+                : ''}
+          </Text>
+          <TouchableOpacity
+            testID="audience-show"
+            activeOpacity={0.7}
+            onPress={() => previewSheet.current?.present()}
+            accessibilityRole="button"
+            className="flex-row items-center gap-1 py-1"
+          >
+            <Text className="font-cairo-semibold text-[13px]" style={{ color: GOLD }}>
+              {AUDIENCE_TEXT.showAudience}
+            </Text>
+            <Feather name="chevron-left" size={16} color={GOLD} />
+          </TouchableOpacity>
+        </View>
+      )}
       {isPrivate && (
         <Text
           testID="audience-help"
@@ -263,6 +295,15 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
         />
       </View>
     </ClientSheet>
+    {/* A sibling, not inside: opening it hides the audience sheet (and
+        anything in it) until it closes */}
+    <AudiencePreviewSheet
+      ref={previewSheet}
+      preview={live.preview}
+      loading={live.isLoading}
+      failed={live.isError}
+    />
+    </>
   );
 });
 AudienceSheet.displayName = 'AudienceSheet';

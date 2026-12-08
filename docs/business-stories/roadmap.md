@@ -45,10 +45,11 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Groundwork: `chat-messages.service.ts` split into parts, specs into `tests/` (#914, pure refactor, owner request)
 
 ### 4 · A4 Exclusions
-- ◐ Resolver precedence (exclusions last, by person, same ownership check) · ◐ «استثناء» section in the audience sheet (closed by default, red boxes) · ◐ tests · ◐ QA
+- ☑ Resolver precedence (exclusions last, by person, same ownership check) · ☑ «استثناء» section in the audience sheet (closed by default, red boxes) · ☑ tests · ☑ QA — #918, Beta OTA 39f1ba6c
 
 ### 5 · A5 Audience preview
-- ☐ Preview endpoint · ☐ preview sheet with reasons and external clients · ☐ parity test · ☐ QA
+- ◐ Preview endpoint (shared core with publish) · ◐ live count in the audience sheet · ◐ preview sheet with reasons, excluded and external clients · ◐ parity test · ◐ QA
+- Not done: the «preview older than 10 min → toast on publish» edge case; publish always re-resolves, so the count used is always the current one
 
 ### 6 · C1 Interested button
 - ☐ `StoryEvent` table (from B1) · ☐ Interest endpoint + rate limit · ☐ Lead + LeadActivity tables · ☐ button + undo · ☐ «المهتمون» tab · ☐ grouped notification · ☐ notification categories · ☐ tests · ☐ QA
