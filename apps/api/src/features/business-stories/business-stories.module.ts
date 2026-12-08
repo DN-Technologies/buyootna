@@ -18,6 +18,13 @@ import { LeadsController } from './leads/leads.controller';
 import { LeadsService } from './leads/leads.service';
 import { PollsController } from './polls/polls.controller';
 import { PollsService } from './polls/polls.service';
+import {
+  QuestionsInboxController,
+  StoryQuestionsController,
+} from './questions/questions.controller';
+import { QuestionsInboxService } from './questions/questions-inbox.service';
+import { QuestionsNotifier } from './questions/questions.notifier';
+import { QuestionsService } from './questions/questions.service';
 
 /**
  * Business Stories (docs/business-stories/): every route behind the
@@ -37,6 +44,8 @@ import { PollsService } from './polls/polls.service';
     InterestController,
     LeadsController,
     PollsController,
+    StoryQuestionsController,
+    QuestionsInboxController,
   ],
   providers: [
     ClientListsService,
@@ -46,6 +55,9 @@ import { PollsService } from './polls/polls.service';
     DetailsService,
     LeadsService,
     PollsService,
+    QuestionsService,
+    QuestionsInboxService,
+    QuestionsNotifier,
     BusinessStoriesGuard,
   ],
 })

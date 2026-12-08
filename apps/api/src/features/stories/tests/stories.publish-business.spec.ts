@@ -24,7 +24,7 @@ jest.mock('../../company-subscriptions/company-subscription.rules', () => ({
 }));
 
 /** What Business Stories adds to publishing: a private audience (A1), a
- * poll (B2). */
+ * poll (B2), questions (C3). */
 describe('StoriesService: publishing with Business Stories', () => {
   const harness = setupStoriesService();
   const { prisma, media } = harness;
@@ -126,6 +126,22 @@ describe('StoriesService: publishing with Business Stories', () => {
     it('no poll: none written', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyPoll.create).not.toHaveBeenCalled();
+    });
+
+    it('questions opened at publish (C3)', async () => {
+      await service.publish(STORY, AUTHOR, { questionsEnabled: true }, NOW);
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany)
+          .data,
+      ).toMatchObject({ questionsEnabled: true });
+    });
+
+    it('questions stay closed unless asked for (C3)', async () => {
+      await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany)
+          .data,
+      ).not.toHaveProperty('questionsEnabled');
     });
 
     it('a story for everyone writes no audience', async () => {

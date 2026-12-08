@@ -74,6 +74,9 @@ model Story {
   events           StoryEvent[]
   // Business Stories B2
   poll             StoryPoll?
+  // Business Stories C3: «الأسئلة» open on this story, and its questions
+  questionsEnabled Boolean               @default(false)
+  questions        StoryQuestion[]
   leadsStarted     Lead[]                @relation("LeadFirstStory")
   views            StoryView[]
   reports          Report[]

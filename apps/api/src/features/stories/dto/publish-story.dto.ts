@@ -1,6 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsOptional,
   IsString,
   IsUUID,
@@ -46,4 +47,12 @@ export class PublishStoryDto {
   @ValidateNested()
   @Type(() => StoryPollDto)
   poll?: StoryPollDto;
+
+  @ApiPropertyOptional({
+    description:
+      'Business Stories C3: «الأسئلة» open on this story. Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @IsBoolean()
+  questionsEnabled?: boolean;
 }

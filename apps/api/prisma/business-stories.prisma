@@ -171,3 +171,36 @@ model StoryPollVote {
   // A persona leaving takes its votes with it
   @@index([voterIdentityId])
 }
+
+// C3 «الأسئلة»: where a question stands. Answered privately = a chat
+// message to the asker; publicly = shown on the story without the asker
+enum StoryQuestionState {
+  PENDING
+  ANSWERED_PRIVATE
+  ANSWERED_PUBLIC
+  HIDDEN
+}
+
+// A question a person asked on a business's story (C3). The asker is only
+// ever shown to the business, never in a public answer
+model StoryQuestion {
+  id                 String             @id @default(uuid())
+  storyId            String
+  story              Story              @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  askerIdentityId    String
+  asker              Identity           @relation("StoryQuestionsAsked", fields: [askerIdentityId], references: [id], onDelete: Cascade)
+  // The story's author, for its inbox
+  businessIdentityId String
+  body               String             @db.VarChar(300)
+  answer             String?            @db.VarChar(500)
+  state              StoryQuestionState @default(PENDING)
+  answeredAt         DateTime?
+  createdAt          DateTime           @default(now())
+
+  // The business's inbox, newest first
+  @@index([businessIdentityId, state, createdAt])
+  // A story's public answers
+  @@index([storyId, state])
+  // The rate limit: a persona's recent questions on a story
+  @@index([askerIdentityId, storyId, createdAt])
+}
