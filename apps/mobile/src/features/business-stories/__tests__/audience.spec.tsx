@@ -3,8 +3,10 @@ import { createRef } from 'react';
 
 import type { ClientList } from '@/shared/api/clientLists.service';
 import type { CompanyClient } from '@/shared/api/companyClients.service';
+import type { AudiencePreview } from '@/shared/api/storyAudience.service';
 
 import { audienceBody, audienceLabel, isPrivateChoice } from '../audience/audience';
+import AudiencePreviewSheet from '../audience/AudiencePreviewSheet';
 import AudienceSheet from '../audience/AudienceSheet';
 
 // Business Stories A1 «الجمهور»
@@ -57,6 +59,14 @@ let mockLists: ClientList[] = [];
 let mockClients: CompanyClient[] = [];
 jest.mock('@/features/company-clients/lists/useClientLists', () => ({
   useClientLists: () => ({ lists: mockLists, suggestions: [], isLoading: false }),
+}));
+let mockPreview: AudiencePreview | undefined;
+const mockPreviewCalls: unknown[] = [];
+jest.mock('../audience/useAudiencePreview', () => ({
+  useAudiencePreview: (choice: unknown, enabled: boolean) => {
+    mockPreviewCalls.push({ choice, enabled });
+    return { preview: mockPreview, isLoading: false, isError: false };
+  },
 }));
 jest.mock('@/features/company-clients/hooks/useCompanyClients', () => ({
   useCompanyClients: () => ({ clients: mockClients, isLoading: false }),
@@ -205,5 +215,91 @@ describe('exclusions (A4)', () => {
     await fireEvent.press(screen.getByTestId('audience-mode-EVERYONE'));
     await fireEvent.press(screen.getByTestId('audience-done'));
     expect(onChange).toHaveBeenCalledWith({ mode: 'EVERYONE' });
+  });
+});
+
+const preview = (over: Partial<AudiencePreview> = {}): AudiencePreview => ({
+  total: 2,
+  sources: [
+    { kind: 'client', count: 1 },
+    { kind: 'list', listId: 'l-1', name: 'VIP', count: 1 },
+  ],
+  members: [
+    { clientId: 'c-1', name: 'سارة', avatarUrl: null, reason: { kind: 'client' } },
+    {
+      clientId: 'c-3',
+      name: 'خالد',
+      avatarUrl: null,
+      reason: { kind: 'list', listId: 'l-1', name: 'VIP' },
+    },
+  ],
+  more: 0,
+  excluded: [{ clientId: 'c-9', name: 'سالم', avatarUrl: null }],
+  external: [{ clientId: 'c-7', name: 'منى', avatarUrl: null }],
+  ...over,
+});
+
+describe('audience preview (A5)', () => {
+  beforeEach(() => {
+    mockLists = [list('l-1', 'VIP')];
+    mockClients = [client('c-1', 'سارة')];
+    mockPreview = undefined;
+    mockPreviewCalls.length = 0;
+  });
+
+  it('the sheet counts the draft live; nothing asked for «الجميع»', async () => {
+    mockPreview = preview({ total: 43 });
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'EVERYONE' }} onChange={jest.fn()} />);
+    expect(screen.queryByTestId('audience-count')).toBeNull();
+    expect(mockPreviewCalls.at(-1)).toMatchObject({ enabled: false });
+
+    await fireEvent.press(screen.getByTestId('audience-mode-ALL_CLIENTS'));
+    expect(screen.getByTestId('audience-count').props.children).toBe('سيرى القصة 43 عملاء');
+    expect(mockPreviewCalls.at(-1)).toEqual({ choice: { mode: 'ALL_CLIENTS' }, enabled: true });
+    expect(screen.getByTestId('audience-show')).toBeTruthy();
+  });
+
+  it('chosen: no count until something is picked', async () => {
+    mockPreview = preview({ total: 1 });
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'SELECTED' }} onChange={jest.fn()} />);
+    expect(screen.queryByTestId('audience-count')).toBeNull();
+    await fireEvent.press(screen.getByTestId('audience-list-l-1'));
+    expect(screen.getByTestId('audience-count').props.children).toBe('سيرى القصة عميل واحد');
+  });
+
+  it('the preview: total, sources, people with why, excluded, outside the app', async () => {
+    await render(
+      <AudiencePreviewSheet ref={createRef()} preview={preview()} loading={false} failed={false} />,
+    );
+    expect(screen.getByText('سيرى القصة 2 عملاء')).toBeTruthy();
+    expect(screen.getByText('عملاء محددون · 1')).toBeTruthy();
+    expect(screen.getByText('قائمة VIP · 1')).toBeTruthy();
+    expect(screen.getByTestId('audience-preview-member-c-3')).toBeTruthy();
+    expect(screen.getByText('قائمة VIP')).toBeTruthy();
+    expect(screen.getByText('مستثنون')).toBeTruthy();
+    expect(screen.getByTestId('audience-preview-excluded-c-9')).toBeTruthy();
+    expect(screen.getByText('خارج التطبيق، لن يروا القصة')).toBeTruthy();
+    expect(screen.getByTestId('audience-preview-external-c-7')).toBeTruthy();
+  });
+
+  it('nobody, more than listed, and a failure', async () => {
+    await render(
+      <AudiencePreviewSheet
+        ref={createRef()}
+        preview={preview({ total: 0, members: [], sources: [], excluded: [], external: [] })}
+        loading={false}
+        failed={false}
+      />,
+    );
+    expect(screen.getByText('لن يرى القصة أحد')).toBeTruthy();
+    expect(screen.getByText('لا يوجد في هذا الجمهور عملاء لديهم التطبيق')).toBeTruthy();
+
+    await render(
+      <AudiencePreviewSheet ref={createRef()} preview={preview({ more: 12 })} loading={false} failed={false} />,
+    );
+    expect(screen.getByText('و12 آخرون')).toBeTruthy();
+
+    await render(<AudiencePreviewSheet ref={createRef()} preview={undefined} loading={false} failed />);
+    expect(screen.getByText('تعذر عرض الجمهور')).toBeTruthy();
   });
 });

@@ -22,6 +22,20 @@ export const AUDIENCE_TEXT = {
   exclude: 'استثناء',
   excludeHint: 'لن يرى القصة من تستثنيه، حتى لو كان في قائمة مختارة',
   excludedCount: (n: number) => `مستثنى ${n}`,
+  // A5
+  willSee: (n: number) =>
+    n === 0 ? 'لن يرى القصة أحد' : n === 1 ? 'سيرى القصة عميل واحد' : `سيرى القصة ${n} عملاء`,
+  showAudience: 'عرض الجمهور',
+  previewTitle: 'الجمهور',
+  fromAll: 'كل العملاء',
+  fromClients: 'عملاء محددون',
+  fromList: (name: string) => `قائمة ${name}`,
+  people: 'من سيرى القصة',
+  more: (n: number) => `و${n} آخرون`,
+  excludedTitle: 'مستثنون',
+  externalTitle: 'خارج التطبيق، لن يروا القصة',
+  previewFailed: 'تعذر عرض الجمهور',
+  emptyHint: 'لا يوجد في هذا الجمهور عملاء لديهم التطبيق',
   privateBadge: (count: number) => `خاصة · ${count}`,
   privateLocked: 'القصص الخاصة لا تضاف إلى المميزة',
   chosen: (lists: number, clients: number) =>

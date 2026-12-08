@@ -11,6 +11,8 @@ interface ClientSheetProps {
   testID: string;
   children: ReactNode;
   onDismiss?: () => void;
+  // 'push': opens over another sheet, which stays (and keeps its state)
+  stackBehavior?: 'switch' | 'push' | 'replace';
 }
 
 /**
@@ -19,7 +21,7 @@ interface ClientSheetProps {
  * with the keyboard.
  */
 const ClientSheet = forwardRef<BottomSheetModal, ClientSheetProps>(
-  ({ title, testID, children, onDismiss }, ref) => {
+  ({ title, testID, children, onDismiss, stackBehavior }, ref) => {
     const dismiss = useCallback(() => {
       if (ref && 'current' in ref) ref.current?.dismiss();
     }, [ref]);
@@ -29,6 +31,7 @@ const ClientSheet = forwardRef<BottomSheetModal, ClientSheetProps>(
         ref={ref}
         index={0}
         onDismiss={onDismiss}
+        stackBehavior={stackBehavior}
         backdropComponent={SheetBackdrop}
         keyboardBehavior="interactive"
         keyboardBlurBehavior="restore"

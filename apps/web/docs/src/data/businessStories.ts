@@ -286,5 +286,48 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-a4-exclusions",
     },
+    {
+      id: "business-stories-audience-preview",
+      title: {
+        en: "See who will see a private story before publishing («عرض الجمهور») (flag on)",
+        ar: "معرفة من سيرى القصة الخاصة قبل نشرها («عرض الجمهور») (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories A5. In «الجمهور», once a private choice is made, a line reads «سيرى القصة n عملاء» and updates as lists, clients and exclusions change. «عرض الجمهور» opens the count large, where people come from («كل العملاء», «عملاء محددون», «قائمة VIP» with counts), each person with why, then «مستثنون» and «خارج التطبيق، لن يروا القصة». It comes from the same function publish uses, so it shows exactly who the story would reach now. Names come only from the business's own book (its internal name first).",
+        ar: "قصص الأعمال A5. في «الجمهور»، بعد اختيار جمهور خاص، يظهر سطر «سيرى القصة n عملاء» ويتحدث مع تغيير القوائم والعملاء والاستثناءات. «عرض الجمهور» يفتح العدد بخط كبير، ومن أين جاء الجمهور («كل العملاء»، «عملاء محددون»، «قائمة VIP» مع الأعداد)، وكل شخص مع السبب، ثم «مستثنون» و«خارج التطبيق، لن يروا القصة». يأتي من الدالة نفسها التي يستخدمها النشر، فيعرض بالضبط من ستصله القصة الآن. والأسماء من قائمة عملاء النشاط فقط (الاسم الداخلي أولاً).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: POST /business-stories/audience/preview answers 404.",
+          "It returns total, sources (with counts), members (first 200, by name, each with its reason), more, excluded and external; nothing is written.",
+          "The total equals the number of StoryAudienceMember rows publish would write for the same choice at the same moment.",
+          "«الجميع» answers 400; another business's list or client answers 400; a persona that isn't a company or office answers 403.",
+          "An audience of nobody is a preview with total 0 (publish refuses it).",
+          "App: no count for «الجميع» or «عملاء محددون» with nothing picked; the count follows changes (debounced).",
+        ],
+        ar: [
+          "المفتاح مُطفأ: POST /business-stories/audience/preview يجيب 404.",
+          "يعيد total و sources (بالأعداد) و members (أول 200 بالاسم، مع السبب) و more و excluded و external؛ ولا يكتب شيئاً.",
+          "العدد يساوي عدد صفوف StoryAudienceMember التي سيكتبها النشر لنفس الاختيار في اللحظة نفسها.",
+          "«الجميع» يجيب 400؛ وقائمة أو عميل لنشاط آخر يجيب 400؛ والحساب غير الشركة أو المكتب يجيب 403.",
+          "الجمهور الفارغ معاينة بعدد 0 (والنشر يرفضه).",
+          "في التطبيق: لا عدد مع «الجميع» أو «عملاء محددون» دون اختيار؛ ويتبع العدد التغييرات.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: audience-preview.service.spec.ts and story-audience.resolver.spec.ts (A5 block, preview = publish) in the API; business-stories/__tests__/audience.spec.tsx (A5) in the app.",
+          "Beta as a tester business with an app client in VIP and an outside client: «الجمهور» → «كل العملاء»: «سيرى القصة عميل واحد» → «عرض الجمهور»: the client with «كل العملاء», the outside client under «خارج التطبيق».",
+          "«استثناء» → VIP: the line reads «لن يرى القصة أحد»; the preview lists the client under «مستثنون».",
+        ],
+        ar: [
+          "آلياً: audience-preview.service.spec.ts و story-audience.resolver.spec.ts (قسم A5، المعاينة = النشر) في الخادم؛ و audience.spec.tsx (A5) في التطبيق.",
+          "في Beta كنشاط مختبر لديه عميل من مستخدمي التطبيق في VIP وعميل خارجي: «الجمهور» ← «كل العملاء»: «سيرى القصة عميل واحد» ← «عرض الجمهور»: العميل مع «كل العملاء»، والعميل الخارجي تحت «خارج التطبيق».",
+          "«استثناء» ← VIP: يصبح السطر «لن يرى القصة أحد»؛ والمعاينة تعرض العميل تحت «مستثنون».",
+        ],
+      },
+      updatedIn: "feat/bstories-a5-audience-preview",
+    },
   ],
 };
