@@ -18,6 +18,10 @@ export const AUDIENCE_TEXT = {
   // Under the choices: who can't see it, and that it's a snapshot
   help: 'يرى القصة من في الجمهور عند النشر فقط. العملاء خارج التطبيق لا يرونها.',
   chip: (label: string) => `الجمهور: ${label}`,
+  // A4
+  exclude: 'استثناء',
+  excludeHint: 'لن يرى القصة من تستثنيه، حتى لو كان في قائمة مختارة',
+  excludedCount: (n: number) => `مستثنى ${n}`,
   privateBadge: (count: number) => `خاصة · ${count}`,
   privateLocked: 'القصص الخاصة لا تضاف إلى المميزة',
   chosen: (lists: number, clients: number) =>

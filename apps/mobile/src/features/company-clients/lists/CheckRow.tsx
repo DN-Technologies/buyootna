@@ -13,6 +13,8 @@ interface Props {
   // A client's photo; a list shows its colour dot instead
   avatar?: { uri: string | null; name: string };
   color?: string | null;
+  // Business Stories A4 «استثناء»: a red box with a minus
+  tone?: 'gold' | 'exclude';
 }
 
 /** A row's height, for the sheets' scroll areas (they size the sheet). */
@@ -28,7 +30,9 @@ export default function CheckRow({
   disabled = false,
   avatar,
   color,
+  tone = 'gold',
 }: Props) {
+  const exclude = tone === 'exclude';
   return (
     <TouchableOpacity
       testID={testID}
@@ -68,9 +72,11 @@ export default function CheckRow({
         )}
       </View>
       <MaterialCommunityIcons
-        name={checked ? 'checkbox-marked' : 'checkbox-blank-outline'}
+        name={
+          checked ? (exclude ? 'minus-box' : 'checkbox-marked') : 'checkbox-blank-outline'
+        }
         size={24}
-        color={checked ? '#C5A36D' : '#A6A6A6'}
+        color={checked ? (exclude ? '#DC2626' : '#C5A36D') : '#A6A6A6'}
       />
     </TouchableOpacity>
   );

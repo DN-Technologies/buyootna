@@ -111,7 +111,13 @@ export const storiesService = {
       caption?: string;
       propertyId?: string;
       // Business Stories A1: a private story's audience
-      audience?: { mode: 'ALL_CLIENTS' | 'SELECTED'; clientIds?: string[]; listIds?: string[] };
+      audience?: {
+        mode: 'ALL_CLIENTS' | 'SELECTED';
+        clientIds?: string[];
+        listIds?: string[];
+        // A4: left out, whatever brought them in
+        exclude?: { clientIds: string[]; listIds: string[] };
+      };
     },
   ): Promise<AuthorStory> => {
     const response = await apiClient.post<AuthorStory>(

@@ -243,5 +243,48 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-a1-private-stories",
     },
+    {
+      id: "business-stories-audience-exclusions",
+      title: {
+        en: "Leave clients or lists out of a private story («استثناء») (flag on)",
+        ar: "استثناء عملاء أو قوائم من القصة الخاصة («استثناء») (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories A4. In «الجمهور», with «كل العملاء» or «عملاء محددون» chosen, a closed «استثناء» section opens to tick lists and clients to leave out (red boxes). An exclusion always wins: a client who is both chosen and excluded, or in an included list and an excluded one, doesn't see the story. The chip reads e.g. «الجمهور: كل العملاء · مستثنى 2». Excluding everyone is refused like an empty audience. Exclusions are checked like includes: another business's list or client is refused.",
+        ar: "قصص الأعمال A4. في «الجمهور»، مع «كل العملاء» أو «عملاء محددون»، يفتح قسم «استثناء» (مغلق افتراضياً) لاختيار قوائم وعملاء يُستبعدون (مربعات حمراء). الاستثناء يغلب دائماً: العميل المختار والمستثنى معاً، أو الموجود في قائمة مختارة وقائمة مستثناة، لا يرى القصة. تظهر الشارة مثلاً «الجمهور: كل العملاء · مستثنى 2». واستثناء الجميع يُرفض كالجمهور الفارغ. ويُتحقق من الاستثناء كالاختيار: قائمة أو عميل نشاط آخر يُرفض.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "POST /stories/:id/publish accepts audience.exclude { clientIds, listIds } with ALL_CLIENTS or SELECTED; nothing changes for a story for everyone.",
+          "Excluded people are removed last: a member of an excluded list, or an excluded client, is not a member even if chosen or in a chosen list.",
+          "An excluded list or client of another business answers 400 («قائمة غير موجودة» / «عميل غير موجود»).",
+          "When the exclusions leave nobody: 400 «لا يوجد عملاء في هذا الجمهور».",
+          "The story's audienceSpec keeps the exclusions (only when there are some).",
+          "App: «استثناء» is closed by default, shows «مستثنى n» once something is ticked, and disappears for «الجميع».",
+        ],
+        ar: [
+          "يقبل POST /stories/:id/publish الحقل audience.exclude { clientIds, listIds } مع ALL_CLIENTS أو SELECTED؛ ولا يتغير شيء للقصة العامة.",
+          "يُستبعد المستثنون أخيراً: عضو القائمة المستثناة أو العميل المستثنى ليس من الجمهور ولو كان مختاراً أو في قائمة مختارة.",
+          "قائمة أو عميل مستثنى لنشاط آخر يجيب 400 («قائمة غير موجودة» / «عميل غير موجود»).",
+          "إذا لم يبقَ أحد بعد الاستثناء: 400 «لا يوجد عملاء في هذا الجمهور».",
+          "يحفظ audienceSpec للقصة الاستثناءات (عند وجودها فقط).",
+          "في التطبيق: «استثناء» مغلق افتراضياً، ويعرض «مستثنى n» بعد الاختيار، ويختفي مع «الجميع».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: story-audience.resolver.spec.ts (exclusions block), business-stories/__tests__/audience.spec.tsx (exclusions).",
+          "Beta as a tester business with two app clients A and B in VIP: «الجمهور» → «عملاء محددون» → VIP → «استثناء» → tick B → «تم»: chip «قائمة واحدة · مستثنى 1» → publish. As A the story shows; as B it doesn't (no ring, not on the page).",
+          "«كل العملاء» → «استثناء» → tick VIP when VIP holds all your app clients → publish: «لا يوجد عملاء في هذا الجمهور».",
+        ],
+        ar: [
+          "آلياً: story-audience.resolver.spec.ts (قسم الاستثناء) و audience.spec.tsx (الاستثناء).",
+          "في Beta كنشاط مختبر لديه عميلان A و B من مستخدمي التطبيق في VIP: «الجمهور» ← «عملاء محددون» ← VIP ← «استثناء» ← اختر B ← «تم»: الشارة «قائمة واحدة · مستثنى 1» ← انشر. A يرى القصة؛ B لا يراها (لا حلقة ولا في الصفحة).",
+          "«كل العملاء» ← «استثناء» ← اختر VIP وهي تضم كل عملاء التطبيق ← انشر: «لا يوجد عملاء في هذا الجمهور».",
+        ],
+      },
+      updatedIn: "feat/bstories-a4-exclusions",
+    },
   ],
 };

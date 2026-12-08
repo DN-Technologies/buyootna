@@ -40,12 +40,12 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Groundwork: `company-clients.service.ts` split into parts (#912, pure refactor, owner request)
 
 ### 3 · A1 Private stories (+ F-2 predicate)
-- ◐ Predicate (SQL + Prisma) · ◐ feed · ◐ rings · ◐ by author · ◐ views · ◐ reports · ◐ chat reply · ◐ pulse · ◐ highlights refusal · ◐ audience on publish + members · ◐ audience sheet (everyone/all clients/selected clients/lists) · ◐ lock badges · ◐ per-path specs · ◐ EXPLAIN check · ◐ QA
+- ☑ Predicate (SQL + Prisma) · ☑ feed · ☑ rings · ☑ by author · ☑ views · ☑ reports · ☑ chat reply · ☑ pulse · ☑ highlights refusal · ☑ audience on publish + members · ☑ audience sheet (everyone/all clients/selected clients/lists) · ☑ lock badges · ☑ per-path specs · ☑ EXPLAIN check · ☑ QA — #915, Beta OTA f5f3f03f
 - Not in A1: segments in the sheet (A2), exclusions (A4), preview with reasons (A5), `publicAt` (B7), `createdByUserId` (F1); added by those features
 - Groundwork: `chat-messages.service.ts` split into parts, specs into `tests/` (#914, pure refactor, owner request)
 
 ### 4 · A4 Exclusions
-- ☐ Resolver precedence · ☐ exclude UI · ☐ tests · ☐ QA
+- ◐ Resolver precedence (exclusions last, by person, same ownership check) · ◐ «استثناء» section in the audience sheet (closed by default, red boxes) · ◐ tests · ◐ QA
 
 ### 5 · A5 Audience preview
 - ☐ Preview endpoint · ☐ preview sheet with reasons and external clients · ☐ parity test · ☐ QA

@@ -288,6 +288,7 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
           audience: 'SELECTED',
           spec: { mode: 'SELECTED', clientIds: ['c1'], listIds: [] },
           members: [{ viewerIdentityId: 'client-ident', reason: 'client' }],
+          excludedCount: 0,
         });
       const audience = { mode: 'SELECTED' as const, clientIds: ['c1'] };
       await service.publish(STORY, AUTHOR, { audience }, NOW);
