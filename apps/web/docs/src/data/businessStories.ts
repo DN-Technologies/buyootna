@@ -468,5 +468,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-c4-leads",
     },
+    {
+      id: "business-stories-polls",
+      title: {
+        en: "«استطلاع»: a business asks a question on its story, customers vote once (flag on)",
+        ar: "«استطلاع»: النشاط يطرح سؤالاً في قصته والعملاء يصوّتون مرة واحدة (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories B2. When posting a story, a company or office taps the chart button next to «الجمهور» and writes a question with 2–4 answers; «إظهار النتائج للمصوّتين» is on by default (owner decision 2026-12-08: the business chooses per poll). The story shows a white poll card. A customer taps one answer: their vote is final; they then see the percentages with their answer marked, or, if the business hid results, «تم تسجيل صوتك، النتائج يراها صاحب القصة فقط». The author sees the results on its own stories (live and archived) and «عرض المصوّتين»: the percentage and count per answer and who voted for what (owner decision 2026-12-08: names and answers, like Instagram).",
+        ar: "قصص الأعمال B2. عند نشر قصة تضغط الشركة أو المكتب زر الاستطلاع بجانب «الجمهور» وتكتب سؤالاً وخيارين إلى أربعة؛ و«إظهار النتائج للمصوّتين» مفعّل افتراضياً (قرار المالك 2026-12-08: النشاط يختار لكل استطلاع). تظهر في القصة بطاقة استطلاع بيضاء. يضغط العميل خياراً واحداً: صوته نهائي؛ ثم يرى النسب مع خياره محدداً، أو إن أخفى النشاط النتائج «تم تسجيل صوتك، النتائج يراها صاحب القصة فقط». صاحب القصة يرى النتائج على قصصه (الحالية والمؤرشفة) و«عرض المصوّتين»: النسبة والعدد لكل خيار ومن صوّت لماذا (قرار المالك 2026-12-08: الأسماء والخيارات كما في انستغرام).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no poll button; publishing with a poll is refused «هذه الميزة غير متاحة»; every poll endpoint answers 404.",
+          "A poll needs a question (≤ 80) and 2–4 different, non-empty answers (≤ 25 each); banned words are refused.",
+          "One vote per profile, never changed: voting again returns the first vote. The author's own account can't vote.",
+          "Only on a live story the voter may see: a private story's poll is invisible and 404 to people outside its audience.",
+          "Results: the author always; a voter after voting only if the author left «إظهار النتائج للمصوّتين» on; nobody before voting.",
+          "«المصوّتون»: the author only (anyone else 404); accounts disabled or blocked are left out of the list and the counts.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا زر استطلاع؛ والنشر مع استطلاع يُرفض «هذه الميزة غير متاحة»؛ وكل مسارات الاستطلاع تجيب 404.",
+          "الاستطلاع يحتاج سؤالاً (80 حرفاً كحد أقصى) وخيارين إلى أربعة مختلفة وغير فارغة (25 حرفاً لكل خيار)؛ والكلمات المحظورة تُرفض.",
+          "صوت واحد لكل ملف ولا يتغير: التصويت مرة أخرى يعيد الصوت الأول. وحساب صاحب القصة لا يصوّت.",
+          "فقط على قصة حالية يراها المصوّت: استطلاع القصة الخاصة لا يظهر ويجيب 404 لمن هو خارج جمهورها.",
+          "النتائج: لصاحب القصة دائماً؛ وللمصوّت بعد تصويته فقط إن أبقى صاحب القصة «إظهار النتائج للمصوّتين» مفعّلاً؛ ولا أحد قبل التصويت.",
+          "«المصوّتون»: لصاحب القصة فقط (غيره 404)؛ والحسابات المعطلة أو المحظورة لا تظهر ولا تُحسب.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: polls.service.spec.ts, story-poll.dto.spec.ts, stories.publish-business.spec.ts, stories.controller.spec.ts (API); business-stories/__tests__/polls.spec.tsx, publishStory.spec.ts (app).",
+          "Beta, flag on: as a tester office post a photo story with «شقة أو فيلا؟» / «شقة» / «فيلا», results on.",
+          "From a customer account open the story: tap «فيلا» → «✓ فيلا 100%»; close and reopen: the vote stays and can't change.",
+          "As the office open «حالتي»: results on the card, «صوت واحد · عرض المصوّتين» → the customer with «فيلا».",
+          "Post another with results off: the customer's vote shows «✓» and the toast, no percentages; the office still sees them.",
+        ],
+        ar: [
+          "آلياً: polls.service.spec.ts و story-poll.dto.spec.ts و stories.publish-business.spec.ts و stories.controller.spec.ts في الخادم؛ و polls.spec.tsx و publishStory.spec.ts في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب مختبر انشر قصة صورة مع «شقة أو فيلا؟» / «شقة» / «فيلا» والنتائج ظاهرة.",
+          "من حساب عميل افتح القصة: اضغط «فيلا» ← «✓ فيلا 100%»؛ أغلق وافتح مجدداً: يبقى الصوت ولا يتغير.",
+          "كالمكتب افتح «حالتي»: النتائج على البطاقة، و«صوت واحد · عرض المصوّتين» ← العميل مع «فيلا».",
+          "انشر أخرى والنتائج مخفية: يظهر للعميل «✓» والرسالة دون نسب؛ والمكتب يراها.",
+        ],
+      },
+      updatedIn: "feat/bstories-b2-polls",
+    },
   ],
 };

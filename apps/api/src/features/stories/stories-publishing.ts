@@ -179,7 +179,11 @@ export class StoriesPublishing {
       throw invalidMedia(story.failureReason, story.mediaType);
     }
     if (story.expiresAt <= now) throw uploadExpired();
-    assertCleanContent(dto.caption);
+    assertCleanContent(
+      dto.caption,
+      dto.poll?.question,
+      ...(dto.poll?.options ?? []),
+    );
 
     await assertCanPublish(this.prisma, identityId);
     // Cheap early answer before reading S3; repeated under the lock below
@@ -229,6 +233,16 @@ export class StoriesPublishing {
             : {}),
         },
       });
+      if (result.count > 0 && dto.poll) {
+        await tx.storyPoll.create({
+          data: {
+            storyId: id,
+            question: dto.poll.question,
+            options: dto.poll.options,
+            showResults: dto.poll.showResults ?? true,
+          },
+        });
+      }
       if (result.count > 0 && audience) {
         await tx.storyAudienceMember.createMany({
           data: audience.members.map((m) => ({ storyId: id, ...m })),

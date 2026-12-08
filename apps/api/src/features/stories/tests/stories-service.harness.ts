@@ -81,6 +81,8 @@ export function setupStoriesService() {
     },
     // Business Stories A1: a private story's people
     storyAudienceMember: { groupBy: jest.fn(), createMany: jest.fn() },
+    // Business Stories B2
+    storyPoll: { create: jest.fn() },
     providerFavorite: { findUnique: jest.fn() },
     property: { findFirst: jest.fn() },
     storyHighlight: {

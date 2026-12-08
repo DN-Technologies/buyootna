@@ -72,6 +72,8 @@ model Story {
   audienceMembers  StoryAudienceMember[]
   // Business Stories F-3 / F-4
   events           StoryEvent[]
+  // Business Stories B2
+  poll             StoryPoll?
   leadsStarted     Lead[]                @relation("LeadFirstStory")
   views            StoryView[]
   reports          Report[]

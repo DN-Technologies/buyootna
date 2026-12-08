@@ -23,7 +23,8 @@ jest.mock('../../company-subscriptions/company-subscription.rules', () => ({
   assertActiveCompanySubscription: jest.fn(),
 }));
 
-/** What Business Stories adds to publishing: a private audience (A1). */
+/** What Business Stories adds to publishing: a private audience (A1), a
+ * poll (B2). */
 describe('StoriesService: publishing with Business Stories', () => {
   const harness = setupStoriesService();
   const { prisma, media } = harness;
@@ -90,6 +91,41 @@ describe('StoriesService: publishing with Business Stories', () => {
       expect(media.checkImage).not.toHaveBeenCalled();
       expect(prisma.story.updateMany).not.toHaveBeenCalled();
       resolve.mockRestore();
+    });
+
+    it('a poll is written with the publish, results shown unless the author said no (B2)', async () => {
+      await service.publish(
+        STORY,
+        AUTHOR,
+        { poll: { question: 'شقة أو فيلا؟', options: ['شقة', 'فيلا'] } },
+        NOW,
+      );
+      expect(prisma.storyPoll.create).toHaveBeenCalledWith({
+        data: {
+          storyId: STORY,
+          question: 'شقة أو فيلا؟',
+          options: ['شقة', 'فيلا'],
+          showResults: true,
+        },
+      });
+    });
+
+    it('a poll with banned words is refused before anything is written (B2)', async () => {
+      await expect(
+        service.publish(
+          STORY,
+          AUTHOR,
+          { poll: { question: 'سؤال', options: ['نعم', 'bitch'] } },
+          NOW,
+        ),
+      ).rejects.toThrow(BadRequestException);
+      expect(prisma.story.updateMany).not.toHaveBeenCalled();
+      expect(prisma.storyPoll.create).not.toHaveBeenCalled();
+    });
+
+    it('no poll: none written', async () => {
+      await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
+      expect(prisma.storyPoll.create).not.toHaveBeenCalled();
     });
 
     it('a story for everyone writes no audience', async () => {

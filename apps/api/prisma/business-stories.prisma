@@ -142,3 +142,32 @@ model LeadActivity {
 
   @@index([leadId, createdAt])
 }
+
+// B2 «استطلاع»: one poll on a story, 2–4 answers. Goes with the story
+model StoryPoll {
+  storyId     String          @id
+  story       Story           @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  question    String          @db.VarChar(80)
+  options     String[]
+  // The author's choice: voters see the percentages once they've voted
+  showResults Boolean         @default(true)
+  votes       StoryPollVote[]
+  createdAt   DateTime        @default(now())
+}
+
+// One vote per persona and poll, never changed (like Instagram)
+model StoryPollVote {
+  storyId         String
+  poll            StoryPoll @relation(fields: [storyId], references: [storyId], onDelete: Cascade)
+  voterIdentityId String
+  voter           Identity  @relation("StoryPollVotes", fields: [voterIdentityId], references: [id], onDelete: Cascade)
+  // Index into StoryPoll.options
+  option          Int       @db.SmallInt
+  createdAt       DateTime  @default(now())
+
+  @@id([storyId, voterIdentityId])
+  // The author's voter list, newest first
+  @@index([storyId, createdAt])
+  // A persona leaving takes its votes with it
+  @@index([voterIdentityId])
+}
