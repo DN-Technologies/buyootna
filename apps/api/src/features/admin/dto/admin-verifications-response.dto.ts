@@ -63,6 +63,20 @@ export class AdminVerificationRowDto {
 
   @ApiProperty({
     nullable: true,
+    enum: ['NEW', 'RENEWAL'],
+    description: 'RENEWAL: «تحديث البيانات» of a verified account («تجديد»)',
+  })
+  verificationRequestKind: string | null;
+
+  @ApiProperty({
+    nullable: true,
+    description:
+      "The verified licence's expiry (a renewal replaces it); null when not verified",
+  })
+  currentLicenseExpiry: string | null;
+
+  @ApiProperty({
+    nullable: true,
     description: 'What the admin asked the company to fix, per field',
   })
   verificationIssues: unknown;

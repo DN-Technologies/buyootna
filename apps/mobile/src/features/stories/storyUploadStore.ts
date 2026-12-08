@@ -13,6 +13,10 @@ export interface PendingStoryPost {
   kind: StoryMedia['kind'];
   // What the author's ring shows meanwhile (the photo, a video's poster)
   previewUri: string;
+  // The picked photo or video itself, and its caption: the story can be
+  // opened while it posts (WhatsApp style, /stories/pending)
+  mediaUri: string;
+  caption: string | null;
   progress: number;
   // preparing: the video is being compressed (before its upload)
   status: 'preparing' | 'uploading' | 'failed';
@@ -109,6 +113,8 @@ export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
         id,
         kind: media.kind,
         previewUri: media.kind === 'VIDEO' ? media.poster.uri : media.uri,
+        mediaUri: media.uri,
+        caption: details.caption?.trim() || null,
         progress: 0,
         status: prepare ? 'preparing' : 'uploading',
         error: null,

@@ -3,10 +3,10 @@ import { useCallback, useRef, useState } from 'react';
 import { Modal, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import StoryOptionsMenu, {
-  MENU_RED_LIGHT,
-  type StoryMenuItem,
-} from '@/features/stories/components/StoryOptionsMenu';
+import ProfileOptionsMenu, {
+  PROFILE_MENU_RED,
+  type ProfileMenuItem,
+} from './ProfileOptionsMenu';
 
 // The app's navy, for the menu's icons
 const ICON_NAVY = '#15304D';
@@ -24,11 +24,10 @@ interface ProfileOptionsButtonProps {
 }
 
 /**
- * A profile's ⋮ and its menu, drawn the way the story's ⋮ menu is: a small
- * card right under ⋮, closed by a tap outside or back (QA: the centred
- * alert with full-width buttons didn't match the story's). In the app's
- * colours: a white card, navy icons, red for report and block (owner: the
- * story's dark card didn't fit a white page).
+ * A profile's ⋮ and its menu (ProfileOptionsMenu): a small card right under
+ * ⋮, closed by a tap outside or back (QA: the centred alert with full-width
+ * buttons didn't match the story's ⋮). In the app's colours: a white card,
+ * navy icons, red for report and block.
  */
 export default function ProfileOptionsButton({
   options,
@@ -58,8 +57,8 @@ export default function ProfileOptionsButton({
     });
   };
 
-  const items: StoryMenuItem[] = options.map((option) => {
-    const color = option.destructive ? MENU_RED_LIGHT : ICON_NAVY;
+  const items: ProfileMenuItem[] = options.map((option) => {
+    const color = option.destructive ? PROFILE_MENU_RED : ICON_NAVY;
     return {
       key: option.key,
       label: option.label,
@@ -102,12 +101,11 @@ export default function ProfileOptionsButton({
         onRequestClose={close}
         onDismiss={runPending}
       >
-        <StoryOptionsMenu
+        <ProfileOptionsMenu
           visible={open}
           top={menuTop}
           items={items}
           onClose={close}
-          tone="light"
         />
       </Modal>
     </>

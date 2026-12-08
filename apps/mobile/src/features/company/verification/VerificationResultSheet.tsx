@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { VerifiedSealIcon, ZoomDocumentIcon } from './icons';
 import {
@@ -12,24 +13,24 @@ import {
   SHEET_HANDLE,
 } from './VerificationParts';
 
-// «تم إرسال طلبك بنجاح» (Figma 10305:136776) and «حسابك موثق بنجاح»
-// (Figma 10307:141455)
-const CONTENT = {
-  sent: {
-    title: 'تم إرسال طلبك بنجاح',
-    description:
-      'يقوم فريقنا حالياً بمراجعة بيانات الحساب والمستندات\nسيتم إشعارك فور تفعيل شارة التوثيق.',
-    footer: 'تتم المراجعة  خلال 24 ساعة',
-  },
-  verified: {
-    title: 'حسابك موثق بنجاح',
-    description: 'تم التحقق من بيانات الرخصة واعتماد حسابك.',
-    footer: undefined,
-  },
-};
+// «تم إرسال طلبك بنجاح» (Figma 10541:180950) and «حسابك موثق بنجاح»
+// (Figma 10541:181179)
+const content = (variant: 'sent' | 'verified', isOffice: boolean) =>
+  variant === 'sent'
+    ? {
+        title: 'تم إرسال طلبك بنجاح',
+        description: `يقوم فريقنا حالياً بمراجعة بيانات ${isOffice ? 'المكتب' : 'الشركة'} والمستندات\nسيتم إشعارك فور تفعيل شارة التوثيق.`,
+        footer: 'تتم المراجعة  خلال 24 ساعة',
+      }
+    : {
+        title: 'حسابك موثق بنجاح',
+        description:
+          'تم التحقق من بيانات الرخصة واعتماد توثيق حسابك\nوحصولك على شارة التوثيق.',
+        footer: undefined,
+      };
 
 interface Props {
-  variant: keyof typeof CONTENT;
+  variant: 'sent' | 'verified';
   // After the sheet closes («حسنا» or swiped down)
   onDone?: () => void;
 }
@@ -38,7 +39,8 @@ const VerificationResultSheet = forwardRef<BottomSheetModal, Props>(
   ({ variant, onDone }, ref) => {
     const sheetRef = useRef<BottomSheetModal>(null);
     useImperativeHandle(ref, () => sheetRef.current as BottomSheetModal);
-    const content = CONTENT[variant];
+    const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
+    const text = content(variant, isOffice);
     return (
       <BottomSheetModal
         ref={sheetRef}
@@ -78,10 +80,10 @@ const VerificationResultSheet = forwardRef<BottomSheetModal, Props>(
                 testID="verification-result-title"
                 className="w-full text-center font-cairo-semibold text-[20px] leading-[32px] text-[#111111]"
               >
-                {content.title}
+                {text.title}
               </Text>
               <Text className="w-full text-center font-cairo-medium text-[14px] leading-[21px] text-[#6B6A6A]">
-                {content.description}
+                {text.description}
               </Text>
             </View>
           </View>
@@ -97,9 +99,9 @@ const VerificationResultSheet = forwardRef<BottomSheetModal, Props>(
                 حسنا
               </Text>
             </TouchableOpacity>
-            {content.footer ? (
+            {text.footer ? (
               <Text className="w-full text-center font-cairo-medium text-[14px] leading-[21px] text-[#A0A0A0]">
-                {content.footer}
+                {text.footer}
               </Text>
             ) : null}
           </View>

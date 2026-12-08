@@ -4,6 +4,7 @@ import {
   AdminDashboardPendingVerification,
   formatRelativeArabicTime,
 } from '@/lib/admin-dashboard'
+import RenewalTag from '@/components/verifications/RenewalTag'
 import {
   LicenseFilePreview,
   ReviewDrawerActions,
@@ -65,8 +66,24 @@ export default function ReviewVerificationDrawer({
                 value={request.licenseNumber || 'لم يُرفع الترخيص بعد'}
               />
               <ReviewInfoField label="نشاط الرخصة" value={request.licenseActivity} />
+              {request.renewal && (
+                <div className="flex items-center gap-2">
+                  <RenewalTag />
+                  <span className="font-['Cairo'] text-[13px] text-[#6B6A6A]">
+                    تجديد رخصة حساب موثق: الرقم والنشاط كما هما
+                  </span>
+                </div>
+              )}
+              {request.renewal && (
+                <ReviewInfoField
+                  label="تاريخ الانتهاء الحالي"
+                  value={request.currentLicenseExpiry}
+                />
+              )}
               <ReviewInfoField
-                label="تاريخ انتهاء الرخصة"
+                label={
+                  request.renewal ? 'تاريخ الانتهاء الجديد' : 'تاريخ انتهاء الرخصة'
+                }
                 value={request.licenseExpiry}
               />
               <LicenseFilePreview url={request.licenseFileUrl} />
@@ -74,7 +91,8 @@ export default function ReviewVerificationDrawer({
           </div>
 
           <ReviewDrawerActions
-            verified={status.label === 'موثق'}
+            // A renewal waits for a decision even though the badge is on
+            verified={status.label === 'موثق' && !request.renewal}
             onApprove={() => onApprove(request)}
             onRequestEdit={withRequest(onRequestEdit)}
             onReject={withRequest(onReject)}

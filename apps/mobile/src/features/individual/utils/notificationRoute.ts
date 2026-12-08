@@ -1,9 +1,46 @@
-import type { AppNotification } from '@/shared/api/notifications.service';
+import { verificationRoutes } from '@/features/company/verification/verificationRoutes';
+import type {
+  AppNotification,
+  NotificationType,
+} from '@/shared/api/notifications.service';
 
-/** Screen a notification opens when tapped, or null if it only marks read. */
+// «طلب التوثيق» notices, and the page each opens
+const VERIFICATION_PAGE: Partial<
+  Record<NotificationType, 'more' | 'complete' | 'renew'>
+> = {
+  // «حسابك موثق بنجاح»: the More tab, with the badge
+  IDENTITY_APPROVED: 'more',
+  // Sent back: «استكمال بيانات طلب التوثيق»
+  IDENTITY_REJECTED: 'complete',
+  IDENTITY_EDIT_REQUESTED: 'complete',
+  // «جدّد رخصة شركتك»: the renewal form
+  IDENTITY_LICENSE_EXPIRING: 'renew',
+};
+
+/** Notices opened as the persona they're for (see openAsPersona). */
+export const opensAsPersona = (type: NotificationType) =>
+  type === 'REQUEST_RECEIVED' || type in VERIFICATION_PAGE;
+
+/**
+ * Screen a notification opens when tapped, or null if it only marks read.
+ * `identityTypeOf` names the account type of the persona a notice is for
+ * (a «طلب التوثيق» notice opens the company's or the office's page).
+ */
 export function getNotificationRoute(
   notification: AppNotification,
+  identityTypeOf?: (identityId: string) => string | undefined,
 ): string | null {
+  const page = VERIFICATION_PAGE[notification.type];
+  if (page) {
+    // The API names it (newer notices); older ones by the persona's type
+    const sent = notification.data?.route;
+    if (typeof sent === 'string' && sent.startsWith('/')) return sent;
+    const type = notification.identityId
+      ? identityTypeOf?.(notification.identityId)
+      : undefined;
+    if (type !== 'COMPANY' && type !== 'OFFICE') return null;
+    return verificationRoutes(type === 'OFFICE')[page];
+  }
   if (notification.type === 'ALERT_MATCH' && notification.data?.propertyId) {
     return `/property/${notification.data.propertyId}`;
   }

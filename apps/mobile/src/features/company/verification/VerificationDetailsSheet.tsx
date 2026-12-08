@@ -6,16 +6,24 @@ import { Text, View } from 'react-native';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
 import { formatSubmittedAt } from './format';
-import { CategoryIcon, ClockSmallIcon, CollectionsIcon } from './icons';
+import {
+  CategoryIcon,
+  ClockBadgeIcon,
+  ClockSmallIcon,
+  CollectionsIcon,
+} from './icons';
 import type { VerificationRequest } from './verification.service';
 import {
   LicenseFileRow,
-  Notice,
   renderSheetBackdrop,
   SHEET_BACKGROUND,
   SHEET_HANDLE,
   SheetHeader,
 } from './VerificationParts';
+
+const RTL = { writingDirection: 'rtl' } as const;
+// The icons in the yellow dots (Figma 10541:181229): 16.33 in 28
+const DOT_ICON = 16.333;
 
 /** A labelled value with its icon in a yellow dot on the right. */
 function Detail({
@@ -31,15 +39,15 @@ function Detail({
 }) {
   return (
     <View
-      className={`flex-row items-start gap-1.5 ${grow ? 'flex-1' : 'w-full'}`}
+      className={`flex-row items-start gap-2 ${grow ? 'flex-1' : 'w-full'}`}
     >
-      <View className="h-6 w-6 items-center justify-center rounded-full bg-[#FBEFCD]">
+      <View className="h-7 w-7 items-center justify-center rounded-full bg-[#FBEFCD]">
         {icon}
       </View>
       <View className="flex-1 items-start gap-1.5">
         <Text
-          className="font-cairo-semibold text-[13px] leading-[16px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          className="font-cairo-semibold text-[13px] text-[#6B6A6A]"
+          style={{ lineHeight: 16, ...RTL }}
         >
           {label}
         </Text>
@@ -52,8 +60,8 @@ function Detail({
 function Value({ children }: { children: ReactNode }) {
   return (
     <Text
-      className="font-cairo-semibold text-[13px] leading-[16px] text-[#111111]"
-      style={{ writingDirection: 'rtl' }}
+      className="font-cairo-semibold text-[15px] text-[#111111]"
+      style={{ lineHeight: 18, ...RTL }}
     >
       {children}
     </Text>
@@ -64,7 +72,7 @@ interface Props {
   request: VerificationRequest | null;
 }
 
-/** «تفاصيل طلب التوثيق» while it's under review (Figma 10307:141541). */
+/** «تفاصيل طلب التوثيق» while it's under review (Figma 10541:181199). */
 const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
   ({ request }, ref) => {
     const sheetRef = useRef<BottomSheetModal>(null);
@@ -85,62 +93,85 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
           />
 
           {request ? (
-            <View className="w-full gap-4">
-              <View className="w-full gap-2">
+            <View className="w-full gap-8">
+              <View className="w-full items-center gap-3">
+                <ClockBadgeIcon />
                 <Text
-                  className="w-full font-cairo-bold text-[14px] leading-[18px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  testID="verification-details-notice"
+                  className="w-full text-center font-cairo-semibold text-[14px] text-[#1849A9]"
+                  // No letter spacing: it breaks Arabic letters apart on iOS
+                  style={{ lineHeight: 22, writingDirection: 'rtl' }}
                 >
-                  {formatSubmittedAt(request.submittedAt)}
-                </Text>
-                <Notice variant="info">
                   تم استلام بياناتك بنجاح. جاري مراجعة المستندات، وسيتم إبلاغك
                   بالنتيجة خلال24ساعة.
-                </Notice>
+                </Text>
               </View>
 
-              <View className="w-full gap-6 rounded-[8px] border-[0.5px] border-[#ECECEC] bg-[#F8F8F8] p-3.5">
-                <View className="w-full flex-row items-center gap-6">
-                  <Detail
-                    icon={
-                      <Text className="font-cairo-bold text-[9px] text-[#15304D]">
-                        #01
-                      </Text>
-                    }
-                    label="رقم الرخصة"
+              <View className="w-full gap-3">
+                <View className="w-full flex-row items-center gap-3">
+                  <Text
+                    className="flex-1 font-cairo-bold text-[15px] text-[#111111]"
+                    style={{ lineHeight: 18, ...RTL }}
                   >
-                    <Value>{request.licenseNumber}</Value>
-                  </Detail>
-                  <Detail
-                    icon={<ClockSmallIcon width={14} height={14} />}
-                    label="تاريخ انتهاء"
+                    بيانات الرخصة
+                  </Text>
+                  <Text
+                    className="font-cairo-medium text-[14px] text-[#6B6A6A]"
+                    style={{ lineHeight: 21 }}
                   >
-                    <Value>{request.licenseExpiry || '—'}</Value>
-                  </Detail>
+                    {formatSubmittedAt(request.submittedAt)}
+                  </Text>
                 </View>
 
-                <Detail
-                  grow={false}
-                  icon={<CategoryIcon width={10.13} height={10.13} />}
-                  label="النشاط"
-                >
-                  <Value>{request.licenseActivity || '—'}</Value>
-                </Detail>
+                <View className="w-full gap-6 rounded-[8px] border-[0.5px] border-[#ECECEC] bg-[#F8F8F8] p-3.5">
+                  <View className="w-full flex-row items-center gap-6">
+                    <Detail
+                      icon={
+                        <Text className="font-cairo-bold text-[10.5px] text-[#15304D]">
+                          #01
+                        </Text>
+                      }
+                      label="رقم الرخصة"
+                    >
+                      <Value>{request.licenseNumber}</Value>
+                    </Detail>
+                    <Detail
+                      icon={<ClockSmallIcon width={DOT_ICON} height={DOT_ICON} />}
+                      label="تاريخ انتهاء"
+                    >
+                      <Value>{request.licenseExpiry || '—'}</Value>
+                    </Detail>
+                  </View>
 
-                <Detail
-                  grow={false}
-                  icon={<CollectionsIcon width={14} height={14} />}
-                  label="الصور"
-                >
-                  <LicenseFileRow
-                    url={request.licenseFileUrl}
-                    name={request.licenseFileName}
-                    size={request.licenseFileSize}
-                    mimeType={request.licenseFileType}
-                    date={request.submittedAt}
-                    received
-                  />
-                </Detail>
+                  <Detail
+                    grow={false}
+                    // The drawing is the middle two thirds of its frame
+                    icon={
+                      <CategoryIcon
+                        width={DOT_ICON * 0.667}
+                        height={DOT_ICON * 0.667}
+                      />
+                    }
+                    label="النشاط"
+                  >
+                    <Value>{request.licenseActivity || '—'}</Value>
+                  </Detail>
+
+                  <Detail
+                    grow={false}
+                    icon={<CollectionsIcon width={DOT_ICON} height={DOT_ICON} />}
+                    label="الصور"
+                  >
+                    <LicenseFileRow
+                      url={request.licenseFileUrl}
+                      name={request.licenseFileName}
+                      size={request.licenseFileSize}
+                      mimeType={request.licenseFileType}
+                      date={request.submittedAt}
+                      received
+                    />
+                  </Detail>
+                </View>
               </View>
             </View>
           ) : null}

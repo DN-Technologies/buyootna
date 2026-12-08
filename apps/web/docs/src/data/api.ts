@@ -524,8 +524,8 @@ export const api: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "New CompanyVerificationRequest (migration): PENDING → CHANGES_REQUESTED (issues: a reason per field licenseFile/licenseNumber/licenseActivity/licenseExpiry, plus a note) → APPROVED. GET returns the badge and the latest request; POST (multipart, `license` file ≤10 MB) needs the licence number and image, is refused while one is open or once verified, and checks the number is free platform-wide; PATCH resubmits only the fields sent back. Admin: PATCH /admin/identities/:id/status APPROVED approves the pending request (licence copied onto the company, isVerified true); REJECTED sends it back with the reason and keeps the company live (it never goes REJECTED); POST /admin/identities/:id/request-edit takes `issues` per field. The verifications list and the dashboard's pending list follow the request for companies. A company's licence can no longer be changed through PATCH /identities/:id (older app builds included).",
-        ar: "جدول جديد CompanyVerificationRequest: قيد المراجعة ← بحاجة لاستكمال (سبب لكل حقل) ← معتمد. GET يعيد الشارة وآخر طلب؛ وPOST يحتاج رقم الرخصة وصورتها ويُرفض مع طلب مفتوح أو بعد التوثيق ويتحقق أن الرقم غير مستخدم؛ وPATCH يعيد إرسال الحقول المعادة فقط. الإدارة: الاعتماد ينقل الرخصة للشركة ويوثقها؛ والرفض يعيد الطلب بالسبب وتبقى الشركة نشطة؛ وطلب التعديل يقبل سبباً لكل حقل. وقائمة التوثيق ولوحة المعلومات تتبعان الطلب للشركات. ولم يعد ممكناً تغيير رخصة الشركة عبر PATCH /identities/:id.",
+        en: "New CompanyVerificationRequest (migration): PENDING → CHANGES_REQUESTED (issues: a reason per field licenseFile/licenseNumber/licenseActivity/licenseExpiry, plus a note) → APPROVED. GET returns the badge and the latest request; POST (multipart, `license` file ≤10 MB) needs the licence number and image, is refused while one is open or once verified, and checks the number is free platform-wide; PATCH resubmits only the fields sent back. Admin: PATCH /admin/identities/:id/status APPROVED approves the pending request (licence copied onto the company, isVerified true); REJECTED sends it back with the reason and keeps the company live (it never goes REJECTED); POST /admin/identities/:id/request-edit takes `issues` per field. The verifications list and the dashboard's pending list follow the request for companies. A company's licence can no longer be changed through PATCH /identities/:id (older app builds included). Renewal (migration 20261207120000_verification_renewal): a request has a `kind` (NEW / RENEWAL) and `licenseExpiresAt`, the expiry as a date (the app sends `licenseExpiryDate`, else the «15 ابريل 2027» text is read; existing rows were backfilled the same way). GET adds `renewalDue` (verified, the licence expires within 30 days, nothing open) and `license` (the verified licence). POST with `kind: RENEWAL` is allowed only then: number and activity stay as verified, `licenseExpiry` is required, the image optional (the verified one carries over). Sending a renewal back keeps the badge; approving it sets the new expiry and resets the reminder. Fixed: sending an office's request back wrote to the company table and failed (P2025); it now drops the office's own badge.",
+        ar: "جدول جديد CompanyVerificationRequest: قيد المراجعة ← بحاجة لاستكمال (سبب لكل حقل) ← معتمد. GET يعيد الشارة وآخر طلب؛ وPOST يحتاج رقم الرخصة وصورتها ويُرفض مع طلب مفتوح أو بعد التوثيق ويتحقق أن الرقم غير مستخدم؛ وPATCH يعيد إرسال الحقول المعادة فقط. الإدارة: الاعتماد ينقل الرخصة للشركة ويوثقها؛ والرفض يعيد الطلب بالسبب وتبقى الشركة نشطة؛ وطلب التعديل يقبل سبباً لكل حقل. وقائمة التوثيق ولوحة المعلومات تتبعان الطلب للشركات. ولم يعد ممكناً تغيير رخصة الشركة عبر PATCH /identities/:id. التجديد: للطلب نوع (NEW / RENEWAL) وتاريخ انتهاء كتاريخ (`licenseExpiresAt`)؛ وGET يضيف `renewalDue` (موثق وتنتهي رخصته خلال 30 يوماً ولا طلب مفتوح) و`license` (الرخصة الموثقة). وPOST بنوع RENEWAL مسموح حينها فقط: الرقم والنشاط كما وُثّقا، وتاريخ الانتهاء مطلوب، والصورة اختيارية. وإعادة التجديد للتعديل تُبقي الشارة؛ واعتماده يضع التاريخ الجديد. وإصلاح: إعادة طلب المكتب للتعديل كانت تكتب في جدول الشركات وتفشل (P2025)؛ صارت تُسقط شارة المكتب نفسه.",
       },
       acceptanceCriteria: {
         en: [
@@ -534,6 +534,8 @@ export const api: DocSection = {
           "Admin approve copies the licence onto the company and sets isVerified.",
           "Admin reject never sets the company REJECTED.",
           "PATCH /identities/:id ignores a company's licence fields and file.",
+          "POST kind=RENEWAL: 400 unless verified and within 30 days of expiry; without an image it reuses the verified file.",
+          "Sending an office's request back succeeds (no P2025).",
         ],
         ar: [
           "POST دون صورة الرخصة: 400؛ وطلب ثانٍ مع طلب مفتوح: 409.",
@@ -541,6 +543,8 @@ export const api: DocSection = {
           "اعتماد المشرف ينقل الرخصة ويوثق الشركة.",
           "رفض المشرف لا يجعل الشركة مرفوضة.",
           "PATCH /identities/:id يتجاهل حقول رخصة الشركة وملفها.",
+          "POST بنوع RENEWAL: 400 ما لم يكن موثقاً وخلال 30 يوماً من الانتهاء؛ ودون صورة يستخدم الملف الموثق.",
+          "إعادة طلب المكتب للتعديل تنجح (دون P2025).",
         ],
       },
       testScenarios: {
@@ -551,7 +555,42 @@ export const api: DocSection = {
           "أرسل طلباً، واطلب تعديل رقم الرخصة من الإدارة، وأعد الإرسال برقم جديد، ثم اعتمد: تُوثق الشركة بالرقم الجديد.",
         ],
       },
-      updatedIn: "feat/company-verification-request",
+      updatedIn: "feat/verification-figma",
+    },
+    {
+      id: "api-license-renewal-reminder",
+      title: {
+        en: "Daily «جدّد رخصة شركتك» reminder, 30 days before a verified licence expires",
+        ar: "تذكير يومي «جدّد رخصة شركتك» قبل انتهاء الرخصة الموثقة بـ30 يوماً",
+      },
+      priority: "P2",
+      story: {
+        en: "LicenseRenewalService runs daily at 10:00 (server time), only for accounts the `license-renewal` flag is on for (migration 20261207130000_license_renewal_flag adds it OFF: production has real accounts, and a first run would reach every verified licence near or past its expiry at once). It finds verified companies and offices whose licence expires within 30 days, that haven't been reminded for this licence and have no open request, marks them (licenseRenewalNotifiedAt) and sends IDENTITY_LICENSE_EXPIRING: «جدّد رخصة شركتك للحفاظ على التوثيق» (مكتبك for an office), in-app and as a push, with data.route to the renewal form. Approving a renewal clears the mark, so the next licence gets its own reminder. A licence whose expiry couldn't be read gets none. The admin's verification notices (approved, sent back, edit requested) now also carry data.route and go out as a push, with the Figma texts («طلب مراجعة بيانات توثيق شركتك»).",
+        ar: "تعمل LicenseRenewalService يومياً الساعة 10:00 (توقيت الخادم)، فقط للحسابات التي مفتاح `license-renewal` مفعّل لها (يُضاف مطفأً: الإنتاج فيه حسابات حقيقية، والتشغيل الأول كان سيصل كل رخصة موثقة قريبة من الانتهاء أو منتهية دفعة واحدة). تجد الشركات والمكاتب الموثقة التي تنتهي رخصتها خلال 30 يوماً ولم تُذكَّر بهذه الرخصة ولا طلب مفتوح لها، فتعلّمها وترسل IDENTITY_LICENSE_EXPIRING: «جدّد رخصة شركتك للحفاظ على التوثيق» (مكتبك للمكتب) داخل التطبيق وكإشعار فوري مع مسار نموذج التجديد. واعتماد التجديد يمسح العلامة فتُذكَّر الرخصة التالية بدورها. والرخصة التي لم يُقرأ تاريخها لا تُذكَّر. وصارت إشعارات التوثيق من المشرف تحمل المسار وتُرسل كإشعار فوري أيضاً، بنصوص التصميم («طلب مراجعة بيانات توثيق شركتك»).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the flag OFF nothing is sent or marked; on for an account, one reminder per licence: a second run sends nothing.",
+          "Licences more than 30 days away, unverified accounts and accounts with an open request get none.",
+          "The notification opens the renewal form (mobile-verification-notification-taps).",
+        ],
+        ar: [
+          "والمفتاح مطفأ لا يُرسل ولا يُعلَّم شيء؛ ومفعّلاً لحساب، تذكير واحد لكل رخصة: التشغيل الثاني لا يرسل شيئاً.",
+          "الرخص الأبعد من 30 يوماً والحسابات غير الموثقة وذات الطلب المفتوح لا تُذكَّر.",
+          "الإشعار يفتح نموذج التجديد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server: set a verified company's licence to expire in 20 days, wait for 10:00 (or run the job), check the notification and the push; run it again: nothing new.",
+          "Automated: license-renewal.service.spec, license-expiry.spec, admin-identity.service.spec.",
+        ],
+        ar: [
+          "على خادم التطوير: اجعل رخصة شركة موثقة تنتهي بعد 20 يوماً وانتظر 10:00 (أو شغّل المهمة) وتحقق من الإشعار؛ شغّلها ثانية: لا جديد.",
+          "آلياً: license-renewal.service.spec وlicense-expiry.spec وadmin-identity.service.spec.",
+        ],
+      },
+      updatedIn: "feat/verification-figma",
     },
     {
       id: "api-company-signup-specialty",

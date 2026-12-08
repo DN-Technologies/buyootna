@@ -129,6 +129,8 @@ describe('StoryTray', () => {
           id: 'p',
           kind: 'VIDEO',
           previewUri: 'file://poster.jpg',
+          mediaUri: 'file://video.mp4',
+          caption: null,
           progress: 0,
           status: 'preparing',
           error: null,
@@ -142,12 +144,15 @@ describe('StoryTray', () => {
     });
 
     // WhatsApp style: a story being posted shows on «قصتك»
-    it('a story being posted shows its progress; a failed one offers retry or delete', async () => {
+    // Owner: like WhatsApp, tapping it opens the story while it posts
+    it('a story being posted shows its progress, and opens while it posts or failed', async () => {
       mockAuthors = [];
       const post = {
         id: 'p',
         kind: 'IMAGE' as const,
         previewUri: 'file://p.jpg',
+        mediaUri: 'file://p.jpg',
+        caption: null,
         progress: 0.42,
         status: 'uploading' as const,
         error: null,
@@ -156,15 +161,14 @@ describe('StoryTray', () => {
       const screen = await render(<StoryTray />);
       expect(screen.getByTestId('story-posting')).toHaveTextContent('42%');
       expect(screen.getByText('جاري النشر…')).toBeTruthy();
+      await fireEvent.press(screen.getByTestId('story-ring-mine'));
+      expect(mockPush).toHaveBeenLastCalledWith('/stories/pending');
 
-      const { showAlert } = jest.requireMock('@/shared/utils/alert');
       useStoryUploadStore.setState({ post: { ...post, status: 'failed', error: 'تعذر رفع الصورة' } });
       await screen.rerender(<StoryTray />);
       expect(screen.getByTestId('story-post-failed')).toBeTruthy();
       await fireEvent.press(screen.getByTestId('story-ring-mine'));
-      const [title, message, buttons] = (showAlert as jest.Mock).mock.calls[0];
-      expect([title, message]).toEqual(['تعذر نشر القصة', 'تعذر رفع الصورة']);
-      expect(buttons.map((b: { text: string }) => b.text)).toEqual(['إعادة المحاولة', 'حذف', 'إلغاء']);
+      expect(mockPush).toHaveBeenLastCalledWith('/stories/pending');
       useStoryUploadStore.setState({ post: null });
     });
 

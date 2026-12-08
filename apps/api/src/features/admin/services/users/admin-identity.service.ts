@@ -9,17 +9,19 @@ import {
   MailService,
   SendMailOptions,
 } from '../../../../core/mail/mail.service';
-import { NotificationsService } from '../../../notifications/notifications.service';
 import { AdminUpdateIdentityStatusDto } from '../../dto/admin-update-identity-status.dto';
 import { AdminRequestIdentityEditDto } from '../../dto/admin-request-identity-edit.dto';
 import { identityVerificationDecisionTemplate } from '../../../../core/mail/templates/identity-verification-decision.template';
 import { identityEditRequestedTemplate } from '../../../../core/mail/templates/identity-edit-requested.template';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 import { grantTrialIfNew } from '../../../company-subscriptions/company-subscription.rules';
+import { VerificationReviewService } from '../../../identities/verification/verification-review.service';
 import {
-  CompanyVerificationService,
-  VERIFICATION_FIELDS,
-} from '../../../identities/verification/company-verification.service';
+  approvedNotice,
+  changesRequestedNotice,
+  VerificationNotifierService,
+} from '../../../identities/verification/verification-notifier.service';
+import { VERIFICATION_FIELDS } from '../../../identities/verification/verification.types';
 
 // The reasons the admin gave per field, as one text (notification, email)
 const FIELD_LABELS: Record<(typeof VERIFICATION_FIELDS)[number], string> = {
@@ -35,10 +37,10 @@ export class AdminIdentityService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly notificationsService: NotificationsService,
     private readonly mailService: MailService,
     private readonly auditLog: AdminAuditLogService,
-    private readonly verification: CompanyVerificationService,
+    private readonly verification: VerificationReviewService,
+    private readonly verificationNotifier: VerificationNotifierService,
   ) {}
 
   // The identity/ReviewRequest write above this call already succeeded and
@@ -145,31 +147,22 @@ export class AdminIdentityService {
       throw new BadRequestException('هذا النوع من الهويات لا يخضع للمراجعة');
     }
 
-    // Companies and offices: the «موثق» badge and its «طلب التوثيق»
-    const isCompany = identity.type === 'COMPANY' || identity.type === 'OFFICE';
-    const title = isCompany
-      ? dto.status === 'APPROVED'
-        ? 'حسابك موثق بنجاح'
-        : 'مطلوب استكمال بيانات طلب التوثيق'
-      : dto.status === 'APPROVED'
-        ? 'تمت الموافقة على هويتك'
-        : 'تم رفض هويتك';
-    const body = isCompany
-      ? dto.status === 'APPROVED'
-        ? 'تم التحقق من بيانات الرخصة واعتماد حسابك.'
-        : `بعد مراجعة طلبك، نحتاج إلى تحديث بيانات الرخصة لاستكمال عملية التوثيق.${dto.reason ? ` ${dto.reason}` : ''}`
-      : dto.status === 'APPROVED'
-        ? `تمت الموافقة على طلب هوية ${identityLabel} الخاص بك، ويمكنك الآن استخدامه بالكامل.`
-        : `للأسف تم رفض طلب هوية ${identityLabel} الخاص بك. يرجى مراجعة بياناتك والمحاولة مرة أخرى أو التواصل مع الدعم.`;
+    // Only companies and offices get here: the «موثق» badge and its
+    // «طلب التوثيق». In-app and push, opening the right screen
+    const approved = dto.status === 'APPROVED';
+    const { title, body } = approved
+      ? approvedNotice
+      : changesRequestedNotice(identity.type, dto.reason);
 
     if (dto.notifyInApp !== false) {
-      await this.notificationsService.create({
+      await this.verificationNotifier.notify({
         userId: identity.userId,
-        type:
-          dto.status === 'APPROVED' ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
+        identityId,
+        identityType: identity.type,
+        type: approved ? 'IDENTITY_APPROVED' : 'IDENTITY_REJECTED',
+        event: approved ? 'approved' : 'changes-requested',
         title,
         body,
-        identityId,
       });
     }
 
@@ -266,12 +259,13 @@ export class AdminIdentityService {
     // this only asks the owner for corrections, it isn't a decision.
 
     if (dto.notifyInApp !== false) {
-      await this.notificationsService.create({
+      await this.verificationNotifier.notify({
         userId: identity.userId,
-        type: 'IDENTITY_EDIT_REQUESTED',
-        title: `مطلوب تعديل على بيانات ${identityLabel}`,
-        body: notes,
         identityId,
+        identityType: identity.type,
+        type: 'IDENTITY_EDIT_REQUESTED',
+        event: 'changes-requested',
+        ...changesRequestedNotice(identity.type, notes),
       });
     }
 

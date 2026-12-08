@@ -22,7 +22,9 @@ export type NotificationType =
   // A client sent the company/office (identityId) a quote request
   | 'REQUEST_RECEIVED'
   // Someone commented on the company's/office's reel
-  | 'REEL_COMMENT';
+  | 'REEL_COMMENT'
+  // The verified company's/office's licence expires within 30 days
+  | 'IDENTITY_LICENSE_EXPIRING';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {
@@ -34,6 +36,8 @@ export interface NotificationData {
   requestId?: string;
   // REEL_COMMENT: the reel commented on
   reelId?: string;
+  // «طلب التوثيق» notices: the screen to open (as the identity it's for)
+  route?: string;
 }
 
 export interface AppNotification {

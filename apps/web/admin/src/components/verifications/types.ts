@@ -13,6 +13,9 @@ export interface VerificationTableRow {
   licenseActivity?: string
   licenseExpiry?: string
   licenseFileUrl?: string
+  // A verified account's licence renewal awaiting review («تجديد»)
+  renewal?: boolean
+  currentLicenseExpiry?: string
   logoUrl?: string
   createdAtTimestamp?: number
 }

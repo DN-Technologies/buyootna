@@ -39,6 +39,8 @@ const LICENSE_BODY = {
       licenseNumber: { type: 'string' },
       licenseActivity: { type: 'string' },
       licenseExpiry: { type: 'string' },
+      licenseExpiryDate: { type: 'string', format: 'date' },
+      kind: { type: 'string', enum: ['NEW', 'RENEWAL'] },
       license: { type: 'string', format: 'binary' },
     },
   },

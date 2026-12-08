@@ -15,6 +15,12 @@ export interface AdminVerificationRow {
   licenseActivity: string | null
   licenseExpiry: string | null
   licenseFileUrl: string | null
+  // The latest «طلب التوثيق»: RENEWAL is «تحديث البيانات» of a verified
+  // account, replacing currentLicenseExpiry
+  verificationRequestStatus?:
+    'PENDING' | 'CHANGES_REQUESTED' | 'APPROVED' | null
+  verificationRequestKind?: 'NEW' | 'RENEWAL' | null
+  currentLicenseExpiry?: string | null
   logoUrl: string | null
   createdAt: string
 }

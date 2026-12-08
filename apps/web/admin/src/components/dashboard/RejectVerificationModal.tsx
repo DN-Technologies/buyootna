@@ -31,14 +31,15 @@ export default function RejectVerificationModal({
   confirmButtonText,
 }: RejectVerificationModalProps) {
   const [reason, setReason] = useState('')
-  const [notifyEmail, setNotifyEmail] = useState(false)
-  const [notifyInApp, setNotifyInApp] = useState(false)
+  // On by default (owner): the company hears the decision unless unticked
+  const [notifyEmail, setNotifyEmail] = useState(true)
+  const [notifyInApp, setNotifyInApp] = useState(true)
 
   useEffect(() => {
     if (isOpen) {
       setReason('')
-      setNotifyEmail(false)
-      setNotifyInApp(false)
+      setNotifyEmail(true)
+      setNotifyInApp(true)
     }
   }, [isOpen])
 

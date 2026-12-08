@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { ChevronLeft } from 'lucide-react'
+import RenewalTag from './RenewalTag'
 import { VerificationTableRow } from './types'
 import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
 
@@ -167,6 +168,7 @@ export default function VerificationTable({
                     >
                       {row.status}
                     </span>
+                    {row.renewal && <RenewalTag />}
                   </div>
                 </div>
 
