@@ -107,7 +107,12 @@ export const storiesService = {
   /** Publishes an uploaded story once the server has checked the file. */
   publish: async (
     storyId: string,
-    body: { caption?: string; propertyId?: string },
+    body: {
+      caption?: string;
+      propertyId?: string;
+      // Business Stories A1: a private story's audience
+      audience?: { mode: 'ALL_CLIENTS' | 'SELECTED'; clientIds?: string[]; listIds?: string[] };
+    },
   ): Promise<AuthorStory> => {
     const response = await apiClient.post<AuthorStory>(
       `/stories/${storyId}/publish`,

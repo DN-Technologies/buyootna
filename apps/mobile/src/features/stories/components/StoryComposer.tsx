@@ -9,6 +9,12 @@ import {
   View,
 } from 'react-native';
 
+import {
+  audienceLabel,
+  isPrivateChoice,
+} from '@/features/business-stories/audience/audience';
+import AudienceSheet from '@/features/business-stories/audience/AudienceSheet';
+import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 
 import { STORY_VIDEO_BITRATE } from '../storyPhoto';
@@ -27,6 +33,7 @@ import { useStoryComposer } from './composer/useStoryComposer';
 export default function StoryComposer() {
   const c = useStoryComposer();
   const listingSheet = useRef<BottomSheetModal>(null);
+  const audienceSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -67,6 +74,14 @@ export default function StoryComposer() {
           progress={c.progress}
           onPublish={() => void c.publish()}
           onDiscard={c.clearMedia}
+          {...(c.audienceOn
+            ? {
+                onAudience: () => audienceSheet.current?.present(),
+                audienceLabel: isPrivateChoice(c.audience)
+                  ? AUDIENCE_TEXT.chip(audienceLabel(c.audience))
+                  : null,
+              }
+            : {})}
         />
       ) : inAppCamera ? (
         <StoryCamera
@@ -92,6 +107,9 @@ export default function StoryComposer() {
         selectedValue={c.propertyId}
         onSelect={c.setPropertyId}
       />
+      {c.audienceOn && (
+        <AudienceSheet ref={audienceSheet} value={c.audience} onChange={c.setAudience} />
+      )}
     </KeyboardAvoidingView>
   );
 }

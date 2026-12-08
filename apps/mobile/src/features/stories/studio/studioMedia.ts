@@ -1,5 +1,6 @@
-import type { ViewerStory } from '../types';
 import { latinDigits } from '@/shared/utils/latinDigits';
+
+import type { ViewerStory } from '../types';
 
 export const GOLD = '#C5A36D';
 export const NAVY = '#15304D';

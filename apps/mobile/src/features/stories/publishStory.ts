@@ -1,3 +1,7 @@
+import {
+  audienceBody,
+  type StoryAudienceChoice,
+} from '@/features/business-stories/audience/audience';
 import type { storiesService as StoriesService } from '@/shared/api/stories.service';
 
 import type {
@@ -63,13 +67,15 @@ const uploadRequest = (media: StoryMedia): StoryUploadRequest =>
 export async function publishStory(
   service: Service,
   media: StoryMedia,
-  details: { caption?: string; propertyId?: string },
+  details: { caption?: string; propertyId?: string; audience?: StoryAudienceChoice },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
 ): Promise<AuthorStory> {
   const body = {
     ...(details.caption?.trim() ? { caption: details.caption.trim() } : {}),
     ...(details.propertyId ? { propertyId: details.propertyId } : {}),
+    // Business Stories A1: only for a private story (none = everyone)
+    ...audienceBody(details.audience),
   };
   const request = uploadRequest(media);
   return uploadThenPublish<StoryUploadSlot, AuthorStory>({

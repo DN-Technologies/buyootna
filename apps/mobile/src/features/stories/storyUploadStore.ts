@@ -1,12 +1,18 @@
 import { router } from 'expo-router';
 import { create } from 'zustand';
 
+import type { StoryAudienceChoice } from '@/features/business-stories/audience/audience';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { storiesService } from '@/shared/api/stories.service';
 
 import { publishStory, type StoryMedia, storyPublishErrorMessage } from './publishStory';
 
-type Details = { caption?: string; propertyId?: string };
+type Details = {
+  caption?: string;
+  propertyId?: string;
+  // Business Stories A1: a private story's audience
+  audience?: StoryAudienceChoice;
+};
 
 export interface PendingStoryPost {
   id: string;

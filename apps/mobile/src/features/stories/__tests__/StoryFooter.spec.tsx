@@ -104,6 +104,42 @@ describe('StoryFooter listing (Business Stories B1)', () => {
   });
 });
 
+describe('StoryFooter, the author’s own private story (Business Stories A1)', () => {
+  const own = (privateCount?: number) => ({
+    viewCount: 2,
+    onViewers: jest.fn(),
+    onShare: jest.fn(),
+    privateCount,
+  });
+
+  it('shows «خاصة · n» with how many it was published for', async () => {
+    await render(
+      <StoryFooter
+        story={story(null)}
+        onOpenProperty={jest.fn()}
+        onReply={jest.fn()}
+        replying={false}
+        own={own(4)}
+      />,
+    );
+    expect(screen.getByTestId('story-private')).toBeTruthy();
+    expect(screen.getByText('خاصة · 4')).toBeTruthy();
+  });
+
+  it('nothing for a story for everyone', async () => {
+    await render(
+      <StoryFooter
+        story={story(null)}
+        onOpenProperty={jest.fn()}
+        onReply={jest.fn()}
+        replying={false}
+        own={own()}
+      />,
+    );
+    expect(screen.queryByTestId('story-private')).toBeNull();
+  });
+});
+
 describe('storyCardFacts', () => {
   it('uses singular words for one room and one bathroom', async () => {
     expect(storyCardFacts({ ...link, beds: 1, baths: 2 })).toEqual([
