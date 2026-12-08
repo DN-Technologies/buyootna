@@ -146,6 +146,18 @@ export class ClientBook {
     return { withRequest, lastInvoice };
   }
 
+  /**
+   * Business Stories C4: the persona is one of this business's leads (it
+   * tapped «مهتم», asked for details…). Owner decision 2026-12-08: that
+   * counts as dealt with, for adding it to the book.
+   */
+  async hasLead(companyId: string, personaId: string) {
+    const count = await this.prisma.lead.count({
+      where: { businessIdentityId: companyId, customerIdentityId: personaId },
+    });
+    return count > 0;
+  }
+
   /** An outside client of this company with the same phone or email. */
   findExternal(
     identityId: string,
