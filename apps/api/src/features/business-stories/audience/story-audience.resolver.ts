@@ -35,6 +35,22 @@ export const AUDIENCE_TEXT = {
 
 const unique = (ids: string[] | undefined) => [...new Set(ids ?? [])];
 
+/** One person in the audience, and the book entry that brought them in. */
+export interface ComputedMember extends AudienceMember {
+  clientId: string;
+}
+
+/** The audience before the empty check: what preview shows, publish uses. */
+export interface ComputedAudience {
+  audience: 'ALL_CLIENTS' | 'SELECTED';
+  spec: ResolvedAudience['spec'];
+  members: ComputedMember[];
+  // A4: the book entries whose people an exclusion took out
+  excludedClientIds: string[];
+  // Chosen clients outside the app (no persona): they can't see stories
+  externalClientIds: string[];
+}
+
 /**
  * Turns the author's choice into the people who will see the story
  * (docs/business-stories/architecture.md §4). Only the business's own
@@ -42,15 +58,15 @@ const unique = (ids: string[] | undefined) => [...new Set(ids ?? [])];
  * what's included and what's excluded alike. Members are the book's app
  * personas whose account is active, isn't the author's own account, and
  * has no block either way with it; clients outside the app can't see
- * stories and are left out. Exclusions (A4) are taken out last, so they
- * always win. An audience with nobody in it is refused. Read only: publish
- * writes the rows.
+ * stories and are only reported. Exclusions (A4) are taken out last, so
+ * they always win. Read only. The preview (A5) shows exactly this; publish
+ * goes through resolveStoryAudience, which also refuses an empty one.
  */
-export async function resolveStoryAudience(
+export async function computeStoryAudience(
   db: Db,
   businessIdentityId: string,
   choice: StoryAudienceDto,
-): Promise<ResolvedAudience | null> {
+): Promise<ComputedAudience | null> {
   if (choice.mode === 'EVERYONE') return null;
   const clientIds = unique(choice.clientIds);
   const listIds = unique(choice.listIds);
@@ -69,55 +85,78 @@ export async function resolveStoryAudience(
     unique([...listIds, ...excludeListIds]),
   );
 
+  // Who the choice covers in the book, before who can see stories
+  const chosenWhere: Prisma.CompanyClientWhereInput = selected
+    ? {
+        OR: [
+          ...(clientIds.length ? [{ id: { in: clientIds } }] : []),
+          ...(listIds.length
+            ? [{ listMemberships: { some: { listId: { in: listIds } } } }]
+            : []),
+        ],
+      }
+    : {};
+  const excludedWhere: Prisma.CompanyClientWhereInput = {
+    OR: [
+      ...(excludeClientIds.length ? [{ id: { in: excludeClientIds } }] : []),
+      ...(excludeListIds.length
+        ? [{ listMemberships: { some: { listId: { in: excludeListIds } } } }]
+        : []),
+    ],
+  };
+
   const author = await db.identity.findUniqueOrThrow({
     where: { id: businessIdentityId },
     select: { userId: true },
   });
-  const rows = await db.companyClient.findMany({
-    where: {
-      companyIdentityId: businessIdentityId,
-      clientIdentity: {
-        user: {
-          id: { not: author.userId },
-          isDisabled: false,
-          isBlocked: false,
-          blocksMade: { none: { blockedUserId: author.userId } },
-          blocksReceived: { none: { blockerUserId: author.userId } },
+  const [rows, external] = await Promise.all([
+    db.companyClient.findMany({
+      where: {
+        companyIdentityId: businessIdentityId,
+        clientIdentity: {
+          user: {
+            id: { not: author.userId },
+            isDisabled: false,
+            isBlocked: false,
+            blocksMade: { none: { blockedUserId: author.userId } },
+            blocksReceived: { none: { blockerUserId: author.userId } },
+          },
         },
+        ...chosenWhere,
       },
-      ...(selected
-        ? {
-            OR: [
-              ...(clientIds.length ? [{ id: { in: clientIds } }] : []),
-              ...(listIds.length
-                ? [{ listMemberships: { some: { listId: { in: listIds } } } }]
-                : []),
-            ],
-          }
-        : {}),
-    },
-    select: {
-      id: true,
-      clientIdentityId: true,
-      listMemberships: listIds.length
-        ? {
-            where: { listId: { in: listIds } },
-            select: { listId: true },
-            orderBy: { addedAt: 'asc' },
-            take: 1,
-          }
-        : false,
-    },
-    orderBy: { createdAt: 'asc' },
-  });
+      select: {
+        id: true,
+        clientIdentityId: true,
+        listMemberships: listIds.length
+          ? {
+              where: { listId: { in: listIds } },
+              select: { listId: true },
+              orderBy: { addedAt: 'asc' },
+              take: 1,
+            }
+          : false,
+      },
+      orderBy: { createdAt: 'asc' },
+    }),
+    db.companyClient.findMany({
+      where: {
+        companyIdentityId: businessIdentityId,
+        clientIdentityId: null,
+        AND: [chosenWhere, ...(excluding ? [{ NOT: excludedWhere }] : [])],
+      },
+      select: { id: true },
+      orderBy: { createdAt: 'asc' },
+    }),
+  ]);
 
   const chosen = new Set(clientIds);
-  const members = new Map<string, AudienceMember>();
+  const members = new Map<string, ComputedMember>();
   for (const row of rows) {
     if (!row.clientIdentityId || members.has(row.clientIdentityId)) continue;
     const list = row.listMemberships?.[0]?.listId;
     members.set(row.clientIdentityId, {
       viewerIdentityId: row.clientIdentityId,
+      clientId: row.id,
       reason: !selected
         ? 'all'
         : chosen.has(row.id)
@@ -129,36 +168,26 @@ export async function resolveStoryAudience(
   // A4: last, so an exclusion always wins (a client both chosen and
   // excluded, or in an included and an excluded list, is left out). By
   // person: the same persona twice in the book goes as one
-  let excludedCount = 0;
+  const excludedClientIds: string[] = [];
   if (excluding) {
     const out = await db.companyClient.findMany({
       where: {
         companyIdentityId: businessIdentityId,
         clientIdentityId: { not: null },
-        OR: [
-          ...(excludeClientIds.length
-            ? [{ id: { in: excludeClientIds } }]
-            : []),
-          ...(excludeListIds.length
-            ? [
-                {
-                  listMemberships: {
-                    some: { listId: { in: excludeListIds } },
-                  },
-                },
-              ]
-            : []),
-        ],
+        ...excludedWhere,
       },
       select: { clientIdentityId: true },
     });
     for (const row of out) {
-      if (row.clientIdentityId && members.delete(row.clientIdentityId)) {
-        excludedCount += 1;
+      const member = row.clientIdentityId
+        ? members.get(row.clientIdentityId)
+        : undefined;
+      if (member) {
+        members.delete(member.viewerIdentityId);
+        excludedClientIds.push(member.clientId);
       }
     }
   }
-  if (members.size === 0) throw new BadRequestException(AUDIENCE_TEXT.empty);
 
   return {
     audience: selected ? 'SELECTED' : 'ALL_CLIENTS',
@@ -171,7 +200,33 @@ export async function resolveStoryAudience(
         : {}),
     },
     members: [...members.values()],
-    excludedCount,
+    excludedClientIds,
+    externalClientIds: external.map((e) => e.id),
+  };
+}
+
+/**
+ * For publish: the audience to write, refused when nobody is in it
+ * («لا يوجد عملاء في هذا الجمهور»).
+ */
+export async function resolveStoryAudience(
+  db: Db,
+  businessIdentityId: string,
+  choice: StoryAudienceDto,
+): Promise<ResolvedAudience | null> {
+  const computed = await computeStoryAudience(db, businessIdentityId, choice);
+  if (!computed) return null;
+  if (computed.members.length === 0) {
+    throw new BadRequestException(AUDIENCE_TEXT.empty);
+  }
+  return {
+    audience: computed.audience,
+    spec: computed.spec,
+    members: computed.members.map(({ viewerIdentityId, reason }) => ({
+      viewerIdentityId,
+      reason,
+    })),
+    excludedCount: computed.excludedClientIds.length,
   };
 }
 

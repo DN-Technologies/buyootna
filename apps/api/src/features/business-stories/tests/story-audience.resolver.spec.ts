@@ -3,6 +3,7 @@ import type { PrismaClient } from '@prisma/client';
 
 import {
   AUDIENCE_TEXT,
+  computeStoryAudience,
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
 
@@ -161,6 +162,8 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
         { id: C1, clientIdentityId: 'p1', listMemberships: [{ listId: L1 }] },
         { id: C2, clientIdentityId: 'p2', listMemberships: [{ listId: L1 }] },
       ])
+      // Chosen clients outside the app: none
+      .mockResolvedValueOnce([])
       // Who the exclusions cover
       .mockResolvedValueOnce([{ clientIdentityId: 'p2' }]);
     const result = await resolveStoryAudience(client, BIZ, {
@@ -174,7 +177,7 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
     ]);
     expect(result?.excludedCount).toBe(1);
     expect(result?.spec.exclude).toEqual({ clientIds: [C2], listIds: [] });
-    const args = findManyArgs(db, 1);
+    const args = findManyArgs(db, 2);
     expect(args.where).toEqual({
       companyIdentityId: BIZ,
       clientIdentityId: { not: null },
@@ -190,6 +193,8 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
         { id: C1, clientIdentityId: 'p1' },
         { id: C2, clientIdentityId: 'p2' },
       ])
+      // Chosen clients outside the app: none
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([
         { clientIdentityId: 'p1' },
         { clientIdentityId: 'gone' },
@@ -203,7 +208,7 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
     ]);
     // Only people who were in the audience count as excluded
     expect(result?.excludedCount).toBe(1);
-    const args = findManyArgs(db, 1);
+    const args = findManyArgs(db, 2);
     expect(args.where.OR).toEqual([
       { listMemberships: { some: { listId: { in: [L2] } } } },
     ]);
@@ -235,6 +240,8 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
       .mockResolvedValueOnce([
         { id: C1, clientIdentityId: 'p1', listMemberships: [] },
       ])
+      // Chosen clients outside the app: none
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([]);
     await resolveStoryAudience(client, BIZ, {
       mode: 'SELECTED',
@@ -253,6 +260,8 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
       .mockResolvedValueOnce([
         { id: C1, clientIdentityId: 'p1', listMemberships: [] },
       ])
+      // Chosen clients outside the app: none
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([{ clientIdentityId: 'p1' }]);
     await expect(
       resolveStoryAudience(client, BIZ, {
@@ -261,5 +270,77 @@ describe('resolveStoryAudience: exclusions (A4)', () => {
         exclude: { clientIds: [C1] },
       }),
     ).rejects.toThrow(AUDIENCE_TEXT.empty);
+  });
+});
+
+describe('computeStoryAudience: what the preview shows (A5)', () => {
+  it('reports chosen clients outside the app, minus the excluded ones', async () => {
+    const { db, client } = setup();
+    db.companyClient.count.mockResolvedValue(1);
+    db.clientList.count.mockResolvedValue(1);
+    db.companyClient.findMany
+      .mockResolvedValueOnce([
+        { id: C1, clientIdentityId: 'p1', listMemberships: [] },
+      ])
+      .mockResolvedValueOnce([{ id: 'ext-1' }])
+      .mockResolvedValueOnce([]);
+    const result = await computeStoryAudience(client, BIZ, {
+      mode: 'SELECTED',
+      clientIds: [C1],
+      exclude: { listIds: [L1] },
+    });
+    expect(result?.externalClientIds).toEqual(['ext-1']);
+    expect(findManyArgs(db, 1).where).toEqual({
+      companyIdentityId: BIZ,
+      clientIdentityId: null,
+      AND: [
+        { OR: [{ id: { in: [C1] } }] },
+        {
+          NOT: {
+            OR: [{ listMemberships: { some: { listId: { in: [L1] } } } }],
+          },
+        },
+      ],
+    });
+  });
+
+  it('an empty audience is not an error here (publish refuses it)', async () => {
+    const { db, client } = setup();
+    db.companyClient.findMany.mockResolvedValue([]);
+    await expect(
+      computeStoryAudience(client, BIZ, { mode: 'ALL_CLIENTS' }),
+    ).resolves.toMatchObject({ members: [], externalClientIds: [] });
+  });
+
+  it('preview and publish agree: the same people, the same reasons', async () => {
+    const rows = [
+      { id: C1, clientIdentityId: 'p1', listMemberships: [] },
+      { id: C2, clientIdentityId: 'p2', listMemberships: [{ listId: L1 }] },
+    ];
+    const choice = {
+      mode: 'SELECTED' as const,
+      clientIds: [C1],
+      listIds: [L1],
+    };
+    const a = setup();
+    a.db.companyClient.count.mockResolvedValue(1);
+    a.db.clientList.count.mockResolvedValue(1);
+    a.db.companyClient.findMany
+      .mockResolvedValueOnce(rows)
+      .mockResolvedValueOnce([]);
+    const preview = await computeStoryAudience(a.client, BIZ, choice);
+    const b = setup();
+    b.db.companyClient.count.mockResolvedValue(1);
+    b.db.clientList.count.mockResolvedValue(1);
+    b.db.companyClient.findMany
+      .mockResolvedValueOnce(rows)
+      .mockResolvedValueOnce([]);
+    const published = await resolveStoryAudience(b.client, BIZ, choice);
+    expect(
+      preview?.members.map(({ viewerIdentityId, reason }) => ({
+        viewerIdentityId,
+        reason,
+      })),
+    ).toEqual(published?.members);
   });
 });
