@@ -329,5 +329,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-a5-audience-preview",
     },
+    {
+      id: "business-stories-interested",
+      title: {
+        en: "Tap «مهتم» on a company's or office's story; the business sees who and gets a lead (flag on)",
+        ar: "الضغط على «مهتم» في قصة شركة أو مكتب؛ يرى النشاط المهتمين ويحصل على عميل محتمل (عند تفعيل المفتاح)",
+      },
+      priority: "P0",
+      story: {
+        en: "Business Stories C1. In the story viewer, someone else's story shows a heart next to «إرسال رسالة». Tapping it turns it gold and shows «تم إبلاغ <business> باهتمامك»; tapping again takes it back. The business gets a notice «<name> مهتم بقصتك» (grouped: within an hour it becomes «n مهتمين جدد بقصصك», with one push). On its own story, the viewers sheet gets a second tab «المهتمون · n». Each «مهتم» opens or moves forward the business's lead for that person and listing: one lead per person and listing however many stories they tap.",
+        ar: "قصص الأعمال C1. في عارض القصص تظهر في قصة نشاط آخر أيقونة قلب بجانب «إرسال رسالة». الضغط عليها يلونها بالذهبي ويعرض «تم إبلاغ <النشاط> باهتمامك»؛ والضغط مرة أخرى يلغي الاهتمام. يصل للنشاط إشعار «<الاسم> مهتم بقصتك» (مجمّع: خلال ساعة يصبح «n مهتمين جدد بقصصك» مع تنبيه واحد). وفي قصته تظهر في نافذة المشاهدين علامة تبويب ثانية «المهتمون · n». كل «مهتم» ينشئ أو يقدّم العميل المحتمل للنشاط لذلك الشخص والإعلان: عميل محتمل واحد لكل شخص وإعلان مهما كان عدد القصص.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no heart, no tab; every /business-stories/stories/… route answers 404.",
+          "POST /business-stories/stories/:id/interest works only on a live story the person may see (a private story outside its audience is 404) and never on the person's own account's stories (404); repeating it changes nothing.",
+          "More than 30 «مهتم» in an hour from one profile answers 429 «حاولت كثيراً، حاول بعد قليل».",
+          "One lead per business, customer and listing (the story's linked active listing, else none); a later «مهتم» moves it forward only from VIEWED.",
+          "DELETE …/interest takes it back; the lead is removed only when «مهتم» was all it had and no other «مهتم» on that listing remains.",
+          "GET …/:id/interested is the author's only (others 404), newest first, without disabled or blocked accounts.",
+          "Notices: one unread STORY_INTEREST per business per hour, its count going up; a push only for a new one; tapping opens the story.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا قلب ولا تبويب؛ وكل مسارات /business-stories/stories/… تجيب 404.",
+          "يعمل POST /business-stories/stories/:id/interest فقط على قصة حية يحق للشخص رؤيتها (القصة الخاصة خارج جمهورها 404) ولا يعمل على قصص حسابه هو (404)؛ وتكراره لا يغير شيئاً.",
+          "أكثر من 30 «مهتم» في الساعة من حساب واحد يجيب 429 «حاولت كثيراً، حاول بعد قليل».",
+          "عميل محتمل واحد لكل نشاط وعميل وإعلان (الإعلان النشط المرتبط بالقصة، وإلا بلا إعلان)؛ و«مهتم» لاحق يقدّمه فقط من VIEWED.",
+          "DELETE …/interest يلغي الاهتمام؛ ويُحذف العميل المحتمل فقط إذا كان «مهتم» كل ما فيه ولم يبق «مهتم» آخر على الإعلان نفسه.",
+          "GET …/:id/interested للناشر فقط (غيره 404)، الأحدث أولاً، دون الحسابات المعطلة أو المحظورة.",
+          "الإشعارات: إشعار واحد غير مقروء من نوع STORY_INTEREST لكل نشاط في الساعة يزيد عدده؛ وتنبيه فقط للجديد؛ والضغط عليه يفتح القصة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: interest.service.spec.ts and interest.notifier.spec.ts (API); business-stories/__tests__/interest.spec.tsx and interestedTab.spec.tsx (app).",
+          "Beta, flag on for both: as a customer open a tester business's story → tap the heart: it turns gold and the toast shows; tap again: it goes back.",
+          "As the business: the notice «<name> مهتم بقصتك» arrives (a second customer within the hour turns it into «2 مهتمين جدد بقصصك», no second push). Open the story → «المشاهدون» → «المهتمون»: the customers are listed.",
+          "As a customer outside a private story's audience, POST its interest: 404.",
+        ],
+        ar: [
+          "آلياً: interest.service.spec.ts و interest.notifier.spec.ts في الخادم؛ و interest.spec.tsx و interestedTab.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل للطرفين: كعميل افتح قصة نشاط مختبر ← اضغط القلب: يصبح ذهبياً ويظهر الإشعار؛ اضغط مرة أخرى: يعود.",
+          "كالنشاط: يصل الإشعار «<الاسم> مهتم بقصتك» (عميل ثانٍ خلال الساعة يجعله «2 مهتمين جدد بقصصك» دون تنبيه ثانٍ). افتح القصة ← «المشاهدون» ← «المهتمون»: يظهر العملاء.",
+          "كعميل خارج جمهور قصة خاصة نفّذ POST للاهتمام بها: 404.",
+        ],
+      },
+      updatedIn: "feat/bstories-c1-interested",
+    },
   ],
 };
