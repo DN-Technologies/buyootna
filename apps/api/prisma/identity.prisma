@@ -70,6 +70,9 @@ model Identity {
   // Business Stories A3: this company's/office's client lists
   clientLists          ClientList[]              @relation("ClientLists")
   storyAudiences       StoryAudienceMember[]     @relation("StoryAudienceMemberships")
+  storyEvents          StoryEvent[]              @relation("StoryEventActor")
+  leadsOfBusiness      Lead[]                    @relation("LeadsOfBusiness")
+  leadsAsCustomer      Lead[]                    @relation("LeadsAsCustomer")
   reportsFiled         Report[]                  @relation("ReporterIdentityReports")
   reportsAgainst       Report[]                  @relation("TargetIdentityReports")
   alerts               Alert[]

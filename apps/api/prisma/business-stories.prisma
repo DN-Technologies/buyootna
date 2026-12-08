@@ -59,3 +59,86 @@ model StoryAudienceMember {
   // The feed's check: is this viewer a member of these stories
   @@index([viewerIdentityId, storyId])
 }
+
+// F-3: what people actually did with a business's story (never estimates).
+// Views stay in StoryView. One INTERESTED per (story, person): a partial
+// unique index in the migration (StoryEvent_interested_once)
+enum StoryEventKind {
+  INTERESTED
+  DETAILS_REQUESTED
+  POLL_VOTE
+  QUESTION
+  VIEWING_REQUESTED
+  PROPERTY_OPENED
+  CARD_TAPPED
+}
+
+model StoryEvent {
+  id                 String         @id @default(uuid())
+  storyId            String
+  story              Story          @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  // The persona that acted, and the business whose story it is
+  actorIdentityId    String
+  actor              Identity       @relation("StoryEventActor", fields: [actorIdentityId], references: [id], onDelete: Cascade)
+  businessIdentityId String
+  kind               StoryEventKind
+  // The listing linked to the story at that moment
+  propertyId         String?
+  createdAt          DateTime       @default(now())
+
+  @@index([storyId, kind])
+  @@index([businessIdentityId, createdAt])
+  // The rate limit: a persona's recent events
+  @@index([actorIdentityId, kind, createdAt])
+}
+
+// F-4 / C4: a business's view of one customer's interest
+enum LeadStatus {
+  VIEWED
+  INTERESTED
+  CONVERSATION
+  VIEWING_REQUESTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+// One per (business, customer, listing or none): a partial unique index in
+// the migration (Lead_business_customer_property), with no listing counted
+// as one. Events move it forward, never back; people set the rest (C4)
+model Lead {
+  id                 String         @id @default(uuid())
+  businessIdentityId String
+  business           Identity       @relation("LeadsOfBusiness", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  customerIdentityId String
+  customer           Identity       @relation("LeadsAsCustomer", fields: [customerIdentityId], references: [id], onDelete: Cascade)
+  // The listing it's about; a plain id, not a relation: deleting the
+  // listing must never be blocked by (or merge) leads
+  propertyId         String?
+  // Attribution: the story that brought them first
+  firstStoryId       String?
+  firstStory         Story?         @relation("LeadFirstStory", fields: [firstStoryId], references: [id], onDelete: SetNull)
+  status             LeadStatus
+  activities         LeadActivity[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([businessIdentityId, status, updatedAt])
+  @@index([customerIdentityId])
+}
+
+// Each change of a lead: who or what moved it, from where to where
+model LeadActivity {
+  id            String      @id @default(uuid())
+  leadId        String
+  lead          Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  from          LeadStatus?
+  to            LeadStatus
+  byUserId      String?
+  // The StoryEvent that moved it (not a relation: events may go first)
+  sourceEventId String?
+  note          String?     @db.VarChar(500)
+  createdAt     DateTime    @default(now())
+
+  @@index([leadId, createdAt])
+}

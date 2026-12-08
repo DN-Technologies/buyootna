@@ -70,6 +70,9 @@ model Story {
   // and analytics; the members are the snapshot that decides
   audienceSpec     Json?
   audienceMembers  StoryAudienceMember[]
+  // Business Stories F-3 / F-4
+  events           StoryEvent[]
+  leadsStarted     Lead[]                @relation("LeadFirstStory")
   views            StoryView[]
   reports          Report[]
   highlightItems   StoryHighlightItem[]
