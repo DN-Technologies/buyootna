@@ -6,6 +6,7 @@ import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import { DETAILS_TEXT } from '@/features/business-stories/details/strings';
 import InterestButton from '@/features/business-stories/interest/InterestButton';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
+import { VIEWINGS_TEXT } from '@/features/business-stories/viewings/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
 import type { ViewerStory } from '../types';
@@ -36,6 +37,8 @@ interface StoryFooterProps {
   interest?: { on: boolean; onToggle: () => void };
   // Business Stories C2 «اطلب تفاصيل» under the card (someone else's)
   onRequestDetails?: () => void;
+  // Business Stories B3 «حجز معاينة» (someone else's story with a listing card)
+  onBookViewing?: () => void;
   // Business Stories C3 «الأسئلة»: «اسأل» (questions open, someone else's
   // story), «أسئلة وأجوبة · n» (public answers), and on its own story the
   // waiting ones, opening the inbox
@@ -82,6 +85,7 @@ export default function StoryFooter({
   own,
   interest,
   onRequestDetails,
+  onBookViewing,
   questions,
 }: StoryFooterProps) {
   // Business Stories B1: the listing as a card instead of the pill
@@ -102,7 +106,7 @@ export default function StoryFooter({
         </Text>
       )}
       {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
-      {(card && onRequestDetails) || questions ? (
+      {(card && (onRequestDetails || onBookViewing)) || questions ? (
         <View className="flex-row flex-wrap gap-2">
           {card && onRequestDetails && (
             <Pill
@@ -110,6 +114,14 @@ export default function StoryFooter({
               icon="help-circle"
               label={DETAILS_TEXT.button}
               onPress={onRequestDetails}
+            />
+          )}
+          {card && onBookViewing && (
+            <Pill
+              testID="story-book-viewing"
+              icon="calendar"
+              label={VIEWINGS_TEXT.button}
+              onPress={onBookViewing}
             />
           )}
           {questions?.onAsk && (

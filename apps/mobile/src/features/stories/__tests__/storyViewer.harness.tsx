@@ -132,6 +132,9 @@ jest.mock('@/features/business-stories/interest/useStoryInterest', () => ({
   useStoryInterest: () => ({ isInterested: () => false, toggle: jest.fn() }),
   useInterestedPeople: () => ({ data: undefined, isLoading: false }),
 }));
+jest.mock('@/features/business-stories/viewings/useViewings', () => ({
+  useStoryViewing: () => ({ slots: { data: undefined, isLoading: false }, book: { isPending: false }, chatInstead: jest.fn() }),
+}));
 jest.mock('@/features/business-stories/questions/useStoryQuestions', () => ({
   useStoryQuestions: () => ({ stateOf: () => null, ask: jest.fn(), asking: false }),
   usePublicAnswers: () => ({ data: undefined, isLoading: false }),

@@ -67,7 +67,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Questions API + moderation + rate limit · ☑ ask sheet · ☑ inbox · ☑ private (chat) / public answers · ☑ anonymity serializer test · ☑ notifications · ☑ QA (decisions 26–29)
 
 ### 11 · B3 Book a viewing
-- ☐ Availability settings · ☐ free slots · ☐ request → chat appointment · ☐ double-booking index · ☐ lead stage · ☐ closed-listing auto-decline · ☐ tests · ☐ QA · ☐ owner: availability model
+- ☑ Availability settings · ☑ free slots · ☑ request → chat appointment · ☑ double-booking index · ☑ lead stage · ☐ closed-listing auto-decline (moved to B6, decision 34) · ☑ tests · ☑ QA · ☑ owner: availability model (decisions 30–31)
 
 ### 12 · B6 Sold / rented
 - ☐ `closedReason` · ☐ closed listing card «غير متاح» (from B1) · ☐ close sheet with live stories · ☐ refuse actions on closed listings · ☐ hourly sweep + notification · ☐ «تم البيع» ribbon/story · ☐ tests · ☐ QA

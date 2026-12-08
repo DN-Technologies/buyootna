@@ -164,6 +164,14 @@ describe('CompanyMoreScreen (Figma Design Implementation)', () => {
     mockBusinessStories = false;
   });
 
+  it('opens «أوقات المعاينة» with Business Stories on (B3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<CompanyMoreScreen />);
+    await fireEvent.press(getByText('أوقات المعاينة'));
+    expect(router.push).toHaveBeenCalledWith('/viewing-hours');
+    mockBusinessStories = false;
+  });
+
   it('has no «الأسئلة» while Business Stories is off (C3)', async () => {
     const { queryByText } = await render(<CompanyMoreScreen />);
     expect(queryByText('الأسئلة')).toBeNull();

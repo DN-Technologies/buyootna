@@ -3,6 +3,7 @@ import DetailsRequestSheet from '@/features/business-stories/details/DetailsRequ
 import PollVotersSheet from '@/features/business-stories/polls/PollVotersSheet';
 import AskSheet from '@/features/business-stories/questions/AskSheet';
 import PublicAnswersSheet from '@/features/business-stories/questions/PublicAnswersSheet';
+import ViewingSheet from '@/features/business-stories/viewings/ViewingSheet';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { BLOCK_CONSEQUENCES } from '@/shared/hooks/blocks/useBlocks';
 
@@ -95,6 +96,19 @@ export default function StoryViewerOverlays({
           }}
           onDismiss={() => {
             business.setAskFor(null);
+            setSheetOpen(false);
+          }}
+        />
+      )}
+      {business.on && (
+        <ViewingSheet
+          ref={sheets.viewing}
+          storyId={business.viewingFor}
+          businessIdentityId={author.author.identityId}
+          propertyId={story.property?.id}
+          notify={chrome.setToast}
+          onDismiss={() => {
+            business.setViewingFor(null);
             setSheetOpen(false);
           }}
         />

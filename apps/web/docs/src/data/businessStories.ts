@@ -566,5 +566,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-c3-questions",
     },
+    {
+      id: "business-stories-viewings",
+      title: {
+        en: "«حجز معاينة»: customers book a free viewing slot from a story; the business accepts it in the chat (flag on)",
+        ar: "«حجز معاينة»: العملاء يحجزون موعد معاينة متاحاً من القصة، والنشاط يقبله في المحادثة (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories B3. A company or office sets its weekly viewing hours in «المزيد» → «أوقات المعاينة»: each weekday on or off with its from/to time (Kuwait time) and how long a viewing takes (owner decision 2026-12-08: weekly hours). On its story with a listing card, a customer taps «حجز معاينة»: the next two weeks' free slots by day; picking one and «طلب معاينة …» sends the existing chat appointment («موعد معاينة», «بانتظار الرد») with the story and listing, and the chat opens. The business accepts, declines or offers another time there (owner decision 2026-12-08: the business accepts); the 1-hour reminder works as before. The lead moves to «معاينة». A business with no hours set: «تواصل لتحديد موعد» opens the chat instead.",
+        ar: "قصص الأعمال B3. تحدد الشركة أو المكتب أوقات المعاينة الأسبوعية في «المزيد» ← «أوقات المعاينة»: كل يوم مفعّل أو مغلق مع وقت البداية والنهاية (بتوقيت الكويت) ومدة المعاينة (قرار المالك 2026-12-08: أوقات أسبوعية). على قصتها التي فيها بطاقة إعلان يضغط العميل «حجز معاينة»: المواعيد المتاحة للأسبوعين القادمين حسب اليوم؛ يختار موعداً و«طلب معاينة …» فيُرسَل موعد المعاينة المعتاد في المحادثة («موعد معاينة»، «بانتظار الرد») مع القصة والإعلان وتُفتح المحادثة. يقبل النشاط أو يرفض أو يقترح وقتاً آخر هناك (قرار المالك 2026-12-08: النشاط يقبل)؛ والتذكير قبل ساعة يعمل كما هو. ينتقل العميل المحتمل إلى «معاينة». نشاط لم يحدد أوقاتاً: «تواصل لتحديد موعد» يفتح المحادثة بدلاً من ذلك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no «حجز معاينة», no «أوقات المعاينة»; every viewing endpoint answers 404.",
+          "Only on a live story the customer may see whose listing is the author's and active; never on the own account's stories.",
+          "Slots: inside the weekly hours, at least an hour ahead, up to 14 days, Kuwait time; waiting or accepted bookings of the business are not offered.",
+          "Two customers on the same slot: one gets it, the other «هذا الموعد لم يعد متاحاً» (a database rule, also when both tap at the same moment).",
+          "One waiting request per customer and business («لديك طلب معاينة بانتظار الرد»); a declined or cancelled booking frees its slot.",
+          "Weekly hours: end after start, a known viewing length; only companies and offices.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا «حجز معاينة» ولا «أوقات المعاينة»؛ وكل مسارات المعاينة تجيب 404.",
+          "فقط على قصة حالية يراها العميل وإعلانها لصاحبها ونشط؛ ولا على قصص حسابه.",
+          "المواعيد: ضمن الأوقات الأسبوعية، بعد ساعة على الأقل، حتى 14 يوماً، بتوقيت الكويت؛ والمواعيد المحجوزة (بانتظار الرد أو مقبولة) لا تُعرض.",
+          "عميلان على الموعد نفسه: يحصل عليه أحدهما والآخر «هذا الموعد لم يعد متاحاً» (قاعدة في قاعدة البيانات، حتى لو ضغطا في اللحظة نفسها).",
+          "طلب واحد بانتظار الرد لكل عميل ونشاط («لديك طلب معاينة بانتظار الرد»)؛ والموعد المرفوض أو الملغى يعود متاحاً.",
+          "الأوقات الأسبوعية: النهاية بعد البداية، ومدة معاينة معروفة؛ للشركات والمكاتب فقط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: viewing-slots.spec.ts, viewings.service.spec.ts, viewings.dto.spec.ts, chat-proposals.service.spec.ts (API); business-stories/__tests__/viewings.spec.tsx, company-more and office-more specs (app).",
+          "Beta, flag on: as a tester office open «أوقات المعاينة», turn on some days, save; post a story with one of its listings.",
+          "From a customer account open the story, «حجز معاينة», pick a day and a time, «طلب معاينة …»: the chat opens with «موعد معاينة بانتظار الرد»; the office's lead shows «معاينة».",
+          "From a second customer try the same time: it isn't offered (or «هذا الموعد لم يعد متاحاً»).",
+          "As the office decline it in the chat: the time is offered again.",
+          "An office with no hours: «حجز معاينة» says so and «تواصل لتحديد موعد» opens the chat.",
+        ],
+        ar: [
+          "آلياً: viewing-slots.spec.ts و viewings.service.spec.ts و viewings.dto.spec.ts و chat-proposals.service.spec.ts في الخادم؛ و viewings.spec.tsx واختبارات company-more و office-more في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب مختبر افتح «أوقات المعاينة»، فعّل بعض الأيام واحفظ؛ وانشر قصة مع أحد إعلاناته.",
+          "من حساب عميل افتح القصة، «حجز معاينة»، اختر يوماً ووقتاً، «طلب معاينة …»: تُفتح المحادثة مع «موعد معاينة بانتظار الرد»؛ ويظهر العميل المحتمل عند المكتب في «معاينة».",
+          "من عميل ثانٍ جرّب الوقت نفسه: لا يُعرض (أو «هذا الموعد لم يعد متاحاً»).",
+          "كالمكتب ارفضه في المحادثة: يعود الوقت متاحاً.",
+          "مكتب بلا أوقات: «حجز معاينة» يوضح ذلك و«تواصل لتحديد موعد» يفتح المحادثة.",
+        ],
+      },
+      updatedIn: "feat/bstories-b3-viewings",
+    },
   ],
 };

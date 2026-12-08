@@ -213,6 +213,14 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     mockBusinessStories = false;
   });
 
+  it('opens «أوقات المعاينة» with Business Stories on (B3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('أوقات المعاينة'));
+    expect(router.push).toHaveBeenCalledWith('/viewing-hours');
+    mockBusinessStories = false;
+  });
+
   it('has no «الأسئلة» while Business Stories is off (C3)', async () => {
     mockBusinessStories = false;
     const { queryByText } = await render(<OfficeMoreScreen />);

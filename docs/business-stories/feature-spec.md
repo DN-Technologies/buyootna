@@ -131,7 +131,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Votes persist; counts match; one vote per persona.
 16. M · 17. Low.
 
-### B3 · Book a viewing
+### B3 · Book a viewing · ✅ Done
 1. B3 · 2. Viewing request (حجز معاينة)
 3. Turn interest into a booked visit.
 4. As a customer I pick an available time from a story's property; as a biz I accept, decline or suggest another time; both get reminders.
@@ -146,7 +146,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 13. C4 (lead stage), B1.
 14. Concurrency test on the unique slot; timezone tests (Kuwait, no DST).
 15. A request appears in chat and leads; accepting blocks the slot for others.
-16. L · 17. Availability model (fixed weekly windows) — **confirm with owner**.
+16. L · 17. Availability model: weekly hours per business, the business accepts each booking (owner, decisions 30–31).
 
 ### B4 · Property video tours
 1. B4 · 2. Video tour (جولة فيديو)

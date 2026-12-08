@@ -258,6 +258,14 @@ export default function StoryViewer({
                   : undefined
               }
               questions={footerQuestions}
+              onBookViewing={
+                business.on
+                  ? () => {
+                      business.setViewingFor(current.id);
+                      openSheet(sheets.viewing);
+                    }
+                  : undefined
+              }
               onOpenProperty={(id) => router.push(`/property/${id}` as never)}
               own={
                 showsViews
