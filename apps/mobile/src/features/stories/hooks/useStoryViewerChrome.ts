@@ -10,15 +10,17 @@ export type SheetRef = React.RefObject<BottomSheetModal | null>;
  * story (a held finger, an open sheet).
  */
 export function useStoryViewerChrome() {
-  const sheets = {
-    report: useRef<BottomSheetModal>(null),
-    viewers: useRef<BottomSheetModal>(null),
-    delete: useRef<BottomSheetModal>(null),
-    own: useRef<BottomSheetModal>(null),
-    block: useRef<BottomSheetModal>(null),
-    // Business Stories C2 «اطلب تفاصيل»
-    details: useRef<BottomSheetModal>(null),
-  };
+  // Each ref is its own top-level hook call: the React Compiler memoizes
+  // object literals, and a hook inside one is skipped on later renders
+  // («change in the order of Hooks»: the viewer crashed on opening)
+  const report = useRef<BottomSheetModal>(null);
+  const viewers = useRef<BottomSheetModal>(null);
+  const deleteSheet = useRef<BottomSheetModal>(null);
+  const own = useRef<BottomSheetModal>(null);
+  const block = useRef<BottomSheetModal>(null);
+  // Business Stories C2 «اطلب تفاصيل»
+  const details = useRef<BottomSheetModal>(null);
+  const sheets = { report, viewers, delete: deleteSheet, own, block, details };
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuTop, setMenuTop] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
