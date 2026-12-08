@@ -36,7 +36,9 @@ export class ClientEntries {
       const dealt = await this.book.dealtWith(identityId);
       if (
         !dealt.withRequest.has(dto.identityId) &&
-        !dealt.lastInvoice.has(dto.identityId)
+        !dealt.lastInvoice.has(dto.identityId) &&
+        // A lead of its own (Business Stories C4) counts too
+        !(await this.book.hasLead(identityId, dto.identityId))
       ) {
         throw new BadRequestException(
           'يمكن إضافة العملاء الذين تعاملت معهم فقط',

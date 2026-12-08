@@ -13,6 +13,12 @@ import CompanyMoreScreen from '../company-more';
 
 jest.mock('@gorhom/bottom-sheet');
 
+// Business Stories (C4 «العملاء المحتملون»), off unless a test says
+let mockBusinessStories = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockBusinessStories,
+}));
+
 // «طلب التوثيق» has its own specs (features/company/verification)
 jest.mock('@/features/company/verification/CompanyVerificationAction', () => {
   const { Text } = jest.requireActual('react-native');
@@ -134,6 +140,20 @@ describe('CompanyMoreScreen (Figma Design Implementation)', () => {
     // Logout & Footer
     expect(getAllByText('تسجيل الخروج')[0]).toBeTruthy();
     expect(getByText('تم انشاء وتطوير التطبيق بواسطة دار النخبة')).toBeTruthy();
+  });
+
+  it('has no «العملاء المحتملون» while Business Stories is off', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<CompanyMoreScreen />);
+    expect(queryByText('العملاء المحتملون')).toBeNull();
+  });
+
+  it('opens the leads from «العملاء المحتملون» with Business Stories on', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<CompanyMoreScreen />);
+    await fireEvent.press(getByText('العملاء المحتملون'));
+    expect(router.push).toHaveBeenCalledWith('/leads');
+    mockBusinessStories = false;
   });
 
   it('navigates when pressing menu items', async () => {

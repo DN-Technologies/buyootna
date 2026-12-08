@@ -43,6 +43,29 @@ describe('CompanyClientsService: adding a client and the row menu', () => {
       ).rejects.toThrow('يمكن إضافة العملاء الذين تعاملت معهم فقط');
     });
 
+    it('adds a persona that is one of its leads (Business Stories C4)', async () => {
+      prisma.lead.count.mockResolvedValue(1);
+      prisma.identity.findFirst.mockResolvedValue(persona('p-l', 'ليلى'));
+      prisma.companyClient.findMany.mockResolvedValue([
+        entry({
+          id: 'new',
+          clientIdentityId: 'p-l',
+          clientIdentity: persona('p-l', 'ليلى'),
+        }),
+      ]);
+      await service.add('co-1', { identityId: 'p-l' });
+      expect(prisma.lead.count).toHaveBeenCalledWith({
+        where: { businessIdentityId: 'co-1', customerIdentityId: 'p-l' },
+      });
+      expect(prisma.companyClient.create).toHaveBeenCalledWith({
+        data: {
+          companyIdentityId: 'co-1',
+          clientIdentityId: 'p-l',
+          name: 'ليلى',
+        },
+      });
+    });
+
     it('refuses a persona already in the list', async () => {
       prisma.companyRequest.findMany.mockResolvedValueOnce([
         { clientIdentityId: 'p-a' },
