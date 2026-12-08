@@ -7,8 +7,8 @@ import {
   MAX_ATTACHMENTS,
   messageTypeFor,
   readableFileName,
-} from './chat-attachments.service';
-import { chatPushBody } from './chat-push.service';
+} from '../chat-attachments.service';
+import { chatPushBody } from '../chat-push.service';
 
 const file = (over: Partial<Express.Multer.File> = {}) =>
   ({
@@ -70,7 +70,7 @@ describe('ChatAttachmentsService', () => {
       deleteKey: jest.fn(),
     };
     service = new ChatAttachmentsService(
-      prisma as unknown as PrismaService,
+      prisma,
       storage as unknown as StorageService,
     );
   });

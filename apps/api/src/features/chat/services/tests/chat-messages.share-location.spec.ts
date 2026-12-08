@@ -1,11 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { ChatMessagesService, propertyCard } from './chat-messages.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import type { StoriesMediaService } from '../../stories/stories-media.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { ChatMessagesService, propertyCard } from '../chat-messages.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
 
 const sender = { userId: 'u-me', identityId: 'me' };
 

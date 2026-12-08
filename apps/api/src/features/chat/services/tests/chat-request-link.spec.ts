@@ -1,7 +1,7 @@
-import { PrismaService } from '../../../core/prisma/prisma.service';
-import { ChatConversationsService } from './chat-conversations.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { presentRequestContext } from './chat-request-context';
+import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { ChatConversationsService } from '../chat-conversations.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { presentRequestContext } from '../chat-request-context';
 
 describe('a chat about a quote request', () => {
   const display = {} as ChatParticipantDisplayService;

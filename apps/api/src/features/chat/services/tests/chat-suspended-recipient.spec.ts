@@ -1,14 +1,14 @@
 import { ForbiddenException } from '@nestjs/common';
-import { PrismaService } from '../../../core/prisma/prisma.service';
-import { ChatConversationsService } from './chat-conversations.service';
-import { ChatMessagesService } from './chat-messages.service';
+import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { ChatConversationsService } from '../chat-conversations.service';
+import { ChatMessagesService } from '../chat-messages.service';
 import {
   ChatParticipantDisplayService,
   isOtherAvailable,
-} from './chat-participant-display.service';
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import type { StoriesMediaService } from '../../stories/stories-media.service';
+} from '../chat-participant-display.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
 
 describe('chat with a suspended or blocked account', () => {
   const display = {} as ChatParticipantDisplayService;

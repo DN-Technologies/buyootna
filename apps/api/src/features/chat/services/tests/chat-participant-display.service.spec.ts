@@ -1,6 +1,6 @@
 import { PrismaService } from 'src/core/prisma/prisma.service';
 
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
 
 // QA: Chats showed a grey circle for users without a photo, where the
 // profile shows their initial; older accounts still have the app's old
