@@ -23,6 +23,8 @@ import {
 } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -40,10 +42,12 @@ import { SheetButton } from './components/ClientSheet';
 import ClientStatusBadge from './components/ClientStatusBadge';
 import Pills from './components/Pills';
 import StatCard from './components/StatCard';
-import { activityLine } from './constants';
+import { activityLine, requestsLine } from './constants';
 import { useClientMutations } from './hooks/useClientMutations';
 import { useCompanyClient } from './hooks/useCompanyClients';
 import { useInvoiceActions } from './hooks/useInvoiceActions';
+import { ClientInListsSheet } from './lists';
+import { LISTS_TEXT } from './lists/strings';
 
 type Tab = 'overview' | 'requests' | 'invoices' | 'notes';
 const TABS: { key: Tab; label: string }[] = [
@@ -97,6 +101,11 @@ export default function ClientProfileScreen() {
   const { client, isLoading, isRefetching, refetch } = useCompanyClient(id);
   const m = useClientMutations();
   const inv = useInvoiceActions();
+  // Business Stories A3: «القوائم»; an office's book has no invoices
+  const listsOn = useFeatureFlag('business-stories');
+  const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
+  const [listsOpen, setListsOpen] = useState(false);
+  const listsRef = useRef<BottomSheetModal>(null);
 
   const [tab, setTab] = useState<Tab>('overview');
   const [requestPill, setRequestPill] = useState<RequestPill>('PENDING');
@@ -266,7 +275,7 @@ export default function ClientProfileScreen() {
         onMore={() => menuRef.current?.open(client)}
       />
       <View className="flex-row border-b border-[#EBECEE] px-4">
-        {TABS.map((t) => {
+        {TABS.filter((t) => !isOffice || t.key !== 'invoices').map((t) => {
           const on = t.key === tab;
           return (
             <TouchableOpacity
@@ -321,13 +330,15 @@ export default function ClientProfileScreen() {
                   iconSize={12.8}
                   tint="#CFE9D9"
                 />
-                <StatCard
-                  label="إجمالي الفواتير"
-                  value={String(client.invoicesCount)}
-                  icon={require('@/assets/icons/clients/stat-receipt.svg')}
-                  iconSize={16}
-                  tint="#E9CFDF"
-                />
+                {!isOffice && (
+                  <StatCard
+                    label="إجمالي الفواتير"
+                    value={String(client.invoicesCount)}
+                    icon={require('@/assets/icons/clients/stat-receipt.svg')}
+                    iconSize={16}
+                    tint="#E9CFDF"
+                  />
+                )}
               </View>
 
               <View
@@ -345,7 +356,9 @@ export default function ClientProfileScreen() {
                     </Text>
                     <Text
                 style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#6B6A6A]">
-                      {activityLine(client.requestsCount, client.invoicesCount)}
+                      {isOffice
+                        ? requestsLine(client.requestsCount)
+                        : activityLine(client.requestsCount, client.invoicesCount)}
                     </Text>
                   </View>
                   <View className="flex-row gap-1.5">
@@ -392,6 +405,28 @@ export default function ClientProfileScreen() {
                   <InfoRow label="تاريخ الإضافة">{formatDay(client.createdAt)}</InfoRow>
                   <InfoRow label="آخر تعامل">{formatDay(client.lastDealtAt)}</InfoRow>
                 </InfoBox>
+                {listsOn && (
+                  <TouchableOpacity
+                    testID="client-lists-open"
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      setListsOpen(true);
+                      listsRef.current?.present();
+                    }}
+                  >
+                    <InfoBox>
+                      <InfoRow label={LISTS_TEXT.clientLists}>
+                        <Text
+                          style={{ writingDirection: 'rtl' }}
+                          className="font-cairo-semibold text-[14px] text-[#15304D]"
+                        >
+                          {`${LISTS_TEXT.manageLists} ‹`}
+                        </Text>
+                      </InfoRow>
+                    </InfoBox>
+                  </TouchableOpacity>
+                )}
+                {!isOffice && (
                 <InfoBox>
                   <InfoRow label="إجمالي قيمة الفواتير">
                     <Text
@@ -400,39 +435,56 @@ export default function ClientProfileScreen() {
                     </Text>
                   </InfoRow>
                 </InfoBox>
+                )}
               </View>
             </View>
             {!client.isExternal && requestsSection(true)}
-            {invoicesSection(true)}
+            {!isOffice && invoicesSection(true)}
             {notesSection(true)}
           </>
         )}
         {tab === 'requests' && requestsSection(false)}
-        {tab === 'invoices' && invoicesSection(false)}
+        {tab === 'invoices' && !isOffice && invoicesSection(false)}
         {tab === 'notes' && notesSection(false)}
       </ScrollView>
 
-      {/* Under RTL the first sits on the right: «اصدار فاتورة» */}
-      <BottomBar>
-        <SheetButton testID="client-issue-invoice" label="اصدار فاتورة" onPress={issueInvoice} />
-        {client.clientIdentityId && (
-          <TouchableOpacity
-            testID="client-start-chat"
-            activeOpacity={0.85}
-            onPress={startChat}
-            disabled={opening}
-            className="h-11 flex-1 flex-row items-center justify-center gap-2 rounded-3xl bg-[#D9E2EE]"
-          >
-            <Image
-              source={require('@/assets/icons/clients/chat.svg')}
-              style={{ width: 20, height: 20 }}
-            />
-            <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#15304D]">ابدأ المحادثة</Text>
-          </TouchableOpacity>
-        )}
-      </BottomBar>
+      {/* Under RTL the first sits on the right: «اصدار فاتورة». An office
+          has no invoices, so with an outside client the bar has nothing */}
+      {(!isOffice || !!client.clientIdentityId) && (
+        <BottomBar>
+          {!isOffice && (
+            <SheetButton testID="client-issue-invoice" label="اصدار فاتورة" onPress={issueInvoice} />
+          )}
+          {client.clientIdentityId && (
+            <TouchableOpacity
+              testID="client-start-chat"
+              activeOpacity={0.85}
+              onPress={startChat}
+              disabled={opening}
+              className="h-11 flex-1 flex-row items-center justify-center gap-2 rounded-3xl bg-[#D9E2EE]"
+            >
+              <Image
+                source={require('@/assets/icons/clients/chat.svg')}
+                style={{ width: 20, height: 20 }}
+              />
+              <Text
+                  style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#15304D]">ابدأ المحادثة</Text>
+            </TouchableOpacity>
+          )}
+        </BottomBar>
+      )}
 
+      {listsOn && (
+        <ClientInListsSheet
+          ref={listsRef}
+          clientId={client.id}
+          open={listsOpen}
+          onManage={() => {
+            listsRef.current?.dismiss();
+            router.push('/client-lists' as never);
+          }}
+        />
+      )}
       <InvoiceDetailsSheet
         ref={invoiceRef}
         invoice={invoice}

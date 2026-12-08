@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 import AddClientSheet from './components/AddClientSheet';
@@ -37,6 +38,8 @@ import { useCompanyClients } from './hooks/useCompanyClients';
  */
 export default function ClientsScreen() {
   const router = useRouter();
+  // Business Stories A3: «القوائم»
+  const listsOn = useFeatureFlag('business-stories');
   const list = useCompanyClients();
   const m = useClientMutations();
 
@@ -89,6 +92,17 @@ export default function ClientsScreen() {
             style={{ textAlign: 'right', writingDirection: 'rtl' }}
           />
         </View>
+        {listsOn && (
+          <TouchableOpacity
+            testID="clients-lists"
+            activeOpacity={0.7}
+            onPress={() => router.push('/client-lists' as never)}
+            accessibilityLabel="القوائم"
+            className="h-9 flex-row items-center justify-center rounded-full border-[0.5px] border-[#C5A36D] px-3"
+          >
+            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">القوائم</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           testID="clients-sort"
           activeOpacity={0.7}

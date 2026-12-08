@@ -28,7 +28,7 @@ FeatureFlag (key, state OFF/TESTERS/PERCENT/ON, testerUserIds)
 ### F-1 Office client book (with A3)
 - No schema change: `CompanyClient.companyIdentityId` already points at any `Identity`; the COMPANY-only check moves to COMPANY|OFFICE in the service.
 
-### A3 Customer lists
+### A3 Customer lists (built: `prisma/business-stories.prisma`, migration `20261208130000_client_lists`; relations `Identity.clientLists`, `CompanyClient.listMemberships`, cascade on both)
 ```prisma
 model ClientList {
   id String @id @default(uuid())

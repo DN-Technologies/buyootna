@@ -43,20 +43,20 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 16. L · 17. Query cost on large books (indexes, count cached 5 min).
 
 ### A3 · Customer lists
-1. A3 · 2. Customer lists (قوائم العملاء)
+1. A3 · 2. Customer lists (القوائم)
 3. Named groups of clients for targeting and follow-up.
-4. As a biz I keep VIP, مستثمرون, جاهز للشراء, إيجار, عملاء جدد and my own lists; add/remove clients one by one or in bulk.
-5. Client book → tab «القوائم» → list → members → «إضافة» (multi-select from book) / long-press client → «إضافة إلى قائمة». First open creates the five default lists (empty).
-6. List cards with count and colour; bulk select bar; empty state «لا يوجد عملاء في هذه القائمة بعد».
-7. `ClientListsTab`, `ClientListScreen`, `AddToListSheet`, bulk-select mode in `ClientsScreen`.
-8. `ClientListsService`: CRUD, add/remove (bulk ≤ 200 per call), list of lists with counts; client book opened to OFFICE (F-1).
-9. `ClientList`, `ClientListMember`.
-10. Only own lists and own clients; a client in another biz's book can't be added.
+4. As a company or office I keep VIP, مستثمرون, جاهز للشراء, عملاء الإيجار, عملاء جدد and my own lists, and add or remove clients one by one or in bulk.
+5. «قائمة العملاء» → «القوائم» → tap a suggested chip or «قائمة جديدة» → open a list → «إضافة عملاء» (multi-select from the book) / long press a member → «إزالة من القائمة» / ⋮ rename or delete. On a client's page: «القوائم» → «إدارة القوائم» → tick or untick lists.
+6. List rows with colour dot and size («عميل واحد», «2 عملاء», «لا يوجد عملاء»); suggestions as gold-outlined chips with a plus icon; empty and error states; sheets in the client book's style (`ClientSheet`).
+7. `ClientListsScreen`, `ClientListScreen`, `ListNameSheet`, `ListActionsSheet`, `PickClientsSheet`, `ClientInListsSheet`, `CheckRow`, `useClientLists`/`useClientListMutations`, `lists/strings.ts`. Routes `/client-lists`, `/client-list/[id]` (in the company group, also used by offices).
+8. `ClientListsService` + `ClientListsController` at `/business-stories/client-lists` (lists + suggestions + `?clientId` membership, create, rename, delete, `POST :id/members`, `POST :id/members/remove`), `BusinessStoriesGuard` (404 when the flag is off). Members via `GET /users/profile/clients?listId=`. Offices: `ClientBookGuard` on the book's controller; `companyOf` accepts OFFICE.
+9. `ClientList`, `ClientListMember`, enum `ClientListKind` (`prisma/business-stories.prisma`, migration `20261208130000_client_lists`).
+10. Every query scoped to the business; another business's list or client → 404; bulk add refused entirely if one client isn't the business's.
 11. None.
-12. Duplicate names → «يوجد قائمة بهذا الاسم»; deleting a list keeps clients; deleting a client removes memberships (cascade); default lists can be renamed but not deleted? → can be deleted (simpler), recreated only on first open.
-13. F-1.
-14. Service specs incl. bulk, office persona, cross-biz attempts.
-15. Office and company can create lists, add 50 clients at once, and pick a list in the composer (after A1).
+12. Duplicate names → 409 «يوجد قائمة بهذا الاسم»; >50 lists → 400; deleting a list keeps its clients; deleting a client removes its memberships (cascade); suggestions are chips (not auto-created), hidden once a list of that kind or name exists.
+13. F-1 (office client book, built here).
+14. API: `client-lists.service.spec.ts`, `business-stories.guard.spec.ts`, office + `listId` cases in `company-clients.service.spec.ts`. App: `clientLists.spec.tsx`, office menu entry in `office-more.spec.tsx`.
+15. An office and a company can make lists, add several clients at once, see who is in which list, and nobody else can see or change them.
 16. M · 17. Low.
 
 ### A4 · Audience exclusions

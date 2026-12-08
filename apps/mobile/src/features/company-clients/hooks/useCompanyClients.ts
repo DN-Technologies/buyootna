@@ -10,8 +10,11 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 
 const SEARCH_DEBOUNCE_MS = 350;
 
-/** «قائمة العملاء»: search (debounced), the pills and the sort go to the API. */
-export function useCompanyClients() {
+/**
+ * «قائمة العملاء»: search (debounced), the pills and the sort go to the API.
+ * With a listId (Business Stories A3), only that list's members.
+ */
+export function useCompanyClients(listId?: string) {
   const identityId = useAuthStore((s) => s.activeIdentity?.id);
   const [search, setSearch] = useState('');
   const [debounced, setDebounced] = useState('');
@@ -24,9 +27,9 @@ export function useCompanyClients() {
   }, [search]);
 
   const query = useQuery({
-    queryKey: ['company-clients', 'list', identityId, debounced.trim(), filter, sort],
+    queryKey: ['company-clients', 'list', identityId, debounced.trim(), filter, sort, listId ?? null],
     queryFn: () =>
-      companyClientsService.list({ search: debounced, filter, sort }),
+      companyClientsService.list({ search: debounced, filter, sort, listId }),
     enabled: !!identityId,
     placeholderData: (previous) => previous,
   });

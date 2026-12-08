@@ -32,11 +32,12 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ QA section `businessStories` in docs portal — #910
 
 ### 1 · B1 Interactive property cards
-- ◐ Story payload card fields (flag-gated, per caller) · ☑ attach picker in composer (existed) · ◐ card in viewer · ◐ tap opens listing · ◐ tests · ◐ QA story
+- ☑ Story payload card fields (flag-gated, per caller) · ☑ attach picker in composer (existed) · ☑ card in viewer · ☑ tap opens listing · ☑ tests · ☑ QA story — #911, Beta OTA b0a4c417
 - Moved: closed listing «غير متاح» → B6; `StoryEvent` table → C1
 
 ### 2 · A3 Customer lists (+ F-1 office client book)
-- ☐ Client book open to offices (API + navigation) · ☐ lists CRUD · ☐ default lists · ☐ add/remove, bulk · ☐ lists tab and list screen · ☐ tests · ☐ QA
+- ◐ Client book open to offices (API `ClientBookGuard` + office menu, invoices hidden) · ◐ lists CRUD · ◐ suggested lists (one tap, not auto-created) · ◐ add/remove, bulk (≤200) · ◐ lists screen, list screen, client's lists sheet · ◐ tests · ◐ QA
+- Groundwork: `company-clients.service.ts` split into parts (#912, pure refactor, owner request)
 
 ### 3 · A1 Private stories (+ F-2 predicate)
 - ☐ Predicate (SQL + Prisma) · ☐ feed · ☐ rings · ☐ by author · ☐ views · ☐ reports · ☐ chat reply · ☐ pulse · ☐ highlights refusal · ☐ audience on publish + members · ☐ audience sheet (everyone/all clients/selected clients/lists) · ☐ lock badges · ☐ per-path specs · ☐ EXPLAIN check · ☐ QA
