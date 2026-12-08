@@ -271,7 +271,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. The biz receives one chat message per request with the property attached; lead updated.
 16. M · 17. Low.
 
-### C3 · Story Q&A
+### C3 · Story Q&A · ✅ Done
 1. C3 · 2. Questions (أسئلة)
 3. Public-friendly questions with moderated answers.
 4. As a customer I ask a question; as a biz I answer privately (chat) or publicly (shown on the story, anonymous).

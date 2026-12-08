@@ -150,6 +150,34 @@ export default function StoryViewer({
     .onEnd((e) => playback.onSwipe(e.translationX, e.translationY));
 
   const poll = business.pollsOn && current ? business.polls.pollOf(current.id) : null;
+  // Business Stories C3 «الأسئلة»: «اسأل», public answers, the inbox
+  const questionsState =
+    business.pollsOn && current ? business.questions.stateOf(current.id) : null;
+  const footerQuestions =
+    questionsState && current
+      ? {
+          onAsk:
+            business.on && questionsState.enabled
+              ? () => {
+                  business.setAskFor(current.id);
+                  openSheet(sheets.ask);
+                }
+              : undefined,
+          publicCount: questionsState.publicCount,
+          onPublic: () => {
+            business.setAnswersFor(current.id);
+            openSheet(sheets.publicAnswers);
+          },
+          inbox:
+            questionsState.mine &&
+            (questionsState.enabled || (questionsState.pendingCount ?? 0) > 0)
+              ? {
+                  pending: questionsState.pendingCount ?? 0,
+                  onPress: () => router.push('/questions' as never),
+                }
+              : undefined,
+        }
+      : undefined;
 
   if (!current || !author || !position) {
     return (
@@ -229,6 +257,7 @@ export default function StoryViewer({
                     }
                   : undefined
               }
+              questions={footerQuestions}
               onOpenProperty={(id) => router.push(`/property/${id}` as never)}
               own={
                 showsViews

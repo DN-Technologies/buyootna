@@ -5,6 +5,7 @@ import { SvgXml } from 'react-native-svg';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import { DETAILS_TEXT } from '@/features/business-stories/details/strings';
 import InterestButton from '@/features/business-stories/interest/InterestButton';
+import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
 import type { ViewerStory } from '../types';
@@ -35,6 +36,41 @@ interface StoryFooterProps {
   interest?: { on: boolean; onToggle: () => void };
   // Business Stories C2 «اطلب تفاصيل» under the card (someone else's)
   onRequestDetails?: () => void;
+  // Business Stories C3 «الأسئلة»: «اسأل» (questions open, someone else's
+  // story), «أسئلة وأجوبة · n» (public answers), and on its own story the
+  // waiting ones, opening the inbox
+  questions?: {
+    onAsk?: () => void;
+    publicCount: number;
+    onPublic: () => void;
+    inbox?: { pending: number; onPress: () => void };
+  };
+}
+
+/** A white pill under the card: «اطلب تفاصيل», «اسأل», «أسئلة وأجوبة»… */
+function Pill({
+  testID,
+  icon,
+  label,
+  onPress,
+}: {
+  testID: string;
+  icon: React.ComponentProps<typeof Feather>['name'];
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <TouchableOpacity
+      testID={testID}
+      onPress={onPress}
+      activeOpacity={0.8}
+      accessibilityRole="button"
+      className="h-10 flex-row items-center justify-center gap-2 rounded-full bg-white px-4"
+    >
+      <Feather name={icon} size={16} color="#15304D" />
+      <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{label}</Text>
+    </TouchableOpacity>
+  );
 }
 
 /** The caption, the linked listing, and a reply that opens the chat. */
@@ -46,6 +82,7 @@ export default function StoryFooter({
   own,
   interest,
   onRequestDetails,
+  questions,
 }: StoryFooterProps) {
   // Business Stories B1: the listing as a card instead of the pill
   const cardsOn = useFeatureFlag('business-stories');
@@ -65,20 +102,37 @@ export default function StoryFooter({
         </Text>
       )}
       {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
-      {card && onRequestDetails && (
-        <TouchableOpacity
-          testID="story-request-details"
-          onPress={onRequestDetails}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          className="h-10 flex-row items-center justify-center gap-2 self-start rounded-full bg-white px-4"
-        >
-          <Feather name="help-circle" size={16} color="#15304D" />
-          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
-            {DETAILS_TEXT.button}
-          </Text>
-        </TouchableOpacity>
-      )}
+      {(card && onRequestDetails) || questions ? (
+        <View className="flex-row flex-wrap gap-2">
+          {card && onRequestDetails && (
+            <Pill
+              testID="story-request-details"
+              icon="help-circle"
+              label={DETAILS_TEXT.button}
+              onPress={onRequestDetails}
+            />
+          )}
+          {questions?.onAsk && (
+            <Pill testID="story-ask" icon="message-square" label={QUESTIONS_TEXT.ask} onPress={questions.onAsk} />
+          )}
+          {questions && questions.publicCount > 0 && (
+            <Pill
+              testID="story-public-answers"
+              icon="list"
+              label={QUESTIONS_TEXT.publicAnswers(questions.publicCount)}
+              onPress={questions.onPublic}
+            />
+          )}
+          {questions?.inbox && (
+            <Pill
+              testID="story-questions-inbox"
+              icon="inbox"
+              label={QUESTIONS_TEXT.inboxPill(questions.inbox.pending)}
+              onPress={questions.inbox.onPress}
+            />
+          )}
+        </View>
+      ) : null}
       <View className="flex-row items-center gap-2">
         {story.property && !card && (
           <TouchableOpacity

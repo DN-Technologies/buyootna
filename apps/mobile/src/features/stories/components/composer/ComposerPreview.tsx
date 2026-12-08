@@ -15,6 +15,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 
+import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
+
 import type { StoryMedia } from '../../publishStory';
 import { STORY_CAPTION_MAX } from '../../storyPhoto';
 import {
@@ -57,6 +59,9 @@ interface ComposerPreviewProps {
   // naming the poll added (null = none)
   onPoll?: () => void;
   pollLabel?: string | null;
+  // Business Stories C3 «الأسئلة» (flag on only): the switch and its chip
+  onToggleQuestions?: () => void;
+  questionsOn?: boolean;
 }
 
 /** The chosen video, playing only its kept part, looped. */
@@ -179,6 +184,8 @@ export default function ComposerPreview({
   audienceLabel = null,
   onPoll,
   pollLabel = null,
+  onToggleQuestions,
+  questionsOn = false,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -294,6 +301,24 @@ export default function ComposerPreview({
             </TouchableOpacity>
           </View>
         )}
+        {questionsOn && onToggleQuestions && (
+          <View className="flex-row">
+            <TouchableOpacity
+              testID="composer-questions-chip"
+              onPress={onToggleQuestions}
+              disabled={busy}
+              accessibilityRole="button"
+              className="h-[32px] max-w-full flex-row items-center rounded-full bg-white px-[12px]"
+              style={{ gap: 6 }}
+            >
+              <Feather name="message-square" size={14} color="#15304D" />
+              <Text className="shrink font-cairo-semibold text-[13px] text-[#15304D]">
+                {QUESTIONS_TEXT.composerOn}
+              </Text>
+              <Feather name="x" size={14} color="#15304D" />
+            </TouchableOpacity>
+          </View>
+        )}
         {pollLabel && onPoll && (
           <View className="flex-row">
             <TouchableOpacity
@@ -353,6 +378,26 @@ export default function ComposerPreview({
             >
               <Feather name={audienceLabel ? 'lock' : 'users'} size={19} color="#FFFFFF" />
               {audienceLabel && (
+                <View
+                  className="absolute size-[8px] rounded-full bg-[#C5A36D]"
+                  style={{ top: 4, right: 4 }}
+                />
+              )}
+            </TouchableOpacity>
+          )}
+          {onToggleQuestions && (
+            <TouchableOpacity
+              testID="composer-questions"
+              onPress={onToggleQuestions}
+              disabled={busy}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: questionsOn }}
+              accessibilityLabel={QUESTIONS_TEXT.composerToggle}
+              className="size-[42px] items-center justify-center rounded-[24px]"
+              style={STORY_GLASS}
+            >
+              <Feather name="message-square" size={19} color="#FFFFFF" />
+              {questionsOn && (
                 <View
                   className="absolute size-[8px] rounded-full bg-[#C5A36D]"
                   style={{ top: 4, right: 4 }}

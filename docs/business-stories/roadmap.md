@@ -64,7 +64,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Poll + votes · ☑ editor sticker · ☑ viewer voting + results · ☑ voters list · ☑ tests · ☑ QA · ☑ owner: results visible to voters? (decisions 24, 25)
 
 ### 10 · C3 Q&A
-- ☐ Questions API + moderation + rate limit · ☐ ask sheet · ☐ inbox · ☐ private (chat) / public answers · ☐ anonymity serializer test · ☐ notifications · ☐ QA
+- ☑ Questions API + moderation + rate limit · ☑ ask sheet · ☑ inbox · ☑ private (chat) / public answers · ☑ anonymity serializer test · ☑ notifications · ☑ QA (decisions 26–29)
 
 ### 11 · B3 Book a viewing
 - ☐ Availability settings · ☐ free slots · ☐ request → chat appointment · ☐ double-booking index · ☐ lead stage · ☐ closed-listing auto-decline · ☐ tests · ☐ QA · ☐ owner: availability model

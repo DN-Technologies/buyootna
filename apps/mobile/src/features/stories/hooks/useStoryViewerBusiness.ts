@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useStoryDetails } from '@/features/business-stories/details/useStoryDetails';
 import { useStoryInterest } from '@/features/business-stories/interest/useStoryInterest';
 import { useStoryPolls } from '@/features/business-stories/polls/useStoryPolls';
+import { useStoryQuestions } from '@/features/business-stories/questions/useStoryQuestions';
 import type { StoryPoll } from '@/shared/api/storyPolls.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -12,9 +13,9 @@ import type { StoryAuthorStories } from '../types';
 /**
  * Business Stories in the viewer, on someone else's stories and with the
  * `business-stories` flag on: «مهتم» (C1) and «اطلب تفاصيل» (C2). `on` is
- * false otherwise, and nothing is asked for. Polls (B2) show on the
- * author's own stories too (results and voters), so `pollsOn` is the flag
- * alone.
+ * false otherwise, and nothing is asked for. Polls (B2) and questions (C3)
+ * show on the author's own stories too (results, voters, public answers,
+ * waiting questions), so `pollsOn` is the flag alone.
  */
 export function useStoryViewerBusiness(params: {
   author: StoryAuthorStories | null | undefined;
@@ -40,6 +41,15 @@ export function useStoryViewerBusiness(params: {
   );
   // The author's poll whose «المصوّتون» sheet is open
   const [votersOf, setVotersOf] = useState<StoryPoll | null>(null);
+  // C3 «الأسئلة» (own stories too: public answers, waiting ones)
+  const questions = useStoryQuestions(
+    (params.author?.stories ?? []).map((s) => s.id),
+    flagOn,
+    params.notify,
+  );
+  // The story whose «اسأل» / «أسئلة وأجوبة» sheet is open
+  const [askFor, setAskFor] = useState<string | null>(null);
+  const [answersFor, setAnswersFor] = useState<string | null>(null);
   return {
     on,
     interest,
@@ -51,6 +61,11 @@ export function useStoryViewerBusiness(params: {
     polls,
     votersOf,
     setVotersOf,
+    questions,
+    askFor,
+    setAskFor,
+    answersFor,
+    setAnswersFor,
   };
 }
 

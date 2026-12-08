@@ -228,6 +228,7 @@ export class StoriesPublishing {
           durationMs: check.durationMs ?? null,
           caption,
           propertyId: dto.propertyId ?? null,
+          ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
           ...(audience
             ? { audience: audience.audience, audienceSpec: audience.spec }
             : {}),
