@@ -1,13 +1,13 @@
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import { PushService } from 'src/core/push/push.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
 import {
   CHAT_PUSH_CHANNEL,
   CHAT_PUSH_SOUND,
   ChatPushService,
   chatPushBody,
   propertyTitle,
-} from './chat-push.service';
+} from '../chat-push.service';
 
 describe('ChatPushService', () => {
   let prisma: {

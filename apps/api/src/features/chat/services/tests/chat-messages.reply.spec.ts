@@ -1,10 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
-import { ChatMessagesService, replyPreview } from './chat-messages.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import type { StoriesMediaService } from '../../stories/stories-media.service';
+import { ChatMessagesService, replyPreview } from '../chat-messages.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
 
 describe('replyPreview', () => {
   const source = {

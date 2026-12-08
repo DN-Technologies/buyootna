@@ -1,12 +1,12 @@
 import { ForbiddenException } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { conversationSearchWhere } from './chat-conversations.service';
-import { ChatMessagesService } from './chat-messages.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { chatPushBody } from './chat-push.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import type { StoriesMediaService } from '../../stories/stories-media.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { conversationSearchWhere } from '../chat-conversations.service';
+import { ChatMessagesService } from '../chat-messages.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { chatPushBody } from '../chat-push.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
 
 describe('conversationSearchWhere (chats list search)', () => {
   it('matches the ad title in Arabic: category and listing type', () => {

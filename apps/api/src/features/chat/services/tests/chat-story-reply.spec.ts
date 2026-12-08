@@ -4,14 +4,14 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 
-import { SendMessageDto } from '../dto/send-message.dto';
+import { SendMessageDto } from '../../dto/send-message.dto';
 
-import type { StoriesMediaService } from '../../stories/stories-media.service';
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { ChatMessagesService } from './chat-messages.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import { presentStoryReply } from './chat-story-reply';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { ChatMessagesService } from '../chat-messages.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import { presentStoryReply } from '../chat-story-reply';
 
 const NOW = new Date('2026-11-02T12:00:00.000Z');
 const STORY_ID = '22222222-2222-4222-8222-222222222222';

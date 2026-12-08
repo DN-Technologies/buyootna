@@ -1,6 +1,6 @@
 import { PrismaService } from 'src/core/prisma/prisma.service';
 
-import { ChatReceiptsService, receiptOf } from './chat-receipts.service';
+import { ChatReceiptsService, receiptOf } from '../chat-receipts.service';
 
 const NOW = new Date('2026-10-09T10:00:00Z');
 const EARLIER = new Date('2026-10-09T09:00:00Z');

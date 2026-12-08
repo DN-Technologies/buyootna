@@ -9,9 +9,9 @@ import {
   formatKuwaitDateTime,
   formatOfferAmount,
   proposalSummary,
-} from './chat-proposal-format';
-import { ChatProposalsService } from './chat-proposals.service';
-import { ChatPushService, chatPushBody } from './chat-push.service';
+} from '../chat-proposal-format';
+import { ChatProposalsService } from '../chat-proposals.service';
+import { ChatPushService, chatPushBody } from '../chat-push.service';
 
 const NOW = new Date('2026-10-09T09:00:00Z'); // 12:00 Kuwait
 const inMinutes = (m: number) => new Date(NOW.getTime() + m * 60 * 1000);

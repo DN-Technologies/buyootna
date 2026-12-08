@@ -1,9 +1,9 @@
 import { PrismaService } from 'src/core/prisma/prisma.service';
-import { ChatMessagesService } from './chat-messages.service';
-import { ChatParticipantDisplayService } from './chat-participant-display.service';
-import { ChatAttachmentsService } from './chat-attachments.service';
-import { ChatProposalsService } from './chat-proposals.service';
-import type { StoriesMediaService } from '../../stories/stories-media.service';
+import { ChatMessagesService } from '../chat-messages.service';
+import { ChatParticipantDisplayService } from '../chat-participant-display.service';
+import { ChatAttachmentsService } from '../chat-attachments.service';
+import { ChatProposalsService } from '../chat-proposals.service';
+import type { StoriesMediaService } from '../../../stories/stories-media.service';
 
 // The preformatted `timestamp` older app builds show as-is
 describe('ChatMessagesService.formatTime', () => {
