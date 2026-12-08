@@ -32,6 +32,7 @@ export const storyRow = (over: Record<string, unknown> = {}) => ({
   height: 1920,
   durationMs: null,
   caption: 'عرض جديد',
+  audience: 'EVERYONE',
   publishedAt: NOW,
   expiresAt: new Date(NOW.getTime() + 24 * 3600 * 1000),
   property: null,
@@ -78,6 +79,8 @@ export function setupStoriesService() {
       findMany: jest.fn(),
       createMany: jest.fn(),
     },
+    // Business Stories A1: a private story's people
+    storyAudienceMember: { groupBy: jest.fn(), createMany: jest.fn() },
     providerFavorite: { findUnique: jest.fn() },
     property: { findFirst: jest.fn() },
     storyHighlight: {

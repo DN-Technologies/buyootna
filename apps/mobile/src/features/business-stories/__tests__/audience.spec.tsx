@@ -1,0 +1,151 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { createRef } from 'react';
+
+import type { ClientList } from '@/shared/api/clientLists.service';
+import type { CompanyClient } from '@/shared/api/companyClients.service';
+
+import { audienceBody, audienceLabel, isPrivateChoice } from '../audience/audience';
+import AudienceSheet from '../audience/AudienceSheet';
+
+// Business Stories A1 «الجمهور»
+
+jest.mock('@gorhom/bottom-sheet', () => {
+  const { ScrollView, View } = require('react-native');
+  const React = require('react');
+  const BottomSheetModal = React.forwardRef((props: any, ref: any) => {
+    React.useImperativeHandle(ref, () => ({ present: jest.fn(), dismiss: jest.fn() }));
+    return <View>{props.children}</View>;
+  });
+  BottomSheetModal.displayName = 'BottomSheetModal';
+  return {
+    __esModule: true,
+    BottomSheetModal,
+    BottomSheetBackdrop: () => null,
+    BottomSheetView: ({ children }: { children: React.ReactNode }) => <View>{children}</View>,
+    BottomSheetScrollView: ScrollView,
+  };
+});
+jest.mock('react-native-safe-area-context', () => {
+  const { View } = require('react-native');
+  return {
+    SafeAreaView: View,
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
+});
+
+const list = (id: string, name: string): ClientList => ({
+  id,
+  name,
+  kind: 'CUSTOM',
+  color: null,
+  memberCount: 3,
+  createdAt: '2026-12-08T10:00:00Z',
+});
+const client = (id: string, name: string, external = false) =>
+  ({
+    id,
+    clientIdentityId: external ? null : `p-${id}`,
+    isExternal: external,
+    name,
+    internalName: null,
+    avatarUrl: null,
+    phone: null,
+    email: null,
+  }) as unknown as CompanyClient;
+
+let mockLists: ClientList[] = [];
+let mockClients: CompanyClient[] = [];
+jest.mock('@/features/company-clients/lists/useClientLists', () => ({
+  useClientLists: () => ({ lists: mockLists, suggestions: [], isLoading: false }),
+}));
+jest.mock('@/features/company-clients/hooks/useCompanyClients', () => ({
+  useCompanyClients: () => ({ clients: mockClients, isLoading: false }),
+}));
+
+describe('audience helpers', () => {
+  it('labels the choice for the composer chip', () => {
+    expect(audienceLabel({ mode: 'EVERYONE' })).toBe('الجميع');
+    expect(audienceLabel({ mode: 'ALL_CLIENTS' })).toBe('كل العملاء');
+    expect(audienceLabel({ mode: 'SELECTED', listIds: ['a'], clientIds: ['b', 'c', 'd'] })).toBe(
+      'قائمة واحدة و3 عملاء',
+    );
+    expect(audienceLabel({ mode: 'SELECTED', clientIds: ['b'] })).toBe('عميل واحد');
+  });
+
+  it('only a private choice goes to the server', () => {
+    expect(isPrivateChoice(undefined)).toBe(false);
+    expect(isPrivateChoice({ mode: 'EVERYONE' })).toBe(false);
+    expect(audienceBody({ mode: 'EVERYONE' })).toEqual({});
+    expect(audienceBody({ mode: 'ALL_CLIENTS', listIds: ['x'] })).toEqual({
+      audience: { mode: 'ALL_CLIENTS' },
+    });
+    expect(audienceBody({ mode: 'SELECTED', clientIds: ['c'] })).toEqual({
+      audience: { mode: 'SELECTED', clientIds: ['c'], listIds: [] },
+    });
+  });
+});
+
+describe('AudienceSheet', () => {
+  beforeEach(() => {
+    mockLists = [list('l-1', 'VIP')];
+    mockClients = [client('c-1', 'سارة'), client('c-2', 'خارجي', true)];
+  });
+
+  it('everyone → all clients, then «تم»', async () => {
+    const onChange = jest.fn();
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'EVERYONE' }} onChange={onChange} />);
+    expect(screen.queryByTestId('audience-help')).toBeNull();
+    await fireEvent.press(screen.getByTestId('audience-mode-ALL_CLIENTS'));
+    expect(screen.getByTestId('audience-help')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenCalledWith({ mode: 'ALL_CLIENTS' });
+  });
+
+  it('chosen: lists and app clients only, «تم» needs at least one', async () => {
+    const onChange = jest.fn();
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'EVERYONE' }} onChange={onChange} />);
+    await fireEvent.press(screen.getByTestId('audience-mode-SELECTED'));
+    // Clients outside the app can't see stories: not offered
+    expect(screen.getByTestId('audience-client-c-1')).toBeTruthy();
+    expect(screen.queryByTestId('audience-client-c-2')).toBeNull();
+    expect(screen.getByTestId('audience-done').props.accessibilityState).toMatchObject({
+      disabled: true,
+    });
+
+    await fireEvent.press(screen.getByTestId('audience-list-l-1'));
+    await fireEvent.press(screen.getByTestId('audience-client-c-1'));
+    expect(screen.getByText('تم (2)')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenCalledWith({
+      mode: 'SELECTED',
+      listIds: ['l-1'],
+      clientIds: ['c-1'],
+    });
+  });
+
+  it('starts from the current choice', async () => {
+    await render(
+      <AudienceSheet
+        ref={createRef()}
+        value={{ mode: 'SELECTED', listIds: ['l-1'], clientIds: [] }}
+        onChange={jest.fn()}
+      />,
+    );
+    expect(screen.getByTestId('audience-mode-SELECTED').props.accessibilityState).toMatchObject({
+      checked: true,
+    });
+    expect(screen.getByTestId('audience-list-l-1').props.accessibilityState).toMatchObject({
+      checked: true,
+    });
+  });
+
+  it('empty book: says so', async () => {
+    mockLists = [];
+    mockClients = [client('c-2', 'خارجي', true)];
+    await render(
+      <AudienceSheet ref={createRef()} value={{ mode: 'SELECTED' }} onChange={jest.fn()} />,
+    );
+    expect(screen.getByText('لا توجد قوائم بعد')).toBeTruthy();
+    expect(screen.getByText('لا يوجد عملاء لديهم التطبيق في قائمتك')).toBeTruthy();
+  });
+});

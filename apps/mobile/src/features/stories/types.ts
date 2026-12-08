@@ -71,6 +71,10 @@ export interface StoryFeedPage {
 /** The author's own story, with how many profiles viewed it. */
 export interface AuthorStory extends ViewerStory {
   viewCount: number;
+  // Business Stories A1: only on a private story (absent = everyone)
+  audience?: 'ALL_CLIENTS' | 'SELECTED';
+  // How many people it was published for
+  audienceCount?: number;
 }
 
 export interface MyStories {

@@ -9,6 +9,7 @@ import {
   isBlockedEitherWay,
 } from '../../blocks/block.rules';
 import type { StoriesMediaService } from '../../stories/stories-media.service';
+import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { SendMessageDto } from '../dto/send-message.dto';
 import {
   type ChatAttachmentsService,
@@ -150,6 +151,8 @@ export class MessageSender {
               identityId: { in: others.map((o) => o.identityId) },
               status: 'ACTIVE',
               mediaDeletedAt: null,
+              // A private story only by one of its people
+              ...storyVisibleWhere(sender.identityId),
             },
             select: STORY_REPLY_SELECT,
           })

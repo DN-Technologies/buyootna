@@ -194,5 +194,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-a3-client-lists",
     },
+    {
+      id: "business-stories-private-stories",
+      title: {
+        en: "A company or office posts a story to its clients only («الجمهور») (flag on)",
+        ar: "تنشر الشركة أو المكتب قصة لعملائها فقط («الجمهور») (عند تفعيل المفتاح)",
+      },
+      priority: "P0",
+      story: {
+        en: "Business Stories A1. In the composer, a «الجمهور» button (people icon) opens: «الجميع» (today's story), «كل العملاء» (every client in «قائمة العملاء» who has the app) or «عملاء محددون» (tick lists and clients). A private choice shows as a chip «الجمهور: …» with a lock. On publish the server turns the choice into the people who will see it (a snapshot: clients added later don't get it); clients outside the app can't see stories and are left out; an empty audience is refused «لا يوجد عملاء في هذا الجمهور». Everyone else never sees the story anywhere: not in the feed, rings, the author's page, Pulse, nor can they record a view, report it or reply to it in chat (404). The author sees «خاصة · n» on its own story; private stories can't be added to highlights (lock in the archive). One visibility rule on the server applies to every path, flag or not.",
+        ar: "قصص الأعمال A1. في شاشة النشر يفتح زر «الجمهور» (أيقونة أشخاص): «الجميع» (القصة كما هي اليوم)، أو «كل العملاء» (كل من في «قائمة العملاء» ولديه التطبيق)، أو «عملاء محددون» (اختيار قوائم وعملاء). يظهر الاختيار الخاص كشارة «الجمهور: …» بقفل. عند النشر يحوّل الخادم الاختيار إلى الأشخاص الذين سيرون القصة (لقطة: من يُضاف لاحقاً لا يراها)؛ والعملاء خارج التطبيق لا يرون القصص فيُستبعدون؛ والجمهور الفارغ يُرفض «لا يوجد عملاء في هذا الجمهور». لا يرى غيرهم القصة في أي مكان: لا في القصص ولا الحلقات ولا صفحة الحساب ولا «النبض»، ولا يمكنهم تسجيل مشاهدة أو الإبلاغ عنها أو الرد عليها في المحادثة (404). يرى الناشر «خاصة · n» على قصته؛ ولا تضاف القصص الخاصة إلى المميزة (قفل في الأرشيف). قاعدة ظهور واحدة في الخادم لكل المسارات، سواء كان المفتاح مفعّلاً أم لا.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no «الجمهور» button; POST /stories/:id/publish with a private audience answers 400 «هذه الميزة غير متاحة»; publishing without one is unchanged.",
+          "A private story appears for its people in GET /stories/feed, /stories/rings, /stories/authors/:id and Pulse «providerStory», and for nobody else.",
+          "Someone outside the audience: POST /stories/:id/reports answers 404; POST /stories/views skips it; a chat reply to it is sent as a plain message.",
+          "A list or client of another business answers 400 («قائمة غير موجودة» / «عميل غير موجود»); «عملاء محددون» with nothing chosen answers 400 «اختر عملاء أو قوائم».",
+          "Only app clients whose account is active and not blocked either way become members; the author's own account never does.",
+          "The author's own stories (me, archive, publish) carry audience + audienceCount only when private; public answers are unchanged.",
+          "A private story can't be added to a highlight (server 400; menu item hidden; archive tile locked).",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا زر «الجمهور»؛ و POST /stories/:id/publish بجمهور خاص يجيب 400 «هذه الميزة غير متاحة»؛ والنشر بدونه كما هو.",
+          "تظهر القصة الخاصة لجمهورها في GET /stories/feed و /stories/rings و /stories/authors/:id و«النبض» (providerStory)، ولا تظهر لغيرهم.",
+          "لمن هو خارج الجمهور: POST /stories/:id/reports يجيب 404؛ و POST /stories/views يتجاهلها؛ والرد عليها في المحادثة يُرسل رسالة عادية.",
+          "قائمة أو عميل لنشاط آخر يجيب 400 («قائمة غير موجودة» / «عميل غير موجود»)؛ و«عملاء محددون» دون اختيار يجيب 400 «اختر عملاء أو قوائم».",
+          "لا يدخل الجمهور إلا عملاء التطبيق بحساب نشط وبلا حظر بين الطرفين؛ ولا يدخله حساب الناشر نفسه.",
+          "قصص الناشر (me والأرشيف والنشر) تحمل audience و audienceCount للقصة الخاصة فقط؛ والقصص العامة كما هي.",
+          "لا تضاف القصة الخاصة إلى المميزة (الخادم 400؛ والخيار مخفي في القائمة؛ والقصة مقفلة في الأرشيف).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: stories.visibility.spec.ts, story-audience.resolver.spec.ts, and the feed / reads / views / reports / chat / publishing specs (API); business-stories/__tests__/audience.spec.tsx and stories/__tests__/privateStories.spec.tsx (app).",
+          "Set the flag to TESTERS with the business's user id. In Beta as that business: «القوائم» → add a client who has the app to VIP. Compose a story → «الجمهور» → «عملاء محددون» → tick VIP → «تم (1)»: the chip «الجمهور: قائمة واحدة» shows → publish. Your own story shows «خاصة · 1».",
+          "Sign in as that client: the story is in «القصص» and the ring. Sign in as another user who isn't in the list: the business shows only its public stories, or no ring at all.",
+          "In the Studio archive tap «تحديد»: the private story has a lock and can't be picked.",
+          "With the flag OFF on the business: no «الجمهور» button; publishing works as before.",
+        ],
+        ar: [
+          "آلياً: stories.visibility.spec.ts و story-audience.resolver.spec.ts واختبارات القصص والقراءة والمشاهدات والبلاغات والمحادثة والنشر في الخادم؛ و audience.spec.tsx و privateStories.spec.tsx في التطبيق.",
+          "اجعل المفتاح «المختبرون فقط» بمعرف مستخدم النشاط. في Beta كهذا النشاط: «القوائم» ← أضف عميلاً لديه التطبيق إلى VIP. أنشئ قصة ← «الجمهور» ← «عملاء محددون» ← اختر VIP ← «تم (1)»: تظهر الشارة «الجمهور: قائمة واحدة» ← انشر. تظهر على قصتك «خاصة · 1».",
+          "ادخل بحساب ذلك العميل: القصة في «القصص» والحلقة. ادخل بحساب آخر ليس في القائمة: يظهر النشاط بقصصه العامة فقط أو بلا حلقة.",
+          "في أرشيف الاستوديو اضغط «تحديد»: القصة الخاصة عليها قفل ولا يمكن اختيارها.",
+          "والمفتاح مُطفأ للنشاط: لا زر «الجمهور» والنشر كما كان.",
+        ],
+      },
+      updatedIn: "feat/bstories-a1-private-stories",
+    },
   ],
 };

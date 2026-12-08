@@ -34,6 +34,9 @@ export interface StoryViewerSource {
   refetch: () => void;
   // The author's own stories: how many saw each one
   viewCountOf: (storyId: string) => number;
+  // Business Stories A1: how many a private one of them was published for
+  // (undefined: for everyone, or not the author's own)
+  privateCountOf: (storyId: string) => number | undefined;
   refetchMine: () => Promise<unknown>;
   // A highlight being played, and whether it is the viewer's own
   highlightId?: string;
@@ -172,6 +175,12 @@ export function useStoryViewerSource(
       (isArchive ? archive.stories : (mine.data?.stories ?? [])).find(
         (s) => s.id === id,
       )?.viewCount ?? 0,
+    privateCountOf: (id) => {
+      const own = (isArchive ? archive.stories : (mine.data?.stories ?? [])).find(
+        (s) => s.id === id,
+      );
+      return own?.audience ? (own.audienceCount ?? 0) : undefined;
+    },
     // After deleting a story: the list it came from
     refetchMine: isArchive
       ? () => refetchArchive()

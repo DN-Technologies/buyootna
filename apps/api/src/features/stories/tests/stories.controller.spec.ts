@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import type { RequestUser } from '../../auth/strategies/jwt.strategy';
@@ -6,6 +7,7 @@ import { StoriesFeedService } from '../stories-feed.service';
 import { StoriesController } from '../stories.controller';
 import { StoriesService } from '../stories.service';
 import { StoryListingCardsService } from '../story-listing-cards.service';
+import { FeatureFlagsService } from '../../feature-flags/feature-flags.service';
 
 describe('StoriesController', () => {
   let controller: StoriesController;
@@ -20,6 +22,7 @@ describe('StoriesController', () => {
   };
   const reports = { createForStory: jest.fn() };
   const feedService = { feed: jest.fn() };
+  const flags = { isEnabled: jest.fn() };
   // The posting / viewing profile always comes from the token, never the body
   const reqUser = { userId: 'user-1', identityId: 'ident-1' } as RequestUser;
 
@@ -36,6 +39,7 @@ describe('StoriesController', () => {
           provide: StoryListingCardsService,
           useValue: { fill: (_userId: string, answer: unknown) => answer },
         },
+        { provide: FeatureFlagsService, useValue: flags },
       ],
     }).compile();
     controller = module.get(StoriesController);
@@ -58,6 +62,28 @@ describe('StoriesController', () => {
     });
     await controller.remove(reqUser, 'story-1');
     expect(stories.remove).toHaveBeenCalledWith('story-1', 'ident-1');
+  });
+
+  it('a private audience needs the business-stories flag for the account', async () => {
+    const dto = { audience: { mode: 'ALL_CLIENTS' as const } };
+    flags.isEnabled.mockResolvedValue(false);
+    await expect(controller.publish(reqUser, 'story-1', dto)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(flags.isEnabled).toHaveBeenCalledWith('business-stories', 'user-1');
+    expect(stories.publish).not.toHaveBeenCalled();
+
+    flags.isEnabled.mockResolvedValue(true);
+    await controller.publish(reqUser, 'story-1', dto);
+    expect(stories.publish).toHaveBeenCalledWith('story-1', 'ident-1', dto);
+  });
+
+  it('a story for everyone never asks for the flag', async () => {
+    await controller.publish(reqUser, 'story-1', {
+      audience: { mode: 'EVERYONE' },
+    });
+    expect(flags.isEnabled).not.toHaveBeenCalled();
+    expect(stories.publish).toHaveBeenCalled();
   });
 
   it('the feed gets the profile and its account (to leave out own profiles)', async () => {

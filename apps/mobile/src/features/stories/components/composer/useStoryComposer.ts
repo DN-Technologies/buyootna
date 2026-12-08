@@ -5,8 +5,14 @@ import { useRouter } from 'expo-router';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import { useState } from 'react';
 
+import {
+  EVERYONE,
+  isPrivateChoice,
+  type StoryAudienceChoice,
+} from '@/features/business-stories/audience/audience';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -134,6 +140,9 @@ export function useStoryComposer() {
   const queryClient = useQueryClient();
   const [caption, setCaption] = useState('');
   const [propertyId, setPropertyId] = useState<string>(NO_LISTING);
+  // Business Stories A1: who sees it (only offered with the flag on)
+  const audienceOn = useFeatureFlag('business-stories');
+  const [audience, setAudience] = useState<StoryAudienceChoice>(EVERYONE);
   // The upload runs in the background now (storyUploadStore): the composer
   // never shows a progress of its own
   const progress: number | null = null;
@@ -301,7 +310,11 @@ export function useStoryComposer() {
       showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
       return;
     }
-    const details = { caption, propertyId: propertyId === NO_LISTING ? undefined : propertyId };
+    const details = {
+      caption,
+      propertyId: propertyId === NO_LISTING ? undefined : propertyId,
+      ...(audienceOn && isPrivateChoice(audience) ? { audience } : {}),
+    };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
     // «قصتك» shows «جاري التجهيز…» meanwhile, no waiting here
@@ -346,6 +359,9 @@ export function useStoryComposer() {
     listingOptions,
     linkedLabel,
     unlink: () => setPropertyId(NO_LISTING),
+    audienceOn,
+    audience,
+    setAudience,
     trim,
     setTrim,
     muted,

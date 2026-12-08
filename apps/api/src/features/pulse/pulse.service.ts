@@ -5,6 +5,7 @@ import { AlertsService } from '../alerts/alerts.service';
 import { CompanyRequestsService } from '../company/company-requests/company-requests.service';
 import { getCompanySubscriptionState } from '../company-subscriptions/company-subscription.rules';
 import { VISIBLE_AUTHOR_WHERE } from '../stories/stories.mapper';
+import { storyVisibleWhere } from '../stories/stories.visibility';
 import { PulseItemDto } from './dto/pulse-response.dto';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -150,6 +151,7 @@ export class PulseService {
             status: 'ACTIVE',
             expiresAt: { gt: now },
             views: { none: { viewerIdentityId: identityId } },
+            ...storyVisibleWhere(identityId),
           },
         },
       },

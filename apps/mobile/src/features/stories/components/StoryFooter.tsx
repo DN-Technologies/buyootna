@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
 import type { ViewerStory } from '../types';
@@ -21,7 +22,13 @@ interface StoryFooterProps {
   onReply: () => void;
   replying: boolean;
   // The author looking at its own story: views and share, no reply
-  own?: { viewCount: number; onViewers: () => void; onShare: () => void };
+  own?: {
+    viewCount: number;
+    onViewers: () => void;
+    onShare: () => void;
+    // Business Stories A1: a private story, and how many it is for
+    privateCount?: number;
+  };
 }
 
 /** The caption, the linked listing, and a reply that opens the chat. */
@@ -67,6 +74,18 @@ export default function StoryFooter({
         {own ? (
           // Figma 9519:30105: the views on one side, share on the other
           <View className="flex-1 flex-row items-center justify-between">
+            {own.privateCount !== undefined && (
+              <View
+                testID="story-private"
+                className="h-[32px] flex-row items-center rounded-full px-[12px]"
+                style={[GLASS, { gap: 6 }]}
+              >
+                <Feather name="lock" size={13} color="#FFFFFF" />
+                <Text className="font-cairo-semibold text-[13px] text-white">
+                  {AUDIENCE_TEXT.privateBadge(own.privateCount)}
+                </Text>
+              </View>
+            )}
             <TouchableOpacity
               testID="story-viewers"
               onPress={own.onViewers}

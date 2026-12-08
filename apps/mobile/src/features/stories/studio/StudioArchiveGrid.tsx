@@ -3,7 +3,9 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
-import type { ViewerStory } from '../types';
+import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+
+import type { AuthorStory, ViewerStory } from '../types';
 import { GOLD, isLive, NAVY, postedDay, stillOf } from './studioMedia';
 
 const COLUMNS = 3;
@@ -11,7 +13,8 @@ const GAP = 4;
 const SIDE = 16;
 
 interface StudioArchiveGridProps {
-  stories: ViewerStory[];
+  // The archive's: a private one carries its audience (A1)
+  stories: (ViewerStory & Pick<Partial<AuthorStory>, 'audience'>)[];
   identityId: string;
   // «تحديد»: taps pick stories instead of playing them
   selecting: boolean;
@@ -47,12 +50,16 @@ export default function StudioArchiveGrid({
       {stories.map((story) => {
         const still = stillOf(story);
         const order = selected.indexOf(story.id);
+        // Business Stories A1: private stories can't go on the public profile
+        const locked = !!story.audience;
+        const disabled = selecting && locked;
         return (
           <TouchableOpacity
             key={story.id}
             testID={`studio-archive-${story.id}`}
             accessibilityRole={selecting ? 'checkbox' : 'button'}
-            accessibilityState={selecting ? { checked: order > -1 } : undefined}
+            accessibilityState={selecting ? { checked: order > -1, disabled } : undefined}
+            disabled={disabled}
             accessibilityLabel={`قصة ${postedDay(story)}`}
             activeOpacity={0.85}
             onPress={() =>
@@ -64,7 +71,7 @@ export default function StudioArchiveGrid({
                   } as never)
             }
             className="overflow-hidden rounded-[10px] bg-[#F1F5F9]"
-            style={{ width: tile, height: tile * 1.6 }}
+            style={{ width: tile, height: tile * 1.6, opacity: disabled ? 0.45 : 1 }}
           >
             {still ? (
               <Image
@@ -83,7 +90,16 @@ export default function StudioArchiveGrid({
                 {isLive(story) ? 'الآن' : postedDay(story)}
               </Text>
             </View>
-            {selecting && (
+            {locked && (
+              <View
+                testID={`studio-archive-private-${story.id}`}
+                accessibilityLabel={AUDIENCE_TEXT.privateLocked}
+                className="absolute start-[6px] top-[6px] size-[22px] items-center justify-center rounded-full bg-black/45"
+              >
+                <Feather name="lock" size={12} color="#FFFFFF" />
+              </View>
+            )}
+            {selecting && !locked && (
               <View
                 className="absolute end-[6px] top-[6px] size-[22px] items-center justify-center rounded-full"
                 style={{

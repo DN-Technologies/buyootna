@@ -49,6 +49,10 @@ interface ComposerPreviewProps {
   // Stories: whether the video is compressed before upload (1.8.0 on); given,
   // the video shows about how big it uploads (WhatsApp style)
   compress?: boolean;
+  // Business Stories A1 «الجمهور» (flag on only): the button, and the chip
+  // naming a private audience (null = everyone)
+  onAudience?: () => void;
+  audienceLabel?: string | null;
 }
 
 /** The chosen video, playing only its kept part, looped. */
@@ -167,6 +171,8 @@ export default function ComposerPreview({
   maxMs,
   publishLabel = 'نشر القصة',
   compress,
+  onAudience,
+  audienceLabel = null,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -262,6 +268,26 @@ export default function ComposerPreview({
         className="px-[16px] pt-[32px]"
         style={{ paddingBottom: insets.bottom + 12, gap: 10 }}
       >
+        {audienceLabel && onAudience && (
+          <View className="flex-row">
+            <TouchableOpacity
+              testID="composer-audience-chip"
+              onPress={onAudience}
+              disabled={busy}
+              accessibilityRole="button"
+              className="h-[32px] max-w-full flex-row items-center rounded-full bg-white px-[12px]"
+              style={{ gap: 6 }}
+            >
+              <Feather name="lock" size={14} color="#15304D" />
+              <Text
+                numberOfLines={1}
+                className="shrink font-cairo-semibold text-[13px] text-[#15304D]"
+              >
+                {audienceLabel}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
         {linkedLabel && (
           <View className="flex-row">
             <View
@@ -289,6 +315,25 @@ export default function ComposerPreview({
         )}
 
         <View className="flex-row items-end" style={{ gap: 8 }}>
+          {onAudience && (
+            <TouchableOpacity
+              testID="composer-audience"
+              onPress={onAudience}
+              disabled={busy}
+              accessibilityRole="button"
+              accessibilityLabel="الجمهور"
+              className="size-[42px] items-center justify-center rounded-[24px]"
+              style={STORY_GLASS}
+            >
+              <Feather name={audienceLabel ? 'lock' : 'users'} size={19} color="#FFFFFF" />
+              {audienceLabel && (
+                <View
+                  className="absolute size-[8px] rounded-full bg-[#C5A36D]"
+                  style={{ top: 4, right: 4 }}
+                />
+              )}
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
             testID="composer-listing"
             onPress={onLink}

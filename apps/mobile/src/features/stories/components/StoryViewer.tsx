@@ -151,8 +151,11 @@ export default function StoryViewer({
     if (rest.length === 0) close();
   };
 
-  const menuItems: StoryMenuItem[] = isMine
-    ? [
+  // Business Stories A1: a private story of the author's own
+  const privateCount = isMine && current ? data.privateCountOf(current.id) : undefined;
+  const menuItems: StoryMenuItem[] = (
+    isMine
+    ? ([
         data.ownHighlight && data.highlightId
           ? {
               key: 'remove-highlight',
@@ -160,12 +163,15 @@ export default function StoryViewer({
               icon: <Feather name="minus-circle" size={20} color="#FFFFFF" />,
               onPress: removeFromHighlight,
             }
-          : {
-              key: 'add-highlight',
-              label: 'إضافة إلى المميزة',
-              icon: <StarIcon color="#FFFFFF" size={20} />,
-              onPress: () => openSheet(ownSheet),
-            },
+          : // A private story can't go on the public profile
+            privateCount === undefined
+            ? {
+                key: 'add-highlight',
+                label: 'إضافة إلى المميزة',
+                icon: <StarIcon color="#FFFFFF" size={20} />,
+                onPress: () => openSheet(ownSheet),
+              }
+            : null,
         {
           key: 'delete',
           label: 'حذف القصة',
@@ -173,8 +179,8 @@ export default function StoryViewer({
           destructive: true,
           onPress: () => openSheet(deleteSheet),
         },
-      ]
-    : [
+      ] as (StoryMenuItem | null)[])
+    : ([
         {
           key: 'block',
           label: 'حظر الحساب',
@@ -188,7 +194,8 @@ export default function StoryViewer({
           destructive: true,
           onPress: () => openSheet(reportSheet),
         },
-      ];
+      ] as StoryMenuItem[])
+  ).filter((item): item is StoryMenuItem => item !== null);
 
   const pan = Gesture.Pan()
     .runOnJS(true)
@@ -264,6 +271,7 @@ export default function StoryViewer({
                 showsViews
                   ? {
                       viewCount: data.viewCountOf(current.id),
+                      privateCount,
                       onViewers: () => {
                         setSheetOpen(true);
                         setViewersFor(current.id);

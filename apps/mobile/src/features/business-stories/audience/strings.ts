@@ -1,0 +1,30 @@
+/**
+ * Business Stories A1: who sees a story. Arabic only for now; kept here so
+ * a later app-wide translation can pick them up (docs/business-stories).
+ */
+export const AUDIENCE_TEXT = {
+  title: 'الجمهور',
+  everyone: 'الجميع',
+  everyoneHint: 'كل من يتصفح القصص',
+  allClients: 'كل العملاء',
+  allClientsHint: 'عملاؤك في «قائمة العملاء» ممن لديهم التطبيق',
+  selected: 'عملاء محددون',
+  selectedHint: 'اختر قوائم أو عملاء',
+  lists: 'القوائم',
+  clients: 'العملاء',
+  noLists: 'لا توجد قوائم بعد',
+  noClients: 'لا يوجد عملاء لديهم التطبيق في قائمتك',
+  done: (n: number) => (n > 0 ? `تم (${n})` : 'تم'),
+  // Under the choices: who can't see it, and that it's a snapshot
+  help: 'يرى القصة من في الجمهور عند النشر فقط. العملاء خارج التطبيق لا يرونها.',
+  chip: (label: string) => `الجمهور: ${label}`,
+  privateBadge: (count: number) => `خاصة · ${count}`,
+  privateLocked: 'القصص الخاصة لا تضاف إلى المميزة',
+  chosen: (lists: number, clients: number) =>
+    [
+      lists === 1 ? 'قائمة واحدة' : lists > 1 ? `${lists} قوائم` : null,
+      clients === 1 ? 'عميل واحد' : clients > 1 ? `${clients} عملاء` : null,
+    ]
+      .filter(Boolean)
+      .join(' و'),
+};
