@@ -102,6 +102,33 @@ describe('CompanyClientsService', () => {
     );
   });
 
+  // Business Stories A3: offices get the book (the controller's
+  // ClientBookGuard checks the flag before the service is reached)
+  it('an office persona has a client list too', async () => {
+    prisma.identity.findUnique.mockResolvedValue({
+      id: 'of-1',
+      type: 'OFFICE',
+      userId: 'u-of',
+    });
+    prisma.companyClient.findMany.mockResolvedValue([]);
+    await expect(service.list('of-1', {})).resolves.toMatchObject({
+      items: [],
+    });
+  });
+
+  it('lists only one list’s members when asked for a list', async () => {
+    prisma.companyClient.findMany.mockResolvedValue([]);
+    await service.list('co-1', { listId: 'l-1' });
+    expect(prisma.companyClient.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          companyIdentityId: 'co-1',
+          listMemberships: { some: { listId: 'l-1' } },
+        },
+      }),
+    );
+  });
+
   describe('list', () => {
     const now = new Date('2026-12-02T10:00:00Z');
     beforeEach(() => {
