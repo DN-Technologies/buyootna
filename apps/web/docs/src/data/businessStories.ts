@@ -98,5 +98,101 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b1-property-card",
     },
+    {
+      id: "business-stories-office-client-book",
+      title: {
+        en: "Offices get «قائمة العملاء» (flag on); companies are unchanged",
+        ar: "تحصل المكاتب على «قائمة العملاء» (عند تفعيل المفتاح)، والشركات دون تغيير",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories A3, owner decision 4. The client book was company-only. With the `business-stories` flag on for an office, its «المزيد» → «ادارة الأعمال» shows «قائمة العملاء», opening the same screens as a company's. An office has no service invoices, so its book hides them: no «الفواتير» tab, no «إجمالي الفواتير» card, no «إجمالي قيمة الفواتير», no «اصدار فاتورة», and rows read «3 طلبات» instead of «3 طلبات · 0 فواتير». With the flag off, an office gets 404 on /users/profile/clients as before and sees no menu entry. Companies get exactly what they had. Also fixed: the «قائمة العملاء» menu icon (ClientsIcon) had an invalid SVG path, which showed a red error screen in development.",
+        ar: "قصص الأعمال A3، قرار المالك رقم 4. كانت قائمة العملاء للشركات فقط. عند تفعيل مفتاح business-stories لمكتب، تظهر «قائمة العملاء» في «المزيد» ← «ادارة الأعمال» وتفتح الشاشات نفسها التي تراها الشركة. لا توجد فواتير خدمات للمكتب، فتُخفى في قائمته: لا تبويب «الفواتير»، ولا بطاقة «إجمالي الفواتير»، ولا «إجمالي قيمة الفواتير»، ولا «اصدار فاتورة»، ويظهر في الصف «3 طلبات» بدل «3 طلبات · 0 فواتير». ومع إطفاء المفتاح يحصل المكتب على 404 من /users/profile/clients كما كان ولا يظهر له الخيار. والشركات تبقى كما هي تماماً. وأُصلحت أيضاً أيقونة «قائمة العملاء» التي كان مسارها غير صالح فتُظهر شاشة خطأ حمراء في وضع التطوير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF for an office: GET /users/profile/clients answers 404 and «المزيد» has no «قائمة العملاء».",
+          "Flag ON for an office: «قائمة العملاء» appears under «ادارة الأعمال» and opens the book; adding an outside client, notes, status and pin work as for a company.",
+          "An office's client page has no invoices tab, invoice card, invoice total or «اصدار فاتورة»; with an outside client and no chat, no empty bottom bar is left.",
+          "A company's book, page and invoices are unchanged whether the flag is on or off.",
+          "The «قائمة العملاء» icon draws (a group outline) in the company and office menus, with no red error screen.",
+        ],
+        ar: [
+          "المفتاح مُطفأ لمكتب: GET /users/profile/clients يجيب 404 ولا تظهر «قائمة العملاء» في «المزيد».",
+          "المفتاح مفعّل لمكتب: تظهر «قائمة العملاء» تحت «ادارة الأعمال» وتفتح القائمة؛ وإضافة عميل خارجي والملاحظات والحالة والتثبيت تعمل كما للشركة.",
+          "صفحة عميل المكتب بلا تبويب فواتير ولا بطاقة فواتير ولا إجمالي فواتير ولا «اصدار فاتورة»؛ ومع عميل خارجي دون محادثة لا يبقى شريط سفلي فارغ.",
+          "قائمة عملاء الشركة وصفحة العميل والفواتير دون تغيير سواء كان المفتاح مفعّلاً أو مُطفأً.",
+          "تظهر أيقونة «قائمة العملاء» (أيقونة مجموعة) في قائمتي الشركة والمكتب دون شاشة خطأ.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: business-stories.guard.spec.ts (ClientBookGuard), company-clients.service.spec.ts (office), office-more.spec.tsx (entry on/off).",
+          "Dev server, flag OFF: as an office call GET /users/profile/clients: 404. As a company: 200.",
+          "Set the flag to TESTERS with the office's user ID. Beta as that office: «المزيد» → «قائمة العملاء» → add an outside client → open it: no invoice tab, card, total or button.",
+          "Beta as a company (flag on or off): the book, a client's page and «اصدار فاتورة» look and work as before.",
+        ],
+        ar: [
+          "آلياً: business-stories.guard.spec.ts و company-clients.service.spec.ts و office-more.spec.tsx.",
+          "خادم التطوير والمفتاح مُطفأ: كمكتب استدعِ GET /users/profile/clients: 404. وكشركة: 200.",
+          "اجعل المفتاح «المختبرون فقط» بمعرف مستخدم المكتب. في Beta كمكتب: «المزيد» ← «قائمة العملاء» ← أضف عميلاً خارجياً ← افتحه: لا تبويب ولا بطاقة ولا إجمالي ولا زر فواتير.",
+          "في Beta كشركة (المفتاح مفعّل أو مُطفأ): القائمة وصفحة العميل و«اصدار فاتورة» كما كانت.",
+        ],
+      },
+      updatedIn: "feat/bstories-a3-client-lists",
+    },
+    {
+      id: "business-stories-client-lists",
+      title: {
+        en: "Companies and offices group their clients into lists («القوائم») (flag on)",
+        ar: "تجمع الشركات والمكاتب عملاءها في قوائم («القوائم») (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories A3. In «قائمة العملاء», a «القوائم» button opens the business's lists: VIP, مستثمرون, جاهز للشراء, عملاء الإيجار and عملاء جدد are offered as one-tap suggestions, and «قائمة جديدة» makes its own. A list shows its members; «إضافة عملاء» picks several clients of the book at once; a long press takes one out (it stays in the book); ⋮ renames or deletes the list (its clients stay). On a client's page, «القوائم» → «إدارة القوائم» shows which lists the client is in, tick to add, untick to remove. Lists are private to the business: another business gets 404 on every route. Lists will be used to target stories (A1).",
+        ar: "قصص الأعمال A3. في «قائمة العملاء» يفتح زر «القوائم» قوائم النشاط: تُقترح VIP ومستثمرون وجاهز للشراء وعملاء الإيجار وعملاء جدد بضغطة واحدة، و«قائمة جديدة» تنشئ قائمة باسم خاص. تعرض القائمة أعضاءها؛ و«إضافة عملاء» تختار عدة عملاء من القائمة دفعة واحدة؛ والضغط المطوّل يزيل عميلاً من القائمة (ويبقى في قائمة العملاء)؛ و⋮ تعدّل اسم القائمة أو تحذفها (ويبقى عملاؤها). وفي صفحة العميل يعرض «القوائم» ← «إدارة القوائم» القوائم التي هو فيها، بعلامة للإضافة وإزالتها للحذف. القوائم خاصة بالنشاط: أي نشاط آخر يحصل على 404. وستُستخدم القوائم لاحقاً لتحديد جمهور القصص (A1).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: every /business-stories/client-lists route answers 404 (signed in) and the «القوائم» button and row are hidden.",
+          "GET /business-stories/client-lists returns the lists with memberCount and the suggested lists not made yet; with clientId it marks hasClient on each list.",
+          "A suggested chip makes that list at once and disappears from the suggestions. A duplicate name answers 409 «يوجد قائمة بهذا الاسم»; more than 50 lists answers 400.",
+          "«إضافة عملاء» offers only clients not in the list; «إضافة (n)» adds them in one call (up to 200); a client of another business answers 404 and nothing is added.",
+          "Removing a member or deleting a list never removes the client from the book.",
+          "GET /users/profile/clients?listId= lists only that list's members, with search, filters and sort as usual.",
+          "Another business renaming, deleting, adding to or reading a list it doesn't own gets 404; a foreign listId lists nobody.",
+          "Texts: «عميل واحد», «2 عملاء», «لا يوجد عملاء»; the sheets open full height.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: كل مسارات /business-stories/client-lists تجيب 404 ويختفي زر «القوائم» وصفها.",
+          "يعيد GET /business-stories/client-lists القوائم بعدد أعضائها والقوائم المقترحة غير المنشأة؛ ومع clientId يحدد hasClient لكل قائمة.",
+          "الضغط على قائمة مقترحة ينشئها فوراً وتختفي من الاقتراحات. الاسم المكرر يجيب 409 «يوجد قائمة بهذا الاسم»؛ وأكثر من 50 قائمة يجيب 400.",
+          "«إضافة عملاء» تعرض فقط العملاء غير الموجودين في القائمة؛ و«إضافة (n)» تضيفهم في طلب واحد (حتى 200)؛ وعميل نشاط آخر يجيب 404 دون إضافة أحد.",
+          "إزالة عضو أو حذف قائمة لا يحذف العميل من قائمة العملاء أبداً.",
+          "GET /users/profile/clients?listId= يعرض أعضاء تلك القائمة فقط مع البحث والتصفية والترتيب كالعادة.",
+          "أي نشاط آخر يحاول تعديل قائمة لا يملكها أو حذفها أو الإضافة إليها أو قراءتها يحصل على 404؛ ومعرف قائمة غريبة لا يعرض أحداً.",
+          "النصوص: «عميل واحد»، «2 عملاء»، «لا يوجد عملاء»؛ والنوافذ السفلية تفتح بارتفاعها الكامل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: business-stories/tests/client-lists.service.spec.ts (API), company-clients/__tests__/clientLists.spec.tsx (app).",
+          "Beta as a tester company or office: «قائمة العملاء» → «القوائم» → tap «VIP» → open it → «إضافة عملاء» → tick two → «إضافة (2)»: both appear, «2 عملاء».",
+          "Long-press one → «إزالة من القائمة»: it leaves the list and is still in «قائمة العملاء».",
+          "Open a client's page → «القوائم» → «إدارة القوائم»: VIP is ticked; untick it: VIP shows «عميل واحد».",
+          "⋮ → «حذف القائمة» → «حذف»: the list is gone, its clients are still in the book.",
+          "With a second business's token, PATCH/DELETE the first's list and POST its members: 404 each.",
+        ],
+        ar: [
+          "آلياً: client-lists.service.spec.ts في الخادم و clientLists.spec.tsx في التطبيق.",
+          "في Beta كشركة أو مكتب مختبر: «قائمة العملاء» ← «القوائم» ← اضغط «VIP» ← افتحها ← «إضافة عملاء» ← اختر اثنين ← «إضافة (2)»: يظهران و«2 عملاء».",
+          "اضغط مطولاً على أحدهما ← «إزالة من القائمة»: يخرج من القائمة ويبقى في «قائمة العملاء».",
+          "افتح صفحة عميل ← «القوائم» ← «إدارة القوائم»: VIP عليها علامة؛ أزلها: تظهر VIP «عميل واحد».",
+          "⋮ ← «حذف القائمة» ← «حذف»: تختفي القائمة ويبقى عملاؤها في قائمة العملاء.",
+          "برمز نشاط ثانٍ نفّذ PATCH و DELETE على قائمة الأول و POST لأعضائها: 404 لكل منها.",
+        ],
+      },
+      updatedIn: "feat/bstories-a3-client-lists",
+    },
   ],
 };

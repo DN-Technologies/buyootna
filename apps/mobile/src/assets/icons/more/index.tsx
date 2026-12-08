@@ -419,12 +419,17 @@ export const FileUploadDropzoneIcon = ({
 );
 
 
-// قائمة العملاء (Figma grommet-icons:group, 18x18)
+// قائمة العملاء (Figma grommet-icons:group). Its path held the icon's name
+// instead of path data, which react-native-svg can't parse (red screen in
+// development); this is Grommet's «group» outline on its 24×24 grid
 export const ClientsIcon = ({ color = '#111111', size = 18 }: IconProps) => (
-  <Svg width={size} height={size} viewBox="0 0 18 18" fill="none">
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
-      d="grommet-icons:group"
+      d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM6 22v-3a6 6 0 0 1 12 0v3M13 5a4 4 0 0 1 8 1c0 2-1.4 3.6-3 4M18 14c3.1 0 5 2.4 5 5v3M11 5a4 4 0 0 0-8 1c0 2 1.4 3.6 3 4M6 14c-3.1 0-5 2.4-5 5v3"
       stroke={color}
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </Svg>
 );

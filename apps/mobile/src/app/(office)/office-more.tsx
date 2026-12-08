@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   BillIcon,
   ChatIcon,
+  ClientsIcon,
   LogoutDoorIcon,
   MoneyIcon,
   PortfolioIcon,
@@ -25,6 +26,7 @@ import ProfileHeaderCardSkeleton from '@/shared/components/skeletons/ProfileHead
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import MenuItem from '@/shared/components/ui/MenuItem';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
@@ -32,6 +34,7 @@ import { readableLocation } from '@/shared/utils/location';
 
 export default function OfficeMoreScreen() {
   const router = useRouter();
+  const clientBookOn = useFeatureFlag('business-stories');
   const { token, logout, refreshProfile } = useAuthStore();
   const { activeIdentity, displayName, avatarUrl, getTypeLabel, isVerified } =
     useIdentity();
@@ -146,6 +149,16 @@ export default function OfficeMoreScreen() {
                   chevronColor="#6B6A6A"
                   onPress={() => router.push('/add-service')}
                 />
+                {/* Business Stories A3: offices get «قائمة العملاء» too */}
+                {clientBookOn && (
+                  <MenuItem
+                    icon={ClientsIcon}
+                    title="قائمة العملاء"
+                    compact
+                    chevronColor="#6B6A6A"
+                    onPress={() => router.push('/company-clients' as never)}
+                  />
+                )}
               </View>
             </View>
 

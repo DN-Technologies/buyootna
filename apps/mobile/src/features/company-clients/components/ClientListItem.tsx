@@ -7,8 +7,9 @@ import {
   type CompanyClient,
 } from '@/shared/api/companyClients.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
-import { activityLine } from '../constants';
+import { activityLine, requestsLine } from '../constants';
 import ClientStatusBadge from './ClientStatusBadge';
 
 interface Props {
@@ -24,6 +25,7 @@ interface Props {
  */
 export default function ClientListItem({ client, onPress, onLongPress }: Props) {
   const name = clientDisplayName(client);
+  const isOffice = useAuthStore((st) => st.activeIdentity?.type === 'OFFICE');
   return (
     <TouchableOpacity
       testID={`client-row-${client.id}`}
@@ -66,7 +68,9 @@ export default function ClientListItem({ client, onPress, onLongPress }: Props) 
           </Text>
           <Text
                 style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#6B6A6A]">
-            {activityLine(client.requestsCount, client.invoicesCount)}
+            {isOffice
+              ? requestsLine(client.requestsCount)
+              : activityLine(client.requestsCount, client.invoicesCount)}
           </Text>
         </View>
         <ClientStatusBadge status={client.status} />

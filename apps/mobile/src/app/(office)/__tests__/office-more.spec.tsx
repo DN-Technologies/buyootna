@@ -25,6 +25,12 @@ jest.mock('@/shared/components/map/MapPickerModal', () => ({
 
 jest.mock('@gorhom/bottom-sheet');
 
+// Business Stories (A3: offices get «قائمة العملاء»), off unless a test says
+let mockBusinessStories = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockBusinessStories,
+}));
+
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
   useRouter: () => jest.requireMock('expo-router').router,
@@ -169,6 +175,20 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     expect(queryByTestId('office-profile-description')).toBeNull();
     expect(queryByText(/صليبيخات/)).toBeNull();
     expect(queryByText('3')).toBeNull();
+  });
+
+  it('has no «قائمة العملاء» while Business Stories is off', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<OfficeMoreScreen />);
+    expect(queryByText('قائمة العملاء')).toBeNull();
+  });
+
+  it('opens the client book from «قائمة العملاء» with Business Stories on', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('قائمة العملاء'));
+    expect(router.push).toHaveBeenCalledWith('/company-clients');
+    mockBusinessStories = false;
   });
 
   it('navigates when pressing menu items and edit profile', async () => {

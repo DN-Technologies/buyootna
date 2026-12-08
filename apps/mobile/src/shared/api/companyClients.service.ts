@@ -120,6 +120,8 @@ export interface ListClientsQuery {
   search?: string;
   filter?: ClientFilter;
   sort?: ClientSort;
+  // Business Stories A3: one client list's members
+  listId?: string;
 }
 
 export interface UpdateClientPayload {
@@ -148,12 +150,13 @@ export const companyClientsService = {
     search,
     filter,
     sort,
+    listId,
   }: ListClientsQuery = {}): Promise<{
     stats: ClientStats;
     items: CompanyClient[];
   }> => {
     const response = await apiClient.get(BASE, {
-      params: clean({ search: search?.trim(), filter, sort }),
+      params: clean({ search: search?.trim(), filter, sort, listId }),
     });
     return response.data;
   },

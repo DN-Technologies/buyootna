@@ -67,6 +67,8 @@ model Identity {
   // «قائمة العملاء»: this company's clients, and the lists this persona is in
   companyClients       CompanyClient[]           @relation("CompanyClients")
   clientOfCompanies    CompanyClient[]           @relation("ClientOfCompanies")
+  // Business Stories A3: this company's/office's client lists
+  clientLists          ClientList[]              @relation("ClientLists")
   reportsFiled         Report[]                  @relation("ReporterIdentityReports")
   reportsAgainst       Report[]                  @relation("TargetIdentityReports")
   alerts               Alert[]

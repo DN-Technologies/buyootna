@@ -19,12 +19,19 @@ import {
 export class ClientBook {
   constructor(private readonly prisma: PrismaService) {}
 
+  /**
+   * The company (or, with Business Stories on, the office: the controller's
+   * ClientBookGuard decides) that owns the book.
+   */
   async companyOf(identityId: string) {
     const identity = await this.prisma.identity.findUnique({
       where: { id: identityId },
       select: { id: true, type: true, userId: true },
     });
-    if (!identity || identity.type !== 'COMPANY') {
+    if (
+      !identity ||
+      (identity.type !== 'COMPANY' && identity.type !== 'OFFICE')
+    ) {
       throw new NotFoundException('الملف الشخصي للشركة غير موجود');
     }
     return identity;

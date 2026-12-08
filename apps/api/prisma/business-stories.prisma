@@ -1,0 +1,44 @@
+// Business Stories (docs/business-stories/): marketing and client tools for
+// companies and offices, behind the `business-stories` feature flag. Every
+// table here belongs to one business persona and is only ever read through
+// queries scoped to it.
+
+// A3 «القوائم»: the suggested lists a business can start with, or its own
+enum ClientListKind {
+  VIP // «VIP»
+  INVESTORS // «مستثمرون»
+  READY_TO_BUY // «جاهز للشراء»
+  RENTAL // «عملاء الإيجار»
+  NEW_LEADS // «عملاء جدد»
+  CUSTOM
+}
+
+// A3: a named group of the business's clients («قائمة العملاء» entries),
+// used to target stories (A1) and to follow up
+model ClientList {
+  id                 String             @id @default(uuid())
+  businessIdentityId String
+  business           Identity           @relation("ClientLists", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String             @db.VarChar(40)
+  kind               ClientListKind     @default(CUSTOM)
+  // A #RRGGBB mark, like a client's colour
+  color              String?
+  members            ClientListMember[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([businessIdentityId, name])
+  @@index([businessIdentityId])
+}
+
+// A client in a list. Removing the client (or the list) removes this row
+model ClientListMember {
+  listId   String
+  list     ClientList    @relation(fields: [listId], references: [id], onDelete: Cascade)
+  clientId String
+  client   CompanyClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  addedAt  DateTime      @default(now())
+
+  @@id([listId, clientId])
+  @@index([clientId])
+}

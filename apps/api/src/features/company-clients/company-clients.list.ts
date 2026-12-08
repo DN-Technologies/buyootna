@@ -22,7 +22,13 @@ export class ClientsList {
   /** The list with its four cards (frames 11168-31629, 11168-31723). */
   async list(identityId: string, query: ListClientsDto, now = new Date()) {
     await this.book.companyOf(identityId);
-    const all = await this.book.rows(identityId);
+    // Business Stories A3: one list's members
+    const all = await this.book.rows(
+      identityId,
+      query.listId
+        ? { listMemberships: { some: { listId: query.listId } } }
+        : {},
+    );
     const monthStart = kuwaitMonthStart(now);
     const stats = {
       total: all.length,
