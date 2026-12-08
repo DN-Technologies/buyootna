@@ -58,7 +58,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ◐ `POST …/stories/:id/details` (chat message with story + listing, lead → CONVERSATION, 1-minute repeat guard) · ◐ `ChatGateway.publishSent` (shared fan-out) · ◐ `advanceLead` (shared, forward only) · ◐ «اطلب تفاصيل» pill under the card · ◐ request sheet (read-only name and number, share switch, topics, note) · ◐ tests · ◐ QA
 
 ### 8 · C4 Lead tracking
-- ☐ Leads list/detail/status API · ☐ auto forward moves · ☐ leads screens · ☐ add to client book · ☐ tests · ☐ QA
+- ☑ Leads list/detail/status API · ☑ auto forward moves (from C1/C2) · ☑ leads screens (menu entry for companies and offices) · ☑ add to client book (a lead counts as dealt with, decision 22) · ☑ tests · ☑ QA
 
 ### 9 · B2 Polls
 - ☐ Poll + votes · ☐ editor sticker · ☐ viewer voting + results · ☐ voters list · ☐ tests · ☐ QA · ☐ owner: results visible to voters?

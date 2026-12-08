@@ -9,6 +9,7 @@ import {
   BillIcon,
   ChatIcon,
   ClientsIcon,
+  DealsIcon,
   LogoutDoorIcon,
   MoneyIcon,
   PortfolioIcon,
@@ -157,6 +158,16 @@ export default function OfficeMoreScreen() {
                     compact
                     chevronColor="#6B6A6A"
                     onPress={() => router.push('/company-clients' as never)}
+                  />
+                )}
+                {/* Business Stories C4 «العملاء المحتملون» */}
+                {clientBookOn && (
+                  <MenuItem
+                    icon={DealsIcon}
+                    title="العملاء المحتملون"
+                    compact
+                    chevronColor="#6B6A6A"
+                    onPress={() => router.push('/leads' as never)}
                   />
                 )}
               </View>

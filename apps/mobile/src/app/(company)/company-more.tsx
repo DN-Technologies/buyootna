@@ -9,6 +9,7 @@ import {
   BillIcon,
   ChatIcon,
   ClientsIcon,
+  DealsIcon,
   LogoutDoorIcon,
   MoneyIcon,
   PortfolioIcon,
@@ -27,6 +28,7 @@ import ProfileHeaderCardSkeleton from '@/shared/components/skeletons/ProfileHead
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import MenuItem from '@/shared/components/ui/MenuItem';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
@@ -34,6 +36,7 @@ import { readableLocation } from '@/shared/utils/location';
 
 export default function CompanyMoreScreen() {
   const router = useRouter();
+  const bstoriesOn = useFeatureFlag('business-stories');
   const { token, logout, refreshProfile } = useAuthStore();
   const { activeIdentity, displayName, avatarUrl, getTypeLabel, isVerified } =
     useIdentity();
@@ -157,6 +160,16 @@ export default function CompanyMoreScreen() {
                   chevronColor="#6B6A6A"
                   onPress={() => router.push('/company-clients' as never)}
                 />
+                {/* Business Stories C4 «العملاء المحتملون» */}
+                {bstoriesOn && (
+                  <MenuItem
+                    icon={DealsIcon}
+                    title="العملاء المحتملون"
+                    compact
+                    chevronColor="#6B6A6A"
+                    onPress={() => router.push('/leads' as never)}
+                  />
+                )}
               </View>
             </View>
 

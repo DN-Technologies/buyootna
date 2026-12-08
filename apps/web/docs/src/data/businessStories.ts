@@ -421,5 +421,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-c2-details",
     },
+    {
+      id: "business-stories-leads",
+      title: {
+        en: "«العملاء المحتملون»: a business follows up its leads by stage (flag on)",
+        ar: "«العملاء المحتملون»: النشاط يتابع عملاءه المحتملين حسب المرحلة (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories C4. A company or office opens «العملاء المحتملون» from its menu: chips per stage with counts (الكل، مهتم، محادثة، معاينة، مؤهل، تم، خسارة) and its leads, newest activity first: who, the stage, the listing (or «استفسار عام»), the story they came from and when. A lead opens its page: the customer, the listing, the history (what the customer did, and every stage set by hand with its note), and «محادثة» (the chat about the listing), «إضافة للعملاء» (into «قائمة العملاء»; «ملف العميل» opens the client once added) and «تغيير الحالة» (مؤهل، تم، خسارة, with an optional note or reason). Customers never see leads.",
+        ar: "قصص الأعمال C4. تفتح الشركة أو المكتب «العملاء المحتملون» من القائمة: شرائح لكل مرحلة مع العدد (الكل، مهتم، محادثة، معاينة، مؤهل، تم، خسارة) وعملاؤها المحتملون، الأحدث نشاطاً أولاً: من هو، المرحلة، الإعلان (أو «استفسار عام»)، القصة التي جاء منها ومتى. يفتح العميل المحتمل صفحته: العميل، الإعلان، السجل (ما فعله العميل، وكل تغيير يدوي للمرحلة مع ملاحظته)، و«محادثة» (المحادثة عن الإعلان)، و«إضافة للعملاء» (إلى «قائمة العملاء»؛ وبعد الإضافة يفتح «ملف العميل» صفحة العميل)، و«تغيير الحالة» (مؤهل، تم، خسارة، مع ملاحظة أو سبب اختياري). العملاء لا يرون العملاء المحتملين أبداً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no menu entry; every /business-stories/leads endpoint answers 404.",
+          "Only the active profile's own leads; another business's lead is 404; leads of accounts blocked either way are hidden; a customer's own list is empty.",
+          "One lead per customer and listing; «مهتم» and «اطلب تفاصيل» move it forward on their own, never back and never out of LOST.",
+          "«تغيير الحالة» offers only مؤهل / تم / خسارة (any other value is 400); each change is in the history with who set it and the note; a person may take a lead out of LOST.",
+          "«إضافة للعملاء» goes through the client book's own rule: a lead now counts as dealt with (owner decision 2026-12-08), so the customer is added; anyone with no lead, request or invoice is still refused «يمكن إضافة العملاء الذين تعاملت معهم فقط». Repeat-safe.",
+          "A deleted listing: the lead stays, «استفسار عام»; a closed one shows «الإعلان غير متاح» and doesn't open.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا يظهر في القائمة؛ وكل طلبات /business-stories/leads تجيب 404.",
+          "فقط العملاء المحتملون للملف النشط؛ عميل نشاط آخر 404؛ ويُخفى من بينه وبين النشاط حظر؛ والعميل يرى قائمة فارغة.",
+          "عميل محتمل واحد لكل عميل وإعلان؛ «مهتم» و«اطلب تفاصيل» يقدمانه تلقائياً، ولا يعود للخلف ولا يخرج من خسارة.",
+          "«تغيير الحالة» يعرض مؤهل / تم / خسارة فقط (وأي قيمة أخرى 400)؛ ويُسجَّل كل تغيير في السجل مع ملاحظته؛ ويمكن للشخص إخراج العميل من خسارة.",
+          "«إضافة للعملاء» تمر بقاعدة قائمة العملاء نفسها: العميل المحتمل يُعد ممن تعاملت معهم (قرار المالك 2026-12-08) فيُضاف؛ ومن لا عميل محتمل ولا طلب ولا فاتورة له يُرفض «يمكن إضافة العملاء الذين تعاملت معهم فقط». والتكرار آمن.",
+          "إعلان محذوف: يبقى العميل المحتمل «استفسار عام»؛ والإعلان المغلق يظهر «الإعلان غير متاح» ولا يُفتح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: leads.service.spec.ts and company-clients.entries.spec.ts (API); business-stories/__tests__/leads.spec.tsx, company-more and office-more specs (app).",
+          "Beta, flag on: from a customer account tap «مهتم» on a tester office's story, then «اطلب تفاصيل» on another; as the office open «العملاء المحتملون»: one lead per listing, chips «مهتم 1» «محادثة 1».",
+          "Open a lead: history shows «ضغط «مهتم» على قصة» / «طلب تفاصيل»; «تغيير الحالة» → «مؤهل» with a note → chip «مؤهل», the note in the history.",
+          "«إضافة للعملاء» → added; the button becomes «ملف العميل» and opens the client.",
+          "«محادثة» opens the chat with the listing.",
+        ],
+        ar: [
+          "آلياً: leads.service.spec.ts و company-clients.entries.spec.ts في الخادم؛ و leads.spec.tsx واختبارات company-more و office-more في التطبيق.",
+          "في Beta والمفتاح مفعّل: من حساب عميل اضغط «مهتم» على قصة مكتب مختبر، ثم «اطلب تفاصيل» على أخرى؛ ثم كالمكتب افتح «العملاء المحتملون»: عميل محتمل لكل إعلان، والشرائح «مهتم 1» «محادثة 1».",
+          "افتح عميلاً محتملاً: يظهر في السجل «ضغط «مهتم» على قصة» / «طلب تفاصيل»؛ «تغيير الحالة» ← «مؤهل» مع ملاحظة ← الشريحة «مؤهل» والملاحظة في السجل.",
+          "«إضافة للعملاء» ← تمت الإضافة؛ ويصبح الزر «ملف العميل» ويفتح صفحة العميل.",
+          "«محادثة» تفتح المحادثة مع الإعلان.",
+        ],
+      },
+      updatedIn: "feat/bstories-c4-leads",
+    },
   ],
 };
