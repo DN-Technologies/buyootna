@@ -42,3 +42,20 @@ model ClientListMember {
   @@id([listId, clientId])
   @@index([clientId])
 }
+
+// A1: one person a private story was published for, resolved from the
+// author's choice at publish time (a snapshot: later changes to the client
+// book don't add or remove anyone). Only app personas can be members
+model StoryAudienceMember {
+  storyId          String
+  story            Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  viewerIdentityId String
+  viewer           Identity @relation("StoryAudienceMemberships", fields: [viewerIdentityId], references: [id], onDelete: Cascade)
+  // Why they're in it: "all", "client" or "list:<listId>"
+  reason           String   @db.VarChar(64)
+  createdAt        DateTime @default(now())
+
+  @@id([storyId, viewerIdentityId])
+  // The feed's check: is this viewer a member of these stories
+  @@index([viewerIdentityId, storyId])
+}

@@ -12,6 +12,7 @@ import { ChatMessagesService } from '../chat-messages.service';
 import { ChatParticipantDisplayService } from '../chat-participant-display.service';
 import { ChatProposalsService } from '../chat-proposals.service';
 import { presentStoryReply } from '../chat-story-reply';
+import { storyVisibleWhere } from '../../../stories/stories.visibility';
 
 const NOW = new Date('2026-11-02T12:00:00.000Z');
 const STORY_ID = '22222222-2222-4222-8222-222222222222';
@@ -206,6 +207,8 @@ describe('ChatMessagesService sending a story reply', () => {
       identityId: { in: ['author'] },
       status: 'ACTIVE',
       mediaDeletedAt: null,
+      // A private story only by one of its people
+      ...storyVisibleWhere('me'),
     });
     expect(prisma.tx.message.create).toHaveBeenCalledWith({
       data: expect.objectContaining({

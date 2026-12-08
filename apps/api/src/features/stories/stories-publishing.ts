@@ -4,6 +4,7 @@ import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
 import { lockKeys } from '../identities/persona-rules';
+import { resolveStoryAudience } from '../business-stories/audience/story-audience.resolver';
 import { CreateStoryUploadDto } from './dto/create-story-upload.dto';
 import { PublishStoryDto } from './dto/publish-story.dto';
 import type {
@@ -186,6 +187,11 @@ export class StoriesPublishing {
     if (dto.propertyId) {
       await assertOwnListing(this.prisma, dto.propertyId, identityId);
     }
+    // A private story's people, checked before reading S3 (an empty
+    // audience is refused); written with the publish below
+    const audience = dto.audience
+      ? await resolveStoryAudience(this.prisma, identityId, dto.audience)
+      : null;
 
     const check =
       story.mediaType === 'VIDEO'
@@ -218,8 +224,17 @@ export class StoriesPublishing {
           durationMs: check.durationMs ?? null,
           caption,
           propertyId: dto.propertyId ?? null,
+          ...(audience
+            ? { audience: audience.audience, audienceSpec: audience.spec }
+            : {}),
         },
       });
+      if (result.count > 0 && audience) {
+        await tx.storyAudienceMember.createMany({
+          data: audience.members.map((m) => ({ storyId: id, ...m })),
+          skipDuplicates: true,
+        });
+      }
       return result.count;
     });
     if (count === 0) {

@@ -8,6 +8,7 @@ import {
   STORY,
   storyRow,
 } from './stories-service.harness';
+import { storyVisibleWhere } from '../stories.visibility';
 import { callArg } from './test-utils';
 
 // The real lockKeys runs (against the mocked $executeRaw); only the
@@ -45,6 +46,8 @@ describe('StoriesService: recording views and the viewer list', () => {
         id: { in: ids },
         status: 'ACTIVE',
         expiresAt: { gt: NOW },
+        // Only stories the viewer may see (a private one only by its people)
+        ...storyVisibleWhere('viewer-ident'),
         identity: {
           user: {
             isDisabled: false,

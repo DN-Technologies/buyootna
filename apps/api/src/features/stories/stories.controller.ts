@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -49,6 +50,8 @@ import { StoryRingsQueryDto } from './dto/story-rings-query.dto';
 import { StoriesFeedService } from './stories-feed.service';
 import { StoriesService } from './stories.service';
 import { StoryListingCardsService } from './story-listing-cards.service';
+import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
+import { BUSINESS_STORIES_FLAG } from '../business-stories/business-stories.flag';
 
 @ApiTags('Stories')
 @ApiAuth()
@@ -60,6 +63,7 @@ export class StoriesController {
     private readonly feedService: StoriesFeedService,
     private readonly reports: ReportsService,
     private readonly cards: StoryListingCardsService,
+    private readonly flags: FeatureFlagsService,
   ) {}
 
   @Post('views')
@@ -134,11 +138,20 @@ export class StoriesController {
   })
   @ApiResponse({ status: 200, type: AuthorStoryDto })
   @ApiCommonErrors()
-  publish(
+  async publish(
     @CurrentUser() reqUser: RequestUser,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: PublishStoryDto,
   ) {
+    // A private audience is a Business Stories feature: refused while the
+    // flag is off for this account
+    if (dto.audience && dto.audience.mode !== 'EVERYONE') {
+      if (
+        !(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, reqUser.userId))
+      ) {
+        throw new BadRequestException('هذه الميزة غير متاحة');
+      }
+    }
     return this.cards.fill(
       reqUser.userId,
       this.stories.publish(id, reqUser.identityId, dto),

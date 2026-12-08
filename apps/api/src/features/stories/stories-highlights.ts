@@ -33,14 +33,16 @@ import {
   toViewerStoryDto,
   visibleAuthorFor,
 } from './stories.mapper';
+import { privateAudiences, PUBLIC_STORY_WHERE } from './stories.visibility';
 
 const HIGHLIGHT_SELECT = {
   id: true,
   title: true,
   coverStoryId: true,
   items: {
-    // Deleted (or removed by a moderator) stories leave every highlight
-    where: { story: { status: 'ACTIVE' } },
+    // Deleted (or removed by a moderator) stories leave every highlight;
+    // only stories for everyone are ever in one
+    where: { story: { status: 'ACTIVE', ...PUBLIC_STORY_WHERE } },
     orderBy: { position: 'asc' },
     select: { story: { select: STORY_SELECT } },
   },
@@ -111,10 +113,13 @@ export class StoriesHighlights {
         })
       : [];
     const countOf = new Map(counts.map((c) => [c.storyId, c._count._all]));
+    // Marks private ones: the app can't add them to a highlight
+    const audiences = await privateAudiences(this.prisma, page);
     const stories: AuthorStoryDto[] = await Promise.all(
       page.map(async (row) => ({
         ...toViewerStoryDto(row, await this.linksFor(row, now), true),
         viewCount: countOf.get(row.id) ?? 0,
+        ...audiences.get(row.id),
       })),
     );
     return {
@@ -294,8 +299,9 @@ export class StoriesHighlights {
   }
 
   /**
-   * Every story is the author's own and published, and still in its
-   * archive (the last 30 days) or already kept in one of its highlights.
+   * Every story is the author's own, published and for everyone (a private
+   * story can't go on the public profile), and still in its archive (the
+   * last 30 days) or already kept in one of its highlights.
    */
   private async assertOwnStories(
     identityId: string,
@@ -307,6 +313,7 @@ export class StoriesHighlights {
         id: { in: storyIds },
         identityId,
         status: 'ACTIVE',
+        ...PUBLIC_STORY_WHERE,
         OR: [
           { expiresAt: { gt: new Date(now.getTime() - STORY_ARCHIVE_MS) } },
           { highlightItems: { some: { highlight: { identityId } } } },

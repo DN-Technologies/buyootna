@@ -1,5 +1,14 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateNested,
+} from 'class-validator';
+
+import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
 
@@ -16,4 +25,14 @@ export class PublishStoryDto {
   @IsOptional()
   @IsUUID()
   propertyId?: string;
+
+  @ApiPropertyOptional({
+    type: StoryAudienceDto,
+    description:
+      'Business Stories A1: who may see it (default everyone). Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryAudienceDto)
+  audience?: StoryAudienceDto;
 }

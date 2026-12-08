@@ -19,6 +19,7 @@ import {
   setupStoriesService,
   STORY,
 } from './stories-service.harness';
+import * as audienceResolver from '../../business-stories/audience/story-audience.resolver';
 import { callArg } from './test-utils';
 
 // The real lockKeys runs (against the mocked $executeRaw); only the
@@ -278,6 +279,60 @@ describe('StoriesService: upload slots, publishing, deleting', () => {
       });
       expect(result).toMatchObject({ id: STORY, viewCount: 0, viewed: true });
       expect(media.checkVideo).not.toHaveBeenCalled();
+    });
+
+    it('a private story: its people are resolved first, then written with the publish', async () => {
+      const resolve = jest
+        .spyOn(audienceResolver, 'resolveStoryAudience')
+        .mockResolvedValue({
+          audience: 'SELECTED',
+          spec: { mode: 'SELECTED', clientIds: ['c1'], listIds: [] },
+          members: [{ viewerIdentityId: 'client-ident', reason: 'client' }],
+        });
+      const audience = { mode: 'SELECTED' as const, clientIds: ['c1'] };
+      await service.publish(STORY, AUTHOR, { audience }, NOW);
+
+      expect(resolve).toHaveBeenCalledWith(prisma, AUTHOR, audience);
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany)
+          .data,
+      ).toMatchObject({
+        audience: 'SELECTED',
+        audienceSpec: { mode: 'SELECTED', clientIds: ['c1'], listIds: [] },
+      });
+      expect(prisma.storyAudienceMember.createMany).toHaveBeenCalledWith({
+        data: [
+          {
+            storyId: STORY,
+            viewerIdentityId: 'client-ident',
+            reason: 'client',
+          },
+        ],
+        skipDuplicates: true,
+      });
+      resolve.mockRestore();
+    });
+
+    it('an empty audience is refused before the file is checked', async () => {
+      const resolve = jest
+        .spyOn(audienceResolver, 'resolveStoryAudience')
+        .mockRejectedValue(new BadRequestException('لا يوجد عملاء'));
+      await expect(
+        service.publish(
+          STORY,
+          AUTHOR,
+          { audience: { mode: 'ALL_CLIENTS' } },
+          NOW,
+        ),
+      ).rejects.toThrow(BadRequestException);
+      expect(media.checkImage).not.toHaveBeenCalled();
+      expect(prisma.story.updateMany).not.toHaveBeenCalled();
+      resolve.mockRestore();
+    });
+
+    it('a story for everyone writes no audience', async () => {
+      await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
+      expect(prisma.storyAudienceMember.createMany).not.toHaveBeenCalled();
     });
 
     it('an empty caption is stored as none', async () => {
