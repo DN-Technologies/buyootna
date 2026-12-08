@@ -78,6 +78,15 @@ describe('StoriesController', () => {
     expect(stories.publish).toHaveBeenCalledWith('story-1', 'ident-1', dto);
   });
 
+  it('a poll needs the business-stories flag for the account (B2)', async () => {
+    const dto = { poll: { question: 'سؤال', options: ['أ', 'ب'] } };
+    flags.isEnabled.mockResolvedValue(false);
+    await expect(controller.publish(reqUser, 'story-1', dto)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(stories.publish).not.toHaveBeenCalled();
+  });
+
   it('a story for everyone never asks for the flag', async () => {
     await controller.publish(reqUser, 'story-1', {
       audience: { mode: 'EVERYONE' },

@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 import { useStoryDetails } from '@/features/business-stories/details/useStoryDetails';
 import { useStoryInterest } from '@/features/business-stories/interest/useStoryInterest';
+import { useStoryPolls } from '@/features/business-stories/polls/useStoryPolls';
+import type { StoryPoll } from '@/shared/api/storyPolls.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 
@@ -10,7 +12,9 @@ import type { StoryAuthorStories } from '../types';
 /**
  * Business Stories in the viewer, on someone else's stories and with the
  * `business-stories` flag on: «مهتم» (C1) and «اطلب تفاصيل» (C2). `on` is
- * false otherwise, and nothing is asked for.
+ * false otherwise, and nothing is asked for. Polls (B2) show on the
+ * author's own stories too (results and voters), so `pollsOn` is the flag
+ * alone.
  */
 export function useStoryViewerBusiness(params: {
   author: StoryAuthorStories | null | undefined;
@@ -28,7 +32,26 @@ export function useStoryViewerBusiness(params: {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const details = useStoryDetails(detailsOpen, params.notify);
   const { displayName } = useIdentity();
-  return { on, interest, details, detailsOpen, setDetailsOpen, displayName };
+  const pollsOn = flagOn;
+  const polls = useStoryPolls(
+    (params.author?.stories ?? []).map((s) => s.id),
+    pollsOn,
+    params.notify,
+  );
+  // The author's poll whose «المصوّتون» sheet is open
+  const [votersOf, setVotersOf] = useState<StoryPoll | null>(null);
+  return {
+    on,
+    interest,
+    details,
+    detailsOpen,
+    setDetailsOpen,
+    displayName,
+    pollsOn,
+    polls,
+    votersOf,
+    setVotersOf,
+  };
 }
 
 export type StoryViewerBusiness = ReturnType<typeof useStoryViewerBusiness>;

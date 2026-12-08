@@ -6,6 +6,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import StoryPollSticker from '@/features/business-stories/polls/StoryPollSticker';
 import { useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
@@ -148,6 +149,8 @@ export default function StoryViewer({
     .minDistance(20)
     .onEnd((e) => playback.onSwipe(e.translationX, e.translationY));
 
+  const poll = business.pollsOn && current ? business.polls.pollOf(current.id) : null;
+
   if (!current || !author || !position) {
     return (
       <View className="flex-1 items-center justify-center bg-black" testID="story-loading">
@@ -187,7 +190,19 @@ export default function StoryViewer({
             onMenuTop={chrome.setMenuTop}
           />
 
-          <View className="flex-1" pointerEvents="none" />
+          {/* Business Stories B2: the story's poll, over the story's middle */}
+          <View className="flex-1 justify-center px-8" pointerEvents="box-none">
+            {poll && (
+              <StoryPollSticker
+                poll={poll}
+                onVote={(option) => business.polls.vote(current.id, option)}
+                onVoters={() => {
+                  business.setVotersOf(poll);
+                  openSheet(sheets.pollVoters);
+                }}
+              />
+            )}
+          </View>
 
           <LinearGradient
             colors={['transparent', 'rgba(0,0,0,0.6)']}

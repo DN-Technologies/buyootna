@@ -95,7 +95,9 @@ describe('useStoryInterest', () => {
     expect(mockService.mine).toHaveBeenCalledWith(['s1', 's2']);
 
     await act(async () => result.current.toggle('s1', 'شركة النخبة'));
-    expect(result.current.isInterested('s1')).toBe(true);
+    // Optimistic, but after React Query cancels the running fetch: may land
+    // a tick after the tap (flaky on a slow CI runner)
+    await waitFor(() => expect(result.current.isInterested('s1')).toBe(true));
     expect(notify).toHaveBeenCalledWith('تم إبلاغ شركة النخبة باهتمامك');
     expect(mockService.express).toHaveBeenCalledWith('s1');
 

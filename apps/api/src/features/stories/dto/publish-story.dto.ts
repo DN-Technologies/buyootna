@@ -9,6 +9,7 @@ import {
 } from 'class-validator';
 
 import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
+import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
 
@@ -35,4 +36,14 @@ export class PublishStoryDto {
   @ValidateNested()
   @Type(() => StoryAudienceDto)
   audience?: StoryAudienceDto;
+
+  @ApiPropertyOptional({
+    type: StoryPollDto,
+    description:
+      'Business Stories B2 «استطلاع». Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryPollDto)
+  poll?: StoryPollDto;
 }

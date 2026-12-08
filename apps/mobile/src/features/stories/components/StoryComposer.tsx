@@ -15,6 +15,8 @@ import {
 } from '@/features/business-stories/audience/audience';
 import AudienceSheet from '@/features/business-stories/audience/AudienceSheet';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import PollEditorSheet from '@/features/business-stories/polls/PollEditorSheet';
+import { POLL_TEXT } from '@/features/business-stories/polls/strings';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 
 import { STORY_VIDEO_BITRATE } from '../storyPhoto';
@@ -34,6 +36,7 @@ export default function StoryComposer() {
   const c = useStoryComposer();
   const listingSheet = useRef<BottomSheetModal>(null);
   const audienceSheet = useRef<BottomSheetModal>(null);
+  const pollSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -80,6 +83,8 @@ export default function StoryComposer() {
                 audienceLabel: isPrivateChoice(c.audience)
                   ? AUDIENCE_TEXT.chip(audienceLabel(c.audience))
                   : null,
+                onPoll: () => pollSheet.current?.present(),
+                pollLabel: c.poll ? POLL_TEXT.chip(c.poll.question) : null,
               }
             : {})}
         />
@@ -110,6 +115,7 @@ export default function StoryComposer() {
       {c.audienceOn && (
         <AudienceSheet ref={audienceSheet} value={c.audience} onChange={c.setAudience} />
       )}
+      {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}
     </KeyboardAvoidingView>
   );
 }

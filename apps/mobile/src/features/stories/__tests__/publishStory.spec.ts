@@ -72,6 +72,13 @@ describe('publishStory', () => {
     expect(t.publish).toHaveBeenCalledWith('s1', {});
   });
 
+  it('Business Stories B2: a poll goes with the publish', async () => {
+    const s = service();
+    const poll = { question: 'شقة أو فيلا؟', options: ['شقة', 'فيلا'], showResults: false };
+    await publishStory(s, photo, { poll }, undefined, () => NOW);
+    expect(s.publish).toHaveBeenCalledWith('s1', { poll });
+  });
+
   it('no caption or listing: nothing extra is sent', async () => {
     const s = service();
     await publishStory(s, photo, { caption: '   ' }, undefined, () => NOW);

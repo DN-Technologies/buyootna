@@ -53,6 +53,10 @@ interface ComposerPreviewProps {
   // naming a private audience (null = everyone)
   onAudience?: () => void;
   audienceLabel?: string | null;
+  // Business Stories B2 «استطلاع» (flag on only): the button, and the chip
+  // naming the poll added (null = none)
+  onPoll?: () => void;
+  pollLabel?: string | null;
 }
 
 /** The chosen video, playing only its kept part, looped. */
@@ -173,6 +177,8 @@ export default function ComposerPreview({
   compress,
   onAudience,
   audienceLabel = null,
+  onPoll,
+  pollLabel = null,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -288,6 +294,26 @@ export default function ComposerPreview({
             </TouchableOpacity>
           </View>
         )}
+        {pollLabel && onPoll && (
+          <View className="flex-row">
+            <TouchableOpacity
+              testID="composer-poll-chip"
+              onPress={onPoll}
+              disabled={busy}
+              accessibilityRole="button"
+              className="h-[32px] max-w-full flex-row items-center rounded-full bg-white px-[12px]"
+              style={{ gap: 6 }}
+            >
+              <Feather name="bar-chart-2" size={14} color="#15304D" />
+              <Text
+                numberOfLines={1}
+                className="shrink font-cairo-semibold text-[13px] text-[#15304D]"
+              >
+                {pollLabel}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
         {linkedLabel && (
           <View className="flex-row">
             <View
@@ -327,6 +353,25 @@ export default function ComposerPreview({
             >
               <Feather name={audienceLabel ? 'lock' : 'users'} size={19} color="#FFFFFF" />
               {audienceLabel && (
+                <View
+                  className="absolute size-[8px] rounded-full bg-[#C5A36D]"
+                  style={{ top: 4, right: 4 }}
+                />
+              )}
+            </TouchableOpacity>
+          )}
+          {onPoll && (
+            <TouchableOpacity
+              testID="composer-poll"
+              onPress={onPoll}
+              disabled={busy}
+              accessibilityRole="button"
+              accessibilityLabel="استطلاع"
+              className="size-[42px] items-center justify-center rounded-[24px]"
+              style={STORY_GLASS}
+            >
+              <Feather name="bar-chart-2" size={19} color="#FFFFFF" />
+              {pollLabel && (
                 <View
                   className="absolute size-[8px] rounded-full bg-[#C5A36D]"
                   style={{ top: 4, right: 4 }}

@@ -16,6 +16,8 @@ import { InterestNotifier } from './engagement/interest.notifier';
 import { InterestService } from './engagement/interest.service';
 import { LeadsController } from './leads/leads.controller';
 import { LeadsService } from './leads/leads.service';
+import { PollsController } from './polls/polls.controller';
+import { PollsService } from './polls/polls.service';
 
 /**
  * Business Stories (docs/business-stories/): every route behind the
@@ -34,6 +36,7 @@ import { LeadsService } from './leads/leads.service';
     AudiencePreviewController,
     InterestController,
     LeadsController,
+    PollsController,
   ],
   providers: [
     ClientListsService,
@@ -42,6 +45,7 @@ import { LeadsService } from './leads/leads.service';
     InterestNotifier,
     DetailsService,
     LeadsService,
+    PollsService,
     BusinessStoriesGuard,
   ],
 })

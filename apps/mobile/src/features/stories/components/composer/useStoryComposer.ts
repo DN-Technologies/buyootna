@@ -10,6 +10,7 @@ import {
   isPrivateChoice,
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
+import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -143,6 +144,8 @@ export function useStoryComposer() {
   // Business Stories A1: who sees it (only offered with the flag on)
   const audienceOn = useFeatureFlag('business-stories');
   const [audience, setAudience] = useState<StoryAudienceChoice>(EVERYONE);
+  // Business Stories B2 «استطلاع» (flag on only)
+  const [poll, setPoll] = useState<PollDraft | null>(null);
   // The upload runs in the background now (storyUploadStore): the composer
   // never shows a progress of its own
   const progress: number | null = null;
@@ -314,6 +317,7 @@ export function useStoryComposer() {
       caption,
       propertyId: propertyId === NO_LISTING ? undefined : propertyId,
       ...(audienceOn && isPrivateChoice(audience) ? { audience } : {}),
+      ...(audienceOn && poll ? { poll } : {}),
     };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
@@ -362,6 +366,8 @@ export function useStoryComposer() {
     audienceOn,
     audience,
     setAudience,
+    poll,
+    setPoll,
     trim,
     setTrim,
     muted,

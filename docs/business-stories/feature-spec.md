@@ -8,7 +8,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 
 ## Module A — Audience and privacy
 
-### A1 · Private stories
+### A1 · Private stories · ✅ Done
 1. **ID** A1 · 2. **Name** Private stories (قصص خاصة)
 3. **Objective** Let a biz choose who can see each story.
 4. **User stories** As a biz owner I post an offer only to my clients / chosen lists / chosen clients / a smart segment, so outsiders never see it. As a customer I only see stories meant for me.
@@ -42,7 +42,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Segment count equals the number of members a story gets; editing a client's preference changes the segment's next count.
 16. L · 17. Query cost on large books (indexes, count cached 5 min).
 
-### A3 · Customer lists
+### A3 · Customer lists · ✅ Done
 1. A3 · 2. Customer lists (القوائم)
 3. Named groups of clients for targeting and follow-up.
 4. As a company or office I keep VIP, مستثمرون, جاهز للشراء, عملاء الإيجار, عملاء جدد and my own lists, and add or remove clients one by one or in bulk.
@@ -59,7 +59,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. An office and a company can make lists, add several clients at once, see who is in which list, and nobody else can see or change them.
 16. M · 17. Low.
 
-### A4 · Audience exclusions
+### A4 · Audience exclusions · ✅ Done
 1. A4 · 2. Exclusions (استثناء)
 3. Hide a story from specific clients or lists without changing their lists.
 4. As a biz I post to «كل العملاء» except «إيجار» and two named clients.
@@ -76,7 +76,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. An excluded client in an included list gets 404 on the story.
 16. S · 17. Low.
 
-### A5 · Audience preview
+### A5 · Audience preview · ✅ Done
 1. A5 · 2. Audience preview (معاينة الجمهور)
 3. Show exactly who will see the story before publishing.
 4. As a biz I see «سيرى القصة ٤٣ عميلاً» with where they come from, who is excluded, and why each person qualifies.
@@ -97,7 +97,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 
 ## Module B — Interactive stories and property marketing
 
-### B1 · Interactive property cards
+### B1 · Interactive property cards · ✅ Done
 1. B1 · 2. Property card (بطاقة العقار)
 3. Turn the existing listing link into a live, tappable card.
 4. As a customer I see the listing's photo, type, area, price, size, rooms and bathrooms on the story and open the listing with one tap. As a biz I attach one of my listings in the composer (existing picker).
@@ -114,7 +114,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Flag off: story answers byte-identical to before and the app shows the pill. Flag on: card shows the listing's current price/size/rooms; tapping it opens the listing.
 16. M · 17. Card covering media on small phones (watch in Beta).
 
-### B2 · Story polls
+### B2 · Story polls · ✅ Done
 1. B2 · 2. Polls (استطلاع)
 3. Learn what customers want.
 4. As a biz I ask «شقة أو فيلا؟» with 2–4 options; as a customer I vote once and see results.
@@ -125,7 +125,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 9. `StoryPoll`, `StoryPollVote`; `POLL_VOTE` event.
 10. Vote only if story visible (predicate); voter list only to author.
 11. Grouped «٢٠ صوتاً جديداً» at most hourly (optional, off by default).
-12. Vote change not allowed (one vote, like Instagram); story deleted → poll deleted; results visible to voters — **confirm with owner** (default yes).
+12. Vote change not allowed (one vote, like Instagram); story deleted → poll deleted; results visible to voters unless the business turns them off per poll (owner, decision 24); the business sees names and answers (decision 25).
 13. F-3.
 14. Unique vote race test; non-visible story vote → 404.
 15. Votes persist; counts match; one vote per persona.
@@ -237,7 +237,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 
 ## Module C — Leads and engagement
 
-### C1 · Interested button
+### C1 · Interested button · ✅ Done
 1. C1 · 2. «مهتم»
 3. One tap to say "I'm interested", recorded for follow-up.
 4. As a customer I tap «مهتم»; as a biz I see who is interested per story and in my leads.
@@ -254,7 +254,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. One lead per customer per property no matter how many stories they tap.
 16. M · 17. Spam (rate limit, grouping).
 
-### C2 · Request more details
+### C2 · Request more details · ✅ Done
 1. C2 · 2. «اطلب تفاصيل»
 3. A short inquiry that lands where the biz already works: chat.
 4. As a customer I ask for details without retyping my name and phone.
@@ -288,7 +288,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. A public answer exposes no asker data in any API response.
 16. L · 17. Abuse (filter + hide + report).
 
-### C4 · Lead tracking
+### C4 · Lead tracking · ✅ Done
 1. C4 · 2. Leads (العملاء المحتملون)
 3. One place to follow up every interested customer.
 4. As a biz I see leads by stage, open one, see its history and move it forward, mark won/lost.

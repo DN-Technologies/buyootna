@@ -1,5 +1,6 @@
 import { WarningTriangleIcon } from '@/assets/icons/activity';
 import DetailsRequestSheet from '@/features/business-stories/details/DetailsRequestSheet';
+import PollVotersSheet from '@/features/business-stories/polls/PollVotersSheet';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { BLOCK_CONSEQUENCES } from '@/shared/hooks/blocks/useBlocks';
 
@@ -29,7 +30,8 @@ interface Props {
 
 /**
  * Everything the viewer opens over the story: the ⋮ menu, the toast, and
- * its sheets (viewers, delete, report, block, highlights, «اطلب تفاصيل»).
+ * its sheets (viewers, delete, report, block, highlights, «اطلب تفاصيل»,
+ * «المصوّتون»).
  * Each one closing lets the story play on.
  */
 export default function StoryViewerOverlays({
@@ -67,6 +69,17 @@ export default function StoryViewerOverlays({
           }
           onDismiss={() => {
             business.setDetailsOpen(false);
+            setSheetOpen(false);
+          }}
+        />
+      )}
+
+      {business.pollsOn && isMine && (
+        <PollVotersSheet
+          ref={sheets.pollVoters}
+          poll={business.votersOf}
+          onClose={() => {
+            business.setVotersOf(null);
             setSheetOpen(false);
           }}
         />

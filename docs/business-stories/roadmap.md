@@ -61,7 +61,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Leads list/detail/status API · ☑ auto forward moves (from C1/C2) · ☑ leads screens (menu entry for companies and offices) · ☑ add to client book (a lead counts as dealt with, decision 22) · ☑ tests · ☑ QA
 
 ### 9 · B2 Polls
-- ☐ Poll + votes · ☐ editor sticker · ☐ viewer voting + results · ☐ voters list · ☐ tests · ☐ QA · ☐ owner: results visible to voters?
+- ☑ Poll + votes · ☑ editor sticker · ☑ viewer voting + results · ☑ voters list · ☑ tests · ☑ QA · ☑ owner: results visible to voters? (decisions 24, 25)
 
 ### 10 · C3 Q&A
 - ☐ Questions API + moderation + rate limit · ☐ ask sheet · ☐ inbox · ☐ private (chat) / public answers · ☐ anonymity serializer test · ☐ notifications · ☐ QA
