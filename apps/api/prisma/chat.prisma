@@ -184,24 +184,30 @@ enum OfferPeriod {
 // chat. The other participant accepts / declines / counters it; the sender
 // can cancel it while pending. A record in the chat, not a contract.
 model ChatProposal {
-  id            String         @id @default(uuid())
-  messageId     String         @unique
-  kind          ProposalKind
-  status        ProposalStatus @default(PENDING)
+  id                String         @id @default(uuid())
+  messageId         String         @unique
+  kind              ProposalKind
+  status            ProposalStatus @default(PENDING)
   // APPOINTMENT
-  scheduledAt   DateTime?
+  scheduledAt       DateTime?
   // OFFER
-  amount        Decimal?       @db.Decimal(14, 3)
-  currency      String         @default("KWD")
-  period        OfferPeriod?
-  note          String?
+  amount            Decimal?       @db.Decimal(14, 3)
+  currency          String         @default("KWD")
+  period            OfferPeriod?
+  note              String?
   // The proposal this one answers (counter-offer / another time)
-  counterOfId   String?
-  respondedById String?
-  respondedAt   DateTime?
+  counterOfId       String?
+  respondedById     String?
+  respondedAt       DateTime?
   // The 1-hour-before push was sent (accepted appointments)
-  remindedAt    DateTime?
-  createdAt     DateTime       @default(now())
+  remindedAt        DateTime?
+  // Business Stories B3: a viewing booked from a story's free slot. Plain
+  // ids; a partial unique index (ChatProposal_viewing_slot) holds one
+  // waiting or accepted booking per business and time
+  viewingBusinessId String?
+  viewingStoryId    String?
+  viewingPropertyId String?
+  createdAt         DateTime       @default(now())
 
   message   Message        @relation(fields: [messageId], references: [id], onDelete: Cascade)
   counterOf ChatProposal?  @relation("ProposalCounters", fields: [counterOfId], references: [id], onDelete: SetNull)

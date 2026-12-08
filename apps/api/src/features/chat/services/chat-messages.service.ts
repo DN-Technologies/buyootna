@@ -1,3 +1,4 @@
+import type { ViewingLink } from './chat-proposals.service';
 import {
   Injectable,
   ForbiddenException,
@@ -59,8 +60,9 @@ export class ChatMessagesService {
     sender: { userId: string; identityId: string },
     conversationId: string,
     dto: SendMessageDto,
+    options?: { viewing?: ViewingLink },
   ) {
-    return this.sender.send(sender, conversationId, dto);
+    return this.sender.send(sender, conversationId, dto, options);
   }
 
   /**

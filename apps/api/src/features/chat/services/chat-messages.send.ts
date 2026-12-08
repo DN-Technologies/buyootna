@@ -18,6 +18,7 @@ import {
 import {
   type ChatProposalsService,
   presentProposal,
+  type ViewingLink,
 } from './chat-proposals.service';
 import { presentStoryReply, STORY_REPLY_SELECT } from './chat-story-reply';
 import {
@@ -46,6 +47,8 @@ export class MessageSender {
     sender: { userId: string; identityId: string },
     conversationId: string,
     dto: SendMessageDto,
+    // Server-side only (Business Stories B3): an appointment's viewing link
+    options: { viewing?: ViewingLink } = {},
   ) {
     const isParticipant = await this.prisma.conversationParticipant.findFirst({
       where: { conversationId, identityId: sender.identityId },
@@ -188,6 +191,10 @@ export class MessageSender {
             conversationId,
             messageId: message.id,
             proposal: proposalInput,
+            viewing:
+              proposalInput.kind === 'APPOINTMENT'
+                ? options.viewing
+                : undefined,
           })
         : null;
 
