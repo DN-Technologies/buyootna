@@ -85,6 +85,8 @@ export default function StoryComposer() {
                   : null,
                 onPoll: () => pollSheet.current?.present(),
                 pollLabel: c.poll ? POLL_TEXT.chip(c.poll.question) : null,
+                onToggleQuestions: () => c.setQuestionsOn(!c.questionsOn),
+                questionsOn: c.questionsOn,
               }
             : {})}
         />

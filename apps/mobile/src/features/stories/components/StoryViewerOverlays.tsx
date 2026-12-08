@@ -1,6 +1,8 @@
 import { WarningTriangleIcon } from '@/assets/icons/activity';
 import DetailsRequestSheet from '@/features/business-stories/details/DetailsRequestSheet';
 import PollVotersSheet from '@/features/business-stories/polls/PollVotersSheet';
+import AskSheet from '@/features/business-stories/questions/AskSheet';
+import PublicAnswersSheet from '@/features/business-stories/questions/PublicAnswersSheet';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { BLOCK_CONSEQUENCES } from '@/shared/hooks/blocks/useBlocks';
 
@@ -74,6 +76,29 @@ export default function StoryViewerOverlays({
         />
       )}
 
+      {business.pollsOn && (
+        <PublicAnswersSheet
+          ref={sheets.publicAnswers}
+          storyId={business.answersFor}
+          onClose={() => {
+            business.setAnswersFor(null);
+            setSheetOpen(false);
+          }}
+        />
+      )}
+      {business.on && (
+        <AskSheet
+          ref={sheets.ask}
+          sending={business.questions.asking}
+          onSend={(body, done) => {
+            if (business.askFor) business.questions.ask(business.askFor, body, done);
+          }}
+          onDismiss={() => {
+            business.setAskFor(null);
+            setSheetOpen(false);
+          }}
+        />
+      )}
       {business.pollsOn && isMine && (
         <PollVotersSheet
           ref={sheets.pollVoters}

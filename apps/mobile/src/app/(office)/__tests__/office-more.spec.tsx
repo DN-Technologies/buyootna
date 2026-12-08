@@ -205,6 +205,20 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     mockBusinessStories = false;
   });
 
+  it('opens «الأسئلة» with Business Stories on, none while off (C3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('الأسئلة'));
+    expect(router.push).toHaveBeenCalledWith('/questions');
+    mockBusinessStories = false;
+  });
+
+  it('has no «الأسئلة» while Business Stories is off (C3)', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<OfficeMoreScreen />);
+    expect(queryByText('الأسئلة')).toBeNull();
+  });
+
   it('navigates when pressing menu items and edit profile', async () => {
     const { getByText } = await render(<OfficeMoreScreen />);
 

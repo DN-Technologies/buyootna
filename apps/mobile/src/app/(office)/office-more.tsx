@@ -170,6 +170,16 @@ export default function OfficeMoreScreen() {
                     onPress={() => router.push('/leads' as never)}
                   />
                 )}
+                {/* Business Stories C3 «الأسئلة» */}
+                {clientBookOn && (
+                  <MenuItem
+                    icon={ChatIcon}
+                    title="الأسئلة"
+                    compact
+                    chevronColor="#6B6A6A"
+                    onPress={() => router.push('/questions' as never)}
+                  />
+                )}
               </View>
             </View>
 

@@ -146,6 +146,8 @@ export function useStoryComposer() {
   const [audience, setAudience] = useState<StoryAudienceChoice>(EVERYONE);
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
+  // Business Stories C3 «الأسئلة» open on the story
+  const [questionsOn, setQuestionsOn] = useState(false);
   // The upload runs in the background now (storyUploadStore): the composer
   // never shows a progress of its own
   const progress: number | null = null;
@@ -318,6 +320,7 @@ export function useStoryComposer() {
       propertyId: propertyId === NO_LISTING ? undefined : propertyId,
       ...(audienceOn && isPrivateChoice(audience) ? { audience } : {}),
       ...(audienceOn && poll ? { poll } : {}),
+      ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
     };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
@@ -368,6 +371,8 @@ export function useStoryComposer() {
     setAudience,
     poll,
     setPoll,
+    questionsOn,
+    setQuestionsOn,
     trim,
     setTrim,
     muted,

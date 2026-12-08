@@ -515,5 +515,56 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b2-polls",
     },
+    {
+      id: "business-stories-questions",
+      title: {
+        en: "«الأسئلة»: customers ask on a story, the business answers in the chat or publicly (flag on)",
+        ar: "«الأسئلة»: العملاء يسألون على القصة والنشاط يجيب في المحادثة أو علناً (عند تفعيل المفتاح)",
+      },
+      priority: "P1",
+      story: {
+        en: "Business Stories C3. When posting, a company or office switches «الأسئلة» on (the speech-bubble button; a «الأسئلة مفتوحة» chip shows it). Viewers then get «اسأل» under the story: a short question goes to the business. The business finds it in «المزيد» → «الأسئلة» (tabs جديدة / تمت الإجابة / مخفية, with counts), or from «الأسئلة · n» on its own story, and answers: «رد في المحادثة» (a chat message to the asker quoting the question) or «رد علني على القصة» (shown to the story's viewers under «أسئلة وأجوبة», never with who asked), or «إخفاء السؤال». A public answer tells the asker. After the story ends, the business can still answer in the chat for 7 days.",
+        ar: "قصص الأعمال C3. عند النشر تفعّل الشركة أو المكتب «الأسئلة» (زر الفقاعة، وتظهر شريحة «الأسئلة مفتوحة»). يظهر للمشاهدين «اسأل» تحت القصة: سؤال قصير يصل إلى النشاط. يجده النشاط في «المزيد» ← «الأسئلة» (جديدة / تمت الإجابة / مخفية مع العدد)، أو من «الأسئلة · n» على قصته، ويجيب: «رد في المحادثة» (رسالة للسائل تقتبس سؤاله) أو «رد علني على القصة» (يظهر لمشاهدي القصة في «أسئلة وأجوبة» دون اسم السائل أبداً) أو «إخفاء السؤال». الرد العلني يُبلَّغ به السائل. وبعد انتهاء القصة يمكن الرد في المحادثة لمدة 7 أيام.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag OFF: no switch, no «اسأل», no menu entry; publishing with questions is refused; every question endpoint answers 404.",
+          "«اسأل» only when the author switched questions on; a closed story answers «الأسئلة مغلقة على هذه القصة».",
+          "Only on a live story the person may see (a private story's questions are 404 outside its audience), never on the own account's stories; 5 questions an hour per story; banned words refused.",
+          "A public answer exposes nothing about the asker in any response: no name, photo or id.",
+          "Each question is answered once (a second answer is 409); in the chat it goes through the normal chat rules, so a block refuses it and the question stays waiting.",
+          "Publicly only while the story is live; in the chat up to 7 days after it ends; «إخفاء السؤال» removes a public answer from the story.",
+          "The business gets one «سؤال جديد» notice per hour, counting up; askers blocked either way or disabled are left out of the inbox.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا زر ولا «اسأل» ولا عنصر في القائمة؛ والنشر مع الأسئلة يُرفض؛ وكل مسارات الأسئلة تجيب 404.",
+          "«اسأل» فقط إذا فعّل صاحب القصة الأسئلة؛ والقصة المغلقة تجيب «الأسئلة مغلقة على هذه القصة».",
+          "فقط على قصة حالية يراها الشخص (أسئلة القصة الخاصة 404 لمن هو خارج جمهورها)، ولا على قصص حسابه؛ 5 أسئلة في الساعة لكل قصة؛ والكلمات المحظورة تُرفض.",
+          "الرد العلني لا يكشف أي شيء عن السائل في أي استجابة: لا اسم ولا صورة ولا معرّف.",
+          "يُجاب على السؤال مرة واحدة (الإجابة الثانية 409)؛ والرد في المحادثة يمر بقواعد المحادثة، فالحظر يمنعه ويبقى السؤال بانتظار الإجابة.",
+          "علناً فقط ما دامت القصة حالية؛ وفي المحادثة حتى 7 أيام بعد انتهائها؛ و«إخفاء السؤال» يزيل الرد العلني من القصة.",
+          "يصل النشاط إشعار «سؤال جديد» واحد في الساعة يزيد عدده؛ ومن بينه وبين النشاط حظر أو حسابه معطّل لا يظهر في الصندوق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: questions.service.spec.ts, questions-inbox.service.spec.ts, questions.notifier.spec.ts, questions.dto.spec.ts, stories.publish-business.spec.ts, stories.controller.spec.ts (API); business-stories/__tests__/questions.spec.tsx, company-more and office-more specs (app).",
+          "Beta, flag on: as a tester office post a story with «الأسئلة» on.",
+          "From a customer account open it, «اسأل» → «كم السعر؟» → «تم إرسال سؤالك»; the office gets «سؤال جديد».",
+          "As the office open «المزيد» → «الأسئلة»: the question under «جديدة»; answer «رد علني على القصة» → it moves to «تمت الإجابة»; the customer gets «تمت الإجابة على سؤالك»; the story shows «أسئلة وأجوبة · 1» without the customer's name.",
+          "Ask another; answer it «رد في المحادثة»: the customer's chat with the office shows «سؤالك على قصتنا: «…»» and the answer.",
+          "«إخفاء السؤال» on the public one: «أسئلة وأجوبة» disappears from the story.",
+        ],
+        ar: [
+          "آلياً: questions.service.spec.ts و questions-inbox.service.spec.ts و questions.notifier.spec.ts و questions.dto.spec.ts و stories.publish-business.spec.ts و stories.controller.spec.ts في الخادم؛ و questions.spec.tsx واختبارات company-more و office-more في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب مختبر انشر قصة مع تفعيل «الأسئلة».",
+          "من حساب عميل افتحها، «اسأل» ← «كم السعر؟» ← «تم إرسال سؤالك»؛ ويصل المكتب «سؤال جديد».",
+          "كالمكتب افتح «المزيد» ← «الأسئلة»: السؤال في «جديدة»؛ أجب «رد علني على القصة» ← ينتقل إلى «تمت الإجابة»؛ ويصل العميل «تمت الإجابة على سؤالك»؛ وتُظهر القصة «أسئلة وأجوبة · 1» دون اسم العميل.",
+          "اسأل سؤالاً آخر وأجب «رد في المحادثة»: تظهر في محادثة العميل مع المكتب «سؤالك على قصتنا: «…»» والجواب.",
+          "«إخفاء السؤال» على الرد العلني: تختفي «أسئلة وأجوبة» من القصة.",
+        ],
+      },
+      updatedIn: "feat/bstories-c3-questions",
+    },
   ],
 };

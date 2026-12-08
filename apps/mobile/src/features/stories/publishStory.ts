@@ -74,6 +74,8 @@ export async function publishStory(
     audience?: StoryAudienceChoice;
     // Business Stories B2 «استطلاع»
     poll?: StoryPollInput;
+    // Business Stories C3 «الأسئلة»
+    questionsEnabled?: boolean;
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
@@ -84,6 +86,7 @@ export async function publishStory(
     // Business Stories A1: only for a private story (none = everyone)
     ...audienceBody(details.audience),
     ...(details.poll ? { poll: details.poll } : {}),
+    ...(details.questionsEnabled ? { questionsEnabled: true } : {}),
   };
   const request = uploadRequest(media);
   return uploadThenPublish<StoryUploadSlot, AuthorStory>({

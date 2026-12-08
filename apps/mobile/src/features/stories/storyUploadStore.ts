@@ -15,6 +15,8 @@ type Details = {
   audience?: StoryAudienceChoice;
   // Business Stories B2 «استطلاع»
   poll?: StoryPollInput;
+  // Business Stories C3 «الأسئلة»
+  questionsEnabled?: boolean;
 };
 
 export interface PendingStoryPost {

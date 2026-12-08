@@ -22,7 +22,10 @@ export function useStoryViewerChrome() {
   const details = useRef<BottomSheetModal>(null);
   // Business Stories B2 «المصوّتون»
   const pollVoters = useRef<BottomSheetModal>(null);
-  const sheets = { report, viewers, delete: deleteSheet, own, block, details, pollVoters };
+  // Business Stories C3 «اسأل» and «أسئلة وأجوبة»
+  const ask = useRef<BottomSheetModal>(null);
+  const publicAnswers = useRef<BottomSheetModal>(null);
+  const sheets = { report, viewers, delete: deleteSheet, own, block, details, pollVoters, ask, publicAnswers };
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuTop, setMenuTop] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
