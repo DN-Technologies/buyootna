@@ -182,6 +182,8 @@ export class PlansService {
           ? `تاريخ الانتهاء: ${formattedExpiry}`
           : `تاريخ الانتهاء: ${formattedExpiry}`,
         createdAt: s.createdAt,
+        // The app formats the dates itself (western digits, «من ← إلى»)
+        expiresAt: expiryDate,
         adsRemaining: s.adsRemaining,
       };
     });

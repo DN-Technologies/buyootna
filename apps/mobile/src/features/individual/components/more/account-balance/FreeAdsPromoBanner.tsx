@@ -10,7 +10,7 @@ interface FreeAdsPromoBannerProps {
 export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps) {
 
   return (
-    <View className="mx-5 mt-4 rounded-[8px] border border-[#ECECEC] bg-white p-3">
+    <View className="w-full rounded-[8px] border border-[#ECECEC] bg-white p-3">
       <View className="flex-row items-center justify-between">
         <View className="mr-3">
           <ExpoImage

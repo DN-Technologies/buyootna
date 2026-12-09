@@ -21,11 +21,15 @@ interface DropdownFieldProps {
   radius?: number;
   // The red * after the label (a locked field has none, Figma 10541:181415)
   required?: boolean;
+  // Label to field, and field to the open panel: 6 and 8 unless a design
+  // says otherwise (the office's «إضافة خدمة», Figma 10562:81778: 12 and 2)
+  labelGap?: number;
+  panelGap?: number;
+  // A flat panel padded evenly, no shadow (Figma 9975:142701)
+  flatPanel?: boolean;
   children: ReactNode;
 }
 
-// The space between the field and its open panel
-const PANEL_GAP = 8;
 
 /**
  * A labelled field that opens an options panel under it (Figma 4410:167341
@@ -46,6 +50,9 @@ export default function DropdownField({
   borderWidth = 1,
   radius = 6,
   required = true,
+  labelGap = 6,
+  panelGap = 8,
+  flatPanel = false,
   children,
 }: DropdownFieldProps) {
   const [panelHeight, setPanelHeight] = useState(0);
@@ -53,12 +60,12 @@ export default function DropdownField({
     ? {
         zIndex: 20,
         elevation: 20,
-        marginBottom: -(panelHeight + PANEL_GAP),
+        marginBottom: -(panelHeight + panelGap),
       }
     : null;
 
   return (
-    <View className="gap-1.5" style={overlay}>
+    <View style={[{ gap: labelGap }, overlay]}>
       <Text
         className={`font-cairo-medium text-[14px] ${locked ? 'text-[#A0A0A0]' : 'text-[#111111]'}`}
         style={{ writingDirection: 'rtl' }}
@@ -104,15 +111,21 @@ export default function DropdownField({
         <View
           testID={`${testID}-options`}
           onLayout={(e) => setPanelHeight(e.nativeEvent.layout.height)}
-          className="max-h-[320px] rounded-[6px] border border-[#ECECEC] bg-white px-[14px] py-3"
+          className={`max-h-[320px] rounded-[6px] border border-[#ECECEC] bg-white ${
+            flatPanel ? 'p-3' : 'px-[14px] py-3'
+          }`}
           style={{
-            marginTop: PANEL_GAP - 6,
+            marginTop: panelGap - labelGap,
             // Hidden for the first frame, until its height is known
             opacity: panelHeight ? 1 : 0,
-            shadowColor: '#212529',
-            shadowOpacity: 0.08,
-            shadowRadius: 4,
-            shadowOffset: { width: 0, height: 2 },
+            ...(flatPanel
+              ? null
+              : {
+                  shadowColor: '#212529',
+                  shadowOpacity: 0.08,
+                  shadowRadius: 4,
+                  shadowOffset: { width: 0, height: 2 },
+                }),
           }}
         >
           <ScrollView

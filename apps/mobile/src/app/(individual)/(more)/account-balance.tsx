@@ -1,9 +1,13 @@
+import { useRouter } from 'expo-router';
 import { RefreshControl, ScrollView, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
+import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import {
   AccountBalanceActions,
-  AccountBalanceHeader,
   AccountBalanceSkeleton,
   AdHistorySection,
   BalanceSummaryCards,
@@ -11,7 +15,14 @@ import {
   useAccountBalance,
 } from '@/features/individual/components/more/account-balance';
 
+/**
+ * «رصيد الحساب» of a person or an office (Figma 10634:93343 empty,
+ * 10634:93463 with bundles): a grey page, the two balances, the last three
+ * bundles and the buttons under them.
+ */
 export default function AccountBalanceScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
   const {
     freeAdsRemaining,
     balanceCounts,
@@ -23,16 +34,23 @@ export default function AccountBalanceScreen() {
   } = useAccountBalance();
 
   return (
-    <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
-      <AccountBalanceHeader />
+    <SafeAreaView
+      className="flex-1 bg-[#F8F8F8]"
+      edges={['top', 'left', 'right']}
+    >
+      <CompanyFormHeader title="رصيد الحساب" onBack={() => router.back()} />
 
       {isLoading ? (
         <AccountBalanceSkeleton />
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}
-          // Room for the fixed actions + bottom inset below the last row
-          contentContainerStyle={{ paddingBottom: 200 }}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 12,
+            paddingBottom: insets.bottom + 16,
+            gap: 20,
+          }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -42,12 +60,17 @@ export default function AccountBalanceScreen() {
           }
         >
           <Text
-            className="mt-4 px-5 text-center font-cairo text-[14px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            className="w-full text-center font-cairo text-[14px] text-[#111111]"
+            style={{
+              lineHeight: 21,
+              letterSpacing: -0.408,
+              writingDirection: 'rtl',
+            }}
           >
             تابع رصيد إعلاناتك واستخدام الباقات الحالية.
           </Text>
 
+          {/* Not in the frames: shows only while free ads are left */}
           {freeAdsRemaining > 0 && (
             <FreeAdsPromoBanner freeAdsRemaining={freeAdsRemaining} />
           )}
@@ -55,10 +78,10 @@ export default function AccountBalanceScreen() {
           <BalanceSummaryCards counts={balanceCounts} />
 
           {hasHistory && <AdHistorySection items={previewHistory} />}
+
+          <AccountBalanceActions hasHistory={hasHistory} />
         </ScrollView>
       )}
-
-      {!isLoading && <AccountBalanceActions hasHistory={hasHistory} />}
     </SafeAreaView>
   );
 }
