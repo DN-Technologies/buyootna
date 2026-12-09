@@ -20,6 +20,8 @@ export const PROPERTY_CATEGORIES: { id: string; label: string }[] = [
   { id: 'RESIDENTIAL', label: 'سكني' },
   { id: 'LAND', label: 'أرض' },
   { id: 'FARM', label: 'مزرعة' },
+  { id: 'INDUSTRIAL', label: 'صناعي' },
+  { id: 'JAKHOUR', label: 'جاخور' },
 ]
 
 // Service-company categories, the same list the mobile app filters by
@@ -111,6 +113,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   CHALET: 'شاليه',
   RESIDENTIAL: 'سكني',
   FARM: 'مزرعة',
+  JAKHOUR: 'جاخور',
 }
 
 // Which fields an ad of each category has, from the requirements document
@@ -161,6 +164,9 @@ const CATEGORY_FIELDS: Record<string, CategoryFields> = {
   INVESTMENT: { ...NONE, propertyAge: true, units: true },
   CHALET: ROOMS_AND_BATHS,
   FARM: { ...NONE, farm: true },
+  // Owner (2026-12-09): صناعي like تجاري, جاخور like مزرعة
+  INDUSTRIAL: { ...NONE, propertyAge: true, units: true },
+  JAKHOUR: { ...NONE, farm: true },
 }
 
 /** The fields of a category; the ones no longer offered keep rooms, baths and age. */
@@ -177,6 +183,8 @@ export const NEW_AD_CATEGORIES = [
   'INVESTMENT',
   'CHALET',
   'FARM',
+  'INDUSTRIAL',
+  'JAKHOUR',
 ]
 
 // نوع التخصيص of land (API LandUse)

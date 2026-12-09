@@ -55,11 +55,13 @@ export const CATEGORY_FIELDS: Record<PropertyCategory, CategoryFields> = {
   CHALET: ROOMS_AND_BATHS,
   // مزروعة، مبنية
   FARM: { ...NONE, farm: true },
+  // Owner (2026-12-09): صناعي like تجاري, جاخور like مزرعة
+  INDUSTRIAL: { ...NONE, propertyAge: true, units: true },
+  JAKHOUR: { ...NONE, farm: true },
   // No longer offered for new ads; existing ads keep what they had
   OFFICE: ROOMS_AND_BATHS,
   VILLA: ROOMS_AND_BATHS,
   RESIDENTIAL: ROOMS_AND_BATHS,
-  INDUSTRIAL: ROOMS_AND_BATHS,
   COASTAL: ROOMS_AND_BATHS,
   PRIVATE: ROOMS_AND_BATHS,
 };

@@ -16,6 +16,7 @@ const PROPERTY_CATEGORY_LABELS: Record<PropertyCategory, string> = {
   BUILDING: 'استثماري',
   LAND: 'استثماري',
   FARM: 'استثماري',
+  JAKHOUR: 'استثماري',
 };
 
 export function mapPropertyCategoryToType(category: PropertyCategory): string {
@@ -38,6 +39,7 @@ const PROPERTY_CATEGORY_FULL_LABELS: Record<PropertyCategory, string> = {
   CHALET: 'شاليه',
   RESIDENTIAL: 'سكني',
   FARM: 'مزرعة',
+  JAKHOUR: 'جاخور',
 };
 
 export function mapPropertyCategoryToLabel(category: PropertyCategory): string {
