@@ -762,5 +762,52 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/account-state",
     },
+    {
+      id: "admin-exceptional-feature-applied",
+      title: {
+        en: "«منح ميزة» really grants every option, with a push and an email",
+        ar: "«منح ميزة» يمنح كل الخيارات فعلياً، مع إشعار خارج التطبيق وبريد إلكتروني",
+      },
+      priority: "P0",
+      story: {
+        en: "Users → a user → الباقة → إضافة ميزة استثنائية (POST /admin/users/:id/exceptional-feature). Before, only الإعلانات did anything: عدد الصور, مدة نشر الإعلان, أولوية الظهور, الظهور في النتائج المميزة and مدة الامتياز were only written to السجل, and البريد الالكتروني sent no email. Now: الإعلانات adds a package of that many ads to the identity shown; the other options apply to those ads AND to the identity's packages still in use (UserPlanSlot perk* columns), until the end of the مدة الامتياز day (the new ads are lost after it; no date = for good). A grant only raises a benefit (more photos, longer run, priority, featured), never lowers what the plan gives. Featured lasts the ad's whole run. The app's photo limit and «مميز» choice follow, since they come from the package list (GET /plans/publish-options). داخل التطبيق = the in-app notice plus a push to every phone of the account, opening رصيد الحساب as that identity; البريد الالكتروني = an email listing what was granted (accounts without an email are skipped). The switches now start off.",
+        ar: "المستخدمون ← مستخدم ← الباقة ← إضافة ميزة استثنائية (POST /admin/users/:id/exceptional-feature). سابقاً كان حقل الإعلانات وحده يعمل: عدد الصور ومدة نشر الإعلان وأولوية الظهور والظهور في النتائج المميزة ومدة الامتياز كانت تُكتب في السجل فقط، والبريد الالكتروني لم يرسل شيئاً. الآن: الإعلانات تضيف باقة بهذا العدد للهوية المعروضة؛ وبقية الخيارات تنطبق على هذه الإعلانات وعلى باقات الهوية المستخدمة حالياً حتى نهاية يوم مدة الامتياز (تنتهي الإعلانات الجديدة بعده؛ بلا تاريخ = دائماً). المنح يرفع الميزة فقط (صور أكثر، مدة أطول، أولوية، تمييز) ولا ينقص ما تعطيه الباقة. التمييز يستمر طوال مدة نشر الإعلان. حد الصور واختيار «مميز» في التطبيق يتبعان ذلك لأنهما من قائمة الباقات. داخل التطبيق = إشعار داخل التطبيق وإشعار على كل هواتف الحساب يفتح رصيد الحساب بتلك الهوية؛ البريد الالكتروني = رسالة بما تم منحه (الحساب بلا بريد يُتخطى). المفاتيح تبدأ مغلقة الآن.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Granting 2 ads with عدد الصور 15 lets the user publish an ad with 15 photos from that package; 16 is refused.",
+          "With الظهور في النتائج المميزة on, an ad published from the identity's packages is featured for its whole run; with أولوية الظهور on it is a priority ad.",
+          "مدة نشر الإعلان 60 publishes ads for 60 days; a smaller number than the plan's changes nothing.",
+          "After the مدة الامتياز day, new ads get the plan's benefits again, and the granted ads can't be used.",
+          "With داخل التطبيق ticked, the phone gets a notification while the app is closed; tapping it opens رصيد الحساب as that identity.",
+          "With البريد الالكتروني ticked, the account's email receives «مميزات استثنائية» listing what was granted.",
+          "A date in the past is refused (400).",
+        ],
+        ar: [
+          "منح إعلانين مع عدد الصور 15 يسمح بنشر إعلان بـ15 صورة من تلك الباقة؛ و16 تُرفض.",
+          "مع تفعيل الظهور في النتائج المميزة يكون الإعلان المنشور من باقات الهوية مميزاً طوال مدته؛ ومع أولوية الظهور يكون إعلاناً ذا أولوية.",
+          "مدة نشر الإعلان 60 تنشر الإعلانات 60 يوماً؛ والرقم الأقل من الباقة لا يغيّر شيئاً.",
+          "بعد يوم مدة الامتياز تعود الإعلانات الجديدة لمزايا الباقة، ولا يمكن استخدام الإعلانات الممنوحة.",
+          "مع اختيار داخل التطبيق يصل إشعار للهاتف والتطبيق مغلق؛ والضغط عليه يفتح رصيد الحساب بتلك الهوية.",
+          "مع اختيار البريد الالكتروني يصل لبريد الحساب «مميزات استثنائية» بما تم منحه.",
+          "التاريخ في الماضي يُرفض (400).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Close the app on a test phone, grant 1 ad with عدد الصور 12, الظهور في النتائج المميزة on, داخل التطبيق ticked — a notification arrives; tap it — رصيد الحساب opens.",
+          "Add an ad as «مميز» with 12 photos from the granted package — accepted, shown as featured.",
+          "Grant with البريد الالكتروني ticked to an account with your email — the email arrives with the list.",
+          "Grant with مدة الامتياز = yesterday — refused.",
+        ],
+        ar: [
+          "أغلق التطبيق على هاتف اختبار، وامنح إعلاناً واحداً بعدد صور 12 مع الظهور في النتائج المميزة واختيار داخل التطبيق — يصل إشعار؛ اضغطه — يفتح رصيد الحساب.",
+          "أضف إعلاناً «مميز» بـ12 صورة من الباقة الممنوحة — يُقبل ويظهر مميزاً.",
+          "امنح مع اختيار البريد الالكتروني لحساب ببريدك — تصل الرسالة بالقائمة.",
+          "امنح مع مدة الامتياز = أمس — يُرفض.",
+        ],
+      },
+      updatedIn: "hotfix/exceptional-feature-real",
+    },
   ],
 };

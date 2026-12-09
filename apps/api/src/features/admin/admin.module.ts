@@ -4,6 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { ADMIN_CONTROLLERS } from './controllers';
 import { AdminService } from './admin.service';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { PushModule } from '../../core/push/push.module';
 import { AdminUsersService } from './services/users/admin-users.service';
 import { AdminIdentityService } from './services/users/admin-identity.service';
 import { AdminExportService } from './services/dashboard/admin-export.service';
@@ -33,6 +34,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
 @Module({
   imports: [
     NotificationsModule,
+    PushModule,
     IdentitiesModule,
     CompanyRequestsModule,
     PlansModule,

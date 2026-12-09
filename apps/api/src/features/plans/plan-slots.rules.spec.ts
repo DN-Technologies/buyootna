@@ -1,4 +1,9 @@
-import { isSlotUsable, slotExpiry, usableSlotWhere } from './plan-slots.rules';
+import {
+  isSlotUsable,
+  slotBenefits,
+  slotExpiry,
+  usableSlotWhere,
+} from './plan-slots.rules';
 
 // «صلاحية انتهاء الباقة»: an office bundle's unused ads are lost after it
 describe('plan slot rules', () => {
@@ -52,5 +57,72 @@ describe('plan slot rules', () => {
       adsRemaining: { gt: 0 },
       OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
     });
+  });
+});
+
+describe('slotBenefits («منح ميزة»)', () => {
+  const plan = {
+    durationDays: 30,
+    maxImagesPerAd: 10,
+    featuredDays: 0,
+    prioritySearch: false,
+  };
+  const now = new Date('2027-01-01T00:00:00Z');
+
+  it("is the plan's without a grant", () => {
+    expect(slotBenefits({ plan }, now)).toEqual(plan);
+  });
+
+  it('raises the benefits while the grant lasts; featured for the whole run', () => {
+    expect(
+      slotBenefits(
+        {
+          plan,
+          perkMaxImagesPerAd: 20,
+          perkDurationDays: 60,
+          perkPrioritySearch: true,
+          perkFeatured: true,
+          perksUntil: new Date('2027-02-01T00:00:00Z'),
+        },
+        now,
+      ),
+    ).toEqual({
+      durationDays: 60,
+      maxImagesPerAd: 20,
+      featuredDays: 60,
+      prioritySearch: true,
+    });
+  });
+
+  it('never lowers a plan benefit', () => {
+    expect(
+      slotBenefits(
+        {
+          plan: { ...plan, featuredDays: 7, prioritySearch: true },
+          perkMaxImagesPerAd: 3,
+          perkDurationDays: 5,
+        },
+        now,
+      ),
+    ).toEqual({
+      durationDays: 30,
+      maxImagesPerAd: 10,
+      featuredDays: 7,
+      prioritySearch: true,
+    });
+  });
+
+  it('back to the plan once the grant ends', () => {
+    expect(
+      slotBenefits(
+        {
+          plan,
+          perkMaxImagesPerAd: 20,
+          perkFeatured: true,
+          perksUntil: new Date('2026-12-31T00:00:00Z'),
+        },
+        now,
+      ),
+    ).toEqual(plan);
   });
 });

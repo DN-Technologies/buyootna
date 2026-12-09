@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from 'src/core/prisma/prisma.service';
-import { usableSlotWhere } from '../../plans/plan-slots.rules';
+import { slotBenefits, usableSlotWhere } from '../../plans/plan-slots.rules';
 
 // The picked package (or free ad) can't be spent. The code tells the app
 // to offer the packages still available rather than a dead-end error, and
@@ -110,9 +110,11 @@ export class PropertiesQuotaService {
       );
     }
 
-    if (imagesCount > slot.plan.maxImagesPerAd) {
+    // The plan's benefits, plus any «منح ميزة» from the admin
+    const benefits = slotBenefits(slot);
+    if (imagesCount > benefits.maxImagesPerAd) {
       throw new BadRequestException(
-        `الباقة المحددة (${slot.plan.name}) تسمح بـ ${slot.plan.maxImagesPerAd} صور كحد أقصى لكل إعلان.`,
+        `الباقة المحددة (${slot.plan.name}) تسمح بـ ${benefits.maxImagesPerAd} صور كحد أقصى لكل إعلان.`,
       );
     }
 
@@ -127,10 +129,7 @@ export class PropertiesQuotaService {
 
     return {
       planSlotId: slot.id,
-      durationDays: slot.plan.durationDays,
-      maxImagesPerAd: slot.plan.maxImagesPerAd,
-      featuredDays: slot.plan.featuredDays,
-      prioritySearch: slot.plan.prioritySearch,
+      ...benefits,
     };
   }
 

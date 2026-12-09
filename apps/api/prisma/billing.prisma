@@ -135,6 +135,15 @@ model UserPlanSlot {
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
+  // «منح ميزة» from the admin: benefits on top of the plan's (null = the
+  // plan's), applied to ads published from this credit until perksUntil
+  // (null = for good). See plan-slots.rules.ts slotBenefits.
+  perkMaxImagesPerAd Int?
+  perkDurationDays   Int?
+  perkPrioritySearch Boolean?
+  perkFeatured       Boolean?
+  perksUntil         DateTime?
+
   plan       Plan       @relation(fields: [planId], references: [id])
   invoice    Invoice?   @relation(fields: [invoiceId], references: [id])
   properties Property[]
