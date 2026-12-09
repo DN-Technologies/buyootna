@@ -87,14 +87,28 @@ const CompanySuccessSheet = forwardRef<
         backgroundStyle={{ backgroundColor: '#FFFFFF', borderRadius: 24 }}
       >
         <SafeBottomSheetView accessible={false}>
-          <View className="items-center gap-5 px-4 pb-6 pt-3">
-            <View className="w-full items-center gap-4">
+          {/* The floating one follows its own frame (Figma 10562:81870):
+              20 / 12 / 24 apart, 16 at the bottom, the title on 22 */}
+          <View
+            className={`items-center px-4 pt-3 ${
+              detached ? 'gap-6 pb-4' : 'gap-5 pb-6'
+            }`}
+          >
+            <View
+              className={`w-full items-center ${detached ? 'gap-5' : 'gap-4'}`}
+            >
               <Image
                 source={require('@/assets/icons/success-icon.svg')}
                 style={{ width: 73.44, height: 75 }}
               />
-              <View className="w-full items-center gap-2">
-                <Text className="text-center font-cairo-semibold text-[20px] leading-[30px] text-[#111111]">
+              <View
+                className={`w-full items-center ${detached ? 'gap-3' : 'gap-2'}`}
+              >
+                <Text
+                  className={`text-center font-cairo-semibold text-[20px] text-[#111111] ${
+                    detached ? 'leading-[22px]' : 'leading-[30px]'
+                  }`}
+                >
                   {title}
                 </Text>
                 {/* No negative letterSpacing: iOS measured the Arabic lines

@@ -33,8 +33,9 @@ const PAGE_BG = '#F8F8F8';
 const FIELD_BORDER = 0.5;
 
 /**
- * An office's «إضافة خدمة» (Figma 11104:91584 empty, 11104:91752 with the
- * type list open, 11104:54723 the grey page with the success sheet over it).
+ * An office's «إضافة خدمة» (Figma 10562:81296 empty, 10562:81778 with the
+ * type list 9975:142701 open, 10562:81895 with the success sheet
+ * 10562:81870 over it; earlier 11104:91584 / 91752 / 54723).
  * «إضافة الخدمة» adds the service straight away (there's no preview step any
  * more) and shows «تمت إضافة الخدمة بنجاح!» (11104:54784).
  */
@@ -43,6 +44,8 @@ export default function OfficeAddServiceScreen() {
   const successRef = useRef<BottomSheetModal>(null);
   const form = useOfficeAddService(() => presentSheet(successRef));
   const enabled = form.canSubmit && !form.saving;
+  // The fields under the open type list fade (Figma 10562:81778)
+  const dim = form.typeOpen ? 0.6 : 1;
 
   return (
     <SafeAreaView
@@ -72,25 +75,32 @@ export default function OfficeAddServiceScreen() {
             isOpen={form.typeOpen}
             onToggle={form.toggleType}
             borderWidth={FIELD_BORDER}
+            // Figma 10562:81778: 12 under the label, the list 2 under the
+            // field, flat and evenly padded, its rows 4 apart
+            labelGap={12}
+            panelGap={2}
+            flatPanel
           >
-            {OFFICE_SERVICE_TYPES.map((type) => (
-              <TouchableOpacity
-                key={type}
-                testID={`office-service-type-${type}`}
-                activeOpacity={0.7}
-                onPress={() => form.pickType(type)}
-                className="h-9 justify-center p-2"
-              >
-                <Text
-                  className={`font-cairo-medium text-[13px] ${
-                    form.type === type ? 'text-[#15304D]' : 'text-[#111111]'
-                  }`}
-                  style={{ lineHeight: 20, ...RTL }}
+            <View className="gap-1">
+              {OFFICE_SERVICE_TYPES.map((type) => (
+                <TouchableOpacity
+                  key={type}
+                  testID={`office-service-type-${type}`}
+                  activeOpacity={0.7}
+                  onPress={() => form.pickType(type)}
+                  className="h-9 justify-center p-2"
                 >
-                  {type}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    className={`font-cairo-medium text-[13px] ${
+                      form.type === type ? 'text-[#15304D]' : 'text-[#111111]'
+                    }`}
+                    style={{ lineHeight: 15.6, ...RTL }}
+                  >
+                    {type}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
           </DropdownField>
 
           <View className="gap-3">
@@ -102,90 +112,90 @@ export default function OfficeAddServiceScreen() {
               placeholder={PLACEHOLDER}
               placeholderTextColor="#979797"
               className="h-[46px] w-full rounded-[8px] border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-              style={{ borderWidth: FIELD_BORDER, ...RTL }}
+              style={{ borderWidth: FIELD_BORDER, opacity: dim, ...RTL }}
             />
           </View>
 
           <View className="gap-1">
-            <View className="gap-3">
-              <FieldLabel text="وصف الخدمة" />
-              <TextInput
-                testID="office-service-description"
-                value={form.description}
-                onChangeText={form.setDescription}
-                placeholder={PLACEHOLDER}
-                placeholderTextColor="#979797"
-                multiline
-                maxLength={OFFICE_SERVICE_DESCRIPTION_MAX}
-                textAlignVertical="top"
-                className="h-[95px] w-full rounded-[8px] border-[#ECECEC] bg-white px-3 pb-8 pt-4 text-right font-cairo text-[14px] text-[#111111]"
-                style={{ borderWidth: FIELD_BORDER, ...RTL }}
-              />
-            </View>
-            <Text
-              testID="office-service-description-note"
-              className="font-cairo-medium text-[13px] text-[#111111]"
-              style={{ lineHeight: 19, ...RTL }}
-            >
-              يجب أن لا يتخطى الوصف {OFFICE_SERVICE_DESCRIPTION_MAX} حرف.
-            </Text>
-          </View>
-        </ScrollView>
-
-        {!form.added && (
-          // The floating bar (Figma 11104:54733): a white pill holding the button
-          <View className="items-center px-4 pb-2 pt-3">
-            <View
-              testID="office-service-actions"
-              className="w-full max-w-[343px] rounded-[44px] border-[#ECECEC] bg-white p-3"
-              style={{ borderWidth: 1.4 }}
-            >
-              <TouchableOpacity
-                testID="office-service-submit"
-                accessibilityRole="button"
-                accessibilityState={{ disabled: !enabled, busy: form.saving }}
-                disabled={!enabled}
-                activeOpacity={0.8}
-                onPress={() => void form.submit()}
-                className="h-12 items-center justify-center rounded-[24px] px-2"
-                style={{
-                  backgroundColor: form.canSubmit ? '#15304D' : '#9FADBE',
-                }}
+              <View className="gap-3">
+                <FieldLabel text="وصف الخدمة" />
+                <TextInput
+                  testID="office-service-description"
+                  value={form.description}
+                  onChangeText={form.setDescription}
+                  placeholder={PLACEHOLDER}
+                  placeholderTextColor="#979797"
+                  multiline
+                  maxLength={OFFICE_SERVICE_DESCRIPTION_MAX}
+                  textAlignVertical="top"
+                  className="h-[95px] w-full rounded-[8px] border-[#ECECEC] bg-white px-3 pb-8 pt-4 text-right font-cairo text-[14px] text-[#111111]"
+                  style={{ borderWidth: FIELD_BORDER, opacity: dim, ...RTL }}
+                />
+              </View>
+              <Text
+                testID="office-service-description-note"
+                className="font-cairo-medium text-[13px] text-[#111111]"
+                style={{ lineHeight: 19, ...RTL }}
               >
-                {form.saving ? (
-                  <ActivityIndicator color="#FFFFFF" />
-                ) : (
-                  <Text
-                    className="font-cairo-bold text-[14px] text-white"
-                    style={{ lineHeight: 22, letterSpacing: 0.28 }}
-                  >
-                    إضافة الخدمة
-                  </Text>
-                )}
-              </TouchableOpacity>
+                يجب أن لا يتخطى الوصف {OFFICE_SERVICE_DESCRIPTION_MAX} حرف.
+              </Text>
             </View>
-          </View>
-        )}
-      </KeyboardAvoidingView>
+          </ScrollView>
 
-      <CompanySuccessSheet
-        ref={successRef}
-        detached
-        handleColor="#FAF2DB"
-        title="تمت إضافة الخدمة بنجاح!"
-        description="الخدمة الآن نشطة ومتاحة في ملفك العقاري. يمكن للمستخدمين تصفحها وبدء التواصل معك مباشرة عبر واتساب، الاتصال، أو المحادثات."
-        primaryLabel="عرض الخدمة"
-        onPrimary={() => {
-          successRef.current?.dismiss();
-          // The office's profile, as users see it
-          if (form.officeId) router.replace(`/office/${form.officeId}` as never);
-        }}
-        secondaryLabel="العودة للرئيسية"
-        onSecondary={() => {
-          successRef.current?.dismiss();
-          resetToIdentityHome('OFFICE');
-        }}
-      />
-    </SafeAreaView>
-  );
-}
+          {!form.added && (
+            // The floating bar (Figma 11104:54733): a white pill holding the button
+            <View className="items-center px-4 pb-2 pt-3">
+              <View
+                testID="office-service-actions"
+                className="w-full max-w-[343px] rounded-[44px] border-[#ECECEC] bg-white p-3"
+                style={{ borderWidth: 1.4 }}
+              >
+                <TouchableOpacity
+                  testID="office-service-submit"
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: !enabled, busy: form.saving }}
+                  disabled={!enabled}
+                  activeOpacity={0.8}
+                  onPress={() => void form.submit()}
+                  className="h-12 items-center justify-center rounded-[24px] px-2"
+                  style={{
+                    backgroundColor: form.canSubmit ? '#15304D' : '#9FADBE',
+                  }}
+                >
+                  {form.saving ? (
+                    <ActivityIndicator color="#FFFFFF" />
+                  ) : (
+                    <Text
+                      className="font-cairo-bold text-[14px] text-white"
+                      style={{ lineHeight: 22, letterSpacing: 0.28 }}
+                    >
+                      إضافة الخدمة
+                    </Text>
+                  )}
+                </TouchableOpacity>
+              </View>
+            </View>
+          )}
+        </KeyboardAvoidingView>
+
+        <CompanySuccessSheet
+          ref={successRef}
+          detached
+          handleColor="#FAF2DB"
+          title="تمت إضافة الخدمة بنجاح!"
+          description="الخدمة الآن نشطة ومتاحة في ملفك العقاري. يمكن للمستخدمين تصفحها وبدء التواصل معك مباشرة عبر واتساب، الاتصال، أو المحادثات."
+          primaryLabel="عرض الخدمة"
+          onPrimary={() => {
+            successRef.current?.dismiss();
+            // The office's profile, as users see it
+            if (form.officeId) router.replace(`/office/${form.officeId}` as never);
+          }}
+          secondaryLabel="العودة للرئيسية"
+          onSecondary={() => {
+            successRef.current?.dismiss();
+            resetToIdentityHome('OFFICE');
+          }}
+        />
+      </SafeAreaView>
+    );
+  }
