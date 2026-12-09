@@ -132,6 +132,11 @@ export class PackageHistoryItemDto {
   @ApiProperty()
   createdAt: Date;
 
+  @ApiProperty({
+    description: 'When the bundle ends (its own expiry, else createdAt + the plan duration)',
+  })
+  expiresAt: Date;
+
   @ApiProperty()
   adsRemaining: number;
 }

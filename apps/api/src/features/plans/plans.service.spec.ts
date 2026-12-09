@@ -102,6 +102,24 @@ describe('PlansService', () => {
     });
   });
 
+  // «رصيد الحساب» (Figma 10634:93463) draws the dates from expiresAt
+  describe('getWallet history dates', () => {
+    it("gives each bundle's end: its own expiry, else createdAt + the plan's days", async () => {
+      const ends = new Date(Date.now() + 10 * 24 * 3600 * 1000);
+      prisma.userPlanSlot.findMany.mockResolvedValue([
+        slot({ id: 'own', expiresAt: ends }),
+        slot({ id: 'plan', expiresAt: null }),
+      ]);
+
+      const { history } = await service.getWallet('identity-1');
+
+      expect(history.find((h) => h.id === 'own')?.expiresAt).toEqual(ends);
+      expect(history.find((h) => h.id === 'plan')?.expiresAt).toEqual(
+        new Date(new Date('2026-09-01').getTime() + 30 * 24 * 3600 * 1000),
+      );
+    });
+  });
+
   // «خصم 10% عند استخدامك كود "BYOUTNA10"» at the top of الباقات
   describe('getPromo', () => {
     const now = new Date('2026-11-11T12:00:00Z');

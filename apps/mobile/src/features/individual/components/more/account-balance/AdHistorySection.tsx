@@ -9,29 +9,40 @@ interface AdHistorySectionProps {
   items: PackageHistoryItem[];
 }
 
+/** «سجل الاعلانات» with «عرض الكل» (Figma 10634:93422). */
 export function AdHistorySection({ items }: AdHistorySectionProps) {
   const router = useRouter();
 
   return (
-    <View className="mt-6 px-5">
-      {/* RTL is forced app-wide: title on the right, عرض الكل on the left */}
-      <View className="mb-4 flex-row items-center justify-between">
-        <Text className="font-cairo-bold text-base text-[#111111]">
+    <View className="w-full gap-[10px]">
+      {/* Forced RTL: the title on the right, «عرض الكل» on the left */}
+      <View className="w-full flex-row items-center gap-2">
+        <Text
+          className="flex-1 font-almarai-bold text-[16px] text-[#111111]"
+          style={{ lineHeight: 22.4, writingDirection: 'rtl' }}
+        >
           سجل الاعلانات
         </Text>
         <TouchableOpacity
+          testID="account-balance-see-all"
           activeOpacity={0.7}
           onPress={() => router.push('/package-history')}
+          className="h-7 items-center justify-center rounded-[24px] px-2"
         >
-          <Text className="font-cairo-semibold text-sm text-[#15304D]">
+          <Text
+            className="font-cairo-semibold text-[14px] text-[#15304D]"
+            style={{ lineHeight: 21, letterSpacing: 0.28 }}
+          >
             عرض الكل
           </Text>
         </TouchableOpacity>
       </View>
 
-      {items.map((item) => (
-        <PackageHistoryRow key={item.id} item={item} />
-      ))}
+      <View className="w-full gap-3">
+        {items.map((item) => (
+          <PackageHistoryRow key={item.id} item={item} />
+        ))}
+      </View>
     </View>
   );
 }
