@@ -28,6 +28,7 @@ export const PROPERTY_CATEGORY_LABELS: Record<PropertyCategory, string> = {
   CHALET: 'شاليه',
   RESIDENTIAL: 'سكني',
   FARM: 'مزرعة',
+  JAKHOUR: 'جاخور',
 };
 
 export const propertyFeedPayload =

@@ -38,16 +38,19 @@ export const PROPERTY_CATEGORIES: PropertyCategoryOption[] = [
   { id: 'investment', apiValue: 'INVESTMENT', label: 'استثماري' },
   { id: 'chalet', apiValue: 'CHALET', label: 'شاليه' },
   { id: 'farm', apiValue: 'FARM', label: 'مزرعة' },
+  // Owner (2026-12-09): offered again / new, after مزرعة
+  { id: 'industrial', apiValue: 'INDUSTRIAL', label: 'صناعي' },
+  { id: 'jakhour', apiValue: 'JAKHOUR', label: 'جاخور' },
   // No longer offered for new ads; existing ads keep them
   { id: 'office', apiValue: 'OFFICE', label: 'مكتب' },
   { id: 'villa', apiValue: 'VILLA', label: 'فيلا' },
   { id: 'residential', apiValue: 'RESIDENTIAL', label: 'سكني' },
-  { id: 'industrial', apiValue: 'INDUSTRIAL', label: 'صناعي' },
   { id: 'coastal', apiValue: 'COASTAL', label: 'ساحلي' },
   { id: 'private', apiValue: 'PRIVATE', label: 'خاص' },
 ];
 
-// The requirements document's eight categories, in its order
+// The requirements document's eight categories, in its order, then صناعي
+// and جاخور (owner, 2026-12-09)
 const SALE_AND_RENT_IDS = [
   'house',
   'apartment',
@@ -57,6 +60,8 @@ const SALE_AND_RENT_IDS = [
   'investment',
   'chalet',
   'farm',
+  'industrial',
+  'jakhour',
 ];
 const EXCHANGE_IDS = ['land', 'house'];
 
@@ -124,6 +129,9 @@ const CATEGORY_FIELDS: Record<string, CategoryFields> = {
   chalet: ROOMS_AND_BATHS,
   // مزروعة، مبنية
   farm: { ...NONE, farm: true },
+  // Owner (2026-12-09): صناعي like تجاري, جاخور like مزرعة
+  industrial: { ...NONE, propertyAge: true, units: true },
+  jakhour: { ...NONE, farm: true },
 };
 
 /**

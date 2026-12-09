@@ -38,6 +38,8 @@ enum PropertyCategory {
   CHALET
   RESIDENTIAL
   FARM
+  // «جاخور», a livestock pen (2026-12-09)
+  JAKHOUR
 }
 
 enum PropertyStatus {

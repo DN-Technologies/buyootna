@@ -60,6 +60,12 @@ describe('category fields (requirements doc, المتغير حسب الفئة)',
     ],
     ['CHALET', ['beds', 'baths', 'propertyAge', 'propertyIncome']],
     ['FARM', ['isCultivated', 'isBuilt', 'propertyIncome']],
+    // Owner (2026-12-09): صناعي like تجاري, جاخور like مزرعة
+    [
+      'INDUSTRIAL',
+      ['propertyAge', 'unitsCount', 'monthlyIncome', 'propertyIncome'],
+    ],
+    ['JAKHOUR', ['isCultivated', 'isBuilt', 'propertyIncome']],
   ])('a %s sale ad keeps only its own fields', (category, fields) => {
     expect(kept(category)).toEqual(fields);
   });
