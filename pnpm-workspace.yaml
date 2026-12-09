@@ -2,6 +2,8 @@ packages:
   - "apps/*"
   - "apps/web/*"
   - "packages/*"
+  # Evaluation tooling only (docs/ai/plans/image-verification/progress.md §18)
+  - "tools/*"
 allowBuilds:
   '@prisma/engines': true
   bcrypt: true

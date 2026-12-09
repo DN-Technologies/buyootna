@@ -1,0 +1,77 @@
+name: AI Image Evaluation Tool
+
+# Tests and strict typecheck of tools/ai-image-evaluation (the isolated
+# harness in docs/ai/plans/image-verification/progress.md §18). Mock provider
+# only: no secrets, no external AI calls, no real images. Separate from
+# ci.yml on purpose, so it never changes the application jobs.
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'tools/ai-image-evaluation/**'
+      - '.github/workflows/ai-image-evaluation.yml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - 'tools/ai-image-evaluation/**'
+      - '.github/workflows/ai-image-evaluation.yml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+  workflow_dispatch:
+
+# Read-only token; the job needs no other permission and no secrets
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & typecheck (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22 is the CI baseline (ci.yml); 24 and 26 are checked as well
+        node: [22, 24, 26]
+    defaults:
+      run:
+        working-directory: tools/ai-image-evaluation
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: 'pnpm'
+
+      # The root lockfile pins TypeScript and @types/node for the typecheck
+      - name: Install workspace dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - name: Strict typecheck
+        run: ../../node_modules/.bin/tsc -p tsconfig.json
+
+      - name: Fixtures are up to date
+        run: |
+          node --experimental-strip-types --no-warnings src/write-fixtures.ts
+          git diff --exit-code -- fixtures/manifest.jsonl
+
+      - name: Tests
+        run: node --experimental-strip-types --no-warnings --test test/*.test.ts
+
+      - name: Mock evaluation run
+        run: >
+          node --experimental-strip-types --no-warnings src/cli.ts
+          --provider mock --manifest fixtures/manifest.jsonl --runs 3
+          --split all --out out/ci --price-as claude-haiku-5-5 --price-date 2026-12-09
