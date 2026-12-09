@@ -18,6 +18,9 @@ export const CATEGORY_OPTIONS: SelectionItem[] = [
   { id: 'land', label: 'أرض' },
   { id: 'building', label: 'عمارة' },
   { id: 'chalet', label: 'شاليه' },
+  // Owner (2026-12-09); the API matches by the upper-cased id
+  { id: 'industrial', label: 'صناعي' },
+  { id: 'jakhour', label: 'جاخور' },
 ];
 
 export const AMENITIES_OPTIONS: SelectionItem[] = [

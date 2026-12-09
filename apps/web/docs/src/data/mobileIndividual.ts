@@ -2969,6 +2969,45 @@ export const mobileIndividual: DocSection = {
       updatedIn: "feat/office-profile-figma",
     },
     {
+      id: 'mobile-add-ad-categories-industrial-jakhour',
+      title: {
+        en: 'Add ad: «صناعي» and «جاخور» categories for sale and rent',
+        ar: 'إضافة إعلان: فئتا «صناعي» و«جاخور» للبيع والإيجار',
+      },
+      priority: 'P2',
+      story: {
+        en: "Owner request (2026-12-09): «فئة العقار» on a sale or rent ad (person and office) now ends with «صناعي» and «جاخور», after مزرعة. صناعي has تجاري's fields (عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري); جاخور has مزرعة's (مزروعة / مبنية). بدل still offers أرض and بيت only. جاخور is a new API category (JAKHOUR, an additive migration); صناعي (INDUSTRIAL) already existed but was no longer offered. Both show on the ad, in alerts' فئة العقار, in the website's search and add-ad form, and in the admin.",
+        ar: "طلب المالك (2026-12-09): «فئة العقار» في إعلان البيع أو الإيجار (للفرد والمكتب) تنتهي الآن بـ«صناعي» و«جاخور» بعد مزرعة. لصناعي حقول تجاري (عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري)، ولجاخور حقول مزرعة (مزروعة / مبنية). والبدل ما زال يعرض أرض وبيت فقط. جاخور فئة جديدة في الـ API (JAKHOUR، ترحيل إضافي)، وصناعي (INDUSTRIAL) كانت موجودة لكنها لم تعد معروضة. وتظهر الفئتان على الإعلان وفي فئة العقار بالتنبيهات وفي بحث الموقع ونموذج إضافة الإعلان فيه وفي لوحة الإدارة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          'Sale and rent: «فئة العقار» lists بيت … مزرعة, then صناعي, جاخور.',
+          'صناعي shows عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري; جاخور shows مزروعة / مبنية.',
+          'بدل lists أرض and بيت only.',
+          'A published صناعي / جاخور ad shows its category label in the app, the website and the admin.',
+        ],
+        ar: [
+          'البيع والإيجار: «فئة العقار» تعرض بيت … مزرعة ثم صناعي وجاخور.',
+          'صناعي يعرض عمر العقار وعدد الوحدات أو المحلات والدخل الشهري؛ وجاخور يعرض مزروعة / مبنية.',
+          'البدل يعرض أرض وبيت فقط.',
+          'إعلان صناعي / جاخور المنشور يعرض اسم فئته في التطبيق والموقع ولوحة الإدارة.',
+        ],
+      },
+      testScenarios: {
+        en: [
+          'As a person and as an office: إضافة إعلان › بيع › فئة العقار › جاخور; fill مزروعة; publish; open the ad.',
+          'Same with صناعي and الإيجار; check عدد الوحدات and الدخل الشهري on the ad.',
+          'Make an alert for جاخور; publish a matching ad: the alert fires.',
+        ],
+        ar: [
+          'كفرد وكمكتب: إضافة إعلان › بيع › فئة العقار › جاخور؛ اختر مزروعة؛ انشر؛ افتح الإعلان.',
+          'كرر مع صناعي والإيجار؛ تحقق من عدد الوحدات والدخل الشهري على الإعلان.',
+          'أنشئ تنبيهاً لجاخور؛ انشر إعلاناً مطابقاً: يصل التنبيه.',
+        ],
+      },
+      updatedIn: 'hotfix/categories-industrial-jakhour',
+    },
+    {
       id: "mobile-add-ad-category-fields",
       title: {
         en: "Add ad: fields follow the property category (requirements document), with phone and WhatsApp toggles",

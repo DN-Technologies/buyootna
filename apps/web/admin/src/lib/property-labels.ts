@@ -17,6 +17,8 @@ export const categoryLabels: Record<string, string> = {
   SHOP: 'محل',
   BUILDING: 'عمارة',
   FARM: 'مزرعة',
+  INDUSTRIAL: 'صناعي',
+  JAKHOUR: 'جاخور',
   CHALET: 'شاليه',
   WAREHOUSE: 'مستودع',
   INVESTMENT: 'استثماري',

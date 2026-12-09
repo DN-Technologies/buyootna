@@ -64,6 +64,8 @@ export const getArabicCategoryLabel = (cat?: string | null): string => {
       return 'شاليه';
     case 'FARM':
       return 'مزرعة';
+    case 'JAKHOUR':
+      return 'جاخور';
     case 'REST_HOUSE':
       return 'استراحة';
     case 'RESIDENTIAL':
