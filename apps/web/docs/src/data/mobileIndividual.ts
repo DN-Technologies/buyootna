@@ -1939,25 +1939,25 @@ export const mobileIndividual: DocSection = {
     {
       id: 'mobile-account-balance-figma',
       title: {
-        en: 'رصيد الحساب as Figma: اعلان عادي / اعلان مميز, white history cards, buttons under the list',
-        ar: 'رصيد الحساب كما في فيجما: اعلان عادي / اعلان مميز، بطاقات سجل بيضاء، والأزرار تحت القائمة',
+        en: 'رصيد الحساب as Figma: free-ad card, مجاني / باقة اساسية / باقة ذهبية, white history cards, buttons under the list',
+        ar: 'رصيد الحساب كما في فيجما: بطاقة الإعلان المجاني، مجاني / باقة اساسية / باقة ذهبية، بطاقات سجل بيضاء، والأزرار تحت القائمة',
       },
       priority: 'P2',
       story: {
-        en: "رصيد الحساب (person and office, Figma 10634:93343 empty and 10634:93463 with bundles) is redrawn: a light grey page; the intro line; two cards side by side, «اعلان عادي» (light blue) on the right and «اعلان مميز» (orange-to-yellow) on the left, each with its label and count on one line (leftover silver credits still count as مميز); «سجل الاعلانات» with «عرض الكل» and the last three bundles as white cards (green dot when active, red when ended, ID on the left); then «إضافة إعلان» (navy) and «استعرض الباقات» (gold outline) under the list instead of pinned to the bottom. With no bundles only a navy «استعرض الباقات» shows. Dates use western digits: an active bundle reads «تاريخ الانتهاء: 12 يوليو 2027», an ended one «12 مارس ← 12 أكتوبر 2027» (the API now also sends expiresAt; older APIs fall back to their text). The «عرض الكل» list shows the same cards on a grey page.",
-        ar: "أعيد رسم رصيد الحساب (للفرد والمكتب، فيجما 10634:93343 فارغ و10634:93463 مع باقات): صفحة رمادية فاتحة؛ سطر التعريف؛ بطاقتان متجاورتان، «اعلان عادي» (أزرق فاتح) على اليمين و«اعلان مميز» (برتقالي إلى أصفر) على اليسار، في كل منهما الاسم والعدد في سطر واحد (الأرصدة الفضية المتبقية ما زالت تُحتسب مميز)؛ «سجل الاعلانات» مع «عرض الكل» وآخر ثلاث باقات كبطاقات بيضاء (نقطة خضراء للنشطة وحمراء للمنتهية، والمعرّف على اليسار)؛ ثم «إضافة إعلان» (كحلي) و«استعرض الباقات» (إطار ذهبي) تحت القائمة بدل تثبيتهما أسفل الشاشة. بلا باقات يظهر «استعرض الباقات» كحلي فقط. التواريخ بالأرقام الإنجليزية: الباقة النشطة «تاريخ الانتهاء: 12 يوليو 2027» والمنتهية «12 مارس ← 12 أكتوبر 2027» (يرسل الـ API الآن expiresAt أيضاً، ومع API أقدم يُعرض نصه). وقائمة «عرض الكل» تعرض البطاقات نفسها على صفحة رمادية.",
+        en: "رصيد الحساب (person and office, Figma 10634:93343 empty and 10634:93463 with bundles) is redrawn: a light grey page; the intro line; «أعلن عن عقارك مجاناً» while free ads are left; three cards side by side, «مجاني» (light green, the free ads left) on the right, «باقة اساسية» (light blue) in the middle and «باقة ذهبية» (orange-to-yellow) on the left, each with its label and count on one line (leftover silver credits still count as ذهبية); «سجل الاعلانات» with «عرض الكل» and the last three bundles as white cards (green dot when active, red when ended, ID on the left); then «إضافة إعلان» (navy) and «استعرض الباقات» (gold outline) under the list instead of pinned to the bottom. With no bundles only a navy «استعرض الباقات» shows. Dates use western digits: an active bundle reads «تاريخ الانتهاء: 12 يوليو 2027», an ended one «12 مارس ← 12 أكتوبر 2027» (the API now also sends expiresAt; older APIs fall back to their text). The «عرض الكل» list shows the same cards on a grey page.",
+        ar: "أعيد رسم رصيد الحساب (للفرد والمكتب، فيجما 10634:93343 فارغ و10634:93463 مع باقات): صفحة رمادية فاتحة؛ سطر التعريف؛ «أعلن عن عقارك مجاناً» ما دامت هناك إعلانات مجانية؛ ثلاث بطاقات متجاورة، «مجاني» (أخضر فاتح، الإعلانات المجانية المتبقية) على اليمين و«باقة اساسية» (أزرق فاتح) في الوسط و«باقة ذهبية» (برتقالي إلى أصفر) على اليسار، في كل منها الاسم والعدد في سطر واحد (الأرصدة الفضية المتبقية ما زالت تُحتسب ذهبية)؛ «سجل الاعلانات» مع «عرض الكل» وآخر ثلاث باقات كبطاقات بيضاء (نقطة خضراء للنشطة وحمراء للمنتهية، والمعرّف على اليسار)؛ ثم «إضافة إعلان» (كحلي) و«استعرض الباقات» (إطار ذهبي) تحت القائمة بدل تثبيتهما أسفل الشاشة. بلا باقات يظهر «استعرض الباقات» كحلي فقط. التواريخ بالأرقام الإنجليزية: الباقة النشطة «تاريخ الانتهاء: 12 يوليو 2027» والمنتهية «12 مارس ← 12 أكتوبر 2027» (يرسل الـ API الآن expiresAt أيضاً، ومع API أقدم يُعرض نصه). وقائمة «عرض الكل» تعرض البطاقات نفسها على صفحة رمادية.",
       },
       acceptanceCriteria: {
         en: [
           'The page is light grey; the header is the back arrow on the right and «رصيد الحساب» centred.',
-          '«اعلان عادي» (light blue) is on the right, «اعلان مميز» (orange-yellow) on the left, label and number on one line.',
+          '«مجاني» (light green) on the right, «باقة اساسية» (light blue), «باقة ذهبية» (orange-yellow) on the left, label and number on one line; «أعلن عن عقارك مجاناً» above them only while free ads are left.',
           'History rows are white cards: dot + name + date on the right, ID on the left; green dot active, red ended.',
           'Active: «تاريخ الانتهاء: <day month year>»; ended: «<day month> ← <day month year>»; western digits.',
           'With history: «إضافة إعلان» navy then «استعرض الباقات» gold outline, right under the list. Without: one navy «استعرض الباقات», no history.',
         ],
         ar: [
           'الصفحة رمادية فاتحة؛ الترويسة سهم الرجوع يميناً و«رصيد الحساب» في الوسط.',
-          '«اعلان عادي» (أزرق فاتح) يميناً و«اعلان مميز» (برتقالي أصفر) يساراً، الاسم والرقم في سطر واحد.',
+          '«مجاني» (أخضر فاتح) يميناً ثم «باقة اساسية» (أزرق فاتح) ثم «باقة ذهبية» (برتقالي أصفر) يساراً، الاسم والرقم في سطر واحد؛ و«أعلن عن عقارك مجاناً» فوقها فقط ما دامت هناك إعلانات مجانية.',
           'صفوف السجل بطاقات بيضاء: النقطة والاسم والتاريخ يميناً والمعرّف يساراً؛ نقطة خضراء للنشطة وحمراء للمنتهية.',
           'النشطة: «تاريخ الانتهاء: <يوم شهر سنة>»؛ المنتهية: «<يوم شهر> ← <يوم شهر سنة>»؛ بالأرقام الإنجليزية.',
           'مع سجل: «إضافة إعلان» كحلي ثم «استعرض الباقات» بإطار ذهبي، مباشرة تحت القائمة. بدونه: «استعرض الباقات» كحلي واحد بلا سجل.',
@@ -1965,12 +1965,12 @@ export const mobileIndividual: DocSection = {
       },
       testScenarios: {
         en: [
-          'A new account: المزيد → رصيد الحساب shows 0 and 0 and only «استعرض الباقات».',
+          'A new account with its free ad: «أعلن عن عقارك مجاناً», مجاني 1, اساسية 0, ذهبية 0 and only «استعرض الباقات».',
           'An account with an active and an ended bundle: check the cards, dots, dates and both buttons; «عرض الكل» opens the full list with the same cards.',
           'Repeat from an office account (المزيد → رصيد الحساب).',
         ],
         ar: [
-          'حساب جديد: المزيد ← رصيد الحساب يعرض 0 و0 و«استعرض الباقات» فقط.',
+          'حساب جديد بإعلانه المجاني: «أعلن عن عقارك مجاناً» ومجاني 1 واساسية 0 وذهبية 0 و«استعرض الباقات» فقط.',
           'حساب فيه باقة نشطة وأخرى منتهية: تحقق من البطاقات والنقاط والتواريخ والزرين؛ و«عرض الكل» يفتح القائمة الكاملة بالبطاقات نفسها.',
           'كرر من حساب مكتب (المزيد ← رصيد الحساب).',
         ],

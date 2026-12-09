@@ -16,9 +16,10 @@ import {
 } from '@/features/individual/components/more/account-balance';
 
 /**
- * «رصيد الحساب» of a person or an office (Figma 10634:93343 empty,
- * 10634:93463 with bundles): a grey page, the two balances, the last three
- * bundles and the buttons under them.
+ * «رصيد الحساب» of a person or an office (owner's frames, 2026-12-09): a
+ * grey page, «أعلن عن عقارك مجاناً» while free ads are left, the three
+ * balances (مجاني / باقة اساسية / باقة ذهبية), the last three bundles and
+ * the buttons under them.
  */
 export default function AccountBalanceScreen() {
   const router = useRouter();
@@ -70,12 +71,15 @@ export default function AccountBalanceScreen() {
             تابع رصيد إعلاناتك واستخدام الباقات الحالية.
           </Text>
 
-          {/* Not in the frames: shows only while free ads are left */}
+          {/* «أعلن عن عقارك مجاناً» while free ads are left */}
           {freeAdsRemaining > 0 && (
             <FreeAdsPromoBanner freeAdsRemaining={freeAdsRemaining} />
           )}
 
-          <BalanceSummaryCards counts={balanceCounts} />
+          <BalanceSummaryCards
+            counts={balanceCounts}
+            freeAdsRemaining={freeAdsRemaining}
+          />
 
           {hasHistory && <AdHistorySection items={previewHistory} />}
 
