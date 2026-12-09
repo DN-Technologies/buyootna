@@ -180,8 +180,12 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     await fireEvent.press(getByText('الاعلانات'));
     expect(router.push).toHaveBeenCalledWith('/(office)/office-properties');
 
+    // The office's own «إضافة خدمة», never the company's with «التخصص»
     await fireEvent.press(getByText('الخدمات'));
-    expect(router.push).toHaveBeenCalledWith('/add-service');
+    expect(router.push).toHaveBeenCalledWith(
+      '/(office)/(listing)/office-add-service',
+    );
+    expect(router.push).not.toHaveBeenCalledWith('/add-service');
 
     await fireEvent.press(getByText('المحادثات'));
     expect(router.push).toHaveBeenCalledWith('/(office)/office-chats');
