@@ -49,6 +49,8 @@ export interface PackageHistoryItem {
   status: 'ACTIVE' | 'EXPIRED';
   dateText: string;
   createdAt: string;
+  // When the bundle ends; older APIs leave it out (then dateText is shown)
+  expiresAt?: string;
 }
 
 export interface WalletHistoryItem extends PackageHistoryItem {
