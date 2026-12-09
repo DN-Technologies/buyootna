@@ -1,18 +1,28 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { AdminPlansService } from './admin-plans.service';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { PlansService } from '../../../plans/plans.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
+import { PushService } from '../../../../core/push/push.service';
+import { MailService } from '../../../../core/mail/mail.service';
 
 describe('AdminPlansService', () => {
   let service: AdminPlansService;
   let prisma: {
     plan: { findUnique: jest.Mock; findFirst: jest.Mock };
-    userPlanSlot: { create: jest.Mock; findFirst: jest.Mock };
+    userPlanSlot: {
+      create: jest.Mock;
+      findFirst: jest.Mock;
+      updateMany: jest.Mock;
+    };
+    user: { findUnique: jest.Mock };
     identity: { findMany: jest.Mock; findFirst: jest.Mock };
+    session: { findMany: jest.Mock };
   };
+  let push: { sendToTokens: jest.Mock };
+  let mail: { sendMail: jest.Mock };
   let plansService: { getAccountWallet: jest.Mock };
   let notifications: { create: jest.Mock };
   let auditLog: { log: jest.Mock };
@@ -30,6 +40,12 @@ describe('AdminPlansService', () => {
       userPlanSlot: {
         create: jest.fn().mockResolvedValue({ id: 'slot-1' }),
         findFirst: jest.fn().mockResolvedValue(null),
+        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+      },
+      user: {
+        findUnique: jest
+          .fn()
+          .mockResolvedValue({ email: 'user@example.com', name: 'سارة' }),
       },
       // The account's personas: credits land on the individual by default
       identity: {
@@ -39,7 +55,17 @@ describe('AdminPlansService', () => {
         ]),
         findFirst: jest.fn().mockResolvedValue({ id: 'identity-company' }),
       },
+      session: {
+        findMany: jest
+          .fn()
+          .mockResolvedValue([
+            { pushToken: 'ExponentPushToken[a]' },
+            { pushToken: null },
+          ]),
+      },
     };
+    push = { sendToTokens: jest.fn().mockResolvedValue(undefined) };
+    mail = { sendMail: jest.fn().mockResolvedValue({ success: true }) };
     plansService = {
       getAccountWallet: jest.fn().mockResolvedValue({ freeAdsRemaining: 0 }),
     };
@@ -53,6 +79,8 @@ describe('AdminPlansService', () => {
         { provide: PlansService, useValue: plansService },
         { provide: NotificationsService, useValue: notifications },
         { provide: AdminAuditLogService, useValue: auditLog },
+        { provide: PushService, useValue: push },
+        { provide: MailService, useValue: mail },
       ],
     }).compile();
 
@@ -150,6 +178,19 @@ describe('AdminPlansService', () => {
   });
 
   describe('grantExceptionalFeature', () => {
+    const TYPES: Record<string, string> = {
+      'identity-individual': 'INDIVIDUAL',
+      'identity-company': 'COMPANY',
+    };
+    beforeEach(() => {
+      prisma.identity.findFirst.mockImplementation(
+        ({ where }: { where: { id: string } }) =>
+          Promise.resolve(
+            TYPES[where.id] ? { id: where.id, type: TYPES[where.id] } : null,
+          ),
+      );
+    });
+
     it('creates a slot with adsCount when provided, reusing the current plan', async () => {
       prisma.userPlanSlot.findFirst.mockResolvedValue({ planId: 'plan-9' });
 
@@ -166,17 +207,24 @@ describe('AdminPlansService', () => {
           userId: 'user-1',
           adsRemaining: 3,
           status: 'ACTIVE',
+          expiresAt: null,
+          perkMaxImagesPerAd: null,
+          perkDurationDays: null,
+          perkPrioritySearch: null,
+          perkFeatured: null,
+          perksUntil: null,
         },
       });
+      // Nothing to add to the packages already in use
+      expect(prisma.userPlanSlot.updateMany).not.toHaveBeenCalled();
     });
 
     it('falls back to the default active plan when the user has no slot history', async () => {
       await service.grantExceptionalFeature(
         'user-1',
-        { adsCount: 3 },
+        { adsCount: 1 },
         'admin-1',
       );
-
       expect(prisma.userPlanSlot.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ planId: 'default-plan' }),
@@ -184,25 +232,176 @@ describe('AdminPlansService', () => {
       );
     });
 
-    it('does not create a slot when adsCount is not provided', async () => {
-      await service.grantExceptionalFeature('user-1', {}, 'admin-1');
+    it('gives the new ads and the packages in use the benefits, until the chosen day', async () => {
+      prisma.userPlanSlot.updateMany.mockResolvedValue({ count: 2 });
+      const res = await service.grantExceptionalFeature(
+        'user-1',
+        {
+          identityId: 'identity-company',
+          adsCount: 2,
+          photosCount: 15,
+          durationDays: 60,
+          priorityVisibility: true,
+          featuredResultsVisibility: true,
+          expiryDate: '2099-03-12',
+        },
+        'admin-1',
+      );
+      const perks = {
+        perkMaxImagesPerAd: 15,
+        perkDurationDays: 60,
+        perkPrioritySearch: true,
+        perkFeatured: true,
+        perksUntil: new Date('2099-03-13T00:00:00.000Z'),
+      };
+      expect(prisma.userPlanSlot.updateMany).toHaveBeenCalledWith({
+        where: expect.objectContaining({
+          identityId: 'identity-company',
+          status: 'ACTIVE',
+        }),
+        data: perks,
+      });
+      expect(prisma.userPlanSlot.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          identityId: 'identity-company',
+          adsRemaining: 2,
+          expiresAt: new Date('2099-03-13T00:00:00.000Z'),
+          ...perks,
+        }),
+      });
+      expect(res).toEqual({
+        message: 'تم منح المميزات الاستثنائية بنجاح',
+        upgradedPackages: 2,
+      });
+    });
+
+    it('turned-off switches grant nothing (never take a plan benefit away)', async () => {
+      await service.grantExceptionalFeature(
+        'user-1',
+        {
+          photosCount: 8,
+          priorityVisibility: false,
+          featuredResultsVisibility: false,
+        },
+        'admin-1',
+      );
+      expect(prisma.userPlanSlot.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            perkMaxImagesPerAd: 8,
+            perkPrioritySearch: null,
+            perkFeatured: null,
+          }),
+        }),
+      );
+    });
+
+    it('refuses an expiry date in the past', async () => {
+      await expect(
+        service.grantExceptionalFeature(
+          'user-1',
+          { adsCount: 1, expiryDate: '2020-01-01' },
+          'admin-1',
+        ),
+      ).rejects.toThrow(BadRequestException);
       expect(prisma.userPlanSlot.create).not.toHaveBeenCalled();
     });
 
-    it('best-effort notifies when notifyEmail or notifyApp is set', async () => {
+    it('does not notify when neither channel is requested', async () => {
       await service.grantExceptionalFeature(
         'user-1',
-        { notifyEmail: true },
+        { adsCount: 1 },
         'admin-1',
       );
+      expect(notifications.create).not.toHaveBeenCalled();
+      expect(push.sendToTokens).not.toHaveBeenCalled();
+      expect(mail.sendMail).not.toHaveBeenCalled();
+    });
+
+    it("«داخل التطبيق»: in-app notice and a push to the account's phones", async () => {
+      await service.grantExceptionalFeature(
+        'user-1',
+        { identityId: 'identity-company', adsCount: 2, notifyApp: true },
+        'admin-1',
+      );
+      const body = 'قامت الإدارة بمنح حسابك مميزات استثنائية 2 إعلان.';
       expect(notifications.create).toHaveBeenCalledWith(
-        expect.objectContaining({ userId: 'user-1' }),
+        expect.objectContaining({
+          identityId: 'identity-company',
+          body,
+          data: { route: '/company-account-balance' },
+        }),
+      );
+      expect(push.sendToTokens).toHaveBeenCalledWith(['ExponentPushToken[a]'], {
+        title: 'مميزات استثنائية',
+        body,
+        data: {
+          type: 'ADMIN_CUSTOM_MESSAGE',
+          route: '/company-account-balance',
+          identityId: 'identity-company',
+        },
+      });
+      expect(mail.sendMail).not.toHaveBeenCalled();
+    });
+
+    it('opens «رصيد الحساب» for an individual or office persona', async () => {
+      await service.grantExceptionalFeature(
+        'user-1',
+        { adsCount: 1, notifyApp: true },
+        'admin-1',
+      );
+      expect(push.sendToTokens).toHaveBeenCalledWith(
+        ['ExponentPushToken[a]'],
+        expect.objectContaining({
+          data: expect.objectContaining({
+            route: '/account-balance',
+            identityId: 'identity-individual',
+          }),
+        }),
       );
     });
 
-    it('does not notify when neither channel is requested', async () => {
-      await service.grantExceptionalFeature('user-1', {}, 'admin-1');
+    it('«البريد الالكتروني»: emails what was granted', async () => {
+      await service.grantExceptionalFeature(
+        'user-1',
+        { adsCount: 3, photosCount: 12, notifyEmail: true },
+        'admin-1',
+      );
+      expect(mail.sendMail).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: 'user@example.com',
+          subject: 'مميزات استثنائية',
+          html: expect.stringContaining('حتى 12 صورة لكل إعلان'),
+        }),
+      );
       expect(notifications.create).not.toHaveBeenCalled();
+    });
+
+    it('skips the email for an account without one', async () => {
+      prisma.user.findUnique.mockResolvedValue({ email: null, name: 'x' });
+      await service.grantExceptionalFeature(
+        'user-1',
+        { adsCount: 1, notifyEmail: true },
+        'admin-1',
+      );
+      expect(mail.sendMail).not.toHaveBeenCalled();
+    });
+
+    it('still grants when the push or the email fails', async () => {
+      push.sendToTokens.mockRejectedValue(new Error('expo down'));
+      mail.sendMail.mockRejectedValue(new Error('resend down'));
+      await expect(
+        service.grantExceptionalFeature(
+          'user-1',
+          { adsCount: 1, notifyApp: true, notifyEmail: true },
+          'admin-1',
+        ),
+      ).resolves.toEqual(
+        expect.objectContaining({
+          message: 'تم منح المميزات الاستثنائية بنجاح',
+        }),
+      );
+      expect(prisma.userPlanSlot.create).toHaveBeenCalled();
     });
 
     it('logs EXCEPTIONAL_FEATURE_GRANTED with the form fields as metadata', async () => {
@@ -220,6 +419,7 @@ describe('AdminPlansService', () => {
           metadata: expect.objectContaining({
             photosCount: 10,
             priorityVisibility: true,
+            upgradedPackages: 0,
           }),
         }),
       );
