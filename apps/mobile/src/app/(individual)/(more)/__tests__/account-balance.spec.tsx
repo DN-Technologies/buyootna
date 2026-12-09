@@ -67,10 +67,11 @@ describe('AccountBalanceScreen', () => {
     const { findByText, getByText, queryByText } = await renderScreen();
 
     expect(await findByText('الباقة 1')).toBeTruthy();
-    expect(getByText('2')).toBeTruthy(); // اعلان عادي
-    expect(getByText('1')).toBeTruthy(); // اعلان مميز = the silver credit
-    expect(getByText('اعلان عادي')).toBeTruthy();
-    expect(getByText('اعلان مميز')).toBeTruthy();
+    expect(getByText('2')).toBeTruthy(); // باقة اساسية
+    expect(getByText('1')).toBeTruthy(); // باقة ذهبية = the silver credit
+    expect(getByText('مجاني')).toBeTruthy();
+    expect(getByText('باقة اساسية')).toBeTruthy();
+    expect(getByText('باقة ذهبية')).toBeTruthy();
     expect(getByText('ID:3')).toBeTruthy();
     expect(queryByText('الباقة 4')).toBeNull();
   });
@@ -91,7 +92,7 @@ describe('AccountBalanceScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/plans');
   });
 
-  it('empty (Figma 10634:93343): 0 and 0, only «استعرض الباقات», no history', async () => {
+  it('empty: 0 / 0 / 0, no free-ad card, only «استعرض الباقات», no history', async () => {
     (plansService.getWallet as jest.Mock).mockResolvedValue({
       freeAdsRemaining: 0,
       slots: [],
@@ -101,11 +102,26 @@ describe('AccountBalanceScreen', () => {
     const { findByText, getAllByText, queryByText, queryByTestId } =
       await renderScreen();
 
-    expect(await findByText('اعلان عادي')).toBeTruthy();
-    expect(getAllByText('0')).toHaveLength(2);
+    expect(await findByText('باقة اساسية')).toBeTruthy();
+    expect(getAllByText('0')).toHaveLength(3);
+    expect(queryByText('أعلن عن عقارك مجاناً')).toBeNull();
     expect(queryByText('سجل الاعلانات')).toBeNull();
     expect(queryByTestId('account-balance-add-ad')).toBeNull();
     expect(getAllByText('استعرض الباقات')).toHaveLength(1);
+  });
+
+  it('free ads left: «أعلن عن عقارك مجاناً» above the cards, and «مجاني» counts them', async () => {
+    (plansService.getWallet as jest.Mock).mockResolvedValue({
+      ...wallet,
+      freeAdsRemaining: 1,
+      balanceCounts: { gold: 5, silver: 0, regular: 15 },
+    });
+    const { findByText, getByText } = await renderScreen();
+
+    expect(await findByText('أعلن عن عقارك مجاناً')).toBeTruthy();
+    expect(getByText('مجاني')).toBeTruthy();
+    expect(getByText('15')).toBeTruthy();
+    expect(getByText('5')).toBeTruthy();
   });
 
   it('opens the full history from عرض الكل', async () => {

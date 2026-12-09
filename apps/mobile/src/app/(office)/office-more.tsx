@@ -149,7 +149,11 @@ export default function OfficeMoreScreen() {
                   title="الخدمات"
                   compact
                   chevronColor="#6B6A6A"
-                  onPress={() => router.push('/add-service')}
+                  // The office's own «إضافة خدمة» (Figma 10562:81296), not
+                  // the company's one with «التخصص»: an office has none
+                  onPress={() =>
+                    router.push('/(office)/(listing)/office-add-service')
+                  }
                 />
                 {/* Business Stories A3: offices get «قائمة العملاء» too */}
                 {clientBookOn && (
