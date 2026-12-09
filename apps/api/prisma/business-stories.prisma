@@ -204,3 +204,21 @@ model StoryQuestion {
   // The rate limit: a persona's recent questions on a story
   @@index([askerIdentityId, storyId, createdAt])
 }
+
+// B3 «أوقات المعاينة»: a business's weekly viewing hours, in Kuwait time
+// (UTC+3, no daylight saving). Customers book a free slot inside them;
+// the booking is a chat appointment the business accepts (owner,
+// decisions 30-31)
+model ViewingWindow {
+  id                 String   @id @default(uuid())
+  businessIdentityId String
+  business           Identity @relation("ViewingWindows", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  // 0 = Sunday … 6 = Saturday
+  weekday            Int      @db.SmallInt
+  // Minutes after midnight; the window is [startMinute, endMinute)
+  startMinute        Int      @db.SmallInt
+  endMinute          Int      @db.SmallInt
+  slotMinutes        Int      @default(30) @db.SmallInt
+
+  @@index([businessIdentityId, weekday])
+}

@@ -73,6 +73,7 @@ model Identity {
   storyEvents          StoryEvent[]              @relation("StoryEventActor")
   storyPollVotes       StoryPollVote[]           @relation("StoryPollVotes")
   storyQuestions       StoryQuestion[]           @relation("StoryQuestionsAsked")
+  viewingWindows       ViewingWindow[]           @relation("ViewingWindows")
   leadsOfBusiness      Lead[]                    @relation("LeadsOfBusiness")
   leadsAsCustomer      Lead[]                    @relation("LeadsAsCustomer")
   reportsFiled         Report[]                  @relation("ReporterIdentityReports")

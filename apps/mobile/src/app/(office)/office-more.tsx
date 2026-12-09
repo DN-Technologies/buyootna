@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   BillIcon,
+  CalendarClockIcon,
   ChatIcon,
   ClientsIcon,
   DealsIcon,
@@ -178,6 +179,16 @@ export default function OfficeMoreScreen() {
                     compact
                     chevronColor="#6B6A6A"
                     onPress={() => router.push('/questions' as never)}
+                  />
+                )}
+                {/* Business Stories B3 «أوقات المعاينة» */}
+                {clientBookOn && (
+                  <MenuItem
+                    icon={CalendarClockIcon}
+                    title="أوقات المعاينة"
+                    compact
+                    chevronColor="#6B6A6A"
+                    onPress={() => router.push('/viewing-hours' as never)}
                   />
                 )}
               </View>

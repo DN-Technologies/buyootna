@@ -25,6 +25,8 @@ import {
 import { QuestionsInboxService } from './questions/questions-inbox.service';
 import { QuestionsNotifier } from './questions/questions.notifier';
 import { QuestionsService } from './questions/questions.service';
+import { ViewingsController } from './viewings/viewings.controller';
+import { ViewingsService } from './viewings/viewings.service';
 
 /**
  * Business Stories (docs/business-stories/): every route behind the
@@ -46,6 +48,7 @@ import { QuestionsService } from './questions/questions.service';
     PollsController,
     StoryQuestionsController,
     QuestionsInboxController,
+    ViewingsController,
   ],
   providers: [
     ClientListsService,
@@ -58,6 +61,7 @@ import { QuestionsService } from './questions/questions.service';
     QuestionsService,
     QuestionsInboxService,
     QuestionsNotifier,
+    ViewingsService,
     BusinessStoriesGuard,
   ],
 })

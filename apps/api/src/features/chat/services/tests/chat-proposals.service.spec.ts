@@ -114,6 +114,51 @@ describe('ChatProposalsService', () => {
     });
   });
 
+  describe('createFor (Business Stories B3 viewings)', () => {
+    const appointment = {
+      kind: 'APPOINTMENT' as const,
+      scheduledAt: new Date('2026-12-08T13:30:00.000Z'),
+      amount: null,
+      period: null,
+      note: null,
+      counterOfId: null,
+    };
+
+    it('writes the viewing link with the appointment', async () => {
+      await service.createFor(prisma, {
+        identityId: 'cust',
+        conversationId: 'c1',
+        messageId: 'm1',
+        proposal: appointment,
+        viewing: { businessIdentityId: 'biz', storyId: 's1', propertyId: 'p1' },
+      });
+      expect(prisma.chatProposal.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            viewingBusinessId: 'biz',
+            viewingStoryId: 's1',
+            viewingPropertyId: 'p1',
+          }),
+        }),
+      );
+    });
+
+    it('no link: a plain appointment', async () => {
+      await service.createFor(prisma, {
+        identityId: 'cust',
+        conversationId: 'c1',
+        messageId: 'm1',
+        proposal: appointment,
+      });
+      const data = (
+        prisma.chatProposal.create.mock.calls[0] as [
+          { data: Record<string, unknown> },
+        ]
+      )[0].data;
+      expect(data).not.toHaveProperty('viewingBusinessId');
+    });
+  });
+
   describe('createFor (counter-offers)', () => {
     const counter = {
       kind: 'OFFER' as const,

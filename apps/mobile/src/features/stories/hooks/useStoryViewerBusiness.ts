@@ -50,6 +50,8 @@ export function useStoryViewerBusiness(params: {
   // The story whose «اسأل» / «أسئلة وأجوبة» sheet is open
   const [askFor, setAskFor] = useState<string | null>(null);
   const [answersFor, setAnswersFor] = useState<string | null>(null);
+  // B3: the story whose «حجز معاينة» sheet is open (its slots load then)
+  const [viewingFor, setViewingFor] = useState<string | null>(null);
   return {
     on,
     interest,
@@ -66,6 +68,8 @@ export function useStoryViewerBusiness(params: {
     setAskFor,
     answersFor,
     setAnswersFor,
+    viewingFor,
+    setViewingFor,
   };
 }
 

@@ -1,3 +1,4 @@
+import type { ViewingLink } from './services/chat-proposals.service';
 import { Injectable } from '@nestjs/common';
 
 import { PresenceService } from '../../core/trust-signals/presence.service';
@@ -108,8 +109,15 @@ export class ChatService {
     sender: { userId: string; identityId: string },
     conversationId: string,
     dto: SendMessageDto,
+    // Server-side only (Business Stories B3 viewings)
+    options?: { viewing?: ViewingLink },
   ) {
-    return this.messagesService.sendMessage(sender, conversationId, dto);
+    return this.messagesService.sendMessage(
+      sender,
+      conversationId,
+      dto,
+      options,
+    );
   }
 
   // Whether this persona takes part in the conversation
