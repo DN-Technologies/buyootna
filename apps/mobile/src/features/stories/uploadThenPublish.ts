@@ -16,7 +16,8 @@ const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * poster and the file together; the file's progress is reported), then publish (the
  * server checks the files). A failed upload is retried once with the same
  * links while they are valid, otherwise with a new slot; a publish that finds
- * the files not there yet is retried once.
+ * the files not there yet is retried once. Once `signal` is aborted nothing
+ * more is sent: no retry, no new slot, no publish.
  */
 export async function uploadThenPublish<S extends Slot, Result>({
   createSlot,
@@ -28,6 +29,7 @@ export async function uploadThenPublish<S extends Slot, Result>({
   uploadError,
   onProgress,
   now = Date.now,
+  signal,
 }: {
   createSlot: () => Promise<S>;
   put: (
@@ -44,7 +46,11 @@ export async function uploadThenPublish<S extends Slot, Result>({
   uploadError: (status: number) => Error;
   onProgress?: (fraction: number) => void;
   now?: () => number;
+  signal?: AbortSignal;
 }): Promise<Result> {
+  const stopIfCancelled = () => {
+    if (signal?.aborted) throw new Error('cancelled');
+  };
   const ok = (status: number) => status >= 200 && status < 300;
   const safePut = (...args: Parameters<typeof put>) =>
     put(...args).catch(() => 0);
@@ -58,13 +64,18 @@ export async function uploadThenPublish<S extends Slot, Result>({
     return ok(posterStatus) ? mediaStatus : posterStatus;
   };
 
+  stopIfCancelled();
   let slot = await createSlot();
+  stopIfCancelled();
   let status = await upload(slot);
+  stopIfCancelled();
   if (!ok(status)) {
     if (Date.parse(slot.uploadUrlExpiresAt) <= now()) {
       slot = await createSlot();
+      stopIfCancelled();
     }
     status = await upload(slot);
+    stopIfCancelled();
   }
   if (!ok(status)) throw uploadError(status);
 
@@ -74,6 +85,7 @@ export async function uploadThenPublish<S extends Slot, Result>({
   } catch (error) {
     if (errorCode(error) !== incompleteCode) throw error;
     await delay(1000);
+    stopIfCancelled();
     return publish(published);
   }
 }

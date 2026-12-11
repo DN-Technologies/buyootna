@@ -14,6 +14,8 @@ interface Props {
   isMine: boolean;
   onClose: () => void;
   onAdd: () => void;
+  // The trash on an own story
+  onDelete: () => void;
   onOptions: () => void;
   // Where the ⋮ menu opens: just under ⋮
   onMenuTop: (top: number) => void;
@@ -29,6 +31,7 @@ export default function StoryViewerTop({
   isMine,
   onClose,
   onAdd,
+  onDelete,
   onOptions,
   onMenuTop,
 }: Props) {
@@ -46,7 +49,7 @@ export default function StoryViewerTop({
           author={author.author}
           publishedAt={story.publishedAt}
           onClose={onClose}
-          own={isMine ? { onAdd } : undefined}
+          own={isMine ? { onAdd, onDelete } : undefined}
           onOptions={onOptions}
         />
       </View>

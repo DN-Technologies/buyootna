@@ -1,7 +1,13 @@
 import { Feather } from '@expo/vector-icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+
+import { TrashOutlineIcon } from '@/assets/icons/activity';
+import { storiesService } from '@/shared/api/stories.service';
+import { showAlert } from '@/shared/utils/alert';
+import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import type { AuthorStory } from '../types';
 import { hoursLeft, NAVY, stillOf } from './studioMedia';
@@ -11,11 +17,37 @@ interface StudioLiveRowProps {
   stories: AuthorStory[];
   // The profile's own id: its stories open in the viewer
   identityId: string;
+  // After a story is deleted here: the studio's lists again
+  onDeleted?: () => void;
 }
 
 /** «الآن»: «قصة جديدة», then the live stories with their views and time left. */
-export default function StudioLiveRow({ stories, identityId }: StudioLiveRowProps) {
+export default function StudioLiveRow({
+  stories,
+  identityId,
+  onDeleted,
+}: StudioLiveRowProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
+
+  // The trash on a card (owner): «حذف القصة؟», then it's gone everywhere
+  const confirmDelete = (story: AuthorStory) =>
+    showAlert('حذف القصة؟', 'لن يتمكن أحد من مشاهدتها بعد الحذف.', [
+      { text: 'إلغاء', style: 'cancel' },
+      {
+        text: 'حذف',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await storiesService.remove(story.id);
+            void queryClient.invalidateQueries({ queryKey: ['stories'] });
+            onDeleted?.();
+          } catch (error) {
+            showAlert('خطأ', getApiErrorMessage(error, 'تعذر حذف القصة'));
+          }
+        },
+      },
+    ]);
   return (
     <ScrollView
       horizontal
@@ -77,6 +109,17 @@ export default function StudioLiveRow({ stories, identityId }: StudioLiveRowProp
                 {hours < 1 ? 'أقل من ساعة' : `${hours} س`}
               </Text>
             </View>
+            <TouchableOpacity
+              testID={`studio-live-delete-${story.id}`}
+              accessibilityRole="button"
+              accessibilityLabel="حذف القصة"
+              hitSlop={8}
+              activeOpacity={0.7}
+              onPress={() => confirmDelete(story)}
+              className="absolute end-[6px] top-[6px] size-7 items-center justify-center rounded-full bg-black/55"
+            >
+              <TrashOutlineIcon color="#FFFFFF" size={16} />
+            </TouchableOpacity>
             <View
               className="absolute bottom-[6px] start-[6px] flex-row items-center rounded-full bg-black/45 px-[7px] py-[1px]"
               style={{ gap: 3 }}

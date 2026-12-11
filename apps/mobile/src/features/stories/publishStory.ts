@@ -36,7 +36,15 @@ export type StoryMedia =
 type Service = Pick<
   typeof StoriesService,
   'createUpload' | 'uploadToSlot' | 'publish'
->;
+> &
+  Partial<Pick<typeof StoriesService, 'remove'>>;
+
+/** The author cancelled while it uploaded: nothing is posted. */
+export class StoryCancelledError extends Error {
+  constructor() {
+    super('cancelled');
+  }
+}
 
 /** The upload to S3 failed even after retrying. */
 export class StoryUploadError extends Error {
@@ -63,7 +71,9 @@ const uploadRequest = (media: StoryMedia): StoryUploadRequest =>
 
 /**
  * Posts a story, through uploadThenPublish: the files straight to S3 (a
- * video's poster first), then publish, with the same retries.
+ * video's poster first), then publish, with the same retries. Aborting
+ * `signal` stops the upload on the spot and deletes what reached the server
+ * (even a story whose publish was already on its way).
  */
 export async function publishStory(
   service: Service,
@@ -79,6 +89,7 @@ export async function publishStory(
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
+  signal?: AbortSignal,
 ): Promise<AuthorStory> {
   const body = {
     ...(details.caption?.trim() ? { caption: details.caption.trim() } : {}),
@@ -89,9 +100,16 @@ export async function publishStory(
     ...(details.questionsEnabled ? { questionsEnabled: true } : {}),
   };
   const request = uploadRequest(media);
-  return uploadThenPublish<StoryUploadSlot, AuthorStory>({
-    createSlot: () => service.createUpload(request),
-    put: service.uploadToSlot,
+  const storyIds: string[] = [];
+  const posting = uploadThenPublish<StoryUploadSlot, AuthorStory>({
+    createSlot: async () => {
+      const slot = await service.createUpload(request);
+      storyIds.push(slot.storyId);
+      return slot;
+    },
+    put: signal
+      ? (target, uri, report) => service.uploadToSlot(target, uri, report, signal)
+      : service.uploadToSlot,
     mediaUri: media.uri,
     posterUri: media.kind === 'VIDEO' ? media.poster.uri : undefined,
     publish: (slot) => service.publish(slot.storyId, body),
@@ -99,7 +117,22 @@ export async function publishStory(
     uploadError: (status) => new StoryUploadError(status, media.kind),
     onProgress,
     now,
+    signal,
   });
+  if (!signal) return posting;
+
+  const outcome = await posting.then(
+    (story) => ({ story }),
+    (error: unknown) => ({ error }),
+  );
+  if (signal.aborted) {
+    await Promise.all(
+      storyIds.map((id) => service.remove?.(id).catch(() => undefined)),
+    );
+    throw new StoryCancelledError();
+  }
+  if ('error' in outcome) throw outcome.error;
+  return outcome.story;
 }
 
 const serverMessage = (error: unknown) => {
