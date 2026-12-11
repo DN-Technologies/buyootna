@@ -157,7 +157,8 @@ describe('ProfileDashboardScreen (More tab)', () => {
       // "Ahmed" also appears in the always-mounted (but not presented)
       // ProfileBottomSheet identity switcher, so there's more than one.
       expect(getAllByText('Ahmed').length).toBeGreaterThan(0);
-      expect(getByText('ahmed@example.com')).toBeTruthy();
+      // In the header, and under the name in «اختر الملف الشخصي»
+      expect(getAllByText('ahmed@example.com').length).toBeGreaterThan(0);
       // Avatar rendering/fallback itself is covered by Avatar.spec.tsx --
       // this just confirms this screen doesn't crash while wiring it in.
     });

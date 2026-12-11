@@ -4,11 +4,13 @@ import { Control, Controller, FieldErrors } from 'react-hook-form';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { LocationPinIcon } from '@/assets/icons/more';
+import PhoneCodeHint, {
+  type PhoneCodeState,
+} from '@/features/business-edit-profile/PhoneCodeHint';
 import EmailField from '@/shared/components/forms/EmailField';
 import EmailVerificationHint from '@/shared/components/forms/EmailVerificationHint';
 import FieldLabel from '@/shared/components/forms/FieldLabel';
 import KuwaitPhoneField from '@/shared/components/forms/KuwaitPhoneField';
-import PhoneVerificationHint from '@/shared/components/forms/PhoneVerificationHint';
 import type { ProfileFormData } from '@/shared/components/forms/types';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
@@ -19,7 +21,8 @@ import type { CompanyIdentityFields } from './useCompanyEditProfile';
 
 // The Figma input look (4410:159865) -- the shared fields adopt it via
 // their style-override props so both screens stay visually on-design.
-const LABEL_CLASS = 'mb-1.5 font-cairo-medium text-[14px] text-[#111111]';
+// Figma 11312:199268: the label 12 above its input
+const LABEL_CLASS = 'mb-3 font-cairo-medium text-[14px] text-[#111111]';
 const INPUT_CLASS =
   // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
   'h-[46px] rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo-regular text-[14px] text-[#111111]';
@@ -41,9 +44,9 @@ interface CompanyGeneralInfoSectionProps {
   sendEmailCode: () => void;
   // False for an account that signs in by email: the field shows (اختياري)
   phoneRequired: boolean;
-  phoneChanged: boolean;
-  needsPhoneVerification: boolean;
-  verifySavedPhone: () => void;
+  // «ارسال رمز التحقق» under the phone (a new number is proven first)
+  phoneCodeState: PhoneCodeState;
+  onSendPhoneCode: () => void;
   // A verified company keeps its name (owner)
   nameLocked?: boolean;
 }
@@ -57,9 +60,8 @@ export default function CompanyGeneralInfoSection({
   emailNeedsCode,
   sendEmailCode,
   phoneRequired,
-  phoneChanged,
-  needsPhoneVerification,
-  verifySavedPhone,
+  phoneCodeState,
+  onSendPhoneCode,
   nameLocked = false,
 }: CompanyGeneralInfoSectionProps) {
   // المقر الرئيسي's map
@@ -67,13 +69,13 @@ export default function CompanyGeneralInfoSection({
   return (
     <View>
       <Text
-        className="mb-3 font-cairo-semibold text-[17px] text-black"
+        className="mb-5 font-cairo-bold text-[17px] leading-[25.5px] text-black"
         style={{ writingDirection: 'rtl' }}
       >
         عن الشركة
       </Text>
 
-      <View className="gap-4">
+      <View className="gap-5">
         {/* Field: الاسم (company names may contain digits/symbols, so no
             NAME_REGEX here -- unlike the individual NameField) */}
         <View>
@@ -133,7 +135,7 @@ export default function CompanyGeneralInfoSection({
           />
         </EmailField>
 
-        {/* Field: رقم الهاتف (a new number is proven with an SMS code on save) */}
+        {/* Field: رقم الهاتف (a new number is proven before saving) */}
         <KuwaitPhoneField
           control={control}
           errors={errors}
@@ -149,11 +151,7 @@ export default function CompanyGeneralInfoSection({
           pillTextClassName={PILL_TEXT_CLASS}
           pillIconColor="#979797"
         >
-          <PhoneVerificationHint
-            phoneChanged={phoneChanged}
-            needsVerification={needsPhoneVerification}
-            onVerify={verifySavedPhone}
-          />
+          <PhoneCodeHint state={phoneCodeState} onSend={onSendPhoneCode} />
         </KuwaitPhoneField>
 
         {/* رقم التواصل: the account's phone or the company's own line.

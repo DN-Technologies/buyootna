@@ -1,8 +1,12 @@
-import { Feather } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { LocationPinIcon } from '@/assets/icons/more';
+import { EDIT_ICONS } from '@/features/business-edit-profile/icons';
+import PhoneCodeHint, {
+  type PhoneCodeState,
+} from '@/features/business-edit-profile/PhoneCodeHint';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
@@ -26,6 +30,9 @@ interface OfficeGeneralInfoSectionProps {
   // مواعيد العمل as JSON text (WorkingDay[]); '' when not set
   workingHours: string;
   setWorkingHours: (val: string) => void;
+  // «ارسال رمز التحقق» under the phone (a new number is proven first)
+  phoneCodeState: PhoneCodeState;
+  onSendPhoneCode: () => void;
 }
 
 export default function OfficeGeneralInfoSection({
@@ -43,23 +50,26 @@ export default function OfficeGeneralInfoSection({
   setAbout,
   workingHours,
   setWorkingHours,
+  phoneCodeState,
+  onSendPhoneCode,
 }: OfficeGeneralInfoSectionProps) {
   // المقر الرئيسي's map
   const [showMap, setShowMap] = useState(false);
   return (
     <View>
       <Text
-        className="mb-3 font-cairo-semibold text-[17px] text-black"
+        className="mb-5 font-cairo-bold text-[17px] leading-[25.5px] text-black"
         style={{ writingDirection: 'rtl' }}
       >
         عن المكتب
       </Text>
 
-      <View className="gap-4">
+      {/* Figma 11312:199268: 20 between fields, 12 under each label */}
+      <View className="gap-5">
         {/* Field: الاسم */}
         <View>
           <Text
-            className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+            className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={{ writingDirection: 'rtl' }}
           >
             الاسم
@@ -80,7 +90,7 @@ export default function OfficeGeneralInfoSection({
         {/* Field: البريد الالكتروني */}
         <View>
           <Text
-            className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+            className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={{ writingDirection: 'rtl' }}
           >
             البريد الالكتروني
@@ -103,7 +113,7 @@ export default function OfficeGeneralInfoSection({
         {/* Field: رقم الهاتف (RTL-First: Phone on Right, +965 on Left) */}
         <View>
           <Text
-            className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+            className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={{ writingDirection: 'rtl' }}
           >
             رقم الهاتف
@@ -128,9 +138,13 @@ export default function OfficeGeneralInfoSection({
               <Text className="font-cairo-regular text-[14px] text-[#979797]">
                 +965
               </Text>
-              <Feather name="chevron-down" size={14} color="#979797" />
+              <Image
+                source={EDIT_ICONS.countryChevron}
+                style={{ width: 9.33333, height: 5.33333 }}
+              />
             </View>
           </View>
+          <PhoneCodeHint state={phoneCodeState} onSend={onSendPhoneCode} />
         </View>
 
         {/* رقم التواصل: the account's phone or the office's own line.
@@ -140,7 +154,7 @@ export default function OfficeGeneralInfoSection({
         {/* Field: المقر الرئيسي */}
         <View>
           <Text
-            className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+            className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={{ writingDirection: 'rtl' }}
           >
             المقر الرئيسي
@@ -178,10 +192,10 @@ export default function OfficeGeneralInfoSection({
         {/* Field: نبذة عن الشركة / المكتب (Multiline Textarea) */}
         <View>
           <Text
-            className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+            className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={{ writingDirection: 'rtl' }}
           >
-            نبذة عن الشركة
+            نبذة عن المكتب
           </Text>
           <View className="min-h-[110px] rounded-[8px] border border-[#ECECEC] bg-white p-3">
             <TextInput
@@ -207,6 +221,7 @@ export default function OfficeGeneralInfoSection({
         <WorkingHoursField
           value={workingHours}
           onChange={(week) => setWorkingHours(JSON.stringify(week))}
+          labelClassName="mb-3 font-cairo-medium text-[14px] text-[#111111]"
         />
       </View>
     </View>

@@ -243,6 +243,10 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     );
     expect(router.push).not.toHaveBeenCalledWith('/add-service');
 
+    // Figma 11312:196301: the requests sent to the office
+    await fireEvent.press(getByText('طلبات الخدمات'));
+    expect(router.push).toHaveBeenCalledWith('/(office)/(more)/office-requests');
+
     await fireEvent.press(getByText('المحادثات'));
     expect(router.push).toHaveBeenCalledWith('/(office)/office-chats');
 

@@ -31,7 +31,10 @@ import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
 import { showAlert } from '@/shared/utils/alert';
 
-export default function CompanyRequestsScreen() {
+// onBack: opened from an office's «المزيد» (not as a tab)
+export default function CompanyRequestsScreen({
+  onBack,
+}: { onBack?: () => void } = {}) {
   const router = useRouter();
   const queryClient = useQueryClient();
   // Back from انهاء الطلب: say it worked
@@ -126,6 +129,7 @@ export default function CompanyRequestsScreen() {
         onSearchChange={setSearchQuery}
         onFilterPress={() => filterSheetRef.current?.present()}
         filterActive={Object.keys(filters).length > 0}
+        onBack={onBack}
       />
 
       {/* 2. Dual-Scope Segmented Tabs ("خاصة بالشركة" vs "عامة") */}
