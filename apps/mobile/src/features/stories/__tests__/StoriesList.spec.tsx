@@ -81,7 +81,7 @@ describe('StoriesList («القصص»)', () => {
     expect(screen.getByText(/20/)).toBeTruthy();
   });
 
-  it('rings: gold unwatched, dashed partly watched, grey watched', async () => {
+  it('rings: gold unwatched, partly watched, grey watched', async () => {
     mockAuthors = [
       author('a1', [story(false), story(false)]),
       author('a2', [story(true), story(false)]),
@@ -91,6 +91,33 @@ describe('StoriesList («القصص»)', () => {
     expect(screen.getByTestId('story-row-a1-ring-unseen')).toBeTruthy();
     expect(screen.getByTestId('story-row-a2-ring-partial')).toBeTruthy();
     expect(screen.getByTestId('story-row-a3-ring-seen')).toBeTruthy();
+  });
+
+  // Owner: two stories drew a ring of dozens of dashes; now one arc each,
+  // grey for the watched one and gold for the other
+  it('draws one arc per story, never a dashed border', async () => {
+    mockAuthors = [author('a2', [story(true), story(false)])];
+    const screen = await renderList();
+    const ring = screen.getByTestId('story-row-a2-ring-partial');
+    expect(ring).not.toHaveStyle({ borderStyle: 'dashed' });
+    expect(screen.getByTestId('story-row-a2-ring-segments')).toBeTruthy();
+    // Watched first: grey, then the new one gold
+    // react-native-svg keeps colours as ARGB numbers
+    const argb = (hex: string) => (0xff000000 | parseInt(hex.slice(1), 16)) >>> 0;
+    expect(
+      screen.getByTestId('story-row-a2-ring-arc-0').props.stroke.payload,
+    ).toBe(argb('#D7D7D7'));
+    expect(
+      screen.getByTestId('story-row-a2-ring-arc-1').props.stroke.payload,
+    ).toBe(argb('#C5A36D'));
+    expect(screen.queryByTestId('story-row-a2-ring-arc-2')).toBeNull();
+  });
+
+  it('a single story keeps the plain ring', async () => {
+    mockAuthors = [author('a1', [story(false)])];
+    const screen = await renderList();
+    expect(screen.queryByTestId('story-row-a1-ring-segments')).toBeNull();
+    expect(screen.getByTestId('story-row-a1-ring-unseen')).toBeTruthy();
   });
 
   it('the segment asks for that kind, and a row keeps it in the viewer', async () => {
