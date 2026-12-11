@@ -1,7 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
   FlatList,
   Modal,
   StatusBar,
@@ -106,15 +105,13 @@ export default function ImageViewer({
             style={{ width, height }}
             className="items-center justify-center"
           >
-            <ActivityIndicator
-              size="large"
-              color="#FFFFFF"
-              style={{ position: 'absolute' }}
-            />
             <SafeImage
               source={cachedImageSource(images[initialIndex] ?? images[0])}
               style={{ width, height }}
               contentFit="contain"
+              // Kept in memory: the pager then shows it at once, and so
+              // does opening it again (owner: it loaded every time)
+              cachePolicy="memory-disk"
               accessibilityIgnoresInvertColors
             />
           </View>

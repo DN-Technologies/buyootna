@@ -11,7 +11,7 @@ import {
   formatResponseTime,
   ResponseTime,
 } from '@/shared/utils/helpers/activity';
-import { normalizeServiceAreas } from '@/shared/utils/location';
+import { normalizeServiceAreas, readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
@@ -74,6 +74,9 @@ export default function CompanyHeaderCard({
     : logoRing.hasUnseen
       ? 'border-[3px] border-[#C99A52]'
       : 'border-[3px] border-[#C4C9CF]';
+
+  // Area first (owner: the map's own text reads back to front)
+  const address = readableLocation(normalizeServiceAreas(company.location));
 
   return (
     <View className="mb-4 rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
@@ -187,14 +190,14 @@ export default function CompanyHeaderCard({
 
         {/* Location Row */}
         {/* Opens the map at the company (owner) */}
-        {company.location && (
+        {address ? (
           <TouchableOpacity
             testID="company-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${normalizeServiceAreas(company.location)} على الخريطة`}
+            accessibilityLabel={`افتح ${address} على الخريطة`}
             activeOpacity={0.7}
             onPress={() =>
-              openInMaps(company.location ?? '', company.latitude, company.longitude)
+              openInMaps(address, company.latitude, company.longitude)
             }
             className="mb-4 flex-row items-center gap-1 self-start"
           >
@@ -204,10 +207,10 @@ export default function CompanyHeaderCard({
               <LocationIcon color="#15304D" size={16} />
             </View>
             <Text className="font-cairo-medium text-xs text-[#A0A0A0] underline">
-              {normalizeServiceAreas(company.location)}
+              {address}
             </Text>
           </TouchableOpacity>
-        )}
+        ) : null}
 
         {highlights}
 

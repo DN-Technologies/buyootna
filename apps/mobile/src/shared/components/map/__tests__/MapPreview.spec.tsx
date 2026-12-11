@@ -5,6 +5,11 @@ import MapPreview, { staticMapUrl } from '../MapPreview';
 // The preview is a cached static image, not a live map that refetched its
 // tiles on every visit to an ad
 
+const mockOpen = jest.fn((_url: string) => Promise.resolve());
+jest.mock('@/shared/utils/openUrl', () => ({
+  openUrlThrottled: (url: string) => mockOpen(url),
+}));
+
 const renderedImages: { source: { uri: string }; cachePolicy?: string; onError?: () => void }[] =
   [];
 jest.mock('expo-image', () => ({
@@ -17,6 +22,7 @@ jest.mock('expo-image', () => ({
 
 beforeEach(() => {
   renderedImages.length = 0;
+  mockOpen.mockClear();
 });
 
 describe('staticMapUrl', () => {
@@ -44,8 +50,8 @@ describe('MapPreview', () => {
     expect(image.source.uri).toContain('47.97800,29.33700,13.5');
   });
 
-  it('falls back to the generic picture when the map image fails', async () => {
-    const { queryByTestId } = await render(
+  it('a failed map image leaves a plain card that still opens the maps app', async () => {
+    const { queryByTestId, getByText } = await render(
       <MapPreview location="الفيحاء" latitude={29.337} longitude={47.978} />,
     );
 
@@ -54,12 +60,29 @@ describe('MapPreview', () => {
     });
 
     expect(queryByTestId('map-preview-image')).toBeNull();
+    await act(async () => {
+      fireEvent.press(getByText('الموقع على الخريطة'));
+    });
+    expect(decodeURIComponent(mockOpen.mock.calls[0][0])).toContain('29.337,47.978');
   });
 
-  it('uses the generic picture when the ad has no coordinates', async () => {
-    const { queryByTestId } = await render(<MapPreview location="الكويت" />);
+  // Owner: an ad with no point showed a picture of the world, and tapping
+  // it did nothing
+  it('an ad with no point shows its area on a real map, and opens it', async () => {
+    const { getByTestId, getByText } = await render(
+      <MapPreview location="الفروانية - الرابية" />,
+    );
 
-    expect(queryByTestId('map-preview-image')).toBeNull();
+    expect(getByTestId('map-preview-image')).toBeTruthy();
+    const uri = renderedImages[0].source.uri;
+    // The area's centre, with no pin: it isn't the ad's exact place
+    expect(uri).toContain('/static/47.93770,29.29510,12.5,0/');
+    expect(uri).not.toContain('pin-s');
+
+    await act(async () => {
+      fireEvent.press(getByText('المنطقة على الخريطة'));
+    });
+    expect(decodeURIComponent(mockOpen.mock.calls[0][0])).toContain('29.2951,47.9377');
   });
 
   it('still runs its press action', async () => {

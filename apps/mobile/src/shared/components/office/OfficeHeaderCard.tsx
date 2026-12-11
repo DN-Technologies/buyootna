@@ -11,6 +11,7 @@ import {
   formatPresence,
   formatResponseTime,
 } from '@/shared/utils/helpers/activity';
+import { readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
@@ -44,6 +45,9 @@ export default function OfficeHeaderCard({
     : logoRing.hasUnseen
       ? 'border-[3px] border-[#C99A52]'
       : 'border-[3px] border-[#C4C9CF]';
+
+  // Area first (owner: the map's own text reads back to front)
+  const address = readableLocation(office.location);
 
   return (
     <View className="mb-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
@@ -145,14 +149,14 @@ export default function OfficeHeaderCard({
         {/* Location Row: opens the maps app at the office's pin, as on the
             company card (QA: it wasn't tappable). An office that hasn't
             picked its address on the map since gets the address searched */}
-        {office.location && (
+        {address ? (
           <TouchableOpacity
             testID="office-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${office.location} على الخريطة`}
+            accessibilityLabel={`افتح ${address} على الخريطة`}
             activeOpacity={0.7}
             onPress={() =>
-              openInMaps(office.location ?? '', office.latitude, office.longitude)
+              openInMaps(address, office.latitude, office.longitude)
             }
             className="mb-4 flex-row items-center gap-1 self-start"
           >
@@ -161,10 +165,10 @@ export default function OfficeHeaderCard({
               <LocationIcon color="#15304D" size={16} />
             </View>
             <Text className="font-cairo-medium text-xs text-[#6B6A6A] underline">
-              {office.location}
+              {address}
             </Text>
           </TouchableOpacity>
-        )}
+        ) : null}
 
         {highlights}
 
