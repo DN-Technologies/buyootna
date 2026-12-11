@@ -1,5 +1,6 @@
 import {
   publishStory,
+  StoryCancelledError,
   storyPublishErrorMessage,
   StoryUploadError,
 } from '../publishStory';
@@ -109,6 +110,66 @@ describe('publishStory', () => {
       apiError('STORY_LIMIT'),
     );
     expect(s.publish).toHaveBeenCalledTimes(1);
+  });
+});
+
+// Owner: «إلغاء النشر» must stop the upload, not just the publishing
+describe('publishStory, cancelled', () => {
+  const cancellable = () => ({
+    ...service(),
+    remove: jest.fn().mockResolvedValue(undefined),
+  });
+
+  it('mid-upload: no retry, no publish, and what went up is deleted', async () => {
+    const s = cancellable();
+    const controller = new AbortController();
+    s.uploadToSlot.mockImplementation(async () => {
+      controller.abort();
+      return 0;
+    });
+    await expect(
+      publishStory(s, photo, {}, undefined, () => NOW, controller.signal),
+    ).rejects.toBeInstanceOf(StoryCancelledError);
+    // The transfer gets the signal that stops it
+    expect(s.uploadToSlot.mock.calls[0][3]).toBe(controller.signal);
+    expect(s.uploadToSlot).toHaveBeenCalledTimes(1);
+    expect(s.publish).not.toHaveBeenCalled();
+    expect(s.remove).toHaveBeenCalledWith('s1');
+  });
+
+  it('while asking for the link: nothing is uploaded', async () => {
+    const s = cancellable();
+    const controller = new AbortController();
+    s.createUpload.mockImplementation(async () => {
+      controller.abort();
+      return slot('s1');
+    });
+    await expect(
+      publishStory(s, photo, {}, undefined, () => NOW, controller.signal),
+    ).rejects.toBeInstanceOf(StoryCancelledError);
+    expect(s.uploadToSlot).not.toHaveBeenCalled();
+    expect(s.remove).toHaveBeenCalledWith('s1');
+  });
+
+  it('as it was being published: the story is taken down again', async () => {
+    const s = cancellable();
+    const controller = new AbortController();
+    s.publish.mockImplementation(async () => {
+      controller.abort();
+      return { id: 's1' };
+    });
+    await expect(
+      publishStory(s, photo, {}, undefined, () => NOW, controller.signal),
+    ).rejects.toBeInstanceOf(StoryCancelledError);
+    expect(s.remove).toHaveBeenCalledWith('s1');
+  });
+
+  it('not cancelled: posted as usual, nothing deleted', async () => {
+    const s = cancellable();
+    await expect(
+      publishStory(s, photo, {}, undefined, () => NOW, new AbortController().signal),
+    ).resolves.toEqual({ id: 's1' });
+    expect(s.remove).not.toHaveBeenCalled();
   });
 });
 

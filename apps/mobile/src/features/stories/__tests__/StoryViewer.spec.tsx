@@ -515,6 +515,20 @@ describe('StoryViewer', () => {
       expect(mockMine.refetch).toHaveBeenCalled();
     });
 
+    // Owner: a trash on its own story, no ⋮ needed
+    it('the trash deletes after confirming, then reloads its stories', async () => {
+      (storiesService.remove as jest.Mock).mockResolvedValue(undefined);
+      const screen = await render(<StoryViewer authorId="co-me" source="mine" />);
+      await act(() => {
+        fireEvent.press(screen.getByTestId('story-delete'));
+      });
+      await act(() => {
+        fireEvent.press(screen.getByText('حذف'));
+      });
+      await waitFor(() => expect(storiesService.remove).toHaveBeenCalledWith('m1'));
+      expect(mockMine.refetch).toHaveBeenCalled();
+    });
+
     it('its own views are never recorded', async () => {
       mockMine.data = { stories: [{ ...story('m3', { viewed: false }), viewCount: 0 }] };
       const screen = await render(<StoryViewer authorId="co-me" source="mine" />);

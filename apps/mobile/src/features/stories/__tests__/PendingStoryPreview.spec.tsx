@@ -97,6 +97,23 @@ describe('PendingStoryPreview', () => {
     useStoryUploadStore.setState({ retry: realRetry });
   });
 
+  // Owner: «إلغاء النشر» while it uploads; nothing gets posted, it closes
+  it('cancels the post while it uploads, then closes', async () => {
+    useStoryUploadStore.setState({ post: post() });
+    const screen = await render(<PendingStoryPreview />);
+    expect(screen.queryByTestId('pending-story-retry')).toBeNull();
+    await fireEvent.press(screen.getByTestId('pending-story-cancel'));
+    expect(useStoryUploadStore.getState().post).toBeNull();
+    expect(mockRouter.back).toHaveBeenCalled();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('offers no «إلغاء النشر» once the post failed', async () => {
+    useStoryUploadStore.setState({ post: post({ status: 'failed' }) });
+    const screen = await render(<PendingStoryPreview />);
+    expect(screen.queryByTestId('pending-story-cancel')).toBeNull();
+  });
+
   it('closes when nothing is being posted', async () => {
     await render(<PendingStoryPreview />);
     expect(mockRouter.back).toHaveBeenCalled();

@@ -4,7 +4,12 @@ import { create } from 'zustand';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { storiesService } from '@/shared/api/stories.service';
 
-import { publishStory, type StoryMedia, storyPublishErrorMessage } from './publishStory';
+import {
+  publishStory,
+  StoryCancelledError,
+  type StoryMedia,
+  storyPublishErrorMessage,
+} from './publishStory';
 
 type Details = { caption?: string; propertyId?: string };
 
@@ -39,6 +44,8 @@ interface StoryUploadState {
   ) => boolean;
   retry: () => void;
   discard: () => void;
+  // «إلغاء» while it's being prepared or uploaded: nothing gets posted
+  cancel: () => void;
 }
 
 // What a failed post needs to be sent again (a prepared video is kept, so a
@@ -48,6 +55,8 @@ let lastJob: {
   details: Details;
   prepare?: () => Promise<StoryMedia>;
 } | null = null;
+// Stops the upload under way («إلغاء النشر»)
+let abort: AbortController | null = null;
 // Refreshes the stories once posted (the caller's query client)
 let lastPosted: (() => void) | undefined;
 
@@ -58,11 +67,20 @@ const run = (
   prepare?: () => Promise<StoryMedia>,
 ) => {
   const set = useStoryUploadStore.setState;
+  const controller = new AbortController();
+  abort = controller;
   const mine = () => useStoryUploadStore.getState().post?.id === id;
   const send = (toSend: StoryMedia) =>
-    publishStory(storiesService, toSend, details, (fraction) => {
-      if (mine()) set((s) => (s.post ? { post: { ...s.post, progress: fraction } } : s));
-    });
+    publishStory(
+      storiesService,
+      toSend,
+      details,
+      (fraction) => {
+        if (mine()) set((s) => (s.post ? { post: { ...s.post, progress: fraction } } : s));
+      },
+      Date.now,
+      controller.signal,
+    );
   // A video to compress first; then (or straight away) the upload
   const job = prepare
     ? prepare().then((prepared) => {
@@ -80,7 +98,7 @@ const run = (
       lastPosted?.();
     })
     .catch((error: unknown) => {
-      if (!mine()) return;
+      if (!mine() || error instanceof StoryCancelledError) return;
       // No subscription: the plans screen, and nothing left to retry
       if (handleSubscriptionRequired(error, router)) {
         lastJob = null;
@@ -97,8 +115,8 @@ const run = (
 
 /**
  * The story being posted. One at a time: while it uploads the author's
- * ring shows its progress; a failed one waits there for «إعادة المحاولة»
- * or «حذف». It uploads while the app is open (in the background needs a
+ * ring shows its progress and it can be cancelled («إلغاء»); a failed one
+ * waits there for «إعادة المحاولة» or «حذف». It uploads while the app is open (in the background needs a
  * native module: next build).
  */
 export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
@@ -133,6 +151,14 @@ export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
     run(post.id, media, details, prepare);
   },
   discard: () => {
+    lastJob = null;
+    set({ post: null });
+  },
+  cancel: () => {
+    if (!storyPostBusy(get().post)) return;
+    // Stops the transfer and deletes what went up (publishStory). A video
+    // being compressed can't be stopped (native), but isn't uploaded after
+    abort?.abort();
     lastJob = null;
     set({ post: null });
   },

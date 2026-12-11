@@ -24,6 +24,14 @@ describe('StudioUploadCard', () => {
   beforeEach(() => jest.clearAllMocks());
   afterEach(() => useStoryUploadStore.setState({ post: null }));
 
+  it('× cancels the post while it uploads or is prepared', async () => {
+    useStoryUploadStore.setState({ post: post({ status: 'preparing' }) });
+    const screen = await render(<StudioUploadCard />);
+    await fireEvent.press(screen.getByTestId('studio-upload-cancel'));
+    expect(useStoryUploadStore.getState().post).toBeNull();
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
   it('shows nothing when no story is being posted', async () => {
     const screen = await render(<StudioUploadCard />);
     expect(screen.queryByTestId('studio-upload-card')).toBeNull();
