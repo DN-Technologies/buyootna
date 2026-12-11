@@ -240,7 +240,11 @@ export default function StoryViewer({
                 onClose={close}
                 own={
                   isMine
-                    ? { onAdd: () => router.push('/stories/new' as never) }
+                    ? {
+                        onAdd: () => router.push('/stories/new' as never),
+                        // «حذف القصة؟» straight away, without the ⋮ menu
+                        onDelete: () => openSheet(deleteSheet),
+                      }
                     : undefined
                 }
                 onOptions={() => setMenuOpen(true)}

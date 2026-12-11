@@ -79,13 +79,16 @@ export const storiesService = {
 
   /**
    * PUTs the file straight to S3 with exactly the signed headers (a binary
-   * body, not multipart). Resolves with the HTTP status.
+   * body, not multipart). Resolves with the HTTP status. Aborting `signal`
+   * stops the transfer itself (the status is then 0).
    */
   uploadToSlot: async (
     target: StoryUploadTarget,
     fileUri: string,
     onProgress?: (fraction: number) => void,
+    signal?: AbortSignal,
   ): Promise<number> => {
+    if (signal?.aborted) return 0;
     const task = createUploadTask(
       target.url,
       fileUri,
@@ -100,8 +103,24 @@ export const storiesService = {
         }
       },
     );
-    const result = await task.uploadAsync();
-    return result?.status ?? 0;
+    if (!signal) return (await task.uploadAsync())?.status ?? 0;
+
+    let onAbort: () => void = () => undefined;
+    const aborted = new Promise<number>((resolve) => {
+      onAbort = () => {
+        void task.cancelAsync().catch(() => undefined);
+        resolve(0);
+      };
+    });
+    signal.addEventListener('abort', onAbort);
+    try {
+      return await Promise.race([
+        task.uploadAsync().then((result) => result?.status ?? 0),
+        aborted,
+      ]);
+    } finally {
+      signal.removeEventListener('abort', onAbort);
+    }
   },
 
   /** Publishes an uploaded story once the server has checked the file. */
