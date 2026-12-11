@@ -183,6 +183,10 @@ describe('CompanyMoreScreen (Figma Design Implementation)', () => {
     await fireEvent.press(getByText('الخدمات'));
     expect(router.push).toHaveBeenCalledWith('/company-services');
 
+    // Figma 11312:196301: the company's requests tab
+    await fireEvent.press(getByText('طلبات الخدمات'));
+    expect(router.push).toHaveBeenCalledWith('/company-requests');
+
     await fireEvent.press(getByText('معرض الأعمال'));
     expect(router.push).toHaveBeenCalledWith('/company-projects');
 
