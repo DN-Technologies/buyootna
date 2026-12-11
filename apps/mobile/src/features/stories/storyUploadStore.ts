@@ -66,6 +66,7 @@ let lastJob: {
   details: Details;
   prepare?: () => Promise<StoryMedia>;
 } | null = null;
+let postCount = 0;
 // Stops the upload under way («إلغاء النشر»)
 let abort: AbortController | null = null;
 // Refreshes the stories once posted (the caller's query client)
@@ -135,7 +136,10 @@ export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
   start: (media, details, onPosted, prepare) => {
     if (storyPostBusy(get().post)) return false;
     lastPosted = onPosted;
-    const id = `${Date.now()}`;
+    // Never reused: one cancelled and one started in the same millisecond
+    // shared an id, and the old one ending marked the new one failed
+    postCount += 1;
+    const id = `${Date.now()}-${postCount}`;
     lastJob = { media, details, prepare };
     set({
       post: {
