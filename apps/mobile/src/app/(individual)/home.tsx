@@ -73,7 +73,7 @@ export default function HomeScreen() {
   // --- State ---
   const [activeTab, setActiveTab] = useState<PrimaryTab>('properties');
   const [activePropFilter, setActivePropFilter] =
-    // «كل» first: every listing, whatever its type (owner)
+    // «الكل» first: every listing, whatever its type (owner)
     useState<PropertyFilter>('all');
   // The quick list (عرض سريع) or photos, remembered on the device
   const [viewMode, setViewMode] = useHomeViewMode();

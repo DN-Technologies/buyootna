@@ -22,6 +22,7 @@ import {
   translateForFocal,
 } from './zoom';
 
+export const SPINNER_DELAY_MS = 250;
 const SPRING = { damping: 18, stiffness: 180 };
 
 export interface ZoomableImageProps {
@@ -63,8 +64,14 @@ export default function ZoomableImage({
   // horizontal swipes page the list
   const [zoomed, setZoomed] = useState(false);
   // A spinner until the photo is in (or has failed), so a slow full-size
-  // download is never just a black screen
+  // download is never just a black screen. Only once it's slow: a photo
+  // already on the phone comes up without flashing one
   const [loading, setLoading] = useState(true);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SPINNER_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   const reportZoom = (next: boolean) => {
     setZoomed(next);
@@ -204,11 +211,12 @@ export default function ZoomableImage({
           source={cachedImageSource(uri)}
           style={{ width, height }}
           contentFit="contain"
+          cachePolicy="memory-disk"
           accessibilityIgnoresInvertColors
           onLoad={() => setLoading(false)}
           onError={() => setLoading(false)}
         />
-        {loading && (
+        {loading && slow && (
           <View
             testID="zoomable-image-loading"
             pointerEvents="none"

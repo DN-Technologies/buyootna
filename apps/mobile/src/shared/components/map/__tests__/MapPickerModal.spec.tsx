@@ -164,7 +164,7 @@ describe('MapPickerModal', () => {
 
     await waitFor(() =>
       expect(mockSetCamera).toHaveBeenCalledWith(
-        expect.objectContaining({ centerCoordinate: [48.07, 29.33] }),
+        expect.objectContaining({ centerCoordinate: [48.0674, 29.3334] }),
       ),
     );
     await waitFor(() => getByTestId('picker-details-summary'));
@@ -172,8 +172,8 @@ describe('MapPickerModal', () => {
 
     expect(onConfirm).toHaveBeenCalledWith(
       expect.any(String),
-      29.33,
-      48.07,
+      29.3334,
+      48.0674,
       expect.objectContaining({ block: '5' }),
     );
   });

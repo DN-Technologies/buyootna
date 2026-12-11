@@ -2,8 +2,6 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import {
-  ImageBackground,
-  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -13,6 +11,8 @@ import {
 
 import { MAPBOX_ACCESS_TOKEN } from '@/shared/components/map/picker/config';
 import { showAlert } from '@/shared/utils/alert';
+import { areaPoint } from '@/shared/utils/areaPoint';
+import { mapsUrl } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
 // The preview can't be panned or zoomed (a tap opens the maps app), so it's
@@ -24,11 +24,15 @@ const PREVIEW_HEIGHT = 160;
 const PREVIEW_SIDE_PADDING = 40;
 const PREVIEW_ZOOM = 13.5;
 
-/** Static map of the area around a point, sized for the card. */
+/**
+ * Static map around a point, sized for the card. With `areaZoom` (the ad has
+ * no exact point) it shows the area at that zoom, without a pin.
+ */
 export function staticMapUrl(
   latitude: number,
   longitude: number,
   width: number,
+  areaZoom?: number,
 ): string {
   // Rounded so tiny float noise doesn't miss the cache (5 dp is about 1 m)
   const lng = longitude.toFixed(5);
@@ -37,7 +41,8 @@ export function staticMapUrl(
   const w = Math.min(Math.max(Math.round(width), 100), 1280);
   return (
     'https://api.mapbox.com/styles/v1/mapbox/light-v11/static/' +
-    `pin-s+15304d(${lng},${lat})/${lng},${lat},${PREVIEW_ZOOM},0/` +
+    (areaZoom === undefined ? `pin-s+15304d(${lng},${lat})/` : '') +
+    `${lng},${lat},${areaZoom ?? PREVIEW_ZOOM},0/` +
     `${w}x${PREVIEW_HEIGHT}@2x` +
     `?attribution=false&logo=false&access_token=${MAPBOX_ACCESS_TOKEN}`
   );
@@ -56,10 +61,13 @@ export default function MapPreview({
   longitude,
   onPress,
 }: MapPreviewProps) {
+  // No point on the ad: its area's real map (owner: it was a picture of the
+  // world, and tapping it did nothing)
   const hasCoords =
     typeof latitude === 'number' && typeof longitude === 'number';
+  const area = hasCoords ? null : areaPoint(location);
   const { width: screenWidth } = useWindowDimensions();
-  // Offline or a failed request: show the generic picture instead
+  // Offline or a failed request: a plain card, still opening the maps app
   const [mapFailed, setMapFailed] = useState(false);
 
   const handlePress = () => {
@@ -68,19 +76,15 @@ export default function MapPreview({
       return;
     }
 
-    if (hasCoords) {
-      const latLng = `${latitude},${longitude}`;
-      const label = encodeURIComponent(location);
-      const url = Platform.select({
-        ios: `maps://?q=${label}&ll=${latLng}`,
-        android: `geo:0,0?q=${latLng}(${label})`,
+    const url = hasCoords
+      ? mapsUrl(location, latitude, longitude)
+      : area?.isArea
+        ? mapsUrl(location, area.latitude, area.longitude)
+        : mapsUrl(location.includes('الكويت') ? location : `${location}، الكويت`);
+    if (url) {
+      openUrlThrottled(url).catch(() => {
+        showAlert('خطأ', 'تعذر فتح تطبيق الخرائط');
       });
-
-      if (url) {
-        openUrlThrottled(url).catch(() => {
-          showAlert('خطأ', 'تعذر فتح تطبيق الخرائط');
-        });
-      }
     }
   };
 
@@ -91,14 +95,15 @@ export default function MapPreview({
         onPress={handlePress}
         className="h-[160px] w-full items-center justify-center overflow-hidden rounded-3xl border border-gray-200 bg-gray-50"
       >
-        {hasCoords && !mapFailed ? (
+        {!mapFailed && (
           <Image
             testID="map-preview-image"
             source={{
               uri: staticMapUrl(
-                latitude!,
-                longitude!,
+                area?.latitude ?? latitude!,
+                area?.longitude ?? longitude!,
                 screenWidth - PREVIEW_SIDE_PADDING,
+                area?.zoom,
               ),
             }}
             style={StyleSheet.absoluteFillObject}
@@ -107,21 +112,12 @@ export default function MapPreview({
             transition={150}
             onError={() => setMapFailed(true)}
           />
-        ) : (
-          /* Static Map Background Image Fallback */
-          <ImageBackground
-            source={{
-              uri: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80',
-            }}
-            style={StyleSheet.absoluteFillObject}
-            blurRadius={1.5}
-          />
         )}
 
         {/* Center Overlay Pill */}
         <View className="flex-row items-center rounded-full bg-white/95 px-5 py-2.5">
           <Text className="mr-2 font-cairo-bold text-sm text-[#15304D]">
-            الموقع على الخريطة
+            {area ? 'المنطقة على الخريطة' : 'الموقع على الخريطة'}
           </Text>
           <Feather name="map-pin" size={16} color="#15304D" />
         </View>

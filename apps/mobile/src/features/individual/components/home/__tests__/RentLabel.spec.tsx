@@ -24,7 +24,7 @@ describe('the rent label is shown in full', () => {
         onPropFilterChange={jest.fn()}
       />,
     );
-    expectFullLabel('home-filter-label-all', 'كل');
+    expectFullLabel('home-filter-label-all', 'الكل');
     expectFullLabel('home-filter-label-rent', 'إيجار');
     expectFullLabel('home-filter-label-sale', 'بيع');
     expectFullLabel('home-filter-label-exchange', 'بدل');

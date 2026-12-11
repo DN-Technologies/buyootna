@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 
+import { tidyAddress } from '@/shared/utils/placeAddress';
+
 import { guessDetailsFromFeature } from './addressParsing';
 import { type AddressDetails, MAPBOX_ACCESS_TOKEN } from './types';
 
@@ -29,7 +31,8 @@ export function useMapGeocoding(initialLabel?: string) {
         const cleanedLabel =
           parts.length > 2 ? `${parts[0]}، ${parts[1]}` : parts.join('، ');
 
-        setAddressLabel(cleanedLabel);
+        // Mapbox's Arabic addresses come back to front, after a comma
+        setAddressLabel(tidyAddress(cleanedLabel));
       } else {
         setDetailsGuess({});
         // 2. Fallback to OpenStreetMap Nominatim
