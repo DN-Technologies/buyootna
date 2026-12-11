@@ -86,7 +86,7 @@ export default function AvatarPicker({
       <View className="relative">
         {/* Avatar Image Container */}
         <View className="h-24 w-24 overflow-hidden rounded-2xl border border-gray-200">
-          <Avatar uri={imageUri} />
+          <Avatar uri={imageUri} type="INDIVIDUAL" />
 
           {/* Uploading Overlay */}
           {isUploading && (

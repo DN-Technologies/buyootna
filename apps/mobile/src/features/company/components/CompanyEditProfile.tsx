@@ -52,8 +52,9 @@ export default function CompanyEditProfile() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
         >
           {/* 2. Cover, then the logo */}
-          <CoverPicker uri={profile.cover.shownUri} onPress={profile.cover.open} />
+          <CoverPicker type="COMPANY" uri={profile.cover.shownUri} onPress={profile.cover.open} />
           <CompanyLogoUpload
+            type="COMPANY"
             avatarUri={profile.logoFile?.uri || avatarUrl}
             onPickLogo={pickLogo}
           />

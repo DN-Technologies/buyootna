@@ -19,6 +19,7 @@ import { usePropertyContactActions } from '@/features/individual/components/prop
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
 import ListerProfileSnippet from '@/shared/components/property/ListerProfileSnippet';
 import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
@@ -189,6 +190,7 @@ const PropertyDetailsSheet = forwardRef<
                     joinedDate={property.host.joinedDate ?? ''}
                     rating={property.host.rating ?? 0}
                     reviewsCount={property.host.reviewsCount}
+                    type={asIdentityType(property.host.role)}
                     avatarUrl={property.host.avatarUrl ?? ''}
                     isVerified={property.host.isVerified}
                     onPress={() => {

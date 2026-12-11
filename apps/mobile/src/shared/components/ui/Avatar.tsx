@@ -2,25 +2,30 @@ import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 
+import type { IdentityType } from '@/shared/store/useAuthStore';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { LETTER_AVATAR, nameInitials } from '@/shared/utils/nameInitials';
 
 interface AvatarProps {
   uri?: string | null;
   testID?: string;
-  // Without a photo: the name's letters instead of the person icon
+  // Without a photo: this kind of account's picture (owner's artwork)
+  type?: IdentityType;
+  // …or, when the kind isn't known, the name's letters instead of the
+  // person icon
   name?: string | null;
 }
 
 /**
  * Fills its parent container with either the given photo or, when none has
- * been uploaded yet, a person icon -- the same one as the avatar pill and the
- * profile switcher, for people, companies and offices alike. Drawn locally,
+ * been uploaded yet, the default picture for its `type` (a company's, an
+ * office's or a person's); without a type, letters or a person icon. Local,
  * never a third-party placeholder service (an unnecessary network dependency
  * that showed a plain gray box whenever that request was slow/blocked/down).
  * Caller controls size/rounding/border via the wrapping View, same as a raw
  * <Image> before.
  */
-export default function Avatar({ uri, testID, name }: AvatarProps) {
+export default function Avatar({ uri, testID, name, type }: AvatarProps) {
   // The icon or letters scale with whatever size the caller gives the avatar
   const [iconSize, setIconSize] = useState(0);
   const initials = nameInitials(name);
@@ -30,6 +35,17 @@ export default function Avatar({ uri, testID, name }: AvatarProps) {
       <Image
         testID={testID ? `${testID}-photo` : undefined}
         source={{ uri }}
+        style={{ width: '100%', height: '100%' }}
+        resizeMode="cover"
+      />
+    );
+  }
+
+  if (type) {
+    return (
+      <Image
+        testID={testID ? `${testID}-default` : undefined}
+        source={DEFAULT_AVATARS[type]}
         style={{ width: '100%', height: '100%' }}
         resizeMode="cover"
       />

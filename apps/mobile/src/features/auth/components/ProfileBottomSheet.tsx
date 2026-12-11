@@ -13,13 +13,13 @@ import {
   View,
 } from 'react-native';
 
-import { CompanyIcon, IndividualIcon, OwnerIcon } from '@/assets/icons/account';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { SafeImage as Image } from '@/shared/components/ui/SafeImage';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { Identity, IdentityType } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 interface ProfileBottomSheetProps {
   onAddAccount: () => void;
@@ -168,19 +168,12 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                       isSelected ? 'bg-white' : 'bg-accent'
                     }`}
                   >
-                    {avatarUrl ? (
-                      <Image
-                        source={{ uri: avatarUrl }}
-                        style={{ width: 44, height: 44 }}
-                        contentFit="cover"
-                      />
-                    ) : (
-                      <>
-                        {identity.type === 'INDIVIDUAL' && <IndividualIcon size={24} />}
-                        {identity.type === 'COMPANY' && <CompanyIcon size={24} />}
-                        {identity.type === 'OFFICE' && <OwnerIcon size={24} />}
-                      </>
-                    )}
+                    {/* Its type's default picture without a photo */}
+                    <Image
+                      source={avatarUrl ? { uri: avatarUrl } : DEFAULT_AVATARS[identity.type]}
+                      style={{ width: 44, height: 44 }}
+                      contentFit="cover"
+                    />
                   </View>
 
                   {/* Info (Right Aligned) */}

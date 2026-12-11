@@ -2,15 +2,20 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { TouchableOpacity, View } from 'react-native';
 
+import type { IdentityType } from '@/shared/store/useAuthStore';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
+
 interface PillPhotoProps {
-  // Signed out, or no photo: the person placeholder
   avatarUrl: string | null | undefined;
+  // No photo: this account's default picture. Signed out (no type): the
+  // person placeholder
+  type?: IdentityType;
   open: boolean;
   onPress: () => void;
 }
 
 /** The profile photo: one tap opens / closes the pill, two switch profile. */
-export default function PillPhoto({ avatarUrl, open, onPress }: PillPhotoProps) {
+export default function PillPhoto({ avatarUrl, type, open, onPress }: PillPhotoProps) {
   return (
     <TouchableOpacity
       testID="avatar-pill-photo"
@@ -21,9 +26,10 @@ export default function PillPhoto({ avatarUrl, open, onPress }: PillPhotoProps) 
       onPress={onPress}
     >
       <View className="size-[42px] items-center justify-center overflow-hidden rounded-full bg-[#F1F5F9]">
-        {avatarUrl ? (
+        {avatarUrl || type ? (
           <Image
-            source={{ uri: avatarUrl }}
+            testID="avatar-pill-image"
+            source={avatarUrl ? { uri: avatarUrl } : DEFAULT_AVATARS[type!]}
             style={{ width: '100%', height: '100%' }}
             contentFit="cover"
           />

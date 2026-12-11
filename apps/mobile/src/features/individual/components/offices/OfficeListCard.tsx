@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -11,6 +11,7 @@ import {
 } from '@/assets/icons/home/cards';
 import { BuildingOutlineIcon } from '@/assets/icons/office-home';
 import { showAlert } from '@/shared/utils/alert';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { openChatWith } from '@/shared/utils/openChat';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
@@ -116,19 +117,11 @@ export default function OfficeListCard({
         <View className="flex-1 flex-row items-center gap-3">
           {/* Logo Squircle */}
           <View className="h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-[#1D2B4F]">
-            {logoUrl ? (
-              <Image
-                source={{ uri: logoUrl }}
+            <Image
+              source={logoUrl ? { uri: logoUrl } : DEFAULT_AVATARS.OFFICE}
                 style={{ width: '100%', height: '100%' }}
                 contentFit="cover"
               />
-            ) : (
-              <MaterialCommunityIcons
-                name="home-city-outline"
-                size={30}
-                color="#B28648"
-              />
-            )}
           </View>
 
           {/* Name & Location */}

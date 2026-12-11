@@ -218,8 +218,9 @@ export default function OfficeEditProfile() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
         >
           {/* 2. Cover, then the logo */}
-          <CoverPicker uri={cover.shownUri} onPress={cover.open} />
+          <CoverPicker type="OFFICE" uri={cover.shownUri} onPress={cover.open} />
           <OfficeLogoUpload
+            type="OFFICE"
             avatarUri={logoFile?.uri || avatarUrl}
             onPickLogo={pickLogo}
           />

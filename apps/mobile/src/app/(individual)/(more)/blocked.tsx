@@ -7,8 +7,8 @@ import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import Avatar from '@/shared/components/ui/Avatar';
 import { useBlockedAccounts, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
-import { nameInitials } from '@/shared/utils/nameInitials';
 
 /** Settings › «المحظورون»: the accounts you blocked, each with unblock. */
 export default function BlockedAccountsScreen() {
@@ -68,9 +68,11 @@ export default function BlockedAccountsScreen() {
                     style={{ width: '100%', height: '100%' }}
                   />
                 ) : (
-                  <Text className="font-cairo-bold text-[16px] text-[#15304D]">
-                    {nameInitials(item.name)}
-                  </Text>
+                  <Avatar
+                    testID={`blocked-avatar-${item.userId}`}
+                    type={item.type ?? undefined}
+                    name={item.name}
+                  />
                 )}
               </View>
               <Text
