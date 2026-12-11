@@ -52,8 +52,10 @@ function PendingMedia({ post }: { post: PendingStoryPost }) {
  * The story being posted, opened from its tile while it uploads (owner:
  * like WhatsApp). The photo or video from the phone, its caption, and where
  * the post is: «جاري التجهيز…», «جاري النشر… NN%», or «تعذر النشر» with
- * «إعادة المحاولة» and «حذف». Once posted it becomes the live story in the
- * viewer; deleted (or nothing being posted), it closes.
+ * «إعادة المحاولة» and «حذف». While it's prepared or uploaded, «إلغاء
+ * النشر» stops it (owner): nothing is posted. Once posted it becomes the
+ * live story in the viewer; cancelled or deleted (or nothing being
+ * posted), it closes.
  */
 export default function PendingStoryPreview() {
   const router = useRouter();
@@ -83,7 +85,7 @@ export default function PendingStoryPreview() {
 
   if (!post) return <View className="flex-1 bg-black" />;
 
-  const { retry, discard } = useStoryUploadStore.getState();
+  const { retry, discard, cancel } = useStoryUploadStore.getState();
   const status = preparing
     ? 'جاري التجهيز…'
     : uploading
@@ -140,6 +142,22 @@ export default function PendingStoryPreview() {
           >
             {post.caption}
           </Text>
+        ) : null}
+        {preparing || uploading ? (
+          <TouchableOpacity
+            testID="pending-story-cancel"
+            accessibilityRole="button"
+            activeOpacity={0.8}
+            onPress={() => {
+              discarded.current = true;
+              cancel();
+            }}
+            className="h-12 items-center justify-center rounded-[24px] border border-white/70 bg-black/45"
+          >
+            <Text className="font-cairo-bold text-[14px] text-white">
+              إلغاء النشر
+            </Text>
+          </TouchableOpacity>
         ) : null}
         {failed ? (
           <View style={{ gap: 10 }}>

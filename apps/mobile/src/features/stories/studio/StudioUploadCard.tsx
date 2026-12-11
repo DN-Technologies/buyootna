@@ -1,15 +1,18 @@
+import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { useStoryPostActions } from '../hooks/useStoryPostActions';
+import { useStoryUploadStore } from '../storyUploadStore';
 
 /**
  * The story being posted, in «الآن» beside «قصة جديدة»: «جاري التجهيز…»
  * while its video is compressed, then the upload's percentage (WhatsApp
  * style; owner: nothing showed after «نشر»). A tap opens it while it
  * posts (/stories/pending, owner: like WhatsApp), where a failed one offers
- * «إعادة المحاولة» or «حذف». Once posted, the live story takes its place.
+ * «إعادة المحاولة» or «حذف». While it posts, × cancels it (owner). Once
+ * posted, the live story takes its place.
  */
 export default function StudioUploadCard() {
   const router = useRouter();
@@ -59,6 +62,20 @@ export default function StudioUploadCard() {
           {label}
         </Text>
       </View>
+      {preparing || uploading ? (
+        // × : cancel the post (nothing gets published)
+        <TouchableOpacity
+          testID="studio-upload-cancel"
+          accessibilityRole="button"
+          accessibilityLabel="إلغاء النشر"
+          hitSlop={8}
+          activeOpacity={0.7}
+          onPress={() => useStoryUploadStore.getState().cancel()}
+          className="absolute end-1.5 top-1.5 size-7 items-center justify-center rounded-full bg-black/60"
+        >
+          <Feather name="x" size={16} color="#FFFFFF" />
+        </TouchableOpacity>
+      ) : null}
       {uploading ? (
         // The upload's progress along the bottom
         <View className="absolute inset-x-0 bottom-0 h-[4px] bg-white/30">

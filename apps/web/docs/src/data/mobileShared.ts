@@ -5238,5 +5238,44 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "feat/service-card-quote",
     },
+    {
+      id: "mobile-home-all-tab-story-cancel-delete",
+      title: {
+        en: "Home opens on «كل»; a story can be cancelled while it uploads and deleted in one tap",
+        ar: "الرئيسية تفتح على «كل»؛ وإلغاء القصة أثناء رفعها وحذفها بضغطة",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: three changes. The individual home has «كل» before بيع / إيجار / بدل, chosen by default: every listing, whatever its type. While a story uploads, «إلغاء النشر» on the opened story, or × on its card in the studio's «الآن», cancels it: the transfer itself stops (it doesn't go on in the background), nothing is retried or published, and what had reached the server is deleted. Cancelled just as it was being published, the story is taken down again. During «جاري التجهيز…» the phone finishes compressing the video, but nothing is uploaded after. Deleting no longer needs ⋮: a trash on your own story in the viewer, and a trash on each live card in the studio, both after «حذف القصة؟».",
+        ar: "المالك: ثلاثة تغييرات. في رئيسية الأفراد «كل» قبل بيع / إيجار / بدل، وهي المختارة عند الفتح: كل الإعلانات مهما كان نوعها. وأثناء رفع القصة يلغيها «إلغاء النشر» في القصة المفتوحة أو × على بطاقتها في «الآن» بالاستوديو: يتوقف النقل نفسه (لا يستمر في الخلفية)، ولا يُعاد شيء ولا يُنشر، ويُحذف ما وصل إلى الخادم. وإن أُلغيت لحظة نشرها تُزال القصة. وأثناء «جاري التجهيز…» يُكمل الهاتف ضغط الفيديو لكن لا يُرفع شيء بعده. والحذف لم يعد يحتاج ⋮: سلة على قصتك في العارض، وسلة على كل بطاقة حية في الاستوديو، وكلاهما بعد «حذف القصة؟».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The home opens on «كل» with sale, rent and exchange listings together.",
+          "Cancelling mid-upload closes the story, stops the data transfer and posts nothing; another story can be posted at once.",
+          "The trash on an own story, and on a live card in the studio, deletes it after confirming; other people's stories have no trash.",
+        ],
+        ar: [
+          "تفتح الرئيسية على «كل» وفيها إعلانات البيع والإيجار والبدل معاً.",
+          "الإلغاء أثناء الرفع يغلق القصة ويوقف نقل البيانات ولا ينشر شيئاً؛ ويمكن نشر قصة أخرى فوراً.",
+          "السلة على قصتك، وعلى البطاقة الحية في الاستوديو، تحذفها بعد التأكيد؛ ولا سلة على قصص الآخرين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open the app: «كل» is selected; switch to إيجار and back.",
+          "Post a long video › open it at about 30% › إلغاء النشر: nothing is posted; post a photo straight after.",
+          "Own story › trash › حذف. Studio › trash on a live card › حذف.",
+          "Automated: uploadToSlot.spec, publishStory.spec, storyUploadStore.spec, PendingStoryPreview.spec, StudioUploadCard.spec, StoryViewer.spec, StoryStudio.spec.",
+        ],
+        ar: [
+          "افتح التطبيق: «كل» مختارة؛ انتقل إلى إيجار ثم ارجع.",
+          "انشر فيديو طويلاً › افتحه عند نحو 30% › إلغاء النشر: لا يُنشر شيء؛ ثم انشر صورة مباشرة.",
+          "قصتك › السلة › حذف. الاستوديو › السلة على بطاقة حية › حذف.",
+          "آلياً: uploadToSlot.spec وpublishStory.spec وstoryUploadStore.spec وPendingStoryPreview.spec وStudioUploadCard.spec وStoryViewer.spec وStoryStudio.spec.",
+        ],
+      },
+      updatedIn: "hotfix/home-all-tab-story-cancel-delete",
+    },
   ],
 };

@@ -214,6 +214,8 @@ export default function StoryViewer({
             isMine={isMine}
             onClose={close}
             onAdd={() => router.push('/stories/new' as never)}
+            // «حذف القصة؟» straight away, without the ⋮ menu
+            onDelete={() => openSheet(sheets.delete)}
             onOptions={() => chrome.setMenuOpen(true)}
             onMenuTop={chrome.setMenuTop}
           />

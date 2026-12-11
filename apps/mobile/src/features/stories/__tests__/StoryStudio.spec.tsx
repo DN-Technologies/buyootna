@@ -14,7 +14,19 @@ jest.mock('../studio/HighlightPickerSheet', () => ({ __esModule: true, default: 
 jest.mock('@/shared/store/useAuthStore', () => ({
   useAuthStore: (select: (s: unknown) => unknown) => select({ activeIdentity: { id: 'co' } }),
 }));
-jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+const mockShowAlert = jest.fn();
+jest.mock('@/shared/utils/alert', () => ({
+  showAlert: (...a: unknown[]) => mockShowAlert(...a),
+}));
+const mockRemove = jest.fn(() => Promise.resolve());
+jest.mock('@/shared/api/stories.service', () => ({
+  storiesService: { remove: (...a: unknown[]) => mockRemove(...(a as [])) },
+}));
+const mockInvalidate = jest.fn();
+jest.mock('@tanstack/react-query', () => ({
+  ...jest.requireActual('@tanstack/react-query'),
+  useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
+}));
 
 const story = (id: string, over: Record<string, unknown> = {}) => ({
   id,
@@ -32,8 +44,9 @@ jest.mock('@/features/reels/components/ReelsStudioSection', () => ({
   __esModule: true,
   default: () => null,
 }));
+const mockLive = query({ stories: [story('live1')] });
 jest.mock('../hooks/useStoriesQueries', () => ({
-  useMyStories: () => query({ stories: [] }),
+  useMyStories: () => mockLive,
 }));
 jest.mock('../hooks/useStoryHighlights', () => ({
   useMyHighlights: () =>
@@ -53,6 +66,25 @@ jest.mock('../hooks/useStoryHighlights', () => ({
 
 describe('StoryStudio', () => {
   beforeEach(() => jest.clearAllMocks());
+
+  // Owner: delete a live story from the studio, without opening it
+  it('a live story is deleted from its card after «حذف القصة؟»', async () => {
+    const screen = await render(<StoryStudio />);
+    await fireEvent.press(screen.getByTestId('studio-live-delete-live1'));
+    expect(mockShowAlert).toHaveBeenCalledWith(
+      'حذف القصة؟',
+      expect.any(String),
+      expect.any(Array),
+    );
+    const buttons = mockShowAlert.mock.calls[0][2] as {
+      text: string;
+      onPress?: () => Promise<void>;
+    }[];
+    await buttons.find((b) => b.text === 'حذف')!.onPress!();
+    expect(mockRemove).toHaveBeenCalledWith('live1');
+    expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ['stories'] });
+    expect(mockLive.refetch).toHaveBeenCalled();
+  });
 
   it('«قصة جديدة» opens the composer; an archived story opens in the viewer', async () => {
     const screen = await render(<StoryStudio />);
