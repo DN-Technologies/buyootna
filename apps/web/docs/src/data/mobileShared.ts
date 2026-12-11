@@ -1723,14 +1723,14 @@ export const mobileShared: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Company logos on the شركات list, المفضلة, the home's companies slider and the office home's company sector are now round. While a company has live stories its logo has a ring: gold while none are watched, dashed gold when some are, grey when all are. Tapping the ring opens the stories; the rest of the card still opens the profile. A company with no logo shows its first letter. Guests see round logos with no rings, as stories need a login. The company profile header keeps its rounded-square ring.",
-        ar: "أصبحت شعارات الشركات دائرية في قائمة شركات والمفضلة وشريط الشركات في الرئيسية وقسم الشركات في رئيسية المكتب. وما دامت للشركة قصص حية يظهر حول شعارها حلقة: ذهبية إن لم تُشاهد أي قصة، وذهبية متقطعة إن شوهد بعضها، ورمادية إن شوهدت كلها. والضغط على الحلقة يفتح القصص، وباقي البطاقة يفتح الملف كما كان. والشركة بلا شعار يظهر أول حرف من اسمها. ويرى الزائر الشعارات دائرية بلا حلقات لأن القصص تتطلب تسجيل الدخول. ويبقى رأس ملف الشركة بحلقته المربعة المستديرة.",
+        en: "Company logos on the شركات list, المفضلة, the home's companies slider and the office home's company sector are now round. While a company has live stories its logo has a ring: gold while any are left to watch, grey when all are watched (no dashed border). Tapping the ring opens the stories; the rest of the card still opens the profile. A company with no logo shows its first letter. Guests see round logos with no rings, as stories need a login. The company profile header keeps its rounded-square ring.",
+        ar: "أصبحت شعارات الشركات دائرية في قائمة شركات والمفضلة وشريط الشركات في الرئيسية وقسم الشركات في رئيسية المكتب. وما دامت للشركة قصص حية يظهر حول شعارها حلقة: ذهبية ما دامت هناك قصة لم تُشاهد، ورمادية إن شوهدت كلها (بلا إطار متقطع). والضغط على الحلقة يفتح القصص، وباقي البطاقة يفتح الملف كما كان. والشركة بلا شعار يظهر أول حرف من اسمها. ويرى الزائر الشعارات دائرية بلا حلقات لأن القصص تتطلب تسجيل الدخول. ويبقى رأس ملف الشركة بحلقته المربعة المستديرة.",
       },
       acceptanceCriteria: {
         en: [
           "A company with unwatched stories has a gold ring on its card; tapping the ring opens the viewer, not the profile.",
           "Tapping anywhere else on that card opens the profile.",
-          "With some stories watched the ring is dashed gold; with all watched it is grey, once back on the list.",
+          "With some stories watched the ring stays gold; with all watched it is grey, once back on the list.",
           "A company with no live stories has a round logo, no ring, and its logo acts as part of the card.",
           "A guest sees no rings, and if the lookup fails the list still works, without rings.",
           "While شركات and المفضلة › شركات load, the placeholder logos are round too.",
@@ -1738,7 +1738,7 @@ export const mobileShared: DocSection = {
         ar: [
           "شركة لها قصص لم تُشاهد تظهر بطاقتها بحلقة ذهبية؛ والضغط على الحلقة يفتح العارض لا الملف.",
           "الضغط في أي مكان آخر من البطاقة يفتح الملف.",
-          "بعد مشاهدة بعض القصص تصبح الحلقة ذهبية متقطعة، وبعد مشاهدتها كلها رمادية عند الرجوع إلى القائمة.",
+          "بعد مشاهدة بعض القصص تبقى الحلقة ذهبية، وبعد مشاهدتها كلها رمادية عند الرجوع إلى القائمة.",
           "شركة بلا قصص حية: شعار دائري بلا حلقة، والشعار جزء من البطاقة.",
           "الزائر لا يرى حلقات، وإن فشل الطلب تعمل القائمة بلا حلقات.",
           "أثناء تحميل شركات والمفضلة › شركات تكون الشعارات المؤقتة دائرية أيضاً.",
