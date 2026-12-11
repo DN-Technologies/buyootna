@@ -78,6 +78,8 @@ describe('storyUploadStore', () => {
         (_s, _m, _d, _p, _now, signal: AbortSignal) =>
           new Promise((_resolve, fail) => jobs.push({ signal, fail })),
       );
+      // Both in the same millisecond (CI): they must still be told apart
+      const clock = jest.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000);
       const onPosted = jest.fn();
       useStoryUploadStore.getState().start(photo, {}, onPosted);
       expect(jobs[0].signal.aborted).toBe(false);
@@ -94,6 +96,7 @@ describe('storyUploadStore', () => {
       expect(useStoryUploadStore.getState().post?.status).toBe('uploading');
       expect(onPosted).not.toHaveBeenCalled();
       useStoryUploadStore.getState().discard();
+      clock.mockRestore();
     });
 
     it('a cancelled publish is not shown as failed', async () => {
