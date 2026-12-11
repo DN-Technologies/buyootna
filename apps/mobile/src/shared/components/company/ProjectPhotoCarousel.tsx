@@ -38,6 +38,7 @@ export default function ProjectPhotoCarousel({
             <Image
               source={{ uri: item }}
               contentFit="cover"
+              cachePolicy="memory-disk"
               style={{ width, height }}
             />
           );

@@ -5241,41 +5241,80 @@ export const mobileShared: DocSection = {
     {
       id: "mobile-home-all-tab-story-cancel-delete",
       title: {
-        en: "Home opens on «كل»; a story can be cancelled while it uploads and deleted in one tap",
-        ar: "الرئيسية تفتح على «كل»؛ وإلغاء القصة أثناء رفعها وحذفها بضغطة",
+        en: "Home opens on «الكل»; a story can be cancelled while it uploads and deleted in one tap",
+        ar: "الرئيسية تفتح على «الكل»؛ وإلغاء القصة أثناء رفعها وحذفها بضغطة",
       },
       priority: "P1",
       story: {
-        en: "Owner: three changes. The individual home has «كل» before بيع / إيجار / بدل, chosen by default: every listing, whatever its type. While a story uploads, «إلغاء النشر» on the opened story, or × on its card in the studio's «الآن», cancels it: the transfer itself stops (it doesn't go on in the background), nothing is retried or published, and what had reached the server is deleted. Cancelled just as it was being published, the story is taken down again. During «جاري التجهيز…» the phone finishes compressing the video, but nothing is uploaded after. Deleting no longer needs ⋮: a trash on your own story in the viewer, and a trash on each live card in the studio, both after «حذف القصة؟».",
-        ar: "المالك: ثلاثة تغييرات. في رئيسية الأفراد «كل» قبل بيع / إيجار / بدل، وهي المختارة عند الفتح: كل الإعلانات مهما كان نوعها. وأثناء رفع القصة يلغيها «إلغاء النشر» في القصة المفتوحة أو × على بطاقتها في «الآن» بالاستوديو: يتوقف النقل نفسه (لا يستمر في الخلفية)، ولا يُعاد شيء ولا يُنشر، ويُحذف ما وصل إلى الخادم. وإن أُلغيت لحظة نشرها تُزال القصة. وأثناء «جاري التجهيز…» يُكمل الهاتف ضغط الفيديو لكن لا يُرفع شيء بعده. والحذف لم يعد يحتاج ⋮: سلة على قصتك في العارض، وسلة على كل بطاقة حية في الاستوديو، وكلاهما بعد «حذف القصة؟».",
+        en: "Owner: three changes. The individual home has «الكل» before بيع / إيجار / بدل, chosen by default: every listing, whatever its type. While a story uploads, «إلغاء النشر» on the opened story, or × on its card in the studio's «الآن», cancels it: the transfer itself stops (it doesn't go on in the background), nothing is retried or published, and what had reached the server is deleted. Cancelled just as it was being published, the story is taken down again. During «جاري التجهيز…» the phone finishes compressing the video, but nothing is uploaded after. Deleting no longer needs ⋮: a trash on your own story in the viewer, and a trash on each live card in the studio, both after «حذف القصة؟».",
+        ar: "المالك: ثلاثة تغييرات. في رئيسية الأفراد «الكل» قبل بيع / إيجار / بدل، وهي المختارة عند الفتح: كل الإعلانات مهما كان نوعها. وأثناء رفع القصة يلغيها «إلغاء النشر» في القصة المفتوحة أو × على بطاقتها في «الآن» بالاستوديو: يتوقف النقل نفسه (لا يستمر في الخلفية)، ولا يُعاد شيء ولا يُنشر، ويُحذف ما وصل إلى الخادم. وإن أُلغيت لحظة نشرها تُزال القصة. وأثناء «جاري التجهيز…» يُكمل الهاتف ضغط الفيديو لكن لا يُرفع شيء بعده. والحذف لم يعد يحتاج ⋮: سلة على قصتك في العارض، وسلة على كل بطاقة حية في الاستوديو، وكلاهما بعد «حذف القصة؟».",
       },
       acceptanceCriteria: {
         en: [
-          "The home opens on «كل» with sale, rent and exchange listings together.",
+          "The home opens on «الكل» with sale, rent and exchange listings together.",
           "Cancelling mid-upload closes the story, stops the data transfer and posts nothing; another story can be posted at once.",
           "The trash on an own story, and on a live card in the studio, deletes it after confirming; other people's stories have no trash.",
         ],
         ar: [
-          "تفتح الرئيسية على «كل» وفيها إعلانات البيع والإيجار والبدل معاً.",
+          "تفتح الرئيسية على «الكل» وفيها إعلانات البيع والإيجار والبدل معاً.",
           "الإلغاء أثناء الرفع يغلق القصة ويوقف نقل البيانات ولا ينشر شيئاً؛ ويمكن نشر قصة أخرى فوراً.",
           "السلة على قصتك، وعلى البطاقة الحية في الاستوديو، تحذفها بعد التأكيد؛ ولا سلة على قصص الآخرين.",
         ],
       },
       testScenarios: {
         en: [
-          "Open the app: «كل» is selected; switch to إيجار and back.",
+          "Open the app: «الكل» is selected; switch to إيجار and back.",
           "Post a long video › open it at about 30% › إلغاء النشر: nothing is posted; post a photo straight after.",
           "Own story › trash › حذف. Studio › trash on a live card › حذف.",
           "Automated: uploadToSlot.spec, publishStory.spec, storyUploadStore.spec, PendingStoryPreview.spec, StudioUploadCard.spec, StoryViewer.spec, StoryStudio.spec.",
         ],
         ar: [
-          "افتح التطبيق: «كل» مختارة؛ انتقل إلى إيجار ثم ارجع.",
+          "افتح التطبيق: «الكل» مختارة؛ انتقل إلى إيجار ثم ارجع.",
           "انشر فيديو طويلاً › افتحه عند نحو 30% › إلغاء النشر: لا يُنشر شيء؛ ثم انشر صورة مباشرة.",
           "قصتك › السلة › حذف. الاستوديو › السلة على بطاقة حية › حذف.",
           "آلياً: uploadToSlot.spec وpublishStory.spec وstoryUploadStore.spec وPendingStoryPreview.spec وStudioUploadCard.spec وStoryViewer.spec وStoryStudio.spec.",
         ],
       },
       updatedIn: "hotfix/home-all-tab-story-cancel-delete",
+    },
+    {
+      id: "mobile-address-order-area-map-photo-cache",
+      title: {
+        en: "Addresses read area first; an ad with no point shows its area on a real map; project photos don't reload",
+        ar: "العناوين تبدأ بالمنطقة؛ والإعلان بلا نقطة يعرض منطقته على خريطة حقيقية؛ وصور الأعمال لا تُحمَّل من جديد",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: three fixes. (1) A company's or office's address picked on the map was saved as Mapbox writes it, back to front after a stray comma: «، قطعة 3، شارع 123 3، الفروانيه، الكويت». New picks and the ones already saved now read «الفروانية، قطعة 3، شارع 123، منزل 3»; an address someone typed keeps its order. (2) An ad with no map point showed a picture of the world, and tapping it did nothing. It now shows its area on a real map, without a pin, as «المنطقة على الخريطة», and a tap opens the maps app there. Area centres come from a fixed list (OpenStreetMap): Mapbox answers «الرابية» with الفروانية. An area with no reliable centre shows its governorate and is searched by name. An ad with a point keeps its pin and «الموقع على الخريطة». (3) A project's photos were kept on the phone's storage but not in memory, and the full-screen viewer opened black with a spinner each time; they now come up at once when opened again, and the spinner shows only when a photo takes over a quarter of a second.",
+        ar: "المالك: ثلاثة إصلاحات. (1) عنوان الشركة أو المكتب المختار على الخريطة كان يُحفظ كما يكتبه Mapbox معكوساً وبفاصلة في أوله: «، قطعة 3، شارع 123 3، الفروانيه، الكويت». صار المختار الجديد والمحفوظ سابقاً يُقرأ «الفروانية، قطعة 3، شارع 123، منزل 3»؛ والعنوان المكتوب يدوياً يبقى بترتيبه. (2) الإعلان بلا نقطة على الخريطة كان يعرض صورة للعالم ولا يفعل الضغط عليها شيئاً. صار يعرض منطقته على خريطة حقيقية بلا دبوس باسم «المنطقة على الخريطة»، والضغط يفتح تطبيق الخرائط عليها. ومراكز المناطق من قائمة ثابتة (OpenStreetMap) لأن Mapbox يجيب عن «الرابية» بالفروانية. والمنطقة بلا مركز موثوق تُعرض محافظتها ويُبحث عنها بالاسم. والإعلان ذو النقطة يبقى بدبوسه و«الموقع على الخريطة». (3) صور الأعمال كانت محفوظة في تخزين الهاتف لا في الذاكرة، والعارض يفتح أسود بمؤشر تحميل كل مرة؛ والآن تظهر فوراً عند فتحها من جديد، ولا يظهر المؤشر إلا إذا تأخرت الصورة أكثر من ربع ثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company's and an office's address starts with the area, with no leading comma.",
+          "An ad saved as «الفروانية - الرابية» with no point shows الرابية on the map and opens the maps app there.",
+          "Opening a project's photo full screen a second time shows it at once.",
+        ],
+        ar: [
+          "عنوان الشركة والمكتب يبدأ بالمنطقة بلا فاصلة في أوله.",
+          "إعلان محفوظ «الفروانية - الرابية» بلا نقطة يعرض الرابية على الخريطة ويفتح تطبيق الخرائط عليها.",
+          "فتح صورة عمل بملء الشاشة للمرة الثانية يعرضها فوراً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an office whose address was picked on the map; tap the address.",
+          "Open an ad with no map point, then one with a point; tap both maps.",
+          "Company › المعرض › a project › tap a photo, close, tap it again.",
+          "Automated: placeAddress.spec, areaPoint.spec, MapPreview.spec, ImageViewer.spec.",
+        ],
+        ar: [
+          "افتح مكتباً اختير عنوانه على الخريطة واضغط العنوان.",
+          "افتح إعلاناً بلا نقطة ثم إعلاناً بنقطة، واضغط الخريطتين.",
+          "شركة › المعرض › عمل › اضغط صورة وأغلقها ثم اضغطها من جديد.",
+          "آلياً: placeAddress.spec وareaPoint.spec وMapPreview.spec وImageViewer.spec.",
+        ],
+      },
+      updatedIn: "hotfix/location-map-gallery-cache",
     },
   ],
 };

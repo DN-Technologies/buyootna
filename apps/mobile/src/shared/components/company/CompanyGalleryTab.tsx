@@ -68,6 +68,7 @@ export default function CompanyGalleryTab({
               source={{ uri: proj.imageUrl }}
               className="h-full w-full"
               contentFit="cover"
+              cachePolicy="memory-disk"
             />
             {(proj.images?.length ?? 0) > 1 && (
               <View className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-0.5">
