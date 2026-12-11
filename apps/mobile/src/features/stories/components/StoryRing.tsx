@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { nameInitials } from '@/shared/utils/nameInitials';
 
@@ -9,8 +10,12 @@ import type { StoryAuthor } from '../types';
 interface StoryRingProps {
   author: Pick<StoryAuthor, 'name' | 'logoUrl'>;
   hasUnseen: boolean;
-  // Some stories watched, new ones left: a dashed gold ring («القصص» list)
+  // Some stories watched, new ones left
   partial?: boolean;
+  // Each live story, watched or not: with 2+, the ring is one arc per
+  // story, gold unwatched and grey watched (owner: the dashed border drew
+  // dozens of dashes for two stories)
+  segments?: boolean[];
   // «القصص» list (Figma 9377:35314): a solid gold, thin ring
   variant?: 'tray' | 'list';
   size?: number;
@@ -24,14 +29,36 @@ interface StoryRingProps {
 const GOLD = '#C5A36D';
 const GREY = '#D7D7D7';
 
+const point = (c: number, r: number, deg: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return `${c + r * Math.cos(rad)} ${c + r * Math.sin(rad)}`;
+};
+
+/** The arcs: clockwise from the top, a small gap between stories. */
+export function segmentArcs(count: number, size: number, stroke: number) {
+  const c = size / 2;
+  const r = c - stroke / 2;
+  const span = 360 / count;
+  // About 4pt of gap, never more than a third of an arc
+  const gap = Math.min((4 / r) * (180 / Math.PI), span / 3);
+  return Array.from({ length: count }, (_, i) => {
+    const start = -90 + i * span + gap / 2;
+    const end = start + span - gap;
+    const large = end - start > 180 ? 1 : 0;
+    return `M ${point(c, r, start)} A ${r} ${r} 0 ${large} 1 ${point(c, r, end)}`;
+  });
+}
+
 /**
  * A provider's avatar inside its story ring: gold while unseen, grey after.
- * With `partial`, dashed gold while some are left to watch.
+ * With `segments` (2+ stories), one arc per story; otherwise a partly
+ * watched ring stays gold.
  */
 export default function StoryRing({
   author,
   hasUnseen,
   partial = false,
+  segments,
   variant = 'tray',
   size = 64,
   shape = 'circle',
@@ -80,10 +107,39 @@ export default function StoryRing({
       accessibilityLabel={`قصص ${author.name}`}
       accessibilityState={{ selected: hasUnseen }}
     >
-      {ringState === 'partial' ? (
+      {segments && segments.length > 1 && !rounded ? (
+        <View
+          testID={testID ? `${testID}-${ringState}` : undefined}
+          className="items-center justify-center"
+          style={{ width: size, height: size }}
+        >
+          <Svg
+            testID={testID ? `${testID}-segments` : undefined}
+            width={size}
+            height={size}
+            style={{ position: 'absolute', top: 0, left: 0 }}
+          >
+            {segmentArcs(segments.length, size, (size - inner) / 2).map(
+              (d, i) => (
+                <Path
+                  key={i}
+                  testID={testID ? `${testID}-arc-${i}` : undefined}
+                  d={d}
+                  stroke={segments[i] ? GREY : GOLD}
+                  strokeWidth={(size - inner) / 2}
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              ),
+            )}
+          </Svg>
+          {avatar}
+        </View>
+      ) : ringState === 'partial' ? (
+        // Without the stories (a company card's summary): gold, as unseen
         <View
           testID={testID ? `${testID}-partial` : undefined}
-          className="items-center justify-center border-2 border-dashed"
+          className="items-center justify-center border-2"
           style={{ width: size, height: size, borderColor: GOLD, borderRadius: outerRadius }}
         >
           {avatar}
