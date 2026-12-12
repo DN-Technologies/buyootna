@@ -11,6 +11,7 @@ import { propertiesService } from '@/shared/api/properties.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { shrinkPhotos } from '@/shared/utils/pickImage';
 
 export const DESCRIPTION_MAX_LENGTH = 100;
 export const MAX_IMAGES = 3;
@@ -49,12 +50,10 @@ export function useAddProject() {
       });
 
       if (!result.canceled && result.assets) {
-        setImages((prev) =>
-          [...prev, ...result.assets.map((asset) => asset.uri)].slice(
-            0,
-            MAX_IMAGES,
-          ),
+        const picked = await shrinkPhotos(
+          result.assets.slice(0, MAX_IMAGES - images.length),
         );
+        setImages((prev) => [...prev, ...picked].slice(0, MAX_IMAGES));
       }
     } catch (error) {
       console.error('Error picking images:', error);
