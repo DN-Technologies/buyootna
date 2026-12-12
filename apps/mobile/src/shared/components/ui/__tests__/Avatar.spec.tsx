@@ -10,9 +10,10 @@ describe('Avatar', () => {
       <Avatar uri="https://example.com/photo.jpg" testID="avatar" />,
     );
 
-    expect(getByTestId('avatar-photo').props.source).toEqual({
-      uri: 'https://example.com/photo.jpg',
-    });
+    // expo-image (cached on disk) hands its view the source as a list
+    expect([getByTestId('avatar-photo').props.source].flat()).toContainEqual(
+      expect.objectContaining({ uri: 'https://example.com/photo.jpg' }),
+    );
     expect(queryByTestId('avatar-fallback')).toBeNull();
   });
 
@@ -23,7 +24,9 @@ describe('Avatar', () => {
       const { getByTestId, queryByTestId } = await render(
         <Avatar type={type} name="دار العقار" testID="avatar" />,
       );
-      expect(getByTestId('avatar-default').props.source).toEqual(DEFAULT_AVATARS[type]);
+      expect([getByTestId('avatar-default').props.source].flat()).toContainEqual(
+        DEFAULT_AVATARS[type],
+      );
       expect(queryByTestId('avatar-initials')).toBeNull();
     },
   );

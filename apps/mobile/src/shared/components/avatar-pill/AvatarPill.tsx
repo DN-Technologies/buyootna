@@ -100,7 +100,7 @@ export default function AvatarPill({
         >
           <PillPhoto
             avatarUrl={token ? avatarUrl : null}
-            type={token ? activeIdentity?.type : undefined}
+            type={token ? activeIdentity?.type : 'INDIVIDUAL'}
             open={open}
             onPress={onPhotoPress}
           />

@@ -5324,8 +5324,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Owner's artwork (gold company, blue real-estate office, grey individual) replaces the letter, the briefcase / house icons and the navy band. Avatars: the profile headers, المزيد, edit profile, the profile switcher, the home's top photo, company and office cards, stories and reels, an ad's publisher, search results, invoices and المحظورون. Covers (3:1, naming the account, e.g. «بيوتنا — حساب شركة»): company and office profiles, their المزيد and edit profile, and an individual's own المزيد and public profile, which have no cover of their own. They are built into the app: nothing is saved to the account, and a photo the user uploads replaces them; «إزالة الغلاف» brings the default back. Where the server doesn't say what kind of account it is (chats, reviewers, commenters, story viewers, a company's clients) the name's first letter stays, rather than risk the wrong picture. Signed out, the top photo keeps the person icon.",
-        ar: "تصاميم المالك (ذهبي للشركة، أزرق للمكتب العقاري، رمادي للفرد) بدل الحرف وأيقونتي الحقيبة والبيت والشريط الكحلي. الصور: رؤوس الملفات، والمزيد، وتعديل الملف، ومبدّل الملفات، وصورة أعلى الرئيسية، وبطاقات الشركات والمكاتب، والقصص والريلز، وناشر الإعلان، ونتائج البحث، والفواتير، والمحظورون. والأغلفة (3:1 وتذكر نوع الحساب مثل «بيوتنا — حساب شركة»): ملفات الشركات والمكاتب، والمزيد وتعديل الملف لهما، والمزيد والملف العام للفرد وليس له غلاف خاص. وهي ضمن التطبيق: لا يُحفظ شيء في الحساب، والصورة التي يرفعها المستخدم تحل محلها، و«إزالة الغلاف» تعيد الافتراضي. وحيث لا يذكر الخادم نوع الحساب (المحادثات والمقيّمون والمعلّقون ومشاهدو القصة وعملاء الشركة) يبقى أول حرف من الاسم بدل صورة قد تكون خاطئة. وبلا تسجيل دخول تبقى أيقونة الشخص أعلى الرئيسية.",
+        en: "Owner's artwork (gold company, blue real-estate office, grey individual) replaces the letter, the briefcase / house icons and the navy band. Avatars: the profile headers, المزيد, edit profile, the profile switcher, the home's top photo, company and office cards, stories and reels, an ad's publisher, search results, invoices and المحظورون. Covers (3:1, naming the account, e.g. «بيوتنا — حساب شركة»): company and office profiles, their المزيد and edit profile, and an individual's own المزيد and public profile, which have no cover of their own. They are built into the app: nothing is saved to the account, and a photo the user uploads replaces them; «إزالة الغلاف» brings the default back. Where the server doesn't say what kind of account it is (chats, reviewers, commenters, story viewers, a company's clients) the name's first letter stays, rather than risk the wrong picture. Signed out, the top photo and the «المزيد» greeting card show the individual's picture; that card keeps its navy band, as the cover names an account.",
+        ar: "تصاميم المالك (ذهبي للشركة، أزرق للمكتب العقاري، رمادي للفرد) بدل الحرف وأيقونتي الحقيبة والبيت والشريط الكحلي. الصور: رؤوس الملفات، والمزيد، وتعديل الملف، ومبدّل الملفات، وصورة أعلى الرئيسية، وبطاقات الشركات والمكاتب، والقصص والريلز، وناشر الإعلان، ونتائج البحث، والفواتير، والمحظورون. والأغلفة (3:1 وتذكر نوع الحساب مثل «بيوتنا — حساب شركة»): ملفات الشركات والمكاتب، والمزيد وتعديل الملف لهما، والمزيد والملف العام للفرد وليس له غلاف خاص. وهي ضمن التطبيق: لا يُحفظ شيء في الحساب، والصورة التي يرفعها المستخدم تحل محلها، و«إزالة الغلاف» تعيد الافتراضي. وحيث لا يذكر الخادم نوع الحساب (المحادثات والمقيّمون والمعلّقون ومشاهدو القصة وعملاء الشركة) يبقى أول حرف من الاسم بدل صورة قد تكون خاطئة. وبلا تسجيل دخول تظهر صورة الفرد أعلى الرئيسية وفي بطاقة الترحيب في «المزيد»، ويبقى شريط البطاقة الكحلي لأن الغلاف يذكر نوع الحساب.",
       },
       acceptanceCriteria: {
         en: [
@@ -5350,6 +5350,41 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "feat/default-avatars-covers",
+    },
+    {
+      id: "mobile-photos-cached-and-shrunk",
+      title: {
+        en: "Listing photos show at once after the first time, and new photos upload light",
+        ar: "صور الإعلانات تظهر فوراً بعد أول مرة، والصور الجديدة تُرفع بحجم خفيف",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: photos took long to show and loaded again on every open. The ad cards (home, office and company homes, search suggestions, the ad preview, an offer's provider logo) and every profile photo (Avatar) used React Native's Image, which keeps nothing between launches, so each open downloaded each photo again, up to 4 MB, from S3 in Stockholm. They now use expo-image with a memory and disk cache: a photo seen once shows at once, even after closing the app. New ad and project photos are also shrunk on the phone before they're kept: the long side at most 1600 px, JPEG at 0.75 (about 200–400 KB instead of 3–4 MB); a photo that can't be shrunk goes as it is. Photos already uploaded keep their size until they are recompressed on the server.",
+        ar: "المالك: كانت الصور تتأخر وتُحمّل من جديد عند كل فتح. بطاقات الإعلانات (الرئيسية، ورئيسية المكتب والشركة، واقتراحات البحث، ومعاينة الإعلان، وشعار مقدّم العرض) وكل صور الملفات (Avatar) كانت تستخدم Image من React Native ولا تحفظ شيئاً بين مرات الفتح، فيُحمَّل كل فتح كل صورة من جديد (حتى 4 ميغابايت) من S3 في ستوكهولم. صارت تستخدم expo-image مع حفظ في الذاكرة والجهاز: الصورة التي ظهرت مرة تظهر فوراً حتى بعد إغلاق التطبيق. وتُصغَّر صور الإعلانات والمشاريع الجديدة على الجهاز قبل حفظها: الضلع الأطول 1600 بكسل على الأكثر وJPEG بجودة 0.75 (نحو 200–400 كيلوبايت بدل 3–4 ميغابايت)؛ والصورة التي يتعذر تصغيرها تُرفع كما هي. أما الصور المرفوعة سابقاً فتبقى بحجمها حتى تُضغط على الخادم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An ad's photos seen once show at once after closing and reopening the app.",
+          "A new ad or project photo from the camera roll uploads at most 1600 px on its long side.",
+        ],
+        ar: [
+          "صور الإعلان التي ظهرت مرة تظهر فوراً بعد إغلاق التطبيق وفتحه.",
+          "صورة الإعلان أو المشروع الجديدة تُرفع بضلع أطول لا يتجاوز 1600 بكسل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Scroll the home ads, close the app fully, reopen: the photos show without loading.",
+          "Add an ad with a phone photo; open the uploaded image's link: 1600 px on its long side, a few hundred KB.",
+          "Automated: pickImage.spec (shrinkSize, shrinkPhotos), Avatar.spec, ReviewCardItem.spec.",
+        ],
+        ar: [
+          "تصفّح إعلانات الرئيسية، أغلق التطبيق تماماً وافتحه: تظهر الصور بلا تحميل.",
+          "أضف إعلاناً بصورة من الهاتف؛ افتح رابط الصورة المرفوعة: 1600 بكسل للضلع الأطول وبضع مئات من الكيلوبايت.",
+          "آلياً: pickImage.spec (shrinkSize وshrinkPhotos) وAvatar.spec وReviewCardItem.spec.",
+        ],
+      },
+      updatedIn: "fix/image-cache-and-upload-size",
     },
   ],
 };

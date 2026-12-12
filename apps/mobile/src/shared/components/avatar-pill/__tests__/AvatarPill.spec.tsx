@@ -1,5 +1,7 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
+
 import AvatarPill, { timeOfDayGlyph } from '../AvatarPill';
 
 const mockPush = jest.fn();
@@ -198,6 +200,14 @@ describe('AvatarPill', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  it("signed out, the photo is the individual's default picture", async () => {
+    mockToken = null;
+    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    expect(screen.getByTestId('avatar-pill-image').props.source).toEqual(
+      DEFAULT_AVATARS.INDIVIDUAL,
+    );
   });
 
   it('signed out, a tap asks to sign in', async () => {

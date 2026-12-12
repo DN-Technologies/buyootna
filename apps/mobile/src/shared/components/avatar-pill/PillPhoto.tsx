@@ -7,8 +7,8 @@ import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 interface PillPhotoProps {
   avatarUrl: string | null | undefined;
-  // No photo: this account's default picture. Signed out (no type): the
-  // person placeholder
+  // No photo: this account's default picture (signed out: an individual's).
+  // No type (the account is still loading): the person placeholder
   type?: IdentityType;
   open: boolean;
   onPress: () => void;

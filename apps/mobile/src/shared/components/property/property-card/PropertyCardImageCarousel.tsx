@@ -1,7 +1,7 @@
+import { Image } from 'expo-image';
 import { useState } from 'react';
 import {
   I18nManager,
-  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
@@ -65,7 +65,8 @@ export default function PropertyCardImageCarousel({
             <Image
               source={typeof img === 'string' ? { uri: img } : img}
               style={{ width: imageWidth, height: '100%' }}
-              resizeMode="cover"
+              contentFit="cover"
+              cachePolicy="memory-disk"
             />
           </TouchableOpacity>
         ))}
