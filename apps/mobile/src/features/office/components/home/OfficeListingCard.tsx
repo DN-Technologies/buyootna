@@ -1,8 +1,8 @@
 import { Feather, Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useState } from 'react';
 import {
   I18nManager,
-  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
@@ -100,7 +100,8 @@ export default function OfficeListingCard({
               <Image
                 source={uri ? { uri } : NO_IMAGE_SOURCE}
                 style={{ width: CARD_WIDTH, height: IMAGE_HEIGHT }}
-                resizeMode="cover"
+                contentFit="cover"
+                cachePolicy="memory-disk"
               />
             </TouchableOpacity>
           ))}

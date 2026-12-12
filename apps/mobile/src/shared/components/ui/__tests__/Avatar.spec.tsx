@@ -8,9 +8,10 @@ describe('Avatar', () => {
       <Avatar uri="https://example.com/photo.jpg" testID="avatar" />,
     );
 
-    expect(getByTestId('avatar-photo').props.source).toEqual({
-      uri: 'https://example.com/photo.jpg',
-    });
+    // expo-image (cached on disk) hands its view the source as a list
+    expect([getByTestId('avatar-photo').props.source].flat()).toContainEqual(
+      expect.objectContaining({ uri: 'https://example.com/photo.jpg' }),
+    );
     expect(queryByTestId('avatar-fallback')).toBeNull();
   });
 
