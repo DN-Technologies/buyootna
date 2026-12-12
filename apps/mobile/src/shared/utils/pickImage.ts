@@ -113,6 +113,46 @@ export function takeSquarePhoto(name = 'logo.jpg'): Promise<PickedImage | null> 
   return fromCamera(name);
 }
 
+// An ad's or a project's photo: sharp on any phone at full screen, and
+// ~200–400 KB as JPEG instead of the camera's 3–4 MB (owner: photos were
+// slow to show)
+export const PHOTO_MAX_SIDE = 1600;
+const PHOTO_COMPRESS = 0.75;
+
+/** The size to shrink a photo to: its long side at most `max` (null: keep). */
+export function shrinkSize(width: number, height: number, max = PHOTO_MAX_SIDE) {
+  if (!width || !height || Math.max(width, height) <= max) return null;
+  return width >= height
+    ? { width: max, height: Math.round((height * max) / width) }
+    : { width: Math.round((width * max) / height), height: max };
+}
+
+/**
+ * Picked photos made ready to upload: the long side at most PHOTO_MAX_SIDE,
+ * as JPEG. A photo that can't be shrunk goes as it is, never lost.
+ */
+export async function shrinkPhotos(
+  assets: Pick<ImagePicker.ImagePickerAsset, 'uri' | 'width' | 'height'>[],
+): Promise<string[]> {
+  return Promise.all(
+    assets.map(async (asset) => {
+      try {
+        const context = ImageManipulator.manipulate(asset.uri);
+        const size = shrinkSize(asset.width, asset.height);
+        if (size) context.resize(size);
+        const image = await context.renderAsync();
+        const saved = await image.saveAsync({
+          compress: PHOTO_COMPRESS,
+          format: SaveFormat.JPEG,
+        });
+        return saved.uri;
+      } catch {
+        return asset.uri;
+      }
+    }),
+  );
+}
+
 /** The centred 3:1 band of a photo, for a cover (null: already 3:1). */
 export function coverCropRect(width: number, height: number, ratio = 3) {
   if (!width || !height) return null;

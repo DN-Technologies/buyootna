@@ -1,5 +1,6 @@
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 import {
   RequestChatIcon,
@@ -96,7 +97,8 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
                     <Image
                       source={{ uri: provider.logoUrl }}
                       className="h-10 w-10 rounded-[4px] bg-[#111111]"
-                      resizeMode="cover"
+                      contentFit="cover"
+                      cachePolicy="memory-disk"
                     />
                   ) : (
                     <View className="h-10 w-10 rounded-[4px] bg-[#F5F7F9]" />

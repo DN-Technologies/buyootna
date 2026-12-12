@@ -8,6 +8,7 @@ import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { useAdImageLimit } from '@/shared/hooks/properties/useAdImageLimit';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
+import { shrinkPhotos } from '@/shared/utils/pickImage';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 export default function ImageUploadZone() {
@@ -40,9 +41,10 @@ export default function ImageUploadZone() {
       if (!result.canceled && result.assets) {
         // Defensive clamp in case the native picker ever returns more than
         // the requested selectionLimit -- never let the store exceed the limit.
-        const selectedUris = result.assets
-          .map((asset) => asset.uri)
-          .slice(0, remainingSlots);
+        // Shrunk before they're kept, so the upload and every view is light
+        const selectedUris = await shrinkPhotos(
+          result.assets.slice(0, remainingSlots),
+        );
         addImages(selectedUris);
 
         if (result.assets.length > remainingSlots) {
