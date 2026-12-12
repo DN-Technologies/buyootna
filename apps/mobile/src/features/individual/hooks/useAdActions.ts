@@ -1,7 +1,7 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import apiClient from '@/shared/api/api';
 import { useDraftPublish } from '@/shared/hooks/properties/useDraftPublish';
@@ -10,6 +10,10 @@ import { startNewAd } from '@/shared/navigation/newAdLauncher';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { shareProperty } from '@/shared/utils/helpers/property';
+import {
+  LISTING_UPDATED_MESSAGE,
+  onListingUpdated,
+} from '@/shared/utils/listingUpdated';
 
 const MY_ACTIVITY_KEY = ['myActivity'];
 
@@ -33,6 +37,13 @@ export function useAdActions({
   listedAds = [],
 }: UseAdActionsParams) {
   const queryClient = useQueryClient();
+
+  // Back from the edit screen after saving: say so here (the edit screen
+  // returns to whichever screen opened it)
+  useEffect(
+    () => onListingUpdated(() => triggerToast(LISTING_UPDATED_MESSAGE)),
+    [triggerToast],
+  );
 
   const draftSheetRef = useRef<BottomSheetModal>(null);
   const [selectedDraft, setSelectedDraft] = useState<ActivityItem | undefined>(

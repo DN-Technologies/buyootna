@@ -53,7 +53,6 @@ export function useActivityScreen() {
   } = useActivityToast();
 
   const params = useLocalSearchParams<{
-    showUpdateSuccess?: string;
     draftSaved?: string;
     tab?: string;
   }>();
@@ -67,16 +66,7 @@ export function useActivityScreen() {
     }
   }, [params.tab]);
 
-  // Toast triggered by a query param set on redirect back here (e.g. after
-  // saving a listing edit).
-  useEffect(() => {
-    if (params.showUpdateSuccess === 'true') {
-      // The toast hides itself; clearing the param re-runs this effect, so
-      // no cleanup here may cancel its timer
-      triggerToast('تم تحديث بيانات الإعلان بنجاح.');
-      router.setParams({ showUpdateSuccess: undefined });
-    }
-  }, [params.showUpdateSuccess, triggerToast]);
+  // A saved edit's toast comes through useAdActions (listingUpdated)
 
   // A draft just saved from the add-ad preview: show it under مسودة
   useEffect(() => {

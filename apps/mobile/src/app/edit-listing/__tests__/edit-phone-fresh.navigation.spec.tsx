@@ -79,7 +79,7 @@ const routes = {
     </Tabs>
   ),
   '(individual)/activity': () => <Text>activity-screen</Text>,
-  '(individual)/edit-listing/[id]': EditScreen,
+  'edit-listing/[id]': EditScreen,
   'property/[id]': AdPage,
 };
 
@@ -107,7 +107,7 @@ describe('edit an ad’s phone, then open the ad', () => {
     expect(await screen.findByText(OLD)).toBeTruthy();
     await act(async () => router.back());
 
-    await act(async () => router.push('/(individual)/edit-listing/p1'));
+    await act(async () => router.push('/edit-listing/p1'));
     // The edit form has loaded the ad, then the phone is changed
     expect(await screen.findByText(OLD)).toBeTruthy();
     await act(async () => fireEvent.press(screen.getByText('رقم جديد')));

@@ -439,6 +439,45 @@ export const mobileOffice: DocSection = {
       updatedIn: "feat/office-properties",
     },
     {
+      id: "mobile-office-edit-ad-stays-office",
+      title: {
+        en: "Office: saving an ad edit returns to the office's ads, never the user's screens",
+        ar: "المكتب: حفظ تعديل إعلان يعود إلى إعلانات المكتب، لا إلى شاشات المستخدم",
+      },
+      priority: "P0",
+      story: {
+        en: "QA (High): an office edited a published ad (e.g. «إخفاء رقم الهاتف») and, once saved, the individual user's screens and tab bar showed over the office's. The edit screen lived inside the individual's tabs, and saving always replaced it with نشاطي, the individual's tab. The edit screen now stands on its own, so it pulls in no persona's tabs, and saving goes back to the screen it was opened from: the office's ads (or its governorate page) for an office, نشاطي for a user. «تم تحديث بيانات الإعلان بنجاح.» shows there.",
+        ar: "QA (عالٍ): عدّل مكتب إعلاناً منشوراً (مثل «إخفاء رقم الهاتف») وبعد الحفظ ظهرت شاشات المستخدم العادي وشريطه فوق شاشات المكتب. كانت شاشة التعديل داخل تبويبات المستخدم، والحفظ يستبدلها دائماً بنشاطي، تبويب المستخدم. صارت شاشة التعديل مستقلة فلا تجلب تبويبات أي حساب، والحفظ يعود إلى الشاشة التي فُتح منها: إعلانات المكتب (أو صفحة المحافظة) للمكتب، ونشاطي للمستخدم. وتظهر «تم تحديث بيانات الإعلان بنجاح.» هناك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "As an office: open a published ad › تعديل › «إخفاء رقم الهاتف» › حفظ: back on the office's ads (or the governorate page it came from), with «تم تحديث بيانات الإعلان بنجاح.», the office's tab bar only.",
+          "No user screens or user tab bar appear at any point, while editing or after saving.",
+          "The ad shows its new setting (the phone hidden on its page).",
+          "As an individual: edit an ad from نشاطي and save: back on نشاطي with the same toast.",
+        ],
+        ar: [
+          "كمكتب: افتح إعلاناً منشوراً › تعديل › «إخفاء رقم الهاتف» › حفظ: العودة إلى إعلانات المكتب (أو صفحة المحافظة التي فُتح منها) مع «تم تحديث بيانات الإعلان بنجاح.» وشريط المكتب وحده.",
+          "لا تظهر شاشات المستخدم ولا شريطه في أي لحظة أثناء التعديل أو بعد الحفظ.",
+          "الإعلان يعرض الإعداد الجديد (الهاتف مخفي في صفحته).",
+          "كفرد: عدّل إعلاناً من نشاطي واحفظ: العودة إلى نشاطي مع الرسالة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office on Beta (iOS and Android): العقارات › a governorate › an active ad › تعديل › hide the phone › حفظ; then edit a draft from العقارات › مسودة.",
+          "As an individual: نشاطي › an ad › تعديل › حفظ.",
+          "Automated: office-edit.navigation.spec (real router: back to the office's ads with the toast, no user screens), edit-then-add / edit-phone-fresh navigation specs.",
+        ],
+        ar: [
+          "كمكتب على Beta (iOS وأندرويد): العقارات › محافظة › إعلان نشط › تعديل › إخفاء الهاتف › حفظ؛ ثم عدّل مسودة من العقارات › مسودة.",
+          "كفرد: نشاطي › إعلان › تعديل › حفظ.",
+          "آلياً: office-edit.navigation.spec وedit-then-add / edit-phone-fresh.",
+        ],
+      },
+      updatedIn: "fix/office-edit-ad-layout",
+    },
+    {
       id: "mobile-office-dashboard-figma",
       title: {
         en: "Office Home matches the Figma home and its states",
