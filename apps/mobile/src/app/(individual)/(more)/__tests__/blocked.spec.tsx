@@ -1,7 +1,6 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import BlockedAccountsScreen from '@/app/(individual)/(more)/blocked';
-import { nameInitials } from '@/shared/utils/nameInitials';
 
 const mockBack = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ back: mockBack }) }));
@@ -14,7 +13,12 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('expo-image', () => ({ Image: 'Image' }));
 
 const mockAskToUnblock = jest.fn();
-let mockBlocked: { userId: string; name: string; avatarUrl: string | null }[] = [];
+let mockBlocked: {
+  userId: string;
+  name: string;
+  avatarUrl: string | null;
+  type?: 'INDIVIDUAL' | 'COMPANY' | 'OFFICE' | null;
+}[] = [];
 let mockLoading = false;
 jest.mock('@/shared/hooks/blocks/useBlocks', () => ({
   useBlockedAccounts: () => ({
@@ -35,13 +39,13 @@ describe('Settings › المحظورون', () => {
   it('lists the blocked accounts, each with unblock', async () => {
     mockBlocked = [
       { userId: 'u2', name: 'شركة البنيان', avatarUrl: 'https://x/logo.png' },
-      { userId: 'u3', name: 'أحمد', avatarUrl: null },
+      { userId: 'u3', name: 'أحمد', avatarUrl: null, type: 'INDIVIDUAL' },
     ];
     const screen = await render(<BlockedAccountsScreen />);
     expect(screen.getByText('المحظورون')).toBeTruthy();
     expect(screen.getByText('شركة البنيان')).toBeTruthy();
-    // No picture: the initial
-    expect(screen.getByText(nameInitials('أحمد'))).toBeTruthy();
+    // No picture: a person's default one
+    expect(screen.getByTestId('blocked-avatar-u3-default')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('unblock-u3'));
     expect(mockAskToUnblock).toHaveBeenCalledWith('u3', 'أحمد');
   });

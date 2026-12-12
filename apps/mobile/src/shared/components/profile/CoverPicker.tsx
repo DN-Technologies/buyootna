@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import type { IdentityType } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { pickCoverImage, type PickedImage, takeCoverPhoto } from '@/shared/utils/pickImage';
 
@@ -63,9 +64,12 @@ export function useCoverEdit(currentUrl?: string | null) {
 /** The cover at the top of edit profile, with a camera badge to change it. */
 export default function CoverPicker({
   uri,
+  type,
   onPress,
 }: {
   uri: string | null;
+  // Without a cover: this kind of account's default one
+  type?: IdentityType;
   onPress: () => void;
 }) {
   return (
@@ -85,8 +89,8 @@ export default function CoverPicker({
         className="overflow-hidden rounded-[12px]"
       >
         {/* Always shown at 3:1 here, so the person sees how it will look */}
-        <ProfileCover uri={uri} bandHeight={0} alwaysRatio testID="cover-preview">
-          {!uri ? (
+        <ProfileCover uri={uri} type={type} bandHeight={0} alwaysRatio testID="cover-preview">
+          {!uri && !type ? (
             <View className="absolute inset-0 items-center justify-center">
               <Text className="font-cairo-medium text-[13px] text-white/80">
                 أضف صورة غلاف

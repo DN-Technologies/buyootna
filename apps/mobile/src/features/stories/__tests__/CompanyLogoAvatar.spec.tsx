@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import CompanyListCard from '@/features/individual/components/companies/CompanyListCard';
-import { nameInitials } from '@/shared/utils/nameInitials';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import CompanyLogoAvatar from '../components/CompanyLogoAvatar';
 
@@ -36,11 +36,14 @@ describe('CompanyLogoAvatar', () => {
     expect(ringed.getByTestId('logo-seen')).toHaveStyle({ borderRadius: 14 });
   });
 
-  it('the first letter when there is no logo', async () => {
-    const { getByText } = await render(
-      <CompanyLogoAvatar name="  شركة" logoUrl="" />,
+  it("a company's default picture when there is no logo (owner)", async () => {
+    const { getByTestId } = await render(
+      <CompanyLogoAvatar testID="logo" name="شركة" logoUrl="" />,
     );
-    expect(getByText(nameInitials('شركة'))).toBeTruthy();
+    // expo-image hands its view the source as a list
+    expect([getByTestId('logo-default').props.source].flat()).toContainEqual(
+      DEFAULT_AVATARS.COMPANY,
+    );
   });
 
   it.each([
@@ -55,10 +58,13 @@ describe('CompanyLogoAvatar', () => {
   });
 
   it('a bundled logo stays out of the ring, which only takes URLs', async () => {
-    const { getByText } = await render(
-      <CompanyLogoAvatar name="شركة" logoUrl={7} ring={ring()} />,
+    const { getByTestId } = await render(
+      <CompanyLogoAvatar testID="logo" name="شركة" logoUrl={7} ring={ring()} />,
     );
-    expect(getByText(nameInitials('شركة'))).toBeTruthy();
+    // expo-image hands its view the source as a list
+    expect([getByTestId('logo-default').props.source].flat()).toContainEqual(
+      DEFAULT_AVATARS.COMPANY,
+    );
   });
 });
 

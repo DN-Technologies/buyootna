@@ -1,4 +1,4 @@
-import { Feather, FontAwesome } from '@expo/vector-icons';
+import { FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
   formatResponseTime,
@@ -81,8 +82,8 @@ export default function CompanyHeaderCard({
   return (
     <View className="mb-4 rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      {/* Its cover (3:1) or the navy band (owner) */}
-      <ProfileCover testID="profile-cover" uri={company.coverUrl} bandHeight={80}>
+      {/* Its cover (3:1), or a company's default one (owner) */}
+      <ProfileCover testID="profile-cover" uri={company.coverUrl} type="COMPANY" bandHeight={80}>
 
         {/* Company Logo Badge */}
         <TouchableOpacity
@@ -102,7 +103,11 @@ export default function CompanyHeaderCard({
               contentFit="cover"
             />
           ) : (
-            <Feather name="briefcase" size={24} color="#FFFFFF" />
+            <ExpoImage
+              source={DEFAULT_AVATARS.COMPANY}
+              className="h-full w-full"
+              contentFit="cover"
+            />
           )}
         </TouchableOpacity>
       </ProfileCover>

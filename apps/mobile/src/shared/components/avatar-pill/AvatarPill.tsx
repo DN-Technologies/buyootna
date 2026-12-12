@@ -48,7 +48,7 @@ export default function AvatarPill({
   floating = false,
 }: AvatarPillProps) {
   const token = useAuthStore((s) => s.token);
-  const { avatarUrl } = useIdentity();
+  const { avatarUrl, activeIdentity } = useIdentity();
   const { notifications, chats } = useHomeBadges();
   const pulse = usePulse();
   const [open, setOpen] = useState(false);
@@ -100,6 +100,7 @@ export default function AvatarPill({
         >
           <PillPhoto
             avatarUrl={token ? avatarUrl : null}
+            type={token ? activeIdentity?.type : undefined}
             open={open}
             onPress={onPhotoPress}
           />

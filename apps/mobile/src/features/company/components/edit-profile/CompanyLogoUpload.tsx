@@ -2,9 +2,12 @@ import { TouchableOpacity, View } from 'react-native';
 
 import { CameraBadgeIcon } from '@/assets/icons/more';
 import Avatar from '@/shared/components/ui/Avatar';
+import type { IdentityType } from '@/shared/store/useAuthStore';
 
 interface CompanyLogoUploadProps {
   avatarUri?: string | null;
+  // Without a logo: this kind of account's default picture
+  type?: IdentityType;
   // The parent owns the actual picking (image/document) and the picked
   // file -- shared with OfficeEditProfile, which picks with its own flow.
   onPickLogo: () => void;
@@ -12,6 +15,7 @@ interface CompanyLogoUploadProps {
 
 export default function CompanyLogoUpload({
   avatarUri,
+  type,
   onPickLogo,
 }: CompanyLogoUploadProps) {
   return (
@@ -29,7 +33,7 @@ export default function CompanyLogoUpload({
           }}
           className="border-2 border-white shadow-sm shadow-gray-200"
         >
-          <Avatar uri={avatarUri} />
+          <Avatar uri={avatarUri} type={type} />
         </View>
 
         {/* Camera Badge Action Button (Visual Right in RTL) */}
