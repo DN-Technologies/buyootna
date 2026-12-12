@@ -12,6 +12,7 @@ import type { ProjectUpdate } from '@/shared/api/company.service';
 import { propertiesService } from '@/shared/api/properties.service';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { shrinkPhotos } from '@/shared/utils/pickImage';
 
 import { usePortfolioActions } from './usePortfolioActions';
 import { usePortfolioToast, visibilityToastMessage } from './usePortfolioToast';
@@ -81,7 +82,7 @@ export function useEditProject(projectId: string) {
       quality: 0.8,
       selectionLimit: limit,
     });
-    return result.canceled ? [] : result.assets.map((a) => a.uri);
+    return result.canceled ? [] : shrinkPhotos(result.assets.slice(0, limit));
   };
 
   /** «اضافة صورة»: up to MAX_IMAGES in all. */

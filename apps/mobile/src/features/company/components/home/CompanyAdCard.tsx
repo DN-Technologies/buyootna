@@ -1,5 +1,6 @@
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 import {
   AreaIcon,
@@ -50,7 +51,8 @@ export default function CompanyAdCard({ ad }: CompanyAdCardProps) {
         <Image
           source={imageSource}
           style={{ width: '100%', height: '100%' }}
-          resizeMode="cover"
+          contentFit="cover"
+          cachePolicy="memory-disk"
         />
 
         {/* Pagination dots (only when multiple images) */}

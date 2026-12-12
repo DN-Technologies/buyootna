@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
@@ -36,7 +37,8 @@ export default function Avatar({ uri, testID, name, type }: AvatarProps) {
         testID={testID ? `${testID}-photo` : undefined}
         source={{ uri }}
         style={{ width: '100%', height: '100%' }}
-        resizeMode="cover"
+        contentFit="cover"
+        cachePolicy="memory-disk"
       />
     );
   }

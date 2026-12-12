@@ -1,4 +1,5 @@
-import { Image, ScrollView, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { ScrollView, Text, View } from 'react-native';
 
 interface PreviewImageGalleryProps {
   images: string[];
@@ -19,13 +20,15 @@ export default function PreviewImageGallery({
         <Image
           source={{ uri: images[0] }}
           className="h-52 w-full rounded-2xl"
-          resizeMode="cover"
+          contentFit="cover"
+          cachePolicy="memory-disk"
         />
       ) : (
         <Image
           source={require('@/assets/images/no-image.png')}
           className="h-52 w-full rounded-2xl"
-          resizeMode="cover"
+          contentFit="cover"
+          cachePolicy="memory-disk"
         />
       )}
 
@@ -41,7 +44,8 @@ export default function PreviewImageGallery({
               key={idx}
               source={{ uri }}
               className="h-16 w-16 rounded-xl border border-gray-100"
-              resizeMode="cover"
+              contentFit="cover"
+              cachePolicy="memory-disk"
             />
           ))}
         </ScrollView>
