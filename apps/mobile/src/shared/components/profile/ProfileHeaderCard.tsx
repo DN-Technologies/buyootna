@@ -1,15 +1,16 @@
 import { FontAwesome, MaterialIcons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { Fragment } from 'react';
 import { Text, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   formatPresence,
   formatResponseTime,
 } from '@/shared/utils/helpers/activity';
 
+import ProfileCover from './ProfileCover';
 import { UserProfile } from './types';
 
 interface ProfileHeaderCardProps {
@@ -21,6 +22,7 @@ export default function ProfileHeaderCard({
   userProfile,
   propertiesCount,
 }: ProfileHeaderCardProps) {
+  const type = asIdentityType(userProfile.role) ?? 'INDIVIDUAL';
   const activity = formatPresence(userProfile.presence);
   const responseTime = formatResponseTime(userProfile.responseTime);
   const stats = [
@@ -32,12 +34,14 @@ export default function ProfileHeaderCard({
 
   return (
     <View className="mb-4">
-      {/* Cover Image Placeholder */}
-      <View className="mx-5 h-24 rounded-t-md bg-[#15304D]" />
+      {/* The default cover for this kind of account */}
+      <View className="mx-5 overflow-hidden rounded-t-md">
+        <ProfileCover testID="profile-header-cover" type={type} bandHeight={96} />
+      </View>
 
       {/* Profile Card Overlay */}
       <View
-        className="mx-5 -mt-10 rounded-b-md border border-gray-100 bg-white p-5 shadow-sm"
+        className="mx-5 -mt-1 rounded-b-md border border-gray-100 bg-white p-5 shadow-sm"
         style={{
           elevation: 2,
           shadowColor: '#000',
@@ -50,6 +54,7 @@ export default function ProfileHeaderCard({
         <View className="absolute -top-10 left-5 z-10 h-20 w-20 overflow-hidden rounded-2xl border-4 border-white bg-slate-100 shadow-sm">
           <Avatar
             uri={userProfile.avatarUrl}
+            type={type}
             name={userProfile.name}
             testID="profile-header-avatar"
           />

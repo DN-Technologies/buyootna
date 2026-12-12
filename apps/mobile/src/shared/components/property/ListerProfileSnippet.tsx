@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import Avatar from '@/shared/components/ui/Avatar';
+import type { IdentityType } from '@/shared/store/useAuthStore';
 
 export interface ListerProfileSnippetProps {
   name: string;
@@ -11,6 +12,8 @@ export interface ListerProfileSnippetProps {
   // Hides the star when the host has no reviews yet (older APIs omit it)
   reviewsCount?: number;
   avatarUrl: string;
+  // Which default picture to show without a photo
+  type?: IdentityType;
   isVerified?: boolean;
   onPress?: () => void;
 }
@@ -21,6 +24,7 @@ export default function ListerProfileSnippet({
   rating,
   reviewsCount,
   avatarUrl,
+  type,
   // Only a publisher known to be verified shows the badge
   isVerified = false,
   onPress,
@@ -34,7 +38,7 @@ export default function ListerProfileSnippet({
       {/* ---  Info & Avatar --- */}
       <View className="flex-1 flex-row items-center gap-3">
         <View className="h-14 w-14 overflow-hidden rounded-full">
-          <Avatar uri={avatarUrl} name={name} testID="lister-avatar" />
+          <Avatar uri={avatarUrl} type={type} name={name} testID="lister-avatar" />
         </View>
 
         {/* Text Info */}

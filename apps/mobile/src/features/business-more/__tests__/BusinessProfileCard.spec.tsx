@@ -11,6 +11,7 @@ jest.mock('react-native-safe-area-context', () => ({
 // «المزيد»'s card for a company or an office (Figma 11312:196301)
 describe('BusinessProfileCard', () => {
   const props = {
+    type: 'OFFICE' as const,
     displayName: 'دار العقار الحديث',
     accountTypeLabel: 'مكتب',
     licenseNumber: '2454685',

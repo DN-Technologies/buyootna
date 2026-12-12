@@ -98,6 +98,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
       >
         {activeIdentity ? (
           <BusinessProfileCard
+            type={persona}
             displayName={name}
             avatarUrl={avatarUrl}
             coverUrl={data?.coverUrl}

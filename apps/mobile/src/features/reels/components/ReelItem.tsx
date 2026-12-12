@@ -28,6 +28,7 @@ import {
   shareXml,
 } from '@/features/stories/components/composer/storyIconXml';
 import { storyFit } from '@/features/stories/storyFrame';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
@@ -283,9 +284,11 @@ function ReelItem({
                     style={{ width: '100%', height: '100%' }}
                   />
                 ) : (
-                  <Text className="font-cairo-bold text-[16px] text-[#15304D]">
-                    {reel.author.name.trim().charAt(0)}
-                  </Text>
+                  <Image
+          source={DEFAULT_AVATARS[reel.author.type]}
+          contentFit="cover"
+          style={{ width: '100%', height: '100%' }}
+        />
                 )}
               </View>
               <View className="shrink items-start">

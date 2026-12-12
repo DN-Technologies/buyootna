@@ -1,4 +1,4 @@
-import { Feather, FontAwesome } from '@expo/vector-icons';
+import { FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -7,6 +7,7 @@ import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
   formatResponseTime,
@@ -52,8 +53,8 @@ export default function OfficeHeaderCard({
   return (
     <View className="mb-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      {/* Its cover (3:1) or the navy band (owner) */}
-      <ProfileCover testID="profile-cover" uri={office.coverUrl} bandHeight={80}>
+      {/* Its cover (3:1), or an office's default one (owner) */}
+      <ProfileCover testID="profile-cover" uri={office.coverUrl} type="OFFICE" bandHeight={80}>
 
         {/* Office Logo Badge */}
         <TouchableOpacity
@@ -73,7 +74,11 @@ export default function OfficeHeaderCard({
               contentFit="cover"
             />
           ) : (
-            <Feather name="home" size={24} color="#FFFFFF" />
+            <ExpoImage
+              source={DEFAULT_AVATARS.OFFICE}
+              className="h-full w-full"
+              contentFit="cover"
+            />
           )}
         </TouchableOpacity>
       </ProfileCover>

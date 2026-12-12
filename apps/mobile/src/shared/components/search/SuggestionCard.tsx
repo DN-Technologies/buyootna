@@ -64,8 +64,8 @@ export default function SuggestionCard({
             resizeMode="cover"
           />
         ) : (
-          // A URL, or the person icon when there's none
-          <Avatar uri={logoUrl} name={name} testID="suggestion-card-image" />
+          // A URL, or a company's default picture
+          <Avatar uri={logoUrl} type="COMPANY" name={name} testID="suggestion-card-image" />
         )}
       </View>
 

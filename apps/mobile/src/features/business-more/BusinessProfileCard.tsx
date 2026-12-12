@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VerifyBadgeIcon } from '@/assets/icons/more';
 import Avatar from '@/shared/components/ui/Avatar';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
 
 import {
   CHIP_CHEVRON,
@@ -16,6 +17,8 @@ import {
 } from './icons';
 
 export interface BusinessProfileCardProps {
+  // Its default pictures, until it has its own
+  type: 'COMPANY' | 'OFFICE';
   displayName: string;
   avatarUrl?: string | null;
   coverUrl?: string | null;
@@ -43,6 +46,7 @@ const AVATAR = 64;
  * تعديل and «طلب توثيق». Empty rows are left out: never made-up details.
  */
 export default function BusinessProfileCard({
+  type,
   displayName,
   avatarUrl,
   coverUrl,
@@ -70,22 +74,22 @@ export default function BusinessProfileCard({
         elevation: 1,
       }}
     >
-      {/* Cover, fading to white over its last 56 (navy without one) */}
+      {/* Cover (a default without one), fading to white over its last 56 */}
       <View
         testID="profile-card-cover"
         className="w-full overflow-hidden rounded-t-[8px] bg-[#15304D]"
         style={{ height: coverHeight }}
       >
-        {coverUrl ? (
-          <Image
+        <Image
             testID="profile-card-cover-image"
-            source={{ uri: coverUrl }}
+            source={coverUrl ? { uri: coverUrl } : DEFAULT_COVERS[type]}
             contentFit="cover"
+            // The default's words are at its left edge
+            contentPosition={coverUrl ? 'center' : 'left'}
             cachePolicy="memory-disk"
             transition={200}
             style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           />
-        ) : null}
         <SafeLinearGradient
           colors={['rgba(255,255,255,0)', '#FFFFFF']}
           locations={[0.083, 0.987]}
@@ -102,7 +106,7 @@ export default function BusinessProfileCard({
           className="overflow-hidden rounded-full border-[0.8px] border-white bg-white"
           style={{ width: AVATAR, height: AVATAR }}
         >
-          <Avatar uri={avatarUrl} name={displayName} />
+          <Avatar uri={avatarUrl} type={type} name={displayName} />
         </View>
         <Image
           source={ONLINE_DOT}
