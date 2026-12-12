@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { useUnreadNotificationsCount } from '@/shared/hooks/notifications/useUnreadNotificationsCount';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import ProfileDashboardScreen from '../more';
 
@@ -93,6 +94,13 @@ describe('ProfileDashboardScreen (More tab)', () => {
       expect(getByText('مرحبا بك !')).toBeTruthy();
       expect(getByText('تسجيل الدخول')).toBeTruthy();
       expect(queryByText('تسجيل الخروج')).toBeNull();
+    });
+
+    it("shows the individual's default picture in the greeting card", async () => {
+      const { getByTestId } = await render(<ProfileDashboardScreen />);
+      expect([getByTestId('guest-avatar-default').props.source].flat()).toContainEqual(
+        DEFAULT_AVATARS.INDIVIDUAL,
+      );
     });
 
     it('puts إنشاء حساب and تسجيل الدخول side by side in the card, with no second login button', async () => {

@@ -24,7 +24,9 @@ describe('Avatar', () => {
       const { getByTestId, queryByTestId } = await render(
         <Avatar type={type} name="دار العقار" testID="avatar" />,
       );
-      expect(getByTestId('avatar-default').props.source).toEqual(DEFAULT_AVATARS[type]);
+      expect([getByTestId('avatar-default').props.source].flat()).toContainEqual(
+        DEFAULT_AVATARS[type],
+      );
       expect(queryByTestId('avatar-initials')).toBeNull();
     },
   );

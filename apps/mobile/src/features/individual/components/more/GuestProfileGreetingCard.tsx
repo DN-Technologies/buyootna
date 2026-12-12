@@ -1,5 +1,6 @@
-import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
+
+import Avatar from '@/shared/components/ui/Avatar';
 
 interface GuestProfileGreetingCardProps {
   onCreateAccount: () => void;
@@ -19,7 +20,7 @@ export default function GuestProfileGreetingCard({
         {/* Avatar Outline & Greeting */}
         <View className="-mt-10 mb-4 flex-row items-end justify-between">
           <View className="h-20 w-20 items-center justify-center overflow-hidden rounded-xl border-4 border-white bg-gray-200 shadow-sm">
-            <Feather name="user" size={36} color="#94A3B8" />
+            <Avatar type="INDIVIDUAL" testID="guest-avatar" />
           </View>
         </View>
 
