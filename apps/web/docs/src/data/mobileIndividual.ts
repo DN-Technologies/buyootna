@@ -3150,8 +3150,8 @@ export const mobileIndividual: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "After «حفظ كمسودة» the user lands on نشاطي › مسودة with «تم حفظ الاعلان كمسودة بنجاح.». After saving an ad edit, the toast is «تم تحديث بيانات الإعلان بنجاح.». Either toast fades out by itself about 3.5 seconds later. Before this fix, both stayed on screen until the user left. A second toast shown meanwhile gets its own full time.",
-        ar: "بعد «حفظ كمسودة» ينتقل المستخدم إلى نشاطي › مسودة مع رسالة «تم حفظ الاعلان كمسودة بنجاح.»، وبعد حفظ تعديل إعلان تظهر «تم تحديث بيانات الإعلان بنجاح.». وتختفي كل منهما تلقائياً بعد نحو 3.5 ثانية. وقبل هذا الإصلاح كانتا تبقيان على الشاشة حتى يغادرها المستخدم. وأي رسالة ثانية تظهر في الأثناء تأخذ وقتها كاملاً.",
+        en: "After «حفظ كمسودة» the user lands on نشاطي › مسودة with «تم حفظ الاعلان كمسودة بنجاح.». After saving an ad edit, the app goes back to the screen the edit was opened from (نشاطي for a user), with «تم تحديث بيانات الإعلان بنجاح.». Either toast fades out by itself about 3.5 seconds later. Before this fix, both stayed on screen until the user left. A second toast shown meanwhile gets its own full time.",
+        ar: "بعد «حفظ كمسودة» ينتقل المستخدم إلى نشاطي › مسودة مع رسالة «تم حفظ الاعلان كمسودة بنجاح.»، وبعد حفظ تعديل إعلان يعود التطبيق إلى الشاشة التي فُتح منها التعديل (نشاطي للمستخدم) مع «تم تحديث بيانات الإعلان بنجاح.». وتختفي كل منهما تلقائياً بعد نحو 3.5 ثانية. وقبل هذا الإصلاح كانتا تبقيان على الشاشة حتى يغادرها المستخدم. وأي رسالة ثانية تظهر في الأثناء تأخذ وقتها كاملاً.",
       },
       acceptanceCriteria: {
         en: ["Save a draft: the toast shows on نشاطي and disappears within about 4 seconds without touching anything.", "Save an ad edit: «تم تحديث بيانات الإعلان بنجاح.» disappears the same way."],
@@ -3161,7 +3161,7 @@ export const mobileIndividual: DocSection = {
         en: ["Add an ad, open its preview, tap «حفظ كمسودة» and wait 10 seconds on نشاطي: the toast is gone.", "Edit an active ad, save, and wait on نشاطي: the toast is gone."],
         ar: ["أضف إعلاناً وافتح معاينته واضغط «حفظ كمسودة» وانتظر 10 ثوانٍ في نشاطي: اختفت الرسالة.", "عدّل إعلاناً نشطاً واحفظ وانتظر في نشاطي: اختفت الرسالة."],
       },
-      updatedIn: "fix/draft-toast-autodismiss",
+      updatedIn: "fix/office-edit-ad-layout",
     },
     {
       id: "mobile-request-quote-description-above-keyboard",

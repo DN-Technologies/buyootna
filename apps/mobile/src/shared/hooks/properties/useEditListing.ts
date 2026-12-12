@@ -11,6 +11,7 @@ import {
 } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
 import { hasListingChanges } from '@/shared/utils/listingChanges';
+import { notifyListingUpdated } from '@/shared/utils/listingUpdated';
 import { refreshEditedAd } from '@/shared/utils/refreshEditedAd';
 
 const isRemoteUrl = (uri: string) =>
@@ -123,10 +124,13 @@ export function useEditListing(id: string | undefined) {
       isSavedRef.current = true;
       loadedIdRef.current = null;
       resetForm();
-      router.replace({
-        pathname: '/activity',
-        params: { showUpdateSuccess: 'true' },
-      });
+      // Back where the edit was opened (an individual's «نشاطي», an
+      // office's ads), which says it's saved. It used to replace with
+      // /activity, the individual's tab, for everyone (QA: an office got
+      // the individual's tabs over its screens)
+      notifyListingUpdated();
+      if (router.canGoBack()) router.back();
+      else router.replace('/');
     } catch (error) {
       console.error('Failed to update property listing:', error);
       showAlert('خطأ', 'حدث خطأ أثناء تعديل الإعلان. حاول مرة أخرى.', [
