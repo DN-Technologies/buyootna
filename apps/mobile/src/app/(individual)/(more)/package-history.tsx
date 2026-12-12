@@ -98,7 +98,9 @@ export default function PackageHistoryScreen() {
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+          // The rows are white cards (Figma 10634:93427): on «رصيد الحساب»'s grey
+          style={{ backgroundColor: '#F8F8F8' }}
+          contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 12 }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

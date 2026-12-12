@@ -4,8 +4,12 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { SlotStatus } from '@prisma/client';
+import { IdentityType, SlotStatus } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { PushService } from '../../../../core/push/push.service';
+import { MailService } from '../../../../core/mail/mail.service';
+import { adminCustomMessageTemplate } from '../../../../core/mail/templates/admin-custom-message.template';
+import { usableSlotWhere } from '../../../plans/plan-slots.rules';
 import { PlansService } from '../../../plans/plans.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
@@ -23,6 +27,8 @@ export class AdminPlansService {
     private readonly plansService: PlansService,
     private readonly notificationsService: NotificationsService,
     private readonly auditLog: AdminAuditLogService,
+    private readonly push: PushService,
+    private readonly mailService: MailService,
   ) {}
 
   // One persona's wallet, or all of the account's personas together
@@ -75,16 +81,46 @@ export class AdminPlansService {
     return this.plansService.getAccountWallet(userId);
   }
 
+  /**
+   * «منح ميزة»: N new ads for the persona (if asked) plus the benefits picked
+   * (photos per ad, ad duration, priority, featured) on those ads and on the
+   * persona's packages still in use, until «مدة الامتياز» (the new ads are
+   * lost after it too). Then the notices the admin ticked.
+   */
   async grantExceptionalFeature(
     userId: string,
     dto: AdminGrantExceptionalFeatureDto,
     adminUserId: string,
   ) {
-    if (dto.adsCount) {
-      const identityId = await this.resolveTargetPersona(
-        userId,
-        dto.identityId,
+    const persona = await this.findNoticePersona(userId, dto.identityId);
+    if (!persona) throw new BadRequestException('لا توجد هوية لهذا المستخدم');
+    const identityId = persona.id;
+
+    // Through the whole chosen day
+    const until = dto.expiryDate ? grantEnd(dto.expiryDate) : null;
+    if (until && until <= new Date()) {
+      throw new BadRequestException(
+        'تاريخ انتهاء المميزات يجب أن يكون في المستقبل',
       );
+    }
+    const perks = {
+      perkMaxImagesPerAd: dto.photosCount || null,
+      perkDurationDays: dto.durationDays || null,
+      perkPrioritySearch: dto.priorityVisibility ? true : null,
+      perkFeatured: dto.featuredResultsVisibility ? true : null,
+    };
+    const hasPerks = Object.values(perks).some((v) => v != null);
+
+    // The persona's packages still in use get the benefits too
+    let upgraded = 0;
+    if (hasPerks) {
+      ({ count: upgraded } = await this.prisma.userPlanSlot.updateMany({
+        where: { identityId, ...usableSlotWhere() },
+        data: { ...perks, perksUntil: until },
+      }));
+    }
+
+    if (dto.adsCount) {
       const latestSlot = await this.prisma.userPlanSlot.findFirst({
         where: { identityId },
         orderBy: { createdAt: 'desc' },
@@ -106,46 +142,153 @@ export class AdminPlansService {
             userId,
             adsRemaining: dto.adsCount,
             status: SlotStatus.ACTIVE,
+            expiresAt: until,
+            ...perks,
+            perksUntil: until,
           },
         });
       }
     }
 
-    if (dto.notifyEmail || dto.notifyApp) {
-      await this.notifyUserBestEffort(userId);
+    const lines = grantLines(dto, until);
+    if (dto.notifyApp) {
+      await this.notifyInAppBestEffort(userId, persona, lines);
+    }
+    if (dto.notifyEmail) {
+      await this.emailBestEffort(userId, lines);
     }
 
-    // Visibility toggles/photo-count/expiry have no schema concept of a
-    // per-user override -- they're recorded here as audit-log metadata
-    // (visible in the Logs tab) rather than enforced anywhere.
     await this.auditLog.log({
       actorAdminId: adminUserId,
       action: 'EXCEPTIONAL_FEATURE_GRANTED',
       targetType: 'PLAN',
       targetUserId: userId,
       metadata: {
+        identityId,
         adsCount: dto.adsCount,
         photosCount: dto.photosCount,
         durationDays: dto.durationDays,
         priorityVisibility: dto.priorityVisibility,
         featuredResultsVisibility: dto.featuredResultsVisibility,
         expiryDate: dto.expiryDate,
+        upgradedPackages: upgraded,
       },
     });
 
-    return { message: 'تم منح المميزات الاستثنائية بنجاح' };
+    return {
+      message: 'تم منح المميزات الاستثنائية بنجاح',
+      upgradedPackages: upgraded,
+    };
   }
 
-  private async notifyUserBestEffort(userId: string): Promise<void> {
+  /**
+   * The in-app notice plus a push to the account's phones (it arrives with
+   * the app closed), opening «رصيد الحساب» as the persona that got the
+   * grant. Never throws: the grant already happened.
+   */
+  private async notifyInAppBestEffort(
+    userId: string,
+    persona: { id: string; type: IdentityType },
+    lines: string[],
+  ): Promise<void> {
+    const title = GRANT_TITLE;
+    const body = lines.length
+      ? `${GRANT_BODY} ${lines.join('، ')}.`
+      : `${GRANT_BODY}.`;
+    const route =
+      persona.type === IdentityType.COMPANY
+        ? '/company-account-balance'
+        : '/account-balance';
     try {
       await this.notificationsService.create({
         userId,
+        identityId: persona.id,
         type: 'ADMIN_CUSTOM_MESSAGE',
-        title: 'مميزات استثنائية',
-        body: 'قامت الإدارة بمنح حسابك مميزات استثنائية.',
+        title,
+        body,
+        data: { route },
       });
+      const sessions = await this.prisma.session.findMany({
+        where: { userId, pushToken: { not: null } },
+        select: { pushToken: true },
+      });
+      await this.push.sendToTokens(
+        sessions.map((s) => s.pushToken).filter((t): t is string => !!t),
+        {
+          title,
+          body,
+          data: { type: 'ADMIN_CUSTOM_MESSAGE', route, identityId: persona.id },
+        },
+      );
     } catch (error) {
       this.logger.warn(`Failed to notify user ${userId}: ${error}`);
     }
   }
+
+  // «البريد الالكتروني»: only when the account has an email. Never throws.
+  private async emailBestEffort(userId: string, lines: string[]) {
+    try {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { email: true, name: true },
+      });
+      if (!user?.email) return;
+      const list = lines.map((l) => `• ${l}`).join('<br>');
+      await this.mailService.sendMail({
+        to: user.email,
+        subject: GRANT_TITLE,
+        html: adminCustomMessageTemplate({
+          userName: user.name || 'مستخدم بيوتنا',
+          title: GRANT_TITLE,
+          message: list ? `${GRANT_BODY}:<br>${list}` : `${GRANT_BODY}.`,
+        }),
+      });
+    } catch (error) {
+      this.logger.warn(`Failed to email user ${userId}: ${error}`);
+    }
+  }
+
+  // The persona granted: the one named, else the account's default
+  private async findNoticePersona(
+    userId: string,
+    identityId?: string,
+  ): Promise<{ id: string; type: IdentityType } | null> {
+    if (identityId) return findOwnedIdentity(this.prisma, userId, identityId);
+    const id = await findDefaultPersonaId(this.prisma, userId);
+    if (!id) return null;
+    return this.prisma.identity.findFirst({
+      where: { id, userId },
+      select: { id: true, type: true },
+    });
+  }
+}
+
+const GRANT_TITLE = 'مميزات استثنائية';
+const GRANT_BODY = 'قامت الإدارة بمنح حسابك مميزات استثنائية';
+
+/** The day after the chosen date (UTC): the grant lasts through that day. */
+export function grantEnd(date: string): Date {
+  const end = new Date(date.slice(0, 10) + 'T00:00:00.000Z');
+  end.setUTCDate(end.getUTCDate() + 1);
+  return end;
+}
+
+/** What was granted, in words, for the notice and the email. */
+export function grantLines(
+  dto: AdminGrantExceptionalFeatureDto,
+  until: Date | null,
+): string[] {
+  const lines: string[] = [];
+  if (dto.adsCount) lines.push(`${dto.adsCount} إعلان`);
+  if (dto.photosCount) lines.push(`حتى ${dto.photosCount} صورة لكل إعلان`);
+  if (dto.durationDays) lines.push(`مدة نشر ${dto.durationDays} يوم`);
+  if (dto.priorityVisibility) lines.push('أولوية الظهور');
+  if (dto.featuredResultsVisibility) lines.push('الظهور في النتائج المميزة');
+  if (until) {
+    const last = new Date(until.getTime() - 1);
+    lines.push(
+      `حتى ${last.getUTCDate()}/${last.getUTCMonth() + 1}/${last.getUTCFullYear()}`,
+    );
+  }
+  return lines;
 }

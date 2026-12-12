@@ -8,3 +8,7 @@ Covers, with service logos: the clients (mobile stack and personas, the seven we
 In short: the clients (Expo mobile app, Next.js web apps), the production server (Docker Compose: Nginx, NestJS API with Socket.IO chat and cron, PostgreSQL 17 + backups), the external services (S3, CloudFront — ready, off — Twilio, Resend, Expo Push, Tap, Google/Apple sign-in, Mapbox, Sentry, EAS Update) and delivery (GitHub → CI → CD over Tailscale/SSH, OTA).
 
 Update it when a piece is added or removed (e.g. CloudFront turned on).
+
+## Feature plans
+
+- [`../business-stories/`](../business-stories/README.md) — Business Stories (audiences, leads, campaigns, team for companies and offices): vision, spec, architecture, data model, UX, roadmap, progress, decisions.

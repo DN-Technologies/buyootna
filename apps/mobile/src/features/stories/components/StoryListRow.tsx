@@ -34,6 +34,7 @@ export default function StoryListRow({ item, onPress }: StoryListRowProps) {
           author={author}
           hasUnseen={item.hasUnseen}
           partial={isPartlyWatched(item)}
+          segments={item.stories.map((s) => s.viewed)}
           variant="list"
           size={60}
           onPress={onPress}

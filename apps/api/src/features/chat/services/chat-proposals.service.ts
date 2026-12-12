@@ -50,6 +50,18 @@ export function presentProposal(p: ProposalRow) {
   return { ...p, amount: p.amount == null ? null : Number(p.amount) };
 }
 
+/**
+ * Business Stories B3: an appointment booked from a story's free slot.
+ * Set only by the server (never from a client's message), and written
+ * with the proposal so the partial unique index (ChatProposal_viewing_slot)
+ * refuses a second booking of the same slot.
+ */
+export interface ViewingLink {
+  businessIdentityId: string;
+  storyId: string;
+  propertyId: string;
+}
+
 export interface ProposalInput {
   scheduledAt?: string;
   amount?: number;
@@ -143,9 +155,10 @@ export class ChatProposalsService {
       conversationId: string;
       messageId: string;
       proposal: ParsedProposal;
+      viewing?: ViewingLink;
     },
   ) {
-    const { identityId, conversationId, messageId, proposal } = params;
+    const { identityId, conversationId, messageId, proposal, viewing } = params;
     let countered: { messageId: string; proposal: ProposalRow } | null = null;
 
     if (proposal.counterOfId) {
@@ -192,6 +205,13 @@ export class ChatProposalsService {
         period: proposal.period,
         note: proposal.note,
         counterOfId: proposal.counterOfId,
+        ...(viewing
+          ? {
+              viewingBusinessId: viewing.businessIdentityId,
+              viewingStoryId: viewing.storyId,
+              viewingPropertyId: viewing.propertyId,
+            }
+          : {}),
       },
       select: PROPOSAL_SELECT,
     });

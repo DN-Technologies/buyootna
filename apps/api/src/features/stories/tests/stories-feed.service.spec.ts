@@ -4,6 +4,7 @@ import { PrismaService } from '../../../core/prisma/prisma.service';
 import { StoriesFeedService, rankQuery } from '../stories-feed.service';
 import { StoriesMediaService } from '../stories-media.service';
 import { decodeFeedCursor, encodeFeedCursor } from '../utils/feed-cursor';
+import { storyVisibleWhere } from '../stories.visibility';
 import { callArg } from './test-utils';
 
 const NOW = new Date('2026-10-20T12:00:00.000Z');
@@ -121,6 +122,8 @@ describe('StoriesFeedService', () => {
       identityId: { in: [A, B] },
       status: 'ACTIVE',
       expiresAt: { gt: NOW },
+      // An author's private stories only for its people
+      ...storyVisibleWhere(VIEWER.identityId),
       publishedAt: { lte: NOW },
     });
     expect(

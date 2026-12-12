@@ -58,8 +58,8 @@ export const mobileIndividual: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Owner: on «شركات», home and favourites, a company's logo was cut into a circle (wide logos like HADARA lost their edges). It is now a rounded rectangle of the same size, and a company with live stories gets its gold / grey / dashed story ring in the same rounded-rectangle shape. The stories tray at the top stays round.",
-        ar: "المالك: في «شركات» والرئيسية والمفضلة كان شعار الشركة يُقص دائرياً (الشعارات العريضة مثل HADARA تفقد أطرافها). صار مستطيلاً بحواف دائرية بالمقاس نفسه، والشركة التي لها قصص يأتي إطار القصص (ذهبي / رمادي / متقطع) بالشكل المستطيل نفسه. وشريط القصص أعلى الرئيسية يبقى دائرياً.",
+        en: "Owner: on «شركات», home and favourites, a company's logo was cut into a circle (wide logos like HADARA lost their edges). It is now a rounded rectangle of the same size, and a company with live stories gets its gold / grey story ring in the same rounded-rectangle shape. The stories tray at the top stays round.",
+        ar: "المالك: في «شركات» والرئيسية والمفضلة كان شعار الشركة يُقص دائرياً (الشعارات العريضة مثل HADARA تفقد أطرافها). صار مستطيلاً بحواف دائرية بالمقاس نفسه، والشركة التي لها قصص يأتي إطار القصص (ذهبي / رمادي) بالشكل المستطيل نفسه. وشريط القصص أعلى الرئيسية يبقى دائرياً.",
       },
       acceptanceCriteria: {
         en: ["Company cards show the logo as a rounded rectangle, with or without a story ring.", "The stories tray avatars stay round."],
@@ -378,7 +378,7 @@ export const mobileIndividual: DocSection = {
           'AC2: switching to مكاتب عقارية swaps to HomeOffices entirely and HomeFilterPills correctly returns null, hiding the Sale/Rent/Exchange pills — confirm no orphaned filter state bleeds back in when returning to عقارات.',
           "AC3: toggling Card ↔ List view preserves the currently active Sale/Rent/Exchange filter and the already-loaded dataset rather than silently resetting to page 1 of 'all'.",
           'AC4: infinite scroll (onEndReached, page-based, deduplicated by item.id) continues to respect whichever filter is active after a filter change mid-scroll — no cross-filter duplicate or missing items.',
-          "The بيع / إيجار / بدل pills show each word in full on one line ('إيجار', not 'ايجا'), on Android too.",
+          "The الكل / بيع / إيجار / بدل pills (the home opens on «الكل»: every listing) show each word in full on one line ('إيجار', not 'ايجا'), on Android too.",
           'As on Facebook, scrolling a list down slides the عقارات / مكاتب عقارية tabs, the filter button and the بيع / إيجار / بدل pills up with the finger, by as much as the list scrolls; only the top bar (avatar, map, الرئيسية / القصص) stays. Once they have slid away, the white behind the header goes too and only the top bar buttons float over the list (white, with a soft shadow) as it scrolls under them. Scrolling up pulls them back the same way; when the list stops they settle all the way shown or hidden (whichever is nearer); at the top they are always shown; pull-to-refresh and the end-of-list bounce do not toggle them. Switching tab or to القصص and back shows them again.',
         ],
         ar: [
@@ -386,7 +386,7 @@ export const mobileIndividual: DocSection = {
           'AC2: التبديل إلى مكاتب عقارية يستبدل المحتوى بالكامل بـ HomeOffices، ويُعيد HomeFilterPills القيمة null بشكل صحيح مخفياً فلاتر بيع/إيجار/بدل — تأكد من عدم تسرّب حالة فلتر يتيمة عند العودة إلى عقارات.',
           "AC3: التبديل بين عرض البطاقات وعرض القائمة يحافظ على فلتر بيع/إيجار/بدل النشط حالياً وعلى مجموعة البيانات المُحمّلة مسبقاً، بدلاً من إعادة التعيين الصامتة إلى الصفحة 1 من 'الكل'.",
           'AC4: التمرير اللانهائي (onEndReached، بنظام الصفحات، مع إزالة التكرار حسب item.id) يستمر باحترام الفلتر النشط بعد أي تغيير للفلتر أثناء التمرير — دون عناصر مكررة أو مفقودة بين الفلاتر.',
-          "أزرار بيع / إيجار / بدل تعرض كل كلمة كاملة في سطر واحد ('إيجار' لا 'ايجا')، في Android أيضاً.",
+          "أزرار الكل / بيع / إيجار / بدل (تفتح الرئيسية على «الكل»: كل الإعلانات) تعرض كل كلمة كاملة في سطر واحد ('إيجار' لا 'ايجا')، في Android أيضاً.",
           'كما في فيسبوك، التمرير لأسفل في القائمة يُزيح مع الإصبع، بقدر ما تمرّ القائمة، تبويبات عقارات / مكاتب عقارية وزر الفلاتر وأزرار بيع / إيجار / بدل؛ ويبقى الشريط العلوي فقط (الصورة، الخريطة، الرئيسية / القصص). وبعد اختفائها تختفي خلفية الترويسة البيضاء ولا يطفو فوق القائمة إلا أزرار الشريط العلوي (بيضاء بظل خفيف) والقائمة تمر تحتها. والتمرير لأعلى يُعيدها بالطريقة نفسها؛ وعند توقف القائمة تستقر ظاهرة أو مخفية كلياً (أيهما أقرب)؛ وفي أعلى القائمة تظهر دائماً؛ والسحب للتحديث وارتداد نهاية القائمة لا يُخفيانها ولا يُظهرانها. والتبديل بين التبويبات أو إلى القصص والعودة يُظهرها من جديد.',
         ],
       },
@@ -432,8 +432,8 @@ export const mobileIndividual: DocSection = {
         ar: 'بصفتي مستخدماً فردياً، أريد المحادثات والإشعارات والخريطة وقصص مقدمي الخدمة على بعد ضغطة في أعلى الرئيسية، حتى أصل إليها دون مغادرتها.',
       },
       story: {
-        en: "Individual home only (company and office homes keep their header and story tray). The top bar: the avatar pill on the right (the profile photo, a red count of unread notifications + unread chats, «9+» above 9, and ‹; while that count shows, the closed ‹ gives a short sideways shake every few seconds, as if asking to be opened, and stays still when the phone's Reduce Motion is on. With nothing unread, the count's place is the notch («النبض»): a small capsule with a glyph and a number for what's going on, taking turns every 4 seconds when there are several, most pressing first: offers waiting for an answer on my open requests (tag, «+N»), my live ad expiring within 3 days (clock with the days left, «!» on the last day, amber under 2 days), new listings matching my alerts not opened yet (house, «+N», «+9» above 9), and a saved company or office with a live story I haven't watched (its logo in a gold ring). A tap on the notch opens the quick view under the pill: «يحدث الآن» and up to 4 rows, each opening its screen (the request, or العروض; إعلاناتي; that alert's matches, or تنبيهاتي; the author's stories); a tap outside closes it. Each item goes once it's acted on. With nothing going on, a small gold glyph for the time of day: a sun from 05:00, a sunset from 17:00, a moon from 20:00. Signed out, neither shows), the map button (→ /map) and the «الرئيسية / القصص» switch on the left. A tap on the photo or ‹, or a sideways swipe, opens the pill to the chats icon (→ /chat) and the bell (→ /notification-list), each with a red dot while it has unread items; › closes it; the photo stays in place while it opens. Signed out, the pill asks to sign in. Under الرئيسية: «عقارات / مكاتب عقارية» with the filter button, «بيع / إيجار / بدل», then «الترتيب حسب» (the sort sheet) and the list / photos toggle (the list is selected on first open); the old «الخريطة» pill and the story tray are gone. Under القصص: «الكل / مكاتب عقارية / شركات», then one row per provider with live stories: its ring, name, a company's specialty or «مكتب عقاري», and how long ago it posted. The ring is solid gold while nothing is watched, dashed gold when some are watched and new ones are left, grey once all are watched. A row opens its stories; swiping on stays in the segment. Every selection fades smoothly, and the switch and the pill resize smoothly.",
-        ar: 'الرئيسية للأفراد فقط (رئيسية الشركات والمكاتب تحتفظ برأسها وشريط قصصها). الشريط العلوي: كبسولة الصورة على اليمين (صورة الملف، ورقم أحمر لمجموع الإشعارات والمحادثات غير المقروءة، و«9+» فوق 9، و‹؛ وما دام الرقم ظاهراً يهتز ‹ في الكبسولة المغلقة اهتزازة جانبية قصيرة كل بضع ثوانٍ كأنه يطلب الفتح، ويبقى ثابتاً إن كان «تقليل الحركة» مفعّلاً في الهاتف. وبلا غير مقروء يصبح مكان الرقم «النبض»: كبسولة صغيرة برمز ورقم لما يحدث، تتناوب كل 4 ثوانٍ إن تعدد، والأهم أولاً: عروض تنتظر ردي على طلباتي المفتوحة (بطاقة، «+N»)، وإعلاني النشط ينتهي خلال 3 أيام (ساعة بالأيام المتبقية، و«!» في اليوم الأخير، وكهرماني تحت يومين)، وعقارات جديدة تطابق تنبيهاتي لم تُفتح (منزل، «+N»، و«+9» فوق 9)، وشركة أو مكتب في مفضلتي له قصة حية لم أشاهدها (شعاره في حلقة ذهبية). الضغط على النبض يفتح العرض السريع تحت الكبسولة: «يحدث الآن» وحتى 4 صفوف، كل منها يفتح شاشته (الطلب أو العروض؛ إعلاناتي؛ مطابقات التنبيه أو تنبيهاتي؛ قصص صاحبها)؛ والضغط خارجه يغلقه. وكل عنصر يختفي بعد التعامل معه. وإن لم يحدث شيء فرمز ذهبي صغير لوقت اليوم: شمس من 05:00، وغروب من 17:00، وهلال من 20:00. وبلا تسجيل دخول لا يظهر أي منهما)، وزر الخريطة (← /map) ومبدّل «الرئيسية / القصص» على اليسار. الضغط على الصورة أو ‹، أو السحب جانباً، يفتح الكبسولة على أيقونة المحادثات (← /chat) والجرس (← /notification-list)، ولكل منهما نقطة حمراء ما دام فيه غير مقروء؛ و› تغلقها؛ وتبقى الصورة مكانها أثناء الفتح. بلا تسجيل دخول تطلب الكبسولة تسجيل الدخول. تحت الرئيسية: «عقارات / مكاتب عقارية» مع زر الفلاتر، و«بيع / إيجار / بدل»، ثم «الترتيب حسب» (نافذة الترتيب) ومبدّل القائمة / الصور (القائمة مختارة عند أول فتح)؛ وأزيل زر «الخريطة» القديم وشريط القصص. تحت القصص: «الكل / مكاتب عقارية / شركات»، ثم صف لكل مقدم خدمة له قصص حية: حلقته واسمه وتخصص الشركة أو «مكتب عقاري» ومنذ متى نشر. الحلقة ذهبية كاملة إن لم يُشاهَد شيء، وذهبية متقطعة إن شوهد بعضها وبقي جديد، ورمادية بعد مشاهدة الكل. الصف يفتح قصصه؛ والانتقال للتالي يبقى داخل القسم. كل اختيار يتلاشى بسلاسة، والمبدّل والكبسولة يتغير حجمهما بسلاسة.',
+        en: "Individual home only (company and office homes keep their header and story tray). The top bar: the avatar pill on the right (the profile photo, a red count of unread notifications + unread chats, «9+» above 9, and ‹; while that count shows, the closed ‹ gives a short sideways shake every few seconds, as if asking to be opened, and stays still when the phone's Reduce Motion is on. With nothing unread, the count's place is the notch («النبض»): a small capsule with a glyph and a number for what's going on, taking turns every 4 seconds when there are several, most pressing first: offers waiting for an answer on my open requests (tag, «+N»), my live ad expiring within 3 days (clock with the days left, «!» on the last day, amber under 2 days), new listings matching my alerts not opened yet (house, «+N», «+9» above 9), and a saved company or office with a live story I haven't watched (its logo in a gold ring). A tap on the notch opens the quick view under the pill: «يحدث الآن» and up to 4 rows, each opening its screen (the request, or العروض; إعلاناتي; that alert's matches, or تنبيهاتي; the author's stories); a tap outside closes it. Each item goes once it's acted on. With nothing going on, a small gold glyph for the time of day: a sun from 05:00, a sunset from 17:00, a moon from 20:00. Signed out, neither shows), the map button (→ /map) and the «الرئيسية / القصص» switch on the left. A tap on the photo or ‹, or a sideways swipe, opens the pill to the chats icon (→ /chat) and the bell (→ /notification-list), each with a red dot while it has unread items; › closes it; the photo stays in place while it opens. Signed out, the pill asks to sign in. Under الرئيسية: «عقارات / مكاتب عقارية» with the filter button, «بيع / إيجار / بدل», then «الترتيب حسب» (the sort sheet) and the list / photos toggle (the list is selected on first open); the old «الخريطة» pill and the story tray are gone. Under القصص: «الكل / مكاتب عقارية / شركات», then one row per provider with live stories: its ring, name, a company's specialty or «مكتب عقاري», and how long ago it posted. The ring is one arc per story with a small gap between them (one story: a full ring): gold for each unwatched story, grey for each watched one; all gold while nothing is watched, all grey once all are (owner: the dashed ring drew dozens of dashes for two stories). A row opens its stories; swiping on stays in the segment. Every selection fades smoothly, and the switch and the pill resize smoothly.",
+        ar: 'الرئيسية للأفراد فقط (رئيسية الشركات والمكاتب تحتفظ برأسها وشريط قصصها). الشريط العلوي: كبسولة الصورة على اليمين (صورة الملف، ورقم أحمر لمجموع الإشعارات والمحادثات غير المقروءة، و«9+» فوق 9، و‹؛ وما دام الرقم ظاهراً يهتز ‹ في الكبسولة المغلقة اهتزازة جانبية قصيرة كل بضع ثوانٍ كأنه يطلب الفتح، ويبقى ثابتاً إن كان «تقليل الحركة» مفعّلاً في الهاتف. وبلا غير مقروء يصبح مكان الرقم «النبض»: كبسولة صغيرة برمز ورقم لما يحدث، تتناوب كل 4 ثوانٍ إن تعدد، والأهم أولاً: عروض تنتظر ردي على طلباتي المفتوحة (بطاقة، «+N»)، وإعلاني النشط ينتهي خلال 3 أيام (ساعة بالأيام المتبقية، و«!» في اليوم الأخير، وكهرماني تحت يومين)، وعقارات جديدة تطابق تنبيهاتي لم تُفتح (منزل، «+N»، و«+9» فوق 9)، وشركة أو مكتب في مفضلتي له قصة حية لم أشاهدها (شعاره في حلقة ذهبية). الضغط على النبض يفتح العرض السريع تحت الكبسولة: «يحدث الآن» وحتى 4 صفوف، كل منها يفتح شاشته (الطلب أو العروض؛ إعلاناتي؛ مطابقات التنبيه أو تنبيهاتي؛ قصص صاحبها)؛ والضغط خارجه يغلقه. وكل عنصر يختفي بعد التعامل معه. وإن لم يحدث شيء فرمز ذهبي صغير لوقت اليوم: شمس من 05:00، وغروب من 17:00، وهلال من 20:00. وبلا تسجيل دخول لا يظهر أي منهما)، وزر الخريطة (← /map) ومبدّل «الرئيسية / القصص» على اليسار. الضغط على الصورة أو ‹، أو السحب جانباً، يفتح الكبسولة على أيقونة المحادثات (← /chat) والجرس (← /notification-list)، ولكل منهما نقطة حمراء ما دام فيه غير مقروء؛ و› تغلقها؛ وتبقى الصورة مكانها أثناء الفتح. بلا تسجيل دخول تطلب الكبسولة تسجيل الدخول. تحت الرئيسية: «عقارات / مكاتب عقارية» مع زر الفلاتر، و«بيع / إيجار / بدل»، ثم «الترتيب حسب» (نافذة الترتيب) ومبدّل القائمة / الصور (القائمة مختارة عند أول فتح)؛ وأزيل زر «الخريطة» القديم وشريط القصص. تحت القصص: «الكل / مكاتب عقارية / شركات»، ثم صف لكل مقدم خدمة له قصص حية: حلقته واسمه وتخصص الشركة أو «مكتب عقاري» ومنذ متى نشر. الحلقة قوس لكل قصة بفاصل صغير بينها (قصة واحدة: حلقة كاملة): ذهبي لكل قصة لم تُشاهد ورمادي لكل قصة شوهدت؛ ذهبية كلها إن لم يُشاهَد شيء ورمادية كلها بعد مشاهدة الكل (المالك: الحلقة المتقطعة رسمت عشرات الشرطات لقصتين). الصف يفتح قصصه؛ والانتقال للتالي يبقى داخل القسم. كل اختيار يتلاشى بسلاسة، والمبدّل والكبسولة يتغير حجمهما بسلاسة.',
       },
       acceptanceCriteria: {
         en: [
@@ -444,7 +444,7 @@ export const mobileIndividual: DocSection = {
           'Each pulse item goes once acted on: answer the offer, renew the ad, open the matches, watch the story.',
           'The filter button, segment, pills, «الترتيب حسب» and list / photos toggle match the frame (40, 42, 32, 30 pt) on a 375 and a 402 pt wide phone.',
           'القصص: each segment lists only its kind; a company row shows its specialty, an office «مكتب عقاري».',
-          'Rings: watch part of a provider\'s stories → dashed; watch them all → grey, without reloading.',
+          'Rings: a provider with 2 stories shows 2 arcs; watch one → that arc turns grey; watch them all → grey, without reloading.',
           'Opening a row from «مكاتب عقارية» and swiping on shows only offices.',
         ],
         ar: [
@@ -455,7 +455,7 @@ export const mobileIndividual: DocSection = {
           'كل عنصر يختفي بعد التعامل معه: الرد على العرض، تجديد الإعلان، فتح المطابقات، مشاهدة القصة.',
           'زر الفلاتر والمبدّل والأزرار و«الترتيب حسب» ومبدّل القائمة / الصور تطابق التصميم (40 و42 و32 و30 نقطة) على هاتف بعرض 375 و402 نقطة.',
           'القصص: كل قسم يعرض نوعه فقط؛ وصف الشركة يعرض تخصصها، والمكتب «مكتب عقاري».',
-          'الحلقات: شاهد بعض قصص مقدم خدمة ← متقطعة؛ شاهدها كلها ← رمادية، دون إعادة تحميل.',
+          'الحلقات: مقدم خدمة له قصتان يظهر بقوسين؛ شاهد واحدة ← يصبح قوسها رمادياً؛ شاهدها كلها ← رمادية، دون إعادة تحميل.',
           'فتح صف من «مكاتب عقارية» ثم الانتقال للتالي يعرض مكاتب فقط.',
         ],
       },
@@ -1937,6 +1937,47 @@ export const mobileIndividual: DocSection = {
       updatedIn: 'fix/hide-silver-package',
     },
     {
+      id: 'mobile-account-balance-figma',
+      title: {
+        en: 'رصيد الحساب as Figma: free-ad card, مجاني / باقة اساسية / باقة ذهبية, white history cards, buttons under the list',
+        ar: 'رصيد الحساب كما في فيجما: بطاقة الإعلان المجاني، مجاني / باقة اساسية / باقة ذهبية، بطاقات سجل بيضاء، والأزرار تحت القائمة',
+      },
+      priority: 'P2',
+      story: {
+        en: "رصيد الحساب (person and office, Figma 10634:93343 empty and 10634:93463 with bundles) is redrawn: a light grey page; the intro line; «أعلن عن عقارك مجاناً» while free ads are left; three cards side by side, «مجاني» (light green, the free ads left) on the right, «باقة اساسية» (light blue) in the middle and «باقة ذهبية» (orange-to-yellow) on the left, each with its label and count on one line (leftover silver credits still count as ذهبية); «سجل الاعلانات» with «عرض الكل» and the last three bundles as white cards (green dot when active, red when ended, ID on the left); then «إضافة إعلان» (navy) and «استعرض الباقات» (gold outline) under the list instead of pinned to the bottom. With no bundles only a navy «استعرض الباقات» shows. Dates use western digits: an active bundle reads «تاريخ الانتهاء: 12 يوليو 2027», an ended one «12 مارس ← 12 أكتوبر 2027» (the API now also sends expiresAt; older APIs fall back to their text). The «عرض الكل» list shows the same cards on a grey page.",
+        ar: "أعيد رسم رصيد الحساب (للفرد والمكتب، فيجما 10634:93343 فارغ و10634:93463 مع باقات): صفحة رمادية فاتحة؛ سطر التعريف؛ «أعلن عن عقارك مجاناً» ما دامت هناك إعلانات مجانية؛ ثلاث بطاقات متجاورة، «مجاني» (أخضر فاتح، الإعلانات المجانية المتبقية) على اليمين و«باقة اساسية» (أزرق فاتح) في الوسط و«باقة ذهبية» (برتقالي إلى أصفر) على اليسار، في كل منها الاسم والعدد في سطر واحد (الأرصدة الفضية المتبقية ما زالت تُحتسب ذهبية)؛ «سجل الاعلانات» مع «عرض الكل» وآخر ثلاث باقات كبطاقات بيضاء (نقطة خضراء للنشطة وحمراء للمنتهية، والمعرّف على اليسار)؛ ثم «إضافة إعلان» (كحلي) و«استعرض الباقات» (إطار ذهبي) تحت القائمة بدل تثبيتهما أسفل الشاشة. بلا باقات يظهر «استعرض الباقات» كحلي فقط. التواريخ بالأرقام الإنجليزية: الباقة النشطة «تاريخ الانتهاء: 12 يوليو 2027» والمنتهية «12 مارس ← 12 أكتوبر 2027» (يرسل الـ API الآن expiresAt أيضاً، ومع API أقدم يُعرض نصه). وقائمة «عرض الكل» تعرض البطاقات نفسها على صفحة رمادية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          'The page is light grey; the header is the back arrow on the right and «رصيد الحساب» centred.',
+          '«مجاني» (light green) on the right, «باقة اساسية» (light blue), «باقة ذهبية» (orange-yellow) on the left, label and number on one line; «أعلن عن عقارك مجاناً» above them only while free ads are left.',
+          'History rows are white cards: dot + name + date on the right, ID on the left; green dot active, red ended.',
+          'Active: «تاريخ الانتهاء: <day month year>»; ended: «<day month> ← <day month year>»; western digits.',
+          'With history: «إضافة إعلان» navy then «استعرض الباقات» gold outline, right under the list. Without: one navy «استعرض الباقات», no history.',
+        ],
+        ar: [
+          'الصفحة رمادية فاتحة؛ الترويسة سهم الرجوع يميناً و«رصيد الحساب» في الوسط.',
+          '«مجاني» (أخضر فاتح) يميناً ثم «باقة اساسية» (أزرق فاتح) ثم «باقة ذهبية» (برتقالي أصفر) يساراً، الاسم والرقم في سطر واحد؛ و«أعلن عن عقارك مجاناً» فوقها فقط ما دامت هناك إعلانات مجانية.',
+          'صفوف السجل بطاقات بيضاء: النقطة والاسم والتاريخ يميناً والمعرّف يساراً؛ نقطة خضراء للنشطة وحمراء للمنتهية.',
+          'النشطة: «تاريخ الانتهاء: <يوم شهر سنة>»؛ المنتهية: «<يوم شهر> ← <يوم شهر سنة>»؛ بالأرقام الإنجليزية.',
+          'مع سجل: «إضافة إعلان» كحلي ثم «استعرض الباقات» بإطار ذهبي، مباشرة تحت القائمة. بدونه: «استعرض الباقات» كحلي واحد بلا سجل.',
+        ],
+      },
+      testScenarios: {
+        en: [
+          'A new account with its free ad: «أعلن عن عقارك مجاناً», مجاني 1, اساسية 0, ذهبية 0 and only «استعرض الباقات».',
+          'An account with an active and an ended bundle: check the cards, dots, dates and both buttons; «عرض الكل» opens the full list with the same cards.',
+          'Repeat from an office account (المزيد → رصيد الحساب).',
+        ],
+        ar: [
+          'حساب جديد بإعلانه المجاني: «أعلن عن عقارك مجاناً» ومجاني 1 واساسية 0 وذهبية 0 و«استعرض الباقات» فقط.',
+          'حساب فيه باقة نشطة وأخرى منتهية: تحقق من البطاقات والنقاط والتواريخ والزرين؛ و«عرض الكل» يفتح القائمة الكاملة بالبطاقات نفسها.',
+          'كرر من حساب مكتب (المزيد ← رصيد الحساب).',
+        ],
+      },
+      updatedIn: 'hotfix/account-balance-figma',
+    },
+    {
       id: 'mobile-activity-filter-sheet-autofill',
       title: {
         en: "My Activity: تصفية البحث opens a filter sheet; free-text/number fields don't offer email/password autofill",
@@ -2926,6 +2967,45 @@ export const mobileIndividual: DocSection = {
         { url: "https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=1258-121320", label: { en: "Governorate ads", ar: "إعلانات المحافظة" } },
       ],
       updatedIn: "feat/office-profile-figma",
+    },
+    {
+      id: 'mobile-add-ad-categories-industrial-jakhour',
+      title: {
+        en: 'Add ad: «صناعي» and «جاخور» categories for sale and rent',
+        ar: 'إضافة إعلان: فئتا «صناعي» و«جاخور» للبيع والإيجار',
+      },
+      priority: 'P2',
+      story: {
+        en: "Owner request (2026-12-09): «فئة العقار» on a sale or rent ad (person and office) now ends with «صناعي» and «جاخور», after مزرعة. صناعي has تجاري's fields (عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري); جاخور has مزرعة's (مزروعة / مبنية). بدل still offers أرض and بيت only. جاخور is a new API category (JAKHOUR, an additive migration); صناعي (INDUSTRIAL) already existed but was no longer offered. Both show on the ad, in alerts' فئة العقار, in the website's search and add-ad form, and in the admin.",
+        ar: "طلب المالك (2026-12-09): «فئة العقار» في إعلان البيع أو الإيجار (للفرد والمكتب) تنتهي الآن بـ«صناعي» و«جاخور» بعد مزرعة. لصناعي حقول تجاري (عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري)، ولجاخور حقول مزرعة (مزروعة / مبنية). والبدل ما زال يعرض أرض وبيت فقط. جاخور فئة جديدة في الـ API (JAKHOUR، ترحيل إضافي)، وصناعي (INDUSTRIAL) كانت موجودة لكنها لم تعد معروضة. وتظهر الفئتان على الإعلان وفي فئة العقار بالتنبيهات وفي بحث الموقع ونموذج إضافة الإعلان فيه وفي لوحة الإدارة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          'Sale and rent: «فئة العقار» lists بيت … مزرعة, then صناعي, جاخور.',
+          'صناعي shows عمر العقار، عدد الوحدات أو المحلات، الدخل الشهري; جاخور shows مزروعة / مبنية.',
+          'بدل lists أرض and بيت only.',
+          'A published صناعي / جاخور ad shows its category label in the app, the website and the admin.',
+        ],
+        ar: [
+          'البيع والإيجار: «فئة العقار» تعرض بيت … مزرعة ثم صناعي وجاخور.',
+          'صناعي يعرض عمر العقار وعدد الوحدات أو المحلات والدخل الشهري؛ وجاخور يعرض مزروعة / مبنية.',
+          'البدل يعرض أرض وبيت فقط.',
+          'إعلان صناعي / جاخور المنشور يعرض اسم فئته في التطبيق والموقع ولوحة الإدارة.',
+        ],
+      },
+      testScenarios: {
+        en: [
+          'As a person and as an office: إضافة إعلان › بيع › فئة العقار › جاخور; fill مزروعة; publish; open the ad.',
+          'Same with صناعي and الإيجار; check عدد الوحدات and الدخل الشهري on the ad.',
+          'Make an alert for جاخور; publish a matching ad: the alert fires.',
+        ],
+        ar: [
+          'كفرد وكمكتب: إضافة إعلان › بيع › فئة العقار › جاخور؛ اختر مزروعة؛ انشر؛ افتح الإعلان.',
+          'كرر مع صناعي والإيجار؛ تحقق من عدد الوحدات والدخل الشهري على الإعلان.',
+          'أنشئ تنبيهاً لجاخور؛ انشر إعلاناً مطابقاً: يصل التنبيه.',
+        ],
+      },
+      updatedIn: 'hotfix/categories-industrial-jakhour',
     },
     {
       id: "mobile-add-ad-category-fields",

@@ -6,13 +6,27 @@ import {
 } from '../propertyCategories';
 
 describe('property categories', () => {
-  // The requirements document's eight categories; مكتب is no longer offered
+  // The requirements document's eight categories, then صناعي and جاخور
+  // (owner, 2026-12-09); مكتب is no longer offered
   it('offers the requirements list for sale and rent', () => {
-    const labels = ['بيت', 'شقة', 'عمارة', 'أرض', 'تجاري', 'استثماري', 'شاليه', 'مزرعة'];
+    const labels = [
+      'بيت',
+      'شقة',
+      'عمارة',
+      'أرض',
+      'تجاري',
+      'استثماري',
+      'شاليه',
+      'مزرعة',
+      'صناعي',
+      'جاخور',
+    ];
     expect(categoryOptionsFor('sell').map((c) => c.label)).toEqual(labels);
     expect(categoryOptionsFor('rent').map((c) => c.label)).toEqual(labels);
     expect(isCategoryOffered('office', 'sell')).toBe(false);
     expect(findCategoryByApiValue('OFFICE')?.label).toBe('مكتب');
+    expect(findCategoryByApiValue('JAKHOUR')?.label).toBe('جاخور');
+    expect(isCategoryOffered('jakhour', 'exchange')).toBe(false);
   });
 
   it('offers only land and house for exchange', () => {
@@ -45,6 +59,9 @@ describe('property categories', () => {
     ['investment', ['propertyAge', 'units']],
     ['chalet', ['rooms', 'baths', 'propertyAge']],
     ['farm', ['farm']],
+    // Owner (2026-12-09): صناعي like تجاري, جاخور like مزرعة
+    ['industrial', ['propertyAge', 'units']],
+    ['jakhour', ['farm']],
     // No longer offered: as they were
     ['office', ['rooms', 'baths', 'propertyAge']],
     ['residential', ['rooms', 'baths', 'propertyAge']],

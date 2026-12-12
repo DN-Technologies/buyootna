@@ -54,6 +54,12 @@ export class ListClientsDto {
   @IsOptional()
   @IsIn(CLIENT_SORTS, { message: 'ترتيب غير صالح' })
   sort?: ClientSort;
+
+  // Business Stories A3: only this list's members
+  @ApiPropertyOptional({ description: 'One of the business’s client lists' })
+  @IsOptional()
+  @IsUUID('4', { message: 'قائمة غير صالحة' })
+  listId?: string;
 }
 
 export class CandidatesDto {

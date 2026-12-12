@@ -36,6 +36,10 @@ export const activityLine = (requests: number, invoices: number) =>
     invoices === 1 ? 'فاتورة' : 'فواتير'
   }`;
 
+/** An office has no invoices (Business Stories A3): «3 طلبات» only. */
+export const requestsLine = (requests: number) =>
+  `${requests} ${requests === 1 ? 'طلب' : 'طلبات'}`;
+
 /** «منذ أسبوعين» for a note's time. */
 export function timeAgo(value: string, now = new Date()): string {
   const days = Math.floor(

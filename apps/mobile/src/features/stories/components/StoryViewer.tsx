@@ -1,22 +1,21 @@
-import { Feather } from '@expo/vector-icons';
-import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { TrashOutlineIcon, WarningTriangleIcon } from '@/assets/icons/activity';
-import { StarIcon } from '@/assets/icons/more';
-import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
-import { BLOCK_CONSEQUENCES, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
+import StoryPollSticker from '@/features/business-stories/polls/StoryPollSticker';
+import { useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
 import { useStoryActions } from '../hooks/useStoryActions';
 import { useHighlightMutations } from '../hooks/useStoryHighlights';
+import { storyMenuItems } from '../hooks/useStoryMenuItems';
 import { useStoryPlayback } from '../hooks/useStoryPlayback';
+import { useStoryViewerBusiness } from '../hooks/useStoryViewerBusiness';
+import { useStoryViewerChrome } from '../hooks/useStoryViewerChrome';
 import {
   type StoryViewerSourceKind,
   useStoryViewerSource,
@@ -24,15 +23,11 @@ import {
 import { purgeExpiredStoryFiles } from '../storyCache';
 import { releasePreloadedStoryVideo } from '../storyVideoPreload';
 import type { StoryAuthorType } from '../types';
-import OwnStoryOptionsSheet from './OwnStoryOptionsSheet';
 import StoryFooter from './StoryFooter';
-import StoryHeader from './StoryHeader';
 import StoryMedia from './StoryMedia';
-import StoryOptionsMenu, { MENU_RED, type StoryMenuItem } from './StoryOptionsMenu';
-import StoryProgressBars from './StoryProgressBars';
 import StoryTapZones from './StoryTapZones';
-import StoryToast from './StoryToast';
-import StoryViewerSheets from './StoryViewerSheets';
+import StoryViewerOverlays from './StoryViewerOverlays';
+import StoryViewerTop from './StoryViewerTop';
 
 export {
   STORY_IMAGE_MS,
@@ -57,7 +52,10 @@ interface StoryViewerProps {
  * The full-screen stories viewer. Story media is cached in memory only
  * (never on disk) so it doesn't outlive the story on the phone. Data comes
  * from useStoryViewerSource, what's on screen and its clock from
- * useStoryPlayback, and reply / report / delete from useStoryActions.
+ * useStoryPlayback, reply / report / delete from useStoryActions, the
+ * sheets / menu / toast from useStoryViewerChrome, and Business Stories
+ * from useStoryViewerBusiness. StoryViewerTop and StoryViewerOverlays draw
+ * the header and everything opened over the story.
  */
 export default function StoryViewer({
   authorId,
@@ -68,22 +66,8 @@ export default function StoryViewer({
 }: StoryViewerProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-
-  const reportSheet = useRef<BottomSheetModal>(null);
-  const viewersSheet = useRef<BottomSheetModal>(null);
-  const deleteSheet = useRef<BottomSheetModal>(null);
-  const ownSheet = useRef<BottomSheetModal>(null);
-  const blockSheet = useRef<BottomSheetModal>(null);
-  // ⋮: the WhatsApp-style menu, under the header (QA: the app's alert opened
-  // behind the full-screen story)
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuTop, setMenuTop] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
-  const hideToast = useCallback(() => setToast(null), []);
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const [holding, setHolding] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [viewersFor, setViewersFor] = useState<string | null>(null);
+  const chrome = useStoryViewerChrome();
+  const { sheets, openSheet, setSheetOpen, setToast } = chrome;
 
   // Story files kept on the phone go once their story has expired; a
   // buffered next video isn't kept after the viewer closes
@@ -112,6 +96,7 @@ export default function StoryViewer({
   const isMine = source === 'mine' || source === 'archive' || data.ownHighlight;
   // Its views: live and archived stories (a highlight shows none)
   const showsViews = source === 'mine' || source === 'archive';
+  const inOwnHighlight = data.ownHighlight && !!data.highlightId;
   const { update: updateHighlight } = useHighlightMutations();
   const playback = useStoryPlayback({
     authorId,
@@ -121,10 +106,11 @@ export default function StoryViewer({
     fetched: data.fetched,
     refetch: data.refetch,
     isMine,
-    paused: holding || sheetOpen || replying || menuOpen,
+    paused: chrome.holding || chrome.sheetOpen || replying || chrome.menuOpen,
     close,
   });
   const { position, current, author, progress } = playback;
+  const business = useStoryViewerBusiness({ author, isMine, notify: setToast });
   const actions = useStoryActions({
     author,
     current,
@@ -132,12 +118,6 @@ export default function StoryViewer({
     setReplying,
     notify: setToast,
   });
-
-  // A sheet opened from the menu keeps the story paused until it closes
-  const openSheet = (sheet: React.RefObject<BottomSheetModal | null>) => {
-    setSheetOpen(true);
-    sheet.current?.present();
-  };
 
   const removeFromHighlight = () => {
     if (!author || !current || !data.highlightId) return;
@@ -151,49 +131,53 @@ export default function StoryViewer({
     if (rest.length === 0) close();
   };
 
-  const menuItems: StoryMenuItem[] = isMine
-    ? [
-        data.ownHighlight && data.highlightId
-          ? {
-              key: 'remove-highlight',
-              label: 'إزالة من المميزة',
-              icon: <Feather name="minus-circle" size={20} color="#FFFFFF" />,
-              onPress: removeFromHighlight,
-            }
-          : {
-              key: 'add-highlight',
-              label: 'إضافة إلى المميزة',
-              icon: <StarIcon color="#FFFFFF" size={20} />,
-              onPress: () => openSheet(ownSheet),
-            },
-        {
-          key: 'delete',
-          label: 'حذف القصة',
-          icon: <TrashOutlineIcon color={MENU_RED} size={20} />,
-          destructive: true,
-          onPress: () => openSheet(deleteSheet),
-        },
-      ]
-    : [
-        {
-          key: 'block',
-          label: 'حظر الحساب',
-          icon: <Feather name="user-x" size={20} color="#FFFFFF" />,
-          onPress: () => openSheet(blockSheet),
-        },
-        {
-          key: 'report',
-          label: 'إبلاغ عن القصة',
-          icon: <Feather name="alert-triangle" size={20} color={MENU_RED} />,
-          destructive: true,
-          onPress: () => openSheet(reportSheet),
-        },
-      ];
+  // Business Stories A1: a private story of the author's own
+  const privateCount = isMine && current ? data.privateCountOf(current.id) : undefined;
+  const menuItems = storyMenuItems({
+    isMine,
+    inOwnHighlight,
+    privateCount,
+    onRemoveFromHighlight: removeFromHighlight,
+    onAddToHighlight: () => openSheet(sheets.own),
+    onDelete: () => openSheet(sheets.delete),
+    onBlock: () => openSheet(sheets.block),
+    onReport: () => openSheet(sheets.report),
+  });
 
   const pan = Gesture.Pan()
     .runOnJS(true)
     .minDistance(20)
     .onEnd((e) => playback.onSwipe(e.translationX, e.translationY));
+
+  const poll = business.pollsOn && current ? business.polls.pollOf(current.id) : null;
+  // Business Stories C3 «الأسئلة»: «اسأل», public answers, the inbox
+  const questionsState =
+    business.pollsOn && current ? business.questions.stateOf(current.id) : null;
+  const footerQuestions =
+    questionsState && current
+      ? {
+          onAsk:
+            business.on && questionsState.enabled
+              ? () => {
+                  business.setAskFor(current.id);
+                  openSheet(sheets.ask);
+                }
+              : undefined,
+          publicCount: questionsState.publicCount,
+          onPublic: () => {
+            business.setAnswersFor(current.id);
+            openSheet(sheets.publicAnswers);
+          },
+          inbox:
+            questionsState.mine &&
+            (questionsState.enabled || (questionsState.pendingCount ?? 0) > 0)
+              ? {
+                  pending: questionsState.pendingCount ?? 0,
+                  onPress: () => router.push('/questions' as never),
+                }
+              : undefined,
+        }
+      : undefined;
 
   if (!current || !author || !position) {
     return (
@@ -219,36 +203,36 @@ export default function StoryViewer({
             onWaiting={playback.onMediaWaiting}
             onError={playback.onMediaError}
           />
-          <StoryTapZones onTap={playback.onTap} onHold={setHolding} />
+          <StoryTapZones onTap={playback.onTap} onHold={chrome.setHolding} />
 
-          <LinearGradient
-            colors={['rgba(0,0,0,0.55)', 'transparent']}
-            pointerEvents="box-none"
-            style={{ paddingTop: insets.top + 8, paddingHorizontal: 12, paddingBottom: 24 }}
-            // The menu opens just under ⋮ (the gradient's padding below)
-            onLayout={(e) => setMenuTop(e.nativeEvent.layout.height - 16)}
-          >
-            <View className="gap-3" pointerEvents="box-none">
-              <StoryProgressBars
-                count={author.stories.length}
-                current={position.storyIndex}
-                progress={progress}
-              />
-              <StoryHeader
-                author={author.author}
-                publishedAt={current.publishedAt}
-                onClose={close}
-                own={
-                  isMine
-                    ? { onAdd: () => router.push('/stories/new' as never) }
-                    : undefined
-                }
-                onOptions={() => setMenuOpen(true)}
-              />
-            </View>
-          </LinearGradient>
+          <StoryViewerTop
+            author={author}
+            story={current}
+            storyIndex={position.storyIndex}
+            progress={progress}
+            topInset={insets.top}
+            isMine={isMine}
+            onClose={close}
+            onAdd={() => router.push('/stories/new' as never)}
+            // «حذف القصة؟» straight away, without the ⋮ menu
+            onDelete={() => openSheet(sheets.delete)}
+            onOptions={() => chrome.setMenuOpen(true)}
+            onMenuTop={chrome.setMenuTop}
+          />
 
-          <View className="flex-1" pointerEvents="none" />
+          {/* Business Stories B2: the story's poll, over the story's middle */}
+          <View className="flex-1 justify-center px-8" pointerEvents="box-none">
+            {poll && (
+              <StoryPollSticker
+                poll={poll}
+                onVote={(option) => business.polls.vote(current.id, option)}
+                onVoters={() => {
+                  business.setVotersOf(poll);
+                  openSheet(sheets.pollVoters);
+                }}
+              />
+            )}
+          </View>
 
           <LinearGradient
             colors={['transparent', 'rgba(0,0,0,0.6)']}
@@ -259,15 +243,41 @@ export default function StoryViewer({
               story={current}
               replying={replying}
               onReply={() => void actions.reply()}
+              onRequestDetails={
+                business.on
+                  ? () => {
+                      business.setDetailsOpen(true);
+                      openSheet(sheets.details);
+                    }
+                  : undefined
+              }
+              interest={
+                business.on
+                  ? {
+                      on: business.interest.isInterested(current.id),
+                      onToggle: () => business.interest.toggle(current.id, author.author.name),
+                    }
+                  : undefined
+              }
+              questions={footerQuestions}
+              onBookViewing={
+                business.on
+                  ? () => {
+                      business.setViewingFor(current.id);
+                      openSheet(sheets.viewing);
+                    }
+                  : undefined
+              }
               onOpenProperty={(id) => router.push(`/property/${id}` as never)}
               own={
                 showsViews
                   ? {
                       viewCount: data.viewCountOf(current.id),
+                      privateCount,
                       onViewers: () => {
                         setSheetOpen(true);
-                        setViewersFor(current.id);
-                        viewersSheet.current?.present();
+                        chrome.setViewersFor(current.id);
+                        sheets.viewers.current?.present();
                       },
                       onShare: () => void shareProfile(author.author.name),
                     }
@@ -278,64 +288,29 @@ export default function StoryViewer({
         </View>
       </GestureDetector>
 
-      <StoryOptionsMenu
-        visible={menuOpen}
-        top={menuTop}
-        items={menuItems}
-        onClose={closeMenu}
-      />
-      <StoryToast message={toast} bottom={insets.bottom + 96} onHide={hideToast} />
-
-      {!isMine && (
-        <ConfirmActionSheet
-          ref={blockSheet}
-          variant="danger"
-          icon={<WarningTriangleIcon color="#15304D" />}
-          iconBackground="#F9FAFE"
-          title={`حظر ${author.author.name}؟`}
-          description={BLOCK_CONSEQUENCES}
-          confirmLabel="حظر"
-          onConfirm={() =>
-            void block({ identityId: author.author.identityId }).then((error) => {
-              if (error) {
-                setToast(error);
-                setSheetOpen(false);
-              } else {
-                close();
-              }
-            })
-          }
-          onCancel={() => setSheetOpen(false)}
-        />
-      )}
-
-      <StoryViewerSheets
+      <StoryViewerOverlays
+        chrome={chrome}
+        business={business}
+        author={author}
+        story={current}
         isMine={isMine}
-        viewersSheet={viewersSheet}
-        deleteSheet={deleteSheet}
-        reportSheet={reportSheet}
-        viewersFor={viewersFor}
-        onViewersClosed={() => {
-          setViewersFor(null);
-          setSheetOpen(false);
-        }}
+        menuItems={menuItems}
+        bottomInset={insets.bottom}
+        inOwnHighlight={inOwnHighlight}
+        onBlock={() =>
+          void block({ identityId: author.author.identityId }).then((error) => {
+            if (error) {
+              setToast(error);
+              setSheetOpen(false);
+            } else {
+              close();
+            }
+          })
+        }
         onDelete={() => void actions.remove().finally(() => setSheetOpen(false))}
         onReport={(reason, description) => void actions.report(reason, description)}
-        onDismiss={() => setSheetOpen(false)}
+        onRemoveFromHighlight={removeFromHighlight}
       />
-      {isMine && (
-        <OwnStoryOptionsSheet
-          ref={ownSheet}
-          storyId={current.id}
-          inHighlight={data.ownHighlight && !!data.highlightId}
-          // Opened from the ⋮ menu at «إضافة إلى المميزة»
-          startAt="pick"
-          onRemoveFromHighlight={removeFromHighlight}
-          // Opened once the options have closed; still paused meanwhile
-          onDelete={() => deleteSheet.current?.present()}
-          onDismiss={() => setSheetOpen(false)}
-        />
-      )}
     </View>
   );
 }

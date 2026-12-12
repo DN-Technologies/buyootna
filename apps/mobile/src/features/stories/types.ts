@@ -25,6 +25,12 @@ export interface StoryPropertyLink {
   category: string;
   location: string;
   coverUrl: string | null;
+  // The listing card (Business Stories B1); only sent while the
+  // `business-stories` flag is on for this account
+  price?: number | null;
+  areaSize?: number | null;
+  beds?: number | null;
+  baths?: number | null;
 }
 
 export interface ViewerStory {
@@ -65,6 +71,10 @@ export interface StoryFeedPage {
 /** The author's own story, with how many profiles viewed it. */
 export interface AuthorStory extends ViewerStory {
   viewCount: number;
+  // Business Stories A1: only on a private story (absent = everyone)
+  audience?: 'ALL_CLIENTS' | 'SELECTED';
+  // How many people it was published for
+  audienceCount?: number;
 }
 
 export interface MyStories {

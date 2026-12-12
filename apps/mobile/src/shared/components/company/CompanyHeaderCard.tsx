@@ -1,4 +1,4 @@
-import { Feather, FontAwesome } from '@expo/vector-icons';
+import { FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -6,12 +6,13 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
   formatResponseTime,
   ResponseTime,
 } from '@/shared/utils/helpers/activity';
-import { normalizeServiceAreas } from '@/shared/utils/location';
+import { normalizeServiceAreas, readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
@@ -75,11 +76,14 @@ export default function CompanyHeaderCard({
       ? 'border-[3px] border-[#C99A52]'
       : 'border-[3px] border-[#C4C9CF]';
 
+  // Area first (owner: the map's own text reads back to front)
+  const address = readableLocation(normalizeServiceAreas(company.location));
+
   return (
     <View className="mb-4 rounded-2xl border border-gray-100 bg-white shadow-sm overflow-hidden">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      {/* Its cover (3:1) or the navy band (owner) */}
-      <ProfileCover testID="profile-cover" uri={company.coverUrl} bandHeight={80}>
+      {/* Its cover (3:1), or a company's default one (owner) */}
+      <ProfileCover testID="profile-cover" uri={company.coverUrl} type="COMPANY" bandHeight={80}>
 
         {/* Company Logo Badge */}
         <TouchableOpacity
@@ -99,7 +103,11 @@ export default function CompanyHeaderCard({
               contentFit="cover"
             />
           ) : (
-            <Feather name="briefcase" size={24} color="#FFFFFF" />
+            <ExpoImage
+              source={DEFAULT_AVATARS.COMPANY}
+              className="h-full w-full"
+              contentFit="cover"
+            />
           )}
         </TouchableOpacity>
       </ProfileCover>
@@ -187,14 +195,14 @@ export default function CompanyHeaderCard({
 
         {/* Location Row */}
         {/* Opens the map at the company (owner) */}
-        {company.location && (
+        {address ? (
           <TouchableOpacity
             testID="company-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${normalizeServiceAreas(company.location)} على الخريطة`}
+            accessibilityLabel={`افتح ${address} على الخريطة`}
             activeOpacity={0.7}
             onPress={() =>
-              openInMaps(company.location ?? '', company.latitude, company.longitude)
+              openInMaps(address, company.latitude, company.longitude)
             }
             className="mb-4 flex-row items-center gap-1 self-start"
           >
@@ -204,10 +212,10 @@ export default function CompanyHeaderCard({
               <LocationIcon color="#15304D" size={16} />
             </View>
             <Text className="font-cairo-medium text-xs text-[#A0A0A0] underline">
-              {normalizeServiceAreas(company.location)}
+              {address}
             </Text>
           </TouchableOpacity>
-        )}
+        ) : null}
 
         {highlights}
 

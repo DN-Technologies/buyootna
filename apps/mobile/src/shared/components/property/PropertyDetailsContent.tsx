@@ -8,6 +8,7 @@ import PropertyDetailsBody from '@/shared/components/property/PropertyDetailsBod
 import PropertyMediaHeader from '@/shared/components/property/PropertyMediaHeader';
 import PropertyOverview from '@/shared/components/property/PropertyOverview';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import {
   formatTimeAgo,
   getArabicCategoryLabel,
@@ -147,6 +148,7 @@ export default function PropertyDetailsContent({
             joinedDate={property.host?.joinedDate ?? ''}
             rating={property.host?.rating ?? 0}
             reviewsCount={property.host?.reviewsCount}
+            type={asIdentityType(property.host?.role)}
             avatarUrl={property.host?.avatarUrl ?? ''}
             isVerified={property.host?.isVerified}
             onPress={onHostPress}

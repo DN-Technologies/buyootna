@@ -1,6 +1,7 @@
 import { act, fireEvent, render, renderHook } from '@testing-library/react-native';
 
 import { showAlert } from '@/shared/utils/alert';
+import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
 import { pickCoverImage } from '@/shared/utils/pickImage';
 
 import CoverPicker, { useCoverEdit } from '../CoverPicker';
@@ -35,7 +36,15 @@ describe('ProfileCover', () => {
     expect(image.props.cachePolicy).toBe('memory-disk');
   });
 
-  it('no cover: the navy band at the card’s own height, as before', async () => {
+  it("no cover: its account's default one at 3:1 (owner)", async () => {
+    const { getByTestId } = await render(
+      <ProfileCover testID="c" uri={null} type="OFFICE" bandHeight={40} />,
+    );
+    expect(getByTestId('c')).toHaveStyle({ aspectRatio: 3 });
+    expect(getByTestId('c-image').props.source).toEqual(DEFAULT_COVERS.OFFICE);
+  });
+
+  it('no cover and no type: the navy band at the card’s own height, as before', async () => {
     const { getByTestId, queryByTestId } = await render(
       <ProfileCover testID="c" uri={null} bandHeight={40} />,
     );

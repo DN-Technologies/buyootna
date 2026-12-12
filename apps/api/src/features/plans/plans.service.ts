@@ -6,7 +6,7 @@ import {
   Prisma,
 } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { isSlotUsable } from './plan-slots.rules';
+import { isSlotUsable, slotBenefits } from './plan-slots.rules';
 
 export interface PublishOption {
   type: string;
@@ -182,6 +182,8 @@ export class PlansService {
           ? `تاريخ الانتهاء: ${formattedExpiry}`
           : `تاريخ الانتهاء: ${formattedExpiry}`,
         createdAt: s.createdAt,
+        // The app formats the dates itself (western digits, «من ← إلى»)
+        expiresAt: expiryDate,
         adsRemaining: s.adsRemaining,
       };
     });
@@ -209,7 +211,7 @@ export class PlansService {
           s.invoice?.planPackage?.adsCount ??
           Math.max(s.plan.maxActiveAds, s.adsRemaining),
         // An office credit's «اعلان مميز» and when its unused ads are lost
-        featured: s.plan.featuredDays > 0,
+        featured: slotBenefits(s).featuredDays > 0,
         expiresAt: s.expiresAt,
         createdAt: s.createdAt,
       })),
@@ -270,10 +272,8 @@ export class PlansService {
           planName: fullSlot.plan.name,
           color: fullSlot.plan.color || '#15304D',
           adsRemaining: fullSlot.adsRemaining,
-          durationDays: fullSlot.plan.durationDays,
-          maxImagesPerAd: fullSlot.plan.maxImagesPerAd,
-          featuredDays: fullSlot.plan.featuredDays,
-          prioritySearch: fullSlot.plan.prioritySearch,
+          // The plan's, plus any «منح ميزة» from the admin
+          ...slotBenefits(fullSlot),
         });
       }
     }

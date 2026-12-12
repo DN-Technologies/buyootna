@@ -22,9 +22,10 @@ export default function AddExceptionalFeatureDrawer({
   const [adsCount, setAdsCount] = useState<string>('')
   const [photosCount, setPhotosCount] = useState<string>('')
   const [durationDays, setDurationDays] = useState<string>('')
-  const [priorityVisibility, setPriorityVisibility] = useState<boolean>(true)
+  // Off by default: each one now really grants it
+  const [priorityVisibility, setPriorityVisibility] = useState<boolean>(false)
   const [featuredResultsVisibility, setFeaturedResultsVisibility] =
-    useState<boolean>(true)
+    useState<boolean>(false)
   const [expiryDate, setExpiryDate] = useState<string>('')
   const [notifyEmail, setNotifyEmail] = useState<boolean>(false)
   const [notifyApp, setNotifyApp] = useState<boolean>(false)
@@ -46,7 +47,8 @@ export default function AddExceptionalFeatureDrawer({
     adsCount !== '' ||
     photosCount !== '' ||
     durationDays !== '' ||
-    expiryDate !== ''
+    priorityVisibility ||
+    featuredResultsVisibility
 
   const handleSubmit = async () => {
     if (!isFormValid || submitting) return

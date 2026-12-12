@@ -1,7 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import {
   DimensionValue,
-  Image,
   Text,
   TouchableOpacity,
   View,
@@ -61,11 +61,12 @@ export default function SuggestionCard({
           <Image
             source={logoUrl}
             style={{ width: '100%', height: '100%' }}
-            resizeMode="cover"
+            contentFit="cover"
+            cachePolicy="memory-disk"
           />
         ) : (
-          // A URL, or the person icon when there's none
-          <Avatar uri={logoUrl} name={name} testID="suggestion-card-image" />
+          // A URL, or a company's default picture
+          <Avatar uri={logoUrl} type="COMPANY" name={name} testID="suggestion-card-image" />
         )}
       </View>
 

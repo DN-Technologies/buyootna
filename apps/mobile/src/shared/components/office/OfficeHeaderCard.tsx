@@ -1,4 +1,4 @@
-import { Feather, FontAwesome } from '@expo/vector-icons';
+import { FontAwesome } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -7,10 +7,12 @@ import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
   formatResponseTime,
 } from '@/shared/utils/helpers/activity';
+import { readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
@@ -45,11 +47,14 @@ export default function OfficeHeaderCard({
       ? 'border-[3px] border-[#C99A52]'
       : 'border-[3px] border-[#C4C9CF]';
 
+  // Area first (owner: the map's own text reads back to front)
+  const address = readableLocation(office.location);
+
   return (
     <View className="mb-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       {/* ── 1. Top Cover Banner & Overlapping Logo ── */}
-      {/* Its cover (3:1) or the navy band (owner) */}
-      <ProfileCover testID="profile-cover" uri={office.coverUrl} bandHeight={80}>
+      {/* Its cover (3:1), or an office's default one (owner) */}
+      <ProfileCover testID="profile-cover" uri={office.coverUrl} type="OFFICE" bandHeight={80}>
 
         {/* Office Logo Badge */}
         <TouchableOpacity
@@ -69,7 +74,11 @@ export default function OfficeHeaderCard({
               contentFit="cover"
             />
           ) : (
-            <Feather name="home" size={24} color="#FFFFFF" />
+            <ExpoImage
+              source={DEFAULT_AVATARS.OFFICE}
+              className="h-full w-full"
+              contentFit="cover"
+            />
           )}
         </TouchableOpacity>
       </ProfileCover>
@@ -145,14 +154,14 @@ export default function OfficeHeaderCard({
         {/* Location Row: opens the maps app at the office's pin, as on the
             company card (QA: it wasn't tappable). An office that hasn't
             picked its address on the map since gets the address searched */}
-        {office.location && (
+        {address ? (
           <TouchableOpacity
             testID="office-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${office.location} على الخريطة`}
+            accessibilityLabel={`افتح ${address} على الخريطة`}
             activeOpacity={0.7}
             onPress={() =>
-              openInMaps(office.location ?? '', office.latitude, office.longitude)
+              openInMaps(address, office.latitude, office.longitude)
             }
             className="mb-4 flex-row items-center gap-1 self-start"
           >
@@ -161,10 +170,10 @@ export default function OfficeHeaderCard({
               <LocationIcon color="#15304D" size={16} />
             </View>
             <Text className="font-cairo-medium text-xs text-[#6B6A6A] underline">
-              {office.location}
+              {address}
             </Text>
           </TouchableOpacity>
-        )}
+        ) : null}
 
         {highlights}
 

@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { nameInitials } from '@/shared/utils/nameInitials';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import type { ProviderStoryRing } from '../hooks/useProviderStoryRing';
 import StoryRing from './StoryRing';
@@ -34,6 +34,7 @@ export default function CompanyLogoAvatar({
         testID={testID}
         author={{
           name,
+          type: 'COMPANY',
           logoUrl: typeof logoUrl === 'string' && logoUrl ? logoUrl : null,
         }}
         hasUnseen={ring.hasUnseen}
@@ -51,17 +52,18 @@ export default function CompanyLogoAvatar({
       className="items-center justify-center overflow-hidden bg-[#FBEFCD]"
       style={{ width: size, height: size, borderRadius: Math.round(size * 0.22) }}
     >
-      {logoUrl ? (
-        <Image
-          source={typeof logoUrl === 'string' ? { uri: logoUrl } : logoUrl}
-          contentFit="cover"
-          style={{ width: '100%', height: '100%' }}
-        />
-      ) : (
-        <Text className="font-cairo-bold text-[18px] text-[#15304D]">
-          {nameInitials(name)}
-        </Text>
-      )}
+      <Image
+        testID={testID && !logoUrl ? `${testID}-default` : undefined}
+        source={
+          !logoUrl
+            ? DEFAULT_AVATARS.COMPANY
+            : typeof logoUrl === 'string'
+              ? { uri: logoUrl }
+              : logoUrl
+        }
+        contentFit="cover"
+        style={{ width: '100%', height: '100%' }}
+      />
     </View>
   );
 }

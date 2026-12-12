@@ -16,6 +16,7 @@ import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import { ApiAuth } from '../../core/swagger/api-auth.decorator';
 import { ApiCommonErrors } from '../../core/swagger/api-common-errors.decorator';
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
+import { ClientBookGuard } from '../business-stories/business-stories.guard';
 import { CompanyClientsService } from './company-clients.service';
 import {
   AddClientDto,
@@ -31,7 +32,7 @@ import {
  */
 @ApiTags('Company clients')
 @ApiAuth()
-@UseGuards(AuthGuard('jwt'))
+@UseGuards(AuthGuard('jwt'), ClientBookGuard)
 @Controller('users/profile/clients')
 export class CompanyClientsController {
   constructor(private readonly clients: CompanyClientsService) {}

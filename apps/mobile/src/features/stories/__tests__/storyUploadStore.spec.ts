@@ -70,6 +70,57 @@ describe('storyUploadStore', () => {
     expect(useStoryUploadStore.getState().post).toBeNull();
   });
 
+  // Owner: «إلغاء» while it uploads — nothing gets posted
+  describe('cancelling while it uploads', () => {
+    it('drops it and stops the upload itself; another can start at once', async () => {
+      const jobs: { signal: AbortSignal; fail: (e: unknown) => void }[] = [];
+      (publishStory as jest.Mock).mockImplementation(
+        (_s, _m, _d, _p, _now, signal: AbortSignal) =>
+          new Promise((_resolve, fail) => jobs.push({ signal, fail })),
+      );
+      // Both in the same millisecond (CI): they must still be told apart
+      const clock = jest.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000);
+      const onPosted = jest.fn();
+      useStoryUploadStore.getState().start(photo, {}, onPosted);
+      expect(jobs[0].signal.aborted).toBe(false);
+
+      useStoryUploadStore.getState().cancel();
+      expect(useStoryUploadStore.getState().post).toBeNull();
+      expect(jobs[0].signal.aborted).toBe(true);
+
+      // The old one ending doesn't touch the new one
+      expect(useStoryUploadStore.getState().start(photo, {})).toBe(true);
+      jobs[0].fail(new Error('x'));
+      await flush();
+      expect(jobs[1].signal.aborted).toBe(false);
+      expect(useStoryUploadStore.getState().post?.status).toBe('uploading');
+      expect(onPosted).not.toHaveBeenCalled();
+      useStoryUploadStore.getState().discard();
+      clock.mockRestore();
+    });
+
+    it('a cancelled publish is not shown as failed', async () => {
+      const { StoryCancelledError } = jest.requireActual('../publishStory');
+      let fail: (e: unknown) => void = () => undefined;
+      (publishStory as jest.Mock).mockImplementation(
+        () => new Promise((_r, reject) => (fail = reject)),
+      );
+      useStoryUploadStore.getState().start(photo, {});
+      useStoryUploadStore.getState().cancel();
+      fail(new StoryCancelledError());
+      await flush();
+      expect(useStoryUploadStore.getState().post).toBeNull();
+    });
+
+    it('does nothing to a failed post (that one has «حذف»)', async () => {
+      (publishStory as jest.Mock).mockRejectedValueOnce(new Error('x'));
+      useStoryUploadStore.getState().start(photo, {});
+      await flush();
+      useStoryUploadStore.getState().cancel();
+      expect(useStoryUploadStore.getState().post?.status).toBe('failed');
+    });
+  });
+
   describe('a video compressed first (app 1.8.0)', () => {
     const video = {
       kind: 'VIDEO' as const,
@@ -94,7 +145,7 @@ describe('storyUploadStore', () => {
       expect(publishStory).not.toHaveBeenCalled();
       done(small);
       await flush();
-      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function));
+      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function), expect.any(Function), expect.any(AbortSignal));
       expect(useStoryUploadStore.getState().post).toBeNull();
     });
 
@@ -114,7 +165,7 @@ describe('storyUploadStore', () => {
       expect(useStoryUploadStore.getState().post?.status).toBe('preparing');
       await flush();
       expect(prepare).toHaveBeenCalledTimes(2);
-      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function));
+      expect(publishStory).toHaveBeenCalledWith(expect.anything(), small, {}, expect.any(Function), expect.any(Function), expect.any(AbortSignal));
     });
 
     it('a failed upload after compressing: the retry sends the compressed file again', async () => {
@@ -127,7 +178,7 @@ describe('storyUploadStore', () => {
       expect(useStoryUploadStore.getState().post?.status).toBe('uploading');
       await flush();
       expect(prepare).toHaveBeenCalledTimes(1);
-      expect(publishStory).toHaveBeenLastCalledWith(expect.anything(), small, {}, expect.any(Function));
+      expect(publishStory).toHaveBeenLastCalledWith(expect.anything(), small, {}, expect.any(Function), expect.any(Function), expect.any(AbortSignal));
     });
   });
 

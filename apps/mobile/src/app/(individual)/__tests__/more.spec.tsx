@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { useUnreadNotificationsCount } from '@/shared/hooks/notifications/useUnreadNotificationsCount';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import ProfileDashboardScreen from '../more';
 
@@ -95,6 +96,13 @@ describe('ProfileDashboardScreen (More tab)', () => {
       expect(queryByText('تسجيل الخروج')).toBeNull();
     });
 
+    it("shows the individual's default picture in the greeting card", async () => {
+      const { getByTestId } = await render(<ProfileDashboardScreen />);
+      expect([getByTestId('guest-avatar-default').props.source].flat()).toContainEqual(
+        DEFAULT_AVATARS.INDIVIDUAL,
+      );
+    });
+
     it('puts إنشاء حساب and تسجيل الدخول side by side in the card, with no second login button', async () => {
       const { getAllByText, getByTestId } = await render(
         <ProfileDashboardScreen />,
@@ -157,7 +165,8 @@ describe('ProfileDashboardScreen (More tab)', () => {
       // "Ahmed" also appears in the always-mounted (but not presented)
       // ProfileBottomSheet identity switcher, so there's more than one.
       expect(getAllByText('Ahmed').length).toBeGreaterThan(0);
-      expect(getByText('ahmed@example.com')).toBeTruthy();
+      // In the header, and under the name in «اختر الملف الشخصي»
+      expect(getAllByText('ahmed@example.com').length).toBeGreaterThan(0);
       // Avatar rendering/fallback itself is covered by Avatar.spec.tsx --
       // this just confirms this screen doesn't crash while wiring it in.
     });

@@ -100,7 +100,14 @@ export default function StoryStudio() {
         }
       >
         <StudioSection title="الآن" hint="قصصك المنشورة، تختفي بعد 24 ساعة">
-          <StudioLiveRow stories={live.data?.stories ?? []} identityId={identityId} />
+          <StudioLiveRow
+            stories={live.data?.stories ?? []}
+            identityId={identityId}
+            onDeleted={() => {
+              void refetchLive();
+              void refetchArchive();
+            }}
+          />
         </StudioSection>
 
         <ReelsStudioSection identityId={identityId} />

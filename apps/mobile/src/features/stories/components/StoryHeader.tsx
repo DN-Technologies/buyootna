@@ -2,7 +2,8 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { VerifiedBadgeIcon } from '@/assets/icons/activity';
+import { TrashOutlineIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
 import type { StoryAuthor } from '../types';
@@ -13,8 +14,9 @@ interface StoryHeaderProps {
   publishedAt: string;
   onClose: () => void;
   onOptions: () => void;
-  // The author's own stories: «حالتي», and + to post another
-  own?: { onAdd: () => void };
+  // The author's own stories: «حالتي», + to post another, and the trash
+  // (owner: deleting needed the ⋮ menu)
+  own?: { onAdd: () => void; onDelete?: () => void };
 }
 
 /**
@@ -37,9 +39,11 @@ export default function StoryHeader({
           style={{ width: '100%', height: '100%' }}
         />
       ) : (
-        <Text className="font-cairo-bold text-[16px] text-[#15304D]">
-          {author.name.trim().charAt(0)}
-        </Text>
+        <Image
+          source={DEFAULT_AVATARS[author.type]}
+          contentFit="cover"
+          style={{ width: '100%', height: '100%' }}
+        />
       )}
     </View>
   );
@@ -101,6 +105,17 @@ export default function StoryHeader({
         </View>
       </View>
 
+      {own?.onDelete ? (
+        <TouchableOpacity
+          testID="story-delete"
+          onPress={own.onDelete}
+          accessibilityRole="button"
+          accessibilityLabel="حذف القصة"
+          className="size-[32px] items-center justify-center"
+        >
+          <TrashOutlineIcon color="#FFFFFF" size={22} />
+        </TouchableOpacity>
+      ) : null}
       <TouchableOpacity
         testID="story-options"
         onPress={onOptions}

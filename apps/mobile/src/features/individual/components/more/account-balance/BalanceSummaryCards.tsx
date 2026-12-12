@@ -1,31 +1,20 @@
+import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import type { WalletBalanceCounts } from '@/shared/api/plans.service';
+import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 
-// Two tiers are sold: عادي and ذهبي. Silver is retired -- credits someone
-// still holds count as ذهبي (see countOf), so no balance disappears.
-const CARDS: {
-  key: 'regular' | 'gold';
-  label: string;
-  cardClass: string;
-  labelClass: string;
-}[] = [
-  {
-    key: 'regular',
-    label: 'عادي',
-    cardClass: 'bg-[#F8F9FA]',
-    labelClass: 'text-[#6B6A6A]',
-  },
-  {
-    key: 'gold',
-    label: 'ذهبي',
-    cardClass: 'bg-[#FF9F1C]',
-    labelClass: 'text-[#111111]',
-  },
-];
+// «مجاني» / «باقة اساسية» / «باقة ذهبية» (owner's «رصيد الحساب» frames,
+// 2026-12-09). Two tiers are sold: اساسية (regular) and ذهبية. Silver is
+// retired -- credits someone still holds count as ذهبية (see countOf), so
+// no balance disappears.
+const RTL = { writingDirection: 'rtl' } as const;
+const FREE_BG = '#E6F4EA';
+const BASIC_BG = '#E2EBF6';
 
 interface BalanceSummaryCardsProps {
   counts: WalletBalanceCounts;
+  freeAdsRemaining: number;
 }
 
 const countOf = (counts: WalletBalanceCounts, key: 'regular' | 'gold') =>
@@ -33,25 +22,68 @@ const countOf = (counts: WalletBalanceCounts, key: 'regular' | 'gold') =>
     ? (counts.gold ?? 0) + (counts.silver ?? 0)
     : (counts.regular ?? 0);
 
-export function BalanceSummaryCards({ counts }: BalanceSummaryCardsProps) {
+/** Label at the start (right), the count at the end (left). */
+function CardContent({ label, count }: { label: string; count: number }) {
   return (
-    <View className="mx-5 mt-4 flex-row items-center gap-3">
-      {CARDS.map(({ key, label, cardClass, labelClass }) => (
-        <View key={key} className={`flex-1 rounded-[16px] p-4 ${cardClass}`}>
-          <Text
-            className="font-cairo-bold text-2xl text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
-          >
-            {countOf(counts, key)}
-          </Text>
-          <Text
-            className={`mt-1 font-cairo-semibold text-sm ${labelClass}`}
-            style={{ writingDirection: 'rtl' }}
-          >
-            {label}
-          </Text>
+    <View className="flex-row items-center gap-3 py-[6px]">
+      <Text
+        className="flex-1 font-cairo-medium text-[14px] text-[#111111]"
+        numberOfLines={1}
+        style={{ lineHeight: 21, letterSpacing: -0.408, ...RTL }}
+      >
+        {label}
+      </Text>
+      <Text
+        className="font-cairo-bold text-[20px] text-[#111111]"
+        style={{ lineHeight: 26, ...RTL }}
+      >
+        {count}
+      </Text>
+    </View>
+  );
+}
+
+// Each card takes the room its content needs, and the rest is shared
+function Card({ children }: { children: ReactNode }) {
+  return <View style={{ flexGrow: 1 }}>{children}</View>;
+}
+
+const CARD = { borderRadius: 8, padding: 10, justifyContent: 'center' } as const;
+
+export function BalanceSummaryCards({
+  counts,
+  freeAdsRemaining,
+}: BalanceSummaryCardsProps) {
+  // Forced RTL: «مجاني» on the right, then «باقة اساسية», «باقة ذهبية» left
+  return (
+    <View className="w-full flex-row items-center gap-2">
+      <Card>
+        <View
+          testID="balance-card-free"
+          style={[CARD, { backgroundColor: FREE_BG }]}
+        >
+          <CardContent label="مجاني" count={freeAdsRemaining} />
         </View>
-      ))}
+      </Card>
+      <Card>
+        <View
+          testID="balance-card-basic"
+          style={[CARD, { backgroundColor: BASIC_BG }]}
+        >
+          <CardContent label="باقة اساسية" count={countOf(counts, 'regular')} />
+        </View>
+      </Card>
+      <Card>
+        <SafeLinearGradient
+          testID="balance-card-gold"
+          colors={['#FF8D28', '#FACC15']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={CARD}
+        >
+          <CardContent label="باقة ذهبية" count={countOf(counts, 'gold')} />
+        </SafeLinearGradient>
+      </Card>
     </View>
   );
 }

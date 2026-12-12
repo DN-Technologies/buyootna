@@ -18,6 +18,7 @@ import {
   toViewerStoryDto,
   visibleAuthorFor,
 } from './stories.mapper';
+import { privateAudiences, storyVisibleWhere } from './stories.visibility';
 
 /** Reading stories: the author's own, one author's, one as its author sees it. */
 export class StoriesReads {
@@ -44,11 +45,13 @@ export class StoriesReads {
         })
       : [];
     const countOf = new Map(counts.map((c) => [c.storyId, c._count._all]));
+    const audiences = await privateAudiences(this.prisma, rows);
 
     const stories = await Promise.all(
       rows.map(async (row) => ({
         ...toViewerStoryDto(row, await this.media.linksFor(row, now), true),
         viewCount: countOf.get(row.id) ?? 0,
+        ...audiences.get(row.id),
       })),
     );
     return { stories };
@@ -68,6 +71,7 @@ export class StoriesReads {
       where: {
         identityId: { in: authorIds },
         ...liveStoryWhere(now),
+        ...storyVisibleWhere(viewer.identityId),
         identity: visibleAuthorFor(viewer.userId),
       },
       select: { id: true, identityId: true },
@@ -117,7 +121,11 @@ export class StoriesReads {
     if (!authorDto) throw new NotFoundException('الحساب غير موجود');
 
     const rows = await this.prisma.story.findMany({
-      where: { identityId: authorId, ...liveStoryWhere(now) },
+      where: {
+        identityId: authorId,
+        ...liveStoryWhere(now),
+        ...storyVisibleWhere(viewerIdentityId),
+      },
       select: STORY_SELECT,
       orderBy: [{ publishedAt: 'asc' }, { id: 'asc' }],
     });
@@ -167,12 +175,16 @@ export class StoriesReads {
       where: { id },
       select: STORY_SELECT,
     });
-    const viewCount = await this.prisma.storyView.count({
-      where: { storyId: id, ...COUNTED_VIEW_WHERE },
-    });
+    const [viewCount, audiences] = await Promise.all([
+      this.prisma.storyView.count({
+        where: { storyId: id, ...COUNTED_VIEW_WHERE },
+      }),
+      privateAudiences(this.prisma, [row]),
+    ]);
     return {
       ...toViewerStoryDto(row, await this.media.linksFor(row, now), true),
       viewCount,
+      ...audiences.get(id),
     };
   }
 }

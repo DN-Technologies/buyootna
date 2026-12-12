@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { AREA_CENTRES } from '@/shared/utils/data/areaCentres';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 import { normalizeArabic, splitBlock } from './addressParsing';
@@ -48,10 +49,15 @@ export function useAreaSearch(query: string, limit = 4): AreaMatch[] {
   }, [query, limit]);
 }
 
-/** The area's centre [lng, lat] via Mapbox, or null when it can't be found. */
+/**
+ * The area's centre [lng, lat]: ours, else via Mapbox (which answers «الرابية»
+ * with الفروانية's centre), or null when it can't be found.
+ */
 export async function locateArea(
   match: AreaMatch,
 ): Promise<[number, number] | null> {
+  const known = AREA_CENTRES[match.id];
+  if (known) return [known[1], known[0]];
   const cached = centreCache.get(match.id);
   if (cached) return cached;
   const q = encodeURIComponent(`${match.area}، ${match.governorate}، الكويت`);

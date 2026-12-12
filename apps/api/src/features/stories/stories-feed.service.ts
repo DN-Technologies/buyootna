@@ -15,6 +15,7 @@ import {
   toAuthorDto,
   toViewerStoryDto,
 } from './stories.mapper';
+import { storyVisibleSql, storyVisibleWhere } from './stories.visibility';
 import {
   decodeFeedCursor,
   encodeFeedCursor,
@@ -110,6 +111,7 @@ export class StoriesFeedService {
         where: {
           identityId: { in: ids },
           ...liveStoryWhere(now),
+          ...storyVisibleWhere(viewer.identityId),
           publishedAt: { lte: snapshotAt },
         },
         select: STORY_SELECT,
@@ -164,8 +166,8 @@ export class StoriesFeedService {
 
 /**
  * The ordering query. Authors: approved companies and offices with a live
- * story published by the snapshot, owned by an account that is neither
- * disabled nor blocked, not the viewer's own account (none of its
+ * story published by the snapshot that the viewer may see (its audience),
+ * owned by an account that is neither disabled nor blocked, not the viewer's own account (none of its
  * profiles), and with no block either way between the two accounts.
  * `type` keeps only companies or only offices.
  */
@@ -196,6 +198,7 @@ export function rankQuery(
       WHERE s.status = 'ACTIVE'
         AND s."expiresAt" > ${utc(now)}
         AND s."publishedAt" <= ${utc(snapshotAt)}
+        AND ${storyVisibleSql(viewer.identityId)}
         AND i."userId" <> ${viewer.userId}
         AND ${notBlockedSql(viewer.userId, Prisma.sql`i."userId"`)}
         AND u."isDisabled" = false

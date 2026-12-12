@@ -21,6 +21,7 @@ export const STORY_SELECT = {
   height: true,
   durationMs: true,
   caption: true,
+  audience: true,
   publishedAt: true,
   expiresAt: true,
   property: {

@@ -19,10 +19,10 @@ export default function CompanyLicenseSection({
   locked = false,
 }: CompanyLicenseSectionProps) {
   return (
-    <View className="mt-7">
+    <View className="mt-5">
       {/* Field: التخصص (it can't change while services from it exist) */}
       <Text
-        className="mb-1.5 font-cairo-medium text-[14px] text-[#111111]"
+        className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
         style={{ writingDirection: 'rtl' }}
       >
         التخصص

@@ -69,7 +69,11 @@ export default function StoryTray({
         <View>
           <StoryRing
             testID="story-ring-mine"
-            author={{ name: displayName, logoUrl: avatarUrl ?? null }}
+            author={{
+              name: displayName,
+              logoUrl: avatarUrl ?? null,
+              type: activeIdentity.type === 'OFFICE' ? 'OFFICE' : 'COMPANY',
+            }}
             hasUnseen={hasMine}
             onPress={post ? openPending : hasMine ? openMine : openComposer}
           />

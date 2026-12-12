@@ -120,11 +120,11 @@ function mockRequestsFor(scope: 'company' | 'public', status: string) {
   });
 }
 
-function Screen() {
+function Screen({ onBack }: { onBack?: () => void }) {
   const [client] = require('react').useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
-      <CompanyRequestsScreen />
+      <CompanyRequestsScreen onBack={onBack} />
     </QueryClientProvider>
   );
 }
@@ -434,5 +434,17 @@ describe('CompanyRequestsScreen (real data)', () => {
         excludes: 'المواد',
       }),
     );
+  });
+
+  // As a tab: no back arrow. From an office's «طلبات الخدمات»: one that goes back
+  it('shows a back arrow only when opened from «المزيد»', async () => {
+    const { queryByTestId, unmount } = await renderScreen();
+    expect(queryByTestId('company-requests-back')).toBeNull();
+    unmount();
+
+    const onBack = jest.fn();
+    const { getByTestId } = await render(<Screen onBack={onBack} />);
+    await fireEvent.press(getByTestId('company-requests-back'));
+    expect(onBack).toHaveBeenCalledTimes(1);
   });
 });

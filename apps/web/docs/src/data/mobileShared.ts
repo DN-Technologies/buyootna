@@ -1723,14 +1723,14 @@ export const mobileShared: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Company logos on the شركات list, المفضلة, the home's companies slider and the office home's company sector are now round. While a company has live stories its logo has a ring: gold while none are watched, dashed gold when some are, grey when all are. Tapping the ring opens the stories; the rest of the card still opens the profile. A company with no logo shows its first letter. Guests see round logos with no rings, as stories need a login. The company profile header keeps its rounded-square ring.",
-        ar: "أصبحت شعارات الشركات دائرية في قائمة شركات والمفضلة وشريط الشركات في الرئيسية وقسم الشركات في رئيسية المكتب. وما دامت للشركة قصص حية يظهر حول شعارها حلقة: ذهبية إن لم تُشاهد أي قصة، وذهبية متقطعة إن شوهد بعضها، ورمادية إن شوهدت كلها. والضغط على الحلقة يفتح القصص، وباقي البطاقة يفتح الملف كما كان. والشركة بلا شعار يظهر أول حرف من اسمها. ويرى الزائر الشعارات دائرية بلا حلقات لأن القصص تتطلب تسجيل الدخول. ويبقى رأس ملف الشركة بحلقته المربعة المستديرة.",
+        en: "Company logos on the شركات list, المفضلة, the home's companies slider and the office home's company sector are now round. While a company has live stories its logo has a ring: gold while any are left to watch, grey when all are watched (no dashed border). Tapping the ring opens the stories; the rest of the card still opens the profile. A company with no logo shows its first letter. Guests see round logos with no rings, as stories need a login. The company profile header keeps its rounded-square ring.",
+        ar: "أصبحت شعارات الشركات دائرية في قائمة شركات والمفضلة وشريط الشركات في الرئيسية وقسم الشركات في رئيسية المكتب. وما دامت للشركة قصص حية يظهر حول شعارها حلقة: ذهبية ما دامت هناك قصة لم تُشاهد، ورمادية إن شوهدت كلها (بلا إطار متقطع). والضغط على الحلقة يفتح القصص، وباقي البطاقة يفتح الملف كما كان. والشركة بلا شعار يظهر أول حرف من اسمها. ويرى الزائر الشعارات دائرية بلا حلقات لأن القصص تتطلب تسجيل الدخول. ويبقى رأس ملف الشركة بحلقته المربعة المستديرة.",
       },
       acceptanceCriteria: {
         en: [
           "A company with unwatched stories has a gold ring on its card; tapping the ring opens the viewer, not the profile.",
           "Tapping anywhere else on that card opens the profile.",
-          "With some stories watched the ring is dashed gold; with all watched it is grey, once back on the list.",
+          "With some stories watched the ring stays gold; with all watched it is grey, once back on the list.",
           "A company with no live stories has a round logo, no ring, and its logo acts as part of the card.",
           "A guest sees no rings, and if the lookup fails the list still works, without rings.",
           "While شركات and المفضلة › شركات load, the placeholder logos are round too.",
@@ -1738,7 +1738,7 @@ export const mobileShared: DocSection = {
         ar: [
           "شركة لها قصص لم تُشاهد تظهر بطاقتها بحلقة ذهبية؛ والضغط على الحلقة يفتح العارض لا الملف.",
           "الضغط في أي مكان آخر من البطاقة يفتح الملف.",
-          "بعد مشاهدة بعض القصص تصبح الحلقة ذهبية متقطعة، وبعد مشاهدتها كلها رمادية عند الرجوع إلى القائمة.",
+          "بعد مشاهدة بعض القصص تبقى الحلقة ذهبية، وبعد مشاهدتها كلها رمادية عند الرجوع إلى القائمة.",
           "شركة بلا قصص حية: شعار دائري بلا حلقة، والشعار جزء من البطاقة.",
           "الزائر لا يرى حلقات، وإن فشل الطلب تعمل القائمة بلا حلقات.",
           "أثناء تحميل شركات والمفضلة › شركات تكون الشعارات المؤقتة دائرية أيضاً.",
@@ -5237,6 +5237,154 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "feat/service-card-quote",
+    },
+    {
+      id: "mobile-home-all-tab-story-cancel-delete",
+      title: {
+        en: "Home opens on «الكل»; a story can be cancelled while it uploads and deleted in one tap",
+        ar: "الرئيسية تفتح على «الكل»؛ وإلغاء القصة أثناء رفعها وحذفها بضغطة",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: three changes. The individual home has «الكل» before بيع / إيجار / بدل, chosen by default: every listing, whatever its type. While a story uploads, «إلغاء النشر» on the opened story, or × on its card in the studio's «الآن», cancels it: the transfer itself stops (it doesn't go on in the background), nothing is retried or published, and what had reached the server is deleted. Cancelled just as it was being published, the story is taken down again. During «جاري التجهيز…» the phone finishes compressing the video, but nothing is uploaded after. Deleting no longer needs ⋮: a trash on your own story in the viewer, and a trash on each live card in the studio, both after «حذف القصة؟».",
+        ar: "المالك: ثلاثة تغييرات. في رئيسية الأفراد «الكل» قبل بيع / إيجار / بدل، وهي المختارة عند الفتح: كل الإعلانات مهما كان نوعها. وأثناء رفع القصة يلغيها «إلغاء النشر» في القصة المفتوحة أو × على بطاقتها في «الآن» بالاستوديو: يتوقف النقل نفسه (لا يستمر في الخلفية)، ولا يُعاد شيء ولا يُنشر، ويُحذف ما وصل إلى الخادم. وإن أُلغيت لحظة نشرها تُزال القصة. وأثناء «جاري التجهيز…» يُكمل الهاتف ضغط الفيديو لكن لا يُرفع شيء بعده. والحذف لم يعد يحتاج ⋮: سلة على قصتك في العارض، وسلة على كل بطاقة حية في الاستوديو، وكلاهما بعد «حذف القصة؟».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The home opens on «الكل» with sale, rent and exchange listings together.",
+          "Cancelling mid-upload closes the story, stops the data transfer and posts nothing; another story can be posted at once.",
+          "The trash on an own story, and on a live card in the studio, deletes it after confirming; other people's stories have no trash.",
+        ],
+        ar: [
+          "تفتح الرئيسية على «الكل» وفيها إعلانات البيع والإيجار والبدل معاً.",
+          "الإلغاء أثناء الرفع يغلق القصة ويوقف نقل البيانات ولا ينشر شيئاً؛ ويمكن نشر قصة أخرى فوراً.",
+          "السلة على قصتك، وعلى البطاقة الحية في الاستوديو، تحذفها بعد التأكيد؛ ولا سلة على قصص الآخرين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open the app: «الكل» is selected; switch to إيجار and back.",
+          "Post a long video › open it at about 30% › إلغاء النشر: nothing is posted; post a photo straight after.",
+          "Own story › trash › حذف. Studio › trash on a live card › حذف.",
+          "Automated: uploadToSlot.spec, publishStory.spec, storyUploadStore.spec, PendingStoryPreview.spec, StudioUploadCard.spec, StoryViewer.spec, StoryStudio.spec.",
+        ],
+        ar: [
+          "افتح التطبيق: «الكل» مختارة؛ انتقل إلى إيجار ثم ارجع.",
+          "انشر فيديو طويلاً › افتحه عند نحو 30% › إلغاء النشر: لا يُنشر شيء؛ ثم انشر صورة مباشرة.",
+          "قصتك › السلة › حذف. الاستوديو › السلة على بطاقة حية › حذف.",
+          "آلياً: uploadToSlot.spec وpublishStory.spec وstoryUploadStore.spec وPendingStoryPreview.spec وStudioUploadCard.spec وStoryViewer.spec وStoryStudio.spec.",
+        ],
+      },
+      updatedIn: "hotfix/home-all-tab-story-cancel-delete",
+    },
+    {
+      id: "mobile-address-order-area-map-photo-cache",
+      title: {
+        en: "Addresses read area first; an ad with no point shows its area on a real map; project photos don't reload",
+        ar: "العناوين تبدأ بالمنطقة؛ والإعلان بلا نقطة يعرض منطقته على خريطة حقيقية؛ وصور الأعمال لا تُحمَّل من جديد",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: three fixes. (1) A company's or office's address picked on the map was saved as Mapbox writes it, back to front after a stray comma: «، قطعة 3، شارع 123 3، الفروانيه، الكويت». New picks and the ones already saved now read «الفروانية، قطعة 3، شارع 123، منزل 3»; an address someone typed keeps its order. (2) An ad with no map point showed a picture of the world, and tapping it did nothing. It now shows its area on a real map, without a pin, as «المنطقة على الخريطة», and a tap opens the maps app there. Area centres come from a fixed list (OpenStreetMap): Mapbox answers «الرابية» with الفروانية. An area with no reliable centre shows its governorate and is searched by name. An ad with a point keeps its pin and «الموقع على الخريطة». (3) A project's photos were kept on the phone's storage but not in memory, and the full-screen viewer opened black with a spinner each time; they now come up at once when opened again, and the spinner shows only when a photo takes over a quarter of a second.",
+        ar: "المالك: ثلاثة إصلاحات. (1) عنوان الشركة أو المكتب المختار على الخريطة كان يُحفظ كما يكتبه Mapbox معكوساً وبفاصلة في أوله: «، قطعة 3، شارع 123 3، الفروانيه، الكويت». صار المختار الجديد والمحفوظ سابقاً يُقرأ «الفروانية، قطعة 3، شارع 123، منزل 3»؛ والعنوان المكتوب يدوياً يبقى بترتيبه. (2) الإعلان بلا نقطة على الخريطة كان يعرض صورة للعالم ولا يفعل الضغط عليها شيئاً. صار يعرض منطقته على خريطة حقيقية بلا دبوس باسم «المنطقة على الخريطة»، والضغط يفتح تطبيق الخرائط عليها. ومراكز المناطق من قائمة ثابتة (OpenStreetMap) لأن Mapbox يجيب عن «الرابية» بالفروانية. والمنطقة بلا مركز موثوق تُعرض محافظتها ويُبحث عنها بالاسم. والإعلان ذو النقطة يبقى بدبوسه و«الموقع على الخريطة». (3) صور الأعمال كانت محفوظة في تخزين الهاتف لا في الذاكرة، والعارض يفتح أسود بمؤشر تحميل كل مرة؛ والآن تظهر فوراً عند فتحها من جديد، ولا يظهر المؤشر إلا إذا تأخرت الصورة أكثر من ربع ثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company's and an office's address starts with the area, with no leading comma.",
+          "An ad saved as «الفروانية - الرابية» with no point shows الرابية on the map and opens the maps app there.",
+          "Opening a project's photo full screen a second time shows it at once.",
+        ],
+        ar: [
+          "عنوان الشركة والمكتب يبدأ بالمنطقة بلا فاصلة في أوله.",
+          "إعلان محفوظ «الفروانية - الرابية» بلا نقطة يعرض الرابية على الخريطة ويفتح تطبيق الخرائط عليها.",
+          "فتح صورة عمل بملء الشاشة للمرة الثانية يعرضها فوراً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an office whose address was picked on the map; tap the address.",
+          "Open an ad with no map point, then one with a point; tap both maps.",
+          "Company › المعرض › a project › tap a photo, close, tap it again.",
+          "Automated: placeAddress.spec, areaPoint.spec, MapPreview.spec, ImageViewer.spec.",
+        ],
+        ar: [
+          "افتح مكتباً اختير عنوانه على الخريطة واضغط العنوان.",
+          "افتح إعلاناً بلا نقطة ثم إعلاناً بنقطة، واضغط الخريطتين.",
+          "شركة › المعرض › عمل › اضغط صورة وأغلقها ثم اضغطها من جديد.",
+          "آلياً: placeAddress.spec وareaPoint.spec وMapPreview.spec وImageViewer.spec.",
+        ],
+      },
+      updatedIn: "hotfix/location-map-gallery-cache",
+    },
+    {
+      id: "mobile-default-avatars-covers",
+      title: {
+        en: "A profile with no photo or cover shows the app's own artwork for its kind of account",
+        ar: "الملف بلا صورة أو غلاف يعرض تصميم التطبيق حسب نوع الحساب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner's artwork (gold company, blue real-estate office, grey individual) replaces the letter, the briefcase / house icons and the navy band. Avatars: the profile headers, المزيد, edit profile, the profile switcher, the home's top photo, company and office cards, stories and reels, an ad's publisher, search results, invoices and المحظورون. Covers (3:1, naming the account, e.g. «بيوتنا — حساب شركة»): company and office profiles, their المزيد and edit profile, and an individual's own المزيد and public profile, which have no cover of their own. They are built into the app: nothing is saved to the account, and a photo the user uploads replaces them; «إزالة الغلاف» brings the default back. Where the server doesn't say what kind of account it is (chats, reviewers, commenters, story viewers, a company's clients) the name's first letter stays, rather than risk the wrong picture. Signed out, the top photo and the «المزيد» greeting card show the individual's picture; that card keeps its navy band, as the cover names an account.",
+        ar: "تصاميم المالك (ذهبي للشركة، أزرق للمكتب العقاري، رمادي للفرد) بدل الحرف وأيقونتي الحقيبة والبيت والشريط الكحلي. الصور: رؤوس الملفات، والمزيد، وتعديل الملف، ومبدّل الملفات، وصورة أعلى الرئيسية، وبطاقات الشركات والمكاتب، والقصص والريلز، وناشر الإعلان، ونتائج البحث، والفواتير، والمحظورون. والأغلفة (3:1 وتذكر نوع الحساب مثل «بيوتنا — حساب شركة»): ملفات الشركات والمكاتب، والمزيد وتعديل الملف لهما، والمزيد والملف العام للفرد وليس له غلاف خاص. وهي ضمن التطبيق: لا يُحفظ شيء في الحساب، والصورة التي يرفعها المستخدم تحل محلها، و«إزالة الغلاف» تعيد الافتراضي. وحيث لا يذكر الخادم نوع الحساب (المحادثات والمقيّمون والمعلّقون ومشاهدو القصة وعملاء الشركة) يبقى أول حرف من الاسم بدل صورة قد تكون خاطئة. وبلا تسجيل دخول تظهر صورة الفرد أعلى الرئيسية وفي بطاقة الترحيب في «المزيد»، ويبقى شريط البطاقة الكحلي لأن الغلاف يذكر نوع الحساب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company, an office and an individual with no photo each show their own default picture and cover.",
+          "An uploaded photo or cover replaces the default; removing the cover brings it back.",
+        ],
+        ar: [
+          "الشركة والمكتب والفرد بلا صورة يعرض كل منهم صورته وغلافه الافتراضيين.",
+          "الصورة أو الغلاف المرفوع يحل محل الافتراضي؛ وإزالة الغلاف تعيده.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company, an office and an individual with no photo; then each one's المزيد.",
+          "Edit profile › add a cover › save; then remove it › save.",
+          "Automated: Avatar.spec, ProfileCover.spec, CompanyLogoAvatar.spec, StoryTray.spec, blocked.spec.",
+        ],
+        ar: [
+          "افتح شركة ومكتباً وفرداً بلا صورة، ثم المزيد لكل منهم.",
+          "تعديل الملف › أضف غلافاً › حفظ؛ ثم أزله › حفظ.",
+          "آلياً: Avatar.spec وProfileCover.spec وCompanyLogoAvatar.spec وStoryTray.spec وblocked.spec.",
+        ],
+      },
+      updatedIn: "feat/default-avatars-covers",
+    },
+    {
+      id: "mobile-photos-cached-and-shrunk",
+      title: {
+        en: "Listing photos show at once after the first time, and new photos upload light",
+        ar: "صور الإعلانات تظهر فوراً بعد أول مرة، والصور الجديدة تُرفع بحجم خفيف",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: photos took long to show and loaded again on every open. The ad cards (home, office and company homes, search suggestions, the ad preview, an offer's provider logo) and every profile photo (Avatar) used React Native's Image, which keeps nothing between launches, so each open downloaded each photo again, up to 4 MB, from S3 in Stockholm. They now use expo-image with a memory and disk cache: a photo seen once shows at once, even after closing the app. New ad and project photos are also shrunk on the phone before they're kept: the long side at most 1600 px, JPEG at 0.75 (about 200–400 KB instead of 3–4 MB); a photo that can't be shrunk goes as it is. Photos already uploaded keep their size until they are recompressed on the server.",
+        ar: "المالك: كانت الصور تتأخر وتُحمّل من جديد عند كل فتح. بطاقات الإعلانات (الرئيسية، ورئيسية المكتب والشركة، واقتراحات البحث، ومعاينة الإعلان، وشعار مقدّم العرض) وكل صور الملفات (Avatar) كانت تستخدم Image من React Native ولا تحفظ شيئاً بين مرات الفتح، فيُحمَّل كل فتح كل صورة من جديد (حتى 4 ميغابايت) من S3 في ستوكهولم. صارت تستخدم expo-image مع حفظ في الذاكرة والجهاز: الصورة التي ظهرت مرة تظهر فوراً حتى بعد إغلاق التطبيق. وتُصغَّر صور الإعلانات والمشاريع الجديدة على الجهاز قبل حفظها: الضلع الأطول 1600 بكسل على الأكثر وJPEG بجودة 0.75 (نحو 200–400 كيلوبايت بدل 3–4 ميغابايت)؛ والصورة التي يتعذر تصغيرها تُرفع كما هي. أما الصور المرفوعة سابقاً فتبقى بحجمها حتى تُضغط على الخادم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An ad's photos seen once show at once after closing and reopening the app.",
+          "A new ad or project photo from the camera roll uploads at most 1600 px on its long side.",
+        ],
+        ar: [
+          "صور الإعلان التي ظهرت مرة تظهر فوراً بعد إغلاق التطبيق وفتحه.",
+          "صورة الإعلان أو المشروع الجديدة تُرفع بضلع أطول لا يتجاوز 1600 بكسل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Scroll the home ads, close the app fully, reopen: the photos show without loading.",
+          "Add an ad with a phone photo; open the uploaded image's link: 1600 px on its long side, a few hundred KB.",
+          "Automated: pickImage.spec (shrinkSize, shrinkPhotos), Avatar.spec, ReviewCardItem.spec.",
+        ],
+        ar: [
+          "تصفّح إعلانات الرئيسية، أغلق التطبيق تماماً وافتحه: تظهر الصور بلا تحميل.",
+          "أضف إعلاناً بصورة من الهاتف؛ افتح رابط الصورة المرفوعة: 1600 بكسل للضلع الأطول وبضع مئات من الكيلوبايت.",
+          "آلياً: pickImage.spec (shrinkSize وshrinkPhotos) وAvatar.spec وReviewCardItem.spec.",
+        ],
+      },
+      updatedIn: "fix/image-cache-and-upload-size",
     },
   ],
 };

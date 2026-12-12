@@ -13,6 +13,13 @@ jest.mock('expo-router', () => ({
 
 jest.mock('expo-image', () => ({ Image: () => null }));
 
+jest.mock('@/shared/components/ui/SafeLinearGradient', () => {
+  const { View } = require('react-native');
+  return { SafeLinearGradient: View };
+});
+
+jest.mock('@/shared/navigation/newAdLauncher', () => ({ startNewAd: jest.fn() }));
+
 jest.mock('@/shared/store/useAuthStore', () => ({
   useAuthStore: (selector: (s: unknown) => unknown) =>
     selector({ user: { id: 'u1' } }),
@@ -60,8 +67,11 @@ describe('AccountBalanceScreen', () => {
     const { findByText, getByText, queryByText } = await renderScreen();
 
     expect(await findByText('الباقة 1')).toBeTruthy();
-    expect(getByText('2')).toBeTruthy();
-    expect(getByText('عادي')).toBeTruthy();
+    expect(getByText('2')).toBeTruthy(); // باقة اساسية
+    expect(getByText('1')).toBeTruthy(); // باقة ذهبية = the silver credit
+    expect(getByText('مجاني')).toBeTruthy();
+    expect(getByText('باقة اساسية')).toBeTruthy();
+    expect(getByText('باقة ذهبية')).toBeTruthy();
     expect(getByText('ID:3')).toBeTruthy();
     expect(queryByText('الباقة 4')).toBeNull();
   });
@@ -71,6 +81,47 @@ describe('AccountBalanceScreen', () => {
     await findByText('الباقة 1');
 
     expect(queryClient.getQueryData(['wallet'])).toEqual(wallet);
+  });
+
+  it('with bundles: «إضافة إعلان» and «استعرض الباقات» under the list', async () => {
+    const { findByText, getByTestId } = await renderScreen();
+    await findByText('الباقة 1');
+
+    expect(getByTestId('account-balance-add-ad')).toBeTruthy();
+    fireEvent.press(getByTestId('account-balance-plans'));
+    expect(mockPush).toHaveBeenCalledWith('/plans');
+  });
+
+  it('empty: 0 / 0 / 0, no free-ad card, only «استعرض الباقات», no history', async () => {
+    (plansService.getWallet as jest.Mock).mockResolvedValue({
+      freeAdsRemaining: 0,
+      slots: [],
+      balanceCounts: { gold: 0, silver: 0, regular: 0 },
+      history: [],
+    });
+    const { findByText, getAllByText, queryByText, queryByTestId } =
+      await renderScreen();
+
+    expect(await findByText('باقة اساسية')).toBeTruthy();
+    expect(getAllByText('0')).toHaveLength(3);
+    expect(queryByText('أعلن عن عقارك مجاناً')).toBeNull();
+    expect(queryByText('سجل الاعلانات')).toBeNull();
+    expect(queryByTestId('account-balance-add-ad')).toBeNull();
+    expect(getAllByText('استعرض الباقات')).toHaveLength(1);
+  });
+
+  it('free ads left: «أعلن عن عقارك مجاناً» above the cards, and «مجاني» counts them', async () => {
+    (plansService.getWallet as jest.Mock).mockResolvedValue({
+      ...wallet,
+      freeAdsRemaining: 1,
+      balanceCounts: { gold: 5, silver: 0, regular: 15 },
+    });
+    const { findByText, getByText } = await renderScreen();
+
+    expect(await findByText('أعلن عن عقارك مجاناً')).toBeTruthy();
+    expect(getByText('مجاني')).toBeTruthy();
+    expect(getByText('15')).toBeTruthy();
+    expect(getByText('5')).toBeTruthy();
   });
 
   it('opens the full history from عرض الكل', async () => {

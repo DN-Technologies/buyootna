@@ -25,6 +25,12 @@ jest.mock('@/shared/components/map/MapPickerModal', () => ({
 
 jest.mock('@gorhom/bottom-sheet');
 
+// Business Stories (A3: offices get «قائمة العملاء»), off unless a test says
+let mockBusinessStories = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockBusinessStories,
+}));
+
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
   useRouter: () => jest.requireMock('expo-router').router,
@@ -171,6 +177,56 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     expect(queryByText('3')).toBeNull();
   });
 
+  it('has no «قائمة العملاء» while Business Stories is off', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<OfficeMoreScreen />);
+    expect(queryByText('قائمة العملاء')).toBeNull();
+  });
+
+  it('opens the client book from «قائمة العملاء» with Business Stories on', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('قائمة العملاء'));
+    expect(router.push).toHaveBeenCalledWith('/company-clients');
+    mockBusinessStories = false;
+  });
+
+  it('has no «العملاء المحتملون» while Business Stories is off', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<OfficeMoreScreen />);
+    expect(queryByText('العملاء المحتملون')).toBeNull();
+  });
+
+  it('opens the leads from «العملاء المحتملون» with Business Stories on', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('العملاء المحتملون'));
+    expect(router.push).toHaveBeenCalledWith('/leads');
+    mockBusinessStories = false;
+  });
+
+  it('opens «الأسئلة» with Business Stories on, none while off (C3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('الأسئلة'));
+    expect(router.push).toHaveBeenCalledWith('/questions');
+    mockBusinessStories = false;
+  });
+
+  it('opens «أوقات المعاينة» with Business Stories on (B3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByText('أوقات المعاينة'));
+    expect(router.push).toHaveBeenCalledWith('/viewing-hours');
+    mockBusinessStories = false;
+  });
+
+  it('has no «الأسئلة» while Business Stories is off (C3)', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<OfficeMoreScreen />);
+    expect(queryByText('الأسئلة')).toBeNull();
+  });
+
   it('navigates when pressing menu items and edit profile', async () => {
     const { getByText } = await render(<OfficeMoreScreen />);
 
@@ -180,8 +236,16 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     await fireEvent.press(getByText('الاعلانات'));
     expect(router.push).toHaveBeenCalledWith('/(office)/office-properties');
 
+    // The office's own «إضافة خدمة», never the company's with «التخصص»
     await fireEvent.press(getByText('الخدمات'));
-    expect(router.push).toHaveBeenCalledWith('/add-service');
+    expect(router.push).toHaveBeenCalledWith(
+      '/(office)/(listing)/office-add-service',
+    );
+    expect(router.push).not.toHaveBeenCalledWith('/add-service');
+
+    // Figma 11312:196301: the requests sent to the office
+    await fireEvent.press(getByText('طلبات الخدمات'));
+    expect(router.push).toHaveBeenCalledWith('/(office)/(more)/office-requests');
 
     await fireEvent.press(getByText('المحادثات'));
     expect(router.push).toHaveBeenCalledWith('/(office)/office-chats');

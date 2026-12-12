@@ -11,15 +11,16 @@ interface HomeFilterPillsProps {
   onPropFilterChange: (filter: PropertyFilter) => void;
 }
 
-// In reading order: «بيع» on the right
+// In reading order: «الكل» on the right (owner: every listing, the default)
 const PROPERTY_FILTERS: { id: PropertyFilter; label: string }[] = [
+  { id: 'all', label: 'الكل' },
   { id: 'sale', label: 'بيع' },
   { id: 'rent', label: 'إيجار' },
   { id: 'exchange', label: 'بدل' },
 ];
 
 /**
- * «بيع / إيجار / بدل» under عقارات (Figma Component 22): the selected one
+ * «الكل / بيع / إيجار / بدل» under عقارات (Figma Component 22): the selected one
  * white with a gold border, the others grey. Hidden on the other tabs.
  */
 export default function HomeFilterPills({

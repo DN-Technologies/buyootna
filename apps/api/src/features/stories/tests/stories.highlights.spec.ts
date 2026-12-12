@@ -194,6 +194,8 @@ describe('StoriesService: the archive and highlights (المميزة)', () => {
           id: { in: [STORY, STORY_2] },
           identityId: AUTHOR,
           status: 'ACTIVE',
+          // A private story can't go on the public profile
+          audience: 'EVERYONE',
           OR: [
             { expiresAt: { gt: THIRTY_DAYS_AGO } },
             { highlightItems: { some: { highlight: { identityId: AUTHOR } } } },

@@ -34,8 +34,10 @@ model CompanyClient {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  notes    CompanyClientNote[]
-  invoices CompanyInvoice[]
+  notes           CompanyClientNote[]
+  invoices        CompanyInvoice[]
+  // Business Stories A3: the business's lists it is in
+  listMemberships ClientListMember[]
 
   // One entry per persona per company (outside clients: checked by phone /
   // email in the service)

@@ -3,7 +3,13 @@ import { Platform } from 'react-native';
 
 import { showAlert } from '@/shared/utils/alert';
 
-import { coverCropRect, pickSquareImage, takeSquarePhoto } from '../pickImage';
+import {
+  coverCropRect,
+  pickSquareImage,
+  shrinkPhotos,
+  shrinkSize,
+  takeSquarePhoto,
+} from '../pickImage';
 
 jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: jest.fn(),
@@ -125,5 +131,44 @@ describe('coverCropRect', () => {
   });
   it('already 3:1: nothing to crop', () => {
     expect(coverCropRect(1500, 500)).toBeNull();
+  });
+});
+
+// An ad's or a project's photos: shrunk before upload (owner: slow photos)
+describe('shrinkSize', () => {
+  it('a portrait photo: its height down to 1600', () => {
+    expect(shrinkSize(3024, 4032)).toEqual({ width: 1200, height: 1600 });
+  });
+  it('a landscape photo: its width down to 1600', () => {
+    expect(shrinkSize(4032, 3024)).toEqual({ width: 1600, height: 1200 });
+  });
+  it('small enough already: kept at its size', () => {
+    expect(shrinkSize(900, 1600)).toBeNull();
+  });
+});
+
+describe('shrinkPhotos', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('resizes a big photo and saves it as a lighter JPEG', async () => {
+    const uris = await shrinkPhotos([{ uri: 'file://big.heic', width: 3024, height: 4032 }]);
+    expect(mockContext.resize).toHaveBeenCalledWith({ width: 1200, height: 1600 });
+    const image = await mockContext.renderAsync.mock.results[0].value;
+    expect(image.saveAsync).toHaveBeenCalledWith({ compress: 0.75, format: 'jpeg' });
+    expect(uris).toEqual(['file://square.jpg']);
+  });
+
+  it('a small photo is only re-encoded, not resized', async () => {
+    await shrinkPhotos([{ uri: 'file://small.jpg', width: 800, height: 600 }]);
+    expect(mockContext.resize).not.toHaveBeenCalled();
+  });
+
+  it('a photo that fails to shrink goes as it is', async () => {
+    mockContext.renderAsync.mockRejectedValueOnce(new Error('decode'));
+    const uris = await shrinkPhotos([
+      { uri: 'file://broken.jpg', width: 4000, height: 3000 },
+      { uri: 'file://ok.jpg', width: 4000, height: 3000 },
+    ]);
+    expect(uris).toEqual(['file://broken.jpg', 'file://square.jpg']);
   });
 });

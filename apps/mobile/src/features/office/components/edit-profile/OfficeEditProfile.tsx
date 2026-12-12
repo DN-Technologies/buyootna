@@ -1,16 +1,24 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import EditProfileHero from '@/features/business-edit-profile/EditProfileHero';
+import EditProfileSaveBar from '@/features/business-edit-profile/EditProfileSaveBar';
+import EditProfileToast, {
+  useEditProfileToast,
+} from '@/features/business-edit-profile/EditProfileToast';
+import LicenseReadOnlySection from '@/features/business-edit-profile/LicenseReadOnlySection';
+import PhoneCodeSheet from '@/features/business-edit-profile/PhoneCodeSheet';
 import {
-  CompanyEditProfileHeader as OfficeEditProfileHeader,
-  CompanyLogoUpload as OfficeLogoUpload,
-  CompanySaveButton as OfficeSaveButton,
-} from '@/features/company/components/edit-profile';
+  PHONE_NOT_VERIFIED_MESSAGE,
+  useBusinessPhoneCheck,
+} from '@/features/business-edit-profile/useBusinessPhoneCheck';
+import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
+import { verificationRoutes } from '@/features/company/verification/verificationRoutes';
 import apiClient from '@/shared/api/api';
 import { settingsService } from '@/shared/api/settings.service';
-import CoverPicker, { useCoverEdit } from '@/shared/components/profile/CoverPicker';
+import { useCoverEdit } from '@/shared/components/profile/CoverPicker';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -22,7 +30,7 @@ import OfficeGeneralInfoSection from './OfficeGeneralInfoSection';
 export default function OfficeEditProfile() {
   const router = useRouter();
   const { user, refreshProfile } = useAuthStore();
-  const { activeIdentity, displayName, avatarUrl } = useIdentity();
+  const { activeIdentity, displayName, avatarUrl, isVerified } = useIdentity();
 
   const officeData = activeIdentity?.officeData;
 
@@ -60,12 +68,28 @@ export default function OfficeEditProfile() {
   // signs in by email may have none (the API accepts that). Unknown: not
   // required, as on the individual's edit profile
   const [phoneRequired, setPhoneRequired] = useState(false);
+  // The account's number on file but never proven: it can be proven here
+  const [savedPhoneUnverified, setSavedPhoneUnverified] = useState(false);
   useEffect(() => {
     settingsService
       .getLoginMethod()
-      .then((m) => setPhoneRequired((m.loginMethod ?? 'BOTH') !== 'EMAIL'))
+      .then((m) => {
+        setPhoneRequired((m.loginMethod ?? 'BOTH') !== 'EMAIL');
+        setSavedPhoneUnverified(!!user?.phone && m.phoneVerified === false);
+      })
       .catch(() => setPhoneRequired(false));
+    // Once, as the page opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // A new number is proven before saving (Figma 10629:85557)
+  const { toast, show: showToast } = useEditProfileToast();
+  const phoneCheck = useBusinessPhoneCheck({
+    phone,
+    accountPhone: user?.phone,
+    savedPhoneUnverified,
+    showToast,
+  });
   const [hqLocation, setHqLocation] = useState(initialValues.hqLocation);
   // The map pin picked with the address (QA: only the text was kept, so the
   // profile's address could open the map in the wrong spot)
@@ -141,6 +165,11 @@ export default function OfficeEditProfile() {
       showAlert('تنبيه', 'يرجى إدخال رقم هاتف صحيح من 8 أرقام.');
       return;
     }
+    // «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»
+    if (phoneCheck.blocksSave) {
+      showToast('warning', PHONE_NOT_VERIFIED_MESSAGE);
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -204,55 +233,97 @@ export default function OfficeEditProfile() {
     }
   };
 
+  // A licence change goes through «طلب التوثيق» (owner): its renewal once
+  // verified
+  const routes = verificationRoutes(true);
+  const openLicence = () =>
+    router.push((isVerified ? routes.renew : routes.submit) as never);
+
+  // Figma 11312:199251
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-[#F8F8F8]" edges={['top']}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
       >
-        {/* 1. Header */}
-        <OfficeEditProfileHeader onBack={() => router.back()} />
+        <CompanyFormHeader
+          title="تعديل الملف الشخصي"
+          onBack={() => router.back()}
+        />
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
-        >
-          {/* 2. Cover, then the logo */}
-          <CoverPicker uri={cover.shownUri} onPress={cover.open} />
-          <OfficeLogoUpload
-            avatarUri={logoFile?.uri || avatarUrl}
-            onPickLogo={pickLogo}
-          />
+        <View className="flex-1">
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 24 }}
+          >
+            <EditProfileHero
+              type="OFFICE"
+              coverUri={cover.shownUri}
+              logoUri={logoFile?.uri || avatarUrl}
+              name={name}
+              onPickCover={cover.open}
+              onPickLogo={pickLogo}
+            />
 
-          {/* 3. Section 1: عن المكتب */}
-          <OfficeGeneralInfoSection
-            name={name}
-            setName={setName}
-            email={email}
-            setEmail={setEmail}
-            phone={phone}
-            setPhone={setPhone}
-            hqLocation={hqLocation}
-            setHqLocation={setHqLocation}
-            hqPin={hqPin}
-            setHqPin={setHqPin}
-            about={about}
-            setAbout={setAbout}
-            workingHours={workingHours}
-            setWorkingHours={setWorkingHours}
-          />
+            <View className="mt-2 gap-6 px-4">
+              <OfficeGeneralInfoSection
+                name={name}
+                setName={setName}
+                email={email}
+                setEmail={setEmail}
+                phone={phone}
+                setPhone={setPhone}
+                hqLocation={hqLocation}
+                setHqLocation={setHqLocation}
+                hqPin={hqPin}
+                setHqPin={setHqPin}
+                about={about}
+                setAbout={setAbout}
+                workingHours={workingHours}
+                setWorkingHours={setWorkingHours}
+                phoneCodeState={phoneCheck.state}
+                onSendPhoneCode={phoneCheck.send}
+              />
 
-          {/* 4. Section 2: رخصة المكتب */}
-        </ScrollView>
+              <View className="h-px w-full bg-[#ECECEC]" />
 
-        {/* 5. Bottom Action Button */}
-        <OfficeSaveButton
-          isDirty={isDirty}
+              <LicenseReadOnlySection
+                license={{
+                  activity: officeData?.licenseActivity,
+                  number: officeData?.licenseNumber,
+                  expiry: officeData?.licenseExpiry,
+                  fileUrl: officeData?.licenseFileUrl,
+                }}
+                onUpdateLicense={openLicence}
+              />
+            </View>
+          </ScrollView>
+
+          <EditProfileToast toast={toast} />
+        </View>
+
+        <EditProfileSaveBar
+          enabled={isDirty}
           isSubmitting={isSubmitting}
           onPress={handleSubmit}
         />
-
       </KeyboardAvoidingView>
+
+      {/* «تحقق من الرقم»: the SMS code for a new (or unproven) phone */}
+      <PhoneCodeSheet
+        ref={phoneCheck.check.sheetRef}
+        otpInputRef={phoneCheck.check.otpInputRef}
+        otp={phoneCheck.check.otp}
+        onOtpChange={phoneCheck.check.setOtp}
+        otpError={phoneCheck.check.otpError}
+        destination={phoneCheck.check.destination}
+        secondsLeft={phoneCheck.check.secondsLeft}
+        isReady={phoneCheck.check.isReady}
+        limitReachedMessage={phoneCheck.check.limitReachedMessage}
+        onResend={phoneCheck.check.resend}
+        onVerify={phoneCheck.check.verify}
+        isSubmitting={phoneCheck.check.isSubmitting}
+      />
     </SafeAreaView>
   );
 }

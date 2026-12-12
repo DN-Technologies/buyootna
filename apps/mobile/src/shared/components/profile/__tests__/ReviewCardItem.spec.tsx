@@ -25,9 +25,9 @@ describe('ReviewCardItem avatar', () => {
         onToggleDislike={jest.fn()}
       />,
     );
-    expect(getByTestId('review-avatar-r1-photo').props.source).toEqual({
-      uri: 'https://cdn/ali.jpg',
-    });
+    expect([getByTestId('review-avatar-r1-photo').props.source].flat()).toContainEqual(
+      expect.objectContaining({ uri: 'https://cdn/ali.jpg' }),
+    );
     expect(queryByTestId('review-avatar-r1-fallback')).toBeNull();
   });
 
