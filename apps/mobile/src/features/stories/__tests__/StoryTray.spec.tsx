@@ -1,5 +1,6 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { nameInitials } from '@/shared/utils/nameInitials';
 
 import StoryTray from '../components/StoryTray';
@@ -103,10 +104,12 @@ describe('StoryTray', () => {
     expect(mockRefetch).toHaveBeenCalled();
   });
 
-  it('a provider without a logo shows its initial', async () => {
+  it("a provider without a logo shows its account's default picture", async () => {
     mockAuthors = [author('a1', true)];
     const screen = await render(<StoryTray />);
-    expect(screen.getByText(nameInitials('مكتب a1'))).toBeTruthy();
+    expect(screen.getByTestId('story-ring-a1-default').props.source).toEqual(
+      DEFAULT_AVATARS[mockAuthors[0].author.type],
+    );
   });
 
   describe('«قصتك» for companies and offices', () => {

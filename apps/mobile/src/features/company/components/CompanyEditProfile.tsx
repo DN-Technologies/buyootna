@@ -66,6 +66,7 @@ export default function CompanyEditProfile() {
             contentContainerStyle={{ paddingBottom: 24 }}
           >
             <EditProfileHero
+              type="COMPANY"
               coverUri={profile.cover.shownUri}
               logoUri={profile.logoFile?.uri || avatarUrl}
               name={company?.name}

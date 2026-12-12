@@ -3,12 +3,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { nameInitials } from '@/shared/utils/nameInitials';
 
 import type { StoryAuthor } from '../types';
 
 interface StoryRingProps {
-  author: Pick<StoryAuthor, 'name' | 'logoUrl'>;
+  author: Pick<StoryAuthor, 'name' | 'logoUrl'> & Partial<Pick<StoryAuthor, 'type'>>;
   hasUnseen: boolean;
   // Some stories watched, new ones left
   partial?: boolean;
@@ -87,6 +88,13 @@ export default function StoryRing({
       {author.logoUrl ? (
         <Image
           source={{ uri: author.logoUrl }}
+          contentFit="cover"
+          style={{ width: '100%', height: '100%' }}
+        />
+      ) : author.type ? (
+        <Image
+          testID={testID ? `${testID}-default` : undefined}
+          source={DEFAULT_AVATARS[author.type]}
           contentFit="cover"
           style={{ width: '100%', height: '100%' }}
         />

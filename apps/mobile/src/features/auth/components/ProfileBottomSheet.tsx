@@ -11,16 +11,15 @@ import {
   View,
 } from 'react-native';
 
-import { IndividualIcon } from '@/assets/icons/account';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { SafeImage as Image } from '@/shared/components/ui/SafeImage';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { Identity, useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 const CLOSE_ICON = require('@/assets/icons/edit-profile/close.svg');
-const BUILDING_ICON = require('@/assets/icons/switch-accounts/building.svg');
 const PLUS_ICON = require('@/assets/icons/switch-accounts/plus.svg');
 
 interface ProfileBottomSheetProps {
@@ -159,19 +158,15 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                         : 'border border-[#ECECEC] bg-white'
                     }`}
                   >
-                    {/* The picture on the right (its type's icon without one) */}
+                    {/* The picture on the right (its type's default one without a photo) */}
                     <View className="h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#F5F7F9]">
-                      {avatarUrl ? (
-                        <Image
-                          source={{ uri: avatarUrl }}
-                          style={{ width: 40, height: 40 }}
-                          contentFit="cover"
-                        />
-                      ) : identity.type === 'INDIVIDUAL' ? (
-                        <IndividualIcon size={24} />
-                      ) : (
-                        <Image source={BUILDING_ICON} style={{ width: 25, height: 25 }} />
-                      )}
+                      <Image
+                        source={
+                          avatarUrl ? { uri: avatarUrl } : DEFAULT_AVATARS[identity.type]
+                        }
+                        style={{ width: 40, height: 40 }}
+                        contentFit="cover"
+                      />
                     </View>
 
                     <View className="flex-1 gap-0.5">

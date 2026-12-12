@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { TrashOutlineIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
 import type { StoryAuthor } from '../types';
@@ -38,9 +39,11 @@ export default function StoryHeader({
           style={{ width: '100%', height: '100%' }}
         />
       ) : (
-        <Text className="font-cairo-bold text-[16px] text-[#15304D]">
-          {author.name.trim().charAt(0)}
-        </Text>
+        <Image
+          source={DEFAULT_AVATARS[author.type]}
+          contentFit="cover"
+          style={{ width: '100%', height: '100%' }}
+        />
       )}
     </View>
   );

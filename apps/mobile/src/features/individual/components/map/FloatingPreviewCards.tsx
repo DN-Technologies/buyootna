@@ -8,6 +8,7 @@ import { propertiesService } from '@/shared/api/properties.service';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicCategoryLabel, getArabicTypeLabel } from '@/shared/utils/helpers/property';
 
@@ -172,7 +173,7 @@ export function CompanyPreviewCard({ companyId }: { companyId: string }) {
   return (
     <CardShell testID="map-card-company" onPress={() => router.push(`/company/${c.id}` as never)}>
       <View className="w-[117px] items-center justify-center bg-[#F9FAFE]">
-        <SafeImage source={{ uri: c.logoUrl }} style={{ width: 117, height: '100%' }} contentFit="cover" />
+        <SafeImage source={c.logoUrl ? { uri: c.logoUrl } : DEFAULT_AVATARS.COMPANY} style={{ width: 117, height: '100%' }} contentFit="cover" />
       </View>
       <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
         <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>

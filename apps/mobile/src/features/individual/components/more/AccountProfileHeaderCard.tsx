@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import ProfileCover from '@/shared/components/profile/ProfileCover';
 import Avatar from '@/shared/components/ui/Avatar';
 
 interface AccountProfileHeaderCardProps {
@@ -22,15 +23,15 @@ export default function AccountProfileHeaderCard({
 }: AccountProfileHeaderCardProps) {
   return (
     <View className="mx-5 mb-8 mt-6 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm shadow-gray-200/50">
-      {/* Top Navy Blue Banner */}
-      <View className="h-20 w-full bg-[#15304D]" />
+      {/* The default cover: a person has none of their own */}
+      <ProfileCover testID="account-cover" type="INDIVIDUAL" bandHeight={80} />
 
       <View className="px-5 pb-5">
         {/* Avatar & Account Type Row */}
         <View className="-mt-10 mb-2 flex-row items-start justify-between">
           {/* Overlapping Avatar */}
           <View className="h-20 w-20 overflow-hidden rounded-xl border-4 border-white shadow-sm">
-            <Avatar uri={avatarUrl} name={displayName} />
+            <Avatar uri={avatarUrl} type="INDIVIDUAL" name={displayName} />
           </View>
 
           {/* Account Type Selector */}

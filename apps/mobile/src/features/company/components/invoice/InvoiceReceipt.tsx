@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { Image, Text, View } from 'react-native';
 
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 import type { InvoiceItem } from './InvoiceItemsStep';
-import { latinDigits } from '@/shared/utils/latinDigits';
 
 const formatReceiptDate = (date: Date) => {
   const datePart = latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
@@ -101,13 +102,11 @@ export default function InvoiceReceipt({
         {/* Company header */}
         <View className="items-center gap-2">
           <View className="h-10 w-10 overflow-hidden rounded-bl-[8px] rounded-tl-[8px] rounded-tr-[8px] bg-[#F5F7F9]">
-            {logoUrl ? (
-              <Image
-                source={{ uri: logoUrl }}
+            <Image
+              source={logoUrl ? { uri: logoUrl } : DEFAULT_AVATARS.COMPANY}
                 className="h-full w-full"
                 resizeMode="cover"
               />
-            ) : null}
           </View>
           <View className="items-center gap-[2px]">
             <Text

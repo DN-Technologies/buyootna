@@ -5317,6 +5317,41 @@ export const mobileShared: DocSection = {
       updatedIn: "hotfix/location-map-gallery-cache",
     },
     {
+      id: "mobile-default-avatars-covers",
+      title: {
+        en: "A profile with no photo or cover shows the app's own artwork for its kind of account",
+        ar: "الملف بلا صورة أو غلاف يعرض تصميم التطبيق حسب نوع الحساب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner's artwork (gold company, blue real-estate office, grey individual) replaces the letter, the briefcase / house icons and the navy band. Avatars: the profile headers, المزيد, edit profile, the profile switcher, the home's top photo, company and office cards, stories and reels, an ad's publisher, search results, invoices and المحظورون. Covers (3:1, naming the account, e.g. «بيوتنا — حساب شركة»): company and office profiles, their المزيد and edit profile, and an individual's own المزيد and public profile, which have no cover of their own. They are built into the app: nothing is saved to the account, and a photo the user uploads replaces them; «إزالة الغلاف» brings the default back. Where the server doesn't say what kind of account it is (chats, reviewers, commenters, story viewers, a company's clients) the name's first letter stays, rather than risk the wrong picture. Signed out, the top photo and the «المزيد» greeting card show the individual's picture; that card keeps its navy band, as the cover names an account.",
+        ar: "تصاميم المالك (ذهبي للشركة، أزرق للمكتب العقاري، رمادي للفرد) بدل الحرف وأيقونتي الحقيبة والبيت والشريط الكحلي. الصور: رؤوس الملفات، والمزيد، وتعديل الملف، ومبدّل الملفات، وصورة أعلى الرئيسية، وبطاقات الشركات والمكاتب، والقصص والريلز، وناشر الإعلان، ونتائج البحث، والفواتير، والمحظورون. والأغلفة (3:1 وتذكر نوع الحساب مثل «بيوتنا — حساب شركة»): ملفات الشركات والمكاتب، والمزيد وتعديل الملف لهما، والمزيد والملف العام للفرد وليس له غلاف خاص. وهي ضمن التطبيق: لا يُحفظ شيء في الحساب، والصورة التي يرفعها المستخدم تحل محلها، و«إزالة الغلاف» تعيد الافتراضي. وحيث لا يذكر الخادم نوع الحساب (المحادثات والمقيّمون والمعلّقون ومشاهدو القصة وعملاء الشركة) يبقى أول حرف من الاسم بدل صورة قد تكون خاطئة. وبلا تسجيل دخول تظهر صورة الفرد أعلى الرئيسية وفي بطاقة الترحيب في «المزيد»، ويبقى شريط البطاقة الكحلي لأن الغلاف يذكر نوع الحساب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A company, an office and an individual with no photo each show their own default picture and cover.",
+          "An uploaded photo or cover replaces the default; removing the cover brings it back.",
+        ],
+        ar: [
+          "الشركة والمكتب والفرد بلا صورة يعرض كل منهم صورته وغلافه الافتراضيين.",
+          "الصورة أو الغلاف المرفوع يحل محل الافتراضي؛ وإزالة الغلاف تعيده.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company, an office and an individual with no photo; then each one's المزيد.",
+          "Edit profile › add a cover › save; then remove it › save.",
+          "Automated: Avatar.spec, ProfileCover.spec, CompanyLogoAvatar.spec, StoryTray.spec, blocked.spec.",
+        ],
+        ar: [
+          "افتح شركة ومكتباً وفرداً بلا صورة، ثم المزيد لكل منهم.",
+          "تعديل الملف › أضف غلافاً › حفظ؛ ثم أزله › حفظ.",
+          "آلياً: Avatar.spec وProfileCover.spec وCompanyLogoAvatar.spec وStoryTray.spec وblocked.spec.",
+        ],
+      },
+      updatedIn: "feat/default-avatars-covers",
+    },
+    {
       id: "mobile-photos-cached-and-shrunk",
       title: {
         en: "Listing photos show at once after the first time, and new photos upload light",

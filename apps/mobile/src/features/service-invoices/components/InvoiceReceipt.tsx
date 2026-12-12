@@ -2,6 +2,7 @@ import { Image, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import {
   formatDayTime,
@@ -66,13 +67,11 @@ export default function InvoiceReceipt({ invoice }: { invoice: ServiceInvoice })
       <View className="rounded-t-lg border border-b-0 border-[#ECECEC] bg-white px-4 pb-3 pt-6">
         <View className="items-center">
           <View className="h-11 w-11 overflow-hidden rounded-md bg-[#F5F7F9]">
-            {invoice.company.logoUrl ? (
-              <Image
-                source={{ uri: invoice.company.logoUrl }}
+            <Image
+              source={invoice.company.logoUrl ? { uri: invoice.company.logoUrl } : DEFAULT_AVATARS.COMPANY}
                 className="h-full w-full"
                 resizeMode="cover"
               />
-            ) : null}
           </View>
           <Text className="mt-2 font-cairo-semibold text-[14px] text-[#111111]">
             {invoice.company.name}

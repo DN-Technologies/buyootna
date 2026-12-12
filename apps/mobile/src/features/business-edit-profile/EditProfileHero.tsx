@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
 
 import { EDIT_ICONS } from './icons';
 
@@ -37,12 +38,15 @@ function CameraButton({
  * the right overlapping it, with its own camera.
  */
 export default function EditProfileHero({
+  type,
   coverUri,
   logoUri,
   name,
   onPickCover,
   onPickLogo,
 }: {
+  // Its default pictures, until it has its own
+  type: 'COMPANY' | 'OFFICE';
   coverUri: string | null;
   logoUri?: string | null;
   name?: string | null;
@@ -56,14 +60,12 @@ export default function EditProfileHero({
         className="w-full overflow-hidden bg-[#15304D]"
         style={{ height: COVER_HEIGHT }}
       >
-        {coverUri ? (
-          <Image
+        <Image
             testID="cover-preview-image"
-            source={{ uri: coverUri }}
+            source={coverUri ? { uri: coverUri } : DEFAULT_COVERS[type]}
             contentFit="cover"
             style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           />
-        ) : null}
       </View>
 
       {/* The cover's camera: 10 from the left, 84.6 down */}
@@ -84,7 +86,7 @@ export default function EditProfileHero({
           className="overflow-hidden rounded-full border-2 border-white bg-white"
           style={{ width: LOGO, height: LOGO }}
         >
-          <Avatar uri={logoUri} name={name} />
+          <Avatar uri={logoUri} type={type} name={name} />
         </View>
         <View className="absolute" style={{ bottom: 0, start: 5 }}>
           <CameraButton

@@ -257,6 +257,7 @@ export default function OfficeEditProfile() {
             contentContainerStyle={{ paddingBottom: 24 }}
           >
             <EditProfileHero
+              type="OFFICE"
               coverUri={cover.shownUri}
               logoUri={logoFile?.uri || avatarUrl}
               name={name}
