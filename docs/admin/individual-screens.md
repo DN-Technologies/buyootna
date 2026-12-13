@@ -72,6 +72,7 @@ Still open:
 - [x] **D35. «تحميل» on a service invoice.** Answered: a printable invoice. The admin prints the invoice as the app's (company, invoice and client, service, items, totals) from the page, and the browser's «Save as PDF» makes the file; no API PDF.
 - [x] **D36. «الباقات» credit cards.** Answered: the free ad and one card per tier, «اعلان مجاني / عادي / فضي / ذهبي», in the newest frame's styles (10700:253888 shows «مجاني / اساسي / ذهبي»; silver gets a neutral tone of its own).
 - [x] **D37. «إضافة ميزة استثنائية» toggles.** Answered: as the frame (9062:138895): «الاعلانات الاساسية», the new «الاعلانات المميزة» (a credit whose ads publish featured), عدد الصور, مدة نشر الإعلان, مدة المميزات; the «أولوية الظهور» and «الظهور في النتائج المميزة» toggles leave the drawer (the API still takes them; nothing granted changes).
+- [x] **D38. The user page's «اجراءات» menu.** Answered: the frame's five (5634:112892) plus «منح كوبون خصم» after «منح ميزة استثنائية» (its dialog has frames over this page); «وضع علامة التوثيق» leaves the menu (it did nothing; verifying is in the verification queue).
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -885,13 +886,19 @@ Checked locally: 2 basic + 1 featured (the caret) + 10 photos with «داخل ا
 
 Admin now: `UserActivityDropdown` (the ⋮ menu on the user page)
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:112892`, D38): the header's «اجراءات» menu as the frame: no icons, 14px regular, 32px rows, the frame's shadow, 147px wide; «ارسال اشعار», «شراء باقة», «منح ميزة استثنائية», «منح كوبون خصم», «تعطيل الحساب» (amber), «حظر المستخدم» (red). A suspended account gets «إعادة التفعيل» in place of «تعطيل الحساب», a banned one «إلغاء حظر المستخدم» in place of both, as the list (D12).
+
+Wired: four of the old items did nothing on this page («ارسال اشعار», «وضع علامة التوثيق», «تعطيل الحساب», «حظر المستخدم»). They now open the list's dialogs (notice, suspend, ban, reactivate), and the page reloads with the new status. No API change; the suspend days and reason, and the ban options, stay phase 2 as in the list's groups.
+
+Checked locally on a test user: a notice sent; suspend → «موقوف» and the menu offers «إعادة التفعيل»; reactivate → «نشط»; ban → «محظور» with «إلغاء حظر المستخدم»; unban → «نشط». Each with its message.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:112892`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112892) | activity dropdown (instance) | 147×184 | ☐ | ☐ |
+| [`5634:112892`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112892) | activity dropdown (instance) | 147×184 | ☑ | ☑ |
 
 ## C. Plans (`5634:113766`)
 

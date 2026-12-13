@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-detail-actions-menu",
+      title: {
+        en: "The user page's «اجراءات» menu as in Figma, and every item works",
+        ar: "قائمة «اجراءات» في صفحة المستخدم كما في فيجما، وكل بنودها تعمل",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › «اجراءات» (Figma 5634:112892, owner decision D38): «ارسال اشعار», «شراء باقة», «منح ميزة استثنائية», «منح كوبون خصم», «تعطيل الحساب» and «حظر المستخدم». Each opens its dialog; suspending, banning or reactivating updates the status chip on the page at once. A suspended account shows «إعادة التفعيل» instead of «تعطيل الحساب»; a banned one shows «إلغاء حظر المستخدم».",
+        ar: "تفاصيل المستخدم › «اجراءات» (فيجما 5634:112892، قرار المالك D38): «ارسال اشعار» و«شراء باقة» و«منح ميزة استثنائية» و«منح كوبون خصم» و«تعطيل الحساب» و«حظر المستخدم». كل منها يفتح نافذته؛ والإيقاف أو الحظر أو إعادة التفعيل يغيّر شارة الحالة في الصفحة فوراً. والحساب الموقوف يرى «إعادة التفعيل» بدل «تعطيل الحساب»، والمحظور يرى «إلغاء حظر المستخدم».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Every item opens a dialog; none is a dead click.",
+          "After suspending, the chip reads «موقوف» without reloading the browser.",
+          "«وضع علامة التوثيق» is no longer in the menu.",
+        ],
+        ar: [
+          "كل بند يفتح نافذة؛ لا بند بلا أثر.",
+          "بعد الإيقاف تصير الشارة «موقوف» دون إعادة تحميل المتصفح.",
+          "لم تعد «وضع علامة التوثيق» في القائمة.",
+        ],
+      },
+      testScenarios: {
+        en: ["On a test user: send a notice, suspend, reactivate, ban, unban, from the user page."],
+        ar: ["على مستخدم تجريبي: أرسل إشعاراً ثم أوقف وأعد التفعيل واحظر وألغِ الحظر، من صفحة المستخدم."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-detail-exceptional-feature",
       title: {
         en: "«إضافة ميزة استثنائية» as in Figma, with featured ads",

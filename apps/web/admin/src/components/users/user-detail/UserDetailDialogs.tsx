@@ -4,6 +4,12 @@ import ChangePackageDrawer from '@/components/users/packages/ChangePackageDrawer
 import AddExceptionalFeatureDrawer from '@/components/users/packages/AddExceptionalFeatureDrawer'
 import AddCouponModal from '@/components/users/AddCouponModal'
 import SuccessToast from '@/components/users/SuccessToast'
+import SendNotificationModal from '@/components/users/SendNotificationModal'
+import SuspendUserModal from '@/components/users/SuspendUserModal'
+import BlockUserModal from '@/components/users/BlockUserModal'
+import ReactivateUserModal from '@/components/users/ReactivateUserModal'
+import type { UserRow } from '@/components/users/UserTable'
+import { updateUserStatus } from '@/lib/admin-users'
 import type { AdminUserDetail } from '@/lib/admin-users'
 import type { useUserDetailDialogs } from './useUserDetailDialogs'
 import type { UserDetailView } from './user-detail.utils'
@@ -27,6 +33,35 @@ export default function UserDetailDialogs({
 }: UserDetailDialogsProps) {
   const { openDialog, closeDialog, showToast } = dialogs
   const name = view.displayName
+
+  // The list's dialogs take a table row: the same account, as one
+  const row: UserRow = {
+    id: user.id,
+    name,
+    email: user.email || '',
+    phone: user.phone || undefined,
+    accountType: view.accountType as UserRow['accountType'],
+    subscriptionPlan: user.activePlan?.name || 'العادية',
+    accountStatus: view.statusLabel,
+    registrationDate: '',
+  }
+
+  // Suspend / ban / reactivate (D38): the page shows the new state
+  const setStatus = async (
+    status: 'active' | 'blocked' | 'suspended',
+    done: string,
+    failed: string,
+  ) => {
+    try {
+      await updateUserStatus(user.id, status)
+      closeDialog()
+      showToast(done)
+      onRefresh?.()
+    } catch (err) {
+      console.error('Failed to change the account status:', err)
+      showToast(failed)
+    }
+  }
 
   return (
     <>
@@ -70,6 +105,58 @@ export default function UserDetailDialogs({
         onClose={closeDialog}
         onSuccess={() =>
           showToast(`تم اضافة كوبون خصم للمستخدم “${name}” بنجاح.`)
+        }
+      />
+
+      {/* اجراءات (Figma 5634:112892): the list's dialogs */}
+      <SendNotificationModal
+        user={row}
+        isOpen={openDialog === 'send_notification'}
+        onClose={closeDialog}
+        onSuccess={(_id, title) => {
+          closeDialog()
+          showToast(`تم إرسال إشعار "${title}" للمستخدم بنجاح`)
+        }}
+      />
+
+      <SuspendUserModal
+        user={row}
+        isOpen={openDialog === 'disable_account'}
+        onClose={closeDialog}
+        onConfirm={() =>
+          setStatus(
+            'suspended',
+            `تم إيقاف حساب “${name}” بنجاح`,
+            'حدث خطأ أثناء إيقاف الحساب',
+          )
+        }
+      />
+
+      <BlockUserModal
+        user={row}
+        isOpen={openDialog === 'block_user'}
+        onClose={closeDialog}
+        onConfirm={() =>
+          setStatus(
+            'blocked',
+            `تم حظر حساب “${name}” بنجاح`,
+            'حدث خطأ أثناء حظر الحساب',
+          )
+        }
+      />
+
+      <ReactivateUserModal
+        user={row}
+        isOpen={openDialog === 'reactivate'}
+        onClose={closeDialog}
+        onConfirm={() =>
+          setStatus(
+            'active',
+            view.statusLabel === 'محظور'
+              ? `تم إلغاء حظر “${name}” بنجاح`
+              : `تم إعادة تفعيل حساب “${name}” بنجاح`,
+            'حدث خطأ أثناء إعادة تفعيل الحساب',
+          )
         }
       />
     </>

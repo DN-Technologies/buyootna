@@ -2,17 +2,7 @@
 
 import { Fragment, useState, useRef, useEffect, type ReactNode } from 'react'
 import Link from 'next/link'
-import {
-  MapPin,
-  Building2,
-  Bell,
-  BadgeCheck,
-  Package,
-  Sparkles,
-  Ban,
-  UserX,
-  Tag,
-} from 'lucide-react'
+import { MapPin, Building2 } from 'lucide-react'
 import Skeleton from '@/components/ui/Skeleton'
 
 export interface UserDetailHeaderProps {
@@ -82,32 +72,22 @@ export default function UserDetailHeader({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const actions = [
-    { label: 'ارسال اشعار', icon: Bell, action: 'send_notification' },
-    { label: 'وضع علامة التوثيق', icon: BadgeCheck, action: 'mark_verified' },
-    { label: 'تغيير الباقة', icon: Package, action: 'change_package' },
-    {
-      label: 'إضافة ميزة استثنائية',
-      icon: Sparkles,
-      action: 'add_exceptional_feature',
-    },
-    {
-      label: 'منح كوبون خصم',
-      icon: Tag,
-      action: 'add_coupon',
-    },
-    {
-      label: 'تعطيل الحساب',
-      icon: UserX,
-      action: 'disable_account',
-      className: 'text-[#B97500]',
-    },
-    {
-      label: 'حظر المستخدم',
-      icon: Ban,
-      action: 'block_user',
-      className: 'text-[#9C1E28]',
-    },
+  // Figma 5634:112892 (owner decision D38: its five plus «منح كوبون خصم»);
+  // a suspended or banned account gets the way back instead, as the list
+  // (D12)
+  const actions: { label: string; action: string; color?: string }[] = [
+    { label: 'ارسال اشعار', action: 'send_notification' },
+    { label: 'شراء باقة', action: 'change_package' },
+    { label: 'منح ميزة استثنائية', action: 'add_exceptional_feature' },
+    { label: 'منح كوبون خصم', action: 'add_coupon' },
+    ...(statusLabel === 'موقوف'
+      ? [{ label: 'إعادة التفعيل', action: 'reactivate', color: 'text-[#B97500]' }]
+      : statusLabel === 'محظور'
+        ? []
+        : [{ label: 'تعطيل الحساب', action: 'disable_account', color: 'text-[#B97500]' }]),
+    statusLabel === 'محظور'
+      ? { label: 'إلغاء حظر المستخدم', action: 'reactivate', color: 'text-[#9C1E28]' }
+      : { label: 'حظر المستخدم', action: 'block_user', color: 'text-[#9C1E28]' },
   ]
 
   return (
@@ -249,26 +229,24 @@ export default function UserDetailHeader({
           </button>
 
           {actionsOpen && (
-            <div className="absolute left-0 mt-2 w-48 bg-white border border-[#ECECEC] rounded-lg shadow-lg py-1 z-50 flex flex-col text-right">
-              {actions.map((act) => {
-                const Icon = act.icon
-                return (
-                  <button
-                    key={act.action}
-                    type="button"
-                    onClick={() => {
-                      setActionsOpen(false)
-                      onActionSelect?.(act.action)
-                    }}
-                    className={`flex items-center gap-2 px-4 py-2 text-[14px] font-medium hover:bg-slate-50 w-full text-right transition-colors ${
-                      act.className || 'text-[#111111]'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{act.label}</span>
-                  </button>
-                )
-              })}
+            <div
+              role="menu"
+              className="absolute left-0 mt-2 min-w-36.75 bg-white rounded-md shadow-[0px_4px_6px_0px_#82828233,0px_0px_1px_0px_#82828252] px-3 py-2 z-50 flex flex-col gap-0.5 text-right"
+            >
+              {actions.map((act) => (
+                <button
+                  key={act.label}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setActionsOpen(false)
+                    onActionSelect?.(act.action)
+                  }}
+                  className={`h-8 w-full flex items-center text-[14px] font-normal leading-none tracking-[-0.408px] whitespace-nowrap text-right cursor-pointer hover:opacity-70 ${act.color ?? 'text-[#111111]'}`}
+                >
+                  {act.label}
+                </button>
+              ))}
             </div>
           )}
         </div>
