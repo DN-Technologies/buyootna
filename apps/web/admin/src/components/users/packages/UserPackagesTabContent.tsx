@@ -29,9 +29,11 @@ function exportHistoryCsv(wallet: AdminUserWallet) {
 export default function UserPackagesTabContent({
   userId,
   identityId,
+  userRole,
 }: {
   userId: string
   identityId?: string
+  userRole?: string
 }) {
   const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false)
   const [wallet, setWallet] = useState<AdminUserWallet | null>(null)
@@ -220,6 +222,7 @@ export default function UserPackagesTabContent({
         onClose={() => setUpgradeDialogOpen(false)}
         userId={userId}
         identityId={identityId}
+        audience={userRole === 'OFFICE' ? 'OFFICE' : 'INDIVIDUAL'}
         onSuccess={loadWallet}
       />
     </div>

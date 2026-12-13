@@ -23,11 +23,13 @@ export const admin: DocSection = {
         en: [
           "The four cards show the wallet's free ad and each tier's ads left.",
           "A finished bundle shows a red full bar and «منتهية في»; an active one a navy bar of the ads used.",
+          "«ترقية الباقة» opens the frame's popup (5771:124050): the persona's plans with their bundles; «شراء الباقة» needs a ticked bundle and adds its ads.",
           "Dates use Latin digits.",
         ],
         ar: [
           "تعرض البطاقات الأربع الإعلان المجاني والمتبقي من كل فئة.",
           "الباقة المنتهية بشريط أحمر ممتلئ و«منتهية في»، والفعّالة بشريط كحلي بقدر الإعلانات المستخدمة.",
+          "«ترقية الباقة» تفتح نافذة الإطار (5771:124050): باقات هذه الهوية مع خيارات الشراء؛ و«شراء الباقة» تحتاج خياراً محدداً وتضيف إعلاناته.",
           "التواريخ بالأرقام اللاتينية.",
         ],
       },

@@ -587,14 +587,18 @@ The «ترقية الباقة» popup is the next group.
 
 Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5771:124050`, over the tab in `5634:107324`): «باقات الإعلانات المتاحة», one 382px card per active plan for the persona (an office sees the office plans): the header (gold gradient for gold, a neutral silver, light grey for the rest), «مميزات الباقة» from the plan (تمييز, صور, مدة النشر, ظهور أعلى, then its own features), «خيارات الشراء» with the plan's bundles as radio cards, and «شراء الباقة» (disabled until a bundle is ticked). It gives the plan with that bundle's ads, the same call as the «شراء باقة» drawer; an API error shows on the card (it used to fail silently).
+
+Checked locally: 875px wide as the frame; buying the gold 1-ad bundle took the gold card from 2 to 3 and closed the popup.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5771:124050`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5771-124050) | user plans | 875×604 | ☐ | ☐ |
-| [`5634:107324`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107324) | plans | 1440×1024 | ☐ | ☐ |
+| [`5771:124050`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5771-124050) | user plans | 875×604 | ☑ | ☑ |
+| [`5634:107324`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107324) | plans | 1440×1024 | ☑ | ☑ |
 
 ### Invoices
 
