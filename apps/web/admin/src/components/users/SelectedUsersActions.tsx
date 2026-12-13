@@ -7,6 +7,7 @@ export interface SelectedUsersActionsProps {
   selectedCount: number
   onClearSelection: () => void
   onBulkNotification?: () => void
+  onBulkCoupon?: () => void
   onBulkExport?: () => void
   onBulkSuspend?: () => void
   onBulkBlock?: () => void
@@ -16,6 +17,7 @@ export default function SelectedUsersActions({
   selectedCount,
   onClearSelection,
   onBulkNotification,
+  onBulkCoupon,
   onBulkExport,
   onBulkSuspend,
   onBulkBlock,
@@ -44,6 +46,17 @@ export default function SelectedUsersActions({
               className="bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#111111] h-8.5 px-4 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center whitespace-nowrap"
             >
               ارسال اشعار جماعي
+            </button>
+          )}
+
+          {/* D24: not in Figma 2376:74201; opens 5634:71641 */}
+          {onBulkCoupon && (
+            <button
+              type="button"
+              onClick={onBulkCoupon}
+              className="bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#111111] h-8.5 px-4 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center whitespace-nowrap"
+            >
+              منح كوبون خصم
             </button>
           )}
 

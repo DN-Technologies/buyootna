@@ -9,6 +9,45 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-grant-coupon",
+      title: {
+        en: "Grant a coupon to one user or to selected users, as in Figma",
+        ar: "منح كوبون خصم لمستخدم أو لمستخدمين محددين كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «اضافة كوبون خصم» opens «منح كوبون خصم» (Figma 5634:71560, list 5634:71598): pick a coupon (name over code), tick email / in-app notices, then «ارسال الكوبون», grey until a coupon is chosen. Selecting rows shows a new «منح كوبون خصم» button in the selected-rows bar (owner decision D24) that opens the group version (5634:71641 / 5634:71685) with «تم تحديد N مستخدمًا», «عرض القائمة» / «اخفاء القائمة», and a remove button on each user. On success: «تم اضافة كوبون خصم للمستخدم “…” بنجاح.» (5634:72196). If the grant fails the dialog stays open and shows the reason; it no longer says «بنجاح». The admin no longer shows made-up coupons when the list fails. Today the list is three fixed codes; the real codes from «أكواد الخصم», usable only by the chosen users (D22, D23), come in phase 2.",
+        ar: "قائمة ⋮ › «اضافة كوبون خصم» تفتح «منح كوبون خصم» (فيجما 5634:71560، والقائمة 5634:71598): اختر كوبوناً (الاسم فوق الكود)، وحدد إشعار البريد / داخل التطبيق، ثم «ارسال الكوبون» الذي يبقى رمادياً حتى يُختار كوبون. وعند تحديد صفوف يظهر زر جديد «منح كوبون خصم» في شريط التحديد (قرار المالك D24) يفتح نسخة المجموعة (5634:71641 / 5634:71685) مع «تم تحديد N مستخدمًا» و«عرض القائمة» / «اخفاء القائمة» وزر إزالة لكل مستخدم. وعند النجاح: «تم اضافة كوبون خصم للمستخدم “…” بنجاح.» (5634:72196). وإن فشل المنح تبقى النافذة مفتوحة وتُظهر السبب، ولم تعد تقول «بنجاح». ولم تعد لوحة الإدارة تعرض كوبونات مختلقة حين تفشل القائمة. واليوم القائمة ثلاثة أكواد ثابتة؛ أما الأكواد الحقيقية من «أكواد الخصم» والصالحة للمستخدمين المختارين فقط (D22، D23) ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The single dialog matches Figma 5634:71560 / 5634:71598 at 1440px.",
+          "The group dialog matches 5634:71641 (list hidden) and 5634:71685 (list shown).",
+          "The selected-rows bar has «منح كوبون خصم» and it opens the group dialog.",
+          "A failed grant keeps the dialog open with the reason; no success message.",
+        ],
+        ar: [
+          "النافذة الفردية مطابقة لفيجما 5634:71560 / 5634:71598 بعرض 1440px.",
+          "نافذة المجموعة مطابقة لـ 5634:71641 (القائمة مخفية) و5634:71685 (القائمة ظاهرة).",
+          "في شريط التحديد زر «منح كوبون خصم» ويفتح نافذة المجموعة.",
+          "عند فشل المنح تبقى النافذة مفتوحة مع السبب، ولا رسالة نجاح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ › اضافة كوبون خصم › choose a coupon › ارسال الكوبون: the dialog closes and the success message names the user.",
+          "Tick 3 rows › منح كوبون خصم › عرض القائمة › remove one user: the count drops to 2; send: «تم اضافة كوبون خصم لـ 2 مستخدمين بنجاح.».",
+          "With the API stopped, send a coupon: the dialog stays open with an error.",
+        ],
+        ar: [
+          "الأفراد › ⋮ › اضافة كوبون خصم › اختر كوبوناً › ارسال الكوبون: تُغلق النافذة وتذكر رسالة النجاح اسم المستخدم.",
+          "حدد 3 صفوف › منح كوبون خصم › عرض القائمة › أزل مستخدماً: ينخفض العدد إلى 2؛ ثم أرسل: «تم اضافة كوبون خصم لـ 2 مستخدمين بنجاح.».",
+          "مع إيقاف الخادم، أرسل كوبوناً: تبقى النافذة مفتوحة مع رسالة خطأ.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-reset-password",
       title: {
         en: "Reset a user's password from the list, as in Figma",

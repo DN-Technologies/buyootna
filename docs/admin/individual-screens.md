@@ -56,6 +56,10 @@ Still open:
 
 - [x] **D21. «طريقة تطبيق الباقة» in شراء باقة.** Answered: not there (as the three drawer frames); buying a bundle always adds its ads.
 
+- [x] **D22. Which coupons the dialog lists.** Answered: the real active, unexpired codes from «أكواد الخصم» (phase 2); the three hard-coded coupons go.
+- [x] **D23. What granting a coupon means.** Answered: private: the code works only for the users it was granted to (an allowed-users list on the code, phase 2), plus the notice. A public code stays public.
+- [x] **D24. Opening the group coupon dialog.** Answered: a «منح كوبون خصم» button in the selected-rows bar, after «ارسال اشعار جماعي». Not in Figma; note for the designer.
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -253,7 +257,7 @@ Phase 2 for this group: the D1 payment choice and invoice, «بعد الانته
 | [`5634:70898`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70898) | change plan-active | 500×1024 | ☑ | ☑ |
 | [`5634:70414`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70414) | users | 1440×1024 | ☑ | ☐ |
 | [`5634:71105`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71105) | update ad success mess | 445×66 | ☑ | ☑ |
-| [`5634:72196`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-72196) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:72196`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-72196) | update ad success mess | 445×66 | ☑ | ☑ |
 
 ### Reset password
 
@@ -277,29 +281,37 @@ Phase 2 for this group: the users list sends `passwordChangedAt`; the SMS link (
 
 Admin now: `AddCouponModal` + `add-coupon/*`
 
+Design pass: the frame's tag, chevron and checkbox icons, labels and spacing; the coupon list as `5634:71598` (name over code); «ارسال الكوبون» on the right, grey until a coupon is chosen. The made-up fallback coupons in the admin are gone (D22): when the list fails the dialog says so; when it is empty it says «لا توجد كوبونات متاحة». A failed grant used to close the dialog and still say «بنجاح»; now the API's message shows in the dialog and it stays open. Checked on screen: 430px against 430, a failed grant (stays open, message shown) and a real one (toast matches `5634:72196`). `5634:71780` is the dialog over the page; its page part waits on Main.
+
+Phase 2 for this group: `GET /admin/coupons` returns the real active codes for plans (D22); granting stores the users on the code so only they can use it (D23), checked at checkout; the grant shows in the user's coupon history.
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:71560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71560) | hide ad popup | 500×430 | ☐ | ☐ |
-| [`5634:71780`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71780) | users - overview | 1440×1024 | ☐ | ☐ |
-| [`5634:71598`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71598) | hide ad popup | 500×430 | ☐ | ☐ |
+| [`5634:71560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71560) | hide ad popup | 500×430 | ☑ | ☑ |
+| [`5634:71780`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71780) | users - overview | 1440×1024 | ☑ | ☐ |
+| [`5634:71598`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71598) | hide ad popup | 500×430 | ☑ | ☑ |
 
 ### Coupoun for group
 
 Admin now: `AddCouponModal` (several users) + `add-coupon/SelectedUsersSection`
 
+Design pass: the same dialog with the selected-users box: «عرض القائمة» / «اخفاء القائمة», the list with avatar, name, type and the frame's remove icon. It opens from the new «منح كوبون خصم» button in the selected-rows bar (D24; before, nothing opened it). Checked on screen with 5 users: 498px collapsed and 720px open, against 498 and 720; removing a user updates the count. Figma shows `5634:71964` over a user's details page; its page part waits on group B.
+
+Phase 2 for this group: as Coupoun, through `POST /admin/users/bulk/coupon`.
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:71641`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71641) | hide ad popup | 500×498 | ☐ | ☐ |
-| [`5634:71685`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71685) | hide ad popup | 500×720 | ☐ | ☐ |
-| [`5634:71964`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71964) | users - overview | 1440×1024 | ☐ | ☐ |
+| [`5634:71641`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71641) | hide ad popup | 500×498 | ☑ | ☑ |
+| [`5634:71685`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71685) | hide ad popup | 500×720 | ☑ | ☑ |
+| [`5634:71964`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71964) | users - overview | 1440×1024 | ☑ | ☐ |
 
 ## B. User details (`5634:106218`)
 

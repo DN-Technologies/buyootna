@@ -71,6 +71,7 @@ function UsersPageContent() {
           selectedCount={selection.selectedIds.length}
           onClearSelection={selection.handleClearSelection}
           onBulkNotification={selection.handleBulkNotification}
+          onBulkCoupon={selection.handleOpenBulkCoupon}
           onBulkExport={selection.handleBulkExport}
           onBulkSuspend={selection.handleBulkSuspend}
           onBulkBlock={selection.handleBulkBlock}
