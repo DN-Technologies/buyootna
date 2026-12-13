@@ -80,7 +80,7 @@ function ReportRow({
               {report.code} #
             </p>
             <p className="text-[12px] leading-none text-[#6B6A6A]">
-              {report.reporterName} · {report.timeAgo}
+              <bdi>{report.reporterName}</bdi> · {report.timeAgo}
             </p>
           </div>
           <ReportChips report={report} />

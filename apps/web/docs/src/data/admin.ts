@@ -9,6 +9,33 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-reports-tab",
+      title: {
+        en: "A user's «البلاغات» tab as in Figma: counts and report cards",
+        ar: "تبويب «البلاغات» للمستخدم كما في فيجما: الأعداد وبطاقات البلاغات",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › البلاغات (Figma 5634:107809): total / open / closed counts in tinted cards, then the reports against the persona three to a row: reason and number, reporter and «12 يوليو 09:30 ص», the status and (while open) the priority, and the ⋮ menu (عرض التفاصيل, اسناد لمسؤول, اغلاق البلاغ).",
+        ar: "تفاصيل المستخدم › البلاغات (فيجما 5634:107809): أعداد الإجمالي والمفتوحة والمغلقة في بطاقات ملوّنة، ثم البلاغات على هذه الهوية ثلاثة في الصف: السبب والرقم، والمُبلِغ و«12 يوليو 09:30 ص»، والحالة و(ما دام مفتوحاً) الأولوية، وقائمة ⋮ (عرض التفاصيل، اسناد لمسؤول، اغلاق البلاغ).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Counts and cards match the frame at 1440px; a closed report shows only «مغلقة».",
+          "A reporter with a Latin name still reads «name · date» in order.",
+        ],
+        ar: [
+          "الأعداد والبطاقات مطابقة للإطار بعرض 1440px، والبلاغ المغلق يظهر «مغلقة» فقط.",
+          "المُبلِغ باسم لاتيني يبقى «الاسم · التاريخ» بالترتيب.",
+        ],
+      },
+      testScenarios: {
+        en: ["Report a test user's ad from the app, then open that user › البلاغات."],
+        ar: ["أبلغ عن إعلان مستخدم تجريبي من التطبيق، ثم افتح ذلك المستخدم › البلاغات."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-invoices-coupons-tab",
       title: {
         en: "A user's «الفواتير والخصم»: invoices with discounts and printable, coupons with validity",

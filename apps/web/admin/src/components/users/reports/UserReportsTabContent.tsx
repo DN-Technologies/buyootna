@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { AlertTriangle, CheckCircle2, MoreVertical } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
+import { AlertTriangle, CheckCircle2 } from 'lucide-react'
 import ReportDetailDrawer from './ReportDetailDrawer'
 import AssignUserReportDialog, { AdminOption } from './AssignUserReportDialog'
 import {
@@ -13,7 +14,6 @@ import {
   USER_TAB_PRIORITY_LABEL,
   USER_TAB_STATUS_LABEL,
 } from '@/lib/report-labels'
-import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
 
 export interface UserReportItem {
   id: string
@@ -29,6 +29,39 @@ export interface UserReportItem {
   details?: string
 }
 
+const MONTHS = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
+]
+
+// «12 يوليو 09:30 ص» as the frame (the year only when not this year)
+function reportTime(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const year =
+    d.getFullYear() === new Date().getFullYear() ? '' : ` ${d.getFullYear()}`
+  const h = d.getHours()
+  const hh = String(h % 12 === 0 ? 12 : h % 12).padStart(2, '0')
+  const mm = String(d.getMinutes()).padStart(2, '0')
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}${year} ${hh}:${mm} ${h < 12 ? 'ص' : 'م'}`
+}
+
+const chip =
+  'h-5 flex items-center px-2 rounded-tl-[10px] rounded-bl-[10px] rounded-tr-lg text-[12px] font-medium leading-[1.2] whitespace-nowrap'
+
+const menuItem =
+  'w-full h-8 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#111111] text-start cursor-pointer hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-[#111111]'
+
 function toUserReportItem(row: AdminReportRow): UserReportItem {
   return {
     id: row.id,
@@ -38,25 +71,26 @@ function toUserReportItem(row: AdminReportRow): UserReportItem {
     submitterId: row.submittedBy?.id,
     submitterEmail: row.submittedBy?.email || undefined,
     submitterPhone: row.submittedBy?.phone || undefined,
-    date: formatRelativeArabicTime(row.createdAt),
+    date: reportTime(row.createdAt),
     status: USER_TAB_STATUS_LABEL[row.status],
     priority: USER_TAB_PRIORITY_LABEL[row.priority],
     details: row.description || undefined,
   }
 }
 
+// Figma 5634:107809's chips
 const statusBadgeStyles: Record<UserReportItem['status'], string> = {
   مفتوحة: 'bg-[#FEF3F2] text-[#9C1E28]',
-  معلقة: 'bg-[#FEF6E6] text-[#D97706]',
-  مغلقة: 'bg-[#F1F5F9] text-[#6B6A6A]',
+  معلقة: 'bg-[#FFF9DA] text-[#B97500]',
+  مغلقة: 'bg-[#F4F8EE] text-[#111111]',
 }
 
 const priorityBadgeStyles: Record<
   NonNullable<UserReportItem['priority']>,
   string
 > = {
-  منخفضة: 'bg-[#F1F5F9] text-[#6B6A6A]',
-  متوسطة: 'bg-[#FEF6E6] text-[#D97706]',
+  منخفضة: 'bg-[#EDEDED] text-[#344054]',
+  متوسطة: 'bg-[#FFF9DA] text-[#B97500]',
   عالية: 'bg-[#FEF3F2] text-[#9C1E28]',
 }
 
@@ -167,133 +201,141 @@ export default function UserReportsTabContent({
         </div>
       )}
 
-      {/* Summary Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-        {/* Total */}
-        <div className="bg-white border border-[#ECECEC] rounded-xl p-4 flex flex-col justify-between h-22 text-right">
-          <span className="text-[13px] font-medium text-[#6B6A6A]">
-            إجمالي البلاغات
-          </span>
-          <span className="text-[20px] font-bold text-[#111111]">
-            {totalCount}
-          </span>
-        </div>
-
-        {/* Open */}
-        <div className="bg-[#EBF3FF] border border-[#BFDBFE] rounded-xl p-4 flex flex-col justify-between h-22 text-right">
-          <span className="text-[13px] font-medium text-[#6B6A6A]">
-            بلاغات مفتوحة
-          </span>
-          <span className="text-[20px] font-bold text-[#111111]">
-            {openCount}
-          </span>
-        </div>
-
-        {/* Closed */}
-        <div className="bg-white border border-[#ECECEC] rounded-xl p-4 flex flex-col justify-between h-22 text-right">
-          <span className="text-[13px] font-medium text-[#6B6A6A]">
-            بلاغات مغلقة
-          </span>
-          <span className="text-[20px] font-bold text-[#111111]">
-            {closedCount}
-          </span>
-        </div>
+      {/* Figma 5634:107809: the counts, a line under them */}
+      <div className="-mx-6 md:-mx-8 px-6 md:px-8 pb-4 border-b border-[#ECECEC] flex items-stretch gap-4">
+        {[
+          {
+            label: 'إجمالي البلاغات',
+            value: totalCount,
+            className: 'bg-[rgba(255,157,6,0.05)] border-[rgba(254,154,0,0.2)]',
+          },
+          {
+            label: 'بلاغات مفتوحة',
+            value: openCount,
+            className:
+              'bg-[rgba(43,127,255,0.05)] border-[rgba(43,127,255,0.2)]',
+          },
+          {
+            label: 'بلاغات مغلقة',
+            value: closedCount,
+            className: 'bg-[rgba(241,245,249,0.5)] border-[#ECECEC]',
+          },
+        ].map((c) => (
+          <div
+            key={c.label}
+            className={`flex-1 rounded-lg border px-4 py-3 flex flex-col gap-3 text-right ${c.className}`}
+          >
+            <p className="text-[14px] font-medium leading-[1.2] tracking-[-0.408px] text-[#6B6A6A]">
+              {c.label}
+            </p>
+            <p className="h-3 flex items-center text-[16px] font-bold leading-none text-[#111111]">
+              {c.value}
+            </p>
+          </div>
+        ))}
       </div>
 
-      {/* Reports Cards Grid */}
+      {/* Figma 5634:107809: report cards, three to a row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
         {reports.map((report) => (
           <div
             key={report.id}
-            className="relative bg-white border border-[#ECECEC] rounded-xl p-4 flex flex-col justify-between gap-3 text-right"
+            className="bg-white border-[0.5px] border-[#ECECEC] rounded-md p-[16.5px] flex items-start justify-between"
           >
-            {/* Top row: Title & Action Menu */}
-            <div className="flex items-start justify-between gap-2 w-full">
-              <div className="flex flex-col gap-1 min-w-0">
-                <span className="text-[14px] font-bold text-[#111111] truncate">
-                  {report.title} · {report.code}
-                </span>
-                <span className="text-[12px] font-medium text-[#6B6A6A]">
-                  {report.submitter} · {report.date}
-                </span>
+            <div className="flex-1 flex flex-col gap-3.5 text-right min-w-0">
+              <div className="flex flex-col gap-1.75">
+                <p className="text-[16px] font-semibold leading-[1.2] text-[#111111] truncate">
+                  {report.title}
+                  <span className="font-normal"> · </span>
+                  {report.code}
+                </p>
+                <p className="text-[13px] leading-none text-[#6B6A6A]">
+                  <bdi>{report.submitter}</bdi> · {report.date}
+                </p>
               </div>
-
-              {/* Action Dropdown Toggle */}
-              <div className="relative shrink-0">
-                {activeMenuId === report.id && (
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setActiveMenuId(null)}
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveMenuId((prev) =>
-                      prev === report.id ? null : report.id,
-                    )
-                  }
-                  className="size-7 flex items-center justify-center rounded-lg text-[#6B6A6A] hover:bg-[#F8FAFC] cursor-pointer"
-                >
-                  <MoreVertical className="w-4 h-4" />
-                </button>
-
-                {/* Dropdown Menu (Node 4043:130376) */}
-                {activeMenuId === report.id && (
-                  <div className="absolute left-0 top-8 w-36 bg-white rounded-lg border border-[#ECECEC] shadow-[0px_4px_6px_0px_rgba(130,130,130,0.2)] py-1.5 px-1 z-20 flex flex-col text-right">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedReport(report)
-                        setActiveMenuId(null)
-                      }}
-                      className="w-full px-3 py-1.5 text-[13px] font-medium text-[#111111] hover:bg-[#F8FAFC] rounded cursor-pointer text-right"
-                    >
-                      عرض التفاصيل
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setReportForAssign(report)
-                        setAssignDialogOpen(true)
-                        setActiveMenuId(null)
-                      }}
-                      className="w-full px-3 py-1.5 text-[13px] font-medium text-[#111111] hover:bg-[#F8FAFC] rounded cursor-pointer text-right"
-                    >
-                      اسناد لمسؤول
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        handleCloseReport(report)
-                        setActiveMenuId(null)
-                      }}
-                      className="w-full px-3 py-1.5 text-[13px] font-medium text-[#111111] hover:bg-[#F8FAFC] rounded cursor-pointer text-right"
-                    >
-                      اغلاق البلاغ
-                    </button>
-                  </div>
+              <div className="flex items-center gap-2">
+                <span className={`${chip} ${statusBadgeStyles[report.status]}`}>
+                  {report.status}
+                </span>
+                {/* A closed report shows only its status */}
+                {report.status !== 'مغلقة' && report.priority && (
+                  <span
+                    className={`${chip} ${priorityBadgeStyles[report.priority]}`}
+                  >
+                    {report.priority}
+                  </span>
                 )}
               </div>
             </div>
 
-            {/* Badges Row */}
-            <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[#ECECEC]/60">
-              <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium ${
-                  statusBadgeStyles[report.status]
-                }`}
+            <div className="relative w-12 pt-1 flex justify-end shrink-0">
+              {activeMenuId === report.id && (
+                <div
+                  className="fixed inset-0 z-10"
+                  onClick={() => setActiveMenuId(null)}
+                />
+              )}
+              <button
+                type="button"
+                aria-label="خيارات البلاغ"
+                aria-haspopup="menu"
+                aria-expanded={activeMenuId === report.id}
+                onClick={() =>
+                  setActiveMenuId((prev) =>
+                    prev === report.id ? null : report.id,
+                  )
+                }
+                className="size-6 flex items-center justify-center rounded-full hover:bg-[#F1F5F9] cursor-pointer"
               >
-                {report.status}
-              </span>
-              {report.priority && (
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium ${
-                    priorityBadgeStyles[report.priority]
-                  }`}
+                <img
+                  src="/icons/report-kebab.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+              </button>
+              {activeMenuId === report.id && (
+                // Figma 5634:106466
+                <div
+                  role="menu"
+                  className="absolute left-0 top-6 w-36.75 bg-white rounded-md px-3 py-2 flex flex-col gap-0.5 shadow-[0_4px_6px_0_rgba(130,130,130,0.2),0_0_1px_0_rgba(130,130,130,0.32)] z-20"
                 >
-                  {report.priority}
-                </span>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setSelectedReport(report)
+                      setActiveMenuId(null)
+                    }}
+                    className={menuItem}
+                  >
+                    عرض التفاصيل
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setReportForAssign(report)
+                      setAssignDialogOpen(true)
+                      setActiveMenuId(null)
+                    }}
+                    className={menuItem}
+                  >
+                    اسناد لمسؤول
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={report.status === 'مغلقة'}
+                    onClick={() => {
+                      handleCloseReport(report)
+                      setActiveMenuId(null)
+                    }}
+                    className={menuItem}
+                  >
+                    اغلاق البلاغ
+                  </button>
+                </div>
               )}
             </div>
           </div>

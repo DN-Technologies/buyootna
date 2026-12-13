@@ -639,13 +639,19 @@ Design pass (`5634:109867`): with no invoice and no coupon, the gold receipt, «
 
 Admin now: `reports/UserReportsTabContent`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:107809`): the counts as the frame's tinted cards (total orange, open blue, closed grey) with a full-width line under them; report cards three to a row (reason · number, «name · 12 يوليو 09:30 ص», status then priority, a closed report shows only «مغلقة»), the frame's ⋮ icon and row menu (as the ad reports). Reporter names are isolated so a Latin name doesn't reorder the date (here and in the ad reports). The toast, the dialogs and the empty state are their own groups below.
+
+Data note: the tab lists reports against the selected persona (`targetIdentityId`), which the app sets on every report; nothing to wire.
+
+Checked locally with four test reports (open / closed, three priorities): counts 64px tall and cards within 2px of the frame.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107809`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107809) | users - reports | 1440×1024 | ☐ | ☐ |
+| [`5634:107809`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107809) | users - reports | 1440×1024 | ☑ | ☑ |
 
 ### Report details
 
