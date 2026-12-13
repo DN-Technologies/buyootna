@@ -9,6 +9,7 @@ describe('AdminRequestsService', () => {
   let prisma: {
     user: { findUnique: jest.Mock };
     identity: { findFirst: jest.Mock };
+    companyRequest: { findMany: jest.Mock };
   };
   let companyRequestsService: { findForIdentityAsAdmin: jest.Mock };
 
@@ -26,6 +27,7 @@ describe('AdminRequestsService', () => {
           .fn()
           .mockResolvedValue({ id: 'identity-2', type: 'COMPANY' }),
       },
+      companyRequest: { findMany: jest.fn().mockResolvedValue([]) },
     };
     companyRequestsService = {
       findForIdentityAsAdmin: jest.fn().mockResolvedValue([]),
@@ -95,5 +97,76 @@ describe('AdminRequestsService', () => {
       'identity-1',
       'INDIVIDUAL',
     );
+  });
+
+  it('adds offers, the last update and the companies (Figma 5634:110224)', async () => {
+    companyRequestsService.findForIdentityAsAdmin.mockResolvedValue([
+      { id: 'req-1', title: 'سباكة' },
+      { id: 'req-2', title: 'دهان' },
+    ]);
+    const company = (id: string, name: string) => ({
+      id,
+      userId: `user-${id}`,
+      companyData: { name, services: 'مقاولات' },
+      officeData: null,
+    });
+    prisma.companyRequest.findMany.mockResolvedValue([
+      {
+        id: 'req-1',
+        updatedAt: new Date('2026-12-13T08:00:00Z'),
+        targetIdentity: null,
+        offers: [
+          { status: 'SENT', provider: company('c1', 'النبض') },
+          { status: 'ACCEPTED', provider: company('c2', 'المجد') },
+        ],
+      },
+      {
+        id: 'req-2',
+        updatedAt: new Date('2026-12-12T08:00:00Z'),
+        targetIdentity: company('c1', 'النبض'),
+        offers: [],
+      },
+    ]);
+
+    const rows = await service.getRequestsForUser('user-1');
+
+    expect(rows).toEqual([
+      {
+        id: 'req-1',
+        title: 'سباكة',
+        updatedAt: '2026-12-13T08:00:00.000Z',
+        offersCount: 2,
+        targetCompany: null,
+        offerCompanies: [
+          {
+            identityId: 'c1',
+            userId: 'user-c1',
+            name: 'النبض',
+            services: 'مقاولات',
+            offerStatus: 'SENT',
+          },
+          {
+            identityId: 'c2',
+            userId: 'user-c2',
+            name: 'المجد',
+            services: 'مقاولات',
+            offerStatus: 'ACCEPTED',
+          },
+        ],
+      },
+      {
+        id: 'req-2',
+        title: 'دهان',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        offersCount: 0,
+        targetCompany: {
+          identityId: 'c1',
+          userId: 'user-c1',
+          name: 'النبض',
+          services: 'مقاولات',
+        },
+        offerCompanies: [],
+      },
+    ]);
   });
 });

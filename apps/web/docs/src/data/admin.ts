@@ -9,6 +9,39 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-requests-tab",
+      title: {
+        en: "A user's requests: real offers, companies and paging, as in Figma",
+        ar: "طلبات المستخدم: عروض وشركات حقيقية وصفحات، كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › الطلبات (Figma 5634:106684): filter by النوع (خاص / عام) and الحالة, «تصدير» downloads the filtered list as CSV, and the pager shows 8 a page with the real count. Each row shows the number of offers for a general request («ـــــــ» for a private one) and «منذ ساعتين» within a day. «عرض» opens the request (5634:109931 / 110224): مجال التخصص, نوع الخدمة, نطاق السعر, الموقع, آخر تحديث, عدد العروض; the company a private request went to, or the companies that sent an offer, each opening that company's account; the description and the photos.",
+        ar: "تفاصيل المستخدم › الطلبات (فيجما 5634:106684): تصفية حسب النوع (خاص / عام) والحالة، و«تصدير» ينزّل القائمة المصفّاة بصيغة CSV، والصفحات 8 طلبات لكل صفحة بالعدد الحقيقي. ويعرض كل صف عدد العروض للطلب العام («ـــــــ» للخاص) و«منذ ساعتين» خلال اليوم. وتفتح «عرض» الطلب (5634:109931 / 110224): مجال التخصص ونوع الخدمة ونطاق السعر والموقع وآخر تحديث وعدد العروض؛ والشركة التي أُرسل لها الطلب الخاص، أو الشركات التي قدّمت عروضاً، وكلٌّ يفتح حساب تلك الشركة؛ ثم الوصف والصور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The list, menus and both sheets match their frames at 1440px.",
+          "A general request with two offers shows 2 in the list and lists both companies in its sheet.",
+          "The pager counts the real requests; «تصدير» downloads exactly the filtered rows.",
+        ],
+        ar: [
+          "القائمة والقوائم المنسدلة والنافذتان مطابقة لإطاراتها بعرض 1440px.",
+          "الطلب العام الذي له عرضان يظهر 2 في القائمة وتُدرج الشركتان في نافذته.",
+          "الصفحات تعدّ الطلبات الحقيقية، و«تصدير» ينزّل الصفوف المصفّاة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an individual with requests › الطلبات; filter عام + تم الرد, export, and open a general request with offers; click a company's link.",
+        ],
+        ar: [
+          "افتح فرداً له طلبات › الطلبات؛ صفِّ عام + تم الرد، وصدّر، وافتح طلباً عاماً له عروض؛ واضغط رابط إحدى الشركات.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-hidden-ad-details",
       title: {
         en: "A hidden ad's sheet shows who hid it, when and why",

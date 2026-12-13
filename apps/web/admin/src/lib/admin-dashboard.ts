@@ -114,17 +114,17 @@ export function formatRelativeArabicTime(isoDate: string): string {
   if (seconds < 60) return 'الآن'
 
   const minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return minutes === 1 ? 'منذ دقيقة' : `منذ ${minutes} دقيقة`
+  if (minutes < 60) return minutes === 1 ? 'منذ دقيقة' : minutes === 2 ? 'منذ دقيقتين' : `منذ ${minutes} دقيقة`
 
   const hours = Math.floor(minutes / 60)
-  if (hours < 24) return hours === 1 ? 'منذ ساعة' : `منذ ${hours} ساعة`
+  if (hours < 24) return hours === 1 ? 'منذ ساعة' : hours === 2 ? 'منذ ساعتين' : `منذ ${hours} ساعة`
 
   const days = Math.floor(hours / 24)
-  if (days < 30) return days === 1 ? 'منذ يوم' : `منذ ${days} يوم`
+  if (days < 30) return days === 1 ? 'منذ يوم' : days === 2 ? 'منذ يومين' : `منذ ${days} يوم`
 
   const months = Math.floor(days / 30)
-  if (months < 12) return months === 1 ? 'منذ شهر' : `منذ ${months} شهر`
+  if (months < 12) return months === 1 ? 'منذ شهر' : months === 2 ? 'منذ شهرين' : `منذ ${months} شهر`
 
   const years = Math.floor(months / 12)
-  return years === 1 ? 'منذ سنة' : `منذ ${years} سنة`
+  return years === 1 ? 'منذ سنة' : years === 2 ? 'منذ سنتين' : `منذ ${years} سنة`
 }

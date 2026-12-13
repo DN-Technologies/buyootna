@@ -34,6 +34,18 @@ export interface AdminRequestRow {
   scope: BackendRequestScope
   createdAt: string
   client: AdminRequestClient
+  // Admin extras (Figma 5634:106684 / 110224)
+  updatedAt?: string | null
+  offersCount?: number
+  targetCompany?: AdminRequestCompany | null
+  offerCompanies?: (AdminRequestCompany & { offerStatus: string })[]
+}
+
+export interface AdminRequestCompany {
+  identityId: string
+  userId: string
+  name: string
+  services: string | null
 }
 
 export async function fetchUserRequests(

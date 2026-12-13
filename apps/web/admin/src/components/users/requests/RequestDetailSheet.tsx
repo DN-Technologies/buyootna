@@ -1,23 +1,80 @@
 'use client'
 
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import { useEffect } from 'react'
-import {
-  X,
-  Phone,
-  MessageCircle,
-  Star,
-} from 'lucide-react'
+import { Phone, MessageCircle, Star } from 'lucide-react'
 import type { UserRequestItem } from './UserRequestsTabContent'
 import { STATUS_LABELS, STATUS_STYLES } from './requests.types'
+import type { RequestCompany } from './requests.types'
+import { formatArabicDate } from '@/lib/property-labels'
 
 export interface RequestDetailSheetProps {
   request: UserRequestItem
   onClose: () => void
+  // The requester's card: shown to a company looking at its requests, not
+  // on the requester's own page (Figma 5634:109931)
+  showClient?: boolean
 }
+
+const chip =
+  'h-5 flex items-center px-1.5 rounded-tl-[10px] rounded-bl-[10px] rounded-tr-lg text-[12px] font-medium leading-[1.2] tracking-[-0.408px] whitespace-nowrap'
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex-1 flex flex-col gap-2.5 min-w-0 text-right">
+      <p className="text-[13px] font-semibold leading-3.75 text-[#6B6A6A]">
+        {label}
+      </p>
+      <p className="h-2.5 flex items-center">
+        <span className="text-[14px] font-medium leading-normal tracking-[-0.408px] text-[#111111] truncate">
+          {value}
+        </span>
+      </p>
+    </div>
+  )
+}
+
+function CompanyRow({ company }: { company: RequestCompany }) {
+  return (
+    <div className="flex items-start justify-between gap-3 w-full">
+      <div className="flex flex-col gap-2 min-w-0 text-right">
+        <p className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] text-[#111111]">
+          {company.name}
+        </p>
+        {company.services && (
+          <p className="text-[13px] font-medium leading-[1.2] text-[#6B6A6A] truncate">
+            {company.services}
+          </p>
+        )}
+      </div>
+      <a
+        href={`/users/${company.userId}?identity=${company.identityId}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`فتح حساب ${company.name}`}
+        className="shrink-0 hover:opacity-70"
+      >
+        <img src="/icons/report-open.svg" width={20} height={20} alt="" />
+      </a>
+    </div>
+  )
+}
+
+function fileName(url: string): string {
+  try {
+    const last = new URL(url).pathname.split('/').filter(Boolean).pop()
+    return last ? decodeURIComponent(last) : url
+  } catch {
+    return url
+  }
+}
+
+const divider = <div className="h-px w-full bg-[#ECECEC]" aria-hidden />
 
 export default function RequestDetailSheet({
   request,
   onClose,
+  showClient = true,
 }: RequestDetailSheetProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -27,128 +84,152 @@ export default function RequestDetailSheet({
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [onClose])
 
-  const client = request.client
+  const client = showClient ? request.client : undefined
   const images = request.images || []
-  const extraImagesCount = Math.max(0, images.length - 4)
+  const isPublic = request.type === 'public'
+  const companies = isPublic
+    ? (request.offerCompanies ?? [])
+    : request.targetCompany
+      ? [request.targetCompany]
+      : []
+  const updated = request.updatedAt
+    ? formatArabicDate(request.updatedAt)
+    : request.date
 
   return (
     <div className="fixed inset-0 z-50 font-['Cairo'] flex">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
-      {/* Drawer Panel */}
+      {/* Figma 5634:109931 (private) / 5634:110224 (general) */}
       <div
-        className="relative bg-white w-full max-w-lg h-full shadow-2xl z-10 flex flex-col justify-between overflow-y-auto text-right"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تفاصيل الطلب"
+        className="relative bg-white w-full max-w-125 h-full z-10 flex flex-col overflow-y-auto text-right"
         dir="rtl"
       >
-        {/* Top Header */}
-        <div className="p-6 border-b border-[#ECECEC] flex flex-col gap-3 shrink-0">
-          <div className="flex items-center justify-between w-full">
-            <h2 className="text-[16px] font-bold text-[#111111]">
-              {request.title} • #{request.code}
-            </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="size-8 flex items-center justify-center rounded-full text-[#6B6A6A] hover:bg-[#F1F5F9] cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+        <div className="border-b border-[#ECECEC] flex gap-1.5 items-start p-5 shrink-0">
+          <div className="flex-1 flex flex-col gap-1 min-w-0">
+            <p className="text-[16px] font-bold leading-normal text-[#111111] truncate">
+              {request.title}
+              <span className="font-normal"> · </span>
+              {request.code}
+            </p>
+            <div className="flex items-center gap-2 h-5">
+              <span className="h-2.5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A] whitespace-nowrap">
+                {request.date}
+              </span>
+              <span className={`${chip} ${STATUS_STYLES[request.status]}`}>
+                {STATUS_LABELS[request.status]}
+              </span>
+              <span className={`${chip} bg-[#F4F8EE] text-[#111111] px-2`}>
+                {isPublic ? 'عام' : 'خاص'}
+              </span>
+            </div>
           </div>
-
-          <div className="flex items-center justify-between w-full">
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              نشر {request.date}
-            </span>
-            <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium ${
-                STATUS_STYLES[request.status]
-              }`}
-            >
-              {STATUS_LABELS[request.status]}
-            </span>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            className="size-8 flex items-center justify-center rounded-full hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+          >
+            <img src="/icons/sheet-close.svg" width={32} height={32} alt="" />
+          </button>
         </div>
 
-        {/* Drawer Body Content */}
-        <div className="p-6 flex flex-col gap-6 flex-1 text-right">
-          {/* Quick Specs List */}
-          <div className="flex flex-col gap-3">
-            {request.serviceType && (
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="text-[#6B6A6A]">نوع الخدمة</span>
-                <span className="font-bold text-[#111111]">
-                  {request.serviceType}
-                </span>
-              </div>
-            )}
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="text-[#6B6A6A]">نوع الطلب</span>
-              <span className="font-bold text-[#111111]">
-                {request.type === 'private' ? 'خاص' : 'عام'}
-              </span>
+        <div className="flex flex-col gap-5 px-5 pt-4 pb-5 flex-1">
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <Field label="مجال التخصص" value={request.serviceType || '—'} />
+              <Field label="نوع الخدمة" value={request.offerType || '—'} />
             </div>
-            {request.priceRange && (
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="text-[#6B6A6A]">الميزانية</span>
-                <span className="font-bold text-[#111111]">
-                  {request.priceRange}
-                </span>
-              </div>
-            )}
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="text-[#6B6A6A]">تاريخ النشر</span>
-              <span className="font-bold text-[#111111]">{request.date}</span>
+            <div className="flex items-center justify-between">
+              <Field label="نطاق السعر" value={request.priceRange || '—'} />
+              <Field label="الموقع" value={request.location || '—'} />
             </div>
-            {request.location && (
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="text-[#6B6A6A]">الموقع</span>
-                <span className="font-bold text-[#111111]">
-                  {request.location}
-                </span>
-              </div>
-            )}
+            <div className="flex items-center justify-between">
+              {isPublic ? (
+                <>
+                  <Field
+                    label="عدد العروض"
+                    value={
+                      request.offersCount
+                        ? String(request.offersCount)
+                        : 'ـــــــ'
+                    }
+                  />
+                  <Field label="اخر تحديث" value={updated} />
+                </>
+              ) : (
+                <>
+                  <Field label="آخر تحديث" value={updated} />
+                  <div className="flex-1" />
+                </>
+              )}
+            </div>
           </div>
 
-          {/* Attached Images Strip */}
-          {images.length > 0 && (
-            <div className="flex flex-col gap-2 border-t border-[#ECECEC] pt-4">
-              <span className="text-[13px] font-bold text-[#111111]">
-                الصور المرفقة
-              </span>
-              <div className="grid grid-cols-4 gap-2">
-                {images.slice(0, 4).map((src, i) => (
-                  <div
-                    key={src}
-                    className="relative rounded-xl overflow-hidden aspect-square bg-[#CBD5E1] border border-[#ECECEC] cursor-pointer"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt=""
-                      className="w-full h-full object-cover"
-                    />
-                    {i === 3 && extraImagesCount > 0 && (
-                      <div className="absolute inset-0 bg-black/50 text-white font-bold text-[16px] flex items-center justify-center">
-                        +{extraImagesCount}
-                      </div>
-                    )}
-                  </div>
+          {companies.length > 0 && (
+            <>
+              {divider}
+              <div className="flex flex-col gap-3.5">
+                <p className="text-[13px] font-semibold leading-[15px] text-[#6B6A6A]">
+                  {isPublic ? 'الشركات' : 'الشركة'}
+                </p>
+                {companies.map((c) => (
+                  <CompanyRow key={c.identityId} company={c} />
                 ))}
               </div>
-            </div>
+            </>
           )}
 
-          {/* Description */}
           {request.description && (
-            <div className="flex flex-col gap-2 border-t border-[#ECECEC] pt-4">
-              <span className="text-[13px] font-bold text-[#111111]">
-                الوصف
-              </span>
-              <p className="text-[13px] text-[#6B6A6A] leading-relaxed">
-                {request.description}
-              </p>
-            </div>
+            <>
+              {divider}
+              <div className="flex flex-col gap-3">
+                <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
+                  الوصف
+                </p>
+                <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
+                  {request.description}
+                </p>
+              </div>
+            </>
+          )}
+
+          {images.length > 0 && (
+            <>
+              {divider}
+              <div className="flex flex-col gap-3">
+                <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
+                  مرفقات
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {images.map((url) => (
+                    <a
+                      key={url}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-9.75 flex items-center gap-2 px-2.75 rounded-[11.5px] border border-[#E2E8F0] bg-[#F9FAFE] max-w-full hover:bg-white"
+                    >
+                      <img
+                        src="/icons/attach-file.svg"
+                        width={13.125}
+                        height={13.125}
+                        alt=""
+                      />
+                      <span
+                        className="text-[12px] font-medium leading-[1.2] text-[#111111] truncate max-w-55"
+                        dir="ltr"
+                      >
+                        {fileName(url)}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </>
           )}
 
           {/* Client Info Box with Contact Actions  */}

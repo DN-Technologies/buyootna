@@ -476,21 +476,29 @@ Checked locally: icon 48px under the filters (as the frame) and the reports icon
 
 Admin now: `requests/UserRequestsTabContent`, `requests/IndividualRequestsView`, `requests/RequestDetailSheet`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass:
+- List (`5634:106684`): the frame's bar («الطلبات | فواتير الخدمات», النوع and الحالة menus as `5634:112536` / `112537`, «تصدير»), the table (type as plain text, the frame's status chips, offers «ـــــــ» for a private request, «منذ ساعتين» within a day, else the date), a real pager (8 a page; it used to be a fixed «6 من 8 طلبات» with three pages). «تصدير» downloads the filtered requests as CSV.
+- Details (`5634:109931` private, `5634:110224` general, `5634:110841` general without offers): 500px, date / status / type chips, مجال التخصص, نوع الخدمة (the request's offer type), نطاق السعر, الموقع, آخر تحديث and, for a general request, عدد العروض; «الشركة» (the private request's company) or «الشركات» (those that sent an offer), each opening that company's account; الوصف; the request's photos as «مرفقات». The requester's own card at the bottom is gone from their own page (a company's view keeps it).
+- The number keeps the app's «#000001» (the frame's «REQ-001» isn't what the app shows); «فواتير الخدمات» is the next group. The «users - plans» frame `10700:253888` filed here belongs to Plans and moved there.
+
+Backend: `GET /admin/users/:id/requests` adds `offersCount`, `updatedAt`, `targetCompany` and `offerCompanies` (`withAdminExtras`, admin only; the app's request read is unchanged). Test added.
+
+Checked locally with five test requests (private pending / answered, general with 0 / 2 offers, accepted): filters, menus, CSV and both sheets as the frames.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:106684`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106684) | users - requests | 1440×1024 | ☐ | ☐ |
-| [`5634:112528`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112528) | Buttons | 68×34 | ☐ | ☐ |
-| [`5634:112532`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112532) | Buttons | 73×34 | ☐ | ☐ |
-| [`5634:109931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109931) | users - requests details | 1440×1024 | ☐ | ☐ |
-| [`5634:110224`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110224) | users - requests details 1 | 1440×1024 | ☐ | ☐ |
-| [`5634:110841`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110841) | users - requests details state | 1440×1024 | ☐ | ☐ |
-| [`5634:112536`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112536) | Dropdown (instance) | 147×112 | ☐ | ☐ |
-| [`5634:112537`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112537) | Dropdown (instance) | 147×180 | ☐ | ☐ |
-| [`10700:253888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253888) | users - plans | 1440×1002 | ☐ | ☐ |
+| [`5634:106684`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106684) | users - requests | 1440×1024 | ☑ | ☑ |
+| [`5634:112528`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112528) | Buttons | 68×34 | ☑ | ☑ |
+| [`5634:112532`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112532) | Buttons | 73×34 | ☑ | ☑ |
+| [`5634:109931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109931) | users - requests details | 1440×1024 | ☑ | ☑ |
+| [`5634:110224`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110224) | users - requests details 1 | 1440×1024 | ☑ | ☑ |
+| [`5634:110841`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110841) | users - requests details state | 1440×1024 | ☑ | ☑ |
+| [`5634:112536`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112536) | Dropdown (instance) | 147×112 | ☑ | ☑ |
+| [`5634:112537`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112537) | Dropdown (instance) | 147×180 | ☑ | ☑ |
 
 ### Empty state (Requests)
 
@@ -551,6 +559,7 @@ Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
 | [`5634:107233`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107233) | users - plans | 1440×1002 | ☐ | ☐ |
+| [`10700:253888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253888) | users - plans | 1440×1002 | ☐ | ☐ |
 
 ### Plans (packages popup)
 
