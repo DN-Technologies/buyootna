@@ -1,0 +1,666 @@
+# Individual screens: super admin ↔ Figma
+
+Tracker for the **individual user** screens of the super admin (`apps/web/admin`), from the Figma file *Byoutna App - Dashboard*:
+
+- A. Users list: [`5634:68306`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68306)
+- B. User details: [`5634:106218`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106218)
+- C. Plans: [`5634:113766`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113766)
+
+## How we work
+
+Four phases, in this order. A phase starts only when the one before it is done for the group:
+
+1. **Design**: the screen in `apps/web/admin` matches its Figma frame.
+2. **Backend**: the API has the logic the screen needs (routes, rules, tests).
+3. **Wired**: the screen uses the real API, with no mock data left.
+4. **Works**: checked by hand on the dev server: every button, state and error does what it should.
+
+Each frame also has an **Identical check**: the built screen is set next to the Figma frame (screenshots, same size) and matches. It is ticked only after that side-by-side check, never from reading code.
+
+**Status on 2026-12-13:** every group already has components in the admin, and most of them call the real API (`lib/admin-*.ts`). No frame has had its identical check yet, so every box below is still open. The first pass of phase 1 (design) does that check frame by frame and fixes what differs.
+
+## Decisions needed from the owner
+
+Answered 2026-12-13:
+
+- [x] **D2. Plans: prices.** Keep the real prices from the API (the Plans page); the Figma numbers are sample data.
+- [x] **D3. Deactivate vs Ban.** Deactivate is temporary and ends by itself; ban lasts until an admin lifts it.
+- [x] **D5. Hidden tabs.** «صفقات» and «مزادات» stay out.
+- [x] **D6. Company / office parts.** Out of scope here; left as they are.
+
+Still open:
+
+- [ ] **D1. «شراء الباقة» by the admin must create an invoice.** How it's paid changes the flow. Proposal below (D1a–D1e).
+- [ ] **D4. Reset password without email.** Send it to the phone, or a new flow. Proposal below (D4a).
+
+### D1 proposal: the admin buys a package for a user
+
+Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
+
+The popup gets a required **«طريقة الدفع»** choice. Every choice writes an invoice for the plan's real price and records the admin who did it:
+
+| Choice | Invoice | Package | Money |
+|---|---|---|---|
+| **رابط دفع** (the user pays online) | PENDING, due in N days | Starts when the user pays | Comes through the payment gateway, as today |
+| **نقداً / تحويل للمسؤول** (the user paid the admin outside the app) | PAID, method `CASH` or `BANK_TRANSFER`, «استلمها»: the admin, optional receipt number and note | Starts at once | Held by the admin until handed over: a «مبالغ نقدية» report per admin, each one marked «تم التسليم» |
+| **هدية** (free from the company) | PAID, amount 0, original price kept, method `GIFT`, reason required | Starts at once | None. Shown in reports as gifts given, never as revenue |
+
+Needs (phase 2): `paymentMethod`, `collectedById`, `receiptRef`, `adminNote` and `handedOverAt` on `Invoice`; the user sees the invoice in their app's invoices with the right label; the audit log records it.
+
+Questions:
+
+- [ ] **D1a.** Are these three choices right, or should one go (for example no pay link)?
+- [ ] **D1b.** Cash: does someone have to approve it (a finance role) before the package starts, or does it start at once?
+- [ ] **D1c.** Gift: can any admin give one, or only some roles? A limit per month?
+- [ ] **D1d.** Pay link: how many days before it expires? Sent by push, SMS or both?
+- [ ] **D1e.** Does the user get a notification for a cash or gift package («تم تفعيل باقة…»)?
+
+### D4 proposal: reset password by phone
+
+Today the admin's reset sends a link by email only and fails with «لا يوجد بريد إلكتروني مسجل» when there's none. The app's own «نسيت كلمة المرور» already sends a code by SMS (Twilio Verify, `RECOVERY`).
+
+- [ ] **D4a.** Pick one:
+  - **Phone link:** the same 60-minute reset link, sent by SMS. It opens the app's reset screen with the link (web as a fallback). Needs Twilio Messaging with a sender name, which Kuwait may have to approve.
+  - **Ask the user to reset in the app:** the admin presses «إرسال», the user gets a push and SMS saying «افتح التطبيق › نسيت كلمة المرور». No new screen, but it relies on the user doing it.
+  - **Temporary password:** the admin sets a one-time password, and the user must change it at the next sign-in. Fastest for support, but the admin sees the password.
+
+  The admin chooses email or phone when the user has both.
+
+More questions will be added here as the identical checks turn them up.
+
+## A. Users list (`5634:68306`)
+
+### Main
+
+Admin now: `app/(dashboard)/users/page.tsx`, `UserTable`, `UserTableFilters`, `users-page/UserStatsGrid`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:68341`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68341) | users | 1440×1066 | ☐ | ☐ |
+
+### Selected user actions
+
+Admin now: `SelectedUsersActions`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:69044`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69044) | users - selected | 1440×1145 | ☐ | ☐ |
+
+### Dropdown
+
+Admin now: `UserActivityDropdown`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:68317`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68317) | activity dropdown | 147×184 | ☐ | ☐ |
+| [`5634:68326`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68326) | activity dropdown (instance) | 147×184 | ☐ | ☐ |
+
+### Filters
+
+Admin now: `StatusFilterDropdown`, `TypeFilterDropdown`, `PlanFilterDropdown`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:69406`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69406) | Buttons | 73×34 | ☐ | ☐ |
+| [`5634:69410`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69410) | Buttons | 89×34 | ☐ | ☐ |
+| [`5634:68327`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68327) | activity dropdown | 147×112 | ☐ | ☐ |
+| [`5634:68334`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68334) | users | 147×112 | ☐ | ☐ |
+
+### Dropdown view
+
+Admin now: `UserActivityDropdown` (open over the table)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:68674`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68674) | users - dropdown | 1440×1057 | ☐ | ☐ |
+
+### Add user
+
+Admin now: `AddUserDrawer`, `AddIndividualDialog`, `SuccessToast`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:69872`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69872) | add user- default | 500×1024 | ☐ | ☐ |
+| [`9040:40703`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9040-40703) | add user- active | 500×1024 | ☐ | ☐ |
+| [`5634:69416`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69416) | users | 1440×1024 | ☐ | ☐ |
+| [`5634:69914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69914) | update ad success mess | 445×66 | ☐ | ☐ |
+
+### Deactivate
+
+Admin now: `SuspendUserModal`, `ReactivateUserModal`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:70346`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70346) | deactivate popup | 500×541 | ☐ | ☐ |
+| [`5634:70397`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70397) | account activation popup | 516×317 | ☐ | ☐ |
+
+### Ban
+
+Admin now: `BlockUserModal`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:70377`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70377) | banned user | 500×482 | ☐ | ☐ |
+| [`5634:69931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69931) | users | 1440×1024 | ☐ | ☐ |
+
+### Change plan
+
+Admin now: `ChangePlanDrawer` + `change-plan/*` (details page: `packages/ChangePackageDrawer`)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:71036`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71036) | change plan-user | 500×1024 | ☐ | ☐ |
+| [`5634:70967`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70967) | change plan-user0 | 500×1024 | ☐ | ☐ |
+| [`5634:70898`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70898) | change plan-active | 500×1024 | ☐ | ☐ |
+| [`5634:70414`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70414) | users | 1440×1024 | ☐ | ☐ |
+| [`5634:71105`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71105) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:72196`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-72196) | update ad success mess | 445×66 | ☐ | ☐ |
+
+### Reset password
+
+Admin now: `ResetPasswordModal`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:71538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71538) | verification popup | 500×361 | ☐ | ☐ |
+| [`5634:71120`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71120) | users | 1440×1024 | ☐ | ☐ |
+
+### Coupoun
+
+Admin now: `AddCouponModal` + `add-coupon/*`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:71560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71560) | hide ad popup | 500×430 | ☐ | ☐ |
+| [`5634:71780`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71780) | users - overview | 1440×1024 | ☐ | ☐ |
+| [`5634:71598`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71598) | hide ad popup | 500×430 | ☐ | ☐ |
+
+### Coupoun for group
+
+Admin now: `AddCouponModal` (several users) + `add-coupon/SelectedUsersSection`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:71641`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71641) | hide ad popup | 500×498 | ☐ | ☐ |
+| [`5634:71685`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71685) | hide ad popup | 500×720 | ☐ | ☐ |
+| [`5634:71964`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71964) | users - overview | 1440×1024 | ☐ | ☐ |
+
+## B. User details (`5634:106218`)
+
+### User profile
+
+Admin now: `users/[id]/page.tsx`, `UserDetailHeader`, `profiles/IndividualProfileOverview`, `overview/*`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:106480`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106480) | users - overview | 1440×862 | ☐ | ☐ |
+| [`10749:192713`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192713) | Frame 2147226241 | 1200×413 | ☐ | ☐ |
+| [`10749:192888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192888) | Component 24 (instance) | 1200×44 | ☐ | ☐ |
+
+### Ads
+
+Admin now: `ads/UserAdsTabContent`, `ads/UserAdCard`, `ads/AdDetailSheet`, `ads/UserAdsCreditCard`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:106609`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106609) | users - ads | 1440×1024 | ☐ | ☐ |
+| [`5634:111218`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111218) | ad details-sell | 1440×1024 | ☐ | ☐ |
+| [`5634:106271`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106271) | ad details-rent | 1440×1024 | ☐ | ☐ |
+| [`5634:111763`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111763) | ad details-exchange | 1440×1024 | ☐ | ☐ |
+
+### Ads REPORT
+
+Admin now: `ads/AdReportsTab`, `ads/AssignReportDialog`, `ads/ReportActionToast`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:111940`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111940) | ad details-report | 1440×1024 | ☐ | ☐ |
+| [`5634:106459`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106459) | activity dropdown | 147×116 | ☐ | ☐ |
+| [`5634:112100`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112100) | ad details-report dropdown | 1440×1024 | ☐ | ☐ |
+| [`5634:112267`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112267) | ad details-report details | 1440×1024 | ☐ | ☐ |
+| [`5634:112806`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112806) | update ad success mess | 445×58 | ☐ | ☐ |
+| [`5634:112746`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112746) | hide ad popup | 500×270 | ☐ | ☐ |
+| [`5634:112832`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112832) | dropdown | 464×196 | ☐ | ☐ |
+
+### Actions (Ads)
+
+Admin now: `ads/ConfirmActionDialog`, `ads/FeatureAdDialog`, `reports/AssignUserReportDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:112538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112538) | delete ad popup | 500×500 | ☐ | ☐ |
+| [`5634:112642`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112642) | hide ad popup | 500×500 | ☐ | ☐ |
+| [`5634:112702`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112702) | hide ad popup | 500×500 | ☐ | ☐ |
+
+### Deleted ad
+
+Admin now: `ads/AdDetailSheet` (deleted state)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:111393`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111393) | ad details-sell | 1440×1024 | ☐ | ☐ |
+
+### Hide ad
+
+Admin now: `ads/AdDetailSheet` (hidden state), `ads/ConfirmActionDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:111577`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111577) | ad details-sell | 1440×1024 | ☐ | ☐ |
+
+### Empty state (Ads)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:111130`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111130) | users - ads | 1440×1024 | ☐ | ☐ |
+| [`5634:112415`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112415) | ad details-report empty state | 1440×1024 | ☐ | ☐ |
+
+### Requests
+
+Admin now: `requests/UserRequestsTabContent`, `requests/IndividualRequestsView`, `requests/RequestDetailSheet`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:106684`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106684) | users - requests | 1440×1024 | ☐ | ☐ |
+| [`5634:112528`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112528) | Buttons | 68×34 | ☐ | ☐ |
+| [`5634:112532`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112532) | Buttons | 73×34 | ☐ | ☐ |
+| [`5634:109931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109931) | users - requests details | 1440×1024 | ☐ | ☐ |
+| [`5634:110224`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110224) | users - requests details 1 | 1440×1024 | ☐ | ☐ |
+| [`5634:110841`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110841) | users - requests details state | 1440×1024 | ☐ | ☐ |
+| [`5634:112536`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112536) | Dropdown (instance) | 147×112 | ☐ | ☐ |
+| [`5634:112537`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112537) | Dropdown (instance) | 147×180 | ☐ | ☐ |
+| [`10700:253888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253888) | users - plans | 1440×1002 | ☐ | ☐ |
+
+### Empty state (Requests)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107055`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107055) | users - requests | 1440×1024 | ☐ | ☐ |
+
+### Requests-Invoices
+
+Admin now: `requests/RequestDetailSheet` (invoices)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:106914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106914) | users - invoices | 1440×1024 | ☐ | ☐ |
+
+### Empty state (Requests-Invoices)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107146`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107146) | users - requests | 1440×1024 | ☐ | ☐ |
+
+### Opened pic
+
+Admin now: `requests/RequestDetailSheet` (photo viewer)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:110529`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110529) | users - requests details 8 | 1440×1024 | ☐ | ☐ |
+
+### Plans
+
+Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107233`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107233) | users - plans | 1440×1002 | ☐ | ☐ |
+
+### Plans (packages popup)
+
+Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5771:124050`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5771-124050) | user plans | 875×604 | ☐ | ☐ |
+| [`5634:107324`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107324) | plans | 1440×1024 | ☐ | ☐ |
+
+### Invoices
+
+Admin now: `invoices/UserInvoicesDiscountsTabContent`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107656`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107656) | users - invoices | 1440×1104 | ☐ | ☐ |
+
+### Empty state (Invoices)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109867`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109867) | users - invoices | 1440×1024 | ☐ | ☐ |
+| [`5634:106466`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106466) | activity dropdown | 147×116 | ☐ | ☐ |
+
+### Reports
+
+Admin now: `reports/UserReportsTabContent`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107809`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107809) | users - reports | 1440×1024 | ☐ | ☐ |
+
+### Report details
+
+Admin now: `reports/ReportDetailDrawer`, `reports/AssignReportModal`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109565`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109565) | users - report details | 1440×1024 | ☐ | ☐ |
+| [`5634:109716`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109716) | users - report details 1 | 1440×1024 | ☐ | ☐ |
+
+### Actions (Reports)
+
+Admin now: `ads/ConfirmActionDialog`, `ads/FeatureAdDialog`, `reports/AssignUserReportDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:112756`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112756) | popup | 500×270 | ☐ | ☐ |
+| [`5634:112862`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112862) | dropdown | 452×196 | ☐ | ☐ |
+| [`5634:112819`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112819) | toast | 445×58 | ☐ | ☐ |
+| [`5634:112766`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112766) | popup | 500×272 | ☐ | ☐ |
+
+### Empty state (Reports)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109500`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109500) | users - reports empty state | 1440×1024 | ☐ | ☐ |
+
+### Reviews
+
+Admin now: `ratings/UserRatingsTabContent`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:108975`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108975) | users - review | 1440×1342 | ☐ | ☐ |
+
+### Delete
+
+Admin now: `ratings/DeleteReviewDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:112560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112560) | delete ad popup | 500×267 | ☐ | ☐ |
+
+### Empty state (Reviews)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109360`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109360) | users - review empty state | 1440×1024 | ☐ | ☐ |
+
+### Audit log
+
+Admin now: `logs/UserLogsTabContent`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:107888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107888) | users - audit log | 1440×1024 | ☐ | ☐ |
+
+### Audit log details
+
+Admin now: `logs/LogDetailDrawer`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:108076`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108076) | users - audit log details | 1440×1024 | ☐ | ☐ |
+| [`5634:108496`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108496) | users - audit log details 1 | 1440×1024 | ☐ | ☐ |
+| [`5634:112724`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112724) | unhide ad popup | 500×500 | ☐ | ☐ |
+| [`5634:108752`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108752) | users - audit log details 2 | 1440×1024 | ☐ | ☐ |
+
+### Notes
+
+Admin now: `notes/UserNotesTabContent`, `notes/DeleteNoteDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109222`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109222) | users - notes | 1440×1024 | ☐ | ☐ |
+
+### Empty state (Notes)
+
+Admin now: empty state inside the tab next to it
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:109424`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109424) | users - notes empty state | 1440×1024 | ☐ | ☐ |
+
+### Change plan
+
+Admin now: `ChangePlanDrawer` + `change-plan/*` (details page: `packages/ChangePackageDrawer`)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`6105:74004`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-74004) | change plan-user | 500×1024 | ☐ | ☐ |
+| [`6105:73916`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73916) | change plan-user0 | 500×1024 | ☐ | ☐ |
+| [`6105:73828`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73828) | change plan-active | 500×1024 | ☐ | ☐ |
+| [`6105:73325`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73325) | users | 1440×1024 | ☐ | ☐ |
+| [`5634:113517`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113517) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:113530`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113530) | update ad success mess | 445×66 | ☐ | ☐ |
+
+### Coupoun
+
+Admin now: `AddCouponModal` + `add-coupon/*`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:112664`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112664) | hide ad popup | 500×428 | ☐ | ☐ |
+| [`5634:113126`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113126) | users - overview | 1440×1024 | ☐ | ☐ |
+
+### Features override
+
+Admin now: `packages/AddExceptionalFeatureDrawer`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:113558`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113558) | users - overview | 1440×1024 | ☐ | ☐ |
+| [`5634:113543`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113543) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`9062:138895`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9062-138895) | add user default | 500×1024 | ☐ | ☐ |
+
+### User profile: activity dropdown
+
+Admin now: `UserActivityDropdown` (the ⋮ menu on the user page)
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`5634:112892`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112892) | activity dropdown (instance) | 147×184 | ☐ | ☐ |
+
+## C. Plans (`5634:113766`)
+
+### Plans tab with the «باقات الإعلانات المتاحة» popup
+
+Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
+
+- [ ] Backend  
+- [ ] Wired  
+- [ ] Works
+
+| Node | Frame | Size | Design | Identical check |
+|---|---|---|:-:|:-:|
+| [`10700:253672`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253672) | user plans | 875×604 | ☐ | ☐ |
+| [`5634:113769`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113769) | plans | 1440×1024 | ☐ | ☐ |
+
+---
+
+103 frames in all. In the tables, change ☐ to ☑ when a frame is done.
