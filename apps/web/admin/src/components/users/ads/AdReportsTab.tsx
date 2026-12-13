@@ -2,7 +2,6 @@
 
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import { useState } from 'react'
-import { AlertTriangle } from 'lucide-react'
 
 // Reports on one ad (Figma 5634:111940 list, 5634:112267 details). Nothing
 // in the mobile app reports a listing yet, so on real data the list shows
@@ -107,7 +106,7 @@ function ReportRow({
               {/* Figma 5634:106459 */}
               <div
                 role="menu"
-                className="absolute left-0 top-6 w-[147px] bg-white rounded-md px-3 py-2 flex flex-col gap-0.5 shadow-[0_4px_6px_0_rgba(130,130,130,0.2),0_0_1px_0_rgba(130,130,130,0.32)] z-20"
+                className="absolute left-0 top-6 w-36.75 bg-white rounded-md px-3 py-2 flex flex-col gap-0.5 shadow-[0_4px_6px_0_rgba(130,130,130,0.2),0_0_1px_0_rgba(130,130,130,0.32)] z-20"
               >
                 <button
                   type="button"
@@ -152,7 +151,13 @@ function ReportRow({
   )
 }
 
-function Section({ label, children }: { label: string; children: React.ReactNode }) {
+function Section({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
   return (
     <div className="flex flex-col gap-3 w-full text-right">
       <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none text-[#6B6A6A] tracking-[0.26px]">
@@ -230,20 +235,38 @@ export function ReportDetailView({
                     {report.reporterEmail && (
                       <span className="flex items-center gap-1 min-w-0">
                         <span className="size-4 flex items-center justify-center shrink-0">
-                          <img src="/icons/header-mail.svg" width={14.3333} height={10.3333} alt="" />
+                          <img
+                            src="/icons/header-mail.svg"
+                            width={14.3333}
+                            height={10.3333}
+                            alt=""
+                          />
                         </span>
-                        <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] truncate" dir="ltr">
+                        <span
+                          className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] truncate"
+                          dir="ltr"
+                        >
                           {report.reporterEmail}
                         </span>
                       </span>
                     )}
                     {report.reporterEmail && report.reporterPhone && (
-                      <span className="text-[16px]" aria-hidden>·</span>
+                      <span className="text-[16px]" aria-hidden>
+                        ·
+                      </span>
                     )}
                     {report.reporterPhone && (
                       <span className="flex items-center gap-1 shrink-0">
-                        <img src="/icons/report-mobile.svg" width={16} height={16} alt="" />
-                        <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]" dir="ltr">
+                        <img
+                          src="/icons/report-mobile.svg"
+                          width={16}
+                          height={16}
+                          alt=""
+                        />
+                        <span
+                          className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]"
+                          dir="ltr"
+                        >
                           {report.reporterPhone}
                         </span>
                       </span>
@@ -259,7 +282,12 @@ export function ReportDetailView({
                   aria-label={`فتح حساب ${report.reporterName}`}
                   className="shrink-0 hover:opacity-70"
                 >
-                  <img src="/icons/report-open.svg" width={20} height={20} alt="" />
+                  <img
+                    src="/icons/report-open.svg"
+                    width={20}
+                    height={20}
+                    alt=""
+                  />
                 </a>
               )}
             </div>
@@ -276,7 +304,7 @@ export function ReportDetailView({
             <>
               {divider}
               <Section label="التفاصيل">
-                <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
+                <p className="text-[14px] font-medium leading-normal tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
                   {report.details}
                 </p>
               </Section>
@@ -333,32 +361,35 @@ export function ReportsList({
   return (
     // Figma 5634:112042
     <div className="flex flex-col gap-4 w-full pb-5 font-['Cairo']" dir="rtl">
-      <div className="border-b border-[#ECECEC] flex items-stretch w-full">
-        {[
-          { label: 'إجمالي البلاغات', value: reports.length },
-          { label: 'بلاغات مفتوحة', value: openCount },
-          { label: 'بلاغات مغلقة', value: closedCount },
-        ].map((stat, idx) => (
-          <div
-            key={stat.label}
-            className={`flex-1 flex flex-col gap-2.5 px-5 pt-2.5 pb-3 ${
-              idx > 0 ? 'border-r border-[#ECECEC]' : ''
-            }`}
-          >
-            <p className="text-[13px] font-medium leading-[1.2] text-[#6B6A6A] whitespace-nowrap">
-              {stat.label}
-            </p>
-            <p className="h-2.5 flex items-center text-[14px] font-bold leading-none text-[#111111]">
-              {stat.value}
-            </p>
-          </div>
-        ))}
-      </div>
+      {reports.length > 0 && (
+        <div className="border-b border-[#ECECEC] flex items-stretch w-full">
+          {[
+            { label: 'إجمالي البلاغات', value: reports.length },
+            { label: 'بلاغات مفتوحة', value: openCount },
+            { label: 'بلاغات مغلقة', value: closedCount },
+          ].map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`flex-1 flex flex-col gap-2.5 px-5 pt-2.5 pb-3 ${
+                idx > 0 ? 'border-r border-[#ECECEC]' : ''
+              }`}
+            >
+              <p className="text-[13px] font-medium leading-[1.2] text-[#6B6A6A] whitespace-nowrap">
+                {stat.label}
+              </p>
+              <p className="h-2.5 flex items-center text-[14px] font-bold leading-none text-[#111111]">
+                {stat.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {reports.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 px-6 text-center w-full min-h-75">
-          <AlertTriangle className="w-16 h-16 text-[#111111] stroke-[1.5] mb-4" />
-          <h3 className="text-[18px] font-bold text-[#111111]">
+        // Figma 5634:112517: 100px under the tabs
+        <div className="flex flex-col gap-3 items-center text-center w-full pt-25">
+          <img src="/icons/empty-reports.svg" width={112} height={77} alt="" />
+          <h3 className="text-[16px] font-bold leading-normal text-[#111111]">
             لا توجد أي بلاغات لهذا الاعلان
           </h3>
         </div>

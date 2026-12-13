@@ -459,14 +459,18 @@ Checked locally: hiding AD101 with a reason shows the box at the frame's place (
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass: the ads tab with nothing to show (`5634:111211`): the frame's gold megaphone, title 16 and the grey line, 48px under the filters, no card around it (also for a filter with no ads). The reports tab with no reports (`5634:112517`): no counts row, the gold warning icon 100px under the tabs, «لا توجد أي بلاغات لهذا الاعلان» (the frame's «بلاغلات» is a typo). Nothing to wire.
+
+Checked locally: icon 48px under the filters (as the frame) and the reports icon at y239 (frame 238).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:111130`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111130) | users - ads | 1440×1024 | ☐ | ☐ |
-| [`5634:112415`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112415) | ad details-report empty state | 1440×1024 | ☐ | ☐ |
+| [`5634:111130`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111130) | users - ads | 1440×1024 | ☑ | ☑ |
+| [`5634:112415`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112415) | ad details-report empty state | 1440×1024 | ☑ | ☑ |
 
 ### Requests
 
