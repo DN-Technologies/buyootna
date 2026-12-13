@@ -1,6 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { AdminUsersService } from './admin-users.service';
+import { AdminUsersListService } from './admin-users-list.service';
+import { AdminUserDetailService } from './admin-user-detail.service';
+import { AdminUserAccountService } from './admin-user-account.service';
+import { AdminUsersNotifyService } from './admin-users-notify.service';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { MailService } from '../../../../core/mail/mail.service';
@@ -96,6 +100,10 @@ describe('AdminUsersService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AdminUsersService,
+        AdminUsersListService,
+        AdminUserDetailService,
+        AdminUserAccountService,
+        AdminUsersNotifyService,
         {
           provide: PrismaService,
           useValue: prisma,
