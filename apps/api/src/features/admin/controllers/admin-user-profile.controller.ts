@@ -156,8 +156,12 @@ export class AdminUserProfileController {
   @ApiOperation({ summary: 'Update an internal admin note' })
   @ApiParam({ name: 'id', description: 'Note ID' })
   @ApiCommonErrors()
-  async updateNote(@Param('id') id: string, @Body() dto: AdminUpdateNoteDto) {
-    return this.adminService.updateNote(id, dto);
+  async updateNote(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') id: string,
+    @Body() dto: AdminUpdateNoteDto,
+  ) {
+    return this.adminService.updateNote(id, dto, reqUser.userId);
   }
 
   @Delete('notes/:id')

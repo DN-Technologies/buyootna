@@ -407,8 +407,12 @@ export class AdminService {
     return this.adminNotesService.createNote(userId, dto, authorAdminId);
   }
 
-  async updateNote(noteId: string, dto: AdminUpdateNoteDto) {
-    return this.adminNotesService.updateNote(noteId, dto);
+  async updateNote(
+    noteId: string,
+    dto: AdminUpdateNoteDto,
+    adminUserId?: string,
+  ) {
+    return this.adminNotesService.updateNote(noteId, dto, adminUserId);
   }
 
   async deleteNote(noteId: string) {

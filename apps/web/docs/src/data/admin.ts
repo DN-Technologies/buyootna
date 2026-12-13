@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-notes-tab",
+      title: {
+        en: "A user's «ملاحظات» tab as in Figma; only its author edits a note",
+        ar: "تبويب «ملاحظات» للمستخدم كما في فيجما؛ ولا يعدّل الملاحظة إلا كاتبها",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › ملاحظات (Figma 5634:109222): the admins' internal notes on the account, newest first, each with its title, text and «author · منذ …». Write one in «اكتب ملاحظة داخلية....» and press «اضف الملاحظة». The pencil shows on your own notes only: it puts the text back in the box and the button reads «تحديث الملاحظة». The bin deletes any note after a confirmation.",
+        ar: "تفاصيل المستخدم › ملاحظات (فيجما 5634:109222): ملاحظات المشرفين الداخلية على الحساب، الأحدث أولاً، لكل منها عنوانها ونصها و«الكاتب · منذ …». اكتب ملاحظة في «اكتب ملاحظة داخلية....» واضغط «اضف الملاحظة». ويظهر القلم على ملاحظاتك فقط: يعيد النص إلى المربع ويصير الزر «تحديث الملاحظة». وتحذف سلة المهملات أي ملاحظة بعد التأكيد.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new note appears at the top with your name and «الآن».",
+          "Another admin's note has no pencil, and the API refuses to edit it (403).",
+          "A failed save shows the server's message under the box.",
+        ],
+        ar: [
+          "تظهر الملاحظة الجديدة في الأعلى باسمك و«الآن».",
+          "لا قلم على ملاحظة مشرف آخر، ويرفض الخادم تعديلها (403).",
+          "يظهر سبب فشل الحفظ تحت المربع.",
+        ],
+      },
+      testScenarios: {
+        en: ["Sign in as two admins, each adds a note to the same test user, then each opens that user › ملاحظات."],
+        ar: ["سجّل الدخول بمشرفين، يضيف كل منهما ملاحظة للمستخدم التجريبي نفسه، ثم يفتح كل منهما ذلك المستخدم › ملاحظات."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-audit-log-tab",
       title: {
         en: "A user's «السجل» tab as in Figma: what each action was about, who and when",

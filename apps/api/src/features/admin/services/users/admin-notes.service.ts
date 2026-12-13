@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { AdminCreateNoteDto, AdminUpdateNoteDto } from '../../dto/admin-note.dto';
 
@@ -34,11 +38,24 @@ export class AdminNotesService {
     });
   }
 
-  async updateNote(noteId: string, dto: AdminUpdateNoteDto) {
+  // Only its author edits a note (Figma 5634:109222 shows the pencil on
+  // one's own notes); a note whose author was removed stays editable
+  async updateNote(
+    noteId: string,
+    dto: AdminUpdateNoteDto,
+    adminUserId?: string,
+  ) {
     const existing = await this.prisma.adminNote.findUnique({
       where: { id: noteId },
     });
     if (!existing) throw new NotFoundException('الملاحظة غير موجودة');
+    if (
+      adminUserId &&
+      existing.authorAdminId &&
+      existing.authorAdminId !== adminUserId
+    ) {
+      throw new ForbiddenException('يعدّل الملاحظة كاتبها فقط');
+    }
 
     return this.prisma.adminNote.update({
       where: { id: noteId },

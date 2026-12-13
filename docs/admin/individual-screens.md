@@ -788,13 +788,19 @@ Checked locally: the three kinds of entry as their frames; republishing from a h
 
 Admin now: `notes/UserNotesTabContent`, `notes/DeleteNoteDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109222`): cards (title, text, «author · منذ …»), newest first, scrolling past 300px; the pencil only on one's own notes, the bin on all; the composer «اكتب ملاحظة داخلية....» with «اضف الملاحظة» / «إلغاء» (the frame's «إالغاء» is a typo); editing fills the composer and the button reads «تحديث الملاحظة»; a failed save shows the server's message.
+
+Backend: `PATCH /admin/notes/:id` now takes the signed-in admin and refuses another admin's note (403, «يعدّل الملاحظة كاتبها فقط»); a note whose author was removed stays editable. Deleting is open to every admin, as the frame shows the bin on every card.
+
+Checked locally: added and edited a note; another admin's note shows no pencil and the API answers 403 to editing it.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109222`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109222) | users - notes | 1440×1024 | ☐ | ☐ |
+| [`5634:109222`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109222) | users - notes | 1440×1024 | ☑ | ☑ |
 
 ### Empty state (Notes)
 
