@@ -749,13 +749,19 @@ Design pass (`5634:109417`): the gold outline star with its shadow, «لا تو�
 
 Admin now: `logs/UserLogsTabContent`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:107888`): the table as the frame, edge to edge in its card: «رقم العملية» (a short stable reference, «LOG-3F2A9C»: entries have no running number), «الاجراء» with what it was about on a second line, «المسؤل» with the avatar and «name (مشرف)» or «النظام», «8 يوليو 2026 - 10:30 ص», «عرض»; the shared pager under the card (it was «صفحة 1 من 3» with arrows), now showing up to five page numbers.
+
+Backend: each entry adds `targetLabel` (`audit-target-label.rules.ts`, one query each for ads and reports): an ad «شقة للبيع بالسالمية» (a deleted one from its D34 copy), «بلاغ RP-…», «الباقة الذهبية», a coupon's name, «حظر / إيقاف / تفعيل الحساب», a notice's title. The admin's name falls back to their email instead of «مشرف». Tests added.
+
+Checked locally (21 entries): labels on every row but one ad deleted before D34 kept copies.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107888) | users - audit log | 1440×1024 | ☐ | ☐ |
+| [`5634:107888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107888) | users - audit log | 1440×1024 | ☑ | ☑ |
 
 ### Audit log details
 

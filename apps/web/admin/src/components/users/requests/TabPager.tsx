@@ -10,6 +10,7 @@ export default function TabPager({
   total,
   noun,
   onPage,
+  divided = true,
 }: {
   page: number
   pages: number
@@ -17,9 +18,11 @@ export default function TabPager({
   total: number
   noun: string
   onPage: (page: number) => void
+  // The line above it: inside a card yes, under a card (السجل) no
+  divided?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between px-4 py-3 h-14 border-t border-[#ECECEC]">
+    <div className={`flex items-center justify-between px-4 py-3 h-14 ${divided ? 'border-t border-[#ECECEC]' : ''}`}>
       <p className="text-[12px] leading-[18px] text-[#A0A0A0]">
         {shown} من {total} {noun}
       </p>
@@ -40,7 +43,10 @@ export default function TabPager({
           السابق
         </button>
         <div className="flex items-center gap-1.5">
-          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+          {/* Up to five numbers around the current page */}
+          {Array.from({ length: Math.min(pages, 5) }, (_, i) =>
+            Math.min(Math.max(1, page - 2), Math.max(1, pages - 4)) + i,
+          ).map((n) => (
             <button
               key={n}
               type="button"

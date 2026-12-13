@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-audit-log-tab",
+      title: {
+        en: "A user's «السجل» tab as in Figma: what each action was about, who and when",
+        ar: "تبويب «السجل» للمستخدم كما في فيجما: موضوع كل إجراء ومن قام به ومتى",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › السجل (Figma 5634:107888): every admin action on the account, newest first, 10 a page: a short reference («LOG-3F2A9C»), the action with what it was about («حذف اعلان / شقة للبيع بالسالمية», «تغيير الباقة / الباقة الذهبية», «حل بلاغ / بلاغ RP-1025»), the admin («name (مشرف)», or «النظام»), «8 يوليو 2026 - 10:30 ص» and «عرض».",
+        ar: "تفاصيل المستخدم › السجل (فيجما 5634:107888): كل إجراء إداري على الحساب، الأحدث أولاً، 10 في الصفحة: مرجع قصير («LOG-3F2A9C»)، والإجراء مع موضوعه («حذف اعلان / شقة للبيع بالسالمية»، «تغيير الباقة / الباقة الذهبية»، «حل بلاغ / بلاغ RP-1025»)، والمشرف («الاسم (مشرف)» أو «النظام»)، و«8 يوليو 2026 - 10:30 ص»، و«عرض».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Each row says what the action was about when there is something to name.",
+          "The admin's name shows (their email when the account has no name).",
+          "The pager counts the real entries.",
+        ],
+        ar: [
+          "يذكر كل صف موضوع الإجراء متى كان له ما يُسمّى.",
+          "يظهر اسم المشرف (أو بريده إن لم يكن للحساب اسم).",
+          "الصفحات تعدّ العمليات الحقيقية.",
+        ],
+      },
+      testScenarios: {
+        en: ["Hide an ad and change the plan of a test user, then open that user › السجل."],
+        ar: ["أخفِ إعلاناً وغيّر باقة مستخدم تجريبي، ثم افتح ذلك المستخدم › السجل."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-reports-tab",
       title: {
         en: "A user's «البلاغات» tab as in Figma: counts and report cards",

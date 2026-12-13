@@ -39,6 +39,8 @@ export interface AdminLogRow {
   action: BackendAdminActionType
   targetType: string
   targetId: string | null
+  // «شقة للبيع بالسالمية», «الباقة الفضية»… (null when there's nothing to name)
+  targetLabel?: string | null
   actorType: 'ADMIN' | 'SYSTEM'
   actorAdmin: AdminLogActor | null
   // Only on GET /admin/logs: the account the action was about

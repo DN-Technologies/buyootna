@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { AdminActionType, Prisma } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { auditTargetLabels } from './audit-target-label.rules';
 
 export interface AdminAuditLogParams {
   actorAdminId?: string;
@@ -56,7 +57,7 @@ export class AdminAuditLogService {
       this.prisma.adminActionLog.findMany({
         where,
         include: {
-          actorAdmin: { select: { id: true, name: true } },
+          actorAdmin: { select: { id: true, name: true, email: true } },
           targetUser: { select: { id: true, name: true, email: true } },
         },
         orderBy: { createdAt: 'desc' },
@@ -65,6 +66,7 @@ export class AdminAuditLogService {
       }),
       this.prisma.adminActionLog.count({ where }),
     ]);
+    const labels = await auditTargetLabels(this.prisma, rows);
 
     return {
       data: rows.map((row) => ({
@@ -72,9 +74,14 @@ export class AdminAuditLogService {
         action: row.action,
         targetType: row.targetType,
         targetId: row.targetId,
+        // «شقة للبيع بالسالمية», «الباقة الفضية»… (the table's second line)
+        targetLabel: labels.get(row.id) ?? null,
         actorType: row.actorType,
         actorAdmin: row.actorAdmin
-          ? { id: row.actorAdmin.id, name: row.actorAdmin.name || 'مشرف' }
+          ? {
+              id: row.actorAdmin.id,
+              name: row.actorAdmin.name || row.actorAdmin.email || 'مشرف',
+            }
           : null,
         targetUser: row.targetUser
           ? {
