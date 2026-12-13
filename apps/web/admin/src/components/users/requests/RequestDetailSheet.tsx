@@ -1,12 +1,13 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Phone, MessageCircle, Star } from 'lucide-react'
 import type { UserRequestItem } from './UserRequestsTabContent'
 import { STATUS_LABELS, STATUS_STYLES } from './requests.types'
 import type { RequestCompany } from './requests.types'
 import { formatArabicDate } from '@/lib/property-labels'
+import PhotoViewer from './PhotoViewer'
 
 export interface RequestDetailSheetProps {
   request: UserRequestItem
@@ -84,6 +85,7 @@ export default function RequestDetailSheet({
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [onClose])
 
+  const [viewing, setViewing] = useState<string | null>(null)
   const client = showClient ? request.client : undefined
   const images = request.images || []
   const isPublic = request.type === 'public'
@@ -206,12 +208,11 @@ export default function RequestDetailSheet({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {images.map((url) => (
-                    <a
+                    <button
                       key={url}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-9.75 flex items-center gap-2 px-2.75 rounded-[11.5px] border border-[#E2E8F0] bg-[#F9FAFE] max-w-full hover:bg-white"
+                      type="button"
+                      onClick={() => setViewing(url)}
+                      className="h-9.75 flex items-center gap-2 px-2.75 rounded-[11.5px] border border-[#E2E8F0] bg-[#F9FAFE] max-w-full cursor-pointer hover:bg-white"
                     >
                       <img
                         src="/icons/attach-file.svg"
@@ -225,7 +226,7 @@ export default function RequestDetailSheet({
                       >
                         {fileName(url)}
                       </span>
-                    </a>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -297,6 +298,7 @@ export default function RequestDetailSheet({
           )}
         </div>
       </div>
+      {viewing && <PhotoViewer src={viewing} onClose={() => setViewing(null)} />}
     </div>
   )
 }

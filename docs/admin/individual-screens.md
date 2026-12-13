@@ -549,15 +549,19 @@ Design pass (`5634:107225`): the gold receipt icon, «لا توجد فواتير
 
 ### Opened pic
 
-Admin now: `requests/RequestDetailSheet` (photo viewer)
+Admin now: `requests/PhotoViewer` from `requests/RequestDetailSheet`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:110840`): a request's photo under «مرفقات» opens in the frame's 798×615 box (#2E2C36 behind it), centred over the page and the sheet, the photo fitted inside; a click outside or Escape closes only the viewer (it used to open the photo in a new tab). Nothing to wire.
+
+Checked locally: the box at (321, 205) 798×615, as the frame; Escape leaves the sheet open.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:110529`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110529) | users - requests details 8 | 1440×1024 | ☐ | ☐ |
+| [`5634:110529`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-110529) | users - requests details 8 | 1440×1024 | ☑ | ☑ |
 
 ### Plans
 
