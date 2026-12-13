@@ -57,6 +57,8 @@ export interface UserRow {
   adsCount?: number | string
   accountStatus: 'نشط' | 'محظور' | 'موقوف'
   registrationDate: string
+  // dd/mm/yyyy; filled by the API in phase 2 (ban dialog's «ينتهي في»)
+  planExpiresAt?: string
 }
 
 interface UserTableProps {
@@ -399,7 +401,9 @@ export default function UserTable({
                           }}
                           onToggleBlock={() => {
                             if (user.accountStatus === 'محظور') {
-                              onStatusChange?.(user, 'active')
+                              // D20: confirm with the reactivate dialog
+                              if (onReactivateUser) onReactivateUser(user)
+                              else onStatusChange?.(user, 'active')
                             } else {
                               if (onBlockUser) {
                                 onBlockUser(user)

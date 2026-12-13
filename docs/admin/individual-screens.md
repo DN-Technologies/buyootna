@@ -51,6 +51,9 @@ Still open:
 - [x] **D17. «مدة التعطيل».** Answered: a number of days, as the design; empty = until an admin reactivates.
 - [x] **D18. When the days are over.** Answered: reactivate automatically (phase 2 job, logged).
 
+- [x] **D19. A banned user's plan.** Answered: freeze it: days stop counting, ads hidden; lifting the ban gives them back. No refund.
+- [x] **D20. Lifting a ban.** Answered: confirm first, with the reactivate dialog's design.
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -214,14 +217,19 @@ Phase 2 for this group: the API stores the days and the reason, reactivates auto
 
 Admin now: `BlockUserModal`
 
+Design pass: the frame's icon, labels, «(اختياري)», placeholder «سبب الحظر...», textarea and checkboxes; no blur; the warning names «الباقة …» and adds «ينتهي في …» once the API sends the plan's end date (`planExpiresAt`, phase 2). Lifting a ban now asks first (D20) with the reactivate dialog's design, worded «إلغاء حظر المستخدم». Checked on screen: ban → «محظور», menu «إلغاء حظر المستخدم» → confirm → «نشط»; 483px against the frame's 482. `5634:69931` is the dialog over the older page (with tabs); its page part waits on Main.
+
+Phase 2 for this group: the API stores the reason, sends the email, blocks a new account with the same email when ticked, freezes the plan and hides the ads while banned (D19), and sends `planExpiresAt`.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:70377`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70377) | banned user | 500×482 | ☐ | ☐ |
-| [`5634:69931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69931) | users | 1440×1024 | ☐ | ☐ |
+| [`5634:70377`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70377) | banned user | 500×482 | ☑ | ☑ |
+| [`5634:69931`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69931) | users | 1440×1024 | ☑ | ☐ |
 
 ### Change plan
 

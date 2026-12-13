@@ -382,7 +382,11 @@ export function useUsersPage() {
     try {
       await updateUserStatus(user.id, 'active')
       await loadUsers()
-      showToast(`تم إعادة تفعيل حساب “${user.name || user.email}” بنجاح`)
+      showToast(
+        user.accountStatus === 'محظور'
+          ? `تم إلغاء حظر “${user.name || user.email}” بنجاح`
+          : `تم إعادة تفعيل حساب “${user.name || user.email}” بنجاح`,
+      )
     } catch (err) {
       console.error('Failed to reactivate user:', err)
       showToast('حدث خطأ أثناء إعادة تفعيل الحساب')

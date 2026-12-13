@@ -9,6 +9,41 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-ban-unban",
+      title: {
+        en: "Ban a user and lift the ban, with a confirmation each way",
+        ar: "حظر المستخدم ورفع الحظر، مع تأكيد في الحالتين",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «حظر المستخدم» opens Figma 5634:70377: a warning that names the user and, when they have a paid plan, «الباقة …» (plus «ينتهي في …» once the API sends the end date), an optional reason, «ارسال اشعار للمستخدم عبر البريد الالكتروني.» and «منع إنشاء حساب جديد بنفس البريد.», both unticked. «حظر المستخدم» sets the account to محظور. On a banned account the menu shows «إلغاء حظر المستخدم», which now asks first (owner decision D20) in the reactivate dialog's design, and sets it back to نشط. Today the API saves only the status; the reason, the email, blocking a new account and freezing the plan (D19: days stop, ads hidden, given back on unban) come in phase 2.",
+        ar: "قائمة ⋮ › «حظر المستخدم» تفتح فيجما 5634:70377: تحذير باسم المستخدم، ومع باقة مدفوعة «الباقة …» (و«ينتهي في …» حين يرسل الخادم تاريخ الانتهاء)، وسبب اختياري، و«ارسال اشعار للمستخدم عبر البريد الالكتروني.» و«منع إنشاء حساب جديد بنفس البريد.» غير مفعّلين. و«حظر المستخدم» يجعل الحساب محظوراً. وفي الحساب المحظور تُظهر القائمة «إلغاء حظر المستخدم» التي تطلب التأكيد الآن (قرار المالك D20) بتصميم نافذة إعادة التفعيل، وتعيده نشطاً. واليوم يحفظ الخادم الحالة فقط؛ أما السبب والبريد ومنع الحساب الجديد وتجميد الباقة (D19: تتوقف الأيام وتُخفى الإعلانات وتعود عند رفع الحظر) ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The ban dialog matches Figma 5634:70377 at 1440px; both boxes start unticked.",
+          "After «حظر المستخدم» the row shows محظور (red) and its menu «إلغاء حظر المستخدم».",
+          "«إلغاء حظر المستخدم» opens a confirmation titled the same; confirming shows نشط and «تم إلغاء حظر …».",
+        ],
+        ar: [
+          "نافذة الحظر مطابقة لفيجما 5634:70377 بعرض 1440px؛ والخياران غير مفعّلين في البداية.",
+          "بعد «حظر المستخدم» يظهر الصف محظوراً (بالأحمر) وفي قائمته «إلغاء حظر المستخدم».",
+          "«إلغاء حظر المستخدم» يفتح تأكيداً بالعنوان نفسه؛ والتأكيد يُظهر نشط و«تم إلغاء حظر …».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user › حظر المستخدم › write a reason › حظر المستخدم: the status reads محظور.",
+          "⋮ on the same user › إلغاء حظر المستخدم: a confirmation opens; confirm: the status reads نشط.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم › حظر المستخدم › اكتب سبباً › حظر المستخدم: الحالة محظور.",
+          "⋮ عند المستخدم نفسه › إلغاء حظر المستخدم: يظهر تأكيد؛ أكّد: الحالة نشط.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-suspend-reactivate",
       title: {
         en: "Suspend and reactivate an account from the users list, as in Figma",

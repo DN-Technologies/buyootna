@@ -48,6 +48,9 @@ export default function ReactivateUserModal({
   }
 
   const displayName = user.name || user.email.split('@')[0] || 'المستخدم'
+  // D20: a banned account gets the same dialog, worded for lifting a ban
+  const isBanned = user.accountStatus === 'محظور'
+  const actionLabel = isBanned ? 'إلغاء حظر المستخدم' : 'إعادة التفعيل'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-['Cairo']">
@@ -87,13 +90,14 @@ export default function ReactivateUserModal({
                 className="text-[18px] font-bold text-[#111111] leading-normal"
                 data-node-id="5634:70403"
               >
-                إعادة تفعيل الحساب
+                {isBanned ? 'إلغاء حظر المستخدم' : 'إعادة تفعيل الحساب'}
               </h3>
               <p
                 className="text-[14px] font-normal text-[#6B6A6A] leading-[1.5] tracking-[-0.408px] [text-box:trim-both_cap_alphabetic]"
                 data-node-id="5634:70404"
               >
-                هل تريد إعادة تفعيل “{displayName}” ؟ سيتمكن المستخدم من تسجيل
+                {isBanned ? 'هل تريد إلغاء حظر' : 'هل تريد إعادة تفعيل'} “
+                {displayName}” ؟ سيتمكن المستخدم من تسجيل
                 الدخول واستخدام جميع الخدمات مرة أخرى.
               </p>
             </div>
@@ -150,7 +154,7 @@ export default function ReactivateUserModal({
                 <span>جاري التفعيل...</span>
               </>
             ) : (
-              <span>إعادة التفعيل</span>
+              <span>{actionLabel}</span>
             )}
           </button>
 
