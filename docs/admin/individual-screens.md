@@ -906,14 +906,16 @@ Checked locally on a test user: a notice sent; suspend → «موقوف» and th
 
 Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass: `10700:253672` is the same popup as `5771:124050` (B › Plans (packages popup)), and `5634:113769` is it over the user's «الباقات» tab (`5634:107324`, B › Plans); both were built and checked there. Rechecked on screen: 875px wide like the frame; its height follows each plan's feature list (the frame's gold plan lists five, the local one two: 528px against 604, the same rows and spacing). «شراء الباقة» stays grey until a bundle is ticked, as in B. No code change.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`10700:253672`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253672) | user plans | 875×604 | ☐ | ☐ |
-| [`5634:113769`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113769) | plans | 1440×1024 | ☐ | ☐ |
+| [`10700:253672`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253672) | user plans | 875×604 | ☑ | ☑ |
+| [`5634:113769`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113769) | plans | 1440×1024 | ☑ | ☑ |
 
 ---
 
