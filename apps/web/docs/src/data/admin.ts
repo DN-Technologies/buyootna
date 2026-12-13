@@ -379,6 +379,7 @@ export const admin: DocSection = {
           "updateUserStatus reflects immediately in the table (and ideally on that user's own next login/session), and deleteUser removes the user everywhere (their listings, chats, etc. handled per business rule, not left dangling).",
           "With the default order (newest first) the list is ordered by each account's newest profile, so an account that just added a company or office moves to the top of its tab; sorting by name is unchanged.",
           "The page matches Figma 5634:68341: «اضافة فرد» (dark, leftmost) and «تصدير البيانات» without icons; the four stat cards (إجمالي الأفراد / نشط / محظور / موقوف) are grey and sit inside the header; search, الحالة, الاشتراك and تاريخ التسجيل are a full-width row under it (no «النوع» filter: the side menu picks the type); rows are 48px with name and email (or phone), dates read «2 ديسمبر 2026»; the pages are under the table, the count on the right. The side menu lists الأفراد, المكاتب العقارية, الشركات in that order.",
+          "Selecting rows (Figma 5634:69044) shows a full-width bar under the filters: «n محدد», ارسال اشعار جماعي, تصدير, ايقاف, a red حظر, and «إلغاء ×» on the left, which clears the selection. Checkboxes are the Figma ones (navy tick when chosen) and chosen rows stay white.",
         ],
         ar: [
           "التبديل بين تبويبات الكل/فرد/مكتب عقاري/شركة يفلتر الجدول للحسابات التي هي، أو أضافت، تلك الهوية (الفرد الذي أضاف شركة لاحقاً يظهر أيضاً تحت شركة بنوع شركة وحالة الاعتماد)، مع مجاميع إجمالية صحيحة.",
@@ -387,6 +388,7 @@ export const admin: DocSection = {
           "updateUserStatus ينعكس فوراً في الجدول (ومن الناحية المثالية في جلسة/دخول ذلك المستخدم التالي)، وdeleteUser يحذف المستخدم من كل مكان (إعلاناته، محادثاته، إلخ تُعالَج حسب قاعدة العمل المحددة، لا أن تُترك معلَّقة).",
           "بالترتيب الافتراضي (الأحدث أولاً) تُرتَّب القائمة حسب أحدث ملف في كل حساب، فالحساب الذي أضاف شركة أو مكتباً للتو ينتقل إلى أعلى تبويبه؛ والترتيب بالاسم لم يتغير.",
           "الصفحة مطابقة لفيجما 5634:68341: «اضافة فرد» (داكن، في أقصى اليسار) و«تصدير البيانات» بلا أيقونات؛ بطاقات الإحصاء الأربع (إجمالي الأفراد / نشط / محظور / موقوف) رمادية داخل الترويسة؛ البحث والحالة والاشتراك وتاريخ التسجيل صف بعرض الصفحة تحتها (لا فلتر «النوع»: القائمة الجانبية تختار النوع)؛ الصفوف 48px بالاسم والبريد (أو الهاتف)، والتاريخ «2 ديسمبر 2026»؛ والصفحات تحت الجدول والعدد على اليمين. والقائمة الجانبية: الأفراد ثم المكاتب العقارية ثم الشركات.",
+          "تحديد صفوف (فيجما 5634:69044) يُظهر شريطاً بعرض الصفحة تحت التصفية: «n محدد» وارسال اشعار جماعي وتصدير وايقاف وحظر بالأحمر، و«إلغاء ×» على اليسار يلغي التحديد. ومربعات التحديد كما في فيجما (علامة كحلية عند الاختيار) والصفوف المختارة تبقى بيضاء.",
         ],
       },
       testScenarios: {

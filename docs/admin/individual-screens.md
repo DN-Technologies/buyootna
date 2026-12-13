@@ -38,6 +38,8 @@ Still open:
 - [x] **D9. Top bar.** Answered: **build all of it now** (design in phase 1; search, chat and notifications get their backend in phase 2).
 - [x] **D10. Side menu.** Answered: **keep the admin's real pages**; add the design's items once their pages are built.
 
+- [ ] **D11. «تحديد الكل» in the table header.** The admin has a select-all box in the header row; the users-list frames don't. Keep it (select a whole page at once) or remove it?
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -100,13 +102,15 @@ Backend list (phase 2): send `createdAt` with each row so recent sign-ups read �
 
 Admin now: `SelectedUsersActions`
 
+Design pass (`feat/admin-users-list-design`): the bar «3 محدد · ارسال اشعار جماعي · تصدير · ايقاف · حظر · إلغاء» is a full-width band under the filters, as the frame; checkboxes are the Figma icons; selected rows stay white. Identical check open: the admin keeps a «تحديد الكل» box in the table header, which the frame doesn't have (D11). The frame's title says «المستخدمون» while Main says «الأفراد»; the admin follows Main.
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:69044`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69044) | users - selected | 1440×1145 | ☐ | ☐ |
+| [`5634:69044`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69044) | users - selected | 1440×1145 | ☑ | ☐ |
 
 ### Dropdown
 

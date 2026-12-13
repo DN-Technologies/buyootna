@@ -65,6 +65,18 @@ function UsersPageContent() {
         />
       </div>
 
+      {/* Rows selected: a full-width bar under the filters (Figma 5634:69156) */}
+      <div className="-mx-6 md:-mx-8">
+        <SelectedUsersActions
+          selectedCount={selection.selectedIds.length}
+          onClearSelection={selection.handleClearSelection}
+          onBulkNotification={selection.handleBulkNotification}
+          onBulkExport={selection.handleBulkExport}
+          onBulkSuspend={selection.handleBulkSuspend}
+          onBulkBlock={selection.handleBulkBlock}
+        />
+      </div>
+
       {/* Error Alert Banner */}
       {error && (
         <div className="mt-5 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg font-['Cairo'] text-sm flex items-center justify-between">
@@ -80,16 +92,6 @@ function UsersPageContent() {
 
       {/* The table card (Figma 5634:68426) */}
       <div className="mt-5 bg-white border border-[#ECECEC] rounded-lg flex flex-col gap-0 overflow-hidden pb-3">
-        {/* Selected Users Bulk Action Toolbar (Figma 5634:69044) */}
-        <SelectedUsersActions
-          selectedCount={selection.selectedIds.length}
-          onClearSelection={selection.handleClearSelection}
-          onBulkNotification={selection.handleBulkNotification}
-          onBulkExport={selection.handleBulkExport}
-          onBulkSuspend={selection.handleBulkSuspend}
-          onBulkBlock={selection.handleBulkBlock}
-        />
-
         <UserTable
           users={data.data}
           selectedIds={selection.selectedIds}

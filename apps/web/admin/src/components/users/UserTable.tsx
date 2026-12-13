@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useCallback, useState } from 'react'
-import { Eye, MoreVertical, Check } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
+import { Eye, MoreVertical } from 'lucide-react'
 import Skeleton from '@/components/ui/Skeleton'
 import UserActivityDropdown from './UserActivityDropdown'
 import { IDENTITY_TYPE_LABELS } from './IdentitySwitcher'
@@ -24,6 +25,18 @@ const MONTHS = [
 ]
 
 /** "02/12/2026" (the API's dd/mm/yyyy) → «2 ديسمبر 2026»; anything else as is. */
+/** The Figma checkbox (Icons / Funcational / Common / Check box). */
+function CheckboxIcon({ checked }: { checked: boolean }) {
+  return (
+    <img
+      src={checked ? '/icons/checkbox-on.svg' : '/icons/checkbox-off.svg'}
+      alt=""
+      width={18}
+      height={18}
+    />
+  )
+}
+
 export function formatRegistrationDate(value: string): string {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value ?? '')
   if (!m) return value
@@ -193,14 +206,11 @@ export default function UserTable({
                   <button
                     type="button"
                     onClick={handleToggleSelectAll}
-                    className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
-                      allSelected
-                        ? 'bg-primary border-primary text-white'
-                        : 'border-[#D0D5DD] bg-white hover:border-gray-400'
-                    }`}
+                    className="w-4.5 h-4.5 flex items-center justify-center cursor-pointer shrink-0"
                     aria-label="تحديد الكل"
+                    aria-pressed={allSelected}
                   >
-                    {allSelected && <Check className="w-3 h-3 stroke-3" />}
+                    <CheckboxIcon checked={allSelected} />
                   </button>
                 </span>
                 <span className="font-semibold text-[12px] text-[#6B6A6A]">
@@ -272,7 +282,7 @@ export default function UserTable({
                 <tr
                   key={user.id}
                   className={`h-12 border-b-[0.5px] border-[#ECECEC] transition-colors ${
-                    isSelected ? 'bg-[#F9FAFE]' : 'bg-white hover:bg-[#F8FAFC]'
+                    'bg-white hover:bg-[#F8FAFC]'
                   }`}
                   data-node-id="5634:69176"
                 >
@@ -283,14 +293,11 @@ export default function UserTable({
                         <button
                           type="button"
                           onClick={() => handleToggleSelectRow(user.id)}
-                          className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer shrink-0 transition-colors ${
-                            isSelected
-                              ? 'bg-primary border-primary text-white'
-                              : 'border-[#D0D5DD] bg-white hover:border-gray-400'
-                          }`}
+                          className="w-4.5 h-4.5 flex items-center justify-center cursor-pointer shrink-0"
                           aria-label={`تحديد ${user.name}`}
+                          aria-pressed={isSelected}
                         >
-                          {isSelected && <Check className="w-3 h-3 stroke-3" />}
+                          <CheckboxIcon checked={isSelected} />
                         </button>
                       </span>
 
