@@ -93,6 +93,8 @@ export default function UserRequestsTabContent({
         <IndividualRequestsView
           requests={requests}
           onSelectRequest={setSelectedDetailRequest}
+          userId={userId}
+          identityId={identityId}
         />
       ) : (
         <CompanyRequestsView

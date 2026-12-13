@@ -69,6 +69,7 @@ Still open:
 - [x] **D32. «تراجع» after closing a report.** Answered: no undo for now (the API can't reopen a report, and the reporter is told it was closed); reopening goes to phase 2.
 - [x] **D33. Reason and «ارسال اشعار» on the delete / hide / republish ad dialogs.** Answered: wire them now. The API takes `reason`, `notifyEmail` and `notifyApp` on delete, hide and republish; the reason goes to the audit log, and the owner gets an in-app notice (with push) and/or an email only on the ticked channels, best effort.
 - [x] **D34. Deleted ads.** Answered: snapshot on delete. An admin's delete keeps a copy of the ad in `PropertyDeletionLog` (`snapshot`, `deletedByAdminId`, plus `identityId`; additive migration `20261213124659_property_deletion_snapshot`), and the user's details send those ads with status `DELETED` and who / when / why. Live ad queries and the app are untouched. Only ads deleted after the deploy appear; an owner's own deletes keep no copy; reports on a deleted ad lose their link (as before), so its «البلاغات» tab is empty.
+- [x] **D35. «تحميل» on a service invoice.** Answered: a printable invoice. The admin prints the invoice as the app's (company, invoice and client, service, items, totals) from the page, and the browser's «Save as PDF» makes the file; no API PDF.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -516,27 +517,35 @@ Design pass (`5634:107135`): the frame's gold clipboard and shadow, «لا تو�
 
 ### Requests-Invoices
 
-Admin now: `requests/RequestDetailSheet` (invoices)
+Admin now: `requests/ServiceInvoicesView`, `requests/InvoicePrint` (the «فواتير الخدمات» switch did nothing before)
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:106914`): the switch's second view: the invoices companies sent to the persona as the frame's cards (number, service, amount in green, «تم الدفع في: …» or «بانتظار الدفع / متأخرة · الاستحقاق: …» or «ملغاة» with the amount struck through, «تحميل»), 4 a page with the shared pager; the bar has only «تصدير» (CSV of the invoices). «تحميل» prints the invoice (D35).
+
+Backend: `GET /admin/users/:id/service-invoices?identityId=` (`getServiceInvoicesForUser`): the persona's invoices as the client sees them in the app (one they removed from their list stays out), newest first, through the app's own invoice view. Tests added.
+
+Checked locally with five test invoices (paid, pending, overdue, cancelled, a second page): cards, pager, CSV and the print preview.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:106914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106914) | users - invoices | 1440×1024 | ☐ | ☐ |
+| [`5634:106914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106914) | users - invoices | 1440×1024 | ☑ | ☑ |
 
 ### Empty state (Requests-Invoices)
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:107225`): the gold receipt icon, «لا توجد فواتير خدمات حتى الان» and its line, under the bar (done with Requests-Invoices; «تصدير» disabled). The frame's النوع / الحالة buttons are left out: the invoices view has no such filters (`5634:106975` shows only «تصدير»).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107146`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107146) | users - requests | 1440×1024 | ☐ | ☐ |
+| [`5634:107146`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107146) | users - requests | 1440×1024 | ☑ | ☑ |
 
 ### Opened pic
 

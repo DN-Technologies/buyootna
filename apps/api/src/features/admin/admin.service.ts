@@ -183,6 +183,13 @@ export class AdminService {
     return this.adminRequestsService.getRequestsForUser(userId, identityId);
   }
 
+  async getServiceInvoicesForUser(userId: string, identityId?: string) {
+    return this.adminRequestsService.getServiceInvoicesForUser(
+      userId,
+      identityId,
+    );
+  }
+
   async getProjectsForUser(userId: string, identityId?: string) {
     return this.adminExhibitionService.getProjectsForUser(userId, identityId);
   }
@@ -190,6 +197,7 @@ export class AdminService {
   async getServicesForUser(userId: string, identityId?: string) {
     return this.adminExhibitionService.getServicesForUser(userId, identityId);
   }
+  just;
 
   async deleteProject(projectId: string, adminUserId: string) {
     return this.adminExhibitionService.deleteProject(projectId, adminUserId);

@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-service-invoices",
+      title: {
+        en: "A user's service invoices under الطلبات › «فواتير الخدمات», printable",
+        ar: "فواتير خدمات المستخدم في الطلبات › «فواتير الخدمات»، مع الطباعة",
+      },
+      priority: "P2",
+      story: {
+        en: "In user details › الطلبات, «فواتير الخدمات» (Figma 5634:106914) lists the invoices companies sent to the persona, as the client sees them in the app: number, service, amount, and «تم الدفع في» / «بانتظار الدفع» / «متأخرة» / «ملغاة», 4 a page. «تصدير» downloads them as CSV. «تحميل» prints the invoice as the app's (company, invoice and client, service, items, totals); choose «Save as PDF» to keep a file (owner decision D35). With none, the frame's empty state (5634:107225).",
+        ar: "في تفاصيل المستخدم › الطلبات، تعرض «فواتير الخدمات» (فيجما 5634:106914) الفواتير التي أرسلتها الشركات لهذه الهوية كما يراها العميل في التطبيق: الرقم والخدمة والمبلغ و«تم الدفع في» / «بانتظار الدفع» / «متأخرة» / «ملغاة»، 4 لكل صفحة. و«تصدير» ينزّلها بصيغة CSV. و«تحميل» يطبع الفاتورة كما في التطبيق (الشركة والفاتورة والعميل والخدمة والبنود والإجمالي)؛ واختر «حفظ كـ PDF» للاحتفاظ بملف (قرار المالك D35). وإن لم توجد فواتير يظهر الوضع الفارغ كما في الإطار (5634:107225).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The switch shows the invoices; the cards and the empty state match their frames.",
+          "A paid invoice says «تم الدفع في: date»; a cancelled one «ملغاة» with the amount struck through.",
+          "«تحميل» opens the print dialog with the invoice's company, client, items and totals.",
+        ],
+        ar: [
+          "يعرض المفتاح الفواتير، والبطاقات والوضع الفارغ مطابقة لإطاراتها.",
+          "الفاتورة المدفوعة تقول «تم الدفع في: التاريخ»، والملغاة «ملغاة» مع شطب المبلغ.",
+          "«تحميل» يفتح نافذة الطباعة بشركة الفاتورة وعميلها وبنودها وإجماليها.",
+        ],
+      },
+      testScenarios: {
+        en: ["On dev, have a company send an invoice to a test client, then open that client › الطلبات › فواتير الخدمات › تحميل."],
+        ar: ["على بيئة التطوير اجعل شركة ترسل فاتورة لعميل تجريبي، ثم افتح ذلك العميل › الطلبات › فواتير الخدمات › تحميل."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-requests-tab",
       title: {
         en: "A user's requests: real offers, companies and paging, as in Figma",

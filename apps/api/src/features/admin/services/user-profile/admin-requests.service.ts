@@ -2,6 +2,10 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { CompanyRequestsService } from '../../../company/company-requests/company-requests.service';
 import { findOwnedIdentity } from '../users/admin-persona.util';
+import {
+  INVOICE_INCLUDE,
+  toInvoiceView,
+} from '../../../service-invoices/service-invoice.view';
 
 const PROVIDER_SELECT = {
   id: true,
@@ -59,6 +63,32 @@ export class AdminRequestsService {
         identity.type,
       ),
     );
+  }
+
+  /**
+   * «فواتير الخدمات» (Figma 5634:106914): the invoices companies sent to the
+   * persona, newest first, as the client sees them in the app (one the
+   * client removed from their list stays out).
+   */
+  async getServiceInvoicesForUser(userId: string, identityId?: string) {
+    let id = identityId;
+    if (id) {
+      id = (await findOwnedIdentity(this.prisma, userId, id)).id;
+    } else {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        include: { identities: { take: 1 } },
+      });
+      if (!user) throw new NotFoundException('المستخدم غير موجود');
+      id = user.identities[0]?.id;
+      if (!id) return [];
+    }
+    const invoices = await this.prisma.companyInvoice.findMany({
+      where: { clientIdentityId: id, clientDeletedAt: null },
+      orderBy: [{ issueDate: 'desc' }, { createdAt: 'desc' }],
+      include: INVOICE_INCLUDE,
+    });
+    return invoices.map(toInvoiceView);
   }
 
   /**

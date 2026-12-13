@@ -83,6 +83,7 @@ interface MockAdminPropertiesService {
 
 interface MockAdminRequestsService {
   getRequestsForUser: jest.Mock;
+  getServiceInvoicesForUser: jest.Mock;
 }
 
 interface MockAdminExhibitionService {
@@ -209,6 +210,7 @@ function createMocks(): AdminServiceMocks {
 
     adminRequestsService: {
       getRequestsForUser: jest.fn(),
+      getServiceInvoicesForUser: jest.fn(),
     },
 
     adminExhibitionService: {

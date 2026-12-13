@@ -10,6 +10,7 @@ describe('AdminRequestsService', () => {
     user: { findUnique: jest.Mock };
     identity: { findFirst: jest.Mock };
     companyRequest: { findMany: jest.Mock };
+    companyInvoice: { findMany: jest.Mock };
   };
   let companyRequestsService: { findForIdentityAsAdmin: jest.Mock };
 
@@ -28,6 +29,7 @@ describe('AdminRequestsService', () => {
           .mockResolvedValue({ id: 'identity-2', type: 'COMPANY' }),
       },
       companyRequest: { findMany: jest.fn().mockResolvedValue([]) },
+      companyInvoice: { findMany: jest.fn().mockResolvedValue([]) },
     };
     companyRequestsService = {
       findForIdentityAsAdmin: jest.fn().mockResolvedValue([]),
@@ -168,5 +170,55 @@ describe('AdminRequestsService', () => {
         offerCompanies: [],
       },
     ]);
+  });
+
+  it('lists the invoices sent to the persona, as the client sees them', async () => {
+    prisma.companyInvoice.findMany.mockResolvedValue([
+      {
+        id: 'inv-1',
+        invoiceNo: 'INV-2026-00124',
+        title: 'تشطيب محل تجاري',
+        clientName: 'سارة',
+        clientIdentityId: 'identity-2',
+        clientIdentity: { type: 'INDIVIDUAL' },
+        identity: {
+          companyData: { name: 'النبض', logoUrl: null, specialty: null },
+        },
+        issueDate: new Date('2026-05-05'),
+        items: [],
+        subtotal: 100,
+        discount: 0,
+        total: 100,
+        status: 'SENT',
+        paidAt: new Date('2026-05-05'),
+        publicToken: null,
+        createdAt: new Date('2026-05-05'),
+      },
+    ]);
+
+    const rows = await service.getServiceInvoicesForUser(
+      'user-1',
+      'identity-2',
+    );
+
+    expect(prisma.companyInvoice.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { clientIdentityId: 'identity-2', clientDeletedAt: null },
+      }),
+    );
+    expect(rows[0]).toEqual(
+      expect.objectContaining({
+        invoiceNo: 'INV-2026-00124',
+        title: 'تشطيب محل تجاري',
+        total: 100,
+        company: { name: 'النبض', logoUrl: null, specialty: null },
+      }),
+    );
+  });
+
+  it('returns no invoices for a user without a persona', async () => {
+    prisma.user.findUnique.mockResolvedValue({ id: 'user-1', identities: [] });
+    expect(await service.getServiceInvoicesForUser('user-1')).toEqual([]);
+    expect(prisma.companyInvoice.findMany).not.toHaveBeenCalled();
   });
 });

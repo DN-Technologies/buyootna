@@ -1,15 +1,21 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { RequestItem, RequestStatus } from './requests.types'
 import { STATUS_LABELS, STATUS_STYLES } from './requests.types'
 import RequestsEmptyState from './RequestsEmptyState'
+import TabPager from './TabPager'
+import ServiceInvoicesView from './ServiceInvoicesView'
 import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
+import type { AdminServiceInvoice } from '@/lib/admin-requests'
+import { invoiceDay } from './InvoicePrint'
 
 export interface IndividualRequestsViewProps {
   requests: RequestItem[]
   onSelectRequest: (req: RequestItem) => void
+  userId: string
+  identityId?: string
 }
 
 const PAGE_SIZE = 8
@@ -29,6 +35,40 @@ function requestDate(req: RequestItem): string {
 function csvCell(value: string | number): string {
   const text = String(value)
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+}
+
+function downloadCsv(name: string, header: string[], rows: (string | number)[][]) {
+  const csv = [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\n')
+  const blob = new Blob([`\ufeff${csv}`], { type: 'text/csv;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+const INVOICE_STATUS = {
+  PAID: 'مدفوعة',
+  OVERDUE: 'متأخرة',
+  PENDING: 'بانتظار الدفع',
+  CANCELLED: 'ملغاة',
+} as const
+
+function exportInvoicesCsv(rows: AdminServiceInvoice[]) {
+  downloadCsv(
+    'service-invoices.csv',
+    ['رقم الفاتورة', 'الخدمة', 'الشركة', 'المبلغ (د.ك)', 'الحالة', 'تاريخ الإصدار', 'تاريخ الدفع'],
+    rows.map((i) => [
+      i.invoiceNo,
+      i.title,
+      i.company.name,
+      i.total,
+      INVOICE_STATUS[i.paymentStatus],
+      invoiceDay(i.issueDate),
+      invoiceDay(i.paidAt),
+    ]),
+  )
 }
 
 function exportCsv(rows: RequestItem[]) {
@@ -146,14 +186,17 @@ function FilterMenu<K extends string>({
 export default function IndividualRequestsView({
   requests,
   onSelectRequest,
+  userId,
+  identityId,
 }: IndividualRequestsViewProps) {
-  // «فواتير الخدمات» is the next group (Requests-Invoices)
   const [indivTab, setIndivTab] = useState<'requests' | 'invoices'>('requests')
   const [typeFilter, setTypeFilter] = useState<'all' | 'private' | 'public'>(
     'all',
   )
   const [statusFilter, setStatusFilter] = useState<'all' | RequestStatus>('all')
   const [page, setPage] = useState(1)
+  const [invoices, setInvoices] = useState<AdminServiceInvoice[]>([])
+  const onInvoices = useCallback((rows: AdminServiceInvoice[]) => setInvoices(rows), [])
 
   const filtered = useMemo(
     () =>
@@ -199,6 +242,20 @@ export default function IndividualRequestsView({
           ))}
         </div>
 
+        {indivTab === 'invoices' ? (
+          // Figma 5634:106975: only «تصدير» for the invoices
+          <button
+            type="button"
+            onClick={() => exportInvoicesCsv(invoices)}
+            disabled={invoices.length === 0}
+            className="h-8.5 flex items-center gap-2 px-3 rounded-md border border-[#E2E8F0] bg-white cursor-pointer hover:bg-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <img src="/icons/export-download.svg" width={16} height={16} alt="" />
+            <span className="h-2.5 flex items-center text-[14px] font-bold leading-none tracking-[-0.408px] text-[#111111]">
+              تصدير
+            </span>
+          </button>
+        ) : (
         <div className="flex items-center gap-3">
           <FilterMenu
             label="النوع"
@@ -245,9 +302,12 @@ export default function IndividualRequestsView({
             </span>
           </button>
         </div>
+        )}
       </div>
 
-      {filtered.length === 0 ? (
+      {indivTab === 'invoices' ? (
+        <ServiceInvoicesView userId={userId} identityId={identityId} onLoaded={onInvoices} />
+      ) : filtered.length === 0 ? (
         <RequestsEmptyState typeFilter={typeFilter} />
       ) : (
         <>
@@ -326,69 +386,14 @@ export default function IndividualRequestsView({
             </table>
           </div>
 
-          {/* Figma 5634:106913 */}
-          <div className="flex items-center justify-between px-4 py-3 h-14 border-t border-[#ECECEC]">
-            <p className="text-[12px] leading-4.5 text-[#A0A0A0]">
-              {shown.length} من {filtered.length} طلبات
-            </p>
-            <nav aria-label="الصفحات" className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setPage(current - 1)}
-                disabled={current === 1}
-                className="flex items-center gap-1 text-[14px] leading-5 text-[#111111] disabled:text-[#A0A0A0] cursor-pointer disabled:cursor-default"
-              >
-                <img
-                  src={
-                    current === 1
-                      ? '/icons/page-prev.svg'
-                      : '/icons/page-next.svg'
-                  }
-                  width={16}
-                  height={16}
-                  alt=""
-                  className={current === 1 ? '-scale-x-100' : ''}
-                />
-                السابق
-              </button>
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-current={n === current ? 'page' : undefined}
-                    onClick={() => setPage(n)}
-                    className={`size-6 flex items-center justify-center rounded-lg text-[14px] font-medium leading-5 cursor-pointer ${
-                      n === current
-                        ? 'bg-primary text-white'
-                        : 'text-[#111111] hover:bg-[#F1F5F9]'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => setPage(current + 1)}
-                disabled={current === pages}
-                className="flex items-center gap-1 text-[14px] leading-5 text-[#111111] disabled:text-[#A0A0A0] cursor-pointer disabled:cursor-default"
-              >
-                التالي
-                <img
-                  src={
-                    current === pages
-                      ? '/icons/page-prev.svg'
-                      : '/icons/page-next.svg'
-                  }
-                  width={16}
-                  height={16}
-                  alt=""
-                  className={current === pages ? '' : '-scale-x-100'}
-                />
-              </button>
-            </nav>
-          </div>
+          <TabPager
+            page={current}
+            pages={pages}
+            shown={shown.length}
+            total={filtered.length}
+            noun="طلبات"
+            onPage={setPage}
+          />
         </>
       )}
     </div>
