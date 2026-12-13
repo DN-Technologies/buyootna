@@ -33,6 +33,7 @@ import { favoritesService } from '@/shared/api/favorites.service';
 import { queryClient } from '@/shared/api/queryClient';
 import GlobalSignInPrompt from '@/shared/components/auth/GlobalSignInPrompt';
 import BetaBadge from '@/shared/components/environment/BetaBadge';
+import AdminGrantPopup from '@/shared/components/feedback/AdminGrantPopup';
 import AppAlertModal from '@/shared/components/feedback/AppAlertModal';
 import LaunchOverlay from '@/shared/components/launch/LaunchOverlay';
 import { useAppBadge } from '@/shared/hooks/notifications/useAppBadge';
@@ -258,6 +259,7 @@ function RootLayout() {
                   />
                 </Stack>
                 <AppAlertModal />
+                <AdminGrantPopup />
                 {/* Buyootna Beta only: an orange line and «BETA» tag on every screen */}
                 <BetaBadge />
                 {/* «تسجيل الدخول» for a guest's tap from anywhere (favorites) */}

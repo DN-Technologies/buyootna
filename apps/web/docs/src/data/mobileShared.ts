@@ -5142,6 +5142,27 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/payment-no-signin-prompt",
     },
     {
+      id: "mobile-admin-grant-popup",
+      title: {
+        en: "Exceptional features from the admin show as a popup",
+        ar: "المميزات الاستثنائية من الإدارة تظهر في نافذة منبثقة",
+      },
+      priority: "P1",
+      story: {
+        en: "When the admin grants «مميزات استثنائية» with «إشعار داخل التطبيق», the notice no longer waits in «الإشعارات» only: the app shows it once as a popup with its title and text, «عرض الرصيد» (opens «رصيد الحساب» as the persona it was granted to) and «إغلاق». It shows when the app opens, when it comes back to the front, or when the push arrives while it's open. Shown means read, so it doesn't repeat; the notice stays in «الإشعارات».",
+        ar: "حين تمنح الإدارة «مميزات استثنائية» مع «إشعار داخل التطبيق» لم يعد الإشعار ينتظر في «الإشعارات» فقط: يعرضه التطبيق مرة واحدة في نافذة منبثقة بعنوانه ونصه، مع «عرض الرصيد» (يفتح «رصيد الحساب» بالهوية التي مُنحت لها) و«إغلاق». تظهر عند فتح التطبيق أو العودة إليه أو وصول الإشعار وهو مفتوح. وظهورها يعني قراءته فلا يتكرر، ويبقى الإشعار في «الإشعارات».",
+      },
+      acceptanceCriteria: {
+        en: ["After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.", "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.", "Reopening the app doesn't show it again; the notice is read in «الإشعارات»."],
+        ar: ["بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.", "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.", "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات»."],
+      },
+      testScenarios: {
+        en: ["In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup."],
+        ar: ["من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة."],
+      },
+      updatedIn: "feat/admin-grant-popup",
+    },
+    {
       id: "mobile-payment-result-text",
       title: {
         en: "Payment result: the message lines no longer run into each other",
