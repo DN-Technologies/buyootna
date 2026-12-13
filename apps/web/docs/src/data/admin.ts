@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-detail-change-plan",
+      title: {
+        en: "«تغيير الباقة» from a user's page, and the new plan shows at once",
+        ar: "«تغيير الباقة» من صفحة المستخدم، وتظهر الباقة الجديدة فوراً",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › اجراءات › «تغيير الباقة» opens the plan drawer (Figma 6105:74004 / 73916 / 73828): the user card with the current plan, the plans with their bundles (one at a time), «متى يبدأ تطبيق الباقة الجديدة؟» and the notice boxes; «اضافة الباقة» stays grey until a plan (and its bundle) is chosen. Saving shows «تم تغيير الباقة بنجاح.» and the page reloads: the header, and the users list's «الاشتراك» and plan filter, show the new plan. Starting after the current plan, the notices and the invoice come in phase 2.",
+        ar: "تفاصيل المستخدم › اجراءات › «تغيير الباقة» تفتح نافذة الباقة (فيجما 6105:74004 / 73916 / 73828): بطاقة المستخدم بباقته الحالية، والباقات بحزمها (حزمة واحدة)، و«متى يبدأ تطبيق الباقة الجديدة؟» وخانات الإشعار؛ ويبقى «اضافة الباقة» رمادياً حتى تُختار باقة (وحزمتها). والحفظ يعرض «تم تغيير الباقة بنجاح.» وتتحدث الصفحة: فيظهر في الرأس، وفي عمود «الاشتراك» وفلتر الباقة في قائمة المستخدمين، الباقة الجديدة. أما البدء بعد انتهاء الباقة الحالية والإشعارات والفاتورة ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The drawer is titled «تغيير الباقة» on the user's page and «شراء باقة» in the list.",
+          "After saving, the header shows the new plan without reloading the browser.",
+          "The users list shows the new plan in «الاشتراك» and finds the user under that plan's filter.",
+        ],
+        ar: [
+          "عنوان النافذة «تغيير الباقة» في صفحة المستخدم و«شراء باقة» في القائمة.",
+          "بعد الحفظ يعرض الرأس الباقة الجديدة دون إعادة تحميل المتصفح.",
+          "تعرض قائمة المستخدمين الباقة الجديدة في «الاشتراك» وتجد المستخدم بفلتر تلك الباقة.",
+        ],
+      },
+      testScenarios: {
+        en: ["Open a test user on the basic plan, change it to the gold plan with one bundle, then check the header and the users list."],
+        ar: ["افتح مستخدماً تجريبياً على الباقة الأساسية، وغيّرها إلى الذهبية بحزمة واحدة، ثم راجع الرأس وقائمة المستخدمين."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-notes-tab",
       title: {
         en: "A user's «ملاحظات» tab as in Figma; only its author edits a note",

@@ -14,8 +14,9 @@ interface PlanPickerProps {
   onSelectPlan: (planId: string) => void
   onSelectPackage: (packageId: string | null) => void
   // The two frames differ here: add user prices in the brand colour and
-  // names semibold; شراء باقة prices in grey and unchosen names medium
-  variant?: 'add' | 'buy'
+  // names semibold; شراء باقة prices in grey and unchosen names medium;
+  // تغيير الباقة (6105:73828) prices in grey and names 14px bold
+  variant?: 'add' | 'buy' | 'change'
 }
 
 export function bundleLabel(adsCount: number) {
@@ -36,7 +37,11 @@ export default function PlanPicker({
         const selected = plan.id === planId
         const packages = plan.packages ?? []
         const nameWeight =
-          variant === 'buy' && !selected ? 'font-medium' : 'font-semibold'
+          variant === 'change'
+            ? 'text-[14px] font-bold'
+            : variant === 'buy' && !selected
+              ? 'text-[15px] font-medium'
+              : 'text-[15px] font-semibold'
         return (
           <div
             key={plan.id}
@@ -54,7 +59,7 @@ export default function PlanPicker({
             >
               <Radio checked={selected} />
               <span
-                className={`flex-1 h-4 flex items-center text-[15px] ${nameWeight} leading-none text-[#111111] tracking-[-0.408px]`}
+                className={`flex-1 h-4 flex items-center ${nameWeight} leading-none text-[#111111] tracking-[-0.408px]`}
               >
                 الباقة {plan.name}
               </span>
@@ -78,7 +83,7 @@ export default function PlanPicker({
                         </span>
                         <span
                           className={`text-[16px] font-bold leading-[1.2] ${
-                            variant === 'buy' ? 'text-[#474747]' : 'text-primary'
+                            variant === 'add' ? 'text-primary' : 'text-[#474747]'
                           }`}
                         >
                           {pkg.price} د.ك

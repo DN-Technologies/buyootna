@@ -213,7 +213,7 @@ export default function ReportDetailDrawer({
                 {divider}
                 <div className="flex flex-col gap-3">
                   <p className={label}>التفاصيل</p>
-                  <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
+                  <p className="text-[14px] font-medium leading-normal tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
                     {report.details}
                   </p>
                 </div>

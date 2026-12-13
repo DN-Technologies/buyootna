@@ -822,17 +822,23 @@ Checked locally on an account with no notes: the icon sits 26px under the tabs, 
 
 Admin now: `ChangePlanDrawer` + `change-plan/*` (details page: `packages/ChangePackageDrawer`)
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`6105:74004`, `6105:73916`, `6105:73828`): the list's drawer, titled «تغيير الباقة» here (the list keeps «شراء باقة», D12), with the frames' medium section titles and 14px bold plan names. Unchosen plans keep the radio (the frames draw a square box; it's one choice). No «طريقة تطبيق الباقة» (D21), though `6105:73325` (the drawer over a page) still shows it: the three drawer frames win. The success message «تم تغيير الباقة بنجاح.» is `5634:113517`; `5634:113530` is the coupon message, for the Coupon group.
+
+Backend: a plan change from the admin now also sets the account's shown plan (`User.activePlanId`), as a purchase in the app does; before, the header, the list's «الاشتراك» and its filter kept the old plan. The page reloads after the change. Phase 2 as in the list's group: «بعد الانتهاء من الباقة الحالية», the notices and the D1 invoice.
+
+Checked locally: from the details page, الذهبية with «باقة 1 اعلان» → the message, and the header went from «الباقة الاساسية» to «الباقة الذهبية».
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`6105:74004`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-74004) | change plan-user | 500×1024 | ☐ | ☐ |
-| [`6105:73916`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73916) | change plan-user0 | 500×1024 | ☐ | ☐ |
-| [`6105:73828`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73828) | change plan-active | 500×1024 | ☐ | ☐ |
-| [`6105:73325`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73325) | users | 1440×1024 | ☐ | ☐ |
-| [`5634:113517`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113517) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`6105:74004`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-74004) | change plan-user | 500×1024 | ☑ | ☑ |
+| [`6105:73916`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73916) | change plan-user0 | 500×1024 | ☑ | ☑ |
+| [`6105:73828`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73828) | change plan-active | 500×1024 | ☑ | ☑ |
+| [`6105:73325`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73325) | users | 1440×1024 | ☑ | ☐ |
+| [`5634:113517`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113517) | update ad success mess | 445×66 | ☑ | ☑ |
 | [`5634:113530`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113530) | update ad success mess | 445×66 | ☐ | ☐ |
 
 ### Coupoun

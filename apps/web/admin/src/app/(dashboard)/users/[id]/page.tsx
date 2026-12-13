@@ -104,6 +104,7 @@ export default function UserOverviewPage() {
         identityId={identity?.id}
         view={view}
         dialogs={dialogs}
+        onRefresh={reload}
       />
     </div>
   )

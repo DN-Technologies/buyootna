@@ -37,6 +37,7 @@ export default function ChangePackageDrawer({
       userEmail={userEmail}
       accountType={accountType}
       currentPlanLabel={currentPlanLabel}
+      title="تغيير الباقة"
     />
   )
 }

@@ -22,6 +22,7 @@ export default function ChangePlanDrawer({
   userEmail,
   accountType = 'فرد',
   currentPlanLabel,
+  title = 'شراء باقة',
 }: ChangePlanDrawerProps) {
   const resolvedUserId = user?.id || userId
 
@@ -141,18 +142,18 @@ export default function ChangePlanDrawer({
         aria-hidden="true"
       />
 
-      {/* Drawer Container (500px wide, matching Figma nodes 5634:71036, 5634:70967, 5634:70898) */}
+      {/* Drawer Container (500px wide, matching Figma nodes 5634:71036, 5634:70967, 5634:70898; details page 6105:74004, 6105:73916, 6105:73828) */}
       <div className="relative w-full max-w-125 h-full bg-white z-10 flex flex-col text-right overflow-hidden animate-in slide-in-from-right duration-300"
         role="dialog"
         aria-modal="true"
-        aria-label="شراء باقة">
+        aria-label={title}>
         <div className="flex-1 overflow-y-auto flex flex-col gap-6 pb-6">
           <div className="flex flex-col gap-4">
             {/* Drawer title 2413:70227 */}
             <div className="border-b border-[#ECECEC] p-5 flex items-start gap-1.5">
               <div className="flex-1 flex flex-col gap-1">
                 <h2 className="text-[16px] font-bold leading-7.5 text-[#111111]">
-                  شراء باقة
+                  {title}
                 </h2>
                 <p className="h-2.5 flex items-center text-[14px] font-normal leading-none text-[#6B6A6A] tracking-[-0.408px]">
                   اختر الباقة الجديدة لهذا الحساب. سيتم تطبيق التغييرات فور حفظ
@@ -185,9 +186,14 @@ export default function ChangePlanDrawer({
                 selectedPackageId={selectedPackageId}
                 onSelectPlan={selectPlan}
                 onSelectPackage={setSelectedPackageId}
+                change={title === 'تغيير الباقة'}
               />
 
-              <TimingOptionsSection timing={timing} onTimingChange={setTiming} />
+              <TimingOptionsSection
+                timing={timing}
+                onTimingChange={setTiming}
+                mediumTitle={title === 'تغيير الباقة'}
+              />
             </div>
           </div>
 

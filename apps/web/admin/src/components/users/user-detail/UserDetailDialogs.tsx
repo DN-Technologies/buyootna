@@ -13,6 +13,8 @@ interface UserDetailDialogsProps {
   identityId: string | undefined
   view: UserDetailView
   dialogs: ReturnType<typeof useUserDetailDialogs>
+  // Reloads the page's user (a new plan shows in the header and tabs)
+  onRefresh?: () => void
 }
 
 /** The header's drawers and modal (for the selected persona) and the toast. */
@@ -21,6 +23,7 @@ export default function UserDetailDialogs({
   identityId,
   view,
   dialogs,
+  onRefresh,
 }: UserDetailDialogsProps) {
   const { openDialog, closeDialog, showToast } = dialogs
   const name = view.displayName
@@ -37,7 +40,10 @@ export default function UserDetailDialogs({
       <ChangePackageDrawer
         open={openDialog === 'change_package'}
         onClose={closeDialog}
-        onSuccess={() => showToast('تم تغيير الباقة بنجاح.')}
+        onSuccess={() => {
+          showToast('تم تغيير الباقة بنجاح.')
+          onRefresh?.()
+        }}
         userId={user.id}
         identityId={identityId}
         userName={name}

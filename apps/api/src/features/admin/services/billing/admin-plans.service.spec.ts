@@ -17,7 +17,7 @@ describe('AdminPlansService', () => {
       findFirst: jest.Mock;
       updateMany: jest.Mock;
     };
-    user: { findUnique: jest.Mock };
+    user: { findUnique: jest.Mock; update: jest.Mock };
     identity: { findMany: jest.Mock; findFirst: jest.Mock };
     session: { findMany: jest.Mock };
   };
@@ -46,6 +46,7 @@ describe('AdminPlansService', () => {
         findUnique: jest
           .fn()
           .mockResolvedValue({ email: 'user@example.com', name: 'سارة' }),
+        update: jest.fn().mockResolvedValue({}),
       },
       // The account's personas: credits land on the individual by default
       identity: {
@@ -117,6 +118,15 @@ describe('AdminPlansService', () => {
           adsRemaining: 5,
           status: 'ACTIVE',
         },
+      });
+    });
+
+    it('makes the new plan the one the account shows (as an app purchase does)', async () => {
+      await service.changePlan('user-1', { planId: 'plan-1' }, 'admin-1');
+
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: 'user-1' },
+        data: { activePlanId: 'plan-1' },
       });
     });
 

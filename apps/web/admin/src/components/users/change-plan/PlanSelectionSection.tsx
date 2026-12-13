@@ -12,6 +12,8 @@ interface PlanSelectionSectionProps {
   selectedPackageId: string | null
   onSelectPlan: (planId: string) => void
   onSelectPackage: (packageId: string | null) => void
+  // The details page's تغيير الباقة frames (6105:73828)
+  change?: boolean
 }
 
 export default function PlanSelectionSection({
@@ -21,10 +23,11 @@ export default function PlanSelectionSection({
   selectedPackageId,
   onSelectPlan,
   onSelectPackage,
+  change = false,
 }: PlanSelectionSectionProps) {
   return (
-    <section className="flex flex-col gap-3.5 w-full">
-      <SectionTitle>الباقة الجديدة</SectionTitle>
+    <section className={`flex flex-col ${change ? 'gap-3' : 'gap-3.5'} w-full`}>
+      <SectionTitle medium={change}>الباقة الجديدة</SectionTitle>
       {loading ? (
         <p className="text-[13px] text-[#6B6A6A] text-right">
           جاري تحميل الباقات...
@@ -36,7 +39,7 @@ export default function PlanSelectionSection({
           packageId={selectedPackageId}
           onSelectPlan={onSelectPlan}
           onSelectPackage={onSelectPackage}
-          variant="buy"
+          variant={change ? 'change' : 'buy'}
         />
       )}
     </section>

@@ -68,6 +68,12 @@ export class AdminPlansService {
         status: SlotStatus.ACTIVE,
       },
     });
+    // The plan the account shows (header, list «الاشتراك», its filter), as
+    // a purchase in the app sets it (payment-fulfillment)
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { activePlanId: plan.id },
+    });
 
     await this.auditLog.log({
       actorAdminId: adminUserId,

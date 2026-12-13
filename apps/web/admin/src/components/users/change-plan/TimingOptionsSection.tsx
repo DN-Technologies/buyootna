@@ -8,6 +8,7 @@ import SectionTitle from './SectionTitle'
 interface TimingOptionsSectionProps {
   timing: PlanTiming
   onTimingChange: (timing: PlanTiming) => void
+  mediumTitle?: boolean
 }
 
 const OPTIONS: [PlanTiming, string, string][] = [
@@ -23,10 +24,11 @@ const OPTIONS: [PlanTiming, string, string][] = [
 export default function TimingOptionsSection({
   timing,
   onTimingChange,
+  mediumTitle = false,
 }: TimingOptionsSectionProps) {
   return (
     <section className="flex flex-col gap-3.5 w-full">
-      <SectionTitle>متى يبدأ تطبيق الباقة الجديدة؟</SectionTitle>
+      <SectionTitle medium={mediumTitle}>متى يبدأ تطبيق الباقة الجديدة؟</SectionTitle>
       <div className="flex flex-col gap-2.5 w-full">
         {OPTIONS.map(([value, title, desc]) => {
           const selected = timing === value
