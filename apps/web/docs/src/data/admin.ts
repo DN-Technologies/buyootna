@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-invoices-coupons-tab",
+      title: {
+        en: "A user's «الفواتير والخصم»: invoices with discounts and printable, coupons with validity",
+        ar: "«الفواتير والخصم» للمستخدم: الفواتير مع الخصم والطباعة، والكوبونات مع الصلاحية",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › الفواتير والخصم (Figma 5634:107656): the persona's Buyootna invoices with amount, the discount code's share («%10 (0.9 د.ك)»), status, date and «تحميل» (prints the invoice; D35); «تصدير الكل» downloads them as CSV. «اكواد الخصم» lists the coupons granted to the account with «صالح حتى … (ينتهي خلال N أيام)» and «نشط / منتهي» from the code itself; «اضافة كوبون» grants one and the list updates. With neither, the frame's empty state (5634:109867).",
+        ar: "تفاصيل المستخدم › الفواتير والخصم (فيجما 5634:107656): فواتير بيوتنا لهذه الهوية بالمبلغ وحصة كود الخصم («%10 (0.9 د.ك)») والحالة والتاريخ و«تحميل» (يطبع الفاتورة؛ D35)؛ و«تصدير الكل» ينزّلها بصيغة CSV. وتعرض «اكواد الخصم» الكوبونات الممنوحة للحساب مع «صالح حتى … (ينتهي خلال N أيام)» و«نشط / منتهي» من الكود نفسه؛ و«اضافة كوبون» تمنح كوبوناً وتتحدث القائمة. وإن لم يوجد أي منهما يظهر الوضع الفارغ كما في الإطار (5634:109867).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An invoice paid with a code shows its percent and amount off; one without shows «—».",
+          "A coupon whose code ended or was used up shows «منتهي»; a live one «نشط» with days left.",
+          "Granting a coupon from «اضافة كوبون» adds it to the list.",
+        ],
+        ar: [
+          "الفاتورة المدفوعة بكود تعرض النسبة والمبلغ المخصوم، وبدونه «—».",
+          "الكوبون الذي انتهى كوده أو استُنفد يظهر «منتهي»، والساري «نشط» مع الأيام المتبقية.",
+          "منح كوبون من «اضافة كوبون» يضيفه إلى القائمة.",
+        ],
+      },
+      testScenarios: {
+        en: ["Buy a plan with a discount code on Beta, then open that user › الفواتير والخصم; print it; grant a coupon."],
+        ar: ["اشترِ باقة بكود خصم على النسخة التجريبية، ثم افتح ذلك المستخدم › الفواتير والخصم؛ اطبع الفاتورة؛ وامنح كوبوناً."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-plans-tab",
       title: {
         en: "A user's «الباقات» tab: credits per tier and plan history with usage, as in Figma",

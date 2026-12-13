@@ -604,26 +604,36 @@ Checked locally: 875px wide as the frame; buying the gold 1-ad bundle took the g
 
 Admin now: `invoices/UserInvoicesDiscountsTabContent`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:107656`): «الفواتير» as the frame's table (رقم الفاتورة, المبلغ, الخصم «%10 (0.9 د.ك)» from the invoice's code, the status chips, «منذ 3 ساعات» within a day else the date, «تحميل»), «تصدير الكل» (CSV); «اكواد الخصم» as cards two to a row (name, code, «صالح حتى: … (ينتهي خلال N أيام)» or «انتهى في», «نشط / منتهي»), «اضافة كوبون» opening the coupon dialog of the actions and reloading the list after a grant. «تحميل» prints the invoice with Buyootna as the issuer, as D35's print view.
+
+Backend: the granted coupons add `validUntil` and `status` from the code (on, started, not ended, not used up; a code no longer there counts as ended). Invoices already carried the discount. Tests added.
+
+Also: «منذ 3 ساعات» (Arabic plural for 3–10) in the shared relative-time helper.
+
+Checked locally (three test invoices, a 10% code ending in 4 days): table, CSV, print, the coupon card and the dialog.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107656`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107656) | users - invoices | 1440×1104 | ☐ | ☐ |
+| [`5634:107656`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107656) | users - invoices | 1440×1104 | ☑ | ☑ |
 
 ### Empty state (Invoices)
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109867`): with no invoice and no coupon, the gold receipt, «لا توجد فواتير حتى الآن» and its two lines, no cards (done with Invoices). `5634:106466` is the reports row menu again (built in Ads REPORT), nothing here.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109867`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109867) | users - invoices | 1440×1024 | ☐ | ☐ |
-| [`5634:106466`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106466) | activity dropdown | 147×116 | ☐ | ☐ |
+| [`5634:109867`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109867) | users - invoices | 1440×1024 | ☑ | ☑ |
+| [`5634:106466`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106466) | activity dropdown | 147×116 | ☑ | ☑ |
 
 ### Reports
 

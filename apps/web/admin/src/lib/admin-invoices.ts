@@ -13,6 +13,9 @@ export interface AdminInvoiceRow {
   dueDate: string | null
   delayDays: number | null
   createdAt: string
+  // «كود الخصم»: the price before it and what it took off
+  originalAmount?: number | null
+  discountAmount?: number | null
 }
 
 export interface AdminCouponHistoryRow {
@@ -20,6 +23,9 @@ export interface AdminCouponHistoryRow {
   couponCode: string
   couponName: string
   grantedAt: string
+  // From the code (Figma 5634:107656): «صالح حتى» and «نشط / منتهي»
+  validUntil?: string | null
+  status?: 'ACTIVE' | 'EXPIRED'
 }
 
 export async function fetchUserInvoices(

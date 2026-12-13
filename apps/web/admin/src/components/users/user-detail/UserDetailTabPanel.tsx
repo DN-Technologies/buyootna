@@ -66,14 +66,25 @@ export default function UserDetailTabPanel({
         />
       )
     case 'المعرض':
-      return <UserExhibitionTabContent userId={userId} identityId={identityId} />
+      return (
+        <UserExhibitionTabContent userId={userId} identityId={identityId} />
+      )
     case 'الباقات':
       return (
-        <UserPackagesTabContent userId={userId} identityId={identityId} userRole={role} />
+        <UserPackagesTabContent
+          userId={userId}
+          identityId={identityId}
+          userRole={role}
+        />
       )
     case 'الفواتير والخصم':
       return (
-        <UserInvoicesDiscountsTabContent userId={userId} identityId={identityId} />
+        <UserInvoicesDiscountsTabContent
+          userId={userId}
+          identityId={identityId}
+          userName={view.displayName}
+          userEmail={user.email}
+        />
       )
     case 'البلاغات':
       return <UserReportsTabContent userId={userId} identityId={identityId} />
@@ -85,7 +96,12 @@ export default function UserDetailTabPanel({
       return <UserNotesTabContent userId={userId} />
     default:
       return (
-        <UserDetailOverview user={user} identity={identity} role={role} view={view} />
+        <UserDetailOverview
+          user={user}
+          identity={identity}
+          role={role}
+          view={view}
+        />
       )
   }
 }

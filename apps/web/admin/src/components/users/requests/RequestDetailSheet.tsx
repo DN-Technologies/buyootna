@@ -175,7 +175,7 @@ export default function RequestDetailSheet({
             <>
               {divider}
               <div className="flex flex-col gap-3.5">
-                <p className="text-[13px] font-semibold leading-[15px] text-[#6B6A6A]">
+                <p className="text-[13px] font-semibold leading-3.75 text-[#6B6A6A]">
                   {isPublic ? 'الشركات' : 'الشركة'}
                 </p>
                 {companies.map((c) => (
@@ -192,7 +192,7 @@ export default function RequestDetailSheet({
                 <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
                   الوصف
                 </p>
-                <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
+                <p className="text-[14px] font-medium leading-normal tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
                   {request.description}
                 </p>
               </div>
@@ -298,7 +298,9 @@ export default function RequestDetailSheet({
           )}
         </div>
       </div>
-      {viewing && <PhotoViewer src={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <PhotoViewer src={viewing} onClose={() => setViewing(null)} />
+      )}
     </div>
   )
 }

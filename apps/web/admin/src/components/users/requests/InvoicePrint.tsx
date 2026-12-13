@@ -110,7 +110,10 @@ export default function InvoicePrint({
         <div className="brand">
           <div className="name">{invoice.company.name}</div>
           {invoice.company.specialty && <div className="name">{invoice.company.specialty}</div>}
-          <div className="via">تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna</div>
+          {/* A company's invoice; Buyootna's own says nothing of the kind */}
+          {!invoice.company.name.includes('Buyootna') && (
+            <div className="via">تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna</div>
+          )}
         </div>
         {invoice.company.logoUrl ? (
           <img className="logo" src={invoice.company.logoUrl} alt="" />
