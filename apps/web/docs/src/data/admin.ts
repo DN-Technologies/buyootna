@@ -380,6 +380,7 @@ export const admin: DocSection = {
           "With the default order (newest first) the list is ordered by each account's newest profile, so an account that just added a company or office moves to the top of its tab; sorting by name is unchanged.",
           "The page matches Figma 5634:68341: «اضافة فرد» (dark, leftmost) and «تصدير البيانات» without icons; the four stat cards (إجمالي الأفراد / نشط / محظور / موقوف) are grey and sit inside the header; search, الحالة, الاشتراك and تاريخ التسجيل are a full-width row under it (no «النوع» filter: the side menu picks the type); rows are 48px with name and email (or phone), dates read «2 ديسمبر 2026»; the pages are under the table, the count on the right. The side menu lists الأفراد, المكاتب العقارية, الشركات in that order.",
           "Selecting rows (Figma 5634:69044) shows a full-width bar under the filters: «n محدد», ارسال اشعار جماعي, تصدير, ايقاف, a red حظر, and «إلغاء ×» on the left, which clears the selection. Checkboxes are the Figma ones (navy tick when chosen) and chosen rows stay white.",
+          "The row ⋮ menu (Figma 5634:68317): ارسال اشعار, شراء باقة, اضافة كوبون خصم, إعادة تعيين كلمة المرور, then تعطيل الحساب (إعادة التفعيل when suspended) in amber and حظر المستخدم (إلغاء حظر المستخدم when banned) in red. The الحالة and الاشتراك menus list only نشط / موقوف / محظور and العادية / الفضية / الذهبية; the chosen one has a ✓, and choosing it again clears the filter.",
         ],
         ar: [
           "التبديل بين تبويبات الكل/فرد/مكتب عقاري/شركة يفلتر الجدول للحسابات التي هي، أو أضافت، تلك الهوية (الفرد الذي أضاف شركة لاحقاً يظهر أيضاً تحت شركة بنوع شركة وحالة الاعتماد)، مع مجاميع إجمالية صحيحة.",
@@ -389,6 +390,7 @@ export const admin: DocSection = {
           "بالترتيب الافتراضي (الأحدث أولاً) تُرتَّب القائمة حسب أحدث ملف في كل حساب، فالحساب الذي أضاف شركة أو مكتباً للتو ينتقل إلى أعلى تبويبه؛ والترتيب بالاسم لم يتغير.",
           "الصفحة مطابقة لفيجما 5634:68341: «اضافة فرد» (داكن، في أقصى اليسار) و«تصدير البيانات» بلا أيقونات؛ بطاقات الإحصاء الأربع (إجمالي الأفراد / نشط / محظور / موقوف) رمادية داخل الترويسة؛ البحث والحالة والاشتراك وتاريخ التسجيل صف بعرض الصفحة تحتها (لا فلتر «النوع»: القائمة الجانبية تختار النوع)؛ الصفوف 48px بالاسم والبريد (أو الهاتف)، والتاريخ «2 ديسمبر 2026»؛ والصفحات تحت الجدول والعدد على اليمين. والقائمة الجانبية: الأفراد ثم المكاتب العقارية ثم الشركات.",
           "تحديد صفوف (فيجما 5634:69044) يُظهر شريطاً بعرض الصفحة تحت التصفية: «n محدد» وارسال اشعار جماعي وتصدير وايقاف وحظر بالأحمر، و«إلغاء ×» على اليسار يلغي التحديد. ومربعات التحديد كما في فيجما (علامة كحلية عند الاختيار) والصفوف المختارة تبقى بيضاء.",
+          "قائمة ⋮ في الصف (فيجما 5634:68317): ارسال اشعار، شراء باقة، اضافة كوبون خصم، إعادة تعيين كلمة المرور، ثم تعطيل الحساب (إعادة التفعيل للحساب الموقوف) بالبرتقالي وحظر المستخدم (إلغاء حظر المستخدم للمحظور) بالأحمر. وقائمتا الحالة والاشتراك فيهما فقط نشط / موقوف / محظور والعادية / الفضية / الذهبية؛ المختار عليه ✓، واختياره مرة أخرى يلغي التصفية.",
         ],
       },
       testScenarios: {
@@ -401,6 +403,7 @@ export const admin: DocSection = {
           "Page through a list of 50+ users and confirm no row appears twice or is skipped across page boundaries.",
           "Add a company to an older individual account, open المستخدمون → شركات — that account is the first row, shown under the company's name.",
           "Open الأفراد at 1440px wide and compare with Figma 5634:68341 side by side: header, stat cards, filter row, table columns and pagination line up.",
+          "الحالة › نشط filters to active accounts; open الحالة again: نشط has a ✓; choose it again: the filter is cleared and the button reads الحالة.",
         ],
         ar: [
           "ابحث عن مستخدم معروف بجزء من الاسم وبالبريد الإلكتروني الكامل، وتأكد أن كلا البحثين يجد نفس السجل.",
@@ -411,6 +414,7 @@ export const admin: DocSection = {
           "تصفّح قائمة تضم أكثر من 50 مستخدماً وتأكد أن أي صف لا يظهر مرتين أو يُتخطى بين الصفحات.",
           "أضف شركة إلى حساب فرد قديم وافتح المستخدمون ← شركات — ذلك الحساب أول صف، باسم الشركة.",
           "افتح الأفراد بعرض 1440px وقارنها بفيجما 5634:68341 جنباً إلى جنب: الترويسة وبطاقات الإحصاء وصف التصفية وأعمدة الجدول والصفحات متطابقة.",
+          "الحالة › نشط يعرض الحسابات النشطة؛ افتح الحالة مرة أخرى: على نشط ✓؛ اختره مرة أخرى: تُلغى التصفية ويعود الزر «الحالة».",
         ],
       },
       updatedIn: "feat/admin-users-list-design",

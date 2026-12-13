@@ -38,7 +38,11 @@ Still open:
 - [x] **D9. Top bar.** Answered: **build all of it now** (design in phase 1; search, chat and notifications get their backend in phase 2).
 - [x] **D10. Side menu.** Answered: **keep the admin's real pages**; add the design's items once their pages are built.
 
-- [ ] **D11. «تحديد الكل» in the table header.** The admin has a select-all box in the header row; the users-list frames don't. Keep it (select a whole page at once) or remove it?
+- [x] **D11. «تحديد الكل» in the table header.** (answered below) The admin has a select-all box in the header row; the users-list frames don't. Keep it (select a whole page at once) or remove it?
+
+- [x] **D11. «تحديد الكل».** Answered: keep it.
+- [x] **D12. Row ⋮ menu.** Answered: «شراء باقة» (as the Dropdown frame); keep «إعادة تعيين كلمة المرور» in the menu; «إعادة التفعيل» for a suspended account, «إلغاء حظر المستخدم» for a banned one.
+- [x] **D13. Clearing a filter.** Answered: no «الكل»; choosing the chosen option again clears it.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -116,41 +120,50 @@ Design pass (`feat/admin-users-list-design`): the bar «3 محدد · ارسال
 
 Admin now: `UserActivityDropdown`
 
+Design pass: the row ⋮ menu has no border, items flush, «شراء باقة» (D12; opens the plan drawer until D1 is built), «إعادة التفعيل» for a suspended account. Identical: ☑ for `5634:68317` (the reset-password item, kept by D12, is the one accepted difference). `5634:68326` (the suspended state) still to be seen on screen with a suspended account.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:68317`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68317) | activity dropdown | 147×184 | ☐ | ☐ |
-| [`5634:68326`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68326) | activity dropdown (instance) | 147×184 | ☐ | ☐ |
+| [`5634:68317`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68317) | activity dropdown | 147×184 | ☑ | ☑ |
+| [`5634:68326`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68326) | activity dropdown (instance) | 147×184 | ☑ | ☐ |
 
 ### Filters
 
 Admin now: `StatusFilterDropdown`, `TypeFilterDropdown`, `PlanFilterDropdown`
 
+Design pass: the الحالة and الاشتراك menus have the frame's three options and no «الكل»; choosing the chosen one again clears the filter (D13), checked on screen. The buttons' arrows are 12px and black, as the frame. Identical: ☑.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:69406`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69406) | Buttons | 73×34 | ☐ | ☐ |
-| [`5634:69410`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69410) | Buttons | 89×34 | ☐ | ☐ |
-| [`5634:68327`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68327) | activity dropdown | 147×112 | ☐ | ☐ |
-| [`5634:68334`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68334) | users | 147×112 | ☐ | ☐ |
+| [`5634:69406`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69406) | Buttons | 73×34 | ☑ | ☑ |
+| [`5634:69410`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69410) | Buttons | 89×34 | ☑ | ☑ |
+| [`5634:68327`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68327) | activity dropdown | 147×112 | ☑ | ☑ |
+| [`5634:68334`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68334) | users | 147×112 | ☑ | ☑ |
 
 ### Dropdown view
 
 Admin now: `UserActivityDropdown` (open over the table)
 
+Design pass: the row menu opens under ⋮ at the frame's position. This frame shows an older menu («تغيير الباقة», no coupon); the admin follows the «Dropdown» frame (D12). Identical check open with Main (stat % badges, phase 2).
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:68674`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68674) | users - dropdown | 1440×1057 | ☐ | ☐ |
+| [`5634:68674`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68674) | users - dropdown | 1440×1057 | ☑ | ☐ |
 
 ### Add user
 

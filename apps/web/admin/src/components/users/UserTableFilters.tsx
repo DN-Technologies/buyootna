@@ -109,7 +109,7 @@ export default function UserTableFilters({
               }`}
             >
               <span>{getTypeLabel()}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+              <ChevronDown className="w-3 h-3 text-[#111111]" />
             </button>
 
             <TypeFilterDropdown
@@ -140,7 +140,7 @@ export default function UserTableFilters({
             }`}
           >
             <span>{getStatusLabel()}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+            <ChevronDown className="w-3 h-3 text-[#111111]" />
           </button>
 
           <StatusFilterDropdown
@@ -170,7 +170,7 @@ export default function UserTableFilters({
             }`}
           >
             <span>{getPlanLabel()}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+            <ChevronDown className="w-3 h-3 text-[#111111]" />
           </button>
 
           <PlanFilterDropdown
