@@ -384,7 +384,7 @@ describe('AdminPlansService', () => {
         expect.objectContaining({
           identityId: 'identity-company',
           body,
-          data: { route: '/company-account-balance' },
+          data: { route: '/company-account-balance', popup: true },
         }),
       );
       expect(push.sendToTokens).toHaveBeenCalledWith(['ExponentPushToken[a]'], {
@@ -394,6 +394,7 @@ describe('AdminPlansService', () => {
           type: 'ADMIN_CUSTOM_MESSAGE',
           route: '/company-account-balance',
           identityId: 'identity-company',
+          popup: true,
         },
       });
       expect(mail.sendMail).not.toHaveBeenCalled();

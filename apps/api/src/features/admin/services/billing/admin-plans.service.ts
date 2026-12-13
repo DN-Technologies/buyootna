@@ -218,7 +218,8 @@ export class AdminPlansService {
         type: 'ADMIN_CUSTOM_MESSAGE',
         title,
         body,
-        data: { route },
+        // The app also shows it once as a popup (AdminGrantPopup)
+        data: { route, popup: true },
       });
       const sessions = await this.prisma.session.findMany({
         where: { userId, pushToken: { not: null } },
@@ -229,7 +230,12 @@ export class AdminPlansService {
         {
           title,
           body,
-          data: { type: 'ADMIN_CUSTOM_MESSAGE', route, identityId: persona.id },
+          data: {
+            type: 'ADMIN_CUSTOM_MESSAGE',
+            route,
+            identityId: persona.id,
+            popup: true,
+          },
         },
       );
     } catch (error) {
