@@ -341,6 +341,7 @@ export const admin: DocSection = {
           "Pagination controls move through the full result set without skipping or duplicating rows across pages.",
           "updateUserStatus reflects immediately in the table (and ideally on that user's own next login/session), and deleteUser removes the user everywhere (their listings, chats, etc. handled per business rule, not left dangling).",
           "With the default order (newest first) the list is ordered by each account's newest profile, so an account that just added a company or office moves to the top of its tab; sorting by name is unchanged.",
+          "The page matches Figma 5634:68341: «اضافة فرد» (dark, leftmost) and «تصدير البيانات» without icons; the four stat cards (إجمالي الأفراد / نشط / محظور / موقوف) are grey and sit inside the header; search, الحالة, الاشتراك and تاريخ التسجيل are a full-width row under it (no «النوع» filter: the side menu picks the type); rows are 48px with name and email (or phone), dates read «2 ديسمبر 2026»; the pages are under the table, the count on the right. The side menu lists الأفراد, المكاتب العقارية, الشركات in that order.",
         ],
         ar: [
           "التبديل بين تبويبات الكل/فرد/مكتب عقاري/شركة يفلتر الجدول للحسابات التي هي، أو أضافت، تلك الهوية (الفرد الذي أضاف شركة لاحقاً يظهر أيضاً تحت شركة بنوع شركة وحالة الاعتماد)، مع مجاميع إجمالية صحيحة.",
@@ -348,6 +349,7 @@ export const admin: DocSection = {
           "عناصر التحكم في ترقيم الصفحات تتنقل عبر كامل مجموعة النتائج دون تخطي أو تكرار صفوف بين الصفحات.",
           "updateUserStatus ينعكس فوراً في الجدول (ومن الناحية المثالية في جلسة/دخول ذلك المستخدم التالي)، وdeleteUser يحذف المستخدم من كل مكان (إعلاناته، محادثاته، إلخ تُعالَج حسب قاعدة العمل المحددة، لا أن تُترك معلَّقة).",
           "بالترتيب الافتراضي (الأحدث أولاً) تُرتَّب القائمة حسب أحدث ملف في كل حساب، فالحساب الذي أضاف شركة أو مكتباً للتو ينتقل إلى أعلى تبويبه؛ والترتيب بالاسم لم يتغير.",
+          "الصفحة مطابقة لفيجما 5634:68341: «اضافة فرد» (داكن، في أقصى اليسار) و«تصدير البيانات» بلا أيقونات؛ بطاقات الإحصاء الأربع (إجمالي الأفراد / نشط / محظور / موقوف) رمادية داخل الترويسة؛ البحث والحالة والاشتراك وتاريخ التسجيل صف بعرض الصفحة تحتها (لا فلتر «النوع»: القائمة الجانبية تختار النوع)؛ الصفوف 48px بالاسم والبريد (أو الهاتف)، والتاريخ «2 ديسمبر 2026»؛ والصفحات تحت الجدول والعدد على اليمين. والقائمة الجانبية: الأفراد ثم المكاتب العقارية ثم الشركات.",
         ],
       },
       testScenarios: {
@@ -359,6 +361,7 @@ export const admin: DocSection = {
           "From an individual account in the app add a company (إضافة هوية شركة), then in admin open the 'company' tab — the account is listed as شركة with status قيد الانتظار, and it is also in verifications.",
           "Page through a list of 50+ users and confirm no row appears twice or is skipped across page boundaries.",
           "Add a company to an older individual account, open المستخدمون → شركات — that account is the first row, shown under the company's name.",
+          "Open الأفراد at 1440px wide and compare with Figma 5634:68341 side by side: header, stat cards, filter row, table columns and pagination line up.",
         ],
         ar: [
           "ابحث عن مستخدم معروف بجزء من الاسم وبالبريد الإلكتروني الكامل، وتأكد أن كلا البحثين يجد نفس السجل.",
@@ -368,9 +371,10 @@ export const admin: DocSection = {
           "من حساب فردي في التطبيق أضف شركة (إضافة هوية شركة)، ثم افتح تبويب 'شركة' في لوحة المشرف — يظهر الحساب كـ شركة بحالة قيد الانتظار، ويظهر أيضاً في طلبات الاعتماد.",
           "تصفّح قائمة تضم أكثر من 50 مستخدماً وتأكد أن أي صف لا يظهر مرتين أو يُتخطى بين الصفحات.",
           "أضف شركة إلى حساب فرد قديم وافتح المستخدمون ← شركات — ذلك الحساب أول صف، باسم الشركة.",
+          "افتح الأفراد بعرض 1440px وقارنها بفيجما 5634:68341 جنباً إلى جنب: الترويسة وبطاقات الإحصاء وصف التصفية وأعمدة الجدول والصفحات متطابقة.",
         ],
       },
-      updatedIn: "fix/added-company-admin-and-switch",
+      updatedIn: "feat/admin-users-list-design",
     },
     {
       id: "admin-user-detail-tabs",

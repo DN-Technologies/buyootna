@@ -45,12 +45,12 @@ const navGroups: NavGroup[] = [
         href: '/users?type=individual',
         icon: IndividualsIcon,
       },
-      { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
       {
         title: 'المكاتب العقارية',
         href: '/users?type=office',
         icon: OfficesIcon,
       },
+      { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
     ],
   },
   {

@@ -7,6 +7,30 @@ import UserActivityDropdown from './UserActivityDropdown'
 import { IDENTITY_TYPE_LABELS } from './IdentitySwitcher'
 import type { AdminUserRowIdentity } from '@/lib/admin-users'
 
+// «5 ابريل 2026», as the users list in Figma (5634:68341) writes it
+const MONTHS = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'ابريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'اغسطس',
+  'سبتمبر',
+  'اكتوبر',
+  'نوفمبر',
+  'ديسمبر',
+]
+
+/** "02/12/2026" (the API's dd/mm/yyyy) → «2 ديسمبر 2026»; anything else as is. */
+export function formatRegistrationDate(value: string): string {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value ?? '')
+  if (!m) return value
+  const month = MONTHS[Number(m[2]) - 1]
+  return month ? `${Number(m[1])} ${month} ${m[3]}` : value
+}
+
 export interface UserRow {
   id: string
   name: string
@@ -107,7 +131,7 @@ export default function UserTable({
 
     return (
       <span
-        className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[12px] font-medium leading-[16.5px] ${
+        className={`inline-flex items-center justify-center h-5 px-1.5 rounded-full text-[12px] font-medium leading-[16.5px] ${
           styles[plan] || 'bg-[#F2F4F7] text-[#344054]'
         }`}
       >
@@ -119,7 +143,7 @@ export default function UserTable({
   const renderStatusBadge = (status: UserRow['accountStatus']) => {
     if (status === 'نشط') {
       return (
-        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[rgba(18,194,129,0.1)] text-[#018B1B] text-[12px] font-medium leading-[16.5px]">
+        <span className="inline-flex items-center justify-center h-5 px-1.5 rounded-full bg-[rgba(18,194,129,0.1)] text-[#018B1B] text-[12px] font-medium leading-[16.5px]">
           نشط
         </span>
       )
@@ -127,14 +151,14 @@ export default function UserTable({
 
     if (status === 'محظور') {
       return (
-        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#FEF3F2] text-[#9C1E28] text-[12px] font-medium leading-[16.5px]">
+        <span className="inline-flex items-center justify-center h-5 px-1.5 rounded-full bg-[#FEF3F2] text-[#9C1E28] text-[12px] font-medium leading-[16.5px]">
           محظور
         </span>
       )
     }
 
     return (
-      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[rgba(245,184,70,0.1)] text-[#DB9718] text-[12px] font-medium leading-[16.5px]">
+      <span className="inline-flex items-center justify-center h-5 px-1.5 rounded-full bg-[rgba(245,184,70,0.1)] text-[#DB9718] text-[12px] font-medium leading-[16.5px]">
         موقوف
       </span>
     )
@@ -147,49 +171,63 @@ export default function UserTable({
       className="w-full overflow-x-auto bg-white font-['Cairo'] relative select-none"
       data-node-id="5634:69158"
     >
-      <table className="w-full text-right border-collapse" dir="rtl">
+      <table
+        className="w-full text-right border-collapse table-fixed"
+        dir="rtl"
+      >
+        {/* Column widths from Figma 5634:68428 (a 1136px card) */}
+        <colgroup>
+          <col className="w-[31.2%]" />
+          <col className="w-[15.6%]" />
+          <col className="w-[14.7%]" />
+          <col className="w-[12.9%]" />
+          <col className="w-[17.7%]" />
+          <col className="w-[7.9%]" />
+        </colgroup>
         {/* Table Header matching Figma 5634:69159 */}
         <thead>
           <tr className="bg-[#FBFBFB] border-b border-[#ECECEC] text-[12px] font-semibold text-[#6B6A6A] h-11">
-            <th className="py-3 px-5 text-right w-65">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleToggleSelectAll}
-                  className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
-                    allSelected
-                      ? 'bg-primary border-primary text-white'
-                      : 'border-[#D0D5DD] bg-white hover:border-gray-400'
-                  }`}
-                  aria-label="تحديد الكل"
-                >
-                  {allSelected && <Check className="w-3 h-3 stroke-3" />}
-                </button>
+            <th className="pt-3 pb-4 pr-5 pl-0 text-right">
+              <div className="flex items-center gap-4">
+                <span className="w-8 flex items-center justify-start shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleSelectAll}
+                    className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
+                      allSelected
+                        ? 'bg-primary border-primary text-white'
+                        : 'border-[#D0D5DD] bg-white hover:border-gray-400'
+                    }`}
+                    aria-label="تحديد الكل"
+                  >
+                    {allSelected && <Check className="w-3 h-3 stroke-3" />}
+                  </button>
+                </span>
                 <span className="font-semibold text-[12px] text-[#6B6A6A]">
                   {userLabel}
                 </span>
               </div>
             </th>
-            <th className="py-3 px-4 font-semibold text-[12px] text-[#6B6A6A] w-30">
+            <th className="pt-3 pb-4 px-0 font-semibold text-[12px] text-[#6B6A6A]">
               الاشتراك
             </th>
-            <th className="py-3 px-4 font-semibold text-[12px] text-[#6B6A6A] w-25">
+            <th className="pt-3 pb-4 px-0 font-semibold text-[12px] text-[#6B6A6A]">
               الاعلانات
             </th>
-            <th className="py-3 px-4 font-semibold text-[12px] text-[#6B6A6A] w-25">
+            <th className="pt-3 pb-4 px-0 font-semibold text-[12px] text-[#6B6A6A]">
               الحالة
             </th>
-            <th className="py-3 px-4 font-semibold text-[12px] text-[#6B6A6A] w-32.5">
+            <th className="pt-3 pb-4 px-0 font-semibold text-[12px] text-[#6B6A6A]">
               تاريخ التسجيل
             </th>
-            <th className="py-3 px-5 text-center font-semibold text-[12px] text-[#6B6A6A] w-22.5">
+            <th className="pt-3 pb-4 pr-0 pl-5 text-right font-semibold text-[12px] text-[#6B6A6A]">
               الاجراءات
             </th>
           </tr>
         </thead>
 
         {/* Table Body */}
-        <tbody className="divide-y divide-[#ECECEC] text-[13px]">
+        <tbody className="text-[13px]">
           {loading ? (
             Array.from({ length: 5 }).map((_, idx) => (
               <tr key={idx} className="h-12 border-b border-[#ECECEC]">
@@ -233,32 +271,34 @@ export default function UserTable({
               return (
                 <tr
                   key={user.id}
-                  className={`h-12 border-b border-[#ECECEC]/70 transition-colors ${
+                  className={`h-12 border-b-[0.5px] border-[#ECECEC] transition-colors ${
                     isSelected ? 'bg-[#F9FAFE]' : 'bg-white hover:bg-[#F8FAFC]'
                   }`}
                   data-node-id="5634:69176"
                 >
                   {/* User Checkbox + Name & Email */}
-                  <td className="py-2 px-5">
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSelectRow(user.id)}
-                        className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer shrink-0 transition-colors ${
-                          isSelected
-                            ? 'bg-primary border-primary text-white'
-                            : 'border-[#D0D5DD] bg-white hover:border-gray-400'
-                        }`}
-                        aria-label={`تحديد ${user.name}`}
-                      >
-                        {isSelected && <Check className="w-3 h-3 stroke-3" />}
-                      </button>
+                  <td className="py-2 pr-5 pl-0">
+                    <div className="flex items-center gap-4">
+                      <span className="w-8 flex items-center justify-start shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSelectRow(user.id)}
+                          className={`w-4.5 h-4.5 rounded-sm border flex items-center justify-center cursor-pointer shrink-0 transition-colors ${
+                            isSelected
+                              ? 'bg-primary border-primary text-white'
+                              : 'border-[#D0D5DD] bg-white hover:border-gray-400'
+                          }`}
+                          aria-label={`تحديد ${user.name}`}
+                        >
+                          {isSelected && <Check className="w-3 h-3 stroke-3" />}
+                        </button>
+                      </span>
 
-                      <div className="flex flex-col text-right">
-                        <span className="font-semibold text-[#111111] text-[13px] leading-tight">
+                      <div className="flex flex-col gap-1.25 text-right min-w-0">
+                        <span className="font-semibold text-[#111111] text-[13px] leading-none truncate">
                           {user.name}
                         </span>
-                        <span className="text-[#6B6A6A] text-[12px] font-normal leading-tight mt-0.5">
+                        <span className="text-[#6B6A6A] text-[12px] font-normal leading-none truncate">
                           {user.email}
                         </span>
                         {(user.identities?.length ?? 0) > 1 && (
@@ -285,38 +325,38 @@ export default function UserTable({
                   </td>
 
                   {/* Subscription Plan Badge */}
-                  <td className="py-2 px-4">
+                  <td className="py-2 px-0">
                     {renderSubscriptionBadge(user.subscriptionPlan)}
                   </td>
 
                   {/* Ads Count */}
-                  <td className="py-2 px-4 text-[#111111] font-normal text-[13px]">
+                  <td className="py-2 px-0 text-[#111111] font-normal text-[13px] leading-none">
                     {user.adsCount !== undefined && user.adsCount !== null
                       ? user.adsCount
                       : 'ـــــــ'}
                   </td>
 
                   {/* Account Status Badge */}
-                  <td className="py-2 px-4">
+                  <td className="py-2 px-0">
                     {renderStatusBadge(user.accountStatus)}
                   </td>
 
                   {/* Registration Date */}
-                  <td className="py-2 px-4 text-[#6B6A6A] text-[12px] whitespace-nowrap">
-                    {user.registrationDate}
+                  <td className="py-2 px-0 text-[#6B6A6A] text-[12px] leading-[19.5px] whitespace-nowrap">
+                    {formatRegistrationDate(user.registrationDate)}
                   </td>
 
                   {/* Actions Column */}
-                  <td className="py-2 px-5 relative">
-                    <div className="flex items-center justify-center gap-1.5">
+                  <td className="py-2 pr-0 pl-5 relative">
+                    <div className="flex items-center justify-start gap-3">
                       {/* View Details Eye */}
                       <button
                         type="button"
                         onClick={() => onViewUser?.(user)}
-                        className="p-1 text-[#6B6A6A] hover:text-[#111111] rounded-md hover:bg-[#F1F5F9] cursor-pointer transition-colors"
+                        className="w-6 h-6 flex items-center justify-center text-[#111111] rounded-md hover:bg-[#F1F5F9] cursor-pointer transition-colors"
                         title="عرض التفاصيل"
                       >
-                        <Eye className="w-4.5 h-4.5" />
+                        <Eye className="w-5 h-5" />
                       </button>
 
                       {/* Figma Activity Dropdown Menu Trigger */}
@@ -327,10 +367,10 @@ export default function UserTable({
                             setMenuAnchor(e.currentTarget)
                             setActiveMenuId(isMenuOpen ? null : user.id)
                           }}
-                          className="p-1 text-[#6B6A6A] hover:text-[#111111] rounded-md hover:bg-[#F1F5F9] cursor-pointer transition-colors"
+                          className="w-6 h-6 flex items-center justify-center text-[#111111] rounded-md hover:bg-[#F1F5F9] cursor-pointer transition-colors"
                           title="المزيد من الإجراءات"
                         >
-                          <MoreVertical className="w-4.5 h-4.5" />
+                          <MoreVertical className="w-5 h-5" />
                         </button>
 
                         {/* Figma Node 5634:68317 Activity Dropdown */}

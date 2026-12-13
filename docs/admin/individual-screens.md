@@ -33,6 +33,11 @@ Still open:
 - [ ] **D1. «شراء الباقة» by the admin must create an invoice.** How it's paid changes the flow. Proposal below (D1a–D1e).
 - [ ] **D4. Reset password without email.** Send it to the phone, or a new flow. Proposal below (D4a).
 
+- [ ] **D7. Stat cards: % change.** The frame shows a change badge on each card (↗ 8.1%, ↘ 3.2%). Compared with what: last month, last 30 days, or last week?
+- [ ] **D8. «+ شركة» / «+ مكتب عقاري» chips.** The admin shows them under the name when an individual account also has a company or office. The frame has none. Keep them (useful, but rows grow taller than 48px) or remove them?
+- [ ] **D9. Top bar.** The frame has a global search («ابحث عن ما ترغب به...»), chat and notification icons, and the admin's name and photo. The admin has only the email. Build these (search and notifications need backend), or leave the top bar for later?
+- [ ] **D10. Side menu.** The frame lists الاشعارات, الأدوار والصلاحيات and الإعدادت; the admin instead has أكواد الخصم, البلاغات, سجل العمليات and مفاتيح الميزات, which are real pages. Keep the admin's items? (Offices now come before companies, as in the frame.)
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -78,9 +83,18 @@ Admin now: `app/(dashboard)/users/page.tsx`, `UserTable`, `UserTableFilters`, `u
 - [ ] Wired  
 - [ ] Works
 
+Design pass (`feat/admin-users-list-design`): header, stat cards, filter row, table and pagination match the frame at 1440px, within 3px. The identical check stays open until D7–D10 are settled:
+
+- Stat cards have no % change badge (D7).
+- Rows of accounts that also have a company or office show «+ شركة» / «+ مكتب عقاري» chips, which make the row taller (D8).
+- Top bar: no global search, no chat or bell icon, email shown instead of name and photo (D9).
+- Side menu has more items than the frame (D10).
+
+Backend list (phase 2): send `createdAt` with each row so recent sign-ups read «منذ ساعتين»; the % change per stat card (D7).
+
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:68341`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68341) | users | 1440×1066 | ☐ | ☐ |
+| [`5634:68341`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68341) | users | 1440×1066 | ☑ | ☐ |
 
 ### Selected user actions
 
