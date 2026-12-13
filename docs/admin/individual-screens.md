@@ -54,6 +54,8 @@ Still open:
 - [x] **D19. A banned user's plan.** Answered: freeze it: days stop counting, ads hidden; lifting the ban gives them back. No refund.
 - [x] **D20. Lifting a ban.** Answered: confirm first, with the reactivate dialog's design.
 
+- [x] **D21. «طريقة تطبيق الباقة» in شراء باقة.** Answered: not there (as the three drawer frames); buying a bundle always adds its ads.
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -235,17 +237,22 @@ Phase 2 for this group: the API stores the reason, sends the email, blocks a new
 
 Admin now: `ChangePlanDrawer` + `change-plan/*` (details page: `packages/ChangePackageDrawer`)
 
+Design pass: one drawer for the list and the details page (`ChangePackageDrawer` wraps it), now «شراء باقة» (D12), on the right: the frame's title and close icon, the user card without the badge border or divider (the current plan as a grey chip, else «ـــــــ»), plans with their bundles through the shared `PlanPicker` (also used by Add user; one bundle at a time, D15), «متى يبدأ…» cards as the frame, the notice checkboxes next to their labels, «اضافة الباقة» grey until a plan and (for a plan sold in bundles) a bundle are chosen. No «طريقة تطبيق الباقة» here (D21). The bundle's ads are sent as `adsRemaining`. Checked on screen against all three drawer frames (within 3px) and with a real purchase; the message matches `5634:71105`. `5634:70414` is the drawer over the page; its page part waits on Main. `5634:72196` is the coupon message: checked with the Coupon group.
+
+Phase 2 for this group: the D1 payment choice and invoice, «بعد الانتهاء من الباقة الحالية» (start after the current plan), and the email / in-app notices; today the plan and the bundle's ads start at once, with no invoice.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:71036`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71036) | change plan-user | 500×1024 | ☐ | ☐ |
-| [`5634:70967`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70967) | change plan-user0 | 500×1024 | ☐ | ☐ |
-| [`5634:70898`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70898) | change plan-active | 500×1024 | ☐ | ☐ |
-| [`5634:70414`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70414) | users | 1440×1024 | ☐ | ☐ |
-| [`5634:71105`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71105) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:71036`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71036) | change plan-user | 500×1024 | ☑ | ☑ |
+| [`5634:70967`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70967) | change plan-user0 | 500×1024 | ☑ | ☑ |
+| [`5634:70898`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70898) | change plan-active | 500×1024 | ☑ | ☑ |
+| [`5634:70414`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70414) | users | 1440×1024 | ☑ | ☐ |
+| [`5634:71105`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71105) | update ad success mess | 445×66 | ☑ | ☑ |
 | [`5634:72196`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-72196) | update ad success mess | 445×66 | ☐ | ☐ |
 
 ### Reset password

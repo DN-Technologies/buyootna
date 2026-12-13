@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { Eye, Loader2 } from 'lucide-react'
 import { createAdminIndividual } from '@/lib/admin-users'
 import { AdminPlan, fetchPlans } from '@/lib/admin-plans'
+import { Checkbox, Radio } from './FigmaControls'
+import PlanPicker from './PlanPicker'
 
 // Figma 5634:69872 (empty) and 9040:40703 (filled). Owner decisions in
 // docs/admin/individual-screens.md: D14 «طريقة تطبيق الباقة» as the design,
@@ -21,30 +23,6 @@ export interface AddUserDrawerProps {
 }
 
 const MIN_PASSWORD = 6
-
-function Radio({ checked }: { checked: boolean }) {
-  return (
-    <img
-      src={checked ? '/icons/radio-on.svg' : '/icons/radio-off.svg'}
-      width={16}
-      height={16}
-      alt=""
-      className="shrink-0"
-    />
-  )
-}
-
-function Checkbox({ checked }: { checked: boolean }) {
-  return (
-    <img
-      src={checked ? '/icons/checkbox-sm-on.svg' : '/icons/checkbox-sm-off.svg'}
-      width={16}
-      height={16}
-      alt=""
-      className="shrink-0"
-    />
-  )
-}
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -293,64 +271,13 @@ export default function AddUserDrawer({
             {plans.length > 0 && (
               <section className="flex flex-col gap-4">
                 <SectionTitle>الباقة</SectionTitle>
-                <div className="flex flex-col gap-2">
-                  {plans.map((plan) => {
-                    const selected = plan.id === planId
-                    const packages = plan.packages ?? []
-                    return (
-                      <div
-                        key={plan.id}
-                        className={`rounded-lg border px-3 py-2.75 flex flex-col gap-4 ${
-                          selected
-                            ? 'bg-[#F9FAFE] border-primary'
-                            : 'bg-white border-[#ECECEC]'
-                        }`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => selectPlan(plan.id)}
-                          className="flex items-center gap-2 w-full cursor-pointer"
-                          aria-pressed={selected}
-                        >
-                          <Radio checked={selected} />
-                          <span className="flex-1 h-4 flex items-center text-[15px] font-semibold leading-none text-[#111111] tracking-[-0.408px]">
-                            الباقة {plan.name}
-                          </span>
-                        </button>
-                        {selected && packages.length > 0 && (
-                          <div className="flex items-center gap-3 px-5.5">
-                            {packages.map((pkg) => {
-                              const ticked = pkg.id === packageId
-                              return (
-                                <button
-                                  key={pkg.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setPackageId(ticked ? null : pkg.id)
-                                  }
-                                  className="flex-1 flex items-start gap-2 cursor-pointer"
-                                  aria-pressed={ticked}
-                                >
-                                  <Checkbox checked={ticked} />
-                                  <span className="flex flex-col gap-2 items-start text-right whitespace-nowrap">
-                                    <span className="h-2.5 flex items-center text-[14px] font-medium leading-none text-[#111111] tracking-[-0.408px]">
-                                      {pkg.adsCount === 1
-                                        ? 'باقة 1 اعلان'
-                                        : `باقة ${pkg.adsCount} اعلانات`}
-                                    </span>
-                                    <span className="text-[16px] font-bold leading-[1.2] text-primary">
-                                      {pkg.price} د.ك
-                                    </span>
-                                  </span>
-                                </button>
-                              )
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
+                <PlanPicker
+                  plans={plans}
+                  planId={planId}
+                  packageId={packageId}
+                  onSelectPlan={selectPlan}
+                  onSelectPackage={setPackageId}
+                />
               </section>
             )}
 

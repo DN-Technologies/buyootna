@@ -2,73 +2,61 @@
 
 import React from 'react'
 import { PlanTiming } from './types'
-import PlanRadio from './PlanRadio'
+import { Radio } from '../FigmaControls'
+import SectionTitle from './SectionTitle'
 
 interface TimingOptionsSectionProps {
   timing: PlanTiming
   onTimingChange: (timing: PlanTiming) => void
 }
 
+const OPTIONS: [PlanTiming, string, string][] = [
+  ['immediate', 'فورا', 'يتم تفعيل الباقة الجديدة مباشر، بالاضافة الى الباقة الحالية'],
+  [
+    'after_expiry',
+    'بعد الانتهاء من الباقة الحالية',
+    'سيتم تفعيل الباقة الجديدة تلقائيًا بعد انتهاء الباقة الحالية.',
+  ],
+]
+
+// Figma 9051:41482
 export default function TimingOptionsSection({
   timing,
   onTimingChange,
 }: TimingOptionsSectionProps) {
   return (
-    <div className="flex flex-col gap-3 w-full">
-      <h3 className="font-['Cairo'] font-medium text-[14px] leading-normal text-[#111111] tracking-[-0.408px] text-right">
-        متى يبدأ تطبيق الباقة الجديدة؟
-      </h3>
-
+    <section className="flex flex-col gap-3.5 w-full">
+      <SectionTitle>متى يبدأ تطبيق الباقة الجديدة؟</SectionTitle>
       <div className="flex flex-col gap-2.5 w-full">
-        {/* Option: فورا */}
-        <div
-          onClick={() => onTimingChange('immediate')}
-          className={`rounded-lg px-3 py-3.25 flex items-start justify-between gap-2 cursor-pointer border transition-all ${
-            timing === 'immediate'
-              ? 'border-primary bg-white'
-              : 'border-[#ECECEC] bg-white hover:border-slate-300'
-          }`}
-        >
-          <div className="flex flex-col gap-2 text-right flex-1">
-            <span className="font-['Cairo'] font-semibold text-[14px] leading-normal text-[#111111] tracking-[0.28px]">
-              فورا
-            </span>
-            <p className="font-['Cairo'] font-normal text-[14px] leading-normal text-[#6B6A6A] tracking-[-0.408px]">
-              يتم تفعيل الباقة الجديدة مباشر، بالاضافة الى الباقة الحالية
-            </p>
-          </div>
-
-          {/* Radio Button */}
-          <div className="size-4 shrink-0 mt-1 flex items-center justify-center">
-            <PlanRadio checked={timing === 'immediate'} />
-          </div>
-        </div>
-
-        {/* Option: بعد الانتهاء من الباقة الحالية */}
-        <div
-          onClick={() => onTimingChange('after_expiry')}
-          className={`rounded-lg px-3 py-3.25 flex items-start justify-between gap-2 cursor-pointer border transition-all ${
-            timing === 'after_expiry'
-              ? 'border-primary bg-white'
-              : 'border-[#ECECEC] bg-white hover:border-slate-300'
-          }`}
-        >
-          <div className="flex flex-col gap-2 text-right flex-1">
-            <span className="font-['Cairo'] font-semibold text-[14px] leading-normal text-[#111111] tracking-[0.28px]">
-              بعد الانتهاء من الباقة الحالية
-            </span>
-            <p className="font-['Cairo'] font-normal text-[14px] leading-normal text-[#6B6A6A] tracking-[-0.408px]">
-              سيتم تفعيل الباقة الجديدة تلقائيًا بعد انتهاء الباقة
-              الحالية.
-            </p>
-          </div>
-
-          {/* Radio Button */}
-          <div className="size-4 shrink-0 mt-1 flex items-center justify-center">
-            <PlanRadio checked={timing === 'after_expiry'} />
-          </div>
-        </div>
+        {OPTIONS.map(([value, title, desc]) => {
+          const selected = timing === value
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => onTimingChange(value)}
+              aria-pressed={selected}
+              className={`rounded-lg border px-3 py-3 flex items-start gap-2 text-right cursor-pointer ${
+                selected
+                  ? 'bg-[#F9FAFE] border-primary'
+                  : 'bg-white border-[#ECECEC]'
+              }`}
+            >
+              <span className="flex">
+                <Radio checked={selected} />
+              </span>
+              <span className="flex-1 flex flex-col gap-3.5 leading-none">
+                <span className="h-2.5 flex items-center text-[15px] font-medium text-[#111111] tracking-[0.3px]">
+                  {title}
+                </span>
+                <span className="h-2.5 flex items-center text-[14px] font-normal text-[#6B6A6A] tracking-[-0.408px]">
+                  {desc}
+                </span>
+              </span>
+            </button>
+          )
+        })}
       </div>
-    </div>
+    </section>
   )
 }

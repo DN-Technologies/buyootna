@@ -9,6 +9,41 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-buy-plan",
+      title: {
+        en: "«شراء باقة» drawer as in Figma: plan, bundle, when it starts, notices",
+        ar: "لوحة «شراء باقة» كما في فيجما: الباقة والحزمة وموعد البدء والإشعارات",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «شراء باقة» (and the details page's change-plan button) opens a drawer on the right (Figma 5634:71036, 5634:70967, 5634:70898): the user's name, email, type and current plan (a grey chip, or «ـــــــ»), the individual plans with their bundles (one at a time, D15), «متى يبدأ تطبيق الباقة الجديدة؟» (فورا / بعد الانتهاء من الباقة الحالية) and «ارسال اشعار للمستخدم عبر :» email / in-app. «اضافة الباقة» stays grey until a plan and, for a plan sold in bundles, a bundle are chosen. It gives the plan with the bundle's ads and shows «تم تغيير الباقة بنجاح.». No «طريقة تطبيق الباقة» here (owner decision D21). Today the plan starts at once with no invoice; the D1 payment choice, starting after the current plan and the notices come in phase 2.",
+        ar: "قائمة ⋮ › «شراء باقة» (وزر تغيير الباقة في صفحة المستخدم) تفتح لوحة على اليمين (فيجما 5634:71036 و5634:70967 و5634:70898): اسم المستخدم وبريده ونوعه وباقته الحالية (شارة رمادية أو «ـــــــ»)، وباقات الأفراد بحزمها (حزمة واحدة، D15)، و«متى يبدأ تطبيق الباقة الجديدة؟» (فورا / بعد الانتهاء من الباقة الحالية)، و«ارسال اشعار للمستخدم عبر :» البريد / داخل التطبيق. ويبقى «اضافة الباقة» رمادياً حتى تُختار باقة، وحزمة إن كانت الباقة تُباع بحزم. ويعطي الباقة مع إعلانات الحزمة ويُظهر «تم تغيير الباقة بنجاح.». ولا «طريقة تطبيق الباقة» هنا (قرار المالك D21). واليوم تبدأ الباقة فوراً دون فاتورة؛ أما اختيار الدفع D1 والبدء بعد الباقة الحالية والإشعارات ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The drawer opens on the right and matches the three Figma frames at 1440px.",
+          "Choosing a plan opens its bundles; «اضافة الباقة» is enabled only once a bundle is ticked.",
+          "After «اضافة الباقة» the row shows the new plan and the message matches Figma 5634:71105.",
+        ],
+        ar: [
+          "تُفتح اللوحة على اليمين ومطابقة لإطارات فيجما الثلاثة بعرض 1440px.",
+          "اختيار باقة يفتح حزمها؛ و«اضافة الباقة» لا يُفعَّل إلا بعد اختيار حزمة.",
+          "بعد «اضافة الباقة» يظهر الصف بالباقة الجديدة والرسالة مطابقة لفيجما 5634:71105.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ › شراء باقة › الباقة الذهبية: the button stays grey; tick باقة 1 اعلان › اضافة الباقة: the row reads الذهبية.",
+          "Open the drawer for a user with a plan: «الباقة الحالية» shows it as a grey chip.",
+        ],
+        ar: [
+          "الأفراد › ⋮ › شراء باقة › الباقة الذهبية: يبقى الزر رمادياً؛ اختر باقة 1 اعلان › اضافة الباقة: يظهر الصف بالذهبية.",
+          "افتح اللوحة لمستخدم له باقة: تظهر «الباقة الحالية» شارة رمادية.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-ban-unban",
       title: {
         en: "Ban a user and lift the ban, with a confirmation each way",
