@@ -9,6 +9,43 @@ export const mobileOffice: DocSection = {
   },
   stories: [
     {
+      id: "mobile-office-governorates-by-ad-count",
+      title: {
+        en: "عقارات المكتب: governorates with ads come first, empty ones last",
+        ar: "عقارات المكتب: المحافظات التي فيها إعلانات أولاً، والفارغة في الآخر",
+      },
+      priority: "P2",
+      story: {
+        en: "QA (#944): on an office's عقارات tab the six governorate cards were always in the same order, so empty ones («0 عقارات») sat above the governorates with the office's ads. They are now sorted by ad count, most first; governorates with the same count keep the usual order (العاصمة, حولي, الأحمدي, الجهراء, الفروانية, مبارك الكبير), and empty ones go to the bottom. «مناطق أخرى» (ads with no governorate) takes its place by its count too.",
+        ar: "QA (#944): في تبويب عقارات المكتب كانت بطاقات المحافظات الست بترتيب ثابت دائماً، فتظهر المحافظات الفارغة («0 عقارات») فوق المحافظات التي فيها إعلانات المكتب. صارت مرتبة بعدد الإعلانات، الأكثر أولاً؛ والمحافظات المتساوية تبقى بالترتيب المعتاد (العاصمة، حولي، الأحمدي، الجهراء، الفروانية، مبارك الكبير)، والفارغة في الآخر. و«مناطق أخرى» (إعلانات بلا محافظة) تأخذ مكانها بعددها أيضاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The governorate with the most ads is the first card.",
+          "Governorates with 0 ads are below every governorate that has ads.",
+          "Governorates with the same count stay in the usual order.",
+        ],
+        ar: [
+          "المحافظة الأكثر إعلانات هي أول بطاقة.",
+          "المحافظات التي فيها 0 إعلانات تحت كل محافظة فيها إعلانات.",
+          "المحافظات المتساوية في العدد تبقى بالترتيب المعتاد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office with ads in, say, الفروانية and الجهراء only: open عقارات › الاعلانات; those two are on top, the more-ads one first, and the four empty ones follow.",
+          "Publish an ad in another governorate; the order updates.",
+          "Automated: officeProperties.spec.",
+        ],
+        ar: [
+          "كمكتب له إعلانات في الفروانية والجهراء فقط مثلاً: افتح عقارات › الاعلانات؛ المحافظتان في الأعلى، الأكثر إعلانات أولاً، ثم المحافظات الأربع الفارغة.",
+          "انشر إعلاناً في محافظة أخرى؛ يتغير الترتيب.",
+          "آلياً: officeProperties.spec.",
+        ],
+      },
+      updatedIn: "fix/office-governorates-sort",
+    },
+    {
       id: "mobile-office-more-own-details-only",
       title: {
         en: "An office's المزيد shows only its own details: no made-up licence, bio, address or unread count",

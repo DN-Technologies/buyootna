@@ -33,14 +33,16 @@ export interface OwnerGovernorateSummary {
 
 /**
  * One card per governorate, all six even when empty (Figma 4494:145517 shows
- * «0 عقارات»), then ads with no governorate, if any.
+ * «0 عقارات»), plus ads with no governorate, if any. The ones with the most
+ * ads come first and the empty ones last; equal counts keep the usual order
+ * (#944).
  */
 export function governorateSummaries(
   ads: ActivityItem[],
 ): OwnerGovernorateSummary[] {
   const ids = [...GOVERNORATES.map((g) => g.id)];
   if (ads.some((ad) => governorateOf(ad) === 'other')) ids.push('other');
-  return ids.map((id) => {
+  const summaries = ids.map((id) => {
     const inIt = ads.filter((ad) => governorateOf(ad) === id);
     return {
       governorateId: id,
@@ -54,6 +56,8 @@ export function governorateSummaries(
       ],
     };
   });
+  // Array sort is stable, so ties stay in GOVERNORATES order
+  return summaries.sort((a, b) => b.count - a.count);
 }
 
 export type GovernorateAdFilter = 'ALL' | 'ACTIVE' | 'FEATURED' | 'HIDDEN';
