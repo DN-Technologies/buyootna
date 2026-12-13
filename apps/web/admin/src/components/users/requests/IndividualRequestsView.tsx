@@ -248,9 +248,7 @@ export default function IndividualRequestsView({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="pt-4">
-          <RequestsEmptyState typeFilter={typeFilter} />
-        </div>
+        <RequestsEmptyState typeFilter={typeFilter} />
       ) : (
         <>
           {/* Figma 5634:106764: full width, the tab's own border around it */}

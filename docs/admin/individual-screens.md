@@ -504,13 +504,15 @@ Checked locally with five test requests (private pending / answered, general wit
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:107135`): the frame's gold clipboard and shadow, «لا توجد طلبات عروض أسعار» (or «لا توجد طلبات خاصة / عامة» under that filter) and «ستظهر الطلبات هنا فور اضافتها من المستخدم.», no card around it, under the bar (icon 70px below it; frame 69). Shared by the individual and company views. Nothing to wire.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107055`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107055) | users - requests | 1440×1024 | ☐ | ☐ |
+| [`5634:107055`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107055) | users - requests | 1440×1024 | ☑ | ☑ |
 
 ### Requests-Invoices
 
