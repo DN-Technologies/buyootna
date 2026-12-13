@@ -18,6 +18,8 @@ import {
   invoiceAmountFields,
 } from './discount-codes.service';
 import { PaymentFulfillmentService } from './payment-fulfillment.service';
+import { PaymentOutageService } from './payment-outage.service';
+import { PaymentGatewayDownException } from '../payment-outage';
 import { TapGatewayService } from './tap-gateway.service';
 
 const adsLabel = (ads: number) => (ads === 1 ? 'إعلان واحد' : `${ads} إعلانات`);
@@ -42,6 +44,7 @@ export class PlanCheckoutService {
     private readonly tap: TapGatewayService,
     private readonly fulfillment: PaymentFulfillmentService,
     private readonly discounts: DiscountCodesService,
+    private readonly outage: PaymentOutageService,
   ) {}
 
   /** The plan and package bought, and its price (from the database only). */
@@ -66,12 +69,14 @@ export class PlanCheckoutService {
       adsCount: number;
       featuredAdsCount: number;
       price: number;
+      validityMonths: number | null;
     } | null = null;
     const packageSelect = {
       id: true,
       adsCount: true,
       featuredAdsCount: true,
       price: true,
+      validityMonths: true,
     } as const;
     if (packageId) {
       planPackage = await this.prisma.planPackage.findFirst({
@@ -202,14 +207,35 @@ export class PlanCheckoutService {
       return { checkoutUrl: null, invoiceId: invoice.id, status: 'PAID' };
     }
 
-    return this.tap.createCharge({
-      user,
-      invoice,
-      amount: priced.total,
-      description: `اشتراك باقة ${plan.name} - Buyootna`,
-      metadata: { planId: plan.id, planPackageId: planPackage?.id },
-      appRedirectUrl,
-      sourceId: source,
-    });
+    try {
+      return await this.tap.createCharge({
+        user,
+        invoice,
+        amount: priced.total,
+        description: `اشتراك باقة ${plan.name} - Buyootna`,
+        metadata: { planId: plan.id, planPackageId: planPackage?.id },
+        appRedirectUrl,
+        sourceId: source,
+      });
+    } catch (error) {
+      if (!(error instanceof PaymentGatewayDownException)) throw error;
+      // Tap is down: one free ad per account, then sorry + WhatsApp
+      const gifted = await this.outage.giftOnce({
+        invoiceId: invoice.id,
+        userId: user.id,
+        planId: plan.id,
+        validityMonths: planPackage?.validityMonths,
+      });
+      if (gifted) {
+        return {
+          checkoutUrl: null,
+          invoiceId: invoice.id,
+          status: 'PAID',
+          gift: true,
+        };
+      }
+      await this.outage.cancel(invoice.id);
+      throw error;
+    }
   }
 }
