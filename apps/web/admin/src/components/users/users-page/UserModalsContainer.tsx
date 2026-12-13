@@ -34,7 +34,7 @@ export interface UserModalsHandlers {
   setBlockModalUser: (user: UserRow | null) => void
   setResetPasswordModalUser: (user: UserRow | null) => void
   setToastMessage: (msg: string | null) => void
-  onAddUserSuccess: () => void
+  onAddUserSuccess: (notified: boolean) => void
   onPlanSuccess: (userId: string, planName: string) => void
   onNotificationSuccess: (userId: string, title: string) => void
   onCouponSuccess: (targetIds: string[]) => void

@@ -2,21 +2,7 @@
 
 import { Fragment, useState, useRef, useEffect, type ReactNode } from 'react'
 import Link from 'next/link'
-import {
-  ChevronLeft,
-  ChevronRight,
-  Mail,
-  ChevronDown,
-  MapPin,
-  Building2,
-  Bell,
-  BadgeCheck,
-  Package,
-  Sparkles,
-  Ban,
-  UserX,
-  Tag,
-} from 'lucide-react'
+import { MapPin, Building2 } from 'lucide-react'
 import Skeleton from '@/components/ui/Skeleton'
 
 export interface UserDetailHeaderProps {
@@ -37,6 +23,10 @@ export interface UserDetailHeaderProps {
   identitySwitcher?: ReactNode
   // «العودة»: the list of the shown identity's type
   backHref?: string
+  // The list's name in the breadcrumb (الأفراد / المكاتب العقارية / الشركات)
+  sectionLabel?: string
+  // Shown inside the header block, above its bottom border (the stats)
+  children?: ReactNode
 }
 
 const statusStyles: Record<string, string> = {
@@ -45,7 +35,6 @@ const statusStyles: Record<string, string> = {
   موقوف: 'bg-[#FFFBEB] text-[#B45309]',
 }
 
-const breadcrumbs = ['الرئيسية', 'إدارة الحسابات', 'المستخدمون']
 
 export default function UserDetailHeader({
   name,
@@ -62,8 +51,11 @@ export default function UserDetailHeader({
   onActionSelect,
   identitySwitcher,
   backHref = '/users',
+  sectionLabel = 'الأفراد',
+  children,
 }: UserDetailHeaderProps) {
-  const trail = [...breadcrumbs, loading ? '...' : name]
+  // Figma 9051:51264
+  const trail = ['إدارة الحسابات', sectionLabel, loading ? '...' : name]
   const [actionsOpen, setActionsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -80,76 +72,65 @@ export default function UserDetailHeader({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const actions = [
-    { label: 'ارسال اشعار', icon: Bell, action: 'send_notification' },
-    { label: 'وضع علامة التوثيق', icon: BadgeCheck, action: 'mark_verified' },
-    { label: 'تغيير الباقة', icon: Package, action: 'change_package' },
-    {
-      label: 'إضافة ميزة استثنائية',
-      icon: Sparkles,
-      action: 'add_exceptional_feature',
-    },
-    {
-      label: 'منح كوبون خصم',
-      icon: Tag,
-      action: 'add_coupon',
-    },
-    {
-      label: 'تعطيل الحساب',
-      icon: UserX,
-      action: 'disable_account',
-      className: 'text-[#B97500]',
-    },
-    {
-      label: 'حظر المستخدم',
-      icon: Ban,
-      action: 'block_user',
-      className: 'text-[#9C1E28]',
-    },
+  // Figma 5634:112892 (owner decision D38: its five plus «منح كوبون خصم»);
+  // a suspended or banned account gets the way back instead, as the list
+  // (D12)
+  const actions: { label: string; action: string; color?: string }[] = [
+    { label: 'ارسال اشعار', action: 'send_notification' },
+    { label: 'شراء باقة', action: 'change_package' },
+    { label: 'منح ميزة استثنائية', action: 'add_exceptional_feature' },
+    { label: 'منح كوبون خصم', action: 'add_coupon' },
+    ...(statusLabel === 'موقوف'
+      ? [{ label: 'إعادة التفعيل', action: 'reactivate', color: 'text-[#B97500]' }]
+      : statusLabel === 'محظور'
+        ? []
+        : [{ label: 'تعطيل الحساب', action: 'disable_account', color: 'text-[#B97500]' }]),
+    statusLabel === 'محظور'
+      ? { label: 'إلغاء حظر المستخدم', action: 'reactivate', color: 'text-[#9C1E28]' }
+      : { label: 'حظر المستخدم', action: 'block_user', color: 'text-[#9C1E28]' },
   ]
 
   return (
+    // Figma 9051:51263: breadcrumb, back, title, stats, then the border
     <div
-      className="border-b border-[#ECECEC] flex flex-col gap-2 pb-4 pt-3 px-6 md:px-8 w-full text-right font-['Cairo'] relative"
+      className="border-b border-[#ECECEC] flex flex-col gap-1 pb-4 w-full text-right font-['Cairo'] relative"
       dir="rtl"
     >
-      {/* Top Bar: Breadcrumb */}
-      <div className="flex items-center justify-start gap-1.5 text-[14px]">
+      <div className="flex flex-col gap-1 px-6 md:px-8">
+      <nav aria-label="مسار الصفحة" className="flex items-center gap-1.5 pt-3 pb-1.5 text-[14px] leading-[1.5] tracking-[-0.408px]">
         {trail.map((crumb, idx) => (
           <Fragment key={idx}>
             <span
               className={
-                idx === trail.length - 1
-                  ? 'text-[#111111] font-normal'
-                  : 'text-[#A0A0A0] font-normal'
+                idx === trail.length - 1 ? 'text-[#111111]' : 'text-[#A0A0A0]'
               }
             >
               {crumb}
             </span>
             {idx < trail.length - 1 && (
-              <ChevronLeft className="w-3 h-3 text-[#A0A0A0]" />
+              <img src="/icons/crumb-chevron.svg" width={12} height={12} alt="" className="-mr-1" />
             )}
           </Fragment>
         ))}
+      </nav>
+
+      <div className="py-2">
+        <Link
+          href={backHref}
+          className="flex items-center gap-0.5 text-[14px] leading-[1.5] tracking-[-0.408px] text-primary w-fit"
+        >
+          <img src="/icons/back-chevron.svg" width={12} height={12} alt="" className="rotate-180" />
+          <span>العودة</span>
+        </Link>
       </div>
 
-      {/* Back link */}
-      <Link
-        href={backHref}
-        className="flex items-center gap-1 text-[14px] text-[#111111] w-fit"
-      >
-        <ChevronRight className="w-3 h-3" />
-        <span>العودة</span>
-      </Link>
-
-      {/* Title & Info row with Actions dropdown aligned next to Avatar/Info */}
-      <div className="flex items-center justify-between gap-4 pt-1 flex-wrap">
+      <div className="flex items-start justify-between gap-1.5 py-2.5 flex-wrap">
         {/* User Info Cluster (Right side in RTL) */}
         <div className="flex items-center gap-4">
           {loading ? (
             <Skeleton className="size-16 rounded-full shrink-0" />
           ) : (
-            <div className="relative rounded-full size-16 overflow-hidden bg-[#F1F5F9] border border-[#ECECEC] shrink-0">
+            <div className="relative rounded-full size-16 overflow-hidden bg-[#F1F5F9] shrink-0">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
@@ -164,7 +145,7 @@ export default function UserDetailHeader({
             </div>
           )}
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-3.5 flex-wrap">
               {loading ? (
                 <>
@@ -174,7 +155,7 @@ export default function UserDetailHeader({
                 </>
               ) : (
                 <>
-                  <h1 className="font-bold text-[22px] text-[#111111]">
+                  <h1 className="h-4 flex items-center font-bold text-[22px] leading-none text-[#111111]">
                     {name}
                   </h1>
                   <div className="flex items-center gap-2">
@@ -186,8 +167,8 @@ export default function UserDetailHeader({
                       <span className="w-1.5 h-1.5 rounded-full bg-current" />
                       <span>{statusLabel}</span>
                     </span>
-                    <span className="h-5 flex items-center px-1.5 rounded-full text-[12px] font-medium bg-[#F7F2F6] text-[#344054]">
-                      {planLabel}
+                    <span className="h-5 flex items-center px-1.5 rounded-full text-[12px] font-medium leading-[16.5px] bg-[#F2F4F7] text-[#344054]">
+                      {planLabel.startsWith('الباقة') ? planLabel : `الباقة ${planLabel}`}
                     </span>
                   </div>
                 </>
@@ -199,8 +180,10 @@ export default function UserDetailHeader({
                 <Skeleton className="h-4 w-60" />
               ) : (
                 <>
-                  <span className="flex items-center gap-1">
-                    <Mail className="w-4 h-4 text-[#6B6A6A]" />
+                  <span className="h-2.5 flex items-center gap-1 leading-none tracking-[-0.408px]">
+                    <span className="size-4 flex items-center justify-center shrink-0">
+                      <img src="/icons/header-mail.svg" width={14.3333} height={10.3333} alt="" />
+                    </span>
                     {email}
                   </span>
 
@@ -227,9 +210,7 @@ export default function UserDetailHeader({
                         {accountType}
                       </span>
                     </>
-                  ) : (
-                    <span>{accountType}</span>
-                  )}
+                  ) : null}
                 </>
               )}
             </div>
@@ -241,33 +222,31 @@ export default function UserDetailHeader({
           <button
             type="button"
             onClick={() => setActionsOpen((prev) => !prev)}
-            className="border border-[#E2E8F0] bg-white text-[#111111] text-[14px] font-bold h-10 px-5 rounded-full flex items-center gap-2 hover:bg-slate-50 transition-colors shadow-xs"
+            className="border border-[#E2E8F0] bg-white text-[#111111] text-[14px] font-bold leading-none h-10 px-5 rounded-[20px] flex items-center gap-2 hover:bg-slate-50 transition-colors"
           >
-            <span>إجراءات</span>
-            <ChevronDown className="w-4 h-4 text-[#111111]" />
+            <span>اجراءات</span>
+            <img src="/icons/actions-chevron.svg" width={16} height={16} alt="" />
           </button>
 
           {actionsOpen && (
-            <div className="absolute left-0 mt-2 w-48 bg-white border border-[#ECECEC] rounded-lg shadow-lg py-1 z-50 flex flex-col text-right">
-              {actions.map((act) => {
-                const Icon = act.icon
-                return (
-                  <button
-                    key={act.action}
-                    type="button"
-                    onClick={() => {
-                      setActionsOpen(false)
-                      onActionSelect?.(act.action)
-                    }}
-                    className={`flex items-center gap-2 px-4 py-2 text-[14px] font-medium hover:bg-slate-50 w-full text-right transition-colors ${
-                      act.className || 'text-[#111111]'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{act.label}</span>
-                  </button>
-                )
-              })}
+            <div
+              role="menu"
+              className="absolute left-0 mt-2 min-w-36.75 bg-white rounded-md shadow-[0px_4px_6px_0px_#82828233,0px_0px_1px_0px_#82828252] px-3 py-2 z-50 flex flex-col gap-0.5 text-right"
+            >
+              {actions.map((act) => (
+                <button
+                  key={act.label}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setActionsOpen(false)
+                    onActionSelect?.(act.action)
+                  }}
+                  className={`h-8 w-full flex items-center text-[14px] font-normal leading-none tracking-[-0.408px] whitespace-nowrap text-right cursor-pointer hover:opacity-70 ${act.color ?? 'text-[#111111]'}`}
+                >
+                  {act.label}
+                </button>
+              ))}
             </div>
           )}
         </div>
@@ -276,6 +255,8 @@ export default function UserDetailHeader({
       {identitySwitcher && !loading && (
         <div className="pt-1">{identitySwitcher}</div>
       )}
+      </div>
+      {children}
     </div>
   )
 }

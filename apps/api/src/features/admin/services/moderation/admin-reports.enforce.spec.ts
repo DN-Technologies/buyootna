@@ -4,6 +4,7 @@ import type { PrismaService } from '../../../../core/prisma/prisma.service';
 import type { NotificationsService } from '../../../notifications/notifications.service';
 import type { AdminAuditLogService } from '../audit/admin-audit-log.service';
 import { AdminReportsService } from './admin-reports.service';
+import type { AdminAdNoticeService } from './admin-ad-notice.service';
 
 /** «حذف المحتوى وإيقاف الحساب»: removing what a report is about. */
 describe('AdminReportsService.removeReportedContent', () => {
@@ -23,6 +24,7 @@ describe('AdminReportsService.removeReportedContent', () => {
     prisma,
     {} as NotificationsService,
     auditLog as unknown as AdminAuditLogService,
+    { notifyOwner: jest.fn() } as unknown as AdminAdNoticeService,
   );
   const report = (over: Record<string, unknown>) => ({
     id: 'rep-1',
@@ -51,7 +53,11 @@ describe('AdminReportsService.removeReportedContent', () => {
       where: { id: 'prop-1' },
     });
     expect(prisma.propertyDeletionLog.create).toHaveBeenCalledWith({
-      data: { propertyId: 'prop-1', reason: 'حذف بسبب البلاغ RP-4821' },
+      data: expect.objectContaining({
+        propertyId: 'prop-1',
+        reason: 'حذف بسبب البلاغ RP-4821',
+        deletedByAdminId: 'admin-1',
+      }),
     });
   });
 

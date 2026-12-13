@@ -9,6 +9,796 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-detail-actions-menu",
+      title: {
+        en: "The user page's «اجراءات» menu as in Figma, and every item works",
+        ar: "قائمة «اجراءات» في صفحة المستخدم كما في فيجما، وكل بنودها تعمل",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › «اجراءات» (Figma 5634:112892, owner decision D38): «ارسال اشعار», «شراء باقة», «منح ميزة استثنائية», «منح كوبون خصم», «تعطيل الحساب» and «حظر المستخدم». Each opens its dialog; suspending, banning or reactivating updates the status chip on the page at once. A suspended account shows «إعادة التفعيل» instead of «تعطيل الحساب»; a banned one shows «إلغاء حظر المستخدم».",
+        ar: "تفاصيل المستخدم › «اجراءات» (فيجما 5634:112892، قرار المالك D38): «ارسال اشعار» و«شراء باقة» و«منح ميزة استثنائية» و«منح كوبون خصم» و«تعطيل الحساب» و«حظر المستخدم». كل منها يفتح نافذته؛ والإيقاف أو الحظر أو إعادة التفعيل يغيّر شارة الحالة في الصفحة فوراً. والحساب الموقوف يرى «إعادة التفعيل» بدل «تعطيل الحساب»، والمحظور يرى «إلغاء حظر المستخدم».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Every item opens a dialog; none is a dead click.",
+          "After suspending, the chip reads «موقوف» without reloading the browser.",
+          "«وضع علامة التوثيق» is no longer in the menu.",
+        ],
+        ar: [
+          "كل بند يفتح نافذة؛ لا بند بلا أثر.",
+          "بعد الإيقاف تصير الشارة «موقوف» دون إعادة تحميل المتصفح.",
+          "لم تعد «وضع علامة التوثيق» في القائمة.",
+        ],
+      },
+      testScenarios: {
+        en: ["On a test user: send a notice, suspend, reactivate, ban, unban, from the user page."],
+        ar: ["على مستخدم تجريبي: أرسل إشعاراً ثم أوقف وأعد التفعيل واحظر وألغِ الحظر، من صفحة المستخدم."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-detail-exceptional-feature",
+      title: {
+        en: "«إضافة ميزة استثنائية» as in Figma, with featured ads",
+        ar: "«إضافة ميزة استثنائية» كما في فيجما، مع إعلانات مميزة",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › اجراءات › «إضافة ميزة استثنائية» (Figma 9062:138895, owner decision D37): «الاعلانات الاساسية», «الاعلانات المميزة», «عدد الصور», «مدة نشر الإعلان» (each typed or changed with the arrows), «مدة المميزات» (a future date), and the notice boxes. «إضافة المزايا» stays grey until there is something to grant. Featured ads arrive as a credit whose every ad publishes featured. Success shows «تم منح مميزات استثنائية للمستخدم “name” بنجاح.» and the page reloads; a failure shows why and keeps the drawer open. The «أولوية الظهور» and «الظهور في النتائج المميزة» switches are gone.",
+        ar: "تفاصيل المستخدم › اجراءات › «إضافة ميزة استثنائية» (فيجما 9062:138895، قرار المالك D37): «الاعلانات الاساسية» و«الاعلانات المميزة» و«عدد الصور» و«مدة نشر الإعلان» (كل منها يُكتب أو يُغيَّر بالسهمين)، و«مدة المميزات» (تاريخ قادم)، وخانات الإشعار. ويبقى «إضافة المزايا» رمادياً حتى يوجد ما يُمنح. وتصل الإعلانات المميزة رصيداً كل إعلان منه يُنشر مميزاً. والنجاح يعرض «تم منح مميزات استثنائية للمستخدم “الاسم” بنجاح.» وتتحدث الصفحة؛ والفشل يعرض السبب وتبقى النافذة مفتوحة. وأُزيل مفتاحا «أولوية الظهور» و«الظهور في النتائج المميزة».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Granting 1 featured ad adds a featured credit in the user's wallet in the app; an ad published from it is featured.",
+          "Only digits can be typed; the arrows never go below 0.",
+          "Dates before today can't be picked.",
+        ],
+        ar: [
+          "منح إعلان مميز واحد يضيف رصيداً مميزاً في محفظة المستخدم في التطبيق، والإعلان المنشور منه مميز.",
+          "لا تُكتب إلا الأرقام، ولا ينزل السهمان تحت 0.",
+          "لا يمكن اختيار تاريخ قبل اليوم.",
+        ],
+      },
+      testScenarios: {
+        en: ["Grant 1 featured ad to a test user, then publish an ad from that credit in the Beta app."],
+        ar: ["امنح مستخدماً تجريبياً إعلاناً مميزاً واحداً، ثم انشر إعلاناً من ذلك الرصيد في تطبيق Beta."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-detail-grant-coupon",
+      title: {
+        en: "«منح كوبون خصم» from a user's page",
+        ar: "«منح كوبون خصم» من صفحة المستخدم",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › اجراءات › «منح كوبون خصم» opens the coupon dialog (Figma 5634:112664): choose a code, tick the notices, «ارسال الكوبون» (grey until a code is chosen). Success shows «تم اضافة كوبون خصم للمستخدم “name” بنجاح.» (5634:113530). The email shows the user's name and the code as plain text, never as HTML. Keeping the grant on the code and the in-app notice come in phase 2.",
+        ar: "تفاصيل المستخدم › اجراءات › «منح كوبون خصم» تفتح نافذة الكوبون (فيجما 5634:112664): اختر كوداً وحدد الإشعارات ثم «ارسال الكوبون» (رمادي حتى يُختار كود). والنجاح يعرض «تم اضافة كوبون خصم للمستخدم “الاسم” بنجاح.» (5634:113530). ويعرض البريد اسم المستخدم والكود نصاً عادياً لا HTML. أما حفظ المنح على الكود وإشعار التطبيق ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The message names the user.",
+          "A user named with HTML (e.g. <b>x</b>) gets an email showing those characters, not bold text.",
+        ],
+        ar: [
+          "تذكر الرسالة اسم المستخدم.",
+          "المستخدم الذي في اسمه HTML (مثل <b>x</b>) يصله بريد يعرض الرموز كما هي لا نصاً عريضاً.",
+        ],
+      },
+      testScenarios: {
+        en: ["Grant a coupon with «البريد الالكتروني» ticked to a test user, then read the email."],
+        ar: ["امنح مستخدماً تجريبياً كوبوناً مع «البريد الالكتروني»، ثم اقرأ البريد."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-detail-change-plan",
+      title: {
+        en: "«تغيير الباقة» from a user's page, and the new plan shows at once",
+        ar: "«تغيير الباقة» من صفحة المستخدم، وتظهر الباقة الجديدة فوراً",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › اجراءات › «تغيير الباقة» opens the plan drawer (Figma 6105:74004 / 73916 / 73828): the user card with the current plan, the plans with their bundles (one at a time), «متى يبدأ تطبيق الباقة الجديدة؟» and the notice boxes; «اضافة الباقة» stays grey until a plan (and its bundle) is chosen. Saving shows «تم تغيير الباقة بنجاح.» and the page reloads: the header, and the users list's «الاشتراك» and plan filter, show the new plan. Starting after the current plan, the notices and the invoice come in phase 2.",
+        ar: "تفاصيل المستخدم › اجراءات › «تغيير الباقة» تفتح نافذة الباقة (فيجما 6105:74004 / 73916 / 73828): بطاقة المستخدم بباقته الحالية، والباقات بحزمها (حزمة واحدة)، و«متى يبدأ تطبيق الباقة الجديدة؟» وخانات الإشعار؛ ويبقى «اضافة الباقة» رمادياً حتى تُختار باقة (وحزمتها). والحفظ يعرض «تم تغيير الباقة بنجاح.» وتتحدث الصفحة: فيظهر في الرأس، وفي عمود «الاشتراك» وفلتر الباقة في قائمة المستخدمين، الباقة الجديدة. أما البدء بعد انتهاء الباقة الحالية والإشعارات والفاتورة ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The drawer is titled «تغيير الباقة» on the user's page and «شراء باقة» in the list.",
+          "After saving, the header shows the new plan without reloading the browser.",
+          "The users list shows the new plan in «الاشتراك» and finds the user under that plan's filter.",
+        ],
+        ar: [
+          "عنوان النافذة «تغيير الباقة» في صفحة المستخدم و«شراء باقة» في القائمة.",
+          "بعد الحفظ يعرض الرأس الباقة الجديدة دون إعادة تحميل المتصفح.",
+          "تعرض قائمة المستخدمين الباقة الجديدة في «الاشتراك» وتجد المستخدم بفلتر تلك الباقة.",
+        ],
+      },
+      testScenarios: {
+        en: ["Open a test user on the basic plan, change it to the gold plan with one bundle, then check the header and the users list."],
+        ar: ["افتح مستخدماً تجريبياً على الباقة الأساسية، وغيّرها إلى الذهبية بحزمة واحدة، ثم راجع الرأس وقائمة المستخدمين."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-notes-tab",
+      title: {
+        en: "A user's «ملاحظات» tab as in Figma; only its author edits a note",
+        ar: "تبويب «ملاحظات» للمستخدم كما في فيجما؛ ولا يعدّل الملاحظة إلا كاتبها",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › ملاحظات (Figma 5634:109222): the admins' internal notes on the account, newest first, each with its title, text and «author · منذ …». Write one in «اكتب ملاحظة داخلية....» and press «اضف الملاحظة». The pencil shows on your own notes only: it puts the text back in the box and the button reads «تحديث الملاحظة». The bin deletes any note after a confirmation.",
+        ar: "تفاصيل المستخدم › ملاحظات (فيجما 5634:109222): ملاحظات المشرفين الداخلية على الحساب، الأحدث أولاً، لكل منها عنوانها ونصها و«الكاتب · منذ …». اكتب ملاحظة في «اكتب ملاحظة داخلية....» واضغط «اضف الملاحظة». ويظهر القلم على ملاحظاتك فقط: يعيد النص إلى المربع ويصير الزر «تحديث الملاحظة». وتحذف سلة المهملات أي ملاحظة بعد التأكيد.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new note appears at the top with your name and «الآن».",
+          "Another admin's note has no pencil, and the API refuses to edit it (403).",
+          "A failed save shows the server's message under the box.",
+          "With no notes, the tab shows the empty state of Figma 5634:109424 above the box.",
+        ],
+        ar: [
+          "تظهر الملاحظة الجديدة في الأعلى باسمك و«الآن».",
+          "لا قلم على ملاحظة مشرف آخر، ويرفض الخادم تعديلها (403).",
+          "يظهر سبب فشل الحفظ تحت المربع.",
+          "إن لم تكن هناك ملاحظات تظهر الحالة الفارغة (فيجما 5634:109424) فوق المربع.",
+        ],
+      },
+      testScenarios: {
+        en: ["Sign in as two admins, each adds a note to the same test user, then each opens that user › ملاحظات."],
+        ar: ["سجّل الدخول بمشرفين، يضيف كل منهما ملاحظة للمستخدم التجريبي نفسه، ثم يفتح كل منهما ذلك المستخدم › ملاحظات."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-audit-log-tab",
+      title: {
+        en: "A user's «السجل» tab as in Figma: what each action was about, who and when",
+        ar: "تبويب «السجل» للمستخدم كما في فيجما: موضوع كل إجراء ومن قام به ومتى",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › السجل (Figma 5634:107888): every admin action on the account, newest first, 10 a page: a short reference («LOG-3F2A9C»), the action with what it was about («حذف اعلان / شقة للبيع بالسالمية», «تغيير الباقة / الباقة الذهبية», «حل بلاغ / بلاغ RP-1025»), the admin («name (مشرف)», or «النظام»), «8 يوليو 2026 - 10:30 ص» and «عرض».",
+        ar: "تفاصيل المستخدم › السجل (فيجما 5634:107888): كل إجراء إداري على الحساب، الأحدث أولاً، 10 في الصفحة: مرجع قصير («LOG-3F2A9C»)، والإجراء مع موضوعه («حذف اعلان / شقة للبيع بالسالمية»، «تغيير الباقة / الباقة الذهبية»، «حل بلاغ / بلاغ RP-1025»)، والمشرف («الاسم (مشرف)» أو «النظام»)، و«8 يوليو 2026 - 10:30 ص»، و«عرض».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Each row says what the action was about when there is something to name.",
+          "The admin's name shows (their email when the account has no name).",
+          "«عرض» opens the entry (Figma 5634:108076 / 108496 / 108752): who, why and the ad it was about; a hide entry whose ad is still hidden offers «اعادة النشر».",
+          "The pager counts the real entries.",
+        ],
+        ar: [
+          "يذكر كل صف موضوع الإجراء متى كان له ما يُسمّى.",
+          "يظهر اسم المشرف (أو بريده إن لم يكن للحساب اسم).",
+          "تفتح «عرض» العملية (فيجما 5634:108076 / 108496 / 108752): من قام بها ولماذا والإعلان المعني؛ وعملية الإخفاء التي ما زال إعلانها مخفياً تعرض «اعادة النشر».",
+          "الصفحات تعدّ العمليات الحقيقية.",
+        ],
+      },
+      testScenarios: {
+        en: ["Hide an ad and change the plan of a test user, then open that user › السجل."],
+        ar: ["أخفِ إعلاناً وغيّر باقة مستخدم تجريبي، ثم افتح ذلك المستخدم › السجل."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-reports-tab",
+      title: {
+        en: "A user's «البلاغات» tab as in Figma: counts and report cards",
+        ar: "تبويب «البلاغات» للمستخدم كما في فيجما: الأعداد وبطاقات البلاغات",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › البلاغات (Figma 5634:107809): total / open / closed counts in tinted cards, then the reports against the persona three to a row: reason and number, reporter and «12 يوليو 09:30 ص», the status and (while open) the priority, and the ⋮ menu (عرض التفاصيل, اسناد لمسؤول, اغلاق البلاغ).",
+        ar: "تفاصيل المستخدم › البلاغات (فيجما 5634:107809): أعداد الإجمالي والمفتوحة والمغلقة في بطاقات ملوّنة، ثم البلاغات على هذه الهوية ثلاثة في الصف: السبب والرقم، والمُبلِغ و«12 يوليو 09:30 ص»، والحالة و(ما دام مفتوحاً) الأولوية، وقائمة ⋮ (عرض التفاصيل، اسناد لمسؤول، اغلاق البلاغ).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Counts and cards match the frame at 1440px; a closed report shows only «مغلقة».",
+          "A reporter with a Latin name still reads «name · date» in order.",
+        ],
+        ar: [
+          "الأعداد والبطاقات مطابقة للإطار بعرض 1440px، والبلاغ المغلق يظهر «مغلقة» فقط.",
+          "المُبلِغ باسم لاتيني يبقى «الاسم · التاريخ» بالترتيب.",
+        ],
+      },
+      testScenarios: {
+        en: ["Report a test user's ad from the app, then open that user › البلاغات."],
+        ar: ["أبلغ عن إعلان مستخدم تجريبي من التطبيق، ثم افتح ذلك المستخدم › البلاغات."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-invoices-coupons-tab",
+      title: {
+        en: "A user's «الفواتير والخصم»: invoices with discounts and printable, coupons with validity",
+        ar: "«الفواتير والخصم» للمستخدم: الفواتير مع الخصم والطباعة، والكوبونات مع الصلاحية",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › الفواتير والخصم (Figma 5634:107656): the persona's Buyootna invoices with amount, the discount code's share («%10 (0.9 د.ك)»), status, date and «تحميل» (prints the invoice; D35); «تصدير الكل» downloads them as CSV. «اكواد الخصم» lists the coupons granted to the account with «صالح حتى … (ينتهي خلال N أيام)» and «نشط / منتهي» from the code itself; «اضافة كوبون» grants one and the list updates. With neither, the frame's empty state (5634:109867).",
+        ar: "تفاصيل المستخدم › الفواتير والخصم (فيجما 5634:107656): فواتير بيوتنا لهذه الهوية بالمبلغ وحصة كود الخصم («%10 (0.9 د.ك)») والحالة والتاريخ و«تحميل» (يطبع الفاتورة؛ D35)؛ و«تصدير الكل» ينزّلها بصيغة CSV. وتعرض «اكواد الخصم» الكوبونات الممنوحة للحساب مع «صالح حتى … (ينتهي خلال N أيام)» و«نشط / منتهي» من الكود نفسه؛ و«اضافة كوبون» تمنح كوبوناً وتتحدث القائمة. وإن لم يوجد أي منهما يظهر الوضع الفارغ كما في الإطار (5634:109867).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An invoice paid with a code shows its percent and amount off; one without shows «—».",
+          "A coupon whose code ended or was used up shows «منتهي»; a live one «نشط» with days left.",
+          "Granting a coupon from «اضافة كوبون» adds it to the list.",
+        ],
+        ar: [
+          "الفاتورة المدفوعة بكود تعرض النسبة والمبلغ المخصوم، وبدونه «—».",
+          "الكوبون الذي انتهى كوده أو استُنفد يظهر «منتهي»، والساري «نشط» مع الأيام المتبقية.",
+          "منح كوبون من «اضافة كوبون» يضيفه إلى القائمة.",
+        ],
+      },
+      testScenarios: {
+        en: ["Buy a plan with a discount code on Beta, then open that user › الفواتير والخصم; print it; grant a coupon."],
+        ar: ["اشترِ باقة بكود خصم على النسخة التجريبية، ثم افتح ذلك المستخدم › الفواتير والخصم؛ اطبع الفاتورة؛ وامنح كوبوناً."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-plans-tab",
+      title: {
+        en: "A user's «الباقات» tab: credits per tier and plan history with usage, as in Figma",
+        ar: "تبويب «الباقات» للمستخدم: الرصيد لكل فئة وسجل الباقات مع الاستهلاك، كما في فيجما",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › الباقات (Figma 10700:253888): «رصيد الاعلانات» shows four cards, the free ad and each tier's ads left («اعلان مجاني / عادي / فضي / ذهبي», owner decision D36), and whether the free ad is used. «سجل الباقات» lists each bundle two to a row with its end date («منتهية في» once over), ID, a bar of the ads used and «total/used». «تصدير الكل» downloads the history.",
+        ar: "تفاصيل المستخدم › الباقات (فيجما 10700:253888): يعرض «رصيد الاعلانات» أربع بطاقات، الإعلان المجاني والمتبقي من كل فئة («اعلان مجاني / عادي / فضي / ذهبي»، قرار المالك D36)، وهل استُخدم الإعلان المجاني. ويسرد «سجل الباقات» كل باقة، اثنتين في الصف، بتاريخ انتهائها («منتهية في» بعد انتهائها) ورقمها وشريط الإعلانات المستخدمة و«الإجمالي/المستخدم». و«تصدير الكل» ينزّل السجل.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The four cards show the wallet's free ad and each tier's ads left.",
+          "A finished bundle shows a red full bar and «منتهية في»; an active one a navy bar of the ads used.",
+          "«ترقية الباقة» opens the frame's popup (5771:124050): the persona's plans with their bundles; «شراء الباقة» needs a ticked bundle and adds its ads.",
+          "Dates use Latin digits.",
+        ],
+        ar: [
+          "تعرض البطاقات الأربع الإعلان المجاني والمتبقي من كل فئة.",
+          "الباقة المنتهية بشريط أحمر ممتلئ و«منتهية في»، والفعّالة بشريط كحلي بقدر الإعلانات المستخدمة.",
+          "«ترقية الباقة» تفتح نافذة الإطار (5771:124050): باقات هذه الهوية مع خيارات الشراء؛ و«شراء الباقة» تحتاج خياراً محدداً وتضيف إعلاناته.",
+          "التواريخ بالأرقام اللاتينية.",
+        ],
+      },
+      testScenarios: {
+        en: ["Open a user with bundles › الباقات; post an ad on the app and check the bar and «total/used» move."],
+        ar: ["افتح مستخدماً له باقات › الباقات؛ انشر إعلاناً من التطبيق وتحقق من تغيّر الشريط و«الإجمالي/المستخدم»."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-service-invoices",
+      title: {
+        en: "A user's service invoices under الطلبات › «فواتير الخدمات», printable",
+        ar: "فواتير خدمات المستخدم في الطلبات › «فواتير الخدمات»، مع الطباعة",
+      },
+      priority: "P2",
+      story: {
+        en: "In user details › الطلبات, «فواتير الخدمات» (Figma 5634:106914) lists the invoices companies sent to the persona, as the client sees them in the app: number, service, amount, and «تم الدفع في» / «بانتظار الدفع» / «متأخرة» / «ملغاة», 4 a page. «تصدير» downloads them as CSV. «تحميل» prints the invoice as the app's (company, invoice and client, service, items, totals); choose «Save as PDF» to keep a file (owner decision D35). With none, the frame's empty state (5634:107225).",
+        ar: "في تفاصيل المستخدم › الطلبات، تعرض «فواتير الخدمات» (فيجما 5634:106914) الفواتير التي أرسلتها الشركات لهذه الهوية كما يراها العميل في التطبيق: الرقم والخدمة والمبلغ و«تم الدفع في» / «بانتظار الدفع» / «متأخرة» / «ملغاة»، 4 لكل صفحة. و«تصدير» ينزّلها بصيغة CSV. و«تحميل» يطبع الفاتورة كما في التطبيق (الشركة والفاتورة والعميل والخدمة والبنود والإجمالي)؛ واختر «حفظ كـ PDF» للاحتفاظ بملف (قرار المالك D35). وإن لم توجد فواتير يظهر الوضع الفارغ كما في الإطار (5634:107225).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The switch shows the invoices; the cards and the empty state match their frames.",
+          "A paid invoice says «تم الدفع في: date»; a cancelled one «ملغاة» with the amount struck through.",
+          "«تحميل» opens the print dialog with the invoice's company, client, items and totals.",
+        ],
+        ar: [
+          "يعرض المفتاح الفواتير، والبطاقات والوضع الفارغ مطابقة لإطاراتها.",
+          "الفاتورة المدفوعة تقول «تم الدفع في: التاريخ»، والملغاة «ملغاة» مع شطب المبلغ.",
+          "«تحميل» يفتح نافذة الطباعة بشركة الفاتورة وعميلها وبنودها وإجماليها.",
+        ],
+      },
+      testScenarios: {
+        en: ["On dev, have a company send an invoice to a test client, then open that client › الطلبات › فواتير الخدمات › تحميل."],
+        ar: ["على بيئة التطوير اجعل شركة ترسل فاتورة لعميل تجريبي، ثم افتح ذلك العميل › الطلبات › فواتير الخدمات › تحميل."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-requests-tab",
+      title: {
+        en: "A user's requests: real offers, companies and paging, as in Figma",
+        ar: "طلبات المستخدم: عروض وشركات حقيقية وصفحات، كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › الطلبات (Figma 5634:106684): filter by النوع (خاص / عام) and الحالة, «تصدير» downloads the filtered list as CSV, and the pager shows 8 a page with the real count. Each row shows the number of offers for a general request («ـــــــ» for a private one) and «منذ ساعتين» within a day. «عرض» opens the request (5634:109931 / 110224): مجال التخصص, نوع الخدمة, نطاق السعر, الموقع, آخر تحديث, عدد العروض; the company a private request went to, or the companies that sent an offer, each opening that company's account; the description and the photos.",
+        ar: "تفاصيل المستخدم › الطلبات (فيجما 5634:106684): تصفية حسب النوع (خاص / عام) والحالة، و«تصدير» ينزّل القائمة المصفّاة بصيغة CSV، والصفحات 8 طلبات لكل صفحة بالعدد الحقيقي. ويعرض كل صف عدد العروض للطلب العام («ـــــــ» للخاص) و«منذ ساعتين» خلال اليوم. وتفتح «عرض» الطلب (5634:109931 / 110224): مجال التخصص ونوع الخدمة ونطاق السعر والموقع وآخر تحديث وعدد العروض؛ والشركة التي أُرسل لها الطلب الخاص، أو الشركات التي قدّمت عروضاً، وكلٌّ يفتح حساب تلك الشركة؛ ثم الوصف والصور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The list, menus and both sheets match their frames at 1440px.",
+          "A general request with two offers shows 2 in the list and lists both companies in its sheet.",
+          "The pager counts the real requests; «تصدير» downloads exactly the filtered rows.",
+        ],
+        ar: [
+          "القائمة والقوائم المنسدلة والنافذتان مطابقة لإطاراتها بعرض 1440px.",
+          "الطلب العام الذي له عرضان يظهر 2 في القائمة وتُدرج الشركتان في نافذته.",
+          "الصفحات تعدّ الطلبات الحقيقية، و«تصدير» ينزّل الصفوف المصفّاة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open an individual with requests › الطلبات; filter عام + تم الرد, export, and open a general request with offers; click a company's link.",
+        ],
+        ar: [
+          "افتح فرداً له طلبات › الطلبات؛ صفِّ عام + تم الرد، وصدّر، وافتح طلباً عاماً له عروض؛ واضغط رابط إحدى الشركات.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-hidden-ad-details",
+      title: {
+        en: "A hidden ad's sheet shows who hid it, when and why",
+        ar: "نافذة الإعلان المخفي تعرض من أخفاه ومتى ولماذا",
+      },
+      priority: "P2",
+      story: {
+        en: "In a user's ads, «عرض التفاصيل» on a hidden ad (Figma 5634:111577) starts with a blue box: the hide date, the admin («name (مشرف)») and the reason typed in the hide dialog («—» when none). The only button is «اعادة النشر», which opens the republish dialog. An ad its owner hid has no admin entry, so it shows no box.",
+        ar: "في إعلانات المستخدم، تبدأ «عرض التفاصيل» لإعلان مخفي (فيجما 5634:111577) بمربع أزرق: تاريخ الإخفاء والمشرف («الاسم (مشرف)») والسبب المكتوب في نافذة الإخفاء («—» إن لم يُكتب). والزر الوحيد «اعادة النشر» ويفتح نافذة إعادة النشر. أما الإعلان الذي أخفاه مالكه فليس له سجل إدارة، فلا يظهر له مربع.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After an admin hides an ad with a reason, its sheet shows the date, «name (مشرف)» and that reason.",
+          "The footer has only «اعادة النشر».",
+        ],
+        ar: [
+          "بعد أن يخفي مشرف إعلاناً مع سبب، تعرض نافذته التاريخ و«الاسم (مشرف)» وذلك السبب.",
+          "في أسفل النافذة زر «اعادة النشر» فقط.",
+        ],
+      },
+      testScenarios: {
+        en: ["Hide a test ad with a reason, open its details, then «اعادة النشر»."],
+        ar: ["أخفِ إعلاناً تجريبياً مع سبب، وافتح تفاصيله، ثم «اعادة النشر»."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-deleted-ads",
+      title: {
+        en: "Ads an admin deleted stay visible under «محذوف» with who, when and why",
+        ar: "الإعلانات التي حذفتها الإدارة تبقى ظاهرة في «محذوف» مع من حذفها ومتى ولماذا",
+      },
+      priority: "P1",
+      story: {
+        en: "When an admin deletes an ad (from the user's ads or a report), the ad is still removed from the app, but a copy is kept. In the user's details › الاعلانات › «محذوف» it shows with the «محذوف» badge; its sheet (Figma 5634:111393) starts with the delete date, the admin («name (مشرف)») and the reason («—» when none was typed), then the ad as it was, with no action buttons (owner decision D34). Deleted ads don't count in «الكل» or in the header's ad count. Only deletes made after this release appear; an owner's own delete keeps no copy.",
+        ar: "عندما تحذف الإدارة إعلاناً (من إعلانات المستخدم أو من بلاغ) يُزال من التطبيق كما كان، لكن تُحفظ نسخة منه. وفي تفاصيل المستخدم › الاعلانات › «محذوف» يظهر بشارة «محذوف»؛ وتبدأ نافذته (فيجما 5634:111393) بتاريخ الحذف والمشرف («الاسم (مشرف)») والسبب («—» إن لم يُكتب)، ثم الإعلان كما كان، بلا أزرار (قرار المالك D34). ولا تُحسب الإعلانات المحذوفة في «الكل» ولا في عدد الإعلانات أعلى الصفحة. وتظهر فقط عمليات الحذف بعد هذا الإصدار؛ وحذف المالك لإعلانه لا يحفظ نسخة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Deleting an ad with a reason moves it from «الكل» to «محذوف» and lowers the header's ad count.",
+          "Its sheet shows the delete date, «admin name (مشرف)» and the reason, and has no buttons.",
+          "The deleted ad no longer shows in the app.",
+        ],
+        ar: [
+          "حذف إعلان مع سبب ينقله من «الكل» إلى «محذوف» ويُنقص عدد الإعلانات أعلى الصفحة.",
+          "تعرض نافذته تاريخ الحذف و«اسم المشرف (مشرف)» والسبب، بلا أزرار.",
+          "لا يعود الإعلان المحذوف ظاهراً في التطبيق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, delete a test user's ad with a reason, open «محذوف» › عرض التفاصيل, and check the app no longer shows the ad.",
+        ],
+        ar: [
+          "على بيئة التطوير احذف إعلان مستخدم تجريبي مع سبب، وافتح «محذوف» › عرض التفاصيل، وتحقق أن التطبيق لم يعد يعرض الإعلان.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-ad-actions-notify-owner",
+      title: {
+        en: "Delete, hide and republish an ad with a reason and an optional notice to the owner",
+        ar: "حذف الإعلان وإخفاؤه وإعادة نشره مع سبب وإشعار اختياري للمالك",
+      },
+      priority: "P1",
+      story: {
+        en: "From a user's ad card or ad sheet, «حذف», «اخفاء» and «اعادة النشر» open the dialogs of Figma 5634:112538 / 112642 / 112702. The reason (optional) is kept in the admin log. Ticking «البريد الالكتروني.» emails the owner and «داخل التطبيق.» sends an in-app notice with a push, each naming the ad's number and the reason; nothing is sent when no box is ticked (owner decision D33). If the action fails the dialog stays open and shows why. «اعادة النشر» shows a hidden ad again, or puts an ended or closed ad back live.",
+        ar: "من بطاقة إعلان المستخدم أو نافذته، تفتح «حذف» و«اخفاء» و«اعادة النشر» نوافذ فيجما 5634:112538 / 112642 / 112702. يُحفظ السبب (اختياري) في سجل الإدارة. وتحديد «البريد الالكتروني.» يرسل بريداً للمالك، و«داخل التطبيق.» يرسل إشعاراً داخل التطبيق مع تنبيه على الجوال، وكلاهما يذكر رقم الإعلان والسبب؛ ولا يُرسل شيء إن لم يُحدَّد أي خيار (قرار المالك D33). وإن فشل الإجراء تبقى النافذة مفتوحة وتعرض السبب. و«اعادة النشر» تُظهر الإعلان المخفي، أو تعيد الإعلان المنتهي أو المغلق إلى النشر.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The three dialogs match their frames at 1440px.",
+          "Hide with «داخل التطبيق.» ticked: the owner gets «تم إخفاء إعلانك» with the reason; the log has PROPERTY_HIDDEN with the reason.",
+          "Republish and delete send «تمت إعادة نشر إعلانك» / «تم حذف إعلانك» on the ticked channels only.",
+          "With no box ticked the owner gets nothing.",
+          "A failed action keeps the dialog open with the error.",
+        ],
+        ar: [
+          "النوافذ الثلاث مطابقة لإطاراتها بعرض 1440px.",
+          "الإخفاء مع تحديد «داخل التطبيق.»: يصل المالك «تم إخفاء إعلانك» مع السبب، ويُسجَّل PROPERTY_HIDDEN مع السبب.",
+          "إعادة النشر والحذف ترسلان «تمت إعادة نشر إعلانك» / «تم حذف إعلانك» على الخيارات المحددة فقط.",
+          "إن لم يُحدَّد أي خيار لا يصل المالك شيء.",
+          "إن فشل الإجراء تبقى النافذة مفتوحة مع رسالة الخطأ.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Beta, hide a test user's ad with a reason and «داخل التطبيق.»; check the notice on that user's phone, then «اعادة النشر» it.",
+          "Delete a test ad with «البريد الالكتروني.» ticked; check the owner's inbox.",
+        ],
+        ar: [
+          "على النسخة التجريبية أخفِ إعلان مستخدم تجريبي مع سبب و«داخل التطبيق.»، وتحقق من الإشعار على جواله، ثم «اعادة النشر».",
+          "احذف إعلاناً تجريبياً مع تحديد «البريد الالكتروني.»، وتحقق من بريد المالك.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-ad-reports-tab",
+      title: {
+        en: "Reports on an ad: list, details, assign and close, as in Figma",
+        ar: "بلاغات الإعلان: القائمة والتفاصيل والإسناد والإغلاق كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "In a user's ad sheet › البلاغات (Figma 5634:111940): counts (total, open, closed) and one card per report with its number, reason, reporter, time and chips (status, then priority while open). The ⋮ menu has «عرض التفاصيل», «اسناد لمسؤول» and «اغلاق البلاغ». Details (5634:112267) show the reporter (email and phone when known, and a link that opens their account), the reason and the details, with «اسناد لمسؤل», «اغلاق البلاغ» and «حذف الاعلان». «اسناد البلاغ» (5634:112746) lets you type a name or email to find the admin; the email shows under each name until admins get job titles (D31). Closing a report shows a toast without «تراجع» (D32). The mobile app can't report a listing yet, so on real data this tab is empty.",
+        ar: "في نافذة إعلان المستخدم › البلاغات (فيجما 5634:111940): الأعداد (الإجمالي والمفتوحة والمغلقة) وبطاقة لكل بلاغ برقمه وسببه ومقدّمه ووقته والشارات (الحالة ثم الأولوية ما دام مفتوحاً). وفي قائمة ⋮: «عرض التفاصيل» و«اسناد لمسؤول» و«اغلاق البلاغ». وتعرض التفاصيل (5634:112267) مقدّم البلاغ (البريد والهاتف إن وُجدا، ورابطاً يفتح حسابه) والسبب والتفاصيل، مع «اسناد لمسؤل» و«اغلاق البلاغ» و«حذف الاعلان». وفي «اسناد البلاغ» (5634:112746) تكتب اسم المشرف أو بريده للبحث عنه؛ ويظهر البريد تحت كل اسم حتى تُضاف المسميات الوظيفية للمشرفين (D31). وإغلاق البلاغ يُظهر رسالة نجاح بلا «تراجع» (D32). لا يستطيع التطبيق الإبلاغ عن إعلان بعد، لذا يكون هذا التبويب فارغاً على البيانات الحقيقية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The list, menu, details, assign dialog and toast match their frames at 1440px.",
+          "Assigning an admin saves it and shows «تم اسناد البلاغ إلى … بنجاح.».",
+          "Closing a report moves it from open to closed in the counts and on its card.",
+          "A closed report can't be closed again (the menu item and button are disabled).",
+        ],
+        ar: [
+          "القائمة والقائمة المنسدلة والتفاصيل ونافذة الإسناد والرسالة مطابقة لإطاراتها بعرض 1440px.",
+          "إسناد مشرف يُحفظ وتظهر «تم اسناد البلاغ إلى … بنجاح.».",
+          "إغلاق بلاغ ينقله من المفتوحة إلى المغلقة في الأعداد وعلى بطاقته.",
+          "لا يمكن إغلاق بلاغ مغلق مرة أخرى (العنصر والزر معطّلان).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, add a PROPERTY report for one of the user's ads (no app flow yet), open the ad › البلاغات › ⋮ › اسناد لمسؤول, type part of an admin's email, pick them, «اسناد الاعلان».",
+          "⋮ › عرض التفاصيل › «اغلاق البلاغ»: the toast shows and the counts change; the arrow at the top goes back to the list.",
+        ],
+        ar: [
+          "على بيئة التطوير أضف بلاغاً من نوع PROPERTY لأحد إعلانات المستخدم (لا يوجد مسار في التطبيق بعد)، ثم افتح الإعلان › البلاغات › ⋮ › اسناد لمسؤول، واكتب جزءاً من بريد مشرف، واختره، ثم «اسناد الاعلان».",
+          "⋮ › عرض التفاصيل › «اغلاق البلاغ»: تظهر الرسالة وتتغير الأعداد؛ والسهم في الأعلى يعيد إلى القائمة.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-ads-tab",
+      title: {
+        en: "A user's ads tab and ad sheet, as in Figma",
+        ar: "تبويب إعلانات المستخدم ونافذة الإعلان كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › الاعلانات (Figma 5634:106609): the free-ad note and three credits (free ad, «رصيد الاعلانات الاساسية», «الاعلانات المميزة»), filters «الكل / نشطة / مميزة / مخفية / محذوف» (owner decision D27), and ad cards with photos, area, location, date, «مهتم», views and price. Badges: «نشط», «مخفي», «مؤرشف» (ended or closed), «محذوف». Buttons by state (D29): active = «عرض التفاصيل», «اخفاء», «تمييز» if not featured (D28), copy and delete; hidden = «اعادة النشر» (shows it again); archived = «اعادة النشر»; deleted = details only. «عرض التفاصيل» opens the 500px sheet (5634:111218 sale, 5634:106271 rent with expenses and conditions, 5634:111763 exchange with «المطلوب»). Featured ads left, bundle totals and the deleted list come in phase 2 (D27, D30); until then they show «—» or 0.",
+        ar: "تفاصيل المستخدم › الاعلانات (فيجما 5634:106609): ملاحظة الإعلان المجاني وثلاث بطاقات رصيد (الإعلان المجاني، «رصيد الاعلانات الاساسية»، «الاعلانات المميزة»)، وفلاتر «الكل / نشطة / مميزة / مخفية / محذوف» (قرار المالك D27)، وبطاقات الإعلانات بالصور والمساحة والموقع والتاريخ و«مهتم» والمشاهدات والسعر. الشارات: «نشط»، «مخفي»، «مؤرشف» (منتهٍ أو مغلق)، «محذوف». والأزرار حسب الحالة (D29): النشط = «عرض التفاصيل» و«اخفاء» و«تمييز» إن لم يكن مميزاً (D28) والنسخ والحذف؛ المخفي = «اعادة النشر» (يُظهره)؛ المؤرشف = «اعادة النشر»؛ المحذوف = التفاصيل فقط. ويفتح «عرض التفاصيل» نافذة بعرض 500px (5634:111218 للبيع، و5634:106271 للإيجار بالمصاريف والشروط، و5634:111763 للبدل مع «المطلوب»). أما المتبقي من الإعلانات المميزة وإجمالي الحزم وقائمة المحذوف ففي المرحلة الثانية (D27، D30)؛ وحتى ذلك تظهر «—» أو 0.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The tab matches Figma 5634:106609 at 1440px; each card state matches its frame.",
+          "The sheet matches the sale, rent and exchange frames.",
+          "Hiding an ad moves it to «مخفية»; «اعادة النشر» brings it back to «نشطة».",
+          "With no ads (or none in a filter) the tab shows the frame's empty state (5634:111211); an ad with no reports shows 5634:112517.",
+          "The sheet no longer says «مجاني» for every ad.",
+        ],
+        ar: [
+          "التبويب مطابق لفيجما 5634:106609 بعرض 1440px، وكل حالة بطاقة مطابقة لإطارها.",
+          "النافذة مطابقة لإطارات البيع والإيجار والبدل.",
+          "إخفاء إعلان ينقله إلى «مخفية»، و«اعادة النشر» تعيده إلى «نشطة».",
+          "عند عدم وجود إعلانات (أو لا شيء في فلتر) يظهر في التبويب الوضع الفارغ كما في الإطار (5634:111211)؛ والإعلان بلا بلاغات يظهر كما في 5634:112517.",
+          "لم تعد النافذة تقول «مجاني» لكل إعلان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a user with ads › الاعلانات › اخفاء on an active ad › اخفاء الاعلان: the badge says «مخفي» and the counts move; then «اعادة النشر»: back to «نشط».",
+          "عرض التفاصيل on a rent ad and on an exchange ad: the rent boxes and «المطلوب» show as the frames.",
+        ],
+        ar: [
+          "افتح مستخدماً له إعلانات › الاعلانات › اخفاء على إعلان نشط › اخفاء الاعلان: تصبح الشارة «مخفي» وتتغير الأعداد؛ ثم «اعادة النشر»: يعود «نشط».",
+          "عرض التفاصيل لإعلان إيجار ولإعلان بدل: تظهر مربعات الإيجار و«المطلوب» كما في الإطارات.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-user-profile",
+      title: {
+        en: "An individual's details page header and overview, as in Figma",
+        ar: "رأس صفحة تفاصيل الفرد ونظرته العامة كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "الأفراد › a user opens the details page (Figma 5634:106480, cards 10749:192713): breadcrumb «إدارة الحسابات › الأفراد › name», «العودة», the name with status and «الباقة …» chips, the email, «اجراءات», then five stats in a row (الاعلانات, العقارات المباعة, الطلبات, التقييم, البلاغات from the right) above the header's line, the tabs, «البيانات الاساسية» in two columns and «معلومات النشاط» (تاريخ الانضمام, اخر تسجيل دخول, آخر نشاط), with light-yellow icon squares (owner decision D25). «رقم الواتس اب» shows the user's WhatsApp number, or their phone when none is set (D26). For an office or company identity the breadcrumb names its list.",
+        ar: "الأفراد › مستخدم يفتح صفحة التفاصيل (فيجما 5634:106480، والبطاقات 10749:192713): المسار «إدارة الحسابات › الأفراد › الاسم»، و«العودة»، والاسم مع شارتي الحالة و«الباقة …»، والبريد، و«اجراءات»، ثم خمس إحصاءات في صف (الاعلانات، العقارات المباعة، الطلبات، التقييم، البلاغات من اليمين) فوق خط الرأس، ثم التبويبات، و«البيانات الاساسية» في عمودين، و«معلومات النشاط» (تاريخ الانضمام، اخر تسجيل دخول، آخر نشاط) بمربعات أيقونات صفراء فاتحة (قرار المالك D25). ويُظهر «رقم الواتس اب» رقم واتساب المستخدم، أو هاتفه إن لم يُحدد (D26). ولهوية مكتب أو شركة يذكر المسار قائمتها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The page matches Figma 5634:106480 at 1440px (header rows on the frame's positions, cards within a few px).",
+          "The stats run الاعلانات → البلاغات from the right, inside the header.",
+          "A user without a WhatsApp number shows the phone under «رقم الواتس اب».",
+        ],
+        ar: [
+          "الصفحة مطابقة لفيجما 5634:106480 بعرض 1440px (صفوف الرأس في مواضع الإطار، والبطاقات بفارق بكسلات قليلة).",
+          "الإحصاءات من اليمين: الاعلانات ثم … البلاغات، داخل الرأس.",
+          "مستخدم بلا رقم واتساب يظهر هاتفه تحت «رقم الواتس اب».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › open a user: compare the page with the Figma frame; long emails are not cut at the bottom.",
+          "Open an account that also has an office identity: the identity switcher shows; pick the office: the breadcrumb says «المكاتب العقارية».",
+        ],
+        ar: [
+          "الأفراد › افتح مستخدماً: قارن الصفحة بإطار فيجما؛ ولا تُقص البريدات الطويلة من الأسفل.",
+          "افتح حساباً له هوية مكتب أيضاً: يظهر مبدّل الهويات؛ اختر المكتب: يذكر المسار «المكاتب العقارية».",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-grant-coupon",
+      title: {
+        en: "Grant a coupon to one user or to selected users, as in Figma",
+        ar: "منح كوبون خصم لمستخدم أو لمستخدمين محددين كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «اضافة كوبون خصم» opens «منح كوبون خصم» (Figma 5634:71560, list 5634:71598): pick a coupon (name over code), tick email / in-app notices, then «ارسال الكوبون», grey until a coupon is chosen. Selecting rows shows a new «منح كوبون خصم» button in the selected-rows bar (owner decision D24) that opens the group version (5634:71641 / 5634:71685) with «تم تحديد N مستخدمًا», «عرض القائمة» / «اخفاء القائمة», and a remove button on each user. On success: «تم اضافة كوبون خصم للمستخدم “…” بنجاح.» (5634:72196). If the grant fails the dialog stays open and shows the reason; it no longer says «بنجاح». The admin no longer shows made-up coupons when the list fails. Today the list is three fixed codes; the real codes from «أكواد الخصم», usable only by the chosen users (D22, D23), come in phase 2.",
+        ar: "قائمة ⋮ › «اضافة كوبون خصم» تفتح «منح كوبون خصم» (فيجما 5634:71560، والقائمة 5634:71598): اختر كوبوناً (الاسم فوق الكود)، وحدد إشعار البريد / داخل التطبيق، ثم «ارسال الكوبون» الذي يبقى رمادياً حتى يُختار كوبون. وعند تحديد صفوف يظهر زر جديد «منح كوبون خصم» في شريط التحديد (قرار المالك D24) يفتح نسخة المجموعة (5634:71641 / 5634:71685) مع «تم تحديد N مستخدمًا» و«عرض القائمة» / «اخفاء القائمة» وزر إزالة لكل مستخدم. وعند النجاح: «تم اضافة كوبون خصم للمستخدم “…” بنجاح.» (5634:72196). وإن فشل المنح تبقى النافذة مفتوحة وتُظهر السبب، ولم تعد تقول «بنجاح». ولم تعد لوحة الإدارة تعرض كوبونات مختلقة حين تفشل القائمة. واليوم القائمة ثلاثة أكواد ثابتة؛ أما الأكواد الحقيقية من «أكواد الخصم» والصالحة للمستخدمين المختارين فقط (D22، D23) ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The single dialog matches Figma 5634:71560 / 5634:71598 at 1440px.",
+          "The group dialog matches 5634:71641 (list hidden) and 5634:71685 (list shown).",
+          "The selected-rows bar has «منح كوبون خصم» and it opens the group dialog.",
+          "A failed grant keeps the dialog open with the reason; no success message.",
+        ],
+        ar: [
+          "النافذة الفردية مطابقة لفيجما 5634:71560 / 5634:71598 بعرض 1440px.",
+          "نافذة المجموعة مطابقة لـ 5634:71641 (القائمة مخفية) و5634:71685 (القائمة ظاهرة).",
+          "في شريط التحديد زر «منح كوبون خصم» ويفتح نافذة المجموعة.",
+          "عند فشل المنح تبقى النافذة مفتوحة مع السبب، ولا رسالة نجاح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ › اضافة كوبون خصم › choose a coupon › ارسال الكوبون: the dialog closes and the success message names the user.",
+          "Tick 3 rows › منح كوبون خصم › عرض القائمة › remove one user: the count drops to 2; send: «تم اضافة كوبون خصم لـ 2 مستخدمين بنجاح.».",
+          "With the API stopped, send a coupon: the dialog stays open with an error.",
+        ],
+        ar: [
+          "الأفراد › ⋮ › اضافة كوبون خصم › اختر كوبوناً › ارسال الكوبون: تُغلق النافذة وتذكر رسالة النجاح اسم المستخدم.",
+          "حدد 3 صفوف › منح كوبون خصم › عرض القائمة › أزل مستخدماً: ينخفض العدد إلى 2؛ ثم أرسل: «تم اضافة كوبون خصم لـ 2 مستخدمين بنجاح.».",
+          "مع إيقاف الخادم، أرسل كوبوناً: تبقى النافذة مفتوحة مع رسالة خطأ.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-reset-password",
+      title: {
+        en: "Reset a user's password from the list, as in Figma",
+        ar: "إعادة تعيين كلمة مرور المستخدم من القائمة كما في فيجما",
+      },
+      priority: "P2",
+      story: {
+        en: "Row ⋮ › «إعادة تعيين كلمة المرور» opens Figma 5634:71538: the user's email, the 60-minute note, and «إرسال رابط إعادة تعيين», which emails a reset link. «آخر تغيير لكلمة المرور» appears once the API sends when the password last changed (phase 2); the old fixed «منذ 3 شهور» is gone. A user with only a phone sees the phone and «إلى رقم هاتفه»; the button stays grey with «الإرسال برسالة نصية غير متاح بعد.» until the SMS link (owner decision D4a) is built in phase 2.",
+        ar: "قائمة ⋮ › «إعادة تعيين كلمة المرور» تفتح فيجما 5634:71538: بريد المستخدم وملاحظة الستين دقيقة و«إرسال رابط إعادة تعيين» الذي يرسل رابطاً بالبريد. وتظهر «آخر تغيير لكلمة المرور» حين يرسل الخادم موعد آخر تغيير (المرحلة الثانية)؛ وأُزيلت «منذ 3 شهور» الثابتة. ومن له هاتف فقط يرى هاتفه و«إلى رقم هاتفه»، ويبقى الزر رمادياً مع «الإرسال برسالة نصية غير متاح بعد.» حتى يُبنى رابط الرسائل النصية (قرار المالك D4a) في المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The dialog matches Figma 5634:71538 at 1440px for a user with an email.",
+          "A phone-only user sees the phone and a disabled button with the SMS note.",
+          "No made-up «آخر تغيير» date is shown.",
+        ],
+        ar: [
+          "النافذة مطابقة لفيجما 5634:71538 بعرض 1440px لمستخدم له بريد.",
+          "من له هاتف فقط يرى هاتفه وزراً معطلاً مع ملاحظة الرسائل النصية.",
+          "لا يظهر تاريخ «آخر تغيير» مختلق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user with an email › إعادة تعيين كلمة المرور › إرسال رابط إعادة تعيين: the success message names the email, and the link arrives.",
+          "⋮ on a phone-only user › إعادة تعيين كلمة المرور: the phone shows and the button is grey.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم له بريد › إعادة تعيين كلمة المرور › إرسال رابط إعادة تعيين: رسالة النجاح تذكر البريد ويصل الرابط.",
+          "⋮ عند مستخدم له هاتف فقط › إعادة تعيين كلمة المرور: يظهر الهاتف والزر رمادي.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-buy-plan",
+      title: {
+        en: "«شراء باقة» drawer as in Figma: plan, bundle, when it starts, notices",
+        ar: "لوحة «شراء باقة» كما في فيجما: الباقة والحزمة وموعد البدء والإشعارات",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «شراء باقة» (and the details page's change-plan button) opens a drawer on the right (Figma 5634:71036, 5634:70967, 5634:70898): the user's name, email, type and current plan (a grey chip, or «ـــــــ»), the individual plans with their bundles (one at a time, D15), «متى يبدأ تطبيق الباقة الجديدة؟» (فورا / بعد الانتهاء من الباقة الحالية) and «ارسال اشعار للمستخدم عبر :» email / in-app. «اضافة الباقة» stays grey until a plan and, for a plan sold in bundles, a bundle are chosen. It gives the plan with the bundle's ads and shows «تم تغيير الباقة بنجاح.». No «طريقة تطبيق الباقة» here (owner decision D21). Today the plan starts at once with no invoice; the D1 payment choice, starting after the current plan and the notices come in phase 2.",
+        ar: "قائمة ⋮ › «شراء باقة» (وزر تغيير الباقة في صفحة المستخدم) تفتح لوحة على اليمين (فيجما 5634:71036 و5634:70967 و5634:70898): اسم المستخدم وبريده ونوعه وباقته الحالية (شارة رمادية أو «ـــــــ»)، وباقات الأفراد بحزمها (حزمة واحدة، D15)، و«متى يبدأ تطبيق الباقة الجديدة؟» (فورا / بعد الانتهاء من الباقة الحالية)، و«ارسال اشعار للمستخدم عبر :» البريد / داخل التطبيق. ويبقى «اضافة الباقة» رمادياً حتى تُختار باقة، وحزمة إن كانت الباقة تُباع بحزم. ويعطي الباقة مع إعلانات الحزمة ويُظهر «تم تغيير الباقة بنجاح.». ولا «طريقة تطبيق الباقة» هنا (قرار المالك D21). واليوم تبدأ الباقة فوراً دون فاتورة؛ أما اختيار الدفع D1 والبدء بعد الباقة الحالية والإشعارات ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The drawer opens on the right and matches the three Figma frames at 1440px.",
+          "Choosing a plan opens its bundles; «اضافة الباقة» is enabled only once a bundle is ticked.",
+          "After «اضافة الباقة» the row shows the new plan and the message matches Figma 5634:71105.",
+        ],
+        ar: [
+          "تُفتح اللوحة على اليمين ومطابقة لإطارات فيجما الثلاثة بعرض 1440px.",
+          "اختيار باقة يفتح حزمها؛ و«اضافة الباقة» لا يُفعَّل إلا بعد اختيار حزمة.",
+          "بعد «اضافة الباقة» يظهر الصف بالباقة الجديدة والرسالة مطابقة لفيجما 5634:71105.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ › شراء باقة › الباقة الذهبية: the button stays grey; tick باقة 1 اعلان › اضافة الباقة: the row reads الذهبية.",
+          "Open the drawer for a user with a plan: «الباقة الحالية» shows it as a grey chip.",
+        ],
+        ar: [
+          "الأفراد › ⋮ › شراء باقة › الباقة الذهبية: يبقى الزر رمادياً؛ اختر باقة 1 اعلان › اضافة الباقة: يظهر الصف بالذهبية.",
+          "افتح اللوحة لمستخدم له باقة: تظهر «الباقة الحالية» شارة رمادية.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-ban-unban",
+      title: {
+        en: "Ban a user and lift the ban, with a confirmation each way",
+        ar: "حظر المستخدم ورفع الحظر، مع تأكيد في الحالتين",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «حظر المستخدم» opens Figma 5634:70377: a warning that names the user and, when they have a paid plan, «الباقة …» (plus «ينتهي في …» once the API sends the end date), an optional reason, «ارسال اشعار للمستخدم عبر البريد الالكتروني.» and «منع إنشاء حساب جديد بنفس البريد.», both unticked. «حظر المستخدم» sets the account to محظور. On a banned account the menu shows «إلغاء حظر المستخدم», which now asks first (owner decision D20) in the reactivate dialog's design, and sets it back to نشط. Today the API saves only the status; the reason, the email, blocking a new account and freezing the plan (D19: days stop, ads hidden, given back on unban) come in phase 2.",
+        ar: "قائمة ⋮ › «حظر المستخدم» تفتح فيجما 5634:70377: تحذير باسم المستخدم، ومع باقة مدفوعة «الباقة …» (و«ينتهي في …» حين يرسل الخادم تاريخ الانتهاء)، وسبب اختياري، و«ارسال اشعار للمستخدم عبر البريد الالكتروني.» و«منع إنشاء حساب جديد بنفس البريد.» غير مفعّلين. و«حظر المستخدم» يجعل الحساب محظوراً. وفي الحساب المحظور تُظهر القائمة «إلغاء حظر المستخدم» التي تطلب التأكيد الآن (قرار المالك D20) بتصميم نافذة إعادة التفعيل، وتعيده نشطاً. واليوم يحفظ الخادم الحالة فقط؛ أما السبب والبريد ومنع الحساب الجديد وتجميد الباقة (D19: تتوقف الأيام وتُخفى الإعلانات وتعود عند رفع الحظر) ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The ban dialog matches Figma 5634:70377 at 1440px; both boxes start unticked.",
+          "After «حظر المستخدم» the row shows محظور (red) and its menu «إلغاء حظر المستخدم».",
+          "«إلغاء حظر المستخدم» opens a confirmation titled the same; confirming shows نشط and «تم إلغاء حظر …».",
+        ],
+        ar: [
+          "نافذة الحظر مطابقة لفيجما 5634:70377 بعرض 1440px؛ والخياران غير مفعّلين في البداية.",
+          "بعد «حظر المستخدم» يظهر الصف محظوراً (بالأحمر) وفي قائمته «إلغاء حظر المستخدم».",
+          "«إلغاء حظر المستخدم» يفتح تأكيداً بالعنوان نفسه؛ والتأكيد يُظهر نشط و«تم إلغاء حظر …».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user › حظر المستخدم › write a reason › حظر المستخدم: the status reads محظور.",
+          "⋮ on the same user › إلغاء حظر المستخدم: a confirmation opens; confirm: the status reads نشط.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم › حظر المستخدم › اكتب سبباً › حظر المستخدم: الحالة محظور.",
+          "⋮ عند المستخدم نفسه › إلغاء حظر المستخدم: يظهر تأكيد؛ أكّد: الحالة نشط.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-suspend-reactivate",
+      title: {
+        en: "Suspend and reactivate an account from the users list, as in Figma",
+        ar: "تعطيل الحساب وإعادة تفعيله من قائمة المستخدمين كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «تعطيل الحساب» opens the dialog of Figma 5634:70346: «مدة التعطيل» takes a number of days, typed or stepped with the arrows (owner decision D17; empty means until an admin reactivates), an optional reason, and the amber note. «تعطيل الحساب» sets the account to موقوف. On a suspended account the menu shows «إعادة التفعيل», which opens Figma 5634:70397 with an email-notice box (unticked) and sets it back to نشط. Today the API saves only the status; the days, the reason, automatic reactivation when the days are over (D18) and the email come in phase 2.",
+        ar: "قائمة ⋮ في الصف › «تعطيل الحساب» تفتح نافذة فيجما 5634:70346: «مدة التعطيل» عدد أيام يُكتب أو يُغيَّر بالسهمين (قرار المالك D17؛ الفارغ يعني حتى يعيد المشرف التفعيل)، وسبب اختياري، والملاحظة البرتقالية. و«تعطيل الحساب» يجعل الحساب موقوفاً. وفي الحساب الموقوف تُظهر القائمة «إعادة التفعيل» التي تفتح فيجما 5634:70397 مع خيار إشعار البريد (غير مفعّل) وتعيده نشطاً. واليوم يحفظ الخادم الحالة فقط؛ أما الأيام والسبب وإعادة التفعيل التلقائية بعد انتهاء المدة (D18) والبريد ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Both dialogs match their Figma frames at 1440px; the duration field is empty with «بالايام».",
+          "The arrows add or remove one day; going below 1 empties the field.",
+          "After «تعطيل الحساب» the row shows موقوف and its menu «إعادة التفعيل» in amber; after «إعادة التفعيل» it shows نشط.",
+        ],
+        ar: [
+          "النافذتان مطابقتان لإطاري فيجما بعرض 1440px؛ وحقل المدة فارغ وفيه «بالايام».",
+          "السهمان يزيدان أو ينقصان يوماً؛ والنزول عن 1 يفرغ الحقل.",
+          "بعد «تعطيل الحساب» يظهر الصف موقوفاً وفي قائمته «إعادة التفعيل» بالبرتقالي؛ وبعد «إعادة التفعيل» يظهر نشطاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user › تعطيل الحساب › 7 days › تعطيل الحساب: the status reads موقوف.",
+          "⋮ on the same user › إعادة التفعيل › إعادة التفعيل: the status reads نشط.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم › تعطيل الحساب › 7 أيام › تعطيل الحساب: الحالة موقوف.",
+          "⋮ عند المستخدم نفسه › إعادة التفعيل › إعادة التفعيل: الحالة نشط.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-add-user",
+      title: {
+        en: "«اضافة فرد» panel as in Figma: details, plan and bundle, how to apply it, email notice",
+        ar: "لوحة «اضافة فرد» كما في فيجما: البيانات والباقة والحزمة وطريقة التطبيق وإشعار البريد",
+      },
+      priority: "P1",
+      story: {
+        en: "«اضافة فرد» on the individuals page opens a panel on the right (Figma 5634:69872, 9040:40703): البريد الالكتروني, رقم الهاتف, كلمة المرور and تأكيد كلمة المرور, all required (owner decision D16); «اضافة المستخدم» stays grey until they are filled, the password has 6+ characters and both match (a red hint says what's wrong). الباقة lists the individual plans from the API; choosing one shows its bundles («باقة 1 اعلان 2 د.ك»…), one at a time (D15), and «طريقة تطبيق الباقة»: «تغيير نوع الباقة فقط» or «تغيير الباقة مع إضافة رصيدها» (D14). The plan is optional. On success the panel closes, the list reloads and the message reads «تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.» when the email notice is ticked, else «تم إنشاء الحساب بنجاح.». Today the API saves the account and the plan only; the bundle, the apply mode (with balance goes through the D1 payment flow) and the email come in phase 2.",
+        ar: "زر «اضافة فرد» في صفحة الأفراد يفتح لوحة على اليمين (فيجما 5634:69872 و9040:40703): البريد الالكتروني ورقم الهاتف وكلمة المرور وتأكيدها، وكلها مطلوبة (قرار المالك D16)؛ ويبقى «اضافة المستخدم» رمادياً حتى تُملأ وتكون كلمة المرور 6 أحرف فأكثر ومتطابقة (وتظهر ملاحظة حمراء بالخطأ). والباقة تعرض باقات الأفراد من الخادم؛ واختيار باقة يعرض حزمها («باقة 1 اعلان 2 د.ك»…) واحدة فقط (D15)، و«طريقة تطبيق الباقة»: «تغيير نوع الباقة فقط» أو «تغيير الباقة مع إضافة رصيدها» (D14). والباقة اختيارية. وعند النجاح تُغلق اللوحة وتتحدث القائمة وتظهر «تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.» إن اختير إشعار البريد، وإلا «تم إنشاء الحساب بنجاح.». واليوم يحفظ الخادم الحساب والباقة فقط؛ أما الحزمة وطريقة التطبيق (مع الرصيد تمر بمسار الدفع D1) والبريد ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The panel matches Figma 5634:69872 when empty and 9040:40703 when filled, at 1440px.",
+          "«اضافة المستخدم» is disabled until all four fields are valid; mismatched passwords show «كلمة المرور وتأكيد كلمة المرور غير متطابقتين».",
+          "Choosing a plan opens its bundles; ticking one bundle unticks the other; «طريقة تطبيق الباقة» shows only once a plan is chosen.",
+          "After adding, the new user is first in the list with the chosen plan, and the success message matches Figma 5634:69914.",
+        ],
+        ar: [
+          "اللوحة مطابقة لفيجما 5634:69872 وهي فارغة و9040:40703 وهي ممتلئة، بعرض 1440px.",
+          "«اضافة المستخدم» معطّل حتى تصح الحقول الأربعة؛ وعدم تطابق كلمتي المرور يُظهر «كلمة المرور وتأكيد كلمة المرور غير متطابقتين».",
+          "اختيار باقة يفتح حزمها؛ واختيار حزمة يلغي الأخرى؛ و«طريقة تطبيق الباقة» لا تظهر إلا بعد اختيار باقة.",
+          "بعد الإضافة يظهر المستخدم الجديد أول القائمة بالباقة المختارة، ورسالة النجاح مطابقة لفيجما 5634:69914.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › اضافة فرد: fill email, phone and two matching passwords; choose الباقة الاساسية › باقة 1 اعلان; tick the email notice; اضافة المستخدم: the message says «وارسال البيانات» and the user is first with «الاساسية».",
+          "Type different passwords: the red hint shows and the button stays grey.",
+          "Add without ticking the notice: the message reads «تم إنشاء الحساب بنجاح.».",
+        ],
+        ar: [
+          "الأفراد › اضافة فرد: املأ البريد والهاتف وكلمتي مرور متطابقتين؛ اختر الباقة الاساسية › باقة 1 اعلان؛ فعّل إشعار البريد؛ اضافة المستخدم: الرسالة فيها «وارسال البيانات» والمستخدم أول القائمة بـ«الاساسية».",
+          "اكتب كلمتي مرور مختلفتين: تظهر الملاحظة الحمراء ويبقى الزر رمادياً.",
+          "أضف دون تفعيل الإشعار: الرسالة «تم إنشاء الحساب بنجاح.».",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
+      id: "admin-top-bar",
+      title: {
+        en: "Top bar as in Figma: search, bell, chat, the admin's photo and name",
+        ar: "الشريط العلوي كما في فيجما: البحث والجرس والمحادثات وصورة المشرف واسمه",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner decision D9 (docs/admin/individual-screens.md): build the whole top bar of Figma 2321:591. Every admin page now has the search field «ابحث عن ما ترغب به...» on the right and, on the left, the notification bell, the chat icon, a divider, then the admin's photo (or first letter), name (or email when there's no name), «مشرف عام» and the menu arrow, which opens «تسجيل الخروج». The bell opens the notifications page. Search, chat and the unread dot have no backend yet (phase 2): the field takes text without searching and chat does nothing.",
+        ar: "قرار المالك D9 (docs/admin/individual-screens.md): بناء الشريط العلوي كاملاً كما في فيجما 2321:591. صار في كل صفحات المشرف حقل البحث «ابحث عن ما ترغب به...» على اليمين، وعلى اليسار جرس الإشعارات وأيقونة المحادثات وفاصل، ثم صورة المشرف (أو أول حرف) واسمه (أو بريده إن لم يكن له اسم) و«مشرف عام» وسهم القائمة الذي يفتح «تسجيل الخروج». والجرس يفتح صفحة الإشعارات. ولا يوجد بعد خادم للبحث والمحادثات ونقطة غير المقروء (المرحلة الثانية): الحقل يقبل النص دون بحث، والمحادثات لا تفعل شيئاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Search on the right, 428px wide; bell, chat, divider, photo, name and arrow on the left, in that order from the right.",
+          "The admin's photo shows when the account has one; otherwise its first letter.",
+          "The arrow opens a menu with «تسجيل الخروج», which signs out.",
+          "The bell opens /notifications.",
+        ],
+        ar: [
+          "البحث على اليمين بعرض 428px؛ والجرس والمحادثات والفاصل والصورة والاسم والسهم على اليسار بهذا الترتيب من اليمين.",
+          "تظهر صورة المشرف إن كانت لحسابه صورة، وإلا أول حرف.",
+          "السهم يفتح قائمة فيها «تسجيل الخروج» الذي يُخرج المشرف.",
+          "الجرس يفتح /notifications.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Sign in to the admin and compare the top bar with Figma 2321:591 at 1440px.",
+          "Arrow › تسجيل الخروج: you are back on the sign-in page.",
+        ],
+        ar: [
+          "سجّل الدخول للوحة المشرف وقارن الشريط العلوي بفيجما 2321:591 بعرض 1440px.",
+          "السهم › تسجيل الخروج: تعود إلى صفحة تسجيل الدخول.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-feature-flags",
       title: {
         en: "«مفاتيح الميزات»: create flags and switch them OFF / testers / percent / ON in this environment",
@@ -341,6 +1131,9 @@ export const admin: DocSection = {
           "Pagination controls move through the full result set without skipping or duplicating rows across pages.",
           "updateUserStatus reflects immediately in the table (and ideally on that user's own next login/session), and deleteUser removes the user everywhere (their listings, chats, etc. handled per business rule, not left dangling).",
           "With the default order (newest first) the list is ordered by each account's newest profile, so an account that just added a company or office moves to the top of its tab; sorting by name is unchanged.",
+          "The page matches Figma 5634:68341: «اضافة فرد» (dark, leftmost) and «تصدير البيانات» without icons; the four stat cards (إجمالي الأفراد / نشط / محظور / موقوف) are grey and sit inside the header; search, الحالة, الاشتراك and تاريخ التسجيل are a full-width row under it (no «النوع» filter: the side menu picks the type); rows are 48px with name and email (or phone), dates read «2 ديسمبر 2026»; the pages are under the table, the count on the right. The side menu lists الأفراد, المكاتب العقارية, الشركات in that order.",
+          "Selecting rows (Figma 5634:69044) shows a full-width bar under the filters: «n محدد», ارسال اشعار جماعي, تصدير, ايقاف, a red حظر, and «إلغاء ×» on the left, which clears the selection. Checkboxes are the Figma ones (navy tick when chosen) and chosen rows stay white.",
+          "The row ⋮ menu (Figma 5634:68317): ارسال اشعار, شراء باقة, اضافة كوبون خصم, إعادة تعيين كلمة المرور, then تعطيل الحساب (إعادة التفعيل when suspended) in amber and حظر المستخدم (إلغاء حظر المستخدم when banned) in red. The الحالة and الاشتراك menus list only نشط / موقوف / محظور and العادية / الفضية / الذهبية; the chosen one has a ✓, and choosing it again clears the filter.",
         ],
         ar: [
           "التبديل بين تبويبات الكل/فرد/مكتب عقاري/شركة يفلتر الجدول للحسابات التي هي، أو أضافت، تلك الهوية (الفرد الذي أضاف شركة لاحقاً يظهر أيضاً تحت شركة بنوع شركة وحالة الاعتماد)، مع مجاميع إجمالية صحيحة.",
@@ -348,6 +1141,9 @@ export const admin: DocSection = {
           "عناصر التحكم في ترقيم الصفحات تتنقل عبر كامل مجموعة النتائج دون تخطي أو تكرار صفوف بين الصفحات.",
           "updateUserStatus ينعكس فوراً في الجدول (ومن الناحية المثالية في جلسة/دخول ذلك المستخدم التالي)، وdeleteUser يحذف المستخدم من كل مكان (إعلاناته، محادثاته، إلخ تُعالَج حسب قاعدة العمل المحددة، لا أن تُترك معلَّقة).",
           "بالترتيب الافتراضي (الأحدث أولاً) تُرتَّب القائمة حسب أحدث ملف في كل حساب، فالحساب الذي أضاف شركة أو مكتباً للتو ينتقل إلى أعلى تبويبه؛ والترتيب بالاسم لم يتغير.",
+          "الصفحة مطابقة لفيجما 5634:68341: «اضافة فرد» (داكن، في أقصى اليسار) و«تصدير البيانات» بلا أيقونات؛ بطاقات الإحصاء الأربع (إجمالي الأفراد / نشط / محظور / موقوف) رمادية داخل الترويسة؛ البحث والحالة والاشتراك وتاريخ التسجيل صف بعرض الصفحة تحتها (لا فلتر «النوع»: القائمة الجانبية تختار النوع)؛ الصفوف 48px بالاسم والبريد (أو الهاتف)، والتاريخ «2 ديسمبر 2026»؛ والصفحات تحت الجدول والعدد على اليمين. والقائمة الجانبية: الأفراد ثم المكاتب العقارية ثم الشركات.",
+          "تحديد صفوف (فيجما 5634:69044) يُظهر شريطاً بعرض الصفحة تحت التصفية: «n محدد» وارسال اشعار جماعي وتصدير وايقاف وحظر بالأحمر، و«إلغاء ×» على اليسار يلغي التحديد. ومربعات التحديد كما في فيجما (علامة كحلية عند الاختيار) والصفوف المختارة تبقى بيضاء.",
+          "قائمة ⋮ في الصف (فيجما 5634:68317): ارسال اشعار، شراء باقة، اضافة كوبون خصم، إعادة تعيين كلمة المرور، ثم تعطيل الحساب (إعادة التفعيل للحساب الموقوف) بالبرتقالي وحظر المستخدم (إلغاء حظر المستخدم للمحظور) بالأحمر. وقائمتا الحالة والاشتراك فيهما فقط نشط / موقوف / محظور والعادية / الفضية / الذهبية؛ المختار عليه ✓، واختياره مرة أخرى يلغي التصفية.",
         ],
       },
       testScenarios: {
@@ -359,6 +1155,8 @@ export const admin: DocSection = {
           "From an individual account in the app add a company (إضافة هوية شركة), then in admin open the 'company' tab — the account is listed as شركة with status قيد الانتظار, and it is also in verifications.",
           "Page through a list of 50+ users and confirm no row appears twice or is skipped across page boundaries.",
           "Add a company to an older individual account, open المستخدمون → شركات — that account is the first row, shown under the company's name.",
+          "Open الأفراد at 1440px wide and compare with Figma 5634:68341 side by side: header, stat cards, filter row, table columns and pagination line up.",
+          "الحالة › نشط filters to active accounts; open الحالة again: نشط has a ✓; choose it again: the filter is cleared and the button reads الحالة.",
         ],
         ar: [
           "ابحث عن مستخدم معروف بجزء من الاسم وبالبريد الإلكتروني الكامل، وتأكد أن كلا البحثين يجد نفس السجل.",
@@ -368,9 +1166,11 @@ export const admin: DocSection = {
           "من حساب فردي في التطبيق أضف شركة (إضافة هوية شركة)، ثم افتح تبويب 'شركة' في لوحة المشرف — يظهر الحساب كـ شركة بحالة قيد الانتظار، ويظهر أيضاً في طلبات الاعتماد.",
           "تصفّح قائمة تضم أكثر من 50 مستخدماً وتأكد أن أي صف لا يظهر مرتين أو يُتخطى بين الصفحات.",
           "أضف شركة إلى حساب فرد قديم وافتح المستخدمون ← شركات — ذلك الحساب أول صف، باسم الشركة.",
+          "افتح الأفراد بعرض 1440px وقارنها بفيجما 5634:68341 جنباً إلى جنب: الترويسة وبطاقات الإحصاء وصف التصفية وأعمدة الجدول والصفحات متطابقة.",
+          "الحالة › نشط يعرض الحسابات النشطة؛ افتح الحالة مرة أخرى: على نشط ✓؛ اختره مرة أخرى: تُلغى التصفية ويعود الزر «الحالة».",
         ],
       },
-      updatedIn: "fix/added-company-admin-and-switch",
+      updatedIn: "feat/admin-users-list-design",
     },
     {
       id: "admin-user-detail-tabs",

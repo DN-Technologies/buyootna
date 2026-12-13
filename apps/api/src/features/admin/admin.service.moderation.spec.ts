@@ -142,12 +142,14 @@ describe('AdminService facade: reports and moderated listings', () => {
       'prop-1',
       'مخالفة',
       'admin-1',
+      { notifyApp: true },
     );
 
     expect(adminReportsService.removeReportedProperty).toHaveBeenCalledWith(
       'prop-1',
       'مخالفة',
       'admin-1',
+      { notifyApp: true },
     );
     expect(result).toBe(mockResult);
   });

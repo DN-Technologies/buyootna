@@ -5,6 +5,10 @@ export interface UpdatePropertyInput {
   isFeatured?: boolean
   featuredUntil?: string
   status?: 'DRAFT' | 'ACTIVE' | 'REJECTED' | 'EXPIRED' | 'CLOSED'
+  // D33: kept in the log, and sent to the owner on the ticked channels
+  reason?: string
+  notifyEmail?: boolean
+  notifyApp?: boolean
 }
 
 export async function updateProperty(propertyId: string, data: UpdatePropertyInput) {

@@ -80,8 +80,12 @@ describe('AdminUserProfileController', () => {
   it('updateNote should forward id and dto to service', async () => {
     adminService.updateNote.mockResolvedValue({ id: 'note-1' });
     const dto = { content: 'نص جديد' };
-    await controller.updateNote('note-1', dto);
-    expect(adminService.updateNote).toHaveBeenCalledWith('note-1', dto);
+    await controller.updateNote(ADMIN_REQ_USER, 'note-1', dto);
+    expect(adminService.updateNote).toHaveBeenCalledWith(
+      'note-1',
+      dto,
+      ADMIN_REQ_USER.userId,
+    );
   });
 
   it('deleteNote should forward id to service', async () => {

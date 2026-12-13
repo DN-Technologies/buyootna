@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react'
 import {
   CouponModalTargetUser,
   AddCouponModalProps,
-  DEFAULT_COUPONS,
   CouponModalHeader,
   SelectedUsersSection,
   CouponSelectDropdown,
@@ -27,7 +26,10 @@ export default function AddCouponModal({
   onClose,
   onSuccess,
 }: AddCouponModalProps) {
-  const [coupons, setCoupons] = useState<AvailableCoupon[]>(DEFAULT_COUPONS)
+  // D22: the real codes come in phase 2; never a made-up fallback
+  const [coupons, setCoupons] = useState<AvailableCoupon[]>([])
+  const [couponsLoading, setCouponsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [selectedCoupon, setSelectedCoupon] = useState<AvailableCoupon | null>(
     null,
   )
@@ -51,17 +53,15 @@ export default function AddCouponModal({
       setNotifyEmail(false)
       setNotifyApp(false)
       setLoading(false)
-
-      // Fetch coupons from backend API with fallback
+      setError(null)
+      setCouponsLoading(true)
       fetchAvailableCoupons()
-        .then((data) => {
-          if (Array.isArray(data) && data.length > 0) {
-            setCoupons(data)
-          }
-        })
+        .then((data) => setCoupons(Array.isArray(data) ? data : []))
         .catch(() => {
-          setCoupons(DEFAULT_COUPONS)
+          setCoupons([])
+          setError('تعذر تحميل الكوبونات')
         })
+        .finally(() => setCouponsLoading(false))
     }
   }, [isOpen, user, users])
 
@@ -115,6 +115,7 @@ export default function AddCouponModal({
   const handleSubmit = async () => {
     if (!selectedCoupon || loading || targetUsers.length === 0) return
     setLoading(true)
+    setError(null)
 
     try {
       const targetIds = targetUsers.map((u) => u.id)
@@ -127,8 +128,6 @@ export default function AddCouponModal({
           couponName: selectedCoupon.name,
           notifyEmail,
           notifyApp,
-        }).catch((err) => {
-          console.warn('Backend grantBulkCoupons warning:', err)
         })
       } else {
         // Single user grant coupon endpoint
@@ -137,13 +136,15 @@ export default function AddCouponModal({
           couponName: selectedCoupon.name,
           notifyEmail,
           notifyApp,
-        }).catch((err) => {
-          console.warn('Backend grantUserCoupon warning:', err)
         })
       }
 
       onSuccess?.(targetIds, selectedCoupon.code, selectedCoupon.name)
       onClose()
+    } catch (err: any) {
+      // A failed grant used to close and say «بنجاح»
+      const msg = err?.response?.data?.message || 'حدث خطأ أثناء إرسال الكوبون'
+      setError(Array.isArray(msg) ? msg.join('، ') : msg)
     } finally {
       setLoading(false)
     }
@@ -163,29 +164,32 @@ export default function AddCouponModal({
 
       {/* Modal Card matching Figma nodes 5634:71560, 5634:71641 & 5634:71685 */}
       <div
-        className="relative bg-white rounded-xl p-6 w-full max-w-125 shadow-2xl z-10 flex flex-col gap-6 items-center text-right animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto"
+        className="relative bg-white rounded-xl p-6 w-full max-w-125 z-10 flex flex-col gap-8 items-center text-right animate-in fade-in zoom-in-95 duration-150"
+        role="dialog"
+        aria-modal="true"
+        aria-label="منح كوبون خصم"
         data-node-id="5634:71641"
         data-name="hide ad popup"
       >
         <div className="flex flex-col gap-6 items-center w-full max-w-113 shrink-0">
-          {/* Header */}
-          <CouponModalHeader
-            isMulti={isMulti}
-            targetCount={targetUsers.length}
-          />
-
-          {/* Selected Users Accordion Banner */}
-          <SelectedUsersSection
-            users={targetUsers}
-            isExpanded={isListExpanded}
-            onToggleExpand={() => setIsListExpanded((prev) => !prev)}
-            onRemoveUser={handleRemoveUser}
-          />
+          <div className="flex flex-col gap-5 w-full">
+            <CouponModalHeader
+              isMulti={isMulti}
+              targetCount={targetUsers.length}
+            />
+            <SelectedUsersSection
+              users={targetUsers}
+              isExpanded={isListExpanded}
+              onToggleExpand={() => setIsListExpanded((prev) => !prev)}
+              onRemoveUser={handleRemoveUser}
+            />
+          </div>
 
           {/* Form Fields Area */}
           <div className="flex flex-col gap-4 items-start w-full">
             <CouponSelectDropdown
               coupons={coupons}
+              loading={couponsLoading}
               selectedCoupon={selectedCoupon}
               isOpen={isDropdownOpen}
               onToggle={() => setIsDropdownOpen((prev) => !prev)}
@@ -200,6 +204,9 @@ export default function AddCouponModal({
               onToggleEmail={() => setNotifyEmail((prev) => !prev)}
               onToggleApp={() => setNotifyApp((prev) => !prev)}
             />
+            {error && (
+              <p className="text-[12px] font-medium text-[#9C1E28]">{error}</p>
+            )}
           </div>
         </div>
 

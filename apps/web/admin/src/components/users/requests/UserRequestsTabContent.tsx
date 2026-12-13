@@ -21,9 +21,12 @@ function toRequestItem(row: AdminRequestRow): RequestItem {
     submitter: row.clientName,
     status: row.status,
     date: formatArabicDate(row.createdAt),
-    // No multi-offer entity exists on CompanyRequest -- it's a 1:1 relation,
-    // so there's no real "number of offers" to show.
-    offersCount: undefined,
+    offersCount: row.offersCount,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt ?? null,
+    offerType: row.offerType ?? null,
+    targetCompany: row.targetCompany ?? null,
+    offerCompanies: row.offerCompanies ?? [],
     description: row.description,
     location: row.location,
     priceRange: row.priceRange,
@@ -90,6 +93,8 @@ export default function UserRequestsTabContent({
         <IndividualRequestsView
           requests={requests}
           onSelectRequest={setSelectedDetailRequest}
+          userId={userId}
+          identityId={identityId}
         />
       ) : (
         <CompanyRequestsView
@@ -102,6 +107,7 @@ export default function UserRequestsTabContent({
       {selectedDetailRequest && (
         <RequestDetailSheet
           request={selectedDetailRequest}
+          showClient={!isIndividual}
           onClose={() => setSelectedDetailRequest(null)}
         />
       )}

@@ -157,11 +157,13 @@ export class AdminService {
     propertyId: string,
     reason?: string,
     adminUserId?: string,
+    channels?: { notifyEmail?: boolean; notifyApp?: boolean },
   ) {
     return this.adminReportsService.removeReportedProperty(
       propertyId,
       reason,
       adminUserId,
+      channels,
     );
   }
 
@@ -181,6 +183,13 @@ export class AdminService {
     return this.adminRequestsService.getRequestsForUser(userId, identityId);
   }
 
+  async getServiceInvoicesForUser(userId: string, identityId?: string) {
+    return this.adminRequestsService.getServiceInvoicesForUser(
+      userId,
+      identityId,
+    );
+  }
+
   async getProjectsForUser(userId: string, identityId?: string) {
     return this.adminExhibitionService.getProjectsForUser(userId, identityId);
   }
@@ -188,6 +197,7 @@ export class AdminService {
   async getServicesForUser(userId: string, identityId?: string) {
     return this.adminExhibitionService.getServicesForUser(userId, identityId);
   }
+  just;
 
   async deleteProject(projectId: string, adminUserId: string) {
     return this.adminExhibitionService.deleteProject(projectId, adminUserId);
@@ -397,8 +407,12 @@ export class AdminService {
     return this.adminNotesService.createNote(userId, dto, authorAdminId);
   }
 
-  async updateNote(noteId: string, dto: AdminUpdateNoteDto) {
-    return this.adminNotesService.updateNote(noteId, dto);
+  async updateNote(
+    noteId: string,
+    dto: AdminUpdateNoteDto,
+    adminUserId?: string,
+  ) {
+    return this.adminNotesService.updateNote(noteId, dto, adminUserId);
   }
 
   async deleteNote(noteId: string) {

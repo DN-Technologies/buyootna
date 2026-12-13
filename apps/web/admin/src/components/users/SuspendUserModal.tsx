@@ -69,7 +69,8 @@ export default function SuspendUserModal({
   onClose,
   onConfirm,
 }: SuspendUserModalProps) {
-  const [duration, setDuration] = useState('7')
+  // D17: days typed by the admin; empty = until an admin reactivates
+  const [duration, setDuration] = useState('')
   const [reason, setReason] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -90,9 +91,11 @@ export default function SuspendUserModal({
       setLoading(true)
       await onConfirm(
         user,
-        Number(duration) || undefined,
+        Number(duration) > 0 ? Number(duration) : undefined,
         reason.trim() || undefined,
       )
+      setDuration('')
+      setReason('')
       onClose()
     } catch (err) {
       console.error('Failed to suspend user:', err)
@@ -107,7 +110,7 @@ export default function SuspendUserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-['Cairo']">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+        className="absolute inset-0 bg-black/40"
         onClick={onClose}
       />
 
@@ -130,7 +133,7 @@ export default function SuspendUserModal({
           >
             {/* Circular Badge */}
             <div
-              className="bg-[#FFFEFA] border border-[#FFF3D6] rounded-full p-3 size-16 flex items-center justify-center shrink-0 mb-1"
+              className="bg-[#FFFEFA] rounded-full p-3 size-16 flex items-center justify-center shrink-0"
               data-node-id="5634:70349"
             >
               <SuspendIcon />
@@ -144,7 +147,7 @@ export default function SuspendUserModal({
                 هل تريد تعطيل هذا الحساب؟
               </h3>
               <p
-                className="text-[14px] font-normal text-[#6B6A6A] leading-normal tracking-[-0.408px] max-w-md"
+                className="text-[14px] font-normal text-[#6B6A6A] leading-[1.5] tracking-[-0.408px] [text-box:trim-both_cap_alphabetic]"
                 data-node-id="5634:70353"
               >
                 هل أنت متأكد من إيقاف حساب “{displayName}” ؟ لن يتمكن المستخدم
@@ -159,53 +162,69 @@ export default function SuspendUserModal({
             data-node-id="5634:70354"
           >
             {/* مدة التعطيل */}
-            <div className="flex flex-col gap-1.5 w-full">
-              <label
-                className="text-[14px] font-medium text-[#111111] tracking-[-0.408px]"
+            <label className="flex flex-col gap-3 w-full">
+              <span
+                className="h-2.5 flex items-center text-[14px] font-medium leading-none text-[#111111] tracking-[-0.408px]"
                 data-node-id="5634:70359"
               >
                 مدة التعطيل
-              </label>
-              <div className="relative w-full">
-                <select
+              </span>
+              <span className="flex items-center gap-2 w-full h-11.5 px-3 bg-white border border-[#ECECEC] rounded-lg focus-within:border-[#B97500] transition-colors">
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
                   value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                  className="w-full h-11.5 px-3 bg-white border border-[#ECECEC] rounded-lg text-[14px] text-right text-[#111111] appearance-none focus:outline-none focus:border-[#B97500] cursor-pointer transition-colors"
-                >
-                  <option value="3">3 أيام</option>
-                  <option value="7">7 أيام</option>
-                  <option value="14">14 يوم</option>
-                  <option value="30">30 يوم</option>
-                  <option value="90">90 يوم</option>
-                  <option value="0">دائم / حتى إشعار آخر</option>
-                </select>
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#121414]">
-                  <CaretUpDownIcon />
-                </div>
-              </div>
-            </div>
+                  onChange={(e) => setDuration(e.target.value.replace(/\D/g, ''))}
+                  placeholder="بالايام"
+                  className="flex-1 min-w-0 bg-transparent text-[14px] text-right text-[#111111] tracking-[-0.408px] placeholder:text-[#979797] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+                {/* The design's arrows step the days by one */}
+                <span className="flex flex-col shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setDuration(String((Number(duration) || 0) + 1))}
+                    className="h-2.5 w-5 overflow-hidden cursor-pointer"
+                    aria-label="زيادة يوم"
+                  >
+                    <CaretUpDownIcon className="size-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const n = (Number(duration) || 0) - 1
+                      setDuration(n > 0 ? String(n) : '')
+                    }}
+                    className="h-2.5 w-5 overflow-hidden cursor-pointer flex items-end"
+                    aria-label="إنقاص يوم"
+                  >
+                    <CaretUpDownIcon className="size-5 shrink-0" />
+                  </button>
+                </span>
+              </span>
+            </label>
 
             {/* السبب (اختياري) */}
-            <div className="flex flex-col gap-1.5 w-full">
-              <label
-                className="text-[14px] font-medium text-[#111111] tracking-[-0.408px]"
+            <label className="flex flex-col gap-3 w-full">
+              <span
+                className="h-2.5 flex items-center gap-1 text-[14px] font-medium leading-none text-[#111111] tracking-[-0.408px]"
                 data-node-id="I5634:70372;301:27756"
               >
-                <span>السبب </span>
-                <span className="text-[#6B6A6A] font-normal">(اختياري)</span>
-              </label>
+                <span>السبب</span>
+                <span className="text-[#A0A0A0]">(اختياري)</span>
+              </span>
               <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="...سبب التعطيل"
+                placeholder="سبب التعطيل..."
                 rows={3}
-                className="w-full h-29.75 p-3 bg-white border border-[#ECECEC] rounded-lg text-[14px] text-right text-[#111111] placeholder:text-[#979797] resize-none focus:outline-none focus:border-[#B97500] transition-colors"
+                className="w-full h-24.25 px-3 py-3.5 bg-white border border-[#ECECEC] rounded-lg text-[14px] text-right text-[#111111] placeholder:text-[#979797] resize-none focus:outline-none focus:border-[#B97500] transition-colors"
               />
-            </div>
+            </label>
 
             {/* Warning Note */}
             <p
-              className="text-[13px] font-normal text-[#B97500] leading-normal tracking-[-0.408px] w-full"
+              className="text-[13px] font-normal text-[#B97500] leading-[1.5] tracking-[-0.408px] [text-box:trim-both_cap_alphabetic] w-full"
               data-node-id="5634:70373"
             >
               سيؤدي هذا الإجراء إلى حجب وصول المستخدم الى حسابه مع الاحتفاظ
