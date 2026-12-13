@@ -140,9 +140,9 @@ describe('TestingAccountsService', () => {
     const saved = process.env.APP_ENV;
     delete process.env.APP_ENV;
     const { service } = setup();
-    await expect(service.runDemo('u1', 'company', undefined, actor)).rejects.toThrow(
-      'خادم التطوير فقط',
-    );
+    await expect(
+      service.runDemo('u1', 'company', undefined, actor),
+    ).rejects.toThrow('خادم التطوير فقط');
     process.env.APP_ENV = saved;
   });
 
