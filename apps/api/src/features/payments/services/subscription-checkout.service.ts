@@ -19,6 +19,8 @@ import {
 } from './discount-codes.service';
 import { PaymentFulfillmentService } from './payment-fulfillment.service';
 import { TapGatewayService } from './tap-gateway.service';
+import { PaymentOutageService } from './payment-outage.service';
+import { PaymentGatewayDownException } from '../payment-outage';
 
 const monthsLabel = (months: number) =>
   `صالحة لمدة ${months === 1 ? 'شهر' : months === 2 ? 'شهرين' : `${months} أشهر`}`;
@@ -31,6 +33,7 @@ export class SubscriptionCheckoutService {
     private readonly tap: TapGatewayService,
     private readonly fulfillment: PaymentFulfillmentService,
     private readonly discounts: DiscountCodesService,
+    private readonly outage: PaymentOutageService,
   ) {}
 
   /**
@@ -125,15 +128,23 @@ export class SubscriptionCheckoutService {
       return { checkoutUrl: null, invoiceId: invoice.id, status: 'PAID' };
     }
 
-    return this.tap.createCharge({
-      user,
-      invoice,
-      amount: priced.total,
-      description: `${plan.name} - Buyootna`,
-      metadata: { companyPlanId: plan.id },
-      appRedirectUrl,
-      sourceId: source,
-      purpose: 'subscription',
-    });
+    try {
+      return await this.tap.createCharge({
+        user,
+        invoice,
+        amount: priced.total,
+        description: `${plan.name} - Buyootna`,
+        metadata: { companyPlanId: plan.id },
+        appRedirectUrl,
+        sourceId: source,
+        purpose: 'subscription',
+      });
+    } catch (error) {
+      // Tap is down: the attempt is closed and the app says sorry
+      if (error instanceof PaymentGatewayDownException) {
+        await this.outage.cancel(invoice.id);
+      }
+      throw error;
+    }
   }
 }

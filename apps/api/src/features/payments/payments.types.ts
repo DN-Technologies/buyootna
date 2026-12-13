@@ -49,6 +49,8 @@ export interface ChargeResult {
   checkoutUrl: string | null | undefined;
   invoiceId: string;
   status: 'PAID' | 'PENDING';
+  /** PAID as the one free ad while Tap is down (payment-outage.ts). */
+  gift?: boolean;
 }
 
 export const DAY_MS = 24 * 60 * 60 * 1000;

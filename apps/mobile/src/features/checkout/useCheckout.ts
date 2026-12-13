@@ -31,7 +31,15 @@ export interface CheckoutParams {
 export type CheckoutResult =
   | { kind: 'success'; message: string }
   | { kind: 'failed' }
+  // The gateway is down: a free ad was given instead (once per account)
+  | { kind: 'gift' }
+  // The gateway is down: sorry, with the WhatsApp number to reach us
+  | { kind: 'outage'; message: string; whatsapp: string }
   | null;
+
+/** The server's code when Tap refuses to create charges. */
+const PAYMENT_DOWN_CODE = 'PAYMENT_GATEWAY_DOWN';
+const SUPPORT_WHATSAPP = '96599507399';
 
 const redirectUrl = () => Linking.createURL('payment-callback');
 
@@ -149,6 +157,12 @@ export function useCheckout(params: CheckoutParams) {
     checkoutSession.begin();
     try {
       const created = await charge();
+      // The gateway is down: the server gave a free ad instead
+      if (created.gift) {
+        void queryClient.invalidateQueries();
+        setResult({ kind: 'gift' });
+        return;
+      }
       // Free, or a code covering the whole price: already paid
       if (created.status === 'PAID') {
         await confirmPaid(created.invoiceId);
@@ -175,6 +189,16 @@ export function useCheckout(params: CheckoutParams) {
       const { status } = await paymentsService.getPaymentStatus(created.invoiceId);
       if (status === 'PAID') await confirmPaid(created.invoiceId);
     } catch (error) {
+      const data = (error as { response?: { data?: Record<string, unknown> } })
+        ?.response?.data;
+      if (data?.code === PAYMENT_DOWN_CODE) {
+        setResult({
+          kind: 'outage',
+          message: getApiErrorMessage(error, ''),
+          whatsapp: typeof data.whatsapp === 'string' ? data.whatsapp : SUPPORT_WHATSAPP,
+        });
+        return;
+      }
       showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ أثناء معالجة الدفع.'));
     } finally {
       setIsPaying(false);

@@ -4,6 +4,8 @@ export interface ChargeResponse {
   checkoutUrl: string | null;
   invoiceId: string;
   status: 'PAID' | 'PENDING';
+  /** PAID as the one free ad while the gateway is down. */
+  gift?: boolean;
 }
 
 /** A paid "feature this ad" option, priced by the server (admin-editable). */

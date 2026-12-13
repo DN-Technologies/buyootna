@@ -34,6 +34,10 @@ jest.mock('@/shared/api/payments.service', () => ({
   },
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
+const mockOpenUrl = jest.fn((_url: string) => Promise.resolve(true));
+jest.mock('@/shared/utils/openUrl', () => ({
+  openUrlThrottled: (url: string) => mockOpenUrl(url),
+}));
 
 const api = paymentsService as unknown as Record<string, jest.Mock>;
 const openAuth = WebBrowser.openAuthSessionAsync as jest.Mock;
@@ -262,5 +266,44 @@ describe('«الدفع»', () => {
 
     expect(await findByTestId('checkout-result-success')).toBeTruthy();
     expect(openAuth).not.toHaveBeenCalled();
+  });
+
+  it('while the gateway is down, a free ad is given instead, without Tap', async () => {
+    api.createCharge.mockResolvedValue({
+      invoiceId: 'inv-4',
+      status: 'PAID',
+      checkoutUrl: null,
+      gift: true,
+    });
+    const { getByTestId, findByTestId } = await renderScreen();
+
+    await fireEvent.press(getByTestId('checkout-method-card'));
+    await fireEvent.press(getByTestId('checkout-pay'));
+
+    expect(await findByTestId('checkout-result-gift')).toBeTruthy();
+    expect(getByTestId('checkout-result-message').props.children).toContain(
+      'أهديناك إعلاناً مجانياً',
+    );
+    expect(openAuth).not.toHaveBeenCalled();
+  });
+
+  it('after the gift, says sorry and opens WhatsApp', async () => {
+    const message = 'نعتذر، الدفع الإلكتروني متوقف مؤقتاً.';
+    api.createCharge.mockRejectedValue({
+      response: {
+        status: 400,
+        data: { message, code: 'PAYMENT_GATEWAY_DOWN', whatsapp: '96599507399' },
+      },
+    });
+    const { getByTestId, findByTestId, queryByTestId } = await renderScreen();
+
+    await fireEvent.press(getByTestId('checkout-method-card'));
+    await fireEvent.press(getByTestId('checkout-pay'));
+
+    expect(await findByTestId('checkout-result-outage')).toBeTruthy();
+    expect(getByTestId('checkout-result-message').props.children).toBe(message);
+    expect(queryByTestId('checkout-retry')).toBeNull();
+    await fireEvent.press(getByTestId('checkout-whatsapp'));
+    expect(mockOpenUrl).toHaveBeenCalledWith('whatsapp://send?phone=96599507399');
   });
 });

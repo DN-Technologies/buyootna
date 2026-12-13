@@ -20,6 +20,8 @@ import {
 } from './discount-codes.service';
 import { PaymentFulfillmentService } from './payment-fulfillment.service';
 import { TapGatewayService } from './tap-gateway.service';
+import { PaymentOutageService } from './payment-outage.service';
+import { PaymentGatewayDownException } from '../payment-outage';
 
 /** Paying to feature one of your ads ("تمييز الإعلان"). */
 @Injectable()
@@ -29,6 +31,7 @@ export class FeatureCheckoutService {
     private readonly tap: TapGatewayService,
     private readonly fulfillment: PaymentFulfillmentService,
     private readonly discounts: DiscountCodesService,
+    private readonly outage: PaymentOutageService,
   ) {}
 
   /** Active packages, in the admin's order. */
@@ -161,15 +164,23 @@ export class FeatureCheckoutService {
       return { checkoutUrl: null, invoiceId: invoice.id, status: 'PAID' };
     }
 
-    return this.tap.createCharge({
-      user,
-      invoice,
-      amount: priced.total,
-      description: `${featurePackage.label} - Buyootna`,
-      metadata: { featurePackageId: featurePackage.id, propertyId },
-      appRedirectUrl,
-      sourceId: source,
-      purpose: 'feature',
-    });
+    try {
+      return await this.tap.createCharge({
+        user,
+        invoice,
+        amount: priced.total,
+        description: `${featurePackage.label} - Buyootna`,
+        metadata: { featurePackageId: featurePackage.id, propertyId },
+        appRedirectUrl,
+        sourceId: source,
+        purpose: 'feature',
+      });
+    } catch (error) {
+      // Tap is down: the attempt is closed and the app says sorry
+      if (error instanceof PaymentGatewayDownException) {
+        await this.outage.cancel(invoice.id);
+      }
+      throw error;
+    }
   }
 }
