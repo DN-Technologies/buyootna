@@ -839,20 +839,26 @@ Checked locally: from the details page, الذهبية with «باقة 1 اعل�
 | [`6105:73828`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73828) | change plan-active | 500×1024 | ☑ | ☑ |
 | [`6105:73325`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=6105-73325) | users | 1440×1024 | ☑ | ☐ |
 | [`5634:113517`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113517) | update ad success mess | 445×66 | ☑ | ☑ |
-| [`5634:113530`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113530) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:113530`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113530) | update ad success mess | 445×66 | ☑ | ☑ |
 
 ### Coupoun
 
 Admin now: `AddCouponModal` + `add-coupon/*`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:112664`): the list's dialog, opened from اجراءات › «منح كوبون خصم»; 430px against the frame's 428 (the list's `5634:71560` is 430), «ارسال الكوبون» grey until a coupon is chosen (as the list). The message «تم اضافة كوبون خصم للمستخدم “name” بنجاح.» is `5634:113530`. `5634:113126` is the dialog over the overview tab; its page part is the Overview group's.
+
+Backend: the coupon emails escaped nothing: the user's name and the code went into the HTML as they were. Now escaped, through one shared `core/mail/escape-html.ts` (the ad notices use it too). Phase 2 as the list's Coupoun group: real codes (D22), the grant kept on the code (D23), the in-app notice.
+
+Checked locally: granted a coupon from the user page; the message names the user.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:112664`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112664) | hide ad popup | 500×428 | ☐ | ☐ |
-| [`5634:113126`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113126) | users - overview | 1440×1024 | ☐ | ☐ |
+| [`5634:112664`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112664) | hide ad popup | 500×428 | ☑ | ☑ |
+| [`5634:113126`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113126) | users - overview | 1440×1024 | ☑ | ☐ |
 
 ### Features override
 

@@ -9,6 +9,33 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-detail-grant-coupon",
+      title: {
+        en: "«منح كوبون خصم» from a user's page",
+        ar: "«منح كوبون خصم» من صفحة المستخدم",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › اجراءات › «منح كوبون خصم» opens the coupon dialog (Figma 5634:112664): choose a code, tick the notices, «ارسال الكوبون» (grey until a code is chosen). Success shows «تم اضافة كوبون خصم للمستخدم “name” بنجاح.» (5634:113530). The email shows the user's name and the code as plain text, never as HTML. Keeping the grant on the code and the in-app notice come in phase 2.",
+        ar: "تفاصيل المستخدم › اجراءات › «منح كوبون خصم» تفتح نافذة الكوبون (فيجما 5634:112664): اختر كوداً وحدد الإشعارات ثم «ارسال الكوبون» (رمادي حتى يُختار كود). والنجاح يعرض «تم اضافة كوبون خصم للمستخدم “الاسم” بنجاح.» (5634:113530). ويعرض البريد اسم المستخدم والكود نصاً عادياً لا HTML. أما حفظ المنح على الكود وإشعار التطبيق ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The message names the user.",
+          "A user named with HTML (e.g. <b>x</b>) gets an email showing those characters, not bold text.",
+        ],
+        ar: [
+          "تذكر الرسالة اسم المستخدم.",
+          "المستخدم الذي في اسمه HTML (مثل <b>x</b>) يصله بريد يعرض الرموز كما هي لا نصاً عريضاً.",
+        ],
+      },
+      testScenarios: {
+        en: ["Grant a coupon with «البريد الالكتروني» ticked to a test user, then read the email."],
+        ar: ["امنح مستخدماً تجريبياً كوبوناً مع «البريد الالكتروني»، ثم اقرأ البريد."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-detail-change-plan",
       title: {
         en: "«تغيير الباقة» from a user's page, and the new plan shows at once",

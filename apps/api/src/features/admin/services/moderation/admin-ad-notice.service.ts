@@ -4,6 +4,7 @@ import { PushService } from '../../../../core/push/push.service';
 import { MailService } from '../../../../core/mail/mail.service';
 import { adminCustomMessageTemplate } from '../../../../core/mail/templates/admin-custom-message.template';
 import { NotificationsService } from '../../../notifications/notifications.service';
+import { escapeHtml } from '../../../../core/mail/escape-html';
 
 export type AdNoticeAction = 'HIDDEN' | 'REPUBLISHED' | 'DELETED';
 
@@ -27,15 +28,6 @@ function bodyFor(action: AdNoticeAction, ref: string): string {
     case 'DELETED':
       return `حذفت إدارة بيوتنا إعلانك رقم ${ref} من المنصة.`;
   }
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 /**
