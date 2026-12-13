@@ -8,6 +8,12 @@ import { PaymentsService } from './payments.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { FeatureCheckoutService } from './services/feature-checkout.service';
 import { PaymentFulfillmentService } from './services/payment-fulfillment.service';
+import { PaymentOutageService } from './services/payment-outage.service';
+import {
+  OUTAGE_GIFT_DETAILS,
+  PAYMENT_DOWN_CODE,
+  PaymentGatewayDownException,
+} from './payment-outage';
 import { PlanCheckoutService } from './services/plan-checkout.service';
 import { SubscriptionCheckoutService } from './services/subscription-checkout.service';
 import { TapGatewayService } from './services/tap-gateway.service';
@@ -24,9 +30,14 @@ describe('PaymentsService', () => {
   let fetchMock: jest.Mock;
 
   const tx = {
-    invoice: { updateMany: jest.fn() },
+    $queryRaw: jest.fn(),
+    invoice: {
+      updateMany: jest.fn(),
+      count: jest.fn(),
+      findUniqueOrThrow: jest.fn(),
+    },
     userPlanSlot: { create: jest.fn() },
-    user: { update: jest.fn() },
+    user: { update: jest.fn(), updateMany: jest.fn() },
     property: { findUnique: jest.fn(), update: jest.fn() },
     companySubscription: { findFirst: jest.fn(), create: jest.fn() },
     discountRedemption: { create: jest.fn() },
@@ -41,7 +52,12 @@ describe('PaymentsService', () => {
     property: { findUnique: jest.fn() },
     identity: { findUnique: jest.fn() },
     companyPlan: { findFirst: jest.fn(), findUnique: jest.fn() },
-    invoice: { create: jest.fn(), findUnique: jest.fn(), findFirst: jest.fn() },
+    invoice: {
+      create: jest.fn(),
+      findUnique: jest.fn(),
+      findFirst: jest.fn(),
+      updateMany: jest.fn(),
+    },
     discountCode: { findUnique: jest.fn() },
     discountRedemption: { count: jest.fn() },
     $transaction: jest.fn((fn: (t: typeof tx) => Promise<unknown>) => fn(tx)),
@@ -72,6 +88,17 @@ describe('PaymentsService', () => {
         Promise.resolve({
           id: 'chg_1',
           transaction: { url: 'https://tap/checkout' },
+        }),
+    });
+
+  // Tap's answer to a revoked or wrong secret key
+  const tapRefuses = () =>
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: () =>
+        Promise.resolve({
+          errors: [{ code: '2104', description: 'Invalid API Key' }],
         }),
     });
 
@@ -107,6 +134,7 @@ describe('PaymentsService', () => {
         PaymentsService,
         TapGatewayService,
         PaymentFulfillmentService,
+        PaymentOutageService,
         PlanCheckoutService,
         FeatureCheckoutService,
         SubscriptionCheckoutService,
@@ -381,6 +409,19 @@ describe('PaymentsService', () => {
         invoiceId: 'inv-1',
         status: 'PENDING',
       });
+    });
+
+    it('closes the attempt and says sorry when Tap refuses the charge', async () => {
+      tapRefuses();
+
+      const error = await featureCharge().catch((e: unknown) => e);
+
+      expect(error).toBeInstanceOf(PaymentGatewayDownException);
+      expect(prisma.invoice.updateMany).toHaveBeenCalledWith({
+        where: { id: 'inv-1', status: 'PENDING' },
+        data: { status: 'CANCELLED' },
+      });
+      expect(tx.userPlanSlot.create).not.toHaveBeenCalled();
     });
 
     it("refuses to feature someone else's ad", async () => {
@@ -1174,6 +1215,95 @@ describe('PaymentsService', () => {
         planDetails: 'الفضية',
         endsAt,
       });
+    });
+  });
+
+  describe('while Tap refuses charges (payment outage)', () => {
+    const planCharge = () =>
+      service.createCharge(
+        'user-1',
+        'identity-1',
+        'gold',
+        'buyootna://payment-callback',
+      );
+
+    beforeEach(() => {
+      tapRefuses();
+      tx.invoice.count.mockResolvedValue(0);
+      tx.invoice.findUniqueOrThrow.mockResolvedValue({
+        identityId: 'identity-1',
+      });
+    });
+
+    it('gives one free ad instead of the plan the first time', async () => {
+      const result = await planCharge();
+
+      expect(result).toEqual({
+        checkoutUrl: null,
+        invoiceId: 'inv-1',
+        status: 'PAID',
+        gift: true,
+      });
+      expect(tx.invoice.updateMany).toHaveBeenCalledWith({
+        where: { id: 'inv-1', userId: 'user-1', status: 'PENDING' },
+        data: containing({
+          status: 'PAID',
+          amount: 0,
+          planPackageId: null,
+          planDetails: OUTAGE_GIFT_DETAILS,
+        }),
+      });
+      expect(tx.userPlanSlot.create).toHaveBeenCalledTimes(1);
+      expect(tx.userPlanSlot.create).toHaveBeenCalledWith({
+        data: containing({
+          identityId: 'identity-1',
+          userId: 'user-1',
+          planId: 'plan-gold',
+          adsRemaining: 1,
+          invoiceId: 'inv-1',
+        }),
+      });
+      expect(prisma.invoice.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('says sorry with the WhatsApp number once the gift was given', async () => {
+      tx.invoice.count.mockResolvedValue(1);
+
+      const error = await planCharge().catch((e: unknown) => e);
+
+      expect(error).toBeInstanceOf(PaymentGatewayDownException);
+      expect((error as PaymentGatewayDownException).getResponse()).toEqual(
+        containing({ code: PAYMENT_DOWN_CODE, whatsapp: '96599507399' }),
+      );
+      expect(
+        (error as PaymentGatewayDownException).message,
+      ).not.toContain('Invalid API Key');
+      expect(tx.userPlanSlot.create).not.toHaveBeenCalled();
+      expect(prisma.invoice.updateMany).toHaveBeenCalledWith({
+        where: { id: 'inv-1', status: 'PENDING' },
+        data: { status: 'CANCELLED' },
+      });
+    });
+
+    it('treats an unreachable Tap the same way', async () => {
+      fetchMock.mockRejectedValue(new Error('ECONNRESET'));
+
+      const result = await planCharge();
+
+      expect(result).toMatchObject({ status: 'PAID', gift: true });
+    });
+
+    it('charges as usual once Tap accepts charges again', async () => {
+      tapCreatesCharge();
+
+      const result = await planCharge();
+
+      expect(result).toEqual({
+        checkoutUrl: 'https://tap/checkout',
+        invoiceId: 'inv-1',
+        status: 'PENDING',
+      });
+      expect(tx.invoice.count).not.toHaveBeenCalled();
     });
   });
 });

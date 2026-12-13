@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
@@ -10,6 +9,7 @@ import {
   TapChargeResponse,
   TapPhonePayload,
 } from '../payments.types';
+import { PaymentGatewayDownException } from '../payment-outage';
 
 const TAP_CHARGES_URL = 'https://api.tap.company/v2/charges';
 
@@ -116,10 +116,8 @@ export class TapGatewayService {
 
       if (!response.ok) {
         console.error('[Tap Charge] Error Response:', responseData);
-        throw new BadRequestException(
-          responseData?.errors?.[0]?.description ||
-            'فشل في إنشاء عملية الدفع مع بوابة الدفع',
-        );
+        // Tap's own reason (e.g. «Invalid API Key») stays in the log
+        throw new PaymentGatewayDownException();
       }
 
       console.log(
@@ -134,10 +132,8 @@ export class TapGatewayService {
       };
     } catch (error) {
       console.error('[Tap Charge] Exception:', error);
-      if (error instanceof BadRequestException) throw error;
-      throw new InternalServerErrorException(
-        'حدث خطأ أثناء الاتصال ببوابة الدفع Tap',
-      );
+      // Unreachable, or an answer that isn't JSON: down all the same
+      throw new PaymentGatewayDownException();
     }
   }
 

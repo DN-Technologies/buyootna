@@ -5163,6 +5163,27 @@ export const mobileShared: DocSection = {
       updatedIn: "fix/payment-failed-text",
     },
     {
+      id: "mobile-payment-outage-gift",
+      title: {
+        en: "Payment gateway down: sorry, WhatsApp, and one free ad",
+        ar: "تعطل بوابة الدفع: اعتذار وواتساب وإعلان مجاني واحد",
+      },
+      priority: "P0",
+      story: {
+        en: "When Tap refuses to create a charge (an invalid key, the gateway down), «اتمام الدفع» no longer shows Tap's raw «Invalid API Key». Buying an ad package gives the account one free ad instead, once: «هدية من بيوتنا», and a 0 KWD invoice «هدية — تعطل الدفع: إعلان واحد». After that, and for featuring an ad or a company plan, «نعتذر عن هذا العطل» shows with «تواصل عبر واتساب» (96599507399) and «إغلاق»; the attempt's invoice is cancelled. App versions without the popup show the same apology, with the number, in «خطأ». Once Tap accepts charges again, payment works as before.",
+        ar: "حين ترفض Tap إنشاء عملية الدفع (مفتاح غير صالح أو تعطل البوابة) لم يعد «اتمام الدفع» يعرض رسالة Tap «Invalid API Key». شراء باقة إعلانات يمنح الحساب بدلاً منها إعلاناً مجانياً واحداً مرة واحدة: «هدية من بيوتنا» وفاتورة بصفر د.ك «هدية — تعطل الدفع: إعلان واحد». وبعدها، ولتمييز إعلان أو اشتراك شركة، تظهر «نعتذر عن هذا العطل» مع «تواصل عبر واتساب» (96599507399) و«إغلاق»، وتُلغى فاتورة المحاولة. والإصدارات التي لا تعرف النافذة تعرض الاعتذار نفسه مع الرقم في «خطأ». وحين تعود Tap للعمل يعود الدفع كما كان.",
+      },
+      acceptanceCriteria: {
+        en: ["With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.", "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.", "No «Invalid API Key» text reaches the user.", "With Tap working, payment opens Tap's page as before."],
+        ar: ["مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.", "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.", "لا يصل نص «Invalid API Key» إلى المستخدم.", "حين تعمل Tap يفتح الدفع صفحة Tap كما كان."],
+      },
+      testScenarios: {
+        en: ["On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts."],
+        ar: ["على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة."],
+      },
+      updatedIn: "hotfix/payment-outage-gift",
+    },
+    {
       id: "mobile-ad-placeholder-buyootna",
       title: {
         en: "An ad without photos shows the Buyootna image (Figma 5979:198246)",
