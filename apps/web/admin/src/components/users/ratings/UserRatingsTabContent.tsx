@@ -70,15 +70,12 @@ export default function UserRatingsTabContent({
     )
   }
 
+  // Errors reach the dialog, which stays open and shows them
   async function handleDelete() {
     if (!deleteTargetId) return
-    try {
-      await deleteReview(deleteTargetId)
-      setDeleteTargetId(null)
-      await load()
-    } catch (err) {
-      console.error('Failed to delete review:', err)
-    }
+    await deleteReview(deleteTargetId)
+    setDeleteTargetId(null)
+    await load()
   }
 
   const breakdown = [5, 4, 3, 2, 1].map(

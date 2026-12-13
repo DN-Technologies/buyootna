@@ -719,13 +719,17 @@ Design pass (`5634:108975`): «ملخص التقييم» with a header line, the
 
 Admin now: `ratings/DeleteReviewDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:112560`): 500px, the red trash circle (the ad delete dialog's icon), «حذف التعليق نهائياً؟» and its text, «نعم، احذف» red and «إلغاء». It now waits for the delete: it used to close at once and drop a failed delete silently; now it stays open and shows the API's message.
+
+Checked locally: 500×260 (frame 267); a failed delete (forced) kept it open with the server's message; a real one removed the review (4 → 3).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:112560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112560) | delete ad popup | 500×267 | ☐ | ☐ |
+| [`5634:112560`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112560) | delete ad popup | 500×267 | ☑ | ☑ |
 
 ### Empty state (Reviews)
 
