@@ -705,13 +705,15 @@ Design pass (`5634:109558`): the gold warning icon (the same as the ad reports' 
 
 Admin now: `ratings/UserRatingsTabContent`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:108975`): «ملخص التقييم» with a header line, the bars per star on the right and «★ 4.5 / N تقييم» on the left (they were swapped), the frame's bar colours; «اراء المستخدمين» with a header line and a scrolling list: photo, name, time, the delete icon, the text, and the frame's 👍 (n) | 👎 (n). Nothing to wire (the API already sends the breakdown and the reactions).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:108975`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108975) | users - review | 1440×1342 | ☐ | ☐ |
+| [`5634:108975`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108975) | users - review | 1440×1342 | ☑ | ☑ |
 
 ### Delete
 
