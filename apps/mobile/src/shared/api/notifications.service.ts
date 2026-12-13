@@ -38,6 +38,8 @@ export interface NotificationData {
   reelId?: string;
   // «طلب التوثيق» notices: the screen to open (as the identity it's for)
   route?: string;
+  // Admin grants («مميزات استثنائية»): also shown once as a popup
+  popup?: boolean;
 }
 
 export interface AppNotification {
