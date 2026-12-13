@@ -9,6 +9,41 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-suspend-reactivate",
+      title: {
+        en: "Suspend and reactivate an account from the users list, as in Figma",
+        ar: "تعطيل الحساب وإعادة تفعيله من قائمة المستخدمين كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "Row ⋮ › «تعطيل الحساب» opens the dialog of Figma 5634:70346: «مدة التعطيل» takes a number of days, typed or stepped with the arrows (owner decision D17; empty means until an admin reactivates), an optional reason, and the amber note. «تعطيل الحساب» sets the account to موقوف. On a suspended account the menu shows «إعادة التفعيل», which opens Figma 5634:70397 with an email-notice box (unticked) and sets it back to نشط. Today the API saves only the status; the days, the reason, automatic reactivation when the days are over (D18) and the email come in phase 2.",
+        ar: "قائمة ⋮ في الصف › «تعطيل الحساب» تفتح نافذة فيجما 5634:70346: «مدة التعطيل» عدد أيام يُكتب أو يُغيَّر بالسهمين (قرار المالك D17؛ الفارغ يعني حتى يعيد المشرف التفعيل)، وسبب اختياري، والملاحظة البرتقالية. و«تعطيل الحساب» يجعل الحساب موقوفاً. وفي الحساب الموقوف تُظهر القائمة «إعادة التفعيل» التي تفتح فيجما 5634:70397 مع خيار إشعار البريد (غير مفعّل) وتعيده نشطاً. واليوم يحفظ الخادم الحالة فقط؛ أما الأيام والسبب وإعادة التفعيل التلقائية بعد انتهاء المدة (D18) والبريد ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Both dialogs match their Figma frames at 1440px; the duration field is empty with «بالايام».",
+          "The arrows add or remove one day; going below 1 empties the field.",
+          "After «تعطيل الحساب» the row shows موقوف and its menu «إعادة التفعيل» in amber; after «إعادة التفعيل» it shows نشط.",
+        ],
+        ar: [
+          "النافذتان مطابقتان لإطاري فيجما بعرض 1440px؛ وحقل المدة فارغ وفيه «بالايام».",
+          "السهمان يزيدان أو ينقصان يوماً؛ والنزول عن 1 يفرغ الحقل.",
+          "بعد «تعطيل الحساب» يظهر الصف موقوفاً وفي قائمته «إعادة التفعيل» بالبرتقالي؛ وبعد «إعادة التفعيل» يظهر نشطاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user › تعطيل الحساب › 7 days › تعطيل الحساب: the status reads موقوف.",
+          "⋮ on the same user › إعادة التفعيل › إعادة التفعيل: the status reads نشط.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم › تعطيل الحساب › 7 أيام › تعطيل الحساب: الحالة موقوف.",
+          "⋮ عند المستخدم نفسه › إعادة التفعيل › إعادة التفعيل: الحالة نشط.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-add-user",
       title: {
         en: "«اضافة فرد» panel as in Figma: details, plan and bundle, how to apply it, email notice",

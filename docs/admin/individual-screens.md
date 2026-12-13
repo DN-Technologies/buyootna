@@ -48,6 +48,9 @@ Still open:
 - [x] **D15. Bundles under a plan.** Answered: one bundle at a time.
 - [x] **D16. Add user required fields.** Answered: email, phone, password and its confirmation all required.
 
+- [x] **D17. «مدة التعطيل».** Answered: a number of days, as the design; empty = until an admin reactivates.
+- [x] **D18. When the days are over.** Answered: reactivate automatically (phase 2 job, logged).
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -124,7 +127,7 @@ Design pass (`feat/admin-users-list-design`): the bar «3 محدد · ارسال
 
 Admin now: `UserActivityDropdown`
 
-Design pass: the row ⋮ menu has no border, items flush, «شراء باقة» (D12; opens the plan drawer until D1 is built), «إعادة التفعيل» for a suspended account. Identical: ☑ for `5634:68317` (the reset-password item, kept by D12, is the one accepted difference). `5634:68326` (the suspended state) still to be seen on screen with a suspended account.
+Design pass: the row ⋮ menu has no border, items flush, «شراء باقة» (D12; opens the plan drawer until D1 is built), «إعادة التفعيل» for a suspended account. Identical: ☑ for `5634:68317` (the reset-password item, kept by D12, is the one accepted difference). `5634:68326` (the suspended state) seen on screen in the Deactivate pass: ☑.
 
 
 - [ ] Backend  
@@ -134,7 +137,7 @@ Design pass: the row ⋮ menu has no border, items flush, «شراء باقة» 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
 | [`5634:68317`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68317) | activity dropdown | 147×184 | ☑ | ☑ |
-| [`5634:68326`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68326) | activity dropdown (instance) | 147×184 | ☑ | ☐ |
+| [`5634:68326`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-68326) | activity dropdown (instance) | 147×184 | ☑ | ☑ |
 
 ### Filters
 
@@ -193,14 +196,19 @@ Phase 2 for this group: the API takes the bundle and the apply mode (with balanc
 
 Admin now: `SuspendUserModal`, `ReactivateUserModal`
 
+Design pass: «مدة التعطيل» is a number of days with the design's up/down arrows (D17; empty = until an admin reactivates), labels, «(اختياري)» and the textarea as the frame, no blur or ring on the icon; the reactivate email box starts unticked with the design's checkbox. Text boxes trimmed as Figma (CSS `text-box`). Checked on screen: suspend → «موقوف», the row menu shows «إعادة التفعيل» (so `5634:68326` is ☑ too), reactivate → «نشط». Within 8px of the frames' height.
+
+Phase 2 for this group: the API stores the days and the reason, reactivates automatically when the days are over (D18, logged in سجل العمليات), and sends the reactivation email; today it only changes the status.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:70346`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70346) | deactivate popup | 500×541 | ☐ | ☐ |
-| [`5634:70397`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70397) | account activation popup | 516×317 | ☐ | ☐ |
+| [`5634:70346`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70346) | deactivate popup | 500×541 | ☑ | ☑ |
+| [`5634:70397`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-70397) | account activation popup | 516×317 | ☑ | ☑ |
 
 ### Ban
 
