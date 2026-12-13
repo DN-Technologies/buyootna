@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
-import { AlertTriangle } from 'lucide-react'
 import ReportDetailDrawer from './ReportDetailDrawer'
 import AssignReportDialog from '@/components/users/ads/AssignReportDialog'
 import ReportActionToast from '@/components/users/ads/ReportActionToast'
@@ -164,21 +163,19 @@ export default function UserReportsTabContent({
   }
 
   if (reports.length === 0) {
-    /* Node 4043:133410: 0-State View */
+    // Figma 5634:109558: the gold warning, title and line, no card
     return (
       <div
-        className="bg-white border border-[#ECECEC] rounded-xl flex flex-col items-center justify-center py-16 px-6 text-center w-full min-h-80 font-['Cairo']"
+        className="flex flex-col gap-3 items-center text-center w-full pt-33 pb-10 font-['Cairo']"
         dir="rtl"
       >
-        <div className="size-16 rounded-full bg-[#F8FAFC] border border-[#ECECEC] flex items-center justify-center mb-4 text-[#111111]">
-          <AlertTriangle className="w-7 h-7" />
+        <img src="/icons/empty-reports.svg" width={112} height={77} alt="" />
+        <div className="flex flex-col gap-2 items-center">
+          <h3 className="text-[16px] font-bold leading-normal text-[#111111]">لا توجد بلاغات</h3>
+          <p className="h-2.5 flex items-center text-[14px] font-semibold leading-none tracking-[0.28px] text-[#6B6A6A]">
+            ستظهر البلاغات المقدمة هنا في حال تواجدها.
+          </p>
         </div>
-        <h3 className="text-[18px] font-bold text-[#111111] mb-2">
-          لا توجد بلاغات
-        </h3>
-        <p className="text-[14px] font-medium text-[#6B6A6A] max-w-md leading-relaxed">
-          ستظهر البلاغات المقدمة هنا في حال تواجدها.
-        </p>
       </div>
     )
   }

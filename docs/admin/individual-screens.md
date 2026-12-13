@@ -691,13 +691,15 @@ Checked locally: assigning from the row menu saved and showed «تم اسناد 
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109558`): the gold warning icon (the same as the ad reports' empty state), «لا توجد بلاغات» and its line, no card, 153px under the tabs (as the frame, measured). Nothing to wire.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109500`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109500) | users - reports empty state | 1440×1024 | ☐ | ☐ |
+| [`5634:109500`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109500) | users - reports empty state | 1440×1024 | ☑ | ☑ |
 
 ### Reviews
 
