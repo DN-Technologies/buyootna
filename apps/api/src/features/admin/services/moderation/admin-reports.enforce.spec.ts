@@ -53,7 +53,11 @@ describe('AdminReportsService.removeReportedContent', () => {
       where: { id: 'prop-1' },
     });
     expect(prisma.propertyDeletionLog.create).toHaveBeenCalledWith({
-      data: { propertyId: 'prop-1', reason: 'حذف بسبب البلاغ RP-4821' },
+      data: expect.objectContaining({
+        propertyId: 'prop-1',
+        reason: 'حذف بسبب البلاغ RP-4821',
+        deletedByAdminId: 'admin-1',
+      }),
     });
   });
 

@@ -46,13 +46,14 @@ export default function UserAdsTabContent({
   // Hidden by the admin or the owner («اخفاء»)
   const hiddenCount = properties.filter((p) => p.isHidden).length
 
-  // D27: deleted ads are kept from phase 2; until then the API sends none
+  // D27 / D34: ads an admin deleted, listed only under «محذوف»
   const isDeleted = (p: AdminUserProperty) => p.status === 'DELETED'
   const deletedCount = properties.filter(isDeleted).length
+  const current = properties.filter((p) => !isDeleted(p))
 
   // Figma 5634:106676, plus «مخفية» (D27)
   const tabs: { id: AdsFilter; label: string; count: number }[] = [
-    { id: 'all', label: 'الكل', count: properties.length },
+    { id: 'all', label: 'الكل', count: current.length },
     { id: 'active', label: 'نشطة', count: activeCount },
     { id: 'featured', label: 'مميزة', count: featuredCount },
     { id: 'hidden', label: 'مخفية', count: hiddenCount },
@@ -72,7 +73,7 @@ export default function UserAdsTabContent({
     if (filter === 'deleted') {
       return properties.filter(isDeleted)
     }
-    return properties
+    return current
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [properties, filter])
 

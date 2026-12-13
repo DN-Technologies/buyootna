@@ -10,6 +10,7 @@ import {
   AdNoticeChannels,
 } from './admin-ad-notice.service';
 import { removeReelComment } from '../../../reels/reels.rules';
+import { ADMIN_DELETE_DEFAULT_REASON } from './ad-deletion.rules';
 import { deletedRowKeptUntil } from '../../../stories/stories.rules';
 import { findOwnedIdentity } from '../users/admin-persona.util';
 
@@ -406,13 +407,32 @@ export class AdminReportsService {
   ) {
     const existing = await this.prisma.property.findUnique({
       where: { id: propertyId },
-      include: { identity: { select: { userId: true } } },
+      include: {
+        identity: { select: { userId: true } },
+        _count: { select: { favorites: true, conversations: true } },
+      },
     });
+
+    // D34: keep a copy of the ad, so the owner's «محذوف» ads can show it
+    let snapshot: Prisma.InputJsonValue | undefined;
+    if (existing) {
+      const { identity: _identity, _count, ...ad } = existing;
+      snapshot = JSON.parse(
+        JSON.stringify({
+          ...ad,
+          savesCount: _count?.favorites ?? 0,
+          contactsCount: _count?.conversations ?? 0,
+        }),
+      ) as Prisma.InputJsonValue;
+    }
 
     await this.prisma.propertyDeletionLog.create({
       data: {
         propertyId,
-        reason: reason || 'تم حذف الإعلان بواسطة الإدارة بسبب بلاغ',
+        reason: reason || ADMIN_DELETE_DEFAULT_REASON,
+        identityId: existing?.identityId ?? undefined,
+        snapshot,
+        deletedByAdminId: adminUserId,
       },
     });
     await this.prisma.property.delete({ where: { id: propertyId } });

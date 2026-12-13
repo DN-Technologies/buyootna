@@ -20,6 +20,7 @@ interface MockPrismaService {
     delete: jest.Mock;
   };
   session: { deleteMany: jest.Mock; aggregate: jest.Mock };
+  propertyDeletionLog: { findMany: jest.Mock };
   individualProfile: {
     create: jest.Mock;
   };
@@ -64,6 +65,7 @@ describe('AdminUsersService', () => {
           .fn()
           .mockResolvedValue({ _max: { createdAt: null, lastActive: null } }),
       },
+      propertyDeletionLog: { findMany: jest.fn().mockResolvedValue([]) },
       individualProfile: {
         create: jest.fn(),
       },

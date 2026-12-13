@@ -72,7 +72,9 @@ export default function UserOverviewPage() {
           userRole={role}
           stats={{
             ...counts,
-            adsCount: identity?.properties?.length,
+            // Deleted ads (D34) aren't the persona's ads any more
+            adsCount: identity?.properties?.filter((p) => p.status !== 'DELETED')
+              .length,
             soldCount: identity?.stats?.soldCount,
             servicesCount: view.servicesCount,
           }}

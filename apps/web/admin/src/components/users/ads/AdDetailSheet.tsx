@@ -160,12 +160,14 @@ export default function AdDetailSheet({
               )}
             </div>
 
+            {/* A deleted ad has no actions (Figma 5634:111393) */}
+            {property.status !== 'DELETED' && (
             <div
               className="border-t border-[#ECECEC] flex items-center gap-3 px-5 py-4 w-full font-['Cairo']"
               dir="rtl"
             >
               {/* Figma 5634:111389; buttons by state as the cards (D29) */}
-              {property.isHidden && property.status !== 'DELETED' ? (
+              {property.isHidden || isExpiredOrClosed ? (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('republish')}
@@ -173,15 +175,7 @@ export default function AdDetailSheet({
                 >
                   اعادة النشر
                 </button>
-              ) : isExpiredOrClosed ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmAction('republish')}
-                  className={outlineBtn}
-                >
-                  اعادة النشر
-                </button>
-              ) : property.status !== 'DELETED' ? (
+              ) : (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('hide')}
@@ -189,7 +183,7 @@ export default function AdDetailSheet({
                 >
                   اخفاء
                 </button>
-              ) : null}
+              )}
 
               {/* D28: not in Figma; kept for active ads that aren't featured */}
               {activeTab === 'details' &&
@@ -205,7 +199,6 @@ export default function AdDetailSheet({
                   </button>
                 )}
 
-              {property.status !== 'DELETED' && (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('delete')}
@@ -213,8 +206,8 @@ export default function AdDetailSheet({
                 >
                   حذف
                 </button>
-              )}
             </div>
+            )}
           </>
         )}
       </div>

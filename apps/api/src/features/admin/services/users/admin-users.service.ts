@@ -31,6 +31,7 @@ import {
   hasAccountType,
 } from './account-type.util';
 import { accountStatus as accountState } from '../../../auth/account-status.util';
+import { findDeletedAds } from '../moderation/ad-deletion.rules';
 
 @Injectable()
 export class AdminUsersService {
@@ -409,12 +410,16 @@ export class AdminUsersService {
       throw new NotFoundException('المستخدم غير موجود');
     }
 
-    const [stats, sessions] = await Promise.all([
+    const [stats, sessions, deletedAds] = await Promise.all([
       this.identityStats.getStats(user.identities.map((i) => i.id)),
       this.prisma.session.aggregate({
         where: { userId: id },
         _max: { createdAt: true, lastActive: true },
       }),
+      findDeletedAds(
+        this.prisma,
+        user.identities.map((i) => i.id),
+      ),
     ]);
 
     const { password: _password, identities, ...rest } = user;
@@ -428,12 +433,16 @@ export class AdminUsersService {
         ...identity,
         stats: stats.get(identity.id) ?? null,
         servicesCount: _count.companyServices,
-        properties: properties.map(({ _count: counts, ...property }) => ({
-          ...property,
-          savesCount: counts.favorites,
-          // Chats opened about the ad
-          contactsCount: counts.conversations,
-        })),
+        properties: [
+          ...properties.map(({ _count: counts, ...property }) => ({
+            ...property,
+            savesCount: counts.favorites,
+            // Chats opened about the ad
+            contactsCount: counts.conversations,
+          })),
+          // Ads an admin deleted, as they were (D34)
+          ...(deletedAds.get(identity.id) ?? []),
+        ],
       })),
     };
   }

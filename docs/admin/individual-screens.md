@@ -68,6 +68,7 @@ Still open:
 - [x] **D31. Admin line in «اسناد البلاغ».** Answered: the admin's email under the name for now; the frame's job titles («مشرف عام», «مسؤول الدعم الفني») come in phase 2 with admin roles.
 - [x] **D32. «تراجع» after closing a report.** Answered: no undo for now (the API can't reopen a report, and the reporter is told it was closed); reopening goes to phase 2.
 - [x] **D33. Reason and «ارسال اشعار» on the delete / hide / republish ad dialogs.** Answered: wire them now. The API takes `reason`, `notifyEmail` and `notifyApp` on delete, hide and republish; the reason goes to the audit log, and the owner gets an in-app notice (with push) and/or an email only on the ticked channels, best effort.
+- [x] **D34. Deleted ads.** Answered: snapshot on delete. An admin's delete keeps a copy of the ad in `PropertyDeletionLog` (`snapshot`, `deletedByAdminId`, plus `identityId`; additive migration `20261213124659_property_deletion_snapshot`), and the user's details send those ads with status `DELETED` and who / when / why. Live ad queries and the app are untouched. Only ads deleted after the deploy appear; an owner's own deletes keep no copy; reports on a deleted ad lose their link (as before), so its «البلاغات» tab is empty.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -422,13 +423,19 @@ Checked locally: dialogs 500px wide, 493px tall against 500 for hide and republi
 
 Admin now: `ads/AdDetailSheet` (deleted state)
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:111393`): the pink box with the red edge (تاريخ الحذف, بواسطة «name (مشرف)», السبب or «—»), then the ad as it was; «محذوف» chip; no footer. Deleted ads show only under «محذوف», not in «الكل» or the header's ad count.
+
+Backend (D34): `removeReportedProperty` (both admin delete paths) stores the snapshot with the ad's save and chat counts; `findDeletedAds` (`ad-deletion.rules.ts`) adds them per persona to `GET /admin/users/:id`, with the admin's name; the default reason («تم حذف الإعلان بواسطة الإدارة بسبب بلاغ») shows as «—».
+
+Checked locally: deleting AD103 with a reason moved the counts (الكل 3→2, محذوف 0→1) and its sheet matches the frame (box at the frame's y). Tests: snapshot write, deleted-ads read.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:111393`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111393) | ad details-sell | 1440×1024 | ☐ | ☐ |
+| [`5634:111393`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111393) | ad details-sell | 1440×1024 | ☑ | ☑ |
 
 ### Hide ad
 

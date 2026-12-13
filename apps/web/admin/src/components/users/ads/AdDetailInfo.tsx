@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import type { AdminUserProperty } from '@/lib/admin-users'
-import { categoryLabels, formatPrice } from '@/lib/property-labels'
+import { categoryLabels, formatArabicDate, formatPrice } from '@/lib/property-labels'
 
 // «نوع الإعلان» as a noun (Figma: «بيع»)
 const adTypeNouns: Record<string, string> = {
@@ -76,6 +76,29 @@ function featureList(features: unknown): string[] {
   return features.filter((f): f is string => typeof f === 'string')
 }
 
+function DeletionField({
+  label,
+  medium,
+  children,
+}: {
+  label: string
+  medium?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex-1 flex flex-col gap-2.5 min-w-0 text-right">
+      <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none text-[#6B6A6A] tracking-[0.26px]">
+        {label}
+      </p>
+      <p
+        className={`text-[14px] leading-[1.5] tracking-[-0.408px] text-[#111111] [text-box:trim-both_cap_alphabetic] ${medium ? 'font-medium' : ''}`}
+      >
+        {children}
+      </p>
+    </div>
+  )
+}
+
 export default function AdDetailInfo({
   property,
 }: {
@@ -87,6 +110,24 @@ export default function AdDetailInfo({
   return (
     // Figma 5634:111320
     <div className="flex flex-col gap-5 w-full pt-4 pb-5" dir="rtl">
+      {property.status === 'DELETED' && property.deletion && (
+        // Figma 5634:111494 (D34)
+        <div className="mx-5 bg-[#FFF9F9] border-r-2 border-[#9C1E28] rounded-lg pr-4.5 pl-4 py-4 flex flex-col gap-6">
+          <div className="flex items-center justify-between">
+            <DeletionField label="تاريخ الحذف">
+              {formatArabicDate(property.deletion.deletedAt)}
+            </DeletionField>
+            <DeletionField label="بواسطة" medium>
+              {property.deletion.deletedBy
+                ? `${property.deletion.deletedBy.name} (مشرف)`
+                : 'الإدارة'}
+            </DeletionField>
+          </div>
+          <DeletionField label="السبب">
+            {property.deletion.reason || '—'}
+          </DeletionField>
+        </div>
+      )}
       {property.images?.length > 0 && (
         <div className="flex gap-3.25 items-center w-full px-5">
           {property.images.slice(0, 3).map((src, idx) => (

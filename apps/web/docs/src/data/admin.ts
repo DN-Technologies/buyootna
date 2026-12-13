@@ -9,6 +9,39 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-deleted-ads",
+      title: {
+        en: "Ads an admin deleted stay visible under «محذوف» with who, when and why",
+        ar: "الإعلانات التي حذفتها الإدارة تبقى ظاهرة في «محذوف» مع من حذفها ومتى ولماذا",
+      },
+      priority: "P1",
+      story: {
+        en: "When an admin deletes an ad (from the user's ads or a report), the ad is still removed from the app, but a copy is kept. In the user's details › الاعلانات › «محذوف» it shows with the «محذوف» badge; its sheet (Figma 5634:111393) starts with the delete date, the admin («name (مشرف)») and the reason («—» when none was typed), then the ad as it was, with no action buttons (owner decision D34). Deleted ads don't count in «الكل» or in the header's ad count. Only deletes made after this release appear; an owner's own delete keeps no copy.",
+        ar: "عندما تحذف الإدارة إعلاناً (من إعلانات المستخدم أو من بلاغ) يُزال من التطبيق كما كان، لكن تُحفظ نسخة منه. وفي تفاصيل المستخدم › الاعلانات › «محذوف» يظهر بشارة «محذوف»؛ وتبدأ نافذته (فيجما 5634:111393) بتاريخ الحذف والمشرف («الاسم (مشرف)») والسبب («—» إن لم يُكتب)، ثم الإعلان كما كان، بلا أزرار (قرار المالك D34). ولا تُحسب الإعلانات المحذوفة في «الكل» ولا في عدد الإعلانات أعلى الصفحة. وتظهر فقط عمليات الحذف بعد هذا الإصدار؛ وحذف المالك لإعلانه لا يحفظ نسخة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Deleting an ad with a reason moves it from «الكل» to «محذوف» and lowers the header's ad count.",
+          "Its sheet shows the delete date, «admin name (مشرف)» and the reason, and has no buttons.",
+          "The deleted ad no longer shows in the app.",
+        ],
+        ar: [
+          "حذف إعلان مع سبب ينقله من «الكل» إلى «محذوف» ويُنقص عدد الإعلانات أعلى الصفحة.",
+          "تعرض نافذته تاريخ الحذف و«اسم المشرف (مشرف)» والسبب، بلا أزرار.",
+          "لا يعود الإعلان المحذوف ظاهراً في التطبيق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, delete a test user's ad with a reason, open «محذوف» › عرض التفاصيل, and check the app no longer shows the ad.",
+        ],
+        ar: [
+          "على بيئة التطوير احذف إعلان مستخدم تجريبي مع سبب، وافتح «محذوف» › عرض التفاصيل، وتحقق أن التطبيق لم يعد يعرض الإعلان.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-ad-actions-notify-owner",
       title: {
         en: "Delete, hide and republish an ad with a reason and an optional notice to the owner",

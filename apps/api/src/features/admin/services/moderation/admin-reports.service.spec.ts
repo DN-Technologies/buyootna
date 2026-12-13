@@ -79,7 +79,11 @@ describe('AdminReportsService', () => {
         delete: jest.fn(),
         findUnique: jest.fn().mockResolvedValue({
           id: 'prop-1',
+          identityId: 'identity-1',
+          referenceNumber: 990101,
+          price: 850000,
           identity: { userId: 'owner-1' },
+          _count: { favorites: 3, conversations: 2 },
         }),
       },
       user: { findMany: jest.fn().mockResolvedValue([]) },
@@ -308,7 +312,21 @@ describe('AdminReportsService', () => {
       await service.removeReportedProperty('prop-1', 'مخالفة', 'admin-1');
 
       expect(prisma.propertyDeletionLog.create).toHaveBeenCalledWith({
-        data: { propertyId: 'prop-1', reason: 'مخالفة' },
+        data: {
+          propertyId: 'prop-1',
+          reason: 'مخالفة',
+          identityId: 'identity-1',
+          deletedByAdminId: 'admin-1',
+          // D34: the ad as it was, with its counts, without the relations
+          snapshot: {
+            id: 'prop-1',
+            identityId: 'identity-1',
+            referenceNumber: 990101,
+            price: 850000,
+            savesCount: 3,
+            contactsCount: 2,
+          },
+        },
       });
       expect(prisma.property.delete).toHaveBeenCalledWith({
         where: { id: 'prop-1' },

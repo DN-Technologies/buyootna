@@ -120,4 +120,11 @@ model PropertyDeletionLog {
   // Legacy user-based relation - kept for backward compatibility during migration
   // TODO: Remove after migration is complete
   userId String?
+
+  // An admin's delete (D34): a copy of the ad as it was, so the user's
+  // «محذوف» ads can still be shown; null for an owner's own delete
+  snapshot         Json?
+  deletedByAdminId String?
+
+  @@index([identityId])
 }
