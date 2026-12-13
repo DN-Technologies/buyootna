@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons and reviewers' photos */
-import { Star } from 'lucide-react'
 import DeleteReviewDialog from './DeleteReviewDialog'
 import {
   AdminReviewRow,
@@ -53,19 +52,18 @@ export default function UserRatingsTabContent({
   }
 
   if (reviews.length === 0) {
-    /* Node 4043:133270: 0-State View */
+    // Figma 5634:109417: the gold star, title and line, no card
     return (
-      <div
-        className="bg-white border border-[#ECECEC] rounded-xl flex flex-col items-center justify-center py-20 px-6 text-center w-full min-h-80 font-['Cairo']"
-        dir="rtl"
-      >
-        <Star className="w-14 h-14 text-[#111111] stroke-[1.25] mb-4" />
-        <h3 className="text-[18px] font-bold text-[#111111] mb-1">
-          لا توجد أي اراء خاصة بالمستخدم
-        </h3>
-        <p className="text-[14px] font-medium text-[#6B6A6A] leading-relaxed">
-          ستظهر الاراء هنا في حالة تواجدها.
-        </p>
+      <div className="flex flex-col gap-3 items-center text-center w-full pt-20 pb-10 font-['Cairo']" dir="rtl">
+        <div className="w-28 h-18.25 flex items-end justify-center">
+          <img src="/icons/empty-reviews.svg" width={112} height={75.0504} alt="" />
+        </div>
+        <div className="flex flex-col gap-2 items-center">
+          <h3 className="text-[16px] font-bold leading-normal text-[#111111]">لا توجد أي اراء خاصة بالمستخدم</h3>
+          <p className="h-2.5 flex items-center text-[14px] font-semibold leading-none tracking-[0.28px] text-[#6B6A6A]">
+            ستظهر الاراء هنا في حالة تواجدها.
+          </p>
+        </div>
       </div>
     )
   }

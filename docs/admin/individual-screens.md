@@ -735,13 +735,15 @@ Checked locally: 500×260 (frame 267); a failed delete (forced) kept it open wit
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109417`): the gold outline star with its shadow, «لا توجد أي اراء خاصة بالمستخدم» and its line, no card, where the frame puts it (star top 98px under the tabs, measured). Nothing to wire.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109360`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109360) | users - review empty state | 1440×1024 | ☐ | ☐ |
+| [`5634:109360`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109360) | users - review empty state | 1440×1024 | ☑ | ☑ |
 
 ### Audit log
 
