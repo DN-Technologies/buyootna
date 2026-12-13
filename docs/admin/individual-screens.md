@@ -65,6 +65,8 @@ Still open:
 - [x] **D28. «تمييز» on ad cards.** Answered: keep it (not in Figma), styled as the frame's buttons, only on active ads that aren't featured. Note for the designer.
 - [x] **D29. Card buttons by state.** Answered: as the frames (active: details, «اخفاء», copy, delete; hidden: details, «اعادة النشر»; deleted: details only), and archived (ended or closed, «مؤرشف») keeps «اعادة النشر».
 - [x] **D30. Ads credits row.** Answered: three cards as the frame, no «باقة إعلانات» button; «/ total» and featured ads left come in phase 2 (the wallet doesn't track them), «—» meanwhile.
+- [x] **D31. Admin line in «اسناد البلاغ».** Answered: the admin's email under the name for now; the frame's job titles («مشرف عام», «مسؤول الدعم الفني») come in phase 2 with admin roles.
+- [x] **D32. «تراجع» after closing a report.** Answered: no undo for now (the API can't reopen a report, and the reporter is told it was closed); reopening goes to phase 2.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -369,19 +371,31 @@ Phase 2 for this group: keep deleted ads (status, who, why) so «محذوف» fi
 
 Admin now: `ads/AdReportsTab`, `ads/AssignReportDialog`, `ads/ReportActionToast`
 
+Design pass:
+- List (`5634:111940`): full-width counts under the tabs, cards with the frame's menu icon, status then priority (a closed report shows only «مغلقة»), the row menu as `5634:106459` / `5634:112100`.
+- Details (`5634:112267`): back arrow, date and chips, the reporter box with email and phone (each only when there is one) and a link that opens the reporter's account, reason and details with dividers, footer «اسناد لمسؤل» / «اغلاق البلاغ» / «حذف الاعلان».
+- «اسناد البلاغ» (`5634:112746` / `5634:112832`): the field now filters by name or email as you type, as its placeholder says; email under each name (D31).
+- Toast (`5634:112806`): the frame's icon and size; no «تراجع» after closing a report (D32).
+- No attachments section: reports carry no attachments yet.
+- Nothing in the app reports a listing yet, so on real data this tab shows its empty state.
+
+Checked on screen at 1440px with three local test reports: tabs, counts, cards and menu within 4px of the frames (header now 94px, as the frame, which also lines up the ad details); assigning an admin from the row menu and closing a report from its details both save and update the counts.
+
+Phase 2 for this group: admin job titles (D31); reopening a report (D32); attachments on reports; reporting a listing from the app.
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:111940`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111940) | ad details-report | 1440×1024 | ☐ | ☐ |
-| [`5634:106459`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106459) | activity dropdown | 147×116 | ☐ | ☐ |
-| [`5634:112100`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112100) | ad details-report dropdown | 1440×1024 | ☐ | ☐ |
-| [`5634:112267`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112267) | ad details-report details | 1440×1024 | ☐ | ☐ |
-| [`5634:112806`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112806) | update ad success mess | 445×58 | ☐ | ☐ |
-| [`5634:112746`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112746) | hide ad popup | 500×270 | ☐ | ☐ |
-| [`5634:112832`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112832) | dropdown | 464×196 | ☐ | ☐ |
+| [`5634:111940`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111940) | ad details-report | 1440×1024 | ☑ | ☑ |
+| [`5634:106459`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106459) | activity dropdown | 147×116 | ☑ | ☑ |
+| [`5634:112100`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112100) | ad details-report dropdown | 1440×1024 | ☑ | ☑ |
+| [`5634:112267`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112267) | ad details-report details | 1440×1024 | ☑ | ☑ |
+| [`5634:112806`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112806) | update ad success mess | 445×58 | ☑ | ☑ |
+| [`5634:112746`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112746) | hide ad popup | 500×270 | ☑ | ☑ |
+| [`5634:112832`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112832) | dropdown | 464×196 | ☑ | ☑ |
 
 ### Actions (Ads)
 

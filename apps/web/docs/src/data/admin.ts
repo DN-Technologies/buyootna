@@ -9,6 +9,43 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-ad-reports-tab",
+      title: {
+        en: "Reports on an ad: list, details, assign and close, as in Figma",
+        ar: "بلاغات الإعلان: القائمة والتفاصيل والإسناد والإغلاق كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "In a user's ad sheet › البلاغات (Figma 5634:111940): counts (total, open, closed) and one card per report with its number, reason, reporter, time and chips (status, then priority while open). The ⋮ menu has «عرض التفاصيل», «اسناد لمسؤول» and «اغلاق البلاغ». Details (5634:112267) show the reporter (email and phone when known, and a link that opens their account), the reason and the details, with «اسناد لمسؤل», «اغلاق البلاغ» and «حذف الاعلان». «اسناد البلاغ» (5634:112746) lets you type a name or email to find the admin; the email shows under each name until admins get job titles (D31). Closing a report shows a toast without «تراجع» (D32). The mobile app can't report a listing yet, so on real data this tab is empty.",
+        ar: "في نافذة إعلان المستخدم › البلاغات (فيجما 5634:111940): الأعداد (الإجمالي والمفتوحة والمغلقة) وبطاقة لكل بلاغ برقمه وسببه ومقدّمه ووقته والشارات (الحالة ثم الأولوية ما دام مفتوحاً). وفي قائمة ⋮: «عرض التفاصيل» و«اسناد لمسؤول» و«اغلاق البلاغ». وتعرض التفاصيل (5634:112267) مقدّم البلاغ (البريد والهاتف إن وُجدا، ورابطاً يفتح حسابه) والسبب والتفاصيل، مع «اسناد لمسؤل» و«اغلاق البلاغ» و«حذف الاعلان». وفي «اسناد البلاغ» (5634:112746) تكتب اسم المشرف أو بريده للبحث عنه؛ ويظهر البريد تحت كل اسم حتى تُضاف المسميات الوظيفية للمشرفين (D31). وإغلاق البلاغ يُظهر رسالة نجاح بلا «تراجع» (D32). لا يستطيع التطبيق الإبلاغ عن إعلان بعد، لذا يكون هذا التبويب فارغاً على البيانات الحقيقية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The list, menu, details, assign dialog and toast match their frames at 1440px.",
+          "Assigning an admin saves it and shows «تم اسناد البلاغ إلى … بنجاح.».",
+          "Closing a report moves it from open to closed in the counts and on its card.",
+          "A closed report can't be closed again (the menu item and button are disabled).",
+        ],
+        ar: [
+          "القائمة والقائمة المنسدلة والتفاصيل ونافذة الإسناد والرسالة مطابقة لإطاراتها بعرض 1440px.",
+          "إسناد مشرف يُحفظ وتظهر «تم اسناد البلاغ إلى … بنجاح.».",
+          "إغلاق بلاغ ينقله من المفتوحة إلى المغلقة في الأعداد وعلى بطاقته.",
+          "لا يمكن إغلاق بلاغ مغلق مرة أخرى (العنصر والزر معطّلان).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, add a PROPERTY report for one of the user's ads (no app flow yet), open the ad › البلاغات › ⋮ › اسناد لمسؤول, type part of an admin's email, pick them, «اسناد الاعلان».",
+          "⋮ › عرض التفاصيل › «اغلاق البلاغ»: the toast shows and the counts change; the arrow at the top goes back to the list.",
+        ],
+        ar: [
+          "على بيئة التطوير أضف بلاغاً من نوع PROPERTY لأحد إعلانات المستخدم (لا يوجد مسار في التطبيق بعد)، ثم افتح الإعلان › البلاغات › ⋮ › اسناد لمسؤول، واكتب جزءاً من بريد مشرف، واختره، ثم «اسناد الاعلان».",
+          "⋮ › عرض التفاصيل › «اغلاق البلاغ»: تظهر الرسالة وتتغير الأعداد؛ والسهم في الأعلى يعيد إلى القائمة.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-ads-tab",
       title: {
         en: "A user's ads tab and ad sheet, as in Figma",

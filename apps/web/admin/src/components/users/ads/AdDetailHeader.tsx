@@ -36,7 +36,7 @@ export default function AdDetailHeader({
 
   return (
     <div className="bg-white flex flex-col w-full font-['Cairo']" dir="rtl">
-      <div className="border-b border-[#ECECEC] flex gap-1.5 items-start p-5 w-full">
+      <div className="border-b border-[#ECECEC] flex gap-1.5 items-start h-23.5 p-5 w-full">
         <div className="flex-1 flex flex-col gap-1 min-w-0">
           <p className="text-[16px] font-bold leading-normal text-[#111111] truncate w-full text-right">
             {categoryLabel} {typeLabel} في {property.location}

@@ -9,7 +9,7 @@ import ReportActionToast, { ToastState } from './ReportActionToast'
 import ConfirmActionDialog, { ConfirmActionType } from './ConfirmActionDialog'
 import FeatureAdDialog, { featuredUntilFromDuration } from './FeatureAdDialog'
 import type { AdminUserProperty } from '@/lib/admin-users'
-import { getAdCode, getAdLabel } from '@/lib/property-labels'
+import { formatArabicDate, getAdCode, getAdLabel } from '@/lib/property-labels'
 import {
   AdminModerator,
   AdminReportRow,
@@ -26,14 +26,15 @@ function toAdReportItem(row: AdminReportRow): AdReportItem {
     id: row.id,
     code: row.reportNumber,
     reason: row.reason,
+    reporterId: row.submittedBy?.id ?? null,
     reporterName: row.submittedBy?.name || 'مستخدم بيوتنا',
     reporterPhone: row.submittedBy?.phone || '',
     reporterEmail: row.submittedBy?.email || '',
     timeAgo: formatRelativeArabicTime(row.createdAt),
+    dateLabel: formatArabicDate(row.createdAt),
     priority: AD_TAB_PRIORITY_LABEL[row.priority],
     status: AD_TAB_STATUS_LABEL[row.status],
     details: row.description || '',
-    attachments: [],
   }
 }
 
