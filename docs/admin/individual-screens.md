@@ -82,7 +82,7 @@ Questions:
 
 Today the admin's reset sends a link by email only and fails with «لا يوجد بريد إلكتروني مسجل» when there's none. The app's own «نسيت كلمة المرور» already sends a code by SMS (Twilio Verify, `RECOVERY`).
 
-- [ ] **D4a.** Pick one:
+- [x] **D4a.** Answered: **SMS link** (the first option below). Pick one:
   - **Phone link:** the same 60-minute reset link, sent by SMS. It opens the app's reset screen with the link (web as a fallback). Needs Twilio Messaging with a sender name, which Kuwait may have to approve.
   - **Ask the user to reset in the app:** the admin presses «إرسال», the user gets a push and SMS saying «افتح التطبيق › نسيت كلمة المرور». No new screen, but it relies on the user doing it.
   - **Temporary password:** the admin sets a one-time password, and the user must change it at the next sign-in. Fastest for support, but the admin sees the password.
@@ -259,14 +259,19 @@ Phase 2 for this group: the D1 payment choice and invoice, «بعد الانته
 
 Admin now: `ResetPasswordModal`
 
+Design pass: the frame's icons (lock, mail, clock, info), the send button on the right, the email on the right of the info row; the made-up «منذ 3 شهور» is gone: «آخر تغيير لكلمة المرور» shows only when the row carries `passwordChangedAt` (the column exists; the list sends it from phase 2). A phone-only user (D4a) sees the phone and «إلى رقم هاتفه», with the button disabled and «الإرسال برسالة نصية غير متاح بعد.» until the SMS link exists. Checked on screen with an email user and a phone-only user (no link sent); 353px against the frame's 361. `5634:71120` is the dialog over the page; its page part waits on Main.
+
+Phase 2 for this group: the users list sends `passwordChangedAt`; the SMS link (D4a) through Twilio Messaging, opening the app's reset screen; when a user has both, the admin picks email or phone.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:71538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71538) | verification popup | 500×361 | ☐ | ☐ |
-| [`5634:71120`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71120) | users | 1440×1024 | ☐ | ☐ |
+| [`5634:71538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71538) | verification popup | 500×361 | ☑ | ☑ |
+| [`5634:71120`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-71120) | users | 1440×1024 | ☑ | ☐ |
 
 ### Coupoun
 

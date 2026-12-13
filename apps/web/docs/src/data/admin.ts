@@ -9,6 +9,41 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-reset-password",
+      title: {
+        en: "Reset a user's password from the list, as in Figma",
+        ar: "إعادة تعيين كلمة مرور المستخدم من القائمة كما في فيجما",
+      },
+      priority: "P2",
+      story: {
+        en: "Row ⋮ › «إعادة تعيين كلمة المرور» opens Figma 5634:71538: the user's email, the 60-minute note, and «إرسال رابط إعادة تعيين», which emails a reset link. «آخر تغيير لكلمة المرور» appears once the API sends when the password last changed (phase 2); the old fixed «منذ 3 شهور» is gone. A user with only a phone sees the phone and «إلى رقم هاتفه»; the button stays grey with «الإرسال برسالة نصية غير متاح بعد.» until the SMS link (owner decision D4a) is built in phase 2.",
+        ar: "قائمة ⋮ › «إعادة تعيين كلمة المرور» تفتح فيجما 5634:71538: بريد المستخدم وملاحظة الستين دقيقة و«إرسال رابط إعادة تعيين» الذي يرسل رابطاً بالبريد. وتظهر «آخر تغيير لكلمة المرور» حين يرسل الخادم موعد آخر تغيير (المرحلة الثانية)؛ وأُزيلت «منذ 3 شهور» الثابتة. ومن له هاتف فقط يرى هاتفه و«إلى رقم هاتفه»، ويبقى الزر رمادياً مع «الإرسال برسالة نصية غير متاح بعد.» حتى يُبنى رابط الرسائل النصية (قرار المالك D4a) في المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The dialog matches Figma 5634:71538 at 1440px for a user with an email.",
+          "A phone-only user sees the phone and a disabled button with the SMS note.",
+          "No made-up «آخر تغيير» date is shown.",
+        ],
+        ar: [
+          "النافذة مطابقة لفيجما 5634:71538 بعرض 1440px لمستخدم له بريد.",
+          "من له هاتف فقط يرى هاتفه وزراً معطلاً مع ملاحظة الرسائل النصية.",
+          "لا يظهر تاريخ «آخر تغيير» مختلق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › ⋮ on a user with an email › إعادة تعيين كلمة المرور › إرسال رابط إعادة تعيين: the success message names the email, and the link arrives.",
+          "⋮ on a phone-only user › إعادة تعيين كلمة المرور: the phone shows and the button is grey.",
+        ],
+        ar: [
+          "الأفراد › ⋮ عند مستخدم له بريد › إعادة تعيين كلمة المرور › إرسال رابط إعادة تعيين: رسالة النجاح تذكر البريد ويصل الرابط.",
+          "⋮ عند مستخدم له هاتف فقط › إعادة تعيين كلمة المرور: يظهر الهاتف والزر رمادي.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-buy-plan",
       title: {
         en: "«شراء باقة» drawer as in Figma: plan, bundle, when it starts, notices",

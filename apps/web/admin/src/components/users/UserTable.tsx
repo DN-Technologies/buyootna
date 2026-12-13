@@ -59,6 +59,8 @@ export interface UserRow {
   registrationDate: string
   // dd/mm/yyyy; filled by the API in phase 2 (ban dialog's «ينتهي في»)
   planExpiresAt?: string
+  // ISO; filled by the API in phase 2 (reset dialog's «آخر تغيير»)
+  passwordChangedAt?: string
 }
 
 interface UserTableProps {
