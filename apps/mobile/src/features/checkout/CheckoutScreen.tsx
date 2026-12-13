@@ -135,7 +135,8 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
       <PaymentResultModal
         result={checkout.result}
         onClose={() => {
-          const success = checkout.result?.kind === 'success';
+          const kind = checkout.result?.kind;
+          const success = kind === 'success' || kind === 'gift';
           checkout.dismissResult();
           if (success) leave();
         }}
