@@ -657,14 +657,16 @@ Checked locally with four test reports (open / closed, three priorities): counts
 
 Admin now: `reports/ReportDetailDrawer`, `reports/AssignReportModal`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109716` open, `5634:109565` closed): 500px, «بلاغ رقم # RP-… · reason» (the doubled «#» is gone), «reporter · date» with the chips (status, and the priority while open), the frame's close icon; the reporter box (#F9FAFE, email and phone with their icons, the link to the account), reason and details as text with dividers; «اسناد لمسؤل» and «اغلاق البلاغ» only on an open report. Same look as the ad report details (Ads REPORT); no «مرفقات» (reports carry none). The assign dialog and the toast are Actions (Reports).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109565`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109565) | users - report details | 1440×1024 | ☐ | ☐ |
-| [`5634:109716`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109716) | users - report details 1 | 1440×1024 | ☐ | ☐ |
+| [`5634:109565`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109565) | users - report details | 1440×1024 | ☑ | ☑ |
+| [`5634:109716`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109716) | users - report details 1 | 1440×1024 | ☑ | ☑ |
 
 ### Actions (Reports)
 

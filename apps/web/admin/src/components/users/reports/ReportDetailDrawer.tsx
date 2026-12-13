@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ExternalLink, X } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import { UserReportItem } from './UserReportsTabContent'
 import AssignReportModal, { Moderator } from './AssignReportModal'
 import ReportSuccessToast from './ReportSuccessToast'
@@ -18,16 +18,16 @@ export interface ReportDetailDrawerProps {
 
 const statusBadgeStyles: Record<UserReportItem['status'], string> = {
   مفتوحة: 'bg-[#FEF3F2] text-[#9C1E28]',
-  معلقة: 'bg-[#FEF6E6] text-[#D97706]',
-  مغلقة: 'bg-[#F1F5F9] text-[#6B6A6A]',
+  معلقة: 'bg-[#FFF9DA] text-[#B97500]',
+  مغلقة: 'bg-[#F4F8EE] text-[#111111]',
 }
 
 const priorityBadgeStyles: Record<
   NonNullable<UserReportItem['priority']>,
   string
 > = {
-  منخفضة: 'bg-[#F1F5F9] text-[#6B6A6A]',
-  متوسطة: 'bg-[#FEF6E6] text-[#D97706]',
+  منخفضة: 'bg-[#EDEDED] text-[#344054]',
+  متوسطة: 'bg-[#FFF9DA] text-[#B97500]',
   عالية: 'bg-[#FEF3F2] text-[#9C1E28]',
 }
 
@@ -73,129 +73,140 @@ export default function ReportDetailDrawer({
     setTimeout(() => setToastMessage(null), 5000)
   }
 
+  const code = report.code.replace(/\s*#\s*$/, '')
+  const chip =
+    'h-5 flex items-center px-2 rounded-tl-[10px] rounded-bl-[10px] rounded-tr-lg text-[12px] font-medium leading-[1.2] whitespace-nowrap'
+  const label =
+    'h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]'
+  const divider = <div className="h-px w-full bg-[#ECECEC]" aria-hidden />
+
   return (
     <div className="fixed inset-0 z-50 font-['Cairo'] flex">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
-      {/* Slide-over Drawer Panel */}
+      {/* Figma 5634:109716 (open) / 5634:109565 (closed: no buttons) */}
       <div
-        className="relative bg-white w-full max-w-lg h-full shadow-2xl z-10 flex flex-col justify-between overflow-y-auto text-right"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تفاصيل البلاغ"
+        className="relative bg-white w-full max-w-125 h-full z-10 flex flex-col text-right"
         dir="rtl"
       >
-        {/* Top Header */}
-        <div className="p-6 border-b border-[#ECECEC] flex flex-col gap-3">
-          <div className="flex items-center justify-between w-full">
-            <h2 className="text-[16px] font-bold text-[#111111]">
-              بلاغ رقم # {report.code} · {report.title}
-            </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="size-8 flex items-center justify-center rounded-full text-[#6B6A6A] hover:bg-[#F1F5F9] cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="flex items-center w-full flex-wrap gap-2">
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              {report.submitter} · {report.date}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium ${
-                  statusBadgeStyles[report.status]
-                }`}
-              >
-                {report.status}
-              </span>
-              {report.priority && (
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium ${
-                    priorityBadgeStyles[report.priority]
-                  }`}
-                >
-                  {report.priority}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Drawer Body Content */}
-        <div className="p-6 flex flex-col gap-6 flex-1 text-right">
-          {/* Section 1: Submitter Info */}
-          <div className="bg-[#F8FAFC] border border-[#ECECEC] rounded-xl p-4 flex flex-col gap-2">
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              مقدم البلاغ
-            </span>
-            <div className="flex items-center justify-between gap-3 w-full">
-              <div className="flex items-center gap-3">
-                <div className="size-10 rounded-full bg-[#D1FAE5] text-[#059669] font-bold text-[15px] flex items-center justify-center shrink-0">
-                  م
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[14px] font-bold text-[#111111]">
-                    {report.submitter}
-                  </span>
-                  <span className="text-[12px] font-medium text-[#6B6A6A]">
-                    {[report.submitterEmail, report.submitterPhone]
-                      .filter(Boolean)
-                      .join(' · ') || '—'}
-                  </span>
-                </div>
-              </div>
-              {report.submitterId && (
-                <Link
-                  href={`/users/${report.submitterId}`}
-                  className="text-[#6B6A6A] hover:text-primary p-1 cursor-pointer"
-                  title="عرض ملف المستخدم"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </Link>
-              )}
-            </div>
-          </div>
-
-          {/* Section 2: Reason */}
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              سبب البلاغ
-            </span>
-            <span className="text-[14px] font-bold text-[#111111]">
+        <div className="border-b border-[#ECECEC] flex gap-1.5 items-start p-5 shrink-0">
+          <div className="flex-1 flex flex-col gap-1 min-w-0">
+            <p className="text-[16px] font-bold leading-normal text-[#111111] truncate">
+              بلاغ رقم # {code}
+              <span className="font-normal"> · </span>
               {report.title}
-            </span>
-          </div>
-
-          {/* Section 3: Details */}
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              التفاصيل
-            </span>
-            <p className="text-[13px] font-medium text-[#111111] leading-relaxed bg-[#F8FAFC] p-3.5 rounded-xl border border-[#ECECEC]">
-              {report.details || 'لا توجد تفاصيل إضافية.'}
             </p>
+            <div className="flex items-center gap-2 h-5">
+              <span className="h-2.5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A] whitespace-nowrap">
+                <bdi>{report.submitter}</bdi>&nbsp;· {report.date}
+              </span>
+              <span className={`${chip} ${statusBadgeStyles[report.status]}`}>{report.status}</span>
+              {!isClosed && report.priority && (
+                <span className={`${chip} ${priorityBadgeStyles[report.priority]}`}>{report.priority}</span>
+              )}
+            </div>
           </div>
-
-          {/* No attachments section: the Report model has no attachments
-              field yet -- there is nothing real to render here. */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="إغلاق"
+            className="size-8 flex items-center justify-center rounded-full hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+          >
+            <img src="/icons/sheet-close.svg" width={32} height={32} alt="" />
+          </button>
         </div>
 
-        {/* Footer Actions (Node 4043:133626) */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="flex flex-col gap-6 px-5 py-4">
+            <div className="bg-[#F9FAFE] rounded-lg p-4 flex flex-col gap-3">
+              <p className="text-[13px] font-semibold leading-[16.5px] tracking-[0.44px] text-[#111111]">
+                مقدم البلاغ
+              </p>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-start gap-2 min-w-0">
+                  <div className="size-10 rounded-full bg-[#BEEFB9] flex items-center justify-center text-[#0F1828] text-[14.5px] font-medium shrink-0">
+                    {report.submitter.charAt(0)}
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <p className="text-[16px] font-medium leading-[1.3] text-[#111111] truncate">
+                      {report.submitter}
+                    </p>
+                    <div className="flex items-center gap-2 h-5.75 text-[#6B6A6A] min-w-0">
+                      {report.submitterEmail && (
+                        <span className="flex items-center gap-1 min-w-0">
+                          <span className="size-4 flex items-center justify-center shrink-0">
+                            <img src="/icons/header-mail.svg" width={14.3333} height={10.3333} alt="" />
+                          </span>
+                          <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] truncate" dir="ltr">
+                            {report.submitterEmail}
+                          </span>
+                        </span>
+                      )}
+                      {report.submitterEmail && report.submitterPhone && (
+                        <span className="text-[16px]" aria-hidden>·</span>
+                      )}
+                      {report.submitterPhone && (
+                        <span className="flex items-center gap-1 shrink-0">
+                          <img src="/icons/report-mobile.svg" width={16} height={16} alt="" />
+                          <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]" dir="ltr">
+                            {report.submitterPhone}
+                          </span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                {report.submitterId && (
+                  <Link
+                    href={`/users/${report.submitterId}`}
+                    aria-label={`فتح حساب ${report.submitter}`}
+                    className="shrink-0 hover:opacity-70"
+                  >
+                    <img src="/icons/report-open.svg" width={20} height={20} alt="" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {divider}
+            <div className="flex flex-col gap-3">
+              <p className={label}>سبب البلاغ</p>
+              <p className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] text-[#111111]">
+                {report.title}
+              </p>
+            </div>
+
+            {report.details && (
+              <>
+                {divider}
+                <div className="flex flex-col gap-3">
+                  <p className={label}>التفاصيل</p>
+                  <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.408px] text-[#111111] whitespace-pre-line [text-box:trim-both_cap_alphabetic]">
+                    {report.details}
+                  </p>
+                </div>
+              </>
+            )}
+            {/* No «مرفقات»: reports carry no attachments yet */}
+          </div>
+        </div>
+
         {!isClosed && (
-          <div className="p-6 border-t border-[#ECECEC] flex items-center gap-3 bg-white">
+          <div className="border-t border-[#ECECEC] flex items-center gap-3 px-5 py-4 shrink-0">
             <button
               type="button"
               onClick={() => setAssignModalOpen(true)}
-              className="h-11 w-full px-6 bg-primary hover:bg-[#0F2238] text-white font-bold text-[14px] rounded-xl transition-colors cursor-pointer"
+              className="flex-1 h-11.5 flex items-center justify-center rounded-3xl bg-primary text-white text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-primary-dark"
             >
-              اسناد لمسؤول
+              اسناد لمسؤل
             </button>
             <button
               type="button"
               onClick={handleCloseReportAction}
-              className="h-11 w-full px-6 bg-white border border-[#ECECEC] hover:bg-[#F8FAFC] text-[#111111] font-bold text-[14px] rounded-xl transition-colors cursor-pointer"
+              className="flex-1 h-11.5 flex items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-[#111111] text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-[#F8FAFC]"
             >
               اغلاق البلاغ
             </button>
