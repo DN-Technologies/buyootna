@@ -19,6 +19,16 @@ export interface AdminPlan {
   prioritySearch: boolean
   // Offices have their own plans; individuals (and companies' ads) the rest
   audience?: 'INDIVIDUAL' | 'OFFICE'
+  // What the plan is sold in (GET /plans): «باقة 1 اعلان», «باقة 3 اعلانات»…
+  packages?: AdminPlanPackage[]
+}
+
+export interface AdminPlanPackage {
+  id: string
+  adsCount: number
+  featuredAdsCount: number
+  validityMonths: number | null
+  price: number
 }
 
 export interface AdminWalletSlot {

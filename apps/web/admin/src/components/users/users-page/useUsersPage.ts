@@ -457,9 +457,15 @@ export function useUsersPage() {
     setBlockModalUser,
     setResetPasswordModalUser,
     setToastMessage,
-    onAddUserSuccess: () => {
+    onAddUserSuccess: (notified: boolean) => {
       loadUsers()
-      showToast('تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.')
+      // Figma 5634:69914; «وارسال البيانات» only when the admin ticked the
+      // email notice (sent by the API from phase 2)
+      showToast(
+        notified
+          ? 'تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.'
+          : 'تم إنشاء الحساب بنجاح.',
+      )
     },
     onPlanSuccess: handlePlanSuccess,
     onNotificationSuccess: handleNotificationSuccess,

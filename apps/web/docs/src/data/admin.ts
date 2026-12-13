@@ -9,6 +9,45 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-add-user",
+      title: {
+        en: "«اضافة فرد» panel as in Figma: details, plan and bundle, how to apply it, email notice",
+        ar: "لوحة «اضافة فرد» كما في فيجما: البيانات والباقة والحزمة وطريقة التطبيق وإشعار البريد",
+      },
+      priority: "P1",
+      story: {
+        en: "«اضافة فرد» on the individuals page opens a panel on the right (Figma 5634:69872, 9040:40703): البريد الالكتروني, رقم الهاتف, كلمة المرور and تأكيد كلمة المرور, all required (owner decision D16); «اضافة المستخدم» stays grey until they are filled, the password has 6+ characters and both match (a red hint says what's wrong). الباقة lists the individual plans from the API; choosing one shows its bundles («باقة 1 اعلان 2 د.ك»…), one at a time (D15), and «طريقة تطبيق الباقة»: «تغيير نوع الباقة فقط» or «تغيير الباقة مع إضافة رصيدها» (D14). The plan is optional. On success the panel closes, the list reloads and the message reads «تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.» when the email notice is ticked, else «تم إنشاء الحساب بنجاح.». Today the API saves the account and the plan only; the bundle, the apply mode (with balance goes through the D1 payment flow) and the email come in phase 2.",
+        ar: "زر «اضافة فرد» في صفحة الأفراد يفتح لوحة على اليمين (فيجما 5634:69872 و9040:40703): البريد الالكتروني ورقم الهاتف وكلمة المرور وتأكيدها، وكلها مطلوبة (قرار المالك D16)؛ ويبقى «اضافة المستخدم» رمادياً حتى تُملأ وتكون كلمة المرور 6 أحرف فأكثر ومتطابقة (وتظهر ملاحظة حمراء بالخطأ). والباقة تعرض باقات الأفراد من الخادم؛ واختيار باقة يعرض حزمها («باقة 1 اعلان 2 د.ك»…) واحدة فقط (D15)، و«طريقة تطبيق الباقة»: «تغيير نوع الباقة فقط» أو «تغيير الباقة مع إضافة رصيدها» (D14). والباقة اختيارية. وعند النجاح تُغلق اللوحة وتتحدث القائمة وتظهر «تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.» إن اختير إشعار البريد، وإلا «تم إنشاء الحساب بنجاح.». واليوم يحفظ الخادم الحساب والباقة فقط؛ أما الحزمة وطريقة التطبيق (مع الرصيد تمر بمسار الدفع D1) والبريد ففي المرحلة الثانية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The panel matches Figma 5634:69872 when empty and 9040:40703 when filled, at 1440px.",
+          "«اضافة المستخدم» is disabled until all four fields are valid; mismatched passwords show «كلمة المرور وتأكيد كلمة المرور غير متطابقتين».",
+          "Choosing a plan opens its bundles; ticking one bundle unticks the other; «طريقة تطبيق الباقة» shows only once a plan is chosen.",
+          "After adding, the new user is first in the list with the chosen plan, and the success message matches Figma 5634:69914.",
+        ],
+        ar: [
+          "اللوحة مطابقة لفيجما 5634:69872 وهي فارغة و9040:40703 وهي ممتلئة، بعرض 1440px.",
+          "«اضافة المستخدم» معطّل حتى تصح الحقول الأربعة؛ وعدم تطابق كلمتي المرور يُظهر «كلمة المرور وتأكيد كلمة المرور غير متطابقتين».",
+          "اختيار باقة يفتح حزمها؛ واختيار حزمة يلغي الأخرى؛ و«طريقة تطبيق الباقة» لا تظهر إلا بعد اختيار باقة.",
+          "بعد الإضافة يظهر المستخدم الجديد أول القائمة بالباقة المختارة، ورسالة النجاح مطابقة لفيجما 5634:69914.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › اضافة فرد: fill email, phone and two matching passwords; choose الباقة الاساسية › باقة 1 اعلان; tick the email notice; اضافة المستخدم: the message says «وارسال البيانات» and the user is first with «الاساسية».",
+          "Type different passwords: the red hint shows and the button stays grey.",
+          "Add without ticking the notice: the message reads «تم إنشاء الحساب بنجاح.».",
+        ],
+        ar: [
+          "الأفراد › اضافة فرد: املأ البريد والهاتف وكلمتي مرور متطابقتين؛ اختر الباقة الاساسية › باقة 1 اعلان؛ فعّل إشعار البريد؛ اضافة المستخدم: الرسالة فيها «وارسال البيانات» والمستخدم أول القائمة بـ«الاساسية».",
+          "اكتب كلمتي مرور مختلفتين: تظهر الملاحظة الحمراء ويبقى الزر رمادياً.",
+          "أضف دون تفعيل الإشعار: الرسالة «تم إنشاء الحساب بنجاح.».",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-top-bar",
       title: {
         en: "Top bar as in Figma: search, bell, chat, the admin's photo and name",

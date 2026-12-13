@@ -44,6 +44,10 @@ Still open:
 - [x] **D12. Row ⋮ menu.** Answered: «شراء باقة» (as the Dropdown frame); keep «إعادة تعيين كلمة المرور» in the menu; «إعادة التفعيل» for a suspended account, «إلغاء حظر المستخدم» for a banned one.
 - [x] **D13. Clearing a filter.** Answered: no «الكل»; choosing the chosen option again clears it.
 
+- [x] **D14. «طريقة تطبيق الباقة» when adding a user.** Answered: as the design; «with balance» goes through the D1 payment flow (phase 2).
+- [x] **D15. Bundles under a plan.** Answered: one bundle at a time.
+- [x] **D16. Add user required fields.** Answered: email, phone, password and its confirmation all required.
+
 ### D1 proposal: the admin buys a package for a user
 
 Today `POST /admin/users/:id/plan` gives the package straight away (`UserPlanSlot`, status ACTIVE) and writes **no invoice**. The `Invoice` model has no payment method and no record of who collected the money.
@@ -169,16 +173,21 @@ Design pass: the row menu opens under ⋮ at the frame's position. This frame sh
 
 Admin now: `AddUserDrawer`, `AddIndividualDialog`, `SuccessToast`
 
+Design pass: the panel is rebuilt from the frames: plans from `GET /plans` as radio cards, the chosen one opens its bundles (one at a time, D15), then «طريقة تطبيق الباقة» (D14); all four fields required, «اضافة المستخدم» grey until they are valid (D16); Figma's icons (close, eye, radio, checkbox). The success message says «وارسال البيانات» only when the email notice is ticked. Checked on screen at 1440px against both frames (within 3px) and a real submit. Identical ☑ for the panel frames and the message; `5634:69416` (the page behind) waits on Main's stat % badges.
+
+Phase 2 for this group: the API takes the bundle and the apply mode (with balance → the D1 payment flow) and sends the email notice; today only the plan is saved.
+
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:69872`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69872) | add user- default | 500×1024 | ☐ | ☐ |
-| [`9040:40703`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9040-40703) | add user- active | 500×1024 | ☐ | ☐ |
-| [`5634:69416`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69416) | users | 1440×1024 | ☐ | ☐ |
-| [`5634:69914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69914) | update ad success mess | 445×66 | ☐ | ☐ |
+| [`5634:69872`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69872) | add user- default | 500×1024 | ☑ | ☑ |
+| [`9040:40703`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9040-40703) | add user- active | 500×1024 | ☑ | ☑ |
+| [`5634:69416`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69416) | users | 1440×1024 | ☑ | ☐ |
+| [`5634:69914`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-69914) | update ad success mess | 445×66 | ☑ | ☑ |
 
 ### Deactivate
 
