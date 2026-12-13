@@ -10,6 +10,9 @@ interface UserPaginationProps {
   currentCount: number
   itemLabel?: string
   onPageChange: (page: number) => void
+  // Under the card, as the users list in Figma (5634:68341): no border or
+  // background, the count on the right and the pages on the left
+  plain?: boolean
 }
 
 const ELLIPSIS = '...' as const
@@ -60,8 +63,79 @@ export default function UserPagination({
   currentCount,
   itemLabel = 'مستخدم',
   onPageChange,
+  plain = false,
 }: UserPaginationProps) {
   const pages = getPaginationRange(currentPage, totalPages)
+
+  if (plain) {
+    return (
+      <div
+        className="w-full flex items-center justify-between pt-4 font-['Cairo'] text-right select-none"
+        dir="rtl"
+        data-name="pagination"
+      >
+        <p className="text-[12px] font-normal text-[#A0A0A0]">
+          {currentCount} من {totalItems} {itemLabel}
+        </p>
+
+        <div className="flex items-center gap-3 text-[14px]">
+          <button
+            type="button"
+            disabled={currentPage <= 1}
+            onClick={() => onPageChange(currentPage - 1)}
+            className={`flex items-center gap-1 font-normal text-[14px] transition-colors ${
+              currentPage <= 1
+                ? 'cursor-not-allowed text-[#A0A0A0]'
+                : 'text-[#111111] hover:text-black cursor-pointer'
+            }`}
+          >
+            <ChevronRight className="w-4 h-4 text-inherit" />
+            <span>السابق</span>
+          </button>
+
+          <div className="flex items-center gap-1.5 font-['Inter']">
+            {pages.map((page, index) =>
+              page === ELLIPSIS ? (
+                <span
+                  key={`ellipsis-${index}`}
+                  className="w-6 h-6 flex items-center justify-center text-[14px] text-[#A0A0A0]"
+                >
+                  {ELLIPSIS}
+                </span>
+              ) : (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => onPageChange(page)}
+                  className={`w-6 h-6 rounded-md flex items-center justify-center text-[14px] font-medium transition-colors cursor-pointer ${
+                    page === currentPage
+                      ? 'bg-primary text-white'
+                      : 'text-[#111111] hover:bg-gray-100'
+                  }`}
+                >
+                  {page}
+                </button>
+              ),
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={currentPage >= totalPages}
+            onClick={() => onPageChange(currentPage + 1)}
+            className={`flex items-center gap-1 font-normal text-[14px] transition-colors ${
+              currentPage >= totalPages
+                ? 'cursor-not-allowed text-[#A0A0A0]'
+                : 'text-[#111111] hover:text-black cursor-pointer'
+            }`}
+          >
+            <span>التالي</span>
+            <ChevronLeft className="w-4 h-4 text-inherit" />
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div

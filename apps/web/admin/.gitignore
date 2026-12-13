@@ -16,3 +16,6 @@
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# written by `next dev` (Next.js notes for AI agents)
+AGENTS.md

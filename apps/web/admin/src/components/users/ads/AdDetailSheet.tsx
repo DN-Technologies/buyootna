@@ -1,20 +1,19 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { EyeOff, RefreshCw, Star } from 'lucide-react'
 import AdDetailHeader, { AdDetailTab } from './AdDetailHeader'
 import AdDetailInfo from './AdDetailInfo'
 import { AdReportItem, ReportDetailView, ReportsList } from './AdReportsTab'
 import AssignReportDialog from './AssignReportDialog'
 import ReportActionToast, { ToastState } from './ReportActionToast'
 import ConfirmActionDialog, { ConfirmActionType } from './ConfirmActionDialog'
+import { AD_ACTION_SUCCESS, runAdAction } from './runAdAction'
 import FeatureAdDialog, { featuredUntilFromDuration } from './FeatureAdDialog'
 import type { AdminUserProperty } from '@/lib/admin-users'
-import { getAdCode, getAdLabel } from '@/lib/property-labels'
+import { formatArabicDate, getAdCode, getAdLabel } from '@/lib/property-labels'
 import {
   AdminModerator,
   AdminReportRow,
-  deleteReportedProperty,
   fetchPropertyReports,
   updateReport,
 } from '@/lib/admin-reports'
@@ -27,14 +26,15 @@ function toAdReportItem(row: AdminReportRow): AdReportItem {
     id: row.id,
     code: row.reportNumber,
     reason: row.reason,
+    reporterId: row.submittedBy?.id ?? null,
     reporterName: row.submittedBy?.name || 'مستخدم بيوتنا',
     reporterPhone: row.submittedBy?.phone || '',
     reporterEmail: row.submittedBy?.email || '',
     timeAgo: formatRelativeArabicTime(row.createdAt),
+    dateLabel: formatArabicDate(row.createdAt),
     priority: AD_TAB_PRIORITY_LABEL[row.priority],
     status: AD_TAB_STATUS_LABEL[row.status],
     details: row.description || '',
-    attachments: [],
   }
 }
 
@@ -99,30 +99,6 @@ export default function AdDetailSheet({
     }
   }
 
-  async function handleDeleteAd() {
-    if (!confirm(`هل أنت متأكد من رغبتك في حذف الإعلان "${adLabel}"؟`)) return
-    try {
-      await deleteReportedProperty(property.id, 'تم حذف الإعلان استجابةً لبلاغ')
-      setToast({ message: 'تم حذف الإعلان بنجاح.' })
-      onRefresh?.()
-      onClose()
-    } catch (err) {
-      console.error('Failed to delete reported property:', err)
-      setToast({ message: 'حدث خطأ أثناء حذف الإعلان.' })
-    }
-  }
-
-  async function handleUnhide() {
-    try {
-      await updateProperty(property.id, { isHidden: false })
-      setToast({ message: 'تم إظهار الإعلان بنجاح.' })
-      onRefresh?.()
-    } catch (err) {
-      console.error('Failed to unhide property:', err)
-      setToast({ message: 'حدث خطأ أثناء إظهار الإعلان.' })
-    }
-  }
-
   async function handleConfirmAssign(admin: AdminModerator) {
     const report = assigningReport
     if (!report) return
@@ -137,11 +113,19 @@ export default function AdDetailSheet({
     }
   }
 
+  const outlineBtn =
+    'flex-1 h-11.5 flex items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-[#111111] text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-[#F8FAFC]'
+
   return (
     <div className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
-      <div className="absolute inset-y-0 right-0 w-full max-w-lg bg-white shadow-2xl flex flex-col">
+      <div
+        className="absolute inset-y-0 right-0 w-full max-w-125 bg-white flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تفاصيل الإعلان"
+      >
         {toast && (
           <ReportActionToast toast={toast} onDismiss={() => setToast(null)} />
         )}
@@ -152,7 +136,7 @@ export default function AdDetailSheet({
             onBack={() => setSelectedReportId(null)}
             onCloseReport={handleCloseReport}
             onAssignReport={setAssigningReport}
-            onDeleteAd={handleDeleteAd}
+            onDeleteAd={() => setConfirmAction('delete')}
           />
         ) : (
           <>
@@ -176,57 +160,67 @@ export default function AdDetailSheet({
               )}
             </div>
 
+            {/* A deleted ad has no actions (Figma 5634:111393) */}
+            {property.status !== 'DELETED' && (
             <div
               className="border-t border-[#ECECEC] flex items-center gap-3 px-5 py-4 w-full font-['Cairo']"
               dir="rtl"
             >
-              {activeTab === 'details' &&
-                !property.isFeatured &&
-                property.status !== 'DELETED' && (
-                  <button
-                    type="button"
-                    onClick={() => setShowFeatureDialog(true)}
-                    className="flex-1 h-12 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-l from-[#FF8D28] to-[#FACC15] text-[14px] font-semibold text-[#111111] cursor-pointer"
-                  >
-                    تمييز
-                    <Star className="w-3.5 h-3.5" />
-                  </button>
-                )}
-
+              {property.isHidden ? (
+                // Figma 5634:111760: a hidden ad only goes back live
+                <button
+                  type="button"
+                  onClick={() => setConfirmAction('republish')}
+                  className="flex-1 h-11.5 flex items-center justify-center rounded-3xl bg-primary text-white text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-primary-dark"
+                >
+                  اعادة النشر
+                </button>
+              ) : (
+              <>
+              {/* Figma 5634:111389; buttons by state as the cards (D29) */}
               {isExpiredOrClosed ? (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('republish')}
-                  className="flex-1 h-11.5 flex items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] text-[#111111] text-[14px] font-semibold cursor-pointer"
+                  className={outlineBtn}
                 >
                   اعادة النشر
-                  <RefreshCw className="w-3.5 h-3.5" />
                 </button>
-              ) : property.status !== 'DELETED' ? (
+              ) : (
                 <button
                   type="button"
-                  onClick={() =>
-                    property.isHidden
-                      ? handleUnhide()
-                      : setConfirmAction('hide')
-                  }
-                  className="flex-1 h-11.5 flex items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] text-[#111111] text-[14px] font-semibold cursor-pointer"
+                  onClick={() => setConfirmAction('hide')}
+                  className={outlineBtn}
                 >
-                  {property.isHidden ? 'إظهار' : 'اخفاء'}
-                  <EyeOff className="w-3.5 h-3.5" />
+                  اخفاء
                 </button>
-              ) : null}
+              )}
 
-              {property.status !== 'DELETED' && (
+              {/* D28: not in Figma; kept for active ads that aren't featured */}
+              {activeTab === 'details' &&
+                property.status === 'ACTIVE' &&
+                !property.isHidden &&
+                !property.isFeatured && (
+                  <button
+                    type="button"
+                    onClick={() => setShowFeatureDialog(true)}
+                    className={outlineBtn}
+                  >
+                    تمييز
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => setConfirmAction('delete')}
-                  className="flex-1 h-11.5 flex items-center justify-center rounded-full border border-[#9C1E28] text-[#9C1E28] text-[14px] font-semibold cursor-pointer"
+                  className="flex-1 h-11.5 flex items-center justify-center rounded-3xl border border-[#9C1E28] bg-white text-[#9C1E28] text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-[#FEF3F2]"
                 >
                   حذف
                 </button>
+              </>
               )}
             </div>
+            )}
           </>
         )}
       </div>
@@ -242,30 +236,18 @@ export default function AdDetailSheet({
         <ConfirmActionDialog
           type={confirmAction}
           adLabel={adLabel}
-          code={code}
+          referenceNumber={property.referenceNumber}
           onClose={() => setConfirmAction(null)}
-          onConfirm={async ({ reason }) => {
+          onConfirm={async (payload) => {
+            await runAdAction(property, confirmAction, payload)
             setConfirmAction(null)
-            try {
-              if (confirmAction === 'delete') {
-                await deleteReportedProperty(property.id, reason)
-                setToast({ message: 'تم حذف الإعلان بنجاح.' })
-                onRefresh?.()
-                onClose()
-                return
-              }
-              if (confirmAction === 'hide') {
-                await updateProperty(property.id, { isHidden: true })
-                setToast({ message: 'تم اخفاء الإعلان بنجاح.' })
-              } else {
-                await updateProperty(property.id, { status: 'ACTIVE' })
-                setToast({ message: 'تم اعادة نشر الإعلان بنجاح.' })
-              }
-              onRefresh?.()
-            } catch (err) {
-              console.error(`Failed to ${confirmAction} property:`, err)
-              setToast({ message: 'حدث خطأ أثناء تنفيذ الإجراء.' })
+            onRefresh?.()
+            if (confirmAction === 'delete') {
+              onClose()
+              return
             }
+            setSelectedReportId(null)
+            setToast({ message: AD_ACTION_SUCCESS[confirmAction] })
           }}
         />
       )}

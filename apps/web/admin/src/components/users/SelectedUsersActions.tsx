@@ -1,12 +1,13 @@
 'use client'
 
+/* eslint-disable @next/next/no-img-element -- local SVG icon from Figma */
 import React from 'react'
-import { X } from 'lucide-react'
 
 export interface SelectedUsersActionsProps {
   selectedCount: number
   onClearSelection: () => void
   onBulkNotification?: () => void
+  onBulkCoupon?: () => void
   onBulkExport?: () => void
   onBulkSuspend?: () => void
   onBulkBlock?: () => void
@@ -16,6 +17,7 @@ export default function SelectedUsersActions({
   selectedCount,
   onClearSelection,
   onBulkNotification,
+  onBulkCoupon,
   onBulkExport,
   onBulkSuspend,
   onBulkBlock,
@@ -24,14 +26,14 @@ export default function SelectedUsersActions({
 
   return (
     <div
-      className="bg-[#F9FAFE] border-b border-[#ECECEC] flex items-center justify-between py-3 px-6 md:px-8 w-full select-none animate-in fade-in slide-in-from-top-1 duration-150 font-['Cairo']"
+      className="bg-[#F9FAFE] border-b border-[#ECECEC] flex items-center justify-between pt-3 pb-3.25 px-6 md:px-8 w-full select-none animate-in fade-in slide-in-from-top-1 duration-150 font-['Cairo']"
       dir="rtl"
       data-node-id="2376:74201"
       data-name="SelectedUsersActions"
     >
       {/* Right side in RTL: Count and Action Buttons */}
       <div className="flex items-center gap-4">
-        <p className="font-['Cairo'] font-medium text-[#6B6A6A] text-[14px] whitespace-nowrap">
+        <p className="font-['Cairo'] font-medium text-[#6B6A6A] text-[14px] leading-[16.5px] tracking-[0.44px] whitespace-nowrap">
           {selectedCount} محدد
         </p>
 
@@ -44,6 +46,17 @@ export default function SelectedUsersActions({
               className="bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#111111] h-8.5 px-4 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center whitespace-nowrap"
             >
               ارسال اشعار جماعي
+            </button>
+          )}
+
+          {/* D24: not in Figma 2376:74201; opens 5634:71641 */}
+          {onBulkCoupon && (
+            <button
+              type="button"
+              onClick={onBulkCoupon}
+              className="bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#111111] h-8.5 px-4 rounded-lg text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center whitespace-nowrap"
+            >
+              منح كوبون خصم
             </button>
           )}
 
@@ -86,10 +99,10 @@ export default function SelectedUsersActions({
       <button
         type="button"
         onClick={onClearSelection}
-        className="flex items-center gap-1.5 text-[14px] font-bold text-[#3E4042] hover:text-[#111111] transition-colors cursor-pointer"
+        className="flex items-center gap-1 pr-1 h-10 text-[14px] font-bold leading-none text-[#3E4042] hover:text-[#111111] transition-colors cursor-pointer"
       >
         <span>إلغاء</span>
-        <X className="w-4 h-4 text-[#3E4042]" />
+        <img src="/icons/selection-cancel.svg" alt="" width={32} height={32} />
       </button>
     </div>
   )

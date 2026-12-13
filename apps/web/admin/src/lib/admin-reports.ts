@@ -164,10 +164,10 @@ export async function fetchPropertyReports(
 
 export async function deleteReportedProperty(
   propertyId: string,
-  reason?: string,
+  options: { reason?: string; notifyEmail?: boolean; notifyApp?: boolean } = {},
 ): Promise<{ message: string }> {
   const res = await api.delete(`/admin/properties/${propertyId}`, {
-    data: { reason },
+    data: options,
   })
   return res.data
 }

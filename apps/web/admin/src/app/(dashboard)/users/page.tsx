@@ -1,7 +1,6 @@
 'use client'
 
 import { Suspense } from 'react'
-import { Download, Plus } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import UserTableFilters from '@/components/users/UserTableFilters'
 import SelectedUsersActions from '@/components/users/SelectedUsersActions'
@@ -29,30 +28,59 @@ function UsersPageContent() {
   } = useUsersPage()
 
   return (
-    <div className="space-y-6 text-right pb-10" dir="rtl">
-      {/* Header matching Figma 5634:69044 */}
+    <div className="text-right pb-10" dir="rtl">
+      {/* Header, with the stat cards inside it (Figma 5634:68349) */}
       <PageHeader
         breadcrumbs={config.breadcrumbs.slice(1)}
         title={config.title}
         subtitle={config.subtitle}
+        hideHomeIcon
+        flush
         primaryAction={{
-          label: 'اضافة مستخدم',
+          label: config.addLabel,
           onClick: pageActions.handleAddUser,
-          icon: <Plus className="w-4 h-4 text-white" />,
         }}
         secondaryAction={{
           label: 'تصدير البيانات',
           onClick: pageActions.handleExport,
-          icon: <Download className="w-4 h-4 text-[#111111]" />,
         }}
-      />
+      >
+        <UserStatsGrid totalTitle={config.totalStatTitle} stats={data.stats} />
+      </PageHeader>
 
       {/* Floating Action Modals and Success Toast */}
       <UserModalsContainer state={modalsState} handlers={modalsHandlers} />
 
+      {/* Search and filters: a full-width row under the header (Figma 5634:68399) */}
+      <div className="-mx-6 md:-mx-8">
+        <UserTableFilters
+          searchQuery={filters.searchQuery}
+          onSearchChange={filters.handleSearchChange}
+          selectedStatus={filters.statusFilter}
+          onStatusChange={filters.handleStatusFilterChange}
+          selectedSubscription={filters.subscriptionFilter}
+          onSubscriptionChange={filters.handleSubscriptionFilterChange}
+          dateSort={filters.dateSort}
+          onDateSortToggle={filters.handleDateSortToggle}
+        />
+      </div>
+
+      {/* Rows selected: a full-width bar under the filters (Figma 5634:69156) */}
+      <div className="-mx-6 md:-mx-8">
+        <SelectedUsersActions
+          selectedCount={selection.selectedIds.length}
+          onClearSelection={selection.handleClearSelection}
+          onBulkNotification={selection.handleBulkNotification}
+          onBulkCoupon={selection.handleOpenBulkCoupon}
+          onBulkExport={selection.handleBulkExport}
+          onBulkSuspend={selection.handleBulkSuspend}
+          onBulkBlock={selection.handleBulkBlock}
+        />
+      </div>
+
       {/* Error Alert Banner */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg font-['Cairo'] text-sm flex items-center justify-between">
+        <div className="mt-5 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg font-['Cairo'] text-sm flex items-center justify-between">
           <span>{error}</span>
           <button
             onClick={() => pageActions.loadUsers()}
@@ -63,36 +91,8 @@ function UsersPageContent() {
         </div>
       )}
 
-      {/* Statistics Cards Grid matching Figma 5634:69056 */}
-      <UserStatsGrid totalTitle="إجمالي المستخدمين" stats={data.stats} />
-
-      {/* Main Content Area matching Figma 5634:69158 */}
-      <div className="bg-white border border-[#ECECEC] rounded-lg flex flex-col gap-0 overflow-hidden shadow-xs">
-        {/* Filter and Search Bar matching Figma 5634:69126 */}
-        <UserTableFilters
-          searchQuery={filters.searchQuery}
-          onSearchChange={filters.handleSearchChange}
-          selectedType={filters.selectedType}
-          onTypeChange={filters.handleTypeFilterChange}
-          selectedStatus={filters.statusFilter}
-          onStatusChange={filters.handleStatusFilterChange}
-          selectedSubscription={filters.subscriptionFilter}
-          onSubscriptionChange={filters.handleSubscriptionFilterChange}
-          dateSort={filters.dateSort}
-          onDateSortToggle={filters.handleDateSortToggle}
-        />
-
-        {/* Selected Users Bulk Action Toolbar matching Figma 2376:74201 / 5634:69044 */}
-        <SelectedUsersActions
-          selectedCount={selection.selectedIds.length}
-          onClearSelection={selection.handleClearSelection}
-          onBulkNotification={selection.handleBulkNotification}
-          onBulkExport={selection.handleBulkExport}
-          onBulkSuspend={selection.handleBulkSuspend}
-          onBulkBlock={selection.handleBulkBlock}
-        />
-
-        {/* User Data Table with Figma Activity Dropdown & Multi-selection */}
+      {/* The table card (Figma 5634:68426) */}
+      <div className="mt-5 bg-white border border-[#ECECEC] rounded-lg flex flex-col gap-0 overflow-hidden pb-3">
         <UserTable
           users={data.data}
           selectedIds={selection.selectedIds}
@@ -110,19 +110,20 @@ function UsersPageContent() {
           onBlockUser={modalsHandlers.setBlockModalUser}
           onResetPassword={modalsHandlers.setResetPasswordModalUser}
           userLabel="اسم المستخدم"
-          entityName="مستخدمين"
-        />
-
-        {/* Pagination Footer matching Figma 5634:69405 */}
-        <UserPagination
-          currentPage={pagination.currentPage}
-          totalPages={pagination.totalPages}
-          totalItems={pagination.totalItems}
-          currentCount={pagination.currentCount}
-          itemLabel="مستخدم"
-          onPageChange={pagination.setCurrentPage}
+          entityName={config.entityName}
         />
       </div>
+
+      {/* Pagination, under the card (Figma 5634:68674) */}
+      <UserPagination
+        plain
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        totalItems={pagination.totalItems}
+        currentCount={pagination.currentCount}
+        itemLabel="مستخدم"
+        onPageChange={pagination.setCurrentPage}
+      />
     </div>
   )
 }

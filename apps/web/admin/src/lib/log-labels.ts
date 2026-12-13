@@ -51,3 +51,23 @@ export function describeLog(row: AdminLogRow): string {
   const target = row.targetUser?.name
   return target ? `${actor}: ${action} — ${target}` : `${actor}: ${action}`
 }
+
+const MONTHS = [
+  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+]
+
+// «8 يوليو 2026 - 10:30 ص» as the frame
+export function logTime(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const h = d.getHours()
+  const hh = String(h % 12 === 0 ? 12 : h % 12).padStart(2, '0')
+  const mm = String(d.getMinutes()).padStart(2, '0')
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} - ${hh}:${mm} ${h < 12 ? 'ص' : 'م'}`
+}
+
+// «LOG-3F2A9C»: a short, stable reference (entries have no running number)
+export function logReference(id: string): string {
+  return `LOG-${id.replace(/-/g, '').slice(0, 6).toUpperCase()}`
+}

@@ -1,8 +1,7 @@
 'use client'
 
-import { Mail, MessageCircle, Phone, User } from 'lucide-react'
-import type { ComponentType } from 'react'
 import Skeleton from '@/components/ui/Skeleton'
+import InfoIcon from './InfoIcon'
 
 export interface UserBasicInfoCardProps {
   email: string
@@ -13,33 +12,36 @@ export interface UserBasicInfoCardProps {
   loading?: boolean
 }
 
+type Kind = 'mail' | 'user' | 'phone' | 'whatsapp'
+
 function Field({
   label,
   value,
-  icon: Icon,
-  iconClassName,
-  loading = false,
+  icon,
+  loading,
+  last,
 }: {
   label: string
   value: string
-  icon: ComponentType<{ className?: string }>
-  iconClassName?: string
-  loading?: boolean
+  icon: Kind
+  loading: boolean
+  last?: boolean
 }) {
   return (
-    <div className="flex-1 flex items-center gap-2 py-6.5 min-w-0">
-      <div className="bg-[#F5F7F9] rounded-md flex items-center justify-center shrink-0 size-7.5">
-        <Icon className={`w-4 h-4 text-[#6B6A6A] ${iconClassName || ''}`} />
-      </div>
-      <div className="flex flex-col gap-2 text-right min-w-0 flex-1">
-        <p className="text-[12px] font-normal text-[#6B6A6A] leading-3.75">
-          {label}
-        </p>
+    <div className={`flex items-center gap-3 pr-5 pl-5.25 ${last ? '' : 'pb-7.5'}`}>
+      <InfoIcon kind={icon} />
+      <div className="flex-1 min-w-0 flex flex-col gap-2 items-start">
+        <p className="text-[12px] font-normal leading-3.75 text-[#6B6A6A]">{label}</p>
         {loading ? (
-          <Skeleton className="h-5 w-32" />
+          <Skeleton className="h-4 w-32" />
         ) : (
-          <p className="text-[14px] font-medium text-[#111111] tracking-[-0.408px] truncate max-w-full">
-            {value || '—'}
+          <p className="h-2.5 flex items-center max-w-full">
+            <span
+              className="text-[14px] font-medium leading-[1.5] text-[#111111] tracking-[-0.408px] truncate"
+              dir="auto"
+            >
+              {value || '—'}
+            </span>
           </p>
         )}
       </div>
@@ -47,6 +49,7 @@ function Field({
   )
 }
 
+// Figma 10749:192714: two columns, a divider between them
 export default function UserBasicInfoCard({
   email,
   fullName,
@@ -56,37 +59,21 @@ export default function UserBasicInfoCard({
   loading = false,
 }: UserBasicInfoCardProps) {
   return (
-    <div
-      className="bg-white border border-[#ECECEC] rounded-lg w-full font-['Cairo'] pb-2"
-      dir="rtl"
-    >
+    <div className="bg-white border border-[#ECECEC] rounded-lg w-full flex flex-col gap-5 pb-6" dir="rtl">
       <div className="border-b border-[#ECECEC] flex items-center h-14 px-5">
-        <p className="font-semibold text-[16px] text-[#111111]">
+        <p className="font-semibold text-[16px] leading-[1.5] text-[#111111] tracking-[-0.408px]">
           البيانات الاساسية
         </p>
       </div>
-
-      <div className="flex items-stretch justify-between px-5 border-b border-[#ECECEC]">
-        <Field label="البريد الإلكتروني" value={email} icon={Mail} loading={loading} />
-        <div className="w-px bg-[#ECECEC] mx-4" />
-        <Field label="الاسم الكامل" value={fullName} icon={User} loading={loading} />
-      </div>
-
-      <div className="flex items-stretch justify-between px-5 border-b border-[#ECECEC]">
-        <Field
-          label="رقم الواتس اب"
-          value={whatsapp}
-          icon={MessageCircle}
-          iconClassName="text-[#25D366]"
-          loading={loading}
-        />
-        <div className="w-px bg-[#ECECEC] mx-4" />
-        <Field label="رقم الهاتف" value={phone} icon={Phone} loading={loading} />
-      </div>
-
-      <div className="flex px-5">
-        <div className="w-full sm:w-1/2">
-          <Field label="نوع الحساب" value={accountType} icon={User} loading={loading} />
+      <div className="grid grid-cols-2">
+        <div className="border-l border-[#ECECEC] flex flex-col">
+          <Field label="الاسم الكامل" value={fullName} icon="user" loading={loading} />
+          <Field label="رقم الهاتف" value={phone} icon="phone" loading={loading} />
+          <Field label="نوع الحساب" value={accountType} icon="user" loading={loading} last />
+        </div>
+        <div className="flex flex-col">
+          <Field label="البريد الإلكتروني" value={email} icon="mail" loading={loading} />
+          <Field label="رقم الواتس اب" value={whatsapp} icon="whatsapp" loading={loading} last />
         </div>
       </div>
     </div>

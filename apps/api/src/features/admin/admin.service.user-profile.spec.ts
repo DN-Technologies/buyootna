@@ -122,9 +122,13 @@ describe("AdminService facade: a user's requests, projects, ratings, notes and l
     const mockResult = { id: 'note-1' };
     adminNotesService.updateNote.mockResolvedValue(mockResult);
 
-    const result = await service.updateNote('note-1', dto);
+    const result = await service.updateNote('note-1', dto, 'admin-1');
 
-    expect(adminNotesService.updateNote).toHaveBeenCalledWith('note-1', dto);
+    expect(adminNotesService.updateNote).toHaveBeenCalledWith(
+      'note-1',
+      dto,
+      'admin-1',
+    );
     expect(result).toBe(mockResult);
   });
 

@@ -46,7 +46,7 @@ export const USER_CATEGORY_CONFIGS: Record<UserCategoryTab, UserPageCategoryConf
     title: 'الأفراد',
     subtitle: 'إدارة جميع حسابات الأفراد، ومتابعة الاشتراكات والحالة والنشاط.',
     breadcrumbs: ['الرئيسية', 'إدارة الحسابات', 'الأفراد'],
-    addLabel: 'إضافة فرد',
+    addLabel: 'اضافة فرد',
     totalStatTitle: 'إجمالي الأفراد',
     userLabel: 'اسم الفرد',
     entityName: 'أفراد',

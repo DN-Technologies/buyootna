@@ -1,11 +1,22 @@
 import { useState } from 'react'
 
-export type UserDetailDialog = 'change_package' | 'add_exceptional_feature' | 'add_coupon'
+export type UserDetailDialog =
+  | 'change_package'
+  | 'add_exceptional_feature'
+  | 'add_coupon'
+  | 'send_notification'
+  | 'disable_account'
+  | 'block_user'
+  | 'reactivate'
 
 const DIALOGS: UserDetailDialog[] = [
   'change_package',
   'add_exceptional_feature',
   'add_coupon',
+  'send_notification',
+  'disable_account',
+  'block_user',
+  'reactivate',
 ]
 
 /** The header's إجراءات that open a drawer or modal, and the success toast. */

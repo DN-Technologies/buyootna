@@ -1,15 +1,25 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import TabPager from '@/components/users/requests/TabPager'
 import LogDetailDrawer from './LogDetailDrawer'
 import { AdminLogRow, fetchUserLogs } from '@/lib/admin-logs'
-import { LOG_ACTION_LABEL } from '@/lib/log-labels'
-import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
+import type { AdminUserProperty } from '@/lib/admin-users'
+import { LOG_ACTION_LABEL, logReference, logTime } from '@/lib/log-labels'
 
 const PAGE_SIZE = 10
 
-export default function UserLogsTabContent({ userId }: { userId: string }) {
+
+export default function UserLogsTabContent({
+  userId,
+  properties = [],
+  onRefresh,
+}: {
+  userId: string
+  // The account's ads, for the details of an ad entry
+  properties?: AdminUserProperty[]
+  onRefresh?: () => void
+}) {
   const [logs, setLogs] = useState<AdminLogRow[]>([])
   const [loading, setLoading] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
@@ -44,99 +54,88 @@ export default function UserLogsTabContent({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-5 w-full font-['Cairo']" dir="rtl">
-      {/* Audit Logs Table Card */}
-      <div className="bg-white border border-[#ECECEC] rounded-xl p-5 flex flex-col gap-4 w-full">
+    <div className="flex flex-col gap-3 w-full font-['Cairo']" dir="rtl">
+      {/* Figma 5634:107888 */}
+      <div className="bg-white border border-[#ECECEC] rounded-lg overflow-hidden w-full">
         {logs.length === 0 ? (
-          <p className="text-[13px] text-[#6B6A6A] text-center py-8">
-            لا يوجد سجل عمليات لهذا المستخدم.
-          </p>
+          <p className="text-[13px] text-[#6B6A6A] text-center py-8">لا يوجد سجل عمليات لهذا المستخدم.</p>
         ) : (
-          <div className="overflow-x-auto w-full">
-            <table className="w-full text-right border-collapse">
-              <thead>
-                <tr className="border-b border-[#ECECEC] bg-[#F8FAFC] text-[13px] font-medium text-[#6B6A6A]">
-                  <th className="py-3 px-4 text-right">الإجراء</th>
-                  <th className="py-3 px-4 text-right">المسؤول</th>
-                  <th className="py-3 px-4 text-right">تاريخ التسجيل</th>
-                  <th className="py-3 px-4 text-center">الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#ECECEC] text-[14px]">
-                {logs.map((log) => (
-                  <tr
-                    key={log.id}
-                    className="hover:bg-[#F8FAFC] transition-colors"
+          <table className="w-full text-right">
+            <thead>
+              <tr className="bg-[#F7FAF9] border-b border-[#ECECEC] h-11">
+                {['رقم العملية', 'الاجراء', 'المسؤل', 'تاريخ التسجيل', 'الاجراءات'].map((h, i) => (
+                  <th
+                    key={h}
+                    scope="col"
+                    className={`text-[12px] font-semibold leading-[16.5px] text-[#6B6A6A] ${
+                      i === 0 ? 'pr-6 w-[230px]' : i === 4 ? 'pl-5 w-[100px]' : ''
+                    }`}
                   >
-                    <td className="py-3.5 px-4">
-                      <span className="font-bold text-[#111111]">
-                        {LOG_ACTION_LABEL[log.action] || log.action}
-                      </span>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {logs.map((log) => {
+                const system = log.actorType === 'SYSTEM'
+                const actor = system ? 'النظام' : log.actorAdmin?.name || 'مشرف'
+                return (
+                  <tr key={log.id} className="h-12.5 border-b-[0.5px] border-[#ECECEC] last:border-b-0">
+                    <td className="pr-6 text-[13px] leading-[1.5] text-[#111111]" dir="ltr" style={{ textAlign: 'right' }}>
+                      {logReference(log.id)}
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td>
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-[13px] font-medium leading-none text-[#111111]">
+                          {LOG_ACTION_LABEL[log.action] || log.action}
+                        </span>
+                        {log.targetLabel && (
+                          <span className="text-[12px] leading-none text-[#6B6A6A]">{log.targetLabel}</span>
+                        )}
+                      </div>
+                    </td>
+                    <td>
                       <div className="flex items-center gap-2">
-                        <div className="size-7 rounded-full bg-[#D1FAE5] text-[#059669] font-bold text-[12px] flex items-center justify-center shrink-0">
-                          {log.actorType === 'SYSTEM'
-                            ? 'ن'
-                            : (log.actorAdmin?.name || 'م').charAt(0)}
-                        </div>
-                        <span className="font-medium text-[#111111]">
-                          {log.actorType === 'SYSTEM'
-                            ? 'النظام'
-                            : log.actorAdmin?.name || 'مشرف'}
+                        <span className="size-8 rounded-full bg-[#BEEFB9] text-[#0F1828] text-[11.6px] font-medium flex items-center justify-center shrink-0">
+                          {system ? 'ن' : actor.charAt(0)}
+                        </span>
+                        <span className="text-[13px] leading-none text-[#111111]">
+                          <bdi>{actor}</bdi>
+                          {!system && <span className="text-[#6B6A6A]"> (مشرف)</span>}
                         </span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-[#6B6A6A] font-medium">
-                      {formatRelativeArabicTime(log.createdAt)}
+                    <td className="text-[12px] leading-[19.5px] text-[#6B6A6A] whitespace-nowrap">
+                      {logTime(log.createdAt)}
                     </td>
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="pl-5">
                       <button
                         type="button"
                         onClick={() => setSelectedLog(log)}
-                        className="text-primary font-bold hover:underline cursor-pointer text-[14px]"
+                        className="text-[13px] font-bold leading-[19.5px] text-primary cursor-pointer hover:underline"
                       >
                         عرض
                       </button>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                )
+              })}
+            </tbody>
+          </table>
         )}
       </div>
 
-      {/* Pagination Row */}
       {total > 0 && (
-        <div className="flex items-center justify-between gap-4 w-full px-2 text-[13px] font-medium text-[#6B6A6A] flex-wrap">
-          <span>
-            صفحة {currentPage} من {totalPages} ({total} عملية)
-          </span>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-2.5 py-1 text-[#6B6A6A] hover:text-[#111111] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
-            >
-              <ChevronRight className="w-4 h-4" />
-              السابق
-            </button>
-            <button
-              type="button"
-              disabled={currentPage === totalPages}
-              onClick={() =>
-                setCurrentPage((p) => Math.min(totalPages, p + 1))
-              }
-              className="px-2.5 py-1 text-[#6B6A6A] hover:text-[#111111] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
-            >
-              التالي
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <TabPager
+          page={currentPage}
+          pages={totalPages}
+          shown={logs.length}
+          total={total}
+          noun="عمليات"
+          onPage={setCurrentPage}
+          divided={false}
+        />
       )}
 
       {/* Log Detail Slide-Over Drawer */}
@@ -144,6 +143,11 @@ export default function UserLogsTabContent({ userId }: { userId: string }) {
         open={!!selectedLog}
         log={selectedLog}
         onClose={() => setSelectedLog(null)}
+        properties={properties}
+        onRefresh={() => {
+          onRefresh?.()
+          load()
+        }}
       />
     </div>
   )

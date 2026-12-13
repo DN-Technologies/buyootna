@@ -25,7 +25,8 @@ export default function UserDetailOverview({
   const common = {
     email: user.email || '—',
     fullName: view.displayName,
-    whatsapp: user.whatsapp || '—',
+    // D26: no separate WhatsApp number → the phone (the app's WhatsApp contact uses it)
+    whatsapp: user.whatsapp || user.phone || '—',
     phone: user.phone || '—',
     lastActivity: view.lastActivity,
     lastLogin: view.lastLogin,

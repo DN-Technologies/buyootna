@@ -165,6 +165,18 @@ export interface AdminUserProperty {
   features: unknown
   savesCount?: number
   contactsCount?: number
+  // An admin's hide: when, who and why; only on a hidden ad an admin hid
+  hiding?: {
+    hiddenAt: string
+    reason: string | null
+    hiddenBy: { id: string; name: string } | null
+  }
+  // An admin's delete (D34): when, who and why; only on status DELETED
+  deletion?: {
+    deletedAt: string
+    reason: string | null
+    deletedBy: { id: string; name: string } | null
+  }
 }
 
 export interface AdminUserIdentity {

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { UserRow } from './UserTable'
 import { SuspendIcon } from './SuspendUserModal'
 
@@ -18,7 +18,8 @@ export default function ReactivateUserModal({
   onClose,
   onConfirm,
 }: ReactivateUserModalProps) {
-  const [sendNotification, setSendNotification] = useState(true)
+  // Unticked, as Figma 5634:70397
+  const [sendNotification, setSendNotification] = useState(false)
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function ReactivateUserModal({
     try {
       setLoading(true)
       await onConfirm(user, sendNotification)
+      setSendNotification(false)
       onClose()
     } catch (err) {
       console.error('Failed to reactivate user:', err)
@@ -46,12 +48,15 @@ export default function ReactivateUserModal({
   }
 
   const displayName = user.name || user.email.split('@')[0] || 'المستخدم'
+  // D20: a banned account gets the same dialog, worded for lifting a ban
+  const isBanned = user.accountStatus === 'محظور'
+  const actionLabel = isBanned ? 'إلغاء حظر المستخدم' : 'إعادة التفعيل'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-['Cairo']">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+        className="absolute inset-0 bg-black/40"
         onClick={onClose}
       />
 
@@ -74,7 +79,7 @@ export default function ReactivateUserModal({
           >
             {/* Circular Badge */}
             <div
-              className="bg-[#FFFEFA] border border-[#FFF3D6] rounded-full p-3 size-16 flex items-center justify-center shrink-0 mb-1"
+              className="bg-[#FFFEFA] rounded-full p-3 size-16 flex items-center justify-center shrink-0"
               data-node-id="5634:70400"
             >
               <SuspendIcon />
@@ -85,13 +90,14 @@ export default function ReactivateUserModal({
                 className="text-[18px] font-bold text-[#111111] leading-normal"
                 data-node-id="5634:70403"
               >
-                إعادة تفعيل الحساب
+                {isBanned ? 'إلغاء حظر المستخدم' : 'إعادة تفعيل الحساب'}
               </h3>
               <p
-                className="text-[14px] font-normal text-[#6B6A6A] leading-normal tracking-[-0.408px] max-w-md"
+                className="text-[14px] font-normal text-[#6B6A6A] leading-[1.5] tracking-[-0.408px] [text-box:trim-both_cap_alphabetic]"
                 data-node-id="5634:70404"
               >
-                هل تريد إعادة تفعيل “{displayName}” ؟ سيتمكن المستخدم من تسجيل
+                {isBanned ? 'هل تريد إلغاء حظر' : 'هل تريد إعادة تفعيل'} “
+                {displayName}” ؟ سيتمكن المستخدم من تسجيل
                 الدخول واستخدام جميع الخدمات مرة أخرى.
               </p>
             </div>
@@ -112,15 +118,13 @@ export default function ReactivateUserModal({
                 onChange={(e) => setSendNotification(e.target.checked)}
                 className="sr-only"
               />
-              <div
-                className={`size-4 rounded-xs border flex items-center justify-center transition-colors shrink-0 ${
-                  sendNotification
-                    ? 'bg-primary border-primary text-white'
-                    : 'border-[#D7D7D7] bg-white group-hover:border-[#94A3B8]'
-                }`}
-              >
-                {sendNotification && <Check className="w-3 h-3 stroke-3" />}
-              </div>
+              <img
+                src={sendNotification ? '/icons/checkbox-sm-on.svg' : '/icons/checkbox-sm-off.svg'}
+                width={16}
+                height={16}
+                alt=""
+                className="shrink-0"
+              />
               <span
                 className="text-[14px] font-medium text-[#111111] tracking-[-0.408px]"
                 data-node-id="5634:70407"
@@ -150,7 +154,7 @@ export default function ReactivateUserModal({
                 <span>جاري التفعيل...</span>
               </>
             ) : (
-              <span>إعادة التفعيل</span>
+              <span>{actionLabel}</span>
             )}
           </button>
 

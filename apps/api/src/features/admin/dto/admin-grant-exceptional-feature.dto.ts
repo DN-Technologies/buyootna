@@ -19,6 +19,12 @@ export class AdminGrantExceptionalFeatureDto {
   @Min(0)
   adsCount?: number;
 
+  // «الاعلانات المميزة» (Figma 9062:138895): ads that publish featured
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  featuredAdsCount?: number;
+
   @IsOptional()
   @IsInt()
   @Min(0)

@@ -119,6 +119,7 @@ export class AdminModerationController {
       id,
       dto?.reason,
       reqUser.userId,
+      { notifyEmail: dto?.notifyEmail, notifyApp: dto?.notifyApp },
     );
   }
 

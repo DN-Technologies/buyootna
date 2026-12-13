@@ -77,7 +77,8 @@ export default function UserTableFilters({
     >
       {/* Right side in RTL: Search Input Bar matching Figma 5634:69152 */}
       <div className="relative w-full md:w-79.5 shrink-0">
-        <div className="bg-white border border-[#ECECEC] rounded-[64px] px-3.5 py-2 flex items-center justify-between gap-2 h-9.5 transition-colors focus-within:border-gray-400">
+        <div className="bg-white border border-[#ECECEC] rounded-[64px] px-3 py-2 flex items-center gap-1.5 h-9.5 transition-colors focus-within:border-gray-400">
+          <Search className="w-5 h-5 text-[#989898] shrink-0" />
           <input
             type="text"
             value={searchQuery}
@@ -86,7 +87,6 @@ export default function UserTableFilters({
             className="w-full bg-transparent border-0 outline-none text-right font-['Cairo'] font-medium text-[13px] text-[#111111] placeholder-[#989898]"
             dir="rtl"
           />
-          <Search className="w-4.5 h-4.5 text-[#989898] shrink-0" />
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function UserTableFilters({
               }`}
             >
               <span>{getTypeLabel()}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+              <ChevronDown className="w-3 h-3 text-[#111111]" />
             </button>
 
             <TypeFilterDropdown
@@ -136,11 +136,11 @@ export default function UserTableFilters({
             className={`h-8.5 bg-white border border-[#E2E8F0] rounded-md px-2.5 py-1.5 flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer ${
               selectedStatus
                 ? 'text-[#111111] font-semibold border-gray-400 bg-gray-50'
-                : 'text-[#A0A0A0] hover:bg-[#F8FAFC]'
+                : 'text-[#111111] hover:bg-[#F8FAFC]'
             }`}
           >
             <span>{getStatusLabel()}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+            <ChevronDown className="w-3 h-3 text-[#111111]" />
           </button>
 
           <StatusFilterDropdown
@@ -166,11 +166,11 @@ export default function UserTableFilters({
             className={`h-8.5 bg-white border border-[#E2E8F0] rounded-md px-2.5 py-1.5 flex items-center gap-2 text-[14px] font-medium transition-colors cursor-pointer ${
               selectedSubscription
                 ? 'text-[#111111] font-semibold border-gray-400 bg-gray-50'
-                : 'text-[#A0A0A0] hover:bg-[#F8FAFC]'
+                : 'text-[#111111] hover:bg-[#F8FAFC]'
             }`}
           >
             <span>{getPlanLabel()}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B6A6A]" />
+            <ChevronDown className="w-3 h-3 text-[#111111]" />
           </button>
 
           <PlanFilterDropdown

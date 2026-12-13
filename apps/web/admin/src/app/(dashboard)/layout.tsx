@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Menu, X, LogOut, Loader2 } from 'lucide-react'
-import { ChevronDownIcon } from '@/components/icons/AdminIcons'
+import { Loader2 } from 'lucide-react'
 import SideNav from '@/components/SideNav'
+import TopBar from '@/components/TopBar'
 import { api } from '@/lib/api'
 import {
   clearSession,
@@ -20,7 +20,6 @@ export default function DashboardLayout({
 }) {
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false)
   const [authorized, setAuthorized] = useState(false)
   const [currentUser, setCurrentUser] = useState<StoredUser | null>(null)
 
@@ -74,8 +73,6 @@ export default function DashboardLayout({
     router.push('/auth/login')
   }
 
-  const adminName = currentUser?.name || currentUser?.email || 'مشرف'
-
   if (!authorized) {
     return (
       <div className="min-h-screen w-full flex items-center justify-center bg-white">
@@ -109,68 +106,12 @@ export default function DashboardLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Figma TopBar (node 2321:591) */}
-        <header
-          className="h-17.5 bg-white border-b border-[#ECECEC] flex items-center justify-between px-8 shrink-0 z-30"
-          dir="rtl"
-        >
-          {/* Right Side (RTL): Mobile toggle */}
-          <div className="flex items-center gap-4 flex-1">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded-lg text-[#6B6A6A] hover:bg-[#F8F9FA] transition"
-              aria-label="القائمة"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
-
-          {/* Left Side (RTL): the signed-in admin */}
-          <div className="flex items-center gap-5.5">
-            {/* Profile Dropdown Toggle matching Figma 2321:561 */}
-            <div className="relative">
-              <div
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                className="flex items-center gap-3 cursor-pointer hover:opacity-85 transition"
-              >
-                <ChevronDownIcon className="w-4 h-4 text-[#111111]" />
-                <div className="flex flex-col gap-0.5 text-right">
-                  <p className="font-['Cairo'] font-semibold text-[16px] text-[#111111] leading-[1.2]">
-                    {adminName}
-                  </p>
-                  <p className="font-['Cairo'] font-normal text-[13px] text-[#6B6A6A] leading-[1.2]">
-                    مشرف عام
-                  </p>
-                </div>
-                <div className="rounded-full w-10 h-10 bg-[#F1F5F9] border border-[#ECECEC] shrink-0 flex items-center justify-center font-['Cairo'] font-bold text-[16px] text-primary">
-                  {adminName.charAt(0)}
-                </div>
-              </div>
-
-              {/* Profile Dropdown Menu */}
-              {showProfileDropdown && (
-                <>
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setShowProfileDropdown(false)}
-                  />
-                  <div className="absolute left-0 mt-2 w-48 bg-white border border-[#ECECEC] rounded-xl shadow-lg py-1 z-20 text-right">
-                    <button
-                      onClick={handleLogout}
-                      className="w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 flex items-center justify-end gap-2 font-['Cairo'] font-semibold transition"
-                    >
-                      <span>تسجيل الخروج</span>
-                      <LogOut className="w-4 h-4" />
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        </header>
+        <TopBar
+          user={currentUser}
+          mobileMenuOpen={mobileMenuOpen}
+          onToggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)}
+          onLogout={handleLogout}
+        />
 
         {/* Scrollable Main Area */}
         <main className="flex-1 overflow-y-auto p-6 md:p-8">{children}</main>
