@@ -9,7 +9,7 @@ export default function UserDetailPageSkeleton() {
   return (
     <div className="flex flex-col gap-5 pb-10" dir="rtl">
       {/* Header, stats, and tabs shell */}
-      <div className="-mx-6 -mt-6 md:-mx-8 md:-mt-8 flex flex-col gap-4 bg-white">
+      <div className="-mx-6 -mt-6 md:-mx-8 md:-mt-8 flex flex-col gap-2 bg-white">
         <UserDetailHeader
           name=""
           email=""
@@ -17,8 +17,9 @@ export default function UserDetailPageSkeleton() {
           planLabel=""
           statusLabel="نشط"
           loading={true}
-        />
-        <UserQuickStats loading={true} />
+        >
+          <UserQuickStats loading={true} />
+        </UserDetailHeader>
         <UserDetailTabs activeTab="نظرة عامة" />
       </div>
 

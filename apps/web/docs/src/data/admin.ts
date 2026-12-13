@@ -9,6 +9,41 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-profile",
+      title: {
+        en: "An individual's details page header and overview, as in Figma",
+        ar: "رأس صفحة تفاصيل الفرد ونظرته العامة كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "الأفراد › a user opens the details page (Figma 5634:106480, cards 10749:192713): breadcrumb «إدارة الحسابات › الأفراد › name», «العودة», the name with status and «الباقة …» chips, the email, «اجراءات», then five stats in a row (الاعلانات, العقارات المباعة, الطلبات, التقييم, البلاغات from the right) above the header's line, the tabs, «البيانات الاساسية» in two columns and «معلومات النشاط» (تاريخ الانضمام, اخر تسجيل دخول, آخر نشاط), with light-yellow icon squares (owner decision D25). «رقم الواتس اب» shows the user's WhatsApp number, or their phone when none is set (D26). For an office or company identity the breadcrumb names its list.",
+        ar: "الأفراد › مستخدم يفتح صفحة التفاصيل (فيجما 5634:106480، والبطاقات 10749:192713): المسار «إدارة الحسابات › الأفراد › الاسم»، و«العودة»، والاسم مع شارتي الحالة و«الباقة …»، والبريد، و«اجراءات»، ثم خمس إحصاءات في صف (الاعلانات، العقارات المباعة، الطلبات، التقييم، البلاغات من اليمين) فوق خط الرأس، ثم التبويبات، و«البيانات الاساسية» في عمودين، و«معلومات النشاط» (تاريخ الانضمام، اخر تسجيل دخول، آخر نشاط) بمربعات أيقونات صفراء فاتحة (قرار المالك D25). ويُظهر «رقم الواتس اب» رقم واتساب المستخدم، أو هاتفه إن لم يُحدد (D26). ولهوية مكتب أو شركة يذكر المسار قائمتها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The page matches Figma 5634:106480 at 1440px (header rows on the frame's positions, cards within a few px).",
+          "The stats run الاعلانات → البلاغات from the right, inside the header.",
+          "A user without a WhatsApp number shows the phone under «رقم الواتس اب».",
+        ],
+        ar: [
+          "الصفحة مطابقة لفيجما 5634:106480 بعرض 1440px (صفوف الرأس في مواضع الإطار، والبطاقات بفارق بكسلات قليلة).",
+          "الإحصاءات من اليمين: الاعلانات ثم … البلاغات، داخل الرأس.",
+          "مستخدم بلا رقم واتساب يظهر هاتفه تحت «رقم الواتس اب».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "الأفراد › open a user: compare the page with the Figma frame; long emails are not cut at the bottom.",
+          "Open an account that also has an office identity: the identity switcher shows; pick the office: the breadcrumb says «المكاتب العقارية».",
+        ],
+        ar: [
+          "الأفراد › افتح مستخدماً: قارن الصفحة بإطار فيجما؛ ولا تُقص البريدات الطويلة من الأسفل.",
+          "افتح حساباً له هوية مكتب أيضاً: يظهر مبدّل الهويات؛ اختر المكتب: يذكر المسار «المكاتب العقارية».",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-grant-coupon",
       title: {
         en: "Grant a coupon to one user or to selected users, as in Figma",

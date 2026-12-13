@@ -42,7 +42,7 @@ export default function UserOverviewPage() {
   return (
     <div className="flex flex-col gap-5 pb-10 relative" dir="rtl">
       {/* Bleeds to cancel the dashboard shell's padding, matching PageHeader's pattern */}
-      <div className="-mx-6 -mt-6 md:-mx-8 md:-mt-8 flex flex-col gap-4 bg-white">
+      <div className="-mx-6 -mt-6 md:-mx-8 md:-mt-8 flex flex-col gap-2 bg-white">
         <UserDetailHeader
           name={view.displayName}
           email={user.email || '—'}
@@ -55,15 +55,19 @@ export default function UserOverviewPage() {
           licenseNumber={view.licenseNumber}
           location={view.location}
           backHref={`/users?type=${role.toLowerCase()}`}
+          sectionLabel={
+            role === 'COMPANY' ? 'الشركات' : role === 'OFFICE' ? 'المكاتب العقارية' : 'الأفراد'
+          }
           onActionSelect={dialogs.handleHeaderAction}
           identitySwitcher={
-            <IdentitySwitcher
+            // Only when the account has several identities: an empty slot adds space
+            (user.identities?.length ?? 0) > 1 && <IdentitySwitcher
               identities={user.identities ?? []}
               selectedId={identity?.id}
               onSelect={changeIdentity}
             />
           }
-        />
+        >
         <UserQuickStats
           userRole={role}
           stats={{
@@ -73,6 +77,7 @@ export default function UserOverviewPage() {
             servicesCount: view.servicesCount,
           }}
         />
+        </UserDetailHeader>
         <UserDetailTabs
           activeTab={activeTab}
           onTabChange={changeTab}

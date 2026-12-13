@@ -59,6 +59,8 @@ Still open:
 - [x] **D22. Which coupons the dialog lists.** Answered: the real active, unexpired codes from «أكواد الخصم» (phase 2); the three hard-coded coupons go.
 - [x] **D23. What granting a coupon means.** Answered: private: the code works only for the users it was granted to (an allowed-users list on the code, phase 2), plus the notice. A public code stays public.
 - [x] **D24. Opening the group coupon dialog.** Answered: a «منح كوبون خصم» button in the selected-rows bar, after «ارسال اشعار جماعي». Not in Figma; note for the designer.
+- [x] **D25. Icon squares on the details cards.** Answered: light yellow (`#FBEFCD`), from the newer card frame `10749:192713`, not the grey of the page frame `5634:106480`.
+- [x] **D26. «رقم الواتس اب».** Answered: show the phone. Note: `User.whatsapp` exists, so it shows that when set and the phone otherwise.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -319,15 +321,19 @@ Phase 2 for this group: as Coupoun, through `POST /admin/users/bulk/coupon`.
 
 Admin now: `users/[id]/page.tsx`, `UserDetailHeader`, `profiles/IndividualProfileOverview`, `overview/*`
 
+Design pass: breadcrumb «إدارة الحسابات › الأفراد › name» (the list's name follows the identity type), «العودة» in brand blue, the frame's chevrons and mail icon, «اجراءات», the plan chip as «الباقة …» in grey, no account type under an individual's email; the stats sit inside the header above its border, in the frame's order (الاعلانات first on the right); «البيانات الاساسية» in two columns with one divider (name, phone, type | email, WhatsApp) and «معلومات النشاط» starting with «تاريخ الانضمام», both with the yellow icon squares (D25). WhatsApp shows the phone when there's no WhatsApp number (D26). An empty identity-switcher slot no longer adds space. Checked on screen at 1440px: header rows on the frame's y (70 / 121 / 164 / stats 242), tabs and cards within 4px; an account with an office identity still shows the switcher.
+
+Left as is (not in this group's frames): the small divider before «السجل» / «ملاحظات» (marks tabs about the whole account), the navy active tab (the page frame; the tab component `10749:192888` shows gold), and «الباقة العادية» when the user has no plan. «آخر نشاط» / «اخر تسجيل دخول» come from the user's sessions, so a user who never logged in shows «—».
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:106480`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106480) | users - overview | 1440×862 | ☐ | ☐ |
-| [`10749:192713`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192713) | Frame 2147226241 | 1200×413 | ☐ | ☐ |
-| [`10749:192888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192888) | Component 24 (instance) | 1200×44 | ☐ | ☐ |
+| [`5634:106480`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106480) | users - overview | 1440×862 | ☑ | ☑ |
+| [`10749:192713`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192713) | Frame 2147226241 | 1200×413 | ☑ | ☑ |
+| [`10749:192888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10749-192888) | Component 24 (instance) | 1200×44 | ☑ | ☐ |
 
 ### Ads
 
