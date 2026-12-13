@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { AdminReportsService } from './admin-reports.service';
+import { AdminAdNoticeService } from './admin-ad-notice.service';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
@@ -21,6 +22,7 @@ describe('AdminReportsService', () => {
   };
   let notifications: { create: jest.Mock };
   let auditLog: { log: jest.Mock };
+  let adNotice: { notifyOwner: jest.Mock };
 
   const mockRow = {
     id: 'rep-1',
@@ -83,6 +85,7 @@ describe('AdminReportsService', () => {
       user: { findMany: jest.fn().mockResolvedValue([]) },
     };
     notifications = { create: jest.fn().mockResolvedValue({ id: 'notif-1' }) };
+    adNotice = { notifyOwner: jest.fn().mockResolvedValue(undefined) };
     auditLog = { log: jest.fn().mockResolvedValue(undefined) };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -91,6 +94,7 @@ describe('AdminReportsService', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: NotificationsService, useValue: notifications },
         { provide: AdminAuditLogService, useValue: auditLog },
+        { provide: AdminAdNoticeService, useValue: adNotice },
       ],
     }).compile();
 
@@ -322,6 +326,21 @@ describe('AdminReportsService', () => {
         targetUserId: 'owner-1',
         metadata: { reason: 'مخالفة' },
       });
+    });
+
+    it('passes the ticked channels to the owner notice (D33)', async () => {
+      await service.removeReportedProperty('prop-1', 'مخالفة', 'admin-1', {
+        notifyApp: true,
+      });
+
+      expect(adNotice.notifyOwner).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'DELETED',
+          ownerUserId: 'owner-1',
+          reason: 'مخالفة',
+          channels: { notifyApp: true },
+        }),
+      );
     });
   });
 

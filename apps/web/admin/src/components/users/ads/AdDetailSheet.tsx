@@ -7,13 +7,13 @@ import { AdReportItem, ReportDetailView, ReportsList } from './AdReportsTab'
 import AssignReportDialog from './AssignReportDialog'
 import ReportActionToast, { ToastState } from './ReportActionToast'
 import ConfirmActionDialog, { ConfirmActionType } from './ConfirmActionDialog'
+import { AD_ACTION_SUCCESS, runAdAction } from './runAdAction'
 import FeatureAdDialog, { featuredUntilFromDuration } from './FeatureAdDialog'
 import type { AdminUserProperty } from '@/lib/admin-users'
 import { formatArabicDate, getAdCode, getAdLabel } from '@/lib/property-labels'
 import {
   AdminModerator,
   AdminReportRow,
-  deleteReportedProperty,
   fetchPropertyReports,
   updateReport,
 } from '@/lib/admin-reports'
@@ -99,30 +99,6 @@ export default function AdDetailSheet({
     }
   }
 
-  async function handleDeleteAd() {
-    if (!confirm(`هل أنت متأكد من رغبتك في حذف الإعلان "${adLabel}"؟`)) return
-    try {
-      await deleteReportedProperty(property.id, 'تم حذف الإعلان استجابةً لبلاغ')
-      setToast({ message: 'تم حذف الإعلان بنجاح.' })
-      onRefresh?.()
-      onClose()
-    } catch (err) {
-      console.error('Failed to delete reported property:', err)
-      setToast({ message: 'حدث خطأ أثناء حذف الإعلان.' })
-    }
-  }
-
-  async function handleUnhide() {
-    try {
-      await updateProperty(property.id, { isHidden: false })
-      setToast({ message: 'تم إظهار الإعلان بنجاح.' })
-      onRefresh?.()
-    } catch (err) {
-      console.error('Failed to unhide property:', err)
-      setToast({ message: 'حدث خطأ أثناء إظهار الإعلان.' })
-    }
-  }
-
   async function handleConfirmAssign(admin: AdminModerator) {
     const report = assigningReport
     if (!report) return
@@ -160,7 +136,7 @@ export default function AdDetailSheet({
             onBack={() => setSelectedReportId(null)}
             onCloseReport={handleCloseReport}
             onAssignReport={setAssigningReport}
-            onDeleteAd={handleDeleteAd}
+            onDeleteAd={() => setConfirmAction('delete')}
           />
         ) : (
           <>
@@ -192,7 +168,7 @@ export default function AdDetailSheet({
               {property.isHidden && property.status !== 'DELETED' ? (
                 <button
                   type="button"
-                  onClick={handleUnhide}
+                  onClick={() => setConfirmAction('republish')}
                   className={outlineBtn}
                 >
                   اعادة النشر
@@ -254,30 +230,18 @@ export default function AdDetailSheet({
         <ConfirmActionDialog
           type={confirmAction}
           adLabel={adLabel}
-          code={code}
+          referenceNumber={property.referenceNumber}
           onClose={() => setConfirmAction(null)}
-          onConfirm={async ({ reason }) => {
+          onConfirm={async (payload) => {
+            await runAdAction(property, confirmAction, payload)
             setConfirmAction(null)
-            try {
-              if (confirmAction === 'delete') {
-                await deleteReportedProperty(property.id, reason)
-                setToast({ message: 'تم حذف الإعلان بنجاح.' })
-                onRefresh?.()
-                onClose()
-                return
-              }
-              if (confirmAction === 'hide') {
-                await updateProperty(property.id, { isHidden: true })
-                setToast({ message: 'تم اخفاء الإعلان بنجاح.' })
-              } else {
-                await updateProperty(property.id, { status: 'ACTIVE' })
-                setToast({ message: 'تم اعادة نشر الإعلان بنجاح.' })
-              }
-              onRefresh?.()
-            } catch (err) {
-              console.error(`Failed to ${confirmAction} property:`, err)
-              setToast({ message: 'حدث خطأ أثناء تنفيذ الإجراء.' })
+            onRefresh?.()
+            if (confirmAction === 'delete') {
+              onClose()
+              return
             }
+            setSelectedReportId(null)
+            setToast({ message: AD_ACTION_SUCCESS[confirmAction] })
           }}
         />
       )}

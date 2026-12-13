@@ -5,6 +5,10 @@ import { NotificationsService } from '../../../notifications/notifications.servi
 import { AdminReportsFilterDto } from '../../dto/admin-reports-filter.dto';
 import { AdminReportUpdateDto } from '../../dto/admin-report-update.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
+import {
+  AdminAdNoticeService,
+  AdNoticeChannels,
+} from './admin-ad-notice.service';
 import { removeReelComment } from '../../../reels/reels.rules';
 import { deletedRowKeptUntil } from '../../../stories/stories.rules';
 import { findOwnedIdentity } from '../users/admin-persona.util';
@@ -151,6 +155,7 @@ export class AdminReportsService {
     private readonly prisma: PrismaService,
     private readonly notificationsService: NotificationsService,
     private readonly auditLog: AdminAuditLogService,
+    private readonly adNotice: AdminAdNoticeService,
   ) {}
 
   async getReports(filters: AdminReportsFilterDto) {
@@ -397,6 +402,7 @@ export class AdminReportsService {
     propertyId: string,
     reason?: string,
     adminUserId?: string,
+    channels: AdNoticeChannels = {},
   ) {
     const existing = await this.prisma.property.findUnique({
       where: { id: propertyId },
@@ -419,6 +425,18 @@ export class AdminReportsService {
       targetUserId: existing?.identity?.userId,
       metadata: reason ? { reason } : undefined,
     });
+
+    // D33: tell the owner, on the channels ticked in the dialog
+    if (existing) {
+      await this.adNotice.notifyOwner({
+        action: 'DELETED',
+        ownerUserId: existing.identity?.userId,
+        identityId: existing.identityId,
+        referenceNumber: existing.referenceNumber,
+        reason,
+        channels,
+      });
+    }
 
     return { message: 'تم حذف الإعلان بنجاح' };
   }

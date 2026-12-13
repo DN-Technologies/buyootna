@@ -15,6 +15,7 @@ import { AdminVerificationsService } from './services/users/admin-verifications.
 import { AdminReportsService } from './services/moderation/admin-reports.service';
 import { AdminAuditLogService } from './services/audit/admin-audit-log.service';
 import { AdminPropertiesService } from './services/moderation/admin-properties.service';
+import { AdminAdNoticeService } from './services/moderation/admin-ad-notice.service';
 import { AdminRequestsService } from './services/user-profile/admin-requests.service';
 import { AdminExhibitionService } from './services/user-profile/admin-exhibition.service';
 import { AdminPlansService } from './services/billing/admin-plans.service';
@@ -57,6 +58,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     AdminReportsService,
     AdminAuditLogService,
     AdminPropertiesService,
+    AdminAdNoticeService,
     AdminRequestsService,
     AdminExhibitionService,
     AdminPlansService,

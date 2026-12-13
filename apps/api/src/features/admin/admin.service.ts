@@ -157,11 +157,13 @@ export class AdminService {
     propertyId: string,
     reason?: string,
     adminUserId?: string,
+    channels?: { notifyEmail?: boolean; notifyApp?: boolean },
   ) {
     return this.adminReportsService.removeReportedProperty(
       propertyId,
       reason,
       adminUserId,
+      channels,
     );
   }
 

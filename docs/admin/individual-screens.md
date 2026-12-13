@@ -67,6 +67,7 @@ Still open:
 - [x] **D30. Ads credits row.** Answered: three cards as the frame, no «باقة إعلانات» button; «/ total» and featured ads left come in phase 2 (the wallet doesn't track them), «—» meanwhile.
 - [x] **D31. Admin line in «اسناد البلاغ».** Answered: the admin's email under the name for now; the frame's job titles («مشرف عام», «مسؤول الدعم الفني») come in phase 2 with admin roles.
 - [x] **D32. «تراجع» after closing a report.** Answered: no undo for now (the API can't reopen a report, and the reporter is told it was closed); reopening goes to phase 2.
+- [x] **D33. Reason and «ارسال اشعار» on the delete / hide / republish ad dialogs.** Answered: wire them now. The API takes `reason`, `notifyEmail` and `notifyApp` on delete, hide and republish; the reason goes to the audit log, and the owner gets an in-app notice (with push) and/or an email only on the ticked channels, best effort.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -401,15 +402,21 @@ Phase 2 for this group: admin job titles (D31); reopening a report (D32); attach
 
 Admin now: `ads/ConfirmActionDialog`, `ads/FeatureAdDialog`, `reports/AssignUserReportDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass: one dialog for the three frames (icon circle, title, text with the ad's full number, «السبب (اختياري)», the two notice boxes, buttons). It stays open while saving and shows the API's error if the action fails (it used to close first and fail silently on the cards). «اعادة النشر» on a hidden ad and «حذف الاعلان» in a report's details now open these dialogs too (the report used the browser's confirm box).
+
+Backend (D33): `AdminUpdatePropertyDto` and `AdminRemovePropertyDto` take `reason`, `notifyEmail`, `notifyApp`; new `AdminAdNoticeService` tells the owner (persona of the ad) in the app with a push, and/or by email (reason escaped), never failing the action. Tests: notice service, properties service, reports service, controller and facade.
+
+Checked locally: dialogs 500px wide, 493px tall against 500 for hide and republish (the delete one grows a line with a long ad name); hiding with a reason and «داخل التطبيق.» left the owner «تم إخفاء إعلانك … السبب: …» and `PROPERTY_HIDDEN {reason}` in the log; republish and delete sent their notices too. Email checked in unit tests only (no mail sent from local).
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:112538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112538) | delete ad popup | 500×500 | ☐ | ☐ |
-| [`5634:112642`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112642) | hide ad popup | 500×500 | ☐ | ☐ |
-| [`5634:112702`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112702) | hide ad popup | 500×500 | ☐ | ☐ |
+| [`5634:112538`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112538) | delete ad popup | 500×500 | ☑ | ☑ |
+| [`5634:112642`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112642) | hide ad popup | 500×500 | ☑ | ☑ |
+| [`5634:112702`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112702) | hide ad popup | 500×500 | ☑ | ☑ |
 
 ### Deleted ad
 

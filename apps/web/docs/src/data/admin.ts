@@ -9,6 +9,45 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-ad-actions-notify-owner",
+      title: {
+        en: "Delete, hide and republish an ad with a reason and an optional notice to the owner",
+        ar: "حذف الإعلان وإخفاؤه وإعادة نشره مع سبب وإشعار اختياري للمالك",
+      },
+      priority: "P1",
+      story: {
+        en: "From a user's ad card or ad sheet, «حذف», «اخفاء» and «اعادة النشر» open the dialogs of Figma 5634:112538 / 112642 / 112702. The reason (optional) is kept in the admin log. Ticking «البريد الالكتروني.» emails the owner and «داخل التطبيق.» sends an in-app notice with a push, each naming the ad's number and the reason; nothing is sent when no box is ticked (owner decision D33). If the action fails the dialog stays open and shows why. «اعادة النشر» shows a hidden ad again, or puts an ended or closed ad back live.",
+        ar: "من بطاقة إعلان المستخدم أو نافذته، تفتح «حذف» و«اخفاء» و«اعادة النشر» نوافذ فيجما 5634:112538 / 112642 / 112702. يُحفظ السبب (اختياري) في سجل الإدارة. وتحديد «البريد الالكتروني.» يرسل بريداً للمالك، و«داخل التطبيق.» يرسل إشعاراً داخل التطبيق مع تنبيه على الجوال، وكلاهما يذكر رقم الإعلان والسبب؛ ولا يُرسل شيء إن لم يُحدَّد أي خيار (قرار المالك D33). وإن فشل الإجراء تبقى النافذة مفتوحة وتعرض السبب. و«اعادة النشر» تُظهر الإعلان المخفي، أو تعيد الإعلان المنتهي أو المغلق إلى النشر.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The three dialogs match their frames at 1440px.",
+          "Hide with «داخل التطبيق.» ticked: the owner gets «تم إخفاء إعلانك» with the reason; the log has PROPERTY_HIDDEN with the reason.",
+          "Republish and delete send «تمت إعادة نشر إعلانك» / «تم حذف إعلانك» on the ticked channels only.",
+          "With no box ticked the owner gets nothing.",
+          "A failed action keeps the dialog open with the error.",
+        ],
+        ar: [
+          "النوافذ الثلاث مطابقة لإطاراتها بعرض 1440px.",
+          "الإخفاء مع تحديد «داخل التطبيق.»: يصل المالك «تم إخفاء إعلانك» مع السبب، ويُسجَّل PROPERTY_HIDDEN مع السبب.",
+          "إعادة النشر والحذف ترسلان «تمت إعادة نشر إعلانك» / «تم حذف إعلانك» على الخيارات المحددة فقط.",
+          "إن لم يُحدَّد أي خيار لا يصل المالك شيء.",
+          "إن فشل الإجراء تبقى النافذة مفتوحة مع رسالة الخطأ.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Beta, hide a test user's ad with a reason and «داخل التطبيق.»; check the notice on that user's phone, then «اعادة النشر» it.",
+          "Delete a test ad with «البريد الالكتروني.» ticked; check the owner's inbox.",
+        ],
+        ar: [
+          "على النسخة التجريبية أخفِ إعلان مستخدم تجريبي مع سبب و«داخل التطبيق.»، وتحقق من الإشعار على جواله، ثم «اعادة النشر».",
+          "احذف إعلاناً تجريبياً مع تحديد «البريد الالكتروني.»، وتحقق من بريد المالك.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-ad-reports-tab",
       title: {
         en: "Reports on an ad: list, details, assign and close, as in Figma",

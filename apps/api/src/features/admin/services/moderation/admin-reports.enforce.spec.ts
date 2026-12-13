@@ -4,6 +4,7 @@ import type { PrismaService } from '../../../../core/prisma/prisma.service';
 import type { NotificationsService } from '../../../notifications/notifications.service';
 import type { AdminAuditLogService } from '../audit/admin-audit-log.service';
 import { AdminReportsService } from './admin-reports.service';
+import type { AdminAdNoticeService } from './admin-ad-notice.service';
 
 /** «حذف المحتوى وإيقاف الحساب»: removing what a report is about. */
 describe('AdminReportsService.removeReportedContent', () => {
@@ -23,6 +24,7 @@ describe('AdminReportsService.removeReportedContent', () => {
     prisma,
     {} as NotificationsService,
     auditLog as unknown as AdminAuditLogService,
+    { notifyOwner: jest.fn() } as unknown as AdminAdNoticeService,
   );
   const report = (over: Record<string, unknown>) => ({
     id: 'rep-1',

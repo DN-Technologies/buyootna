@@ -12,9 +12,9 @@ import {
   getStatusBadge,
   typeLabels,
 } from '@/lib/property-labels'
-import { deleteReportedProperty } from '@/lib/admin-reports'
 import { updateProperty } from '@/lib/admin-properties'
 import ConfirmActionDialog, { ConfirmActionType } from './ConfirmActionDialog'
+import { runAdAction } from './runAdAction'
 import FeatureAdDialog, { featuredUntilFromDuration } from './FeatureAdDialog'
 
 // نسخ (copy) has no confirmation design and no backend API — left as a
@@ -32,15 +32,6 @@ export default function UserAdCard({
     null,
   )
   const [showFeatureDialog, setShowFeatureDialog] = useState(false)
-
-  async function handleUnhide() {
-    try {
-      await updateProperty(property.id, { isHidden: false })
-      onRefresh?.()
-    } catch (err) {
-      console.error('Failed to unhide property:', err)
-    }
-  }
 
   const badge = getStatusBadge(property)
   const typeLabel = typeLabels[property.type] || property.type
@@ -126,7 +117,7 @@ export default function UserAdCard({
           عرض التفاصيل
         </button>
         {property.isHidden && !isDeleted && (
-          <button type="button" onClick={handleUnhide} className={outline}>
+          <button type="button" onClick={() => setConfirmAction('republish')} className={outline}>
             اعادة النشر
           </button>
         )}
@@ -186,22 +177,12 @@ export default function UserAdCard({
         <ConfirmActionDialog
           type={confirmAction}
           adLabel={adLabel}
-          code={code}
+          referenceNumber={property.referenceNumber}
           onClose={() => setConfirmAction(null)}
-          onConfirm={async ({ reason }) => {
+          onConfirm={async (payload) => {
+            await runAdAction(property, confirmAction, payload)
             setConfirmAction(null)
-            try {
-              if (confirmAction === 'delete') {
-                await deleteReportedProperty(property.id, reason)
-              } else if (confirmAction === 'hide') {
-                await updateProperty(property.id, { isHidden: true })
-              } else {
-                await updateProperty(property.id, { status: 'ACTIVE' })
-              }
-              onRefresh?.()
-            } catch (err) {
-              console.error(`Failed to ${confirmAction} property:`, err)
-            }
+            onRefresh?.()
           }}
         />
       )}
