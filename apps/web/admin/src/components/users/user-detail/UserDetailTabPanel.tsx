@@ -67,7 +67,7 @@ export default function UserDetailTabPanel({
       )
     case 'المعرض':
       return <UserExhibitionTabContent userId={userId} identityId={identityId} />
-    case 'الباقة':
+    case 'الباقات':
       return <UserPackagesTabContent userId={userId} identityId={identityId} />
     case 'الفواتير والخصم':
       return (

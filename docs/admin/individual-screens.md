@@ -70,6 +70,7 @@ Still open:
 - [x] **D33. Reason and «ارسال اشعار» on the delete / hide / republish ad dialogs.** Answered: wire them now. The API takes `reason`, `notifyEmail` and `notifyApp` on delete, hide and republish; the reason goes to the audit log, and the owner gets an in-app notice (with push) and/or an email only on the ticked channels, best effort.
 - [x] **D34. Deleted ads.** Answered: snapshot on delete. An admin's delete keeps a copy of the ad in `PropertyDeletionLog` (`snapshot`, `deletedByAdminId`, plus `identityId`; additive migration `20261213124659_property_deletion_snapshot`), and the user's details send those ads with status `DELETED` and who / when / why. Live ad queries and the app are untouched. Only ads deleted after the deploy appear; an owner's own deletes keep no copy; reports on a deleted ad lose their link (as before), so its «البلاغات» tab is empty.
 - [x] **D35. «تحميل» on a service invoice.** Answered: a printable invoice. The admin prints the invoice as the app's (company, invoice and client, service, items, totals) from the page, and the browser's «Save as PDF» makes the file; no API PDF.
+- [x] **D36. «الباقات» credit cards.** Answered: the free ad and one card per tier, «اعلان مجاني / عادي / فضي / ذهبي», in the newest frame's styles (10700:253888 shows «مجاني / اساسي / ذهبي»; silver gets a neutral tone of its own).
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -567,14 +568,20 @@ Checked locally: the box at (321, 205) 798×615, as the frame; Escape leaves the
 
 Admin now: `packages/UserPackagesTabContent`, `packages/UpgradePackageDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`10700:253888`, the newer of the two frames): the tab is «الباقات»; «رصيد الاعلانات» with «ترقية الباقة», the four credit cards (D36) and «الاعلان المجاني مستخدم / متاح.»; «سجل الباقات» with «تصدير الكل» and the history two to a row: dot, plan, «تاريخ الانتهاء» / «منتهية في», ID, the used-ads bar (navy, or red when finished) and «20/5» (the total, then the ads used).
+
+Backend: the wallet's history items add `totalAds` (as the active slots already had) and an expired one says «منتهية في: …»; dates in Latin digits. Only the admin and the testing portal read `dateText`; the app formats its own dates.
+
+The «ترقية الباقة» popup is the next group.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:107233`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107233) | users - plans | 1440×1002 | ☐ | ☐ |
-| [`10700:253888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253888) | users - plans | 1440×1002 | ☐ | ☐ |
+| [`5634:107233`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-107233) | users - plans | 1440×1002 | ☑ | ☑ |
+| [`10700:253888`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=10700-253888) | users - plans | 1440×1002 | ☑ | ☑ |
 
 ### Plans (packages popup)
 

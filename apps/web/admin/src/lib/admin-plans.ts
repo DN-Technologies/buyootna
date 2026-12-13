@@ -52,6 +52,8 @@ export interface AdminWalletHistoryItem {
   dateText: string
   createdAt: string
   adsRemaining: number
+  // What the bundle started with (the bar: used of total)
+  totalAds?: number
 }
 
 export interface AdminUserWallet {

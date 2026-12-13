@@ -166,7 +166,8 @@ export class PlansService {
       if (!s.expiresAt) {
         expiryDate.setDate(expiryDate.getDate() + (s.plan.durationDays || 30));
       }
-      const formattedExpiry = expiryDate.toLocaleDateString('ar-EG', {
+      // Latin digits, as the admin's other dates («23 ديسمبر 2026»)
+      const formattedExpiry = expiryDate.toLocaleDateString('ar-EG-u-nu-latn', {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
@@ -180,11 +181,16 @@ export class PlansService {
         status: isActive ? 'ACTIVE' : 'EXPIRED',
         dateText: isActive
           ? `تاريخ الانتهاء: ${formattedExpiry}`
-          : `تاريخ الانتهاء: ${formattedExpiry}`,
+          : `منتهية في: ${formattedExpiry}`,
         createdAt: s.createdAt,
         // The app formats the dates itself (western digits, «من ← إلى»)
         expiresAt: expiryDate,
         adsRemaining: s.adsRemaining,
+        // What the bundle started with, as the slots below (the admin's
+        // «سجل الباقات» bar: used of total)
+        totalAds:
+          s.invoice?.planPackage?.adsCount ??
+          Math.max(s.plan.maxActiveAds, s.adsRemaining),
       };
     });
 

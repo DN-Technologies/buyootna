@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-plans-tab",
+      title: {
+        en: "A user's «الباقات» tab: credits per tier and plan history with usage, as in Figma",
+        ar: "تبويب «الباقات» للمستخدم: الرصيد لكل فئة وسجل الباقات مع الاستهلاك، كما في فيجما",
+      },
+      priority: "P2",
+      story: {
+        en: "User details › الباقات (Figma 10700:253888): «رصيد الاعلانات» shows four cards, the free ad and each tier's ads left («اعلان مجاني / عادي / فضي / ذهبي», owner decision D36), and whether the free ad is used. «سجل الباقات» lists each bundle two to a row with its end date («منتهية في» once over), ID, a bar of the ads used and «total/used». «تصدير الكل» downloads the history.",
+        ar: "تفاصيل المستخدم › الباقات (فيجما 10700:253888): يعرض «رصيد الاعلانات» أربع بطاقات، الإعلان المجاني والمتبقي من كل فئة («اعلان مجاني / عادي / فضي / ذهبي»، قرار المالك D36)، وهل استُخدم الإعلان المجاني. ويسرد «سجل الباقات» كل باقة، اثنتين في الصف، بتاريخ انتهائها («منتهية في» بعد انتهائها) ورقمها وشريط الإعلانات المستخدمة و«الإجمالي/المستخدم». و«تصدير الكل» ينزّل السجل.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The four cards show the wallet's free ad and each tier's ads left.",
+          "A finished bundle shows a red full bar and «منتهية في»; an active one a navy bar of the ads used.",
+          "Dates use Latin digits.",
+        ],
+        ar: [
+          "تعرض البطاقات الأربع الإعلان المجاني والمتبقي من كل فئة.",
+          "الباقة المنتهية بشريط أحمر ممتلئ و«منتهية في»، والفعّالة بشريط كحلي بقدر الإعلانات المستخدمة.",
+          "التواريخ بالأرقام اللاتينية.",
+        ],
+      },
+      testScenarios: {
+        en: ["Open a user with bundles › الباقات; post an ad on the app and check the bar and «total/used» move."],
+        ar: ["افتح مستخدماً له باقات › الباقات؛ انشر إعلاناً من التطبيق وتحقق من تغيّر الشريط و«الإجمالي/المستخدم»."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-service-invoices",
       title: {
         en: "A user's service invoices under الطلبات › «فواتير الخدمات», printable",

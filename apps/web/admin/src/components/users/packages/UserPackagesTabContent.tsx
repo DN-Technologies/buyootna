@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Download } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import UpgradePackageDialog from './UpgradePackageDialog'
 import { AdminUserWallet, fetchUserWallet } from '@/lib/admin-plans'
 
@@ -61,144 +61,159 @@ export default function UserPackagesTabContent({
     )
   }
 
+  // D36: the free ad, then one card per tier (Figma 10700:253888's styles)
+  const cards = [
+    { label: 'اعلان مجاني', value: wallet.freeAdsRemaining, className: 'bg-[#E4F6E2]' },
+    { label: 'اعلان عادي', value: wallet.balanceCounts.regular, className: 'bg-[#E2EBF6]' },
+    { label: 'اعلان فضي', value: wallet.balanceCounts.silver, className: 'bg-[#EEF0F3]' },
+    {
+      label: 'اعلان ذهبي',
+      value: wallet.balanceCounts.gold,
+      className: 'bg-linear-to-l from-[#FACC15] to-[#FF8D28]',
+    },
+  ]
+
   return (
-    <div className="flex flex-col gap-6 w-full font-['Cairo']" dir="rtl">
-      {/* Section 1: Ads Balance */}
-      <div className="bg-white border border-[#ECECEC] rounded-xl p-5 flex flex-col gap-5 w-full">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 w-full">
-          <h3 className="text-[16px] font-bold text-[#111111]">
+    <div className="flex flex-col gap-5 w-full font-['Cairo']" dir="rtl">
+      {/* Figma 10700:253888: رصيد الاعلانات */}
+      <section className="bg-white border border-[#ECECEC] rounded-lg flex flex-col gap-6 pb-6 w-full">
+        <div className="border-b border-[#ECECEC] flex items-center justify-between px-5 py-3">
+          <h3 className="text-[18px] font-bold leading-[1.5] tracking-[-0.408px] text-[#111111]">
             رصيد الاعلانات
           </h3>
           <button
             type="button"
             onClick={() => setUpgradeDialogOpen(true)}
-            className="text-primary text-[13px] font-bold flex items-center gap-1 hover:underline cursor-pointer"
+            className="h-8 flex items-center gap-1.5 px-2 rounded-3xl cursor-pointer hover:bg-[#F1F5F9]"
           >
-            <ArrowUpRight className="w-4 h-4" />
-            <span>ترقية الباقة</span>
+            <span className="h-2.5 flex items-center text-[14px] font-bold leading-none tracking-[-0.408px] text-primary">
+              ترقية الباقة
+            </span>
+            <img src="/icons/plan-upgrade.svg" width={16} height={16} alt="" />
           </button>
         </div>
 
-        {/* Balance Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-          {/* Card 1: Normal */}
-          <div className="bg-[#F8FAFC] border border-[#ECECEC] rounded-xl p-4 flex flex-col justify-between h-24 text-right">
-            <span className="text-[20px] font-bold text-[#111111]">
-              {wallet.balanceCounts.regular}
-            </span>
-            <span className="text-[14px] font-medium text-[#6B6A6A]">
-              اعلان عادي
-            </span>
-          </div>
-
-          {/* Card 2: Silver */}
-          <div className="bg-[#F8FAFC] border border-[#ECECEC] rounded-xl p-4 flex flex-col justify-between h-24 text-right">
-            <span className="text-[20px] font-bold text-[#111111]">
-              {wallet.balanceCounts.silver}
-            </span>
-            <span className="text-[14px] font-medium text-[#6B6A6A]">
-              اعلان فضي
-            </span>
-          </div>
-
-          {/* Card 3: Gold */}
-          <div className="bg-[#FFB81C] rounded-xl p-4 flex flex-col justify-between h-24 text-right shadow-sm">
-            <span className="text-[20px] font-bold text-[#111111]">
-              {wallet.balanceCounts.gold}
-            </span>
-            <span className="text-[14px] font-bold text-[#111111]">
-              اعلان ذهبي
-            </span>
-          </div>
+        <div className="flex items-stretch gap-2.5 px-5">
+          {cards.map((c) => (
+            <div key={c.label} className={`flex-1 min-w-0 rounded-lg px-4 py-3 ${c.className}`}>
+              <div className="flex flex-col gap-3 py-1.5 text-right text-[#111111]">
+                <p className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]">
+                  {c.label}
+                </p>
+                <p className="text-[16px] font-bold leading-none">{c.value}</p>
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* Free Ad status */}
-        <div className="flex items-center gap-2 text-[13px] font-medium text-[#111111] pt-1">
-          <CheckCircle2
-            className={`w-4 h-4 shrink-0 ${
-              wallet.freeAdsRemaining > 0 ? 'text-[#018B1B]' : 'text-[#6B6A6A]'
-            }`}
+        <div className="flex items-center gap-1.5 px-6">
+          <img
+            src="/icons/plan-free-check.svg"
+            width={15}
+            height={15}
+            alt=""
           />
-          <span>
-            {wallet.freeAdsRemaining > 0
-              ? `الاعلان المجاني متاح (${wallet.freeAdsRemaining}).`
-              : 'الاعلان المجاني مستخدم.'}
-          </span>
+          <p className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] text-[#111111]">
+            {wallet.freeAdsRemaining > 0 ? (
+              <>
+                الاعلان&nbsp;<b>المجاني</b>&nbsp;متاح.
+              </>
+            ) : (
+              <>
+                الاعلان&nbsp;<b>المجاني</b>&nbsp;مستخدم.
+              </>
+            )}
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Section 2: Package History */}
-      <div className="bg-white border border-[#ECECEC] rounded-xl p-5 flex flex-col gap-5 w-full">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 w-full">
-          <h3 className="text-[16px] font-bold text-[#111111]">سجل الباقات</h3>
+      {/* Figma 10700:253888: سجل الباقات */}
+      <section className="bg-white border border-[#ECECEC] rounded-lg flex flex-col gap-4 w-full">
+        <div className="border-b border-[#ECECEC] flex items-center justify-between gap-1.5 px-5 py-3">
+          <h3 className="text-[16px] font-bold leading-[1.5] tracking-[-0.408px] text-[#111111]">
+            سجل الباقات
+          </h3>
           <button
             type="button"
             onClick={() => exportHistoryCsv(wallet)}
             disabled={wallet.history.length === 0}
-            className="h-9 px-3.5 flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[13px] font-semibold text-[#111111] hover:bg-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="h-8.5 flex items-center gap-2 px-3 rounded-xl border border-[#E2E8F0] bg-white cursor-pointer hover:bg-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Download className="w-4 h-4 text-[#111111]" />
-            <span>تصدير الكل</span>
+            <img src="/icons/export-download.svg" width={16} height={16} alt="" />
+            <span className="h-2.5 flex items-center text-[14px] font-bold leading-none tracking-[-0.408px] text-[#111111]">
+              تصدير الكل
+            </span>
           </button>
         </div>
 
-        {/* History Items List */}
         {wallet.history.length === 0 ? (
-          <p className="text-[13px] text-[#6B6A6A] text-center py-6">
+          <p className="text-[13px] text-[#6B6A6A] text-center pb-6">
             لا يوجد سجل باقات لهذا المستخدم.
           </p>
         ) : (
-          <div className="flex flex-col gap-3 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-3 px-5 pb-4">
             {wallet.history.map((item) => {
-              const isExpired = item.status === 'EXPIRED'
+              const expired = item.status === 'EXPIRED'
+              const total = Math.max(item.totalAds ?? item.adsRemaining, item.adsRemaining, 1)
+              const used = Math.max(0, total - item.adsRemaining)
+              // A finished bundle's bar is full (Figma's red «منتهية»)
+              const percent = expired ? 100 : Math.round((used / total) * 100)
               return (
-                <div
-                  key={item.id}
-                  className="bg-[#F8FAFC] border border-[#ECECEC] rounded-xl p-4 flex flex-col gap-3 w-full"
-                >
-                  <div className="flex items-start justify-between gap-4 w-full flex-wrap">
-                    {/* Right Info */}
-                    <div className="flex flex-col gap-1 text-right">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`size-2 rounded-full ${
-                            isExpired ? 'bg-[#DC2626]' : 'bg-[#018B1B]'
-                          }`}
-                        />
-                        <span className="text-[15px] font-bold text-[#111111]">
+                <div key={item.id} className="bg-[#F8FAFC] rounded-lg p-4 flex flex-col gap-3">
+                  <div className="flex items-end justify-between gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <img
+                        src={expired ? '/icons/plan-dot-expired.svg' : '/icons/plan-dot-active.svg'}
+                        width={6}
+                        height={9}
+                        alt=""
+                        className="mt-0.5 shrink-0"
+                      />
+                      <div className="flex flex-col gap-2.5 text-right min-w-0">
+                        <p className="h-2.5 flex items-center text-[14px] font-semibold leading-none tracking-[0.28px] text-[#111111]">
                           {item.planName}
-                        </span>
+                        </p>
+                        <p className="text-[13px] font-medium leading-[1.2] text-[#6B6A6A]">
+                          {item.dateText}
+                        </p>
                       </div>
-                      <span className="text-[12px] font-medium text-[#6B6A6A] pr-4">
-                        {item.dateText}
-                      </span>
                     </div>
-
-                    {/* Left Info */}
-                    <div className="flex flex-col items-end gap-1 text-left">
-                      <span className="text-[12px] font-medium text-[#6B6A6A]">
-                        {item.displayId}
-                      </span>
-                      <span className="text-[12px] font-medium text-[#6B6A6A]">
-                        رصيد الاعلانات {item.adsRemaining}
+                    <p className="text-[14px] font-medium leading-[1.2] text-[#6B6A6A] whitespace-nowrap pb-px" dir="ltr">
+                      {item.displayId}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-1.5 pr-4">
+                    <div
+                      className="h-1 rounded-lg bg-[#F0F4F9] overflow-hidden"
+                      role="progressbar"
+                      aria-label="رصيد الاعلانات المستخدم"
+                      aria-valuenow={used}
+                      aria-valuemin={0}
+                      aria-valuemax={total}
+                    >
+                      <div
+                        className={`h-full rounded-lg ${
+                          expired
+                            ? 'bg-linear-to-r from-[#F9A6AA] to-[#E7000B] to-[76%]'
+                            : 'bg-linear-to-r from-[#3170B3] to-[#15304D] to-[76%]'
+                        }`}
+                        style={{ width: `${percent}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[13px] leading-[1.2]">
+                      <span className="font-medium text-[#6B6A6A]">رصيد الاعلانات</span>
+                      {/* «20/5» as the frame: the total, then the ads used */}
+                      <span className="font-semibold text-[#111111]" dir="ltr">
+                        {total}/{used}
                       </span>
                     </div>
                   </div>
-
-                  {/* Progress Indicator Bar */}
-                  <div
-                    className={`h-1 w-full rounded-full ${
-                      isExpired ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
-                    }`}
-                  />
                 </div>
               )
             })}
           </div>
         )}
-      </div>
+      </section>
 
       <UpgradePackageDialog
         open={upgradeDialogOpen}
