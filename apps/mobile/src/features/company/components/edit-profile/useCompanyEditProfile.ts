@@ -1,7 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { useEditProfileToast } from '@/features/business-edit-profile/EditProfileToast';
+import {
+  PHONE_NOT_VERIFIED_MESSAGE,
+  useBusinessPhoneCheck,
+} from '@/features/business-edit-profile/useBusinessPhoneCheck';
 import apiClient from '@/shared/api/api';
 import {
   type LoginMethod,
@@ -15,10 +20,7 @@ import {
   normalizeEmail,
   useEmailVerification,
 } from '@/shared/hooks/verification/useEmailVerification';
-import {
-  localPhone,
-  usePhoneVerification,
-} from '@/shared/hooks/verification/usePhoneVerification';
+import { localPhone } from '@/shared/hooks/verification/usePhoneVerification';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -77,8 +79,9 @@ const formatKuwaitPhone = (val?: string | null) => {
 
 /**
  * Company Edit Profile's form and saving. A changed phone or email is a new
- * sign-in identifier: the phone is proven with an SMS code and the email
- * with an emailed code BEFORE anything saves (the same rule the individual
+ * sign-in identifier: the phone is proven with an SMS code («ارسال رمز
+ * التحقق», Figma 10629:85557) and the email with an emailed code BEFORE
+ * anything saves (the same rule the individual
  * edit-profile follows -- the API refuses an unverified change with 400).
  * User fields then go to PATCH /users/profile; company/licence fields (and
  * any picked logo/licence files) go to PATCH /identities/:id as multipart.
@@ -156,9 +159,6 @@ export function useCompanyEditProfile() {
   // As on the individual's edit profile: unknown (not loaded) doesn't block
   const phoneRequired = loginMethod !== null && loginMethod !== 'EMAIL';
 
-  const isNewPhone = (value: string) =>
-    localPhone(value) !== '' && localPhone(value) !== localPhone(user?.phone);
-
   const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
   const isEmailUnverified = (value: string) => {
     const email = normalizeEmail(value);
@@ -169,18 +169,13 @@ export function useCompanyEditProfile() {
     );
   };
 
-  // The rest of the save waits here while a new phone is being verified
-  const pendingSave = useRef<ProfileFormData | null>(null);
-  const phoneCheck = usePhoneVerification(async () => {
-    setPhoneVerified(true);
-    await useAuthStore.getState().refreshProfile();
-    const pending = pendingSave.current;
-    pendingSave.current = null;
-    if (pending) {
-      await save(pending);
-    } else {
-      showAlert('نجاح', 'تم التحقق من رقم الهاتف');
-    }
+  // The page's toasts, and the phone proven before saving
+  const { toast, show: showToast } = useEditProfileToast();
+  const phone = useBusinessPhoneCheck({
+    phone: form.watch('phone') ?? '',
+    accountPhone: user?.phone,
+    savedPhoneUnverified: phoneVerified === false,
+    showToast,
   });
 
   const emailCheck = useEmailVerification(async (email) => {
@@ -292,10 +287,9 @@ export function useCompanyEditProfile() {
       showAlert('تنبيه', PHONE_REQUIRED_MESSAGE);
       return;
     }
-    if (isNewPhone(data.phone)) {
-      pendingSave.current = data;
-      const opened = await phoneCheck.start(formatKuwaitPhone(data.phone));
-      if (!opened) pendingSave.current = null;
+    // «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»
+    if (phone.blocksSave) {
+      showToast('warning', PHONE_NOT_VERIFIED_MESSAGE);
       return;
     }
     await save(data);
@@ -306,7 +300,6 @@ export function useCompanyEditProfile() {
     (isDirty || identityChanged || !!logoFile || cover.dirty) &&
     !isSubmitting;
 
-  const phoneChanged = isNewPhone(form.watch('phone') ?? '');
   const emailValue = form.watch('email') ?? '';
   const emailNeedsCode =
     isEmailUnverified(emailValue) && EMAIL_PATTERN.test(emailValue.trim());
@@ -325,13 +318,8 @@ export function useCompanyEditProfile() {
     setLogoFile,
     // Verification
     phoneRequired,
-    phoneChanged,
-    needsPhoneVerification:
-      !phoneChanged && !!user?.phone && phoneVerified === false,
-    verifySavedPhone: () => {
-      if (user?.phone) void phoneCheck.start(user.phone);
-    },
-    phoneCheck,
+    phone,
+    toast,
     emailNeedsCode,
     sendEmailCode: () => {
       void emailCheck.start(emailValue.trim());

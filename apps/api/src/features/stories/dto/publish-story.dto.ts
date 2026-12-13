@@ -1,5 +1,16 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsBoolean,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateNested,
+} from 'class-validator';
+
+import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
+import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
 
@@ -16,4 +27,32 @@ export class PublishStoryDto {
   @IsOptional()
   @IsUUID()
   propertyId?: string;
+
+  @ApiPropertyOptional({
+    type: StoryAudienceDto,
+    description:
+      'Business Stories A1: who may see it (default everyone). Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryAudienceDto)
+  audience?: StoryAudienceDto;
+
+  @ApiPropertyOptional({
+    type: StoryPollDto,
+    description:
+      'Business Stories B2 «استطلاع». Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryPollDto)
+  poll?: StoryPollDto;
+
+  @ApiPropertyOptional({
+    description:
+      'Business Stories C3: «الأسئلة» open on this story. Only with the business-stories flag on',
+  })
+  @IsOptional()
+  @IsBoolean()
+  questionsEnabled?: boolean;
 }

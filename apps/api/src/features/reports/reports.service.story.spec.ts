@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { storyVisibleWhere } from '../stories/stories.visibility';
 import { ReportsService } from './reports.service';
 import { ModerationAlertService } from './moderation-alert.service';
 
@@ -29,7 +30,7 @@ const liveStory = (over: Record<string, unknown> = {}) => ({
 describe('ReportsService.createForStory', () => {
   let service: ReportsService;
   const prisma = {
-    story: { findUnique: jest.fn() },
+    story: { findFirst: jest.fn() },
     report: { findUnique: jest.fn(), create: jest.fn() },
   };
   // The report-number lookup and the per-story lookup share findUnique:
@@ -39,7 +40,7 @@ describe('ReportsService.createForStory', () => {
 
   beforeEach(async () => {
     jest.clearAllMocks();
-    prisma.story.findUnique.mockResolvedValue(liveStory());
+    prisma.story.findFirst.mockResolvedValue(liveStory());
     prisma.report.findUnique.mockResolvedValue(null);
     prisma.report.create.mockImplementation(
       ({ data }: { data: Record<string, unknown> }) =>
@@ -124,7 +125,7 @@ describe('ReportsService.createForStory', () => {
   });
 
   it("the author's own account cannot report it", async () => {
-    prisma.story.findUnique.mockResolvedValue(
+    prisma.story.findFirst.mockResolvedValue(
       liveStory({ identity: { userId: 'reporter-user' } }),
     );
     await expect(
@@ -142,7 +143,7 @@ describe('ReportsService.createForStory', () => {
       liveStory({ status: 'DELETED', _count: { highlightItems: 1 } }),
     ],
   ])('a %s story cannot be reported (404)', async (_label, row) => {
-    prisma.story.findUnique.mockResolvedValue(row);
+    prisma.story.findFirst.mockResolvedValue(row);
     await expect(
       service.createForStory(reporter, STORY, dto, NOW),
     ).rejects.toThrow(NotFoundException);
@@ -150,12 +151,23 @@ describe('ReportsService.createForStory', () => {
   });
 
   it('an expired story kept in a highlight can be reported (it is on the profile)', async () => {
-    prisma.story.findUnique.mockResolvedValue(
+    prisma.story.findFirst.mockResolvedValue(
       liveStory({ expiresAt: NOW, _count: { highlightItems: 1 } }),
     );
     await expect(
       service.createForStory(reporter, STORY, dto, NOW),
     ).resolves.toBeDefined();
     expect(prisma.report.create).toHaveBeenCalled();
+  });
+  it('only looks up a story the reporter may see: a private one is 404 to others', async () => {
+    prisma.story.findFirst.mockResolvedValue(null);
+    await expect(
+      service.createForStory(reporter, STORY, dto, NOW),
+    ).rejects.toThrow(NotFoundException);
+    expect(prisma.story.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: STORY, ...storyVisibleWhere('reporter-ident') },
+      }),
+    );
   });
 });

@@ -106,10 +106,13 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     // No WhatsApp for companies/offices: phone or in-app chat only
     expect(queryByText('رقم الواتساب')).toBeNull();
     expect(getByText('المقر الرئيسي')).toBeTruthy();
-    expect(getByText('نبذة عن الشركة')).toBeTruthy();
+    expect(getByText('نبذة عن المكتب')).toBeTruthy();
     expect(getByText('مواعيد العمل')).toBeTruthy();
 
-    expect(queryByText('رقم الرخصة')).toBeNull();
+    // The licence shows read only (Figma 11312:199287); it's changed
+    // through «طلب التوثيق» (owner)
+    expect(getByText('رقم الرخصة')).toBeTruthy();
+    expect(queryByText('حفظ الرخصة')).toBeNull();
 
     // Initial input placeholders
     expect(getByPlaceholderText('المنار')).toBeTruthy();

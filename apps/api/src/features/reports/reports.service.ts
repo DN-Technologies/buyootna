@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { Prisma, ReportTargetType } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { storyVisibleWhere } from '../stories/stories.visibility';
 import { CreateReportDto } from './dto/create-report.dto';
 import { ModerationAlertService } from './moderation-alert.service';
 
@@ -76,8 +77,9 @@ export class ReportsService {
     dto: CreateReportDto,
     now = new Date(),
   ) {
-    const story = await this.prisma.story.findUnique({
-      where: { id: storyId },
+    // Only one the reporter may see (a private story is 404 to others)
+    const story = await this.prisma.story.findFirst({
+      where: { id: storyId, ...storyVisibleWhere(reporter.identityId) },
       select: {
         id: true,
         identityId: true,

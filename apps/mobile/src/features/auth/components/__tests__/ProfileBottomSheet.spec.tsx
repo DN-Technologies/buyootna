@@ -135,14 +135,14 @@ describe('ProfileBottomSheet', () => {
     jest.restoreAllMocks();
   });
 
-  it('"إضافة هوية جديدة" press dismisses the sheet and calls onAddAccount', async () => {
+  it('"اضافة حساب جديد" press dismisses the sheet and calls onAddAccount', async () => {
     const onAddAccount = jest.fn();
     const ref = createRef<BottomSheetModal>();
     const { getByText } = await render(
       <ProfileBottomSheet ref={ref} onAddAccount={onAddAccount} />,
     );
 
-    await fireEvent.press(getByText('إضافة هوية جديدة'));
+    await fireEvent.press(getByText('اضافة حساب جديد'));
 
     expect(onAddAccount).toHaveBeenCalledTimes(1);
   });

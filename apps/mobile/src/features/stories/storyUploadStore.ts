@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
 import { create } from 'zustand';
 
+import type { StoryAudienceChoice } from '@/features/business-stories/audience/audience';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { storiesService } from '@/shared/api/stories.service';
+import type { StoryPollInput } from '@/shared/api/storyPolls.service';
 
 import {
   publishStory,
@@ -11,7 +13,16 @@ import {
   storyPublishErrorMessage,
 } from './publishStory';
 
-type Details = { caption?: string; propertyId?: string };
+type Details = {
+  caption?: string;
+  propertyId?: string;
+  // Business Stories A1: a private story's audience
+  audience?: StoryAudienceChoice;
+  // Business Stories B2 «استطلاع»
+  poll?: StoryPollInput;
+  // Business Stories C3 «الأسئلة»
+  questionsEnabled?: boolean;
+};
 
 export interface PendingStoryPost {
   id: string;

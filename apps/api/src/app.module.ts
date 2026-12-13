@@ -25,6 +25,7 @@ import { SearchModule } from './features/search/search.module';
 import { MediaModule } from './media/media.module';
 import { ReelsModule } from './features/reels/reels.module';
 import { StoriesModule } from './features/stories/stories.module';
+import { BusinessStoriesModule } from './features/business-stories/business-stories.module';
 import { BlocksModule } from './features/blocks/blocks.module';
 import { HttpExceptionFilter } from './core/filters/http-exception.filter';
 import { FavoritesModule } from './features/favorites/favorites.module';
@@ -106,6 +107,7 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     NotificationsModule,
     SavedLocationsModule,
     StoriesModule,
+    BusinessStoriesModule,
     ReelsModule,
     BlocksModule,
     DevicesModule,

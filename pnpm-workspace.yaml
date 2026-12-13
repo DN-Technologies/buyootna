@@ -38,7 +38,7 @@ overrides:
   'browserslist@^4.0.0': 4.29.3
   # Dependabot 2026-12-06 (#386-#389, #390, #400; engine.io, ws@7,
   # node-forge and glob are bumped in their entries below)
-  'cross-spawn@^7.0.0': 7.1.0
+  'cross-spawn@^7.0.0': 7.1.1
   'ws@^6.0.0': 6.2.7
   'ws@^8.0.0': 8.23.0
   'terser@^5.0.0': 5.51.3
@@ -51,7 +51,9 @@ overrides:
   '@grpc/grpc-js@^1.14.0': 1.14.5
   'mysql2@^3.0.0': 3.24.5
   'shell-quote@^1.0.0': 1.12.0
-  'engine.io@^6.6.0': 6.6.12
+  'engine.io@^6.6.0': 6.6.13
+  # Dependabot 2026-12-13 (#415, #417, #418, #422, #423)
+  'protobufjs@^7.0.0': 7.6.6
   'valibot@^1.0.0': 1.5.0
   'find-my-way@^9.0.0': 9.9.0
   'form-data@^4.0.0': 4.0.6
@@ -72,7 +74,7 @@ overrides:
   # them, and the advisories' first fixes are new majors; their CommonJS
   # builds keep require() working. Kept only because every suite and build
   # passed with them (2026-11-11).
-  'minimatch@>=7.0.0 <11.0.1': 11.0.8
+  'minimatch@>=7.0.0 <11.0.10': 11.0.10
   'glob@>=9.0.0 <14.0.6': 14.0.6
 
 patchedDependencies:

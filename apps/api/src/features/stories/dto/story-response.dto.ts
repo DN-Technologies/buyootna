@@ -50,6 +50,20 @@ export class StoryPropertyLinkDto {
 
   @ApiProperty({ nullable: true })
   coverUrl: string | null;
+
+  // The listing card (Business Stories B1): only sent while the
+  // `business-stories` flag is on for the caller (StoryListingCardsService)
+  @ApiPropertyOptional({ nullable: true, description: 'KWD' })
+  price?: number | null;
+
+  @ApiPropertyOptional({ nullable: true, description: 'Square metres' })
+  areaSize?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  beds?: number | null;
+
+  @ApiPropertyOptional({ nullable: true })
+  baths?: number | null;
 }
 
 export class StoryAuthorDto {
@@ -121,6 +135,18 @@ export class AuthorStoryDto extends ViewerStoryDto {
     description: 'Distinct viewer profiles (recorded from phase 2)',
   })
   viewCount: number;
+
+  @ApiPropertyOptional({
+    enum: ['ALL_CLIENTS', 'SELECTED'],
+    description:
+      'Business Stories A1: only on a private story (absent = everyone)',
+  })
+  audience?: 'ALL_CLIENTS' | 'SELECTED';
+
+  @ApiPropertyOptional({
+    description: 'Private story: how many people it was published for',
+  })
+  audienceCount?: number;
 }
 
 export class StoryAuthorStoriesDto {

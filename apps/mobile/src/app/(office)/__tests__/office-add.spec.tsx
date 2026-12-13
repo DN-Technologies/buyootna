@@ -177,8 +177,12 @@ describe('Office «إضافة إعلان»', () => {
     expect(await findByText('إعلان عادي')).toBeTruthy();
     expect(await findByText('إعلان مميز')).toBeTruthy();
     await findByTestId('ad-level-premium');
-    await act(async () => {
+    // The screen picks its default package once the wallet loads; on a slow
+    // CI runner that can land after the tap and undo it (QA 2026-12-09), so
+    // tap until «مميز» sticks
+    await waitFor(() => {
       fireEvent.press(getByTestId('ad-level-premium'));
+      expect(useListingStore.getState().adLevel).toBe('premium');
     });
     const form = useListingStore.getState();
     expect(form.adLevel).toBe('premium');

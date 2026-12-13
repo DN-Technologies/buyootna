@@ -1,19 +1,22 @@
 import { useRouter } from 'expo-router';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import EditProfileHero from '@/features/business-edit-profile/EditProfileHero';
+import EditProfileSaveBar from '@/features/business-edit-profile/EditProfileSaveBar';
+import EditProfileToast from '@/features/business-edit-profile/EditProfileToast';
+import LicenseReadOnlySection from '@/features/business-edit-profile/LicenseReadOnlySection';
+import PhoneCodeSheet from '@/features/business-edit-profile/PhoneCodeSheet';
+import { verificationRoutes } from '@/features/company/verification/verificationRoutes';
 import { ChangePasswordOtpSheet } from '@/shared/components/auth/ChangePasswordOtpSheet';
-import CoverPicker from '@/shared/components/profile/CoverPicker';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { pickSquareImage } from '@/shared/utils/pickImage';
 
+import CompanyFormHeader from './CompanyFormHeader';
 import {
-  CompanyEditProfileHeader,
   CompanyGeneralInfoSection,
   CompanyLicenseSection,
-  CompanyLogoUpload,
-  CompanySaveButton,
   KUWAIT_AREAS,
   SelectionModal,
 } from './edit-profile';
@@ -38,58 +41,85 @@ export default function CompanyEditProfile() {
     if (picked) profile.setLogoFile(picked);
   };
 
+  const company = activeIdentity?.companyData;
+  // A licence change goes through «طلب التوثيق» (owner): its renewal once
+  // verified
+  const routes = verificationRoutes(false);
+  const openLicence = () =>
+    router.push((isVerified ? routes.renew : routes.submit) as never);
+
+  // Figma 11312:199251 (with a company's fields)
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-[#F8F8F8]" edges={['top']}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
       >
-        {/* 1. Header */}
-        <CompanyEditProfileHeader onBack={() => router.back()} />
+        <CompanyFormHeader
+          title="تعديل الملف الشخصي"
+          onBack={() => router.back()}
+        />
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
-        >
-          {/* 2. Cover, then the logo */}
-          <CoverPicker type="COMPANY" uri={profile.cover.shownUri} onPress={profile.cover.open} />
-          <CompanyLogoUpload
-            type="COMPANY"
-            avatarUri={profile.logoFile?.uri || avatarUrl}
-            onPickLogo={pickLogo}
-          />
+        <View className="flex-1">
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 24 }}
+          >
+            <EditProfileHero
+              type="COMPANY"
+              coverUri={profile.cover.shownUri}
+              logoUri={profile.logoFile?.uri || avatarUrl}
+              name={company?.name}
+              onPickCover={profile.cover.open}
+              onPickLogo={pickLogo}
+            />
 
-          {/* 3. Section 1: عن الشركة */}
-          <CompanyGeneralInfoSection
-            control={control}
-            errors={errors}
-            identity={identity}
-            setIdentityField={setIdentityField}
-            onOpenServiceAreas={() => profile.setServiceAreasModalVisible(true)}
-            emailNeedsCode={profile.emailNeedsCode}
-            sendEmailCode={profile.sendEmailCode}
-            phoneRequired={profile.phoneRequired}
-            phoneChanged={profile.phoneChanged}
-            needsPhoneVerification={profile.needsPhoneVerification}
-            verifySavedPhone={profile.verifySavedPhone}
-            nameLocked={isVerified}
-          />
+            <View className="mt-2 gap-6 px-4">
+              <View>
+                <CompanyGeneralInfoSection
+                  control={control}
+                  errors={errors}
+                  identity={identity}
+                  setIdentityField={setIdentityField}
+                  onOpenServiceAreas={() =>
+                    profile.setServiceAreasModalVisible(true)
+                  }
+                  emailNeedsCode={profile.emailNeedsCode}
+                  sendEmailCode={profile.sendEmailCode}
+                  phoneRequired={profile.phoneRequired}
+                  phoneCodeState={profile.phone.state}
+                  onSendPhoneCode={profile.phone.send}
+                  nameLocked={isVerified}
+                />
+                {/* «التخصص» (a verified company keeps it) */}
+                <CompanyLicenseSection
+                  specialty={identity.specialty}
+                  locked={isVerified}
+                  onOpenActivityModal={() =>
+                    profile.setActivityModalVisible(true)
+                  }
+                />
+              </View>
 
-          {/* 4. التخصص (the licence goes with «طلب التوثيق» on المزيد) */}
+              <View className="h-px w-full bg-[#ECECEC]" />
 
-          <CompanyLicenseSection
+              <LicenseReadOnlySection
+                license={{
+                  activity: company?.licenseActivity,
+                  number: company?.licenseNumber,
+                  expiry: company?.licenseExpiry,
+                  fileUrl: company?.licenseFileUrl,
+                }}
+                onUpdateLicense={openLicence}
+              />
+            </View>
+          </ScrollView>
 
-            specialty={identity.specialty}
-            locked={isVerified}
+          <EditProfileToast toast={profile.toast} />
+        </View>
 
-            onOpenActivityModal={() => profile.setActivityModalVisible(true)}
-
-          />
-        </ScrollView>
-
-        {/* 5. Bottom Action Button */}
-        <CompanySaveButton
-          isDirty={profile.canSubmit}
+        <EditProfileSaveBar
+          enabled={profile.canSubmit}
           isSubmitting={profile.isSubmitting}
           onPress={profile.submit}
         />
@@ -116,21 +146,20 @@ export default function CompanyEditProfile() {
         />
       </KeyboardAvoidingView>
 
-      {/* SMS check for a new (or unverified) phone */}
-      <ChangePasswordOtpSheet
-        ref={profile.phoneCheck.sheetRef}
-        testID="phone-otp-sheet"
-        otpInputRef={profile.phoneCheck.otpInputRef}
-        otp={profile.phoneCheck.otp}
-        onOtpChange={profile.phoneCheck.setOtp}
-        otpError={profile.phoneCheck.otpError}
-        maskedPhone={profile.phoneCheck.destination}
-        secondsLeft={profile.phoneCheck.secondsLeft}
-        isReady={profile.phoneCheck.isReady}
-        limitReachedMessage={profile.phoneCheck.limitReachedMessage}
-        onResendOtp={profile.phoneCheck.resend}
-        onVerifyOtp={profile.phoneCheck.verify}
-        isSubmitting={profile.phoneCheck.isSubmitting}
+      {/* «تحقق من الرقم»: the SMS code for a new (or unproven) phone */}
+      <PhoneCodeSheet
+        ref={profile.phone.check.sheetRef}
+        otpInputRef={profile.phone.check.otpInputRef}
+        otp={profile.phone.check.otp}
+        onOtpChange={profile.phone.check.setOtp}
+        otpError={profile.phone.check.otpError}
+        destination={profile.phone.check.destination}
+        secondsLeft={profile.phone.check.secondsLeft}
+        isReady={profile.phone.check.isReady}
+        limitReachedMessage={profile.phone.check.limitReachedMessage}
+        onResend={profile.phone.check.resend}
+        onVerify={profile.phone.check.verify}
+        isSubmitting={profile.phone.check.isSubmitting}
       />
 
       {/* Emailed code for a new email address */}

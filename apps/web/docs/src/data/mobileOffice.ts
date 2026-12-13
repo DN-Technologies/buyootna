@@ -1045,5 +1045,52 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/profile-menu-text",
     },
+    {
+      id: "mobile-business-more-edit-profile-figma",
+      title: {
+        en: "Company & office «المزيد» and «تعديل الملف الشخصي» as the new Figma, a new phone proven before saving",
+        ar: "«المزيد» و«تعديل الملف الشخصي» للشركة والمكتب كتصميم Figma الجديد، والرقم الجديد يُتحقق منه قبل الحفظ",
+      },
+      priority: "P1",
+      story: {
+        en: "One «المزيد» for companies and offices (Figma 11312:196301). The card: the cover runs under the status bar and fades to white, the round logo with its green dot, the name with the «مكتب ⌄» / «شركة ⌄» chip (opens «اختر الملف الشخصي»), «الرخصة: …», the bio and the place (each only when entered), then «تعديل» and «طلب توثيق». Below, on white cards: الحساب والاشتراك (الباقات، رصيد الحساب، الفواتير; a company also فواتير الخدمات), ادارة الأعمال (an office: الاعلانات; الخدمات; the new «طلبات الخدمات» — a company's requests tab, an office's received requests with a back arrow; a company also معرض الأعمال and قائمة العملاء; the Beta-only Business Stories rows), التقييمات, نشاطي (المحادثات، المفضلة / المحفوظات — kept though not in the frame, owner), الإعدادات, then the red «تسجيل الخروج» and the credit line. «تعديل الملف الشخصي» (Figma 11312:199251): grey page, the cover across the width with its camera on the left, the round logo with its camera, bold section titles, 20 between fields. رقم الهاتف (10629:85557): «ارسال رمز التحقق» is grey until a new 8-digit number is typed, then navy; it shows «جاري ارسال رمز التحقق...» while the code goes out and opens «تحقق من الرقم» (six boxes, «اعادة ارسال الرمز خلال 00:45», «التحقق من الرمز»). Saving before that shows «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»; the right code shows «تم التحقق من رقم الهاتف بنجاح.» and the page can be saved. A number on file but never proven can be proven the same way. «الرخصة» (النشاط، رقم الرخصة، تاريخ انتهاء، الصورة) shows read only: its photo box and «لتعديل بيانات الرخصة قدّم طلب التوثيق» open «طلب التوثيق» (its renewal once verified), so the admin reviews every licence change (owner). «حفظ التغييرات» sits in a white pill, #9FADBE until something changed. «اختر الملف الشخصي» (10629:85456, for every persona): the active profile on a navy card with the account's email and its type's tag, «اضافة حساب جديد».",
+        ar: "«المزيد» واحدة للشركة والمكتب (Figma 11312:196301). البطاقة: الغلاف تحت شريط الحالة ويتلاشى للأبيض، والشعار الدائري بنقطته الخضراء، والاسم مع شارة «مكتب ⌄» / «شركة ⌄» (تفتح «اختر الملف الشخصي»)، و«الرخصة: …» والنبذة والمكان (كل منها عند إدخاله فقط)، ثم «تعديل» و«طلب توثيق». وتحتها في بطاقات بيضاء: الحساب والاشتراك (الباقات، رصيد الحساب، الفواتير؛ وللشركة فواتير الخدمات)، ادارة الأعمال (للمكتب الاعلانات؛ الخدمات؛ و«طلبات الخدمات» الجديدة — للشركة تبويب الطلبات، وللمكتب الطلبات الواردة مع سهم رجوع؛ وللشركة معرض الأعمال وقائمة العملاء؛ وصفوف قصص الأعمال في النسخة التجريبية)، التقييمات، نشاطي (المحادثات، المفضلة / المحفوظات — باقية وإن لم تكن في التصميم، بطلب المالك)، الإعدادات، ثم «تسجيل الخروج» بالأحمر وسطر الحقوق. «تعديل الملف الشخصي» (Figma 11312:199251): صفحة رمادية، والغلاف بعرض الشاشة وكاميرته يساراً، والشعار الدائري بكاميرته، وعناوين الأقسام عريضة، و20 بين الحقول. رقم الهاتف (10629:85557): «ارسال رمز التحقق» رمادي حتى يُكتب رقم جديد من 8 أرقام ثم كحلي؛ ويظهر «جاري ارسال رمز التحقق...» أثناء الإرسال ثم يفتح «تحقق من الرقم» (ست خانات، «اعادة ارسال الرمز خلال 00:45»، «التحقق من الرمز»). الحفظ قبل ذلك يُظهر «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»؛ والرمز الصحيح يُظهر «تم التحقق من رقم الهاتف بنجاح.» ثم يمكن الحفظ. والرقم المحفوظ غير الموثق يُتحقق منه بالطريقة نفسها. «الرخصة» (النشاط، رقم الرخصة، تاريخ انتهاء، الصورة) للعرض فقط: مربع الصورة و«لتعديل بيانات الرخصة قدّم طلب التوثيق» يفتحان «طلب التوثيق» (أو تجديده بعد التوثيق)، فتراجع الإدارة كل تغيير في الرخصة (بطلب المالك). «حفظ التغييرات» داخل إطار أبيض، بلون #9FADBE حتى يتغير شيء. «اختر الملف الشخصي» (10629:85456، لكل الهويات): الملف النشط في بطاقة كحلية مع بريد الحساب وشارة نوعه، و«اضافة حساب جديد».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Office and company «المزيد» match Figma 11312:196301: the card under the status bar, the sections on white cards in that order, the gold chevrons, the red «تسجيل الخروج».",
+          "«طلبات الخدمات»: a company lands on its requests tab; an office sees its received requests and gets back with the arrow.",
+          "Edit profile: typing a new number turns «ارسال رمز التحقق» navy; saving first shows the grey-bordered toast and saves nothing.",
+          "«ارسال رمز التحقق» shows the spinner line, then «تحقق من الرقم»; the right code shows the green toast, then «حفظ التغييرات» saves the page.",
+          "«الرخصة» can't be typed into; its photo box and link open «طلب التوثيق».",
+          "«اختر الملف الشخصي» matches Figma 10629:85456 and still switches profiles.",
+        ],
+        ar: [
+          "«المزيد» للمكتب والشركة يطابق Figma 11312:196301: البطاقة تحت شريط الحالة، والأقسام في بطاقات بيضاء بهذا الترتيب، والأسهم الذهبية، و«تسجيل الخروج» بالأحمر.",
+          "«طلبات الخدمات»: الشركة تصل إلى تبويب طلباتها؛ والمكتب يرى طلباته الواردة ويعود بالسهم.",
+          "تعديل الملف: كتابة رقم جديد تجعل «ارسال رمز التحقق» كحلياً؛ والحفظ أولاً يُظهر التنبيه ذا الإطار الرمادي ولا يحفظ شيئاً.",
+          "«ارسال رمز التحقق» يُظهر سطر الانتظار ثم «تحقق من الرقم»؛ والرمز الصحيح يُظهر التنبيه الأخضر، ثم «حفظ التغييرات» يحفظ الصفحة.",
+          "لا يمكن الكتابة في «الرخصة»؛ ومربع الصورة والرابط يفتحان «طلب التوثيق».",
+          "«اختر الملف الشخصي» يطابق Figma 10629:85456 ولا يزال يبدّل الملفات.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office and as a company, open «المزيد» and compare with the frames; press every row.",
+          "Edit profile › type a new number › حفظ التغييرات (toast) › ارسال رمز التحقق › enter the SMS code › حفظ التغييرات.",
+          "Press the licence photo box: «طلب التوثيق» opens.",
+          "Open the «مكتب ⌄» chip and switch to another profile.",
+          "Automated: BusinessProfileCard.spec, company-more / office-more specs, company-requests.spec (back arrow), CompanyEditProfile.spec (phone proven before saving), OfficeEditProfile.spec, businessEditProfile.spec, ProfileBottomSheet.spec.",
+        ],
+        ar: [
+          "كمكتب وكشركة افتح «المزيد» وقارنه بالتصميم؛ واضغط كل صف.",
+          "تعديل الملف › اكتب رقماً جديداً › حفظ التغييرات (تنبيه) › ارسال رمز التحقق › أدخل رمز الرسالة › حفظ التغييرات.",
+          "اضغط مربع صورة الرخصة: يفتح «طلب التوثيق».",
+          "افتح شارة «مكتب ⌄» وانتقل إلى ملف آخر.",
+          "آلياً: BusinessProfileCard.spec واختبارات company-more / office-more وcompany-requests.spec (سهم الرجوع) وCompanyEditProfile.spec (التحقق من الرقم قبل الحفظ) وOfficeEditProfile.spec وbusinessEditProfile.spec وProfileBottomSheet.spec.",
+        ],
+      },
+      updatedIn: "feat/more-redesign-company-office",
+    },
   ],
 };

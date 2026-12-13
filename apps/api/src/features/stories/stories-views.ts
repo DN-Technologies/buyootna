@@ -11,6 +11,7 @@ import {
   VIEWER_SELECT,
   visibleAuthorFor,
 } from './stories.mapper';
+import { storyVisibleWhere } from './stories.visibility';
 import {
   decodeViewersCursor,
   encodeViewersCursor,
@@ -36,6 +37,7 @@ export class StoriesViews {
       where: {
         id: { in: dto.storyIds },
         ...liveStoryWhere(now),
+        ...storyVisibleWhere(viewer.identityId),
         identity: {
           ...visibleAuthorFor(viewer.userId),
           userId: { not: viewer.userId },

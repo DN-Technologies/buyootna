@@ -20,6 +20,12 @@ enum NotificationType {
   // A verified company's/office's licence expires within 30 days: renew it
   // («تحديث البيانات») to keep the «موثق» badge
   IDENTITY_LICENSE_EXPIRING
+  // Business Stories C1: people tapped «مهتم» on a company's or office's
+  // story (grouped: one unread notice per hour, its count going up)
+  STORY_INTEREST
+  // Business Stories C3: a question on a business's story; its answer
+  STORY_QUESTION
+  STORY_QUESTION_ANSWERED
 }
 
 model Notification {

@@ -13,6 +13,12 @@ import CompanyMoreScreen from '../company-more';
 
 jest.mock('@gorhom/bottom-sheet');
 
+// Business Stories (C4 «العملاء المحتملون»), off unless a test says
+let mockBusinessStories = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockBusinessStories,
+}));
+
 // «طلب التوثيق» has its own specs (features/company/verification)
 jest.mock('@/features/company/verification/CompanyVerificationAction', () => {
   const { Text } = jest.requireActual('react-native');
@@ -136,11 +142,50 @@ describe('CompanyMoreScreen (Figma Design Implementation)', () => {
     expect(getByText('تم انشاء وتطوير التطبيق بواسطة دار النخبة')).toBeTruthy();
   });
 
+  it('has no «العملاء المحتملون» while Business Stories is off', async () => {
+    mockBusinessStories = false;
+    const { queryByText } = await render(<CompanyMoreScreen />);
+    expect(queryByText('العملاء المحتملون')).toBeNull();
+  });
+
+  it('opens the leads from «العملاء المحتملون» with Business Stories on', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<CompanyMoreScreen />);
+    await fireEvent.press(getByText('العملاء المحتملون'));
+    expect(router.push).toHaveBeenCalledWith('/leads');
+    mockBusinessStories = false;
+  });
+
+  it('opens «الأسئلة» with Business Stories on, none while off (C3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<CompanyMoreScreen />);
+    await fireEvent.press(getByText('الأسئلة'));
+    expect(router.push).toHaveBeenCalledWith('/questions');
+    mockBusinessStories = false;
+  });
+
+  it('opens «أوقات المعاينة» with Business Stories on (B3)', async () => {
+    mockBusinessStories = true;
+    const { getByText } = await render(<CompanyMoreScreen />);
+    await fireEvent.press(getByText('أوقات المعاينة'));
+    expect(router.push).toHaveBeenCalledWith('/viewing-hours');
+    mockBusinessStories = false;
+  });
+
+  it('has no «الأسئلة» while Business Stories is off (C3)', async () => {
+    const { queryByText } = await render(<CompanyMoreScreen />);
+    expect(queryByText('الأسئلة')).toBeNull();
+  });
+
   it('navigates when pressing menu items', async () => {
     const { getByText } = await render(<CompanyMoreScreen />);
 
     await fireEvent.press(getByText('الخدمات'));
     expect(router.push).toHaveBeenCalledWith('/company-services');
+
+    // Figma 11312:196301: the company's requests tab
+    await fireEvent.press(getByText('طلبات الخدمات'));
+    expect(router.push).toHaveBeenCalledWith('/company-requests');
 
     await fireEvent.press(getByText('معرض الأعمال'));
     expect(router.push).toHaveBeenCalledWith('/company-projects');

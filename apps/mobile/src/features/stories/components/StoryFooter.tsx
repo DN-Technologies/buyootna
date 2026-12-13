@@ -2,8 +2,16 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { DETAILS_TEXT } from '@/features/business-stories/details/strings';
+import InterestButton from '@/features/business-stories/interest/InterestButton';
+import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
+import { VIEWINGS_TEXT } from '@/features/business-stories/viewings/strings';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+
 import type { ViewerStory } from '../types';
 import { eyeXml, shareXml } from './composer/storyIconXml';
+import StoryPropertyCard, { hasStoryCard } from './StoryPropertyCard';
 
 // Figma's glassy circles over the story
 const GLASS = {
@@ -18,7 +26,54 @@ interface StoryFooterProps {
   onReply: () => void;
   replying: boolean;
   // The author looking at its own story: views and share, no reply
-  own?: { viewCount: number; onViewers: () => void; onShare: () => void };
+  own?: {
+    viewCount: number;
+    onViewers: () => void;
+    onShare: () => void;
+    // Business Stories A1: a private story, and how many it is for
+    privateCount?: number;
+  };
+  // Business Stories C1 «مهتم» (someone else's story, flag on)
+  interest?: { on: boolean; onToggle: () => void };
+  // Business Stories C2 «اطلب تفاصيل» under the card (someone else's)
+  onRequestDetails?: () => void;
+  // Business Stories B3 «حجز معاينة» (someone else's story with a listing card)
+  onBookViewing?: () => void;
+  // Business Stories C3 «الأسئلة»: «اسأل» (questions open, someone else's
+  // story), «أسئلة وأجوبة · n» (public answers), and on its own story the
+  // waiting ones, opening the inbox
+  questions?: {
+    onAsk?: () => void;
+    publicCount: number;
+    onPublic: () => void;
+    inbox?: { pending: number; onPress: () => void };
+  };
+}
+
+/** A white pill under the card: «اطلب تفاصيل», «اسأل», «أسئلة وأجوبة»… */
+function Pill({
+  testID,
+  icon,
+  label,
+  onPress,
+}: {
+  testID: string;
+  icon: React.ComponentProps<typeof Feather>['name'];
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <TouchableOpacity
+      testID={testID}
+      onPress={onPress}
+      activeOpacity={0.8}
+      accessibilityRole="button"
+      className="h-10 flex-row items-center justify-center gap-2 rounded-full bg-white px-4"
+    >
+      <Feather name={icon} size={16} color="#15304D" />
+      <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{label}</Text>
+    </TouchableOpacity>
+  );
 }
 
 /** The caption, the linked listing, and a reply that opens the chat. */
@@ -28,7 +83,17 @@ export default function StoryFooter({
   onReply,
   replying,
   own,
+  interest,
+  onRequestDetails,
+  onBookViewing,
+  questions,
 }: StoryFooterProps) {
+  // Business Stories B1: the listing as a card instead of the pill
+  const cardsOn = useFeatureFlag('business-stories');
+  const card =
+    cardsOn && story.property && hasStoryCard(story.property)
+      ? story.property
+      : null;
   return (
     <View className="gap-3">
       {!!story.caption && (
@@ -40,8 +105,48 @@ export default function StoryFooter({
           {story.caption}
         </Text>
       )}
+      {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
+      {(card && (onRequestDetails || onBookViewing)) || questions ? (
+        <View className="flex-row flex-wrap gap-2">
+          {card && onRequestDetails && (
+            <Pill
+              testID="story-request-details"
+              icon="help-circle"
+              label={DETAILS_TEXT.button}
+              onPress={onRequestDetails}
+            />
+          )}
+          {card && onBookViewing && (
+            <Pill
+              testID="story-book-viewing"
+              icon="calendar"
+              label={VIEWINGS_TEXT.button}
+              onPress={onBookViewing}
+            />
+          )}
+          {questions?.onAsk && (
+            <Pill testID="story-ask" icon="message-square" label={QUESTIONS_TEXT.ask} onPress={questions.onAsk} />
+          )}
+          {questions && questions.publicCount > 0 && (
+            <Pill
+              testID="story-public-answers"
+              icon="list"
+              label={QUESTIONS_TEXT.publicAnswers(questions.publicCount)}
+              onPress={questions.onPublic}
+            />
+          )}
+          {questions?.inbox && (
+            <Pill
+              testID="story-questions-inbox"
+              icon="inbox"
+              label={QUESTIONS_TEXT.inboxPill(questions.inbox.pending)}
+              onPress={questions.inbox.onPress}
+            />
+          )}
+        </View>
+      ) : null}
       <View className="flex-row items-center gap-2">
-        {story.property && (
+        {story.property && !card && (
           <TouchableOpacity
             testID="story-open-property"
             onPress={() => story.property && onOpenProperty(story.property.id)}
@@ -57,6 +162,18 @@ export default function StoryFooter({
         {own ? (
           // Figma 9519:30105: the views on one side, share on the other
           <View className="flex-1 flex-row items-center justify-between">
+            {own.privateCount !== undefined && (
+              <View
+                testID="story-private"
+                className="h-[32px] flex-row items-center rounded-full px-[12px]"
+                style={[GLASS, { gap: 6 }]}
+              >
+                <Feather name="lock" size={13} color="#FFFFFF" />
+                <Text className="font-cairo-semibold text-[13px] text-white">
+                  {AUDIENCE_TEXT.privateBadge(own.privateCount)}
+                </Text>
+              </View>
+            )}
             <TouchableOpacity
               testID="story-viewers"
               onPress={own.onViewers}
@@ -82,6 +199,8 @@ export default function StoryFooter({
             </TouchableOpacity>
           </View>
         ) : (
+          <>
+          {interest && <InterestButton on={interest.on} onPress={interest.onToggle} />}
           <TouchableOpacity
             testID="story-reply"
             onPress={onReply}
@@ -94,6 +213,7 @@ export default function StoryFooter({
               إرسال رسالة
             </Text>
           </TouchableOpacity>
+          </>
         )}
       </View>
     </View>

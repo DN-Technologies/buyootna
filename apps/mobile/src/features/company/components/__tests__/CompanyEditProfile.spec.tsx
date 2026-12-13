@@ -146,7 +146,7 @@ describe('CompanyEditProfile', () => {
   });
 
   it('renders all sections and input labels matching Figma 4410:159865', async () => {
-    const { getByText, getByPlaceholderText, queryByText } = await render(
+    const { getByText, getByPlaceholderText, queryByText, getByTestId } = await render(
       <CompanyEditProfile />,
     );
 
@@ -165,11 +165,13 @@ describe('CompanyEditProfile', () => {
     expect(getByText('نبذة عن الشركة')).toBeTruthy();
     expect(getByText('مواعيد العمل')).toBeTruthy();
 
-    // التخصص; the licence goes with «طلب التوثيق», not edited here
+    // التخصص; the licence shows read only (Figma 11312:199287): it's
+    // changed through «طلب التوثيق» (owner)
     expect(getByText('التخصص')).toBeTruthy();
-    expect(queryByText('رقم الرخصة')).toBeNull();
-    expect(queryByText('تاريخ انتهاء')).toBeNull();
-    expect(queryByText('الصورة')).toBeNull();
+    expect(getByTestId('license-number')).toHaveTextContent('6743963845');
+    expect(getByTestId('license-activity')).toHaveTextContent('تشطيبات');
+    expect(getByText('تاريخ انتهاء')).toBeTruthy();
+    expect(getByText('الصورة')).toBeTruthy();
 
     // Input placeholders (neutral, per design typography)
     expect(getByPlaceholderText('أدخل اسم الشركة')).toBeTruthy();
@@ -180,10 +182,13 @@ describe('CompanyEditProfile', () => {
   // «التخصص» (set at sign-up) replaces النشاط: the services catalogue's
   // specialties, as إضافة خدمة and طلب عرض سعر
   it('التخصص offers the services catalogue specialties', async () => {
-    const { getByText, queryByText } = await render(<CompanyEditProfile />);
+    const { getByText, queryByText, getByTestId } = await render(
+      <CompanyEditProfile />,
+    );
 
-    // The saved specialty shows, not the older activity
-    expect(queryByText('تشطيبات')).toBeNull();
+    // The saved specialty shows, not the older activity (that one is the
+    // licence's, shown read only below)
+    expect(getByTestId('edit-specialty')).toHaveTextContent(/مقاول عام/);
     await fireEvent.press(getByText('مقاول عام'));
 
     expect(getByText('مكتب هندسي')).toBeTruthy();
@@ -353,10 +358,10 @@ describe('CompanyEditProfile', () => {
     );
   });
 
-  it('a changed phone is verified by SMS before anything saves', async () => {
-    const { getByDisplayValue, getAllByDisplayValue, getByTestId } = await render(
-      <CompanyEditProfile />,
-    );
+  // Figma 10629:85557: a new number is proven first, then the page saves
+  it('a changed phone must be proven before saving', async () => {
+    const { getByDisplayValue, getAllByDisplayValue, getByTestId, findByTestId } =
+      await render(<CompanyEditProfile />);
 
     await fireEvent.changeText(
       getByDisplayValue('دار العقار الحديث'),
@@ -364,28 +369,46 @@ describe('CompanyEditProfile', () => {
     );
     // Phone and whatsapp share the same default number -- the phone field
     // renders first
-    await fireEvent.changeText(
-      getAllByDisplayValue('58094586')[0],
-      '51234567',
-    );
+    await fireEvent.changeText(getAllByDisplayValue('58094586')[0], '51234567');
 
-    await waitFor(() => {
+    await waitFor(() =>
       expect(getByTestId('save-button').props.accessibilityState?.disabled).toBe(
         false,
-      );
-    });
-    await fireEvent.press(getByTestId('save-button'));
-
-    // The OTP request goes out (formatted international) and the sheet opens;
-    // no profile save happens until the code checks out
-    await waitFor(() =>
-      expect(settingsService.requestPhoneOtp).toHaveBeenCalledWith(
-        '+96551234567',
       ),
     );
-    expect(mockPresent).toHaveBeenCalled();
+    // Saving first: «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»
+    await fireEvent.press(getByTestId('save-button'));
+    expect(await findByTestId('edit-profile-toast-warning')).toHaveTextContent(
+      'يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.',
+    );
     expect(settingsService.updateProfile).not.toHaveBeenCalled();
     expect(apiClient.patch).not.toHaveBeenCalled();
+
+    // «ارسال رمز التحقق»: the code goes out and «تحقق من الرقم» opens
+    await fireEvent.press(getByTestId('phone-code-send'));
+    await waitFor(() =>
+      expect(settingsService.requestPhoneOtp).toHaveBeenCalledWith('+96551234567'),
+    );
+    expect(mockPresent).toHaveBeenCalled();
+
+    // The right code: «تم التحقق من رقم الهاتف بنجاح.», then it saves
+    (settingsService.verifyPhone as jest.Mock).mockResolvedValue({});
+    await fireEvent.changeText(getByTestId('phone-otp-input'), '123456');
+    await fireEvent.press(getByTestId('phone-otp-verify'));
+    expect(await findByTestId('edit-profile-toast-success')).toHaveTextContent(
+      'تم التحقق من رقم الهاتف بنجاح.',
+    );
+    expect(settingsService.verifyPhone).toHaveBeenCalledWith(
+      '+96551234567',
+      '123456',
+    );
+
+    await fireEvent.press(getByTestId('save-button'));
+    await waitFor(() =>
+      expect(settingsService.updateProfile).toHaveBeenCalledWith(
+        expect.objectContaining({ phone: '+96551234567' }),
+      ),
+    );
   });
 
   // QA: a company signed in by email, with no phone on file, was refused

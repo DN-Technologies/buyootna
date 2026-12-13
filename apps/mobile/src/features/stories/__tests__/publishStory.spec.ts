@@ -56,6 +56,30 @@ describe('publishStory', () => {
     expect(s.publish).toHaveBeenCalledWith('s1', { caption: 'عرض', propertyId: 'p1' });
   });
 
+  it('Business Stories A1: a private audience goes with the publish, everyone adds nothing', async () => {
+    const s = service();
+    await publishStory(
+      s,
+      photo,
+      { audience: { mode: 'SELECTED', listIds: ['l1'] } },
+      undefined,
+      () => NOW,
+    );
+    expect(s.publish).toHaveBeenCalledWith('s1', {
+      audience: { mode: 'SELECTED', clientIds: [], listIds: ['l1'] },
+    });
+    const t = service();
+    await publishStory(t, photo, { audience: { mode: 'EVERYONE' } }, undefined, () => NOW);
+    expect(t.publish).toHaveBeenCalledWith('s1', {});
+  });
+
+  it('Business Stories B2: a poll goes with the publish', async () => {
+    const s = service();
+    const poll = { question: 'شقة أو فيلا؟', options: ['شقة', 'فيلا'], showResults: false };
+    await publishStory(s, photo, { poll }, undefined, () => NOW);
+    expect(s.publish).toHaveBeenCalledWith('s1', { poll });
+  });
+
   it('no caption or listing: nothing extra is sent', async () => {
     const s = service();
     await publishStory(s, photo, { caption: '   ' }, undefined, () => NOW);

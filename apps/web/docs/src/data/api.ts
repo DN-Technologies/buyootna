@@ -216,8 +216,8 @@ export const api: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["After the AWS setup (docs/stories-performance.md): post a story, open an old highlight.", "Automated: storage.service.spec (forBucket), stories-media.service.spec, stories.publishing.spec, stories-cleanup.service.spec."],
-        ar: ["بعد إعداد AWS: انشر قصة وافتح مميزة قديمة.", "آلياً: storage.service.spec وstories-media.service.spec وstories.publishing.spec وstories-cleanup.service.spec."],
+        en: ["After the AWS setup (docs/stories-performance.md): post a story, open an old highlight.", "Automated: storage.service.spec (forBucket), stories-media.service.spec, stories.upload.spec, stories-cleanup.service.spec."],
+        ar: ["بعد إعداد AWS: انشر قصة وافتح مميزة قديمة.", "آلياً: storage.service.spec وstories-media.service.spec وstories.upload.spec وstories-cleanup.service.spec."],
       },
       updatedIn: "hotfix/stories-back-to-stockholm",
     },

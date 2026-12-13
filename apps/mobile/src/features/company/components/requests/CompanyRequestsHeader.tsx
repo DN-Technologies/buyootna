@@ -1,5 +1,7 @@
 import { Text,TextInput, TouchableOpacity, View } from 'react-native';
 
+import { BackChevronIcon } from '@/assets/icons/activity';
+
 import { FilterSlidersIcon, SearchIcon } from './icons';
 
 export interface CompanyRequestsHeaderProps {
@@ -9,6 +11,8 @@ export interface CompanyRequestsHeaderProps {
   onFilterPress?: () => void;
   // تصفية البحث narrows the list: a dot on the button
   filterActive?: boolean;
+  // Opened from «المزيد» (an office's «طلبات الخدمات»): a back arrow on the right
+  onBack?: () => void;
 }
 
 export default function CompanyRequestsHeader({
@@ -17,18 +21,34 @@ export default function CompanyRequestsHeader({
   onSearchChange,
   onFilterPress,
   filterActive = false,
+  onBack,
 }: CompanyRequestsHeaderProps) {
   return (
     <View className="bg-white pb-3 pt-2">
       {/* 1. Title Row (Centered) */}
       <View className="h-[44px] flex-row items-center justify-center px-4">
+        {onBack ? (
+          <TouchableOpacity
+            testID="company-requests-back"
+            accessibilityLabel="رجوع"
+            activeOpacity={0.7}
+            onPress={onBack}
+            className="h-8 w-8 items-center justify-center rounded-full"
+          >
+            {/* The asset points left; the back arrow points right under RTL */}
+            <View style={{ transform: [{ scaleX: -1 }] }}>
+              <BackChevronIcon color="#111111" />
+            </View>
+          </TouchableOpacity>
+        ) : null}
         <Text
           testID="company-requests-title"
-          className="font-cairo-semibold text-[18px] text-[#111111] text-center"
+          className={`font-cairo-semibold text-[18px] text-[#111111] text-center ${onBack ? 'flex-1' : ''}`}
           style={{ writingDirection: 'rtl' }}
         >
           {title}
         </Text>
+        {onBack ? <View className="h-8 w-8" /> : null}
       </View>
 
       {/* 2. Search & Filter Bar Row (RTL: Child 0 is Visual Right, Child 1 is Visual Left) */}

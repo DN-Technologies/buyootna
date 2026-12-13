@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -48,6 +49,9 @@ import {
 import { StoryRingsQueryDto } from './dto/story-rings-query.dto';
 import { StoriesFeedService } from './stories-feed.service';
 import { StoriesService } from './stories.service';
+import { StoryListingCardsService } from './story-listing-cards.service';
+import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
+import { BUSINESS_STORIES_FLAG } from '../business-stories/business-stories.flag';
 
 @ApiTags('Stories')
 @ApiAuth()
@@ -58,6 +62,8 @@ export class StoriesController {
     private readonly stories: StoriesService,
     private readonly feedService: StoriesFeedService,
     private readonly reports: ReportsService,
+    private readonly cards: StoryListingCardsService,
+    private readonly flags: FeatureFlagsService,
   ) {}
 
   @Post('views')
@@ -132,12 +138,28 @@ export class StoriesController {
   })
   @ApiResponse({ status: 200, type: AuthorStoryDto })
   @ApiCommonErrors()
-  publish(
+  async publish(
     @CurrentUser() reqUser: RequestUser,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: PublishStoryDto,
   ) {
-    return this.stories.publish(id, reqUser.identityId, dto);
+    // A private audience (A1), a poll (B2) and questions (C3) are Business
+    // Stories features: refused while the flag is off for this account
+    if (
+      (dto.audience && dto.audience.mode !== 'EVERYONE') ||
+      dto.poll ||
+      dto.questionsEnabled
+    ) {
+      if (
+        !(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, reqUser.userId))
+      ) {
+        throw new BadRequestException('هذه الميزة غير متاحة');
+      }
+    }
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.publish(id, reqUser.identityId, dto),
+    );
   }
 
   @Delete(':id')
@@ -160,9 +182,12 @@ export class StoriesController {
   @ApiResponse({ status: 200, type: StoryFeedDto })
   @ApiCommonErrors()
   feed(@CurrentUser() reqUser: RequestUser, @Query() query: StoryFeedQueryDto) {
-    return this.feedService.feed(
-      { identityId: reqUser.identityId, userId: reqUser.userId },
-      query,
+    return this.cards.fill(
+      reqUser.userId,
+      this.feedService.feed(
+        { identityId: reqUser.identityId, userId: reqUser.userId },
+        query,
+      ),
     );
   }
 
@@ -173,7 +198,10 @@ export class StoriesController {
   @ApiResponse({ status: 200, type: MyStoriesDto })
   @ApiCommonErrors()
   mine(@CurrentUser() reqUser: RequestUser) {
-    return this.stories.findMine(reqUser.identityId);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.findMine(reqUser.identityId),
+    );
   }
 
   @Get('rings')
@@ -201,9 +229,12 @@ export class StoriesController {
     @CurrentUser() reqUser: RequestUser,
     @Param('identityId', ParseUUIDPipe) identityId: string,
   ) {
-    return this.stories.findByAuthor(
-      { identityId: reqUser.identityId, userId: reqUser.userId },
-      identityId,
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.findByAuthor(
+        { identityId: reqUser.identityId, userId: reqUser.userId },
+        identityId,
+      ),
     );
   }
 
@@ -218,7 +249,10 @@ export class StoriesController {
     @CurrentUser() reqUser: RequestUser,
     @Query() query: StoryArchiveQueryDto,
   ) {
-    return this.stories.archive(reqUser.identityId, query.cursor);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.archive(reqUser.identityId, query.cursor),
+    );
   }
 
   @Get('me/highlights')
@@ -228,7 +262,10 @@ export class StoriesController {
   @ApiResponse({ status: 200, type: StoryHighlightsDto })
   @ApiCommonErrors()
   myHighlights(@CurrentUser() reqUser: RequestUser) {
-    return this.stories.myHighlights(reqUser.identityId);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.myHighlights(reqUser.identityId),
+    );
   }
 
   @Get('authors/:identityId/highlights')
@@ -242,7 +279,10 @@ export class StoriesController {
     @CurrentUser() reqUser: RequestUser,
     @Param('identityId', ParseUUIDPipe) identityId: string,
   ) {
-    return this.stories.authorHighlights(reqUser.userId, identityId);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.authorHighlights(reqUser.userId, identityId),
+    );
   }
 
   @Post('highlights')
@@ -256,7 +296,10 @@ export class StoriesController {
     @CurrentUser() reqUser: RequestUser,
     @Body() dto: CreateStoryHighlightDto,
   ) {
-    return this.stories.createHighlight(reqUser.identityId, dto);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.createHighlight(reqUser.identityId, dto),
+    );
   }
 
   // Declared before 'highlights/:id' so "order" isn't taken for an id
@@ -284,7 +327,10 @@ export class StoriesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateStoryHighlightDto,
   ) {
-    return this.stories.updateHighlight(reqUser.identityId, id, dto);
+    return this.cards.fill(
+      reqUser.userId,
+      this.stories.updateHighlight(reqUser.identityId, id, dto),
+    );
   }
 
   @Delete('highlights/:id')

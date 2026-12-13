@@ -1,4 +1,9 @@
+import {
+  audienceBody,
+  type StoryAudienceChoice,
+} from '@/features/business-stories/audience/audience';
 import type { storiesService as StoriesService } from '@/shared/api/stories.service';
+import type { StoryPollInput } from '@/shared/api/storyPolls.service';
 
 import type {
   AuthorStory,
@@ -73,7 +78,15 @@ const uploadRequest = (media: StoryMedia): StoryUploadRequest =>
 export async function publishStory(
   service: Service,
   media: StoryMedia,
-  details: { caption?: string; propertyId?: string },
+  details: {
+    caption?: string;
+    propertyId?: string;
+    audience?: StoryAudienceChoice;
+    // Business Stories B2 «استطلاع»
+    poll?: StoryPollInput;
+    // Business Stories C3 «الأسئلة»
+    questionsEnabled?: boolean;
+  },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
   signal?: AbortSignal,
@@ -81,6 +94,10 @@ export async function publishStory(
   const body = {
     ...(details.caption?.trim() ? { caption: details.caption.trim() } : {}),
     ...(details.propertyId ? { propertyId: details.propertyId } : {}),
+    // Business Stories A1: only for a private story (none = everyone)
+    ...audienceBody(details.audience),
+    ...(details.poll ? { poll: details.poll } : {}),
+    ...(details.questionsEnabled ? { questionsEnabled: true } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];
