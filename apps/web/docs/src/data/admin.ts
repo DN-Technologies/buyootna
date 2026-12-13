@@ -24,11 +24,13 @@ export const admin: DocSection = {
           "A new note appears at the top with your name and «الآن».",
           "Another admin's note has no pencil, and the API refuses to edit it (403).",
           "A failed save shows the server's message under the box.",
+          "With no notes, the tab shows the empty state of Figma 5634:109424 above the box.",
         ],
         ar: [
           "تظهر الملاحظة الجديدة في الأعلى باسمك و«الآن».",
           "لا قلم على ملاحظة مشرف آخر، ويرفض الخادم تعديلها (403).",
           "يظهر سبب فشل الحفظ تحت المربع.",
+          "إن لم تكن هناك ملاحظات تظهر الحالة الفارغة (فيجما 5634:109424) فوق المربع.",
         ],
       },
       testScenarios: {

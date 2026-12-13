@@ -806,13 +806,17 @@ Checked locally: added and edited a note; another admin's note shows no pencil a
 
 Admin now: empty state inside the tab next to it
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:109424`): no card; the gold note icon and its shadow from the frame, «لا توجد أي ملاحظات حاليا» and «ستظهر الملاحظات هنا فور اضافتها من المشرفين.», 20px above the composer, which stays usable. No API change.
+
+Checked locally on an account with no notes: the icon sits 26px under the tabs, as in the frame.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:109424`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109424) | users - notes empty state | 1440×1024 | ☐ | ☐ |
+| [`5634:109424`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-109424) | users - notes empty state | 1440×1024 | ☑ | ☑ |
 
 ### Change plan
 

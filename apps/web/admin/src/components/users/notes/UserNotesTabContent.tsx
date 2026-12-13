@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
-import { FileText } from 'lucide-react'
 import DeleteNoteDialog from './DeleteNoteDialog'
 import {
   AdminNoteRow,
@@ -104,21 +103,23 @@ export default function UserNotesTabContent({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full font-['Cairo']" dir="rtl">
+    <div className="flex flex-col gap-5 w-full font-['Cairo']" dir="rtl">
       {/* Top Section: Notes List or Empty State */}
       {notes.length === 0 ? (
-        /* Empty State View */
-        <div className="bg-white border border-[#ECECEC] rounded-2xl flex flex-col items-center justify-center py-12 px-6 text-center w-full min-h-50">
-          <div className="flex flex-col items-center gap-1.5 mb-3">
-            <FileText className="w-14 h-14 text-[#111111] stroke-[1.25]" />
-            <div className="w-14 h-1 bg-[#8B8B8B] rounded-full opacity-30" />
+        // Figma 5634:109424
+        <div className="flex flex-col items-center gap-3 w-full text-center">
+          <div className="flex flex-col items-center gap-2 px-6">
+            <div className="size-16 flex items-center justify-center">
+              <img src="/icons/empty-notes.svg" width={51.3333} height={51.3333} alt="" />
+            </div>
+            <img src="/icons/empty-notes-shadow.svg" width={64} height={5} alt="" />
           </div>
-          <h3 className="text-[16px] font-bold text-[#111111] mb-1">
-            لا توجد أي ملاحظات حاليا
-          </h3>
-          <p className="text-[14px] font-semibold text-[#6B6A6A] max-w-82.5 leading-relaxed">
-            ستظهر الملاحظات هنا فور اضافتها من المشرفين.
-          </p>
+          <div className="flex flex-col items-center gap-2">
+            <h3 className="text-[16px] font-bold leading-normal text-[#111111]">لا توجد أي ملاحظات حاليا</h3>
+            <p className="w-82.5 text-[14px] font-semibold leading-[1.5] tracking-[0.28px] text-[#6B6A6A] [text-box:trim-both_cap_alphabetic]">
+              ستظهر الملاحظات هنا فور اضافتها من المشرفين.
+            </p>
+          </div>
         </div>
       ) : (
         // Figma 5634:109222: one card per note, newest first
