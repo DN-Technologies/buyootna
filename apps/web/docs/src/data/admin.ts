@@ -9,6 +9,43 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-top-bar",
+      title: {
+        en: "Top bar as in Figma: search, bell, chat, the admin's photo and name",
+        ar: "الشريط العلوي كما في فيجما: البحث والجرس والمحادثات وصورة المشرف واسمه",
+      },
+      priority: "P2",
+      story: {
+        en: "Owner decision D9 (docs/admin/individual-screens.md): build the whole top bar of Figma 2321:591. Every admin page now has the search field «ابحث عن ما ترغب به...» on the right and, on the left, the notification bell, the chat icon, a divider, then the admin's photo (or first letter), name (or email when there's no name), «مشرف عام» and the menu arrow, which opens «تسجيل الخروج». The bell opens the notifications page. Search, chat and the unread dot have no backend yet (phase 2): the field takes text without searching and chat does nothing.",
+        ar: "قرار المالك D9 (docs/admin/individual-screens.md): بناء الشريط العلوي كاملاً كما في فيجما 2321:591. صار في كل صفحات المشرف حقل البحث «ابحث عن ما ترغب به...» على اليمين، وعلى اليسار جرس الإشعارات وأيقونة المحادثات وفاصل، ثم صورة المشرف (أو أول حرف) واسمه (أو بريده إن لم يكن له اسم) و«مشرف عام» وسهم القائمة الذي يفتح «تسجيل الخروج». والجرس يفتح صفحة الإشعارات. ولا يوجد بعد خادم للبحث والمحادثات ونقطة غير المقروء (المرحلة الثانية): الحقل يقبل النص دون بحث، والمحادثات لا تفعل شيئاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Search on the right, 428px wide; bell, chat, divider, photo, name and arrow on the left, in that order from the right.",
+          "The admin's photo shows when the account has one; otherwise its first letter.",
+          "The arrow opens a menu with «تسجيل الخروج», which signs out.",
+          "The bell opens /notifications.",
+        ],
+        ar: [
+          "البحث على اليمين بعرض 428px؛ والجرس والمحادثات والفاصل والصورة والاسم والسهم على اليسار بهذا الترتيب من اليمين.",
+          "تظهر صورة المشرف إن كانت لحسابه صورة، وإلا أول حرف.",
+          "السهم يفتح قائمة فيها «تسجيل الخروج» الذي يُخرج المشرف.",
+          "الجرس يفتح /notifications.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Sign in to the admin and compare the top bar with Figma 2321:591 at 1440px.",
+          "Arrow › تسجيل الخروج: you are back on the sign-in page.",
+        ],
+        ar: [
+          "سجّل الدخول للوحة المشرف وقارن الشريط العلوي بفيجما 2321:591 بعرض 1440px.",
+          "السهم › تسجيل الخروج: تعود إلى صفحة تسجيل الدخول.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-feature-flags",
       title: {
         en: "«مفاتيح الميزات»: create flags and switch them OFF / testers / percent / ON in this environment",

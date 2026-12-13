@@ -33,10 +33,10 @@ Still open:
 - [ ] **D1. «شراء الباقة» by the admin must create an invoice.** How it's paid changes the flow. Proposal below (D1a–D1e).
 - [ ] **D4. Reset password without email.** Send it to the phone, or a new flow. Proposal below (D4a).
 
-- [ ] **D7. Stat cards: % change.** The frame shows a change badge on each card (↗ 8.1%, ↘ 3.2%). Compared with what: last month, last 30 days, or last week?
-- [ ] **D8. «+ شركة» / «+ مكتب عقاري» chips.** The admin shows them under the name when an individual account also has a company or office. The frame has none. Keep them (useful, but rows grow taller than 48px) or remove them?
-- [ ] **D9. Top bar.** The frame has a global search («ابحث عن ما ترغب به...»), chat and notification icons, and the admin's name and photo. The admin has only the email. Build these (search and notifications need backend), or leave the top bar for later?
-- [ ] **D10. Side menu.** The frame lists الاشعارات, الأدوار والصلاحيات and الإعدادت; the admin instead has أكواد الخصم, البلاغات, سجل العمليات and مفاتيح الميزات, which are real pages. Keep the admin's items? (Offices now come before companies, as in the frame.)
+- [x] **D7. Stat cards: % change.** Answered: compared with **30 days ago** (rolling).
+- [x] **D8. «+ شركة» / «+ مكتب عقاري» chips.** Answered: **keep them**; the identical check allows this difference.
+- [x] **D9. Top bar.** Answered: **build all of it now** (design in phase 1; search, chat and notifications get their backend in phase 2).
+- [x] **D10. Side menu.** Answered: **keep the admin's real pages**; add the design's items once their pages are built.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -90,7 +90,7 @@ Design pass (`feat/admin-users-list-design`): header, stat cards, filter row, ta
 - Top bar: no global search, no chat or bell icon, email shown instead of name and photo (D9).
 - Side menu has more items than the frame (D10).
 
-Backend list (phase 2): send `createdAt` with each row so recent sign-ups read «منذ ساعتين»; the % change per stat card (D7).
+Backend list (phase 2): send `createdAt` with each row so recent sign-ups read «منذ ساعتين»; each stat card's % change against 30 days ago (D7); global search, chat and notifications for the top bar (D9).
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
