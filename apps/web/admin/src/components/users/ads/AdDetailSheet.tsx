@@ -166,8 +166,19 @@ export default function AdDetailSheet({
               className="border-t border-[#ECECEC] flex items-center gap-3 px-5 py-4 w-full font-['Cairo']"
               dir="rtl"
             >
+              {property.isHidden ? (
+                // Figma 5634:111760: a hidden ad only goes back live
+                <button
+                  type="button"
+                  onClick={() => setConfirmAction('republish')}
+                  className="flex-1 h-11.5 flex items-center justify-center rounded-3xl bg-primary text-white text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-primary-dark"
+                >
+                  اعادة النشر
+                </button>
+              ) : (
+              <>
               {/* Figma 5634:111389; buttons by state as the cards (D29) */}
-              {property.isHidden || isExpiredOrClosed ? (
+              {isExpiredOrClosed ? (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('republish')}
@@ -206,6 +217,8 @@ export default function AdDetailSheet({
                 >
                   حذف
                 </button>
+              </>
+              )}
             </div>
             )}
           </>

@@ -9,6 +9,33 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-hidden-ad-details",
+      title: {
+        en: "A hidden ad's sheet shows who hid it, when and why",
+        ar: "نافذة الإعلان المخفي تعرض من أخفاه ومتى ولماذا",
+      },
+      priority: "P2",
+      story: {
+        en: "In a user's ads, «عرض التفاصيل» on a hidden ad (Figma 5634:111577) starts with a blue box: the hide date, the admin («name (مشرف)») and the reason typed in the hide dialog («—» when none). The only button is «اعادة النشر», which opens the republish dialog. An ad its owner hid has no admin entry, so it shows no box.",
+        ar: "في إعلانات المستخدم، تبدأ «عرض التفاصيل» لإعلان مخفي (فيجما 5634:111577) بمربع أزرق: تاريخ الإخفاء والمشرف («الاسم (مشرف)») والسبب المكتوب في نافذة الإخفاء («—» إن لم يُكتب). والزر الوحيد «اعادة النشر» ويفتح نافذة إعادة النشر. أما الإعلان الذي أخفاه مالكه فليس له سجل إدارة، فلا يظهر له مربع.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After an admin hides an ad with a reason, its sheet shows the date, «name (مشرف)» and that reason.",
+          "The footer has only «اعادة النشر».",
+        ],
+        ar: [
+          "بعد أن يخفي مشرف إعلاناً مع سبب، تعرض نافذته التاريخ و«الاسم (مشرف)» وذلك السبب.",
+          "في أسفل النافذة زر «اعادة النشر» فقط.",
+        ],
+      },
+      testScenarios: {
+        en: ["Hide a test ad with a reason, open its details, then «اعادة النشر»."],
+        ar: ["أخفِ إعلاناً تجريبياً مع سبب، وافتح تفاصيله، ثم «اعادة النشر»."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-deleted-ads",
       title: {
         en: "Ads an admin deleted stay visible under «محذوف» with who, when and why",

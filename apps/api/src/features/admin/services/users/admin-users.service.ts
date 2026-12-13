@@ -32,6 +32,7 @@ import {
 } from './account-type.util';
 import { accountStatus as accountState } from '../../../auth/account-status.util';
 import { findDeletedAds } from '../moderation/ad-deletion.rules';
+import { findAdminHides } from '../moderation/ad-hide.rules';
 
 @Injectable()
 export class AdminUsersService {
@@ -410,7 +411,10 @@ export class AdminUsersService {
       throw new NotFoundException('المستخدم غير موجود');
     }
 
-    const [stats, sessions, deletedAds] = await Promise.all([
+    const hiddenIds = user.identities.flatMap((i) =>
+      i.properties.filter((p) => p.isHidden).map((p) => p.id),
+    );
+    const [stats, sessions, deletedAds, hides] = await Promise.all([
       this.identityStats.getStats(user.identities.map((i) => i.id)),
       this.prisma.session.aggregate({
         where: { userId: id },
@@ -420,6 +424,7 @@ export class AdminUsersService {
         this.prisma,
         user.identities.map((i) => i.id),
       ),
+      findAdminHides(this.prisma, hiddenIds),
     ]);
 
     const { password: _password, identities, ...rest } = user;
@@ -436,6 +441,10 @@ export class AdminUsersService {
         properties: [
           ...properties.map(({ _count: counts, ...property }) => ({
             ...property,
+            // Who hid it, when and why (Figma 5634:111577)
+            ...(property.isHidden && hides.has(property.id)
+              ? { hiding: hides.get(property.id) }
+              : {}),
             savesCount: counts.favorites,
             // Chats opened about the ad
             contactsCount: counts.conversations,

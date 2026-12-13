@@ -99,6 +99,39 @@ function DeletionField({
   )
 }
 
+// Who deleted or hid the ad, when and why
+function ModerationBox({
+  tone,
+  dateLabel,
+  date,
+  by,
+  reason,
+}: {
+  tone: 'deleted' | 'hidden'
+  dateLabel: string
+  date: string
+  by: string | undefined
+  reason: string | null
+}) {
+  return (
+    <div
+      className={`mx-5 border-r-2 rounded-lg pr-4.5 pl-4 py-4 flex flex-col gap-6 ${
+        tone === 'deleted'
+          ? 'bg-[#FFF9F9] border-[#9C1E28]'
+          : 'bg-[#F9FAFE] border-[#15304D]'
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <DeletionField label={dateLabel}>{formatArabicDate(date)}</DeletionField>
+        <DeletionField label="بواسطة" medium>
+          {by ? `${by} (مشرف)` : 'الإدارة'}
+        </DeletionField>
+      </div>
+      <DeletionField label="السبب">{reason || '—'}</DeletionField>
+    </div>
+  )
+}
+
 export default function AdDetailInfo({
   property,
 }: {
@@ -110,24 +143,25 @@ export default function AdDetailInfo({
   return (
     // Figma 5634:111320
     <div className="flex flex-col gap-5 w-full pt-4 pb-5" dir="rtl">
-      {property.status === 'DELETED' && property.deletion && (
+      {property.status === 'DELETED' && property.deletion ? (
         // Figma 5634:111494 (D34)
-        <div className="mx-5 bg-[#FFF9F9] border-r-2 border-[#9C1E28] rounded-lg pr-4.5 pl-4 py-4 flex flex-col gap-6">
-          <div className="flex items-center justify-between">
-            <DeletionField label="تاريخ الحذف">
-              {formatArabicDate(property.deletion.deletedAt)}
-            </DeletionField>
-            <DeletionField label="بواسطة" medium>
-              {property.deletion.deletedBy
-                ? `${property.deletion.deletedBy.name} (مشرف)`
-                : 'الإدارة'}
-            </DeletionField>
-          </div>
-          <DeletionField label="السبب">
-            {property.deletion.reason || '—'}
-          </DeletionField>
-        </div>
-      )}
+        <ModerationBox
+          tone="deleted"
+          dateLabel="تاريخ الحذف"
+          date={property.deletion.deletedAt}
+          by={property.deletion.deletedBy?.name}
+          reason={property.deletion.reason}
+        />
+      ) : property.isHidden && property.hiding ? (
+        // Figma 5634:111680
+        <ModerationBox
+          tone="hidden"
+          dateLabel="تاريخ الاخفاء"
+          date={property.hiding.hiddenAt}
+          by={property.hiding.hiddenBy?.name}
+          reason={property.hiding.reason}
+        />
+      ) : null}
       {property.images?.length > 0 && (
         <div className="flex gap-3.25 items-center w-full px-5">
           {property.images.slice(0, 3).map((src, idx) => (

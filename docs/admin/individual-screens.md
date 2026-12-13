@@ -441,13 +441,19 @@ Checked locally: deleting AD103 with a reason moved the counts (الكل 3→2, 
 
 Admin now: `ads/AdDetailSheet` (hidden state), `ads/ConfirmActionDialog`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:111577`): the blue box (تاريخ الاخفاء, بواسطة «name (مشرف)», السبب or «—») over the ad, «مخفي» chip, and one full-width «اعادة النشر» (no delete or feature on a hidden ad). Shared with the deleted box (`ModerationBox`).
+
+Backend: `findAdminHides` (`ad-hide.rules.ts`) reads each hidden ad's newest admin `PROPERTY_HIDDEN` log entry (admin, time, and since D33 the reason) and `GET /admin/users/:id` sends it as `hiding`. No migration. An ad its owner hid, or one hidden before D33, shows no reason («—»), and one with no admin entry shows no box.
+
+Checked locally: hiding AD101 with a reason shows the box at the frame's place (y155–271 vs 154–268) and the single button. Tests: newest entry wins, reason and admin, none when nothing is hidden.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:111577`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111577) | ad details-sell | 1440×1024 | ☐ | ☐ |
+| [`5634:111577`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111577) | ad details-sell | 1440×1024 | ☑ | ☑ |
 
 ### Empty state (Ads)
 
