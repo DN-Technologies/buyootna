@@ -1,18 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import {
-  Calendar,
-  Copy,
-  Eye,
-  EyeOff,
-  ImageIcon,
-  MapPin,
-  RefreshCw,
-  Ruler,
-  Star,
-  Trash2,
-} from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import type { AdminUserProperty } from '@/lib/admin-users'
 import {
   categoryLabels,
@@ -25,9 +14,7 @@ import {
 } from '@/lib/property-labels'
 import { deleteReportedProperty } from '@/lib/admin-reports'
 import { updateProperty } from '@/lib/admin-properties'
-import ConfirmActionDialog, {
-  ConfirmActionType,
-} from './ConfirmActionDialog'
+import ConfirmActionDialog, { ConfirmActionType } from './ConfirmActionDialog'
 import FeatureAdDialog, { featuredUntilFromDuration } from './FeatureAdDialog'
 
 // نسخ (copy) has no confirmation design and no backend API — left as a
@@ -62,15 +49,30 @@ export default function UserAdCard({
   const thumbnail = property.images?.[0]
   const adLabel = getAdLabel(property)
 
+  // D29: the frame's buttons by state; republish kept for archived ads
+  const isDeleted = property.status === 'DELETED'
+  const isArchived =
+    property.status === 'EXPIRED' || property.status === 'CLOSED'
+  const isLive = !isDeleted && !isArchived && !property.isHidden
+
+  const meta = (icon: string, text: string) => (
+    <span className="flex items-center gap-1 text-[12px] font-medium leading-[1.2] text-[#6B6A6A] whitespace-nowrap">
+      <img src={`/icons/${icon}.svg`} width={14} height={14} alt="" />
+      {text}
+    </span>
+  )
+  const outline =
+    'h-8 flex items-center justify-center px-4 rounded-[20px] border border-[#E2E8F0] bg-white text-[14px] font-semibold leading-none text-[#111111] whitespace-nowrap cursor-pointer hover:bg-[#F8FAFC]'
+
+  // Figma 5634:106679 (active), 5634:106682 (hidden), 5634:106680 (archived), 5634:106683 (deleted)
   return (
     <div
-      className="bg-white border border-[rgba(15,23,42,0.1)] rounded-2xl overflow-hidden w-full font-['Cairo']"
+      className="bg-white border border-[rgba(15,23,42,0.1)] rounded-[15px] overflow-hidden w-full"
       dir="rtl"
     >
-      <div className="flex gap-4 items-start p-3">
+      <div className="flex gap-4 items-center p-3">
         <div className="rounded-md overflow-hidden shrink-0 size-18.75 bg-[#F1F5F9]">
           {thumbnail && (
-            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={thumbnail}
               alt=""
@@ -78,113 +80,106 @@ export default function UserAdCard({
             />
           )}
         </div>
-        <div className="flex-1 flex flex-col gap-2 min-w-0">
-          <div className="flex items-start justify-between w-full gap-2">
-            <p className="text-[14px] font-semibold text-[#111111] truncate">
-              {categoryLabel} {typeLabel} · {code}
-            </p>
-            <span
-              className={`h-5 flex items-center justify-center px-2 rounded-bl-[10px] rounded-tl-lg rounded-tr-[10px] text-[12px] shrink-0 ${badge.className}`}
-            >
-              {badge.label}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 flex-wrap text-[12px] text-[#6B6A6A]">
-            <span className="flex items-center gap-1">
-              <ImageIcon className="w-3.5 h-3.5" />
-              {property.images?.length || 0} صور
-            </span>
-            {property.areaSize != null && (
-              <span className="flex items-center gap-1">
-                <Ruler className="w-3.5 h-3.5" />
-                {property.areaSize}م²
-              </span>
-            )}
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5" />
-              {property.location}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-3 flex-wrap text-[12px] text-[#6B6A6A]">
-              <span className="flex items-center gap-1">
-                نشر {formatArabicDate(property.createdAt)}
-                <Calendar className="w-3.5 h-3.5" />
-              </span>
-              <span className="flex items-center gap-1">
-                {property.views} مشاهدة
-                <Eye className="w-3.5 h-3.5" />
+        <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-[14px] font-semibold leading-4.5 text-[#111111] truncate">
+                {categoryLabel} {typeLabel}
+                <span className="font-normal"> · </span>
+                <span className="font-normal">{code}</span>
+              </p>
+              <span
+                className={`h-5 flex items-center justify-center px-2 rounded-br-[10px] rounded-tl-lg rounded-tr-[10px] text-[12px] leading-[1.2] tracking-[-0.408px] shrink-0 ${badge.className}`}
+              >
+                {badge.label}
               </span>
             </div>
-            <p className="text-[15px] font-black text-[#111111] shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              {meta('ad-photos', `${property.images?.length || 0} صور`)}
+              {property.areaSize != null &&
+                meta('ad-area', `${property.areaSize}م²`)}
+              <span className="min-w-0 truncate">
+                {meta('ad-pin', property.location)}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex-1 min-w-0 flex items-center gap-3">
+              {meta('ad-date', `نشر ${formatArabicDate(property.createdAt)}`)}
+              {/* «مهتم»: people who contacted the owner about this ad */}
+              {meta('ad-interest', `${property.contactsCount ?? 0} مهتم`)}
+              {meta('ad-views', `${property.views} مشاهدة`)}
+            </div>
+            <p className="text-[15px] font-black leading-[22.5px] text-[#111111] whitespace-nowrap">
               {formatPrice(property.price)}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="bg-[rgba(241,245,249,0.3)] border-t border-[rgba(15,23,42,0.1)] flex items-center gap-2 px-3 pt-2.5 pb-2">
-        {!property.isFeatured && (
-          <button
-            type="button"
-            onClick={() => setShowFeatureDialog(true)}
-            className="h-8 flex items-center gap-1 justify-center px-4 rounded-[20px] bg-linear-to-l from-[#FF8D28] to-[#FACC15] text-[14px] font-semibold text-[#111111] cursor-pointer"
-          >
-            <Star className="w-3.5 h-3.5" />
-            تمييز
-          </button>
-        )}
-        {property.status === 'EXPIRED' || property.status === 'CLOSED' ? (
-          <button
-            type="button"
-            onClick={() => setConfirmAction('republish')}
-            className="h-8 flex items-center gap-1 justify-center px-4 rounded-[20px] border border-[#E2E8F0] bg-white text-[14px] font-semibold text-[#111111] cursor-pointer hover:bg-[#F8FAFC]"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            اعادة النشر
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() =>
-              property.isHidden ? handleUnhide() : setConfirmAction('hide')
-            }
-            className="h-8 flex items-center gap-1 justify-center px-4 rounded-[20px] border border-[#E2E8F0] bg-white text-[14px] font-semibold text-[#111111] cursor-pointer hover:bg-[#F8FAFC]"
-          >
-            <EyeOff className="w-3.5 h-3.5" />
-            {property.isHidden ? 'إظهار' : 'اخفاء'}
-          </button>
-        )}
-
+      <div className="bg-[rgba(241,245,249,0.3)] border-t border-[rgba(15,23,42,0.1)] flex items-center gap-2 px-3 py-2">
         <button
           type="button"
           onClick={() => onViewDetails(property)}
-          className="h-8 flex items-center justify-center px-4 rounded-[20px] border border-[#E2E8F0] bg-white text-[14px] font-semibold text-[#111111] cursor-pointer hover:bg-[#F8FAFC]"
+          className="h-8 flex items-center justify-center px-4 rounded-[20px] border border-primary bg-primary text-[14px] font-semibold leading-none text-white whitespace-nowrap cursor-pointer hover:bg-[#1E4268]"
         >
           عرض التفاصيل
         </button>
-        <div className="flex items-center gap-1 mr-auto">
+        {property.isHidden && !isDeleted && (
+          <button type="button" onClick={handleUnhide} className={outline}>
+            اعادة النشر
+          </button>
+        )}
+        {isArchived && !property.isHidden && (
           <button
             type="button"
-            onClick={() =>
-              navigator.clipboard?.writeText(String(property.referenceNumber))
-            }
-            className="p-1.5 rounded-full text-[#111111] hover:bg-[#F1F5F9] cursor-pointer"
-            title="نسخ رقم الإعلان"
+            onClick={() => setConfirmAction('republish')}
+            className={outline}
           >
-            <Copy className="w-4 h-4" />
+            اعادة النشر
           </button>
+        )}
+        {isLive && (
           <button
             type="button"
-            onClick={() => setConfirmAction('delete')}
-            className="p-1.5 rounded-full text-[#9C1E28] hover:bg-[#FEF3F2] cursor-pointer"
-            title="حذف"
+            onClick={() => setConfirmAction('hide')}
+            className={outline}
           >
-            <Trash2 className="w-4 h-4" />
+            اخفاء
           </button>
-        </div>
+        )}
+        {/* D28: not in Figma; kept for active ads that aren't featured */}
+        {isLive && property.status === 'ACTIVE' && !property.isFeatured && (
+          <button
+            type="button"
+            onClick={() => setShowFeatureDialog(true)}
+            className={outline}
+          >
+            تمييز
+          </button>
+        )}
+        {!isDeleted && !isArchived && !property.isHidden && (
+          <div className="flex items-center gap-[3.75px] mr-auto">
+            <button
+              type="button"
+              onClick={() => navigator.clipboard?.writeText(code)}
+              className="p-[5.625px] rounded-[7.5px] cursor-pointer hover:bg-[#F1F5F9]"
+              title="نسخ رقم الإعلان"
+              aria-label="نسخ رقم الإعلان"
+            >
+              <img src="/icons/ad-copy.svg" width={16} height={16} alt="" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmAction('delete')}
+              className="p-[5.625px] rounded-[7.5px] cursor-pointer hover:bg-[#FEF3F2]"
+              title="حذف"
+              aria-label="حذف الإعلان"
+            >
+              <img src="/icons/ad-delete.svg" width={16} height={16} alt="" />
+            </button>
+          </div>
+        )}
       </div>
 
       {confirmAction && (

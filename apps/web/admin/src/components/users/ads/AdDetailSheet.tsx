@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { EyeOff, RefreshCw, Star } from 'lucide-react'
 import AdDetailHeader, { AdDetailTab } from './AdDetailHeader'
 import AdDetailInfo from './AdDetailInfo'
 import { AdReportItem, ReportDetailView, ReportsList } from './AdReportsTab'
@@ -137,11 +136,19 @@ export default function AdDetailSheet({
     }
   }
 
+  const outlineBtn =
+    'flex-1 h-11.5 flex items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-[#111111] text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-[#F8FAFC]'
+
   return (
     <div className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
-      <div className="absolute inset-y-0 right-0 w-full max-w-lg bg-white shadow-2xl flex flex-col">
+      <div
+        className="absolute inset-y-0 right-0 w-full max-w-125 bg-white flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تفاصيل الإعلان"
+      >
         {toast && (
           <ReportActionToast toast={toast} onDismiss={() => setToast(null)} />
         )}
@@ -180,48 +187,52 @@ export default function AdDetailSheet({
               className="border-t border-[#ECECEC] flex items-center gap-3 px-5 py-4 w-full font-['Cairo']"
               dir="rtl"
             >
-              {activeTab === 'details' &&
-                !property.isFeatured &&
-                property.status !== 'DELETED' && (
-                  <button
-                    type="button"
-                    onClick={() => setShowFeatureDialog(true)}
-                    className="flex-1 h-12 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-l from-[#FF8D28] to-[#FACC15] text-[14px] font-semibold text-[#111111] cursor-pointer"
-                  >
-                    تمييز
-                    <Star className="w-3.5 h-3.5" />
-                  </button>
-                )}
-
-              {isExpiredOrClosed ? (
+              {/* Figma 5634:111389; buttons by state as the cards (D29) */}
+              {property.isHidden && property.status !== 'DELETED' ? (
+                <button
+                  type="button"
+                  onClick={handleUnhide}
+                  className={outlineBtn}
+                >
+                  اعادة النشر
+                </button>
+              ) : isExpiredOrClosed ? (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('republish')}
-                  className="flex-1 h-11.5 flex items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] text-[#111111] text-[14px] font-semibold cursor-pointer"
+                  className={outlineBtn}
                 >
                   اعادة النشر
-                  <RefreshCw className="w-3.5 h-3.5" />
                 </button>
               ) : property.status !== 'DELETED' ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    property.isHidden
-                      ? handleUnhide()
-                      : setConfirmAction('hide')
-                  }
-                  className="flex-1 h-11.5 flex items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] text-[#111111] text-[14px] font-semibold cursor-pointer"
+                  onClick={() => setConfirmAction('hide')}
+                  className={outlineBtn}
                 >
-                  {property.isHidden ? 'إظهار' : 'اخفاء'}
-                  <EyeOff className="w-3.5 h-3.5" />
+                  اخفاء
                 </button>
               ) : null}
+
+              {/* D28: not in Figma; kept for active ads that aren't featured */}
+              {activeTab === 'details' &&
+                property.status === 'ACTIVE' &&
+                !property.isHidden &&
+                !property.isFeatured && (
+                  <button
+                    type="button"
+                    onClick={() => setShowFeatureDialog(true)}
+                    className={outlineBtn}
+                  >
+                    تمييز
+                  </button>
+                )}
 
               {property.status !== 'DELETED' && (
                 <button
                   type="button"
                   onClick={() => setConfirmAction('delete')}
-                  className="flex-1 h-11.5 flex items-center justify-center rounded-full border border-[#9C1E28] text-[#9C1E28] text-[14px] font-semibold cursor-pointer"
+                  className="flex-1 h-11.5 flex items-center justify-center rounded-3xl border border-[#9C1E28] bg-white text-[#9C1E28] text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-[#FEF3F2]"
                 >
                   حذف
                 </button>

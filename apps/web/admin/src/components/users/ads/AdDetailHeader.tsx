@@ -1,6 +1,6 @@
 'use client'
 
-import { X } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icon from Figma */
 import type { AdminUserProperty } from '@/lib/admin-users'
 import {
   categoryLabels,
@@ -36,27 +36,24 @@ export default function AdDetailHeader({
 
   return (
     <div className="bg-white flex flex-col w-full font-['Cairo']" dir="rtl">
-      <div className="border-b border-[#ECECEC] flex gap-4 items-start p-5 w-full">
+      <div className="border-b border-[#ECECEC] flex gap-1.5 items-start p-5 w-full">
         <div className="flex-1 flex flex-col gap-1 min-w-0">
-          <p className="text-[16px] font-bold text-[#111111] truncate w-full text-right">
-            {categoryLabel} {typeLabel} في {property.location} · {code}
+          <p className="text-[16px] font-bold leading-normal text-[#111111] truncate w-full text-right">
+            {categoryLabel} {typeLabel} في {property.location}
+            <span className="font-normal"> · </span>
+            {code}
           </p>
-          <div className="flex items-center gap-2">
-            <span className="text-[14px] text-[#6B6A6A]">
+          <div className="flex items-center gap-2 h-5">
+            <span className="h-2.5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A]">
               نشر {formatArabicDate(property.createdAt)}
             </span>
-            {property.status === 'DELETED' ? (
-              <span className="h-5 flex items-center px-2 rounded-full text-[12px] font-medium bg-[#FEF3F2] text-[#9C1E28]">
-                محذوف
-              </span>
-            ) : (
-              <span className="h-5 flex items-center px-2 rounded-full text-[12px] font-medium bg-[#F4F8EE] text-[#111111]">
-                مجاني
-              </span>
-            )}
-            {property.isFeatured && property.status !== 'DELETED' && (
-              <span className="h-5 flex items-center px-2 rounded-full text-[12px] font-medium bg-linear-to-l from-[#FF8D28] to-[#FACC15] text-[#111111]">
-                مميز
+            {/* Figma's «مجاني» chip waits on phase 2: nothing records whether
+                an ad used the free credit or a bundle */}
+            {(property.status === 'DELETED' || property.isHidden || property.isFeatured) && (
+              <span
+                className={`h-5 flex items-center px-2 rounded-tl-[10px] rounded-bl-[10px] rounded-tr-lg text-[12px] font-medium leading-[1.2] tracking-[-0.408px] ${badge.className}`}
+              >
+                {badge.label}
               </span>
             )}
           </div>
@@ -64,9 +61,10 @@ export default function AdDetailHeader({
         <button
           type="button"
           onClick={onClose}
-          className="size-8 flex items-center justify-center rounded-full text-[#6B6A6A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+          aria-label="إغلاق"
+          className="size-8 flex items-center justify-center rounded-full hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <img src="/icons/sheet-close.svg" width={32} height={32} alt="" />
         </button>
       </div>
 

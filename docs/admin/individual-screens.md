@@ -61,6 +61,10 @@ Still open:
 - [x] **D24. Opening the group coupon dialog.** Answered: a «منح كوبون خصم» button in the selected-rows bar, after «ارسال اشعار جماعي». Not in Figma; note for the designer.
 - [x] **D25. Icon squares on the details cards.** Answered: light yellow (`#FBEFCD`), from the newer card frame `10749:192713`, not the grey of the page frame `5634:106480`.
 - [x] **D26. «رقم الواتس اب».** Answered: show the phone. Note: `User.whatsapp` exists, so it shows that when set and the phone otherwise.
+- [x] **D27. Ads tab filters.** Answered: «الكل / نشطة / مميزة / مخفية / محذوف»: «مخفية» kept, «محذوف» added; it fills in phase 2, when a deleted ad is kept (who deleted it and why) instead of erased.
+- [x] **D28. «تمييز» on ad cards.** Answered: keep it (not in Figma), styled as the frame's buttons, only on active ads that aren't featured. Note for the designer.
+- [x] **D29. Card buttons by state.** Answered: as the frames (active: details, «اخفاء», copy, delete; hidden: details, «اعادة النشر»; deleted: details only), and archived (ended or closed, «مؤرشف») keeps «اعادة النشر».
+- [x] **D30. Ads credits row.** Answered: three cards as the frame, no «باقة إعلانات» button; «/ total» and featured ads left come in phase 2 (the wallet doesn't track them), «—» meanwhile.
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -339,16 +343,27 @@ Left as is (not in this group's frames): the small divider before «السجل»
 
 Admin now: `ads/UserAdsTabContent`, `ads/UserAdCard`, `ads/AdDetailSheet`, `ads/UserAdsCreditCard`
 
+Design pass:
+- Credits row (`5634:106651`): full width under the tabs, the note and three cards (free ad, «رصيد الاعلانات الاساسية», «الاعلانات المميزة») with the frame's icons; no «باقة إعلانات» button (D30).
+- Filters (`5634:106676`): one bordered bar, «الكل» first in brand blue; «مخفية» and «محذوف» (D27).
+- Cards (`5634:106679` / `106680` / `106682` / `106683`): the frame's icons, «مهتم» (people who contacted about the ad), the badges «نشط / مخفي / مؤرشف / محذوف» («مؤرشف» = ended or closed, as in the app), buttons by state (D29), «تمييز» kept (D28).
+- Sheet (`5634:111218` / `106271` / `111763`): 500px wide, the frame's close icon, «نوع الإعلان» as a noun («بيع») with the columns as the frame, stats and info spacing, features with dividers and the frame's icons, exchange «المطلوب» and features as text with dividers, footer buttons without icons, by state.
+- The sheet's «مجاني» chip was made up (every ad said free): removed until phase 2 records whether an ad used the free credit or a bundle.
+
+Checked on screen at 1440px with local test ads (active, featured, hidden, archived; rent and exchange): credits, filters and cards within 3px of the frame (cards 150px, as the frame), sheet within 4px; hiding a card's ad and «اعادة النشر» work and update the counts.
+
+Phase 2 for this group: keep deleted ads (status, who, why) so «محذوف» fills (D27); the wallet sends each bundle's total and featured ads left (D30); record which credit an ad used, for the sheet's «مجاني» / bundle chip.
+
 - [ ] Backend  
 - [ ] Wired  
 - [ ] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:106609`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106609) | users - ads | 1440×1024 | ☐ | ☐ |
-| [`5634:111218`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111218) | ad details-sell | 1440×1024 | ☐ | ☐ |
-| [`5634:106271`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106271) | ad details-rent | 1440×1024 | ☐ | ☐ |
-| [`5634:111763`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111763) | ad details-exchange | 1440×1024 | ☐ | ☐ |
+| [`5634:106609`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106609) | users - ads | 1440×1024 | ☑ | ☑ |
+| [`5634:111218`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111218) | ad details-sell | 1440×1024 | ☑ | ☑ |
+| [`5634:106271`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-106271) | ad details-rent | 1440×1024 | ☑ | ☑ |
+| [`5634:111763`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-111763) | ad details-exchange | 1440×1024 | ☑ | ☑ |
 
 ### Ads REPORT
 

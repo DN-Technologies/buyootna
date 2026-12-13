@@ -8,7 +8,7 @@ import AdDetailSheet from './AdDetailSheet'
 import type { AdminUserProperty } from '@/lib/admin-users'
 import { AdminUserWallet, fetchUserWallet } from '@/lib/admin-plans'
 
-type AdsFilter = 'all' | 'active' | 'featured' | 'hidden'
+type AdsFilter = 'all' | 'active' | 'featured' | 'hidden' | 'deleted'
 
 export default function UserAdsTabContent({
   properties,
@@ -46,11 +46,17 @@ export default function UserAdsTabContent({
   // Hidden by the admin or the owner («اخفاء»)
   const hiddenCount = properties.filter((p) => p.isHidden).length
 
+  // D27: deleted ads are kept from phase 2; until then the API sends none
+  const isDeleted = (p: AdminUserProperty) => p.status === 'DELETED'
+  const deletedCount = properties.filter(isDeleted).length
+
+  // Figma 5634:106676, plus «مخفية» (D27)
   const tabs: { id: AdsFilter; label: string; count: number }[] = [
     { id: 'all', label: 'الكل', count: properties.length },
     { id: 'active', label: 'نشطة', count: activeCount },
     { id: 'featured', label: 'مميزة', count: featuredCount },
     { id: 'hidden', label: 'مخفية', count: hiddenCount },
+    { id: 'deleted', label: 'محذوف', count: deletedCount },
   ]
 
   const filtered = useMemo(() => {
@@ -63,32 +69,44 @@ export default function UserAdsTabContent({
     if (filter === 'hidden') {
       return properties.filter((p) => p.isHidden)
     }
+    if (filter === 'deleted') {
+      return properties.filter(isDeleted)
+    }
     return properties
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [properties, filter])
 
   return (
     <div className="flex flex-col gap-5 w-full font-['Cairo']" dir="rtl">
       <UserAdsCreditCard
         isFreeUsed={wallet ? wallet.freeAdsRemaining === 0 : false}
-        paidCredit={
+        basicLeft={
           wallet && wallet.slots.length > 0
-            ? String(wallet.slots.reduce((sum, s) => sum + s.adsRemaining, 0))
-            : null
+            ? wallet.slots.reduce((sum, s) => sum + s.adsRemaining, 0)
+            : wallet
+              ? 0
+              : null
         }
       />
 
-      <div className="bg-white border border-[#ECECEC] rounded-lg flex items-center p-1 w-full gap-1 overflow-x-auto">
-        {tabs.map((tab) => {
+      <div className="flex flex-col gap-4 w-full">
+      <div
+        role="tablist"
+        className="bg-white border border-[#ECECEC] rounded-lg flex items-center gap-2.5 w-full overflow-x-auto"
+      >
+        {tabs.map((tab, idx) => {
           const isActive = tab.id === filter
           return (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setFilter(tab.id)}
-              className={`h-9 flex items-center justify-center px-4 text-[14px] cursor-pointer transition-colors rounded-md ${
+              className={`h-8.5 flex items-center justify-center px-3 text-[16px] leading-[1.2] tracking-[-0.408px] whitespace-nowrap cursor-pointer transition-colors ${
                 isActive
-                  ? 'bg-primary text-white font-bold'
-                  : 'text-[#6B6A6A] font-medium hover:bg-[#F8FAFC]'
+                  ? `bg-primary text-white font-bold ${idx === 0 ? 'rounded-r-lg' : 'rounded-lg'}`
+                  : 'text-[#6B6A6A] font-normal hover:text-[#111111]'
               }`}
             >
               {tab.label} ({tab.count})
@@ -111,7 +129,7 @@ export default function UserAdsTabContent({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-5 w-full">
           {filtered.map((property) => (
             <UserAdCard
               key={property.id}
@@ -122,6 +140,8 @@ export default function UserAdsTabContent({
           ))}
         </div>
       )}
+
+      </div>
 
       {selectedProperty && (
         <AdDetailSheet

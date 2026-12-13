@@ -9,6 +9,43 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-ads-tab",
+      title: {
+        en: "A user's ads tab and ad sheet, as in Figma",
+        ar: "تبويب إعلانات المستخدم ونافذة الإعلان كما في فيجما",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › الاعلانات (Figma 5634:106609): the free-ad note and three credits (free ad, «رصيد الاعلانات الاساسية», «الاعلانات المميزة»), filters «الكل / نشطة / مميزة / مخفية / محذوف» (owner decision D27), and ad cards with photos, area, location, date, «مهتم», views and price. Badges: «نشط», «مخفي», «مؤرشف» (ended or closed), «محذوف». Buttons by state (D29): active = «عرض التفاصيل», «اخفاء», «تمييز» if not featured (D28), copy and delete; hidden = «اعادة النشر» (shows it again); archived = «اعادة النشر»; deleted = details only. «عرض التفاصيل» opens the 500px sheet (5634:111218 sale, 5634:106271 rent with expenses and conditions, 5634:111763 exchange with «المطلوب»). Featured ads left, bundle totals and the deleted list come in phase 2 (D27, D30); until then they show «—» or 0.",
+        ar: "تفاصيل المستخدم › الاعلانات (فيجما 5634:106609): ملاحظة الإعلان المجاني وثلاث بطاقات رصيد (الإعلان المجاني، «رصيد الاعلانات الاساسية»، «الاعلانات المميزة»)، وفلاتر «الكل / نشطة / مميزة / مخفية / محذوف» (قرار المالك D27)، وبطاقات الإعلانات بالصور والمساحة والموقع والتاريخ و«مهتم» والمشاهدات والسعر. الشارات: «نشط»، «مخفي»، «مؤرشف» (منتهٍ أو مغلق)، «محذوف». والأزرار حسب الحالة (D29): النشط = «عرض التفاصيل» و«اخفاء» و«تمييز» إن لم يكن مميزاً (D28) والنسخ والحذف؛ المخفي = «اعادة النشر» (يُظهره)؛ المؤرشف = «اعادة النشر»؛ المحذوف = التفاصيل فقط. ويفتح «عرض التفاصيل» نافذة بعرض 500px (5634:111218 للبيع، و5634:106271 للإيجار بالمصاريف والشروط، و5634:111763 للبدل مع «المطلوب»). أما المتبقي من الإعلانات المميزة وإجمالي الحزم وقائمة المحذوف ففي المرحلة الثانية (D27، D30)؛ وحتى ذلك تظهر «—» أو 0.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The tab matches Figma 5634:106609 at 1440px; each card state matches its frame.",
+          "The sheet matches the sale, rent and exchange frames.",
+          "Hiding an ad moves it to «مخفية»; «اعادة النشر» brings it back to «نشطة».",
+          "The sheet no longer says «مجاني» for every ad.",
+        ],
+        ar: [
+          "التبويب مطابق لفيجما 5634:106609 بعرض 1440px، وكل حالة بطاقة مطابقة لإطارها.",
+          "النافذة مطابقة لإطارات البيع والإيجار والبدل.",
+          "إخفاء إعلان ينقله إلى «مخفية»، و«اعادة النشر» تعيده إلى «نشطة».",
+          "لم تعد النافذة تقول «مجاني» لكل إعلان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a user with ads › الاعلانات › اخفاء on an active ad › اخفاء الاعلان: the badge says «مخفي» and the counts move; then «اعادة النشر»: back to «نشط».",
+          "عرض التفاصيل on a rent ad and on an exchange ad: the rent boxes and «المطلوب» show as the frames.",
+        ],
+        ar: [
+          "افتح مستخدماً له إعلانات › الاعلانات › اخفاء على إعلان نشط › اخفاء الاعلان: تصبح الشارة «مخفي» وتتغير الأعداد؛ ثم «اعادة النشر»: يعود «نشط».",
+          "عرض التفاصيل لإعلان إيجار ولإعلان بدل: تظهر مربعات الإيجار و«المطلوب» كما في الإطارات.",
+        ],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-profile",
       title: {
         en: "An individual's details page header and overview, as in Figma",
