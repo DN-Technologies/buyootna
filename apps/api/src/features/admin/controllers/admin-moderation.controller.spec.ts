@@ -76,18 +76,20 @@ describe('AdminModerationController', () => {
     expect(adminService.getReportsForProperty).toHaveBeenCalledWith('prop-1');
   });
 
-  it('removeReportedProperty should forward id, reason and adminUserId to service', async () => {
+  it('removeReportedProperty should forward id, reason, adminUserId and notice channels to service', async () => {
     adminService.removeReportedProperty.mockResolvedValue({
       message: 'تم حذف الإعلان بنجاح',
     });
 
     await controller.removeReportedProperty(ADMIN_REQ_USER, 'prop-1', {
       reason: 'مخالفة',
+      notifyEmail: true,
     });
     expect(adminService.removeReportedProperty).toHaveBeenCalledWith(
       'prop-1',
       'مخالفة',
       'admin-1',
+      { notifyEmail: true, notifyApp: undefined },
     );
   });
 

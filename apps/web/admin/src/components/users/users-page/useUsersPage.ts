@@ -382,7 +382,11 @@ export function useUsersPage() {
     try {
       await updateUserStatus(user.id, 'active')
       await loadUsers()
-      showToast(`تم إعادة تفعيل حساب “${user.name || user.email}” بنجاح`)
+      showToast(
+        user.accountStatus === 'محظور'
+          ? `تم إلغاء حظر “${user.name || user.email}” بنجاح`
+          : `تم إعادة تفعيل حساب “${user.name || user.email}” بنجاح`,
+      )
     } catch (err) {
       console.error('Failed to reactivate user:', err)
       showToast('حدث خطأ أثناء إعادة تفعيل الحساب')
@@ -457,9 +461,15 @@ export function useUsersPage() {
     setBlockModalUser,
     setResetPasswordModalUser,
     setToastMessage,
-    onAddUserSuccess: () => {
+    onAddUserSuccess: (notified: boolean) => {
       loadUsers()
-      showToast('تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.')
+      // Figma 5634:69914; «وارسال البيانات» only when the admin ticked the
+      // email notice (sent by the API from phase 2)
+      showToast(
+        notified
+          ? 'تم إنشاء الحساب وارسال البيانات للمستخدم بنجاح.'
+          : 'تم إنشاء الحساب بنجاح.',
+      )
     },
     onPlanSuccess: handlePlanSuccess,
     onNotificationSuccess: handleNotificationSuccess,

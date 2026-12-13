@@ -3,12 +3,14 @@ import { ListingStatus } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { AdminUpdatePropertyDto } from '../../dto/admin-update-property.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
+import { AdminAdNoticeService } from './admin-ad-notice.service';
 
 @Injectable()
 export class AdminPropertiesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly auditLog: AdminAuditLogService,
+    private readonly adNotice: AdminAdNoticeService,
   ) {}
 
   async updateProperty(
@@ -35,6 +37,8 @@ export class AdminPropertiesService {
     });
 
     const targetUserId = existing.identity?.userId;
+    const reason = dto.reason?.trim() || undefined;
+    const reasonMeta = reason ? { metadata: { reason } } : {};
 
     if (dto.isFeatured === true) {
       await this.auditLog.log({
@@ -52,6 +56,7 @@ export class AdminPropertiesService {
         targetType: 'PROPERTY',
         targetId: propertyId,
         targetUserId,
+        ...reasonMeta,
       });
     }
     if (dto.isHidden === false) {
@@ -61,6 +66,7 @@ export class AdminPropertiesService {
         targetType: 'PROPERTY',
         targetId: propertyId,
         targetUserId,
+        ...reasonMeta,
       });
     }
     if (dto.status === ListingStatus.ACTIVE) {
@@ -70,6 +76,25 @@ export class AdminPropertiesService {
         targetType: 'PROPERTY',
         targetId: propertyId,
         targetUserId,
+        ...reasonMeta,
+      });
+    }
+
+    // D33: tell the owner, on the channels ticked in the dialog
+    const action =
+      dto.isHidden === true
+        ? 'HIDDEN'
+        : dto.isHidden === false || dto.status === ListingStatus.ACTIVE
+          ? 'REPUBLISHED'
+          : null;
+    if (action) {
+      await this.adNotice.notifyOwner({
+        action,
+        ownerUserId: targetUserId,
+        identityId: existing.identityId,
+        referenceNumber: existing.referenceNumber,
+        reason,
+        channels: { notifyEmail: dto.notifyEmail, notifyApp: dto.notifyApp },
       });
     }
 

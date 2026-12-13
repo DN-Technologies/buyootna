@@ -6,6 +6,10 @@ import { AdminService } from './admin.service';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { PushModule } from '../../core/push/push.module';
 import { AdminUsersService } from './services/users/admin-users.service';
+import { AdminUsersListService } from './services/users/admin-users-list.service';
+import { AdminUserDetailService } from './services/users/admin-user-detail.service';
+import { AdminUserAccountService } from './services/users/admin-user-account.service';
+import { AdminUsersNotifyService } from './services/users/admin-users-notify.service';
 import { AdminIdentityService } from './services/users/admin-identity.service';
 import { AdminExportService } from './services/dashboard/admin-export.service';
 import { AdminPasswordService } from './services/users/admin-password.service';
@@ -15,6 +19,7 @@ import { AdminVerificationsService } from './services/users/admin-verifications.
 import { AdminReportsService } from './services/moderation/admin-reports.service';
 import { AdminAuditLogService } from './services/audit/admin-audit-log.service';
 import { AdminPropertiesService } from './services/moderation/admin-properties.service';
+import { AdminAdNoticeService } from './services/moderation/admin-ad-notice.service';
 import { AdminRequestsService } from './services/user-profile/admin-requests.service';
 import { AdminExhibitionService } from './services/user-profile/admin-exhibition.service';
 import { AdminPlansService } from './services/billing/admin-plans.service';
@@ -48,6 +53,10 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
   providers: [
     AdminService,
     AdminUsersService,
+    AdminUsersListService,
+    AdminUserDetailService,
+    AdminUserAccountService,
+    AdminUsersNotifyService,
     AdminIdentityService,
     AdminExportService,
     AdminPasswordService,
@@ -57,6 +66,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     AdminReportsService,
     AdminAuditLogService,
     AdminPropertiesService,
+    AdminAdNoticeService,
     AdminRequestsService,
     AdminExhibitionService,
     AdminPlansService,

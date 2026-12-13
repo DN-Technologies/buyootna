@@ -9,6 +9,8 @@ export interface StatCardProps {
   change?: string
   trend?: 'up' | 'down'
   variant?: 'green' | 'red' | 'orange'
+  // 'filled': grey, no border (the users list, Figma 5634:68354)
+  surface?: 'outlined' | 'filled'
 }
 
 export default function StatCard({
@@ -17,6 +19,7 @@ export default function StatCard({
   change,
   trend = 'up',
   variant = 'green',
+  surface = 'outlined',
 }: StatCardProps) {
   const variantStyles = {
     green: {
@@ -37,7 +40,11 @@ export default function StatCard({
 
   return (
     <div
-      className="bg-white border border-[#ECECEC] rounded-lg p-4 flex flex-col gap-2 flex-1 min-w-55 select-none"
+      className={`${
+        surface === 'filled'
+          ? 'bg-[#F8FAFC]'
+          : 'bg-white border border-[#ECECEC]'
+      } rounded-lg p-4 flex flex-col gap-2 flex-1 min-w-55 select-none`}
       dir="rtl"
     >
       {/* Header Row matching Figma 5634:69058 */}

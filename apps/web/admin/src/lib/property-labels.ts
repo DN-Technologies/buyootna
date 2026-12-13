@@ -50,8 +50,13 @@ export function getAdLabel(property: AdminUserProperty) {
 }
 
 export function getStatusBadge(property: AdminUserProperty) {
+  // Figma 5634:106609 cards; «مؤرشف» = ended or closed, as in the app (D29)
+  const grey = 'bg-[#F4F8EE] text-[#111111]'
+  if (property.status === 'DELETED') {
+    return { label: 'محذوف', className: 'bg-[#FEF3F2] text-[#9C1E28]' }
+  }
   if (property.isHidden) {
-    return { label: 'مخفي', className: 'bg-[#F1F5F9] text-[#6B6A6A]' }
+    return { label: 'مخفي', className: grey }
   }
   if (property.isFeatured) {
     return {
@@ -61,20 +66,14 @@ export function getStatusBadge(property: AdminUserProperty) {
   }
   switch (property.status) {
     case 'ACTIVE':
-      return {
-        label: 'نشط',
-        className: 'bg-gradient-to-l from-[#AADB53] to-[#33D679] text-[#111111]',
-      }
+      return { label: 'نشط', className: 'bg-[rgba(18,194,129,0.1)] text-[#018B1B]' }
     case 'DRAFT':
       return { label: 'مسودة', className: 'bg-[#F1F5F9] text-[#334155]' }
     case 'REJECTED':
       return { label: 'مرفوض', className: 'bg-[#FEF3F2] text-[#9C1E28]' }
     case 'EXPIRED':
-      return { label: 'منتهي', className: 'bg-[#FFFBEB] text-[#B45309]' }
     case 'CLOSED':
-      return { label: 'مغلق', className: 'bg-[#F1F5F9] text-[#334155]' }
-    case 'DELETED':
-      return { label: 'محذوف', className: 'bg-[#FEF3F2] text-[#9C1E28]' }
+      return { label: 'مؤرشف', className: grey }
     default:
       return { label: property.status, className: 'bg-[#F1F5F9] text-[#334155]' }
   }

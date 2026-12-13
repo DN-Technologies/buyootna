@@ -7,9 +7,10 @@ export const INVOICE_STATUS_LABEL: Record<BackendInvoiceStatus, string> = {
   CANCELLED: 'ملغية',
 }
 
+// Figma 5634:107656: مدفوعة green, ملغية red, the rest grey
 export const INVOICE_STATUS_STYLE: Record<BackendInvoiceStatus, string> = {
-  PAID: 'bg-[#EAF8F1] text-[#018B1B]',
-  PENDING: 'bg-[#FEF6E6] text-[#D97706]',
-  OVERDUE: 'bg-[#FEF3F2] text-[#9C1E28]',
-  CANCELLED: 'bg-[#F1F5F9] text-[#6B6A6A]',
+  PAID: 'bg-[#E5FFE8] text-[#018B1B]',
+  PENDING: 'bg-[#FFF9DA] text-[#B97500]',
+  OVERDUE: 'bg-[#EDEDED] text-[#344054]',
+  CANCELLED: 'bg-[#FEF3F2] text-[#9C1E28]',
 }

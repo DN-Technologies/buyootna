@@ -9,7 +9,7 @@ export const TAB_SLUGS: Record<string, string> = {
   الطلبات: 'requests',
   الخدمات: 'services',
   المعرض: 'exhibition',
-  الباقة: 'packages',
+  الباقات: 'packages',
   'الفواتير والخصم': 'invoices',
   البلاغات: 'reports',
   التقييمات: 'ratings',

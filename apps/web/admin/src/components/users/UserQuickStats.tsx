@@ -47,17 +47,18 @@ export default function UserQuickStats({
     showStar: true,
   }
 
+  // Figma 10749:192395, right to left
   const individualStats: StatDisplay[] = [
+    { label: 'الاعلانات', value: fmt(values.adsCount) },
+    // Ads deleted with the «تم البيع» reason (IdentityStatsService)
+    { label: 'العقارات المباعة', value: fmt(values.soldCount) },
+    { label: 'الطلبات', value: fmt(values.requestsCount) },
+    ratingDisplay,
     {
       label: 'البلاغات',
       value: fmt(values.reportsCount),
       valueClassName: 'text-[#9C1E28]',
     },
-    ratingDisplay,
-    { label: 'الطلبات', value: fmt(values.requestsCount) },
-    // Ads deleted with the «تم البيع» reason (IdentityStatsService)
-    { label: 'العقارات المباعة', value: fmt(values.soldCount) },
-    { label: 'الاعلانات', value: fmt(values.adsCount) },
   ]
 
   const officeStats: StatDisplay[] = [
@@ -97,9 +98,9 @@ export default function UserQuickStats({
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="bg-[#F8FAFC] flex-1 flex flex-col gap-1.5 justify-center px-4 py-3 rounded-lg min-w-0"
+          className="bg-[#F8FAFC] flex-1 flex flex-col gap-1.5 justify-center h-17 px-5 py-2.5 rounded-lg min-w-0"
         >
-          <p className="text-[13px] font-medium text-[#6B6A6A] whitespace-nowrap">
+          <p className="text-[14px] font-medium leading-[1.2] text-[#6B6A6A] whitespace-nowrap">
             {stat.label}
           </p>
           {loading ? (
@@ -107,7 +108,7 @@ export default function UserQuickStats({
           ) : stat.showStar ? (
             <div className="flex items-center gap-1.5">
               <Star className="w-3.5 h-3.5" fill="#F5B846" stroke="#F5B846" />
-              <span className="text-[18px] font-bold text-[#111111]">
+              <span className="text-[18px] font-bold leading-none text-[#111111]">
                 {stat.value}
               </span>
               <span className="text-[14px] font-medium text-[#6B6A6A] whitespace-nowrap">
@@ -116,7 +117,7 @@ export default function UserQuickStats({
             </div>
           ) : (
             <p
-              className={`text-[18px] font-bold ${stat.valueClassName || 'text-[#111111]'}`}
+              className={`text-[18px] font-bold leading-[1.4] ${stat.valueClassName || 'text-[#111111]'}`}
             >
               {stat.value}
             </p>

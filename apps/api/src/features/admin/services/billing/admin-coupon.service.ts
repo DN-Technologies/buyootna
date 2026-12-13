@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { MailService } from '../../../../core/mail/mail.service';
+import { escapeHtml } from '../../../../core/mail/escape-html';
 import {
   AdminGrantCouponDto,
   AdminGrantBulkCouponDto,
@@ -57,10 +58,10 @@ export class AdminCouponService {
           html: `
             <div dir="rtl" style="font-family: Arial, sans-serif; padding: 20px; color: #111;">
               <h2>تهانينا، تم منحك كوبون خصم!</h2>
-              <p>مرحباً ${user.name || 'مستخدم بيوتنا'}،</p>
+              <p>مرحباً ${escapeHtml(user.name || 'مستخدم بيوتنا')}،</p>
               <p>تم إضافة كود الخصم التالي لتطبيقه على اشتراكك القادم:</p>
               <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; text-align: center; color: #15304d; margin: 15px 0;">
-                ${dto.couponCode}
+                ${escapeHtml(dto.couponCode)}
               </div>
               <p>شكراً لاستخدامك منصة بيوتنا.</p>
             </div>
@@ -122,10 +123,10 @@ export class AdminCouponService {
             html: `
               <div dir="rtl" style="font-family: Arial, sans-serif; padding: 20px; color: #111;">
                 <h2>تهانينا، تم منحك كوبون خصم!</h2>
-                <p>مرحباً ${user.name || 'مستخدم بيوتنا'}،</p>
+                <p>مرحباً ${escapeHtml(user.name || 'مستخدم بيوتنا')}،</p>
                 <p>تم إضافة كود الخصم التالي لتطبيقه على اشتراكك القادم:</p>
                 <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 18px; text-align: center; color: #15304d; margin: 15px 0;">
-                  ${dto.couponCode}
+                  ${escapeHtml(dto.couponCode)}
                 </div>
                 <p>شكراً لاستخدامك منصة بيوتنا.</p>
               </div>

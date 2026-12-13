@@ -30,6 +30,20 @@ export class AdminUserProfileController {
     return this.adminService.getRequestsForUser(id, identityId);
   }
 
+  @Get('users/:id/service-invoices')
+  @ApiOperation({
+    summary:
+      "List the service invoices companies sent to a user's persona (فواتير الخدمات), as the client sees them",
+  })
+  @ApiParam({ name: 'id', description: 'User ID' })
+  @ApiCommonErrors()
+  async getServiceInvoicesForUser(
+    @Param('id') id: string,
+    @Query() { identityId }: AdminIdentityQueryDto,
+  ) {
+    return this.adminService.getServiceInvoicesForUser(id, identityId);
+  }
+
   @Get('users/:id/projects')
   @ApiOperation({
     summary: "List a company user's portfolio (exhibition) projects",
@@ -142,8 +156,12 @@ export class AdminUserProfileController {
   @ApiOperation({ summary: 'Update an internal admin note' })
   @ApiParam({ name: 'id', description: 'Note ID' })
   @ApiCommonErrors()
-  async updateNote(@Param('id') id: string, @Body() dto: AdminUpdateNoteDto) {
-    return this.adminService.updateNote(id, dto);
+  async updateNote(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') id: string,
+    @Body() dto: AdminUpdateNoteDto,
+  ) {
+    return this.adminService.updateNote(id, dto, reqUser.userId);
   }
 
   @Delete('notes/:id')

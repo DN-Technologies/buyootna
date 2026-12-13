@@ -102,6 +102,24 @@ describe('AdminCouponService', () => {
       expect(res.userId).toBe('user-coupon-1');
     });
 
+    it("escapes the user's name and the code in the email", async () => {
+      prisma.user.findUnique.mockResolvedValue({
+        id: 'user-coupon-1',
+        name: '<img src=x onerror=alert(1)>',
+        email: 'ali@example.com',
+      });
+
+      await service.grantCoupon('user-coupon-1', {
+        couponCode: 'A<b>',
+        notifyEmail: true,
+      });
+
+      const html = mail.sendMail.mock.calls[0][0].html as string;
+      expect(html).not.toContain('<img');
+      expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+      expect(html).toContain('A&lt;b&gt;');
+    });
+
     it('logs COUPON_GRANTED against the user', async () => {
       prisma.user.findUnique.mockResolvedValue({
         id: 'user-coupon-1',

@@ -1,7 +1,7 @@
 'use client'
 
-import { Calendar } from 'lucide-react'
 import Skeleton from '@/components/ui/Skeleton'
+import InfoIcon from './InfoIcon'
 
 export interface UserActivityInfoCardProps {
   lastActivity: string
@@ -10,6 +10,7 @@ export interface UserActivityInfoCardProps {
   loading?: boolean
 }
 
+// Figma 10749:192770
 export default function UserActivityInfoCard({
   lastActivity,
   lastLogin,
@@ -17,38 +18,28 @@ export default function UserActivityInfoCard({
   loading = false,
 }: UserActivityInfoCardProps) {
   const items = [
-    { label: 'آخر نشاط', value: lastActivity },
-    { label: 'اخر تسجيل دخول', value: lastLogin },
     { label: 'تاريخ الانضمام', value: joinedAt },
+    { label: 'اخر تسجيل دخول', value: lastLogin },
+    { label: 'آخر نشاط', value: lastActivity },
   ]
 
   return (
-    <div
-      className="bg-white border border-[#ECECEC] rounded-lg w-full font-['Cairo']"
-      dir="rtl"
-    >
+    <div className="bg-white border border-[#ECECEC] rounded-lg w-full flex flex-col gap-5 pb-6" dir="rtl">
       <div className="border-b border-[#ECECEC] flex items-center h-14 px-5">
-        <p className="font-semibold text-[16px] text-[#111111]">
+        <p className="font-semibold text-[16px] leading-[1.5] text-[#111111] tracking-[-0.408px]">
           معلومات النشاط
         </p>
       </div>
-      <div className="flex items-start gap-2 px-5 py-5 flex-wrap">
+      <div className="flex items-start gap-2 px-5">
         {items.map((item) => (
-          <div
-            key={item.label}
-            className="flex-1 min-w-40 flex items-center gap-2.5"
-          >
-            <div className="bg-[#F5F7F9] rounded-md flex items-center justify-center shrink-0 size-7.5">
-              <Calendar className="w-4 h-4 text-[#6B6A6A]" />
-            </div>
-            <div className="flex flex-col gap-1 text-right flex-1 min-w-0">
-              <p className="text-[13px] font-medium text-[#6B6A6A] leading-[1.2] whitespace-nowrap">
-                {item.label}
-              </p>
+          <div key={item.label} className="flex-1 min-w-0 flex items-center gap-2.5">
+            <InfoIcon kind="calendar" />
+            <div className="flex-1 min-w-0 flex flex-col gap-2 items-start">
+              <p className="text-[13px] font-medium leading-[1.2] text-[#6B6A6A]">{item.label}</p>
               {loading ? (
-                <Skeleton className="h-5 w-28" />
+                <Skeleton className="h-4 w-28" />
               ) : (
-                <p className="text-[14px] font-medium text-[#111111] tracking-[-0.408px] whitespace-nowrap">
+                <p className="h-2.5 flex items-center text-[14px] font-medium leading-none text-[#111111] tracking-[-0.408px] whitespace-nowrap">
                   {item.value || '—'}
                 </p>
               )}

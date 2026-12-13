@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { X, Calendar, ChevronUp, ChevronDown } from 'lucide-react'
+/* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
+import { useEffect, useRef, useState } from 'react'
 import { grantExceptionalFeature } from '@/lib/admin-plans'
+import { Checkbox } from '../FigmaControls'
 
 export interface AddExceptionalFeatureDrawerProps {
   open: boolean
@@ -12,6 +13,71 @@ export interface AddExceptionalFeatureDrawerProps {
   identityId?: string
 }
 
+function errorText(err: unknown): string {
+  const msg = (err as { response?: { data?: { message?: unknown } } })?.response
+    ?.data?.message
+  if (Array.isArray(msg)) return msg.join('، ')
+  if (typeof msg === 'string' && msg) return msg
+  return 'تعذر منح المميزات، حاول مرة أخرى.'
+}
+
+const label =
+  'h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] text-[#111111]'
+const box =
+  'h-11.5 w-full flex items-center gap-2 bg-white border border-[#ECECEC] rounded-lg px-3 focus-within:border-primary'
+
+// A whole number, with the frame's up/down caret (top half +1, bottom −1)
+function NumberField({
+  name,
+  placeholder,
+  value,
+  onChange,
+}: {
+  name: string
+  placeholder: string
+  value: string
+  onChange: (v: string) => void
+}) {
+  const step = (d: number) =>
+    onChange(String(Math.max(0, (Number(value) || 0) + d)))
+  return (
+    <div className="flex flex-col gap-3 w-full">
+      <label className={label}>{name}</label>
+      <div className={box}>
+        <input
+          type="text"
+          inputMode="numeric"
+          aria-label={name}
+          value={value}
+          onChange={(e) => onChange(e.target.value.replace(/\D/g, ''))}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowUp') step(1)
+            if (e.key === 'ArrowDown') step(-1)
+          }}
+          placeholder={placeholder}
+          className="flex-1 min-w-0 bg-transparent text-[14px] leading-[1.5] tracking-[-0.408px] text-[#111111] text-right placeholder:text-[#979797] focus:outline-none"
+        />
+        <span className="relative size-5 shrink-0">
+          <img src="/icons/caret-up-down.svg" width={20} height={20} alt="" />
+          <button
+            type="button"
+            aria-label={`زيادة ${name}`}
+            onClick={() => step(1)}
+            className="absolute inset-x-0 top-0 h-1/2 cursor-pointer"
+          />
+          <button
+            type="button"
+            aria-label={`إنقاص ${name}`}
+            onClick={() => step(-1)}
+            className="absolute inset-x-0 bottom-0 h-1/2 cursor-pointer"
+          />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// Figma 9062:138895 (owner decision D37: as the frame, no toggles)
 export default function AddExceptionalFeatureDrawer({
   open,
   onClose,
@@ -19,320 +85,200 @@ export default function AddExceptionalFeatureDrawer({
   userId,
   identityId,
 }: AddExceptionalFeatureDrawerProps) {
-  const [adsCount, setAdsCount] = useState<string>('')
-  const [photosCount, setPhotosCount] = useState<string>('')
-  const [durationDays, setDurationDays] = useState<string>('')
-  // Off by default: each one now really grants it
-  const [priorityVisibility, setPriorityVisibility] = useState<boolean>(false)
-  const [featuredResultsVisibility, setFeaturedResultsVisibility] =
-    useState<boolean>(false)
-  const [expiryDate, setExpiryDate] = useState<string>('')
-  const [notifyEmail, setNotifyEmail] = useState<boolean>(false)
-  const [notifyApp, setNotifyApp] = useState<boolean>(false)
+  const [adsCount, setAdsCount] = useState('')
+  const [featuredAdsCount, setFeaturedAdsCount] = useState('')
+  const [photosCount, setPhotosCount] = useState('')
+  const [durationDays, setDurationDays] = useState('')
+  const [expiryDate, setExpiryDate] = useState('')
+  const [notifyEmail, setNotifyEmail] = useState(false)
+  const [notifyApp, setNotifyApp] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const dateRef = useRef<HTMLInputElement>(null)
+
+  // Opens empty each time
+  useEffect(() => {
+    if (!open) return
+    setAdsCount('')
+    setFeaturedAdsCount('')
+    setPhotosCount('')
+    setDurationDays('')
+    setExpiryDate('')
+    setNotifyEmail(false)
+    setNotifyApp(false)
+    setError(null)
+  }, [open])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape' && !submitting) onClose()
     }
-    if (open) {
-      document.addEventListener('keydown', onKeyDown)
-    }
+    if (open) document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [open, onClose])
+  }, [open, onClose, submitting])
 
   if (!open) return null
 
+  const n = (v: string) => (v !== '' && Number(v) > 0 ? Number(v) : undefined)
+  // Something to grant; the date alone only limits what is granted
   const isFormValid =
-    adsCount !== '' ||
-    photosCount !== '' ||
-    durationDays !== '' ||
-    priorityVisibility ||
-    featuredResultsVisibility
+    !!n(adsCount) || !!n(featuredAdsCount) || !!n(photosCount) || !!n(durationDays)
+
+  const today = new Date()
+  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  const shownDate = expiryDate ? expiryDate.split('-').reverse().join('/') : ''
 
   const handleSubmit = async () => {
     if (!isFormValid || submitting) return
     setSubmitting(true)
+    setError(null)
     try {
       await grantExceptionalFeature(userId, {
         identityId,
-        adsCount: adsCount !== '' ? Number(adsCount) : undefined,
-        photosCount: photosCount !== '' ? Number(photosCount) : undefined,
-        durationDays: durationDays !== '' ? Number(durationDays) : undefined,
-        priorityVisibility,
-        featuredResultsVisibility,
-        expiryDate: expiryDate !== '' ? expiryDate : undefined,
+        adsCount: n(adsCount),
+        featuredAdsCount: n(featuredAdsCount),
+        photosCount: n(photosCount),
+        durationDays: n(durationDays),
+        expiryDate: expiryDate || undefined,
         notifyEmail,
         notifyApp,
       })
       onSuccess()
       onClose()
     } catch (err) {
-      console.error('Failed to grant exceptional feature:', err)
+      setError(errorText(err))
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div className="fixed inset-0 z-50 font-['Cairo'] flex">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/40 transition-opacity"
-        onClick={onClose}
-      />
+    <div className="fixed inset-0 z-50 font-['Cairo'] flex" dir="rtl">
+      <div className="absolute inset-0 bg-black/40" onClick={() => !submitting && onClose()} />
 
-      {/* Drawer Panel */}
       <div
-        className="relative bg-white w-full max-w-lg h-full shadow-2xl z-10 flex flex-col justify-between overflow-y-auto text-right"
-        dir="rtl"
+        role="dialog"
+        aria-modal="true"
+        aria-label="إضافة ميزة استثنائية"
+        className="relative bg-white w-full max-w-125 h-full z-10 flex flex-col text-right"
       >
-        {/* Header */}
-        <div className="p-6 border-b border-[#ECECEC] flex items-center justify-between shrink-0">
-          <div className="flex flex-col gap-0.5">
-            <h2 className="text-[18px] font-bold text-[#111111]">
-              إضافة ميزة استثنائية
-            </h2>
-            <p className="text-[12px] font-medium text-[#6B6A6A]">
-              اختر المميزات الاضافية التي ترغب في اعطائها لهذا الحساب.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="size-8 flex items-center justify-center rounded-full text-[#6B6A6A] hover:bg-[#F1F5F9] transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Form Body */}
-        <div className="p-6 flex flex-col gap-5 flex-1 text-right">
-          {/* Field 1: Ads Count */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-medium text-[#111111]">
-              الإعلانات
-            </label>
-            <div className="relative flex items-center">
-              <input
-                type="number"
-                value={adsCount}
-                onChange={(e) => setAdsCount(e.target.value)}
-                placeholder="اكتب عدد الاعلانات"
-                className="w-full h-11 border border-[#ECECEC] bg-white rounded-xl px-4 text-[13px] text-[#111111] placeholder:text-[#94A3B8] focus:outline-none focus:border-primary"
-              />
-              <div className="absolute left-3 flex flex-col text-[#6B6A6A]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setAdsCount((v) => String((Number(v) || 0) + 1))
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronUp className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setAdsCount((v) =>
-                      String(Math.max(0, (Number(v) || 0) - 1)),
-                    )
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </button>
-              </div>
+        <div className="flex-1 overflow-y-auto flex flex-col gap-4 pb-6">
+          <div className="border-b border-[#ECECEC] p-5 flex items-start gap-1.5">
+            <div className="flex-1 flex flex-col gap-1">
+              <h2 className="text-[16px] font-bold leading-7.5 text-[#111111]">
+                إضافة ميزة استثنائية
+              </h2>
+              <p className="h-2.5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A]">
+                اختر المميزات الاضافية التي ترغب في اعطائها لهذا الحساب.
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="إغلاق"
+              className="shrink-0 cursor-pointer"
+            >
+              <img src="/icons/drawer-close.svg" width={32} height={32} alt="" />
+            </button>
           </div>
 
-          {/* Field 2: Photos Count */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-medium text-[#111111]">
-              عدد الصور
-            </label>
-            <div className="relative flex items-center">
-              <input
-                type="number"
-                value={photosCount}
-                onChange={(e) => setPhotosCount(e.target.value)}
-                placeholder="اكتب عدد الصور"
-                className="w-full h-11 border border-[#ECECEC] bg-white rounded-xl px-4 text-[13px] text-[#111111] placeholder:text-[#94A3B8] focus:outline-none focus:border-primary"
-              />
-              <div className="absolute left-3 flex flex-col text-[#6B6A6A]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setPhotosCount((v) => String((Number(v) || 0) + 1))
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronUp className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setPhotosCount((v) =>
-                      String(Math.max(0, (Number(v) || 0) - 1)),
-                    )
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
+          <div className="px-5 flex flex-col gap-5">
+            <NumberField
+              name="الاعلانات الاساسية"
+              placeholder="اكتب عدد الاعلانات"
+              value={adsCount}
+              onChange={setAdsCount}
+            />
+            <NumberField
+              name="الاعلانات المميزة"
+              placeholder="اكتب عدد الاعلانات"
+              value={featuredAdsCount}
+              onChange={setFeaturedAdsCount}
+            />
+            <NumberField
+              name="عدد الصور"
+              placeholder="اكتب عدد الصور"
+              value={photosCount}
+              onChange={setPhotosCount}
+            />
+            <NumberField
+              name="مدة نشر الإعلان"
+              placeholder="30 يوم"
+              value={durationDays}
+              onChange={setDurationDays}
+            />
 
-          {/* Field 3: Ad Publishing Duration (Days) */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-medium text-[#111111]">
-              مدة نشر الإعلان
-            </label>
-            <div className="relative flex items-center">
-              <input
-                type="number"
-                value={durationDays}
-                onChange={(e) => setDurationDays(e.target.value)}
-                placeholder="بالايام"
-                className="w-full h-11 border border-[#ECECEC] bg-white rounded-xl px-4 text-[13px] text-[#111111] placeholder:text-[#94A3B8] focus:outline-none focus:border-primary"
-              />
-              <div className="absolute left-3 flex flex-col text-[#6B6A6A]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDurationDays((v) => String((Number(v) || 0) + 1))
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronUp className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDurationDays((v) =>
-                      String(Math.max(0, (Number(v) || 0) - 1)),
-                    )
-                  }
-                  className="hover:text-[#111111] p-0.5 cursor-pointer"
-                >
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Toggle Switches */}
-          <div className="flex flex-col gap-4 border-t border-[#ECECEC] pt-4">
-            {/* Toggle 1: Priority Visibility */}
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-[#111111]">
-                أولوية الظهور
-              </span>
+            <div className="flex flex-col gap-3 w-full">
+              <label className={label}>مدة المميزات</label>
               <button
                 type="button"
-                role="switch"
-                aria-checked={priorityVisibility}
-                onClick={() => setPriorityVisibility((prev) => !prev)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  priorityVisibility ? 'bg-primary' : 'bg-slate-200'
-                }`}
+                onClick={() => dateRef.current?.showPicker?.()}
+                className={`${box} relative cursor-pointer`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    priorityVisibility ? '-translate-x-5' : 'translate-x-0'
-                  }`}
+                  className={`flex-1 text-right text-[14px] leading-[1.5] tracking-[-0.408px] ${shownDate ? 'text-[#111111]' : 'text-[#979797]'}`}
+                >
+                  {shownDate || 'اختر تاريخ انتهاء المميزات'}
+                </span>
+                <img src="/icons/field-calendar.svg" width={18} height={18} alt="" className="shrink-0" />
+                <input
+                  ref={dateRef}
+                  type="date"
+                  min={minDate}
+                  value={expiryDate}
+                  onChange={(e) => setExpiryDate(e.target.value)}
+                  aria-label="مدة المميزات"
+                  tabIndex={-1}
+                  className="absolute inset-0 opacity-0 pointer-events-none"
                 />
               </button>
             </div>
 
-            {/* Toggle 2: Featured Results Visibility */}
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-bold text-[#111111]">
-                الظهور في النتائج المميزة
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={featuredResultsVisibility}
-                onClick={() => setFeaturedResultsVisibility((prev) => !prev)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  featuredResultsVisibility ? 'bg-primary' : 'bg-slate-200'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    featuredResultsVisibility
-                      ? '-translate-x-5'
-                      : 'translate-x-0'
-                  }`}
-                />
-              </button>
+            <div className="flex flex-col gap-3">
+              <p className={`${label} text-[#1C1D1F]`}>ارسال اشعار للمستخدم عبر :</p>
+              <div className="flex flex-col gap-1">
+                {[
+                  ['البريد الالكتروني.', notifyEmail, setNotifyEmail] as const,
+                  ['داخل التطبيق.', notifyApp, setNotifyApp] as const,
+                ].map(([text, on, set]) => (
+                  <button
+                    key={text}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={on}
+                    onClick={() => set(!on)}
+                    className="flex items-center gap-2 py-1 w-fit cursor-pointer"
+                  >
+                    <Checkbox checked={on} />
+                    <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] text-[#6B6A6A]">
+                      {text}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Field 4: Expiration Date */}
-          <div className="flex flex-col gap-1.5 border-t border-[#ECECEC] pt-4">
-            <label className="text-[13px] font-bold text-[#111111]">
-              مدة الامتياز
-            </label>
-            <div className="relative flex items-center">
-              <input
-                type="date"
-                value={expiryDate}
-                onChange={(e) => setExpiryDate(e.target.value)}
-                placeholder="اختر تاريخ انتهاء المميزات"
-                className="w-full h-11 border border-[#ECECEC] bg-white rounded-xl px-4 text-[13px] text-[#111111] placeholder:text-[#94A3B8] focus:outline-none focus:border-primary"
-              />
-              <Calendar className="absolute left-3 w-4 h-4 text-[#6B6A6A] pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Field 5: Send Notification Channels */}
-          <div className="flex flex-col gap-2.5 border-t border-[#ECECEC] pt-4">
-            <span className="text-[13px] font-bold text-[#111111]">
-              ارسال اشعار للمستخدم عبر :
-            </span>
-            <label className="flex items-center gap-2.5 text-[13px] text-[#111111] font-medium cursor-pointer">
-              <input
-                type="checkbox"
-                checked={notifyEmail}
-                onChange={(e) => setNotifyEmail(e.target.checked)}
-                className="size-4 rounded border-[#CBD5E1] text-primary focus:ring-primary"
-              />
-              <span>البريد الالكتروني.</span>
-            </label>
-            <label className="flex items-center gap-2.5 text-[13px] text-[#111111] font-medium cursor-pointer">
-              <input
-                type="checkbox"
-                checked={notifyApp}
-                onChange={(e) => setNotifyApp(e.target.checked)}
-                className="size-4 rounded border-[#CBD5E1] text-primary focus:ring-primary"
-              />
-              <span>داخل التطبيق.</span>
-            </label>
+            {error && (
+              <p role="alert" className="text-[13px] font-medium text-[#9C1E28]">
+                {error}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="p-6 border-t border-[#ECECEC] flex items-center gap-3 bg-white shrink-0">
+        <div className="border-t border-[#ECECEC] px-5 py-4 flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={handleSubmit}
             disabled={!isFormValid || submitting}
-            className={`h-11 w-full font-bold text-[14px] rounded-full transition-colors cursor-pointer ${
-              isFormValid && !submitting
-                ? 'bg-primary text-white hover:bg-[#0f2338]'
-                : 'bg-[#94A3B8] text-white cursor-not-allowed'
-            }`}
+            className="flex-1 h-12 rounded-3xl border text-[14px] font-semibold tracking-[0.28px] text-white bg-primary border-primary hover:bg-primary-dark cursor-pointer disabled:bg-[#A6A6A6] disabled:border-[#A6A6A6] disabled:cursor-not-allowed"
           >
             {submitting ? 'جاري الإضافة...' : 'إضافة المزايا'}
           </button>
-
           <button
             type="button"
             onClick={onClose}
-            className="h-11 w-full bg-white border border-[#ECECEC] hover:bg-[#F8FAFC] text-[#111111] font-bold text-[14px] rounded-full transition-colors cursor-pointer"
+            className="flex-1 h-11.5 rounded-3xl border border-[#E2E8F0] bg-white text-[14px] font-semibold tracking-[0.28px] text-[#111111] hover:bg-[#F8FAFC] cursor-pointer"
           >
             إلغاء
           </button>
