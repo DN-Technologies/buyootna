@@ -229,6 +229,51 @@ describe('AdminPlansService', () => {
       expect(prisma.userPlanSlot.updateMany).not.toHaveBeenCalled();
     });
 
+    it('«الاعلانات المميزة»: a second credit whose ads publish featured', async () => {
+      prisma.userPlanSlot.findFirst.mockResolvedValue({ planId: 'plan-9' });
+
+      await service.grantExceptionalFeature(
+        'user-1',
+        { adsCount: 3, featuredAdsCount: 2 },
+        'admin-1',
+      );
+
+      expect(prisma.userPlanSlot.create).toHaveBeenCalledTimes(2);
+      expect(prisma.userPlanSlot.create).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({
+          data: expect.objectContaining({ adsRemaining: 3, perkFeatured: null }),
+        }),
+      );
+      expect(prisma.userPlanSlot.create).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({
+          data: expect.objectContaining({
+            planId: 'plan-9',
+            adsRemaining: 2,
+            perkFeatured: true,
+          }),
+        }),
+      );
+    });
+
+    it('featured ads alone: only the featured credit', async () => {
+      prisma.userPlanSlot.findFirst.mockResolvedValue({ planId: 'plan-9' });
+
+      await service.grantExceptionalFeature(
+        'user-1',
+        { featuredAdsCount: 1 },
+        'admin-1',
+      );
+
+      expect(prisma.userPlanSlot.create).toHaveBeenCalledTimes(1);
+      expect(prisma.userPlanSlot.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ adsRemaining: 1, perkFeatured: true }),
+        }),
+      );
+    });
+
     it('falls back to the default active plan when the user has no slot history', async () => {
       await service.grantExceptionalFeature(
         'user-1',

@@ -9,6 +9,35 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-user-detail-exceptional-feature",
+      title: {
+        en: "«إضافة ميزة استثنائية» as in Figma, with featured ads",
+        ar: "«إضافة ميزة استثنائية» كما في فيجما، مع إعلانات مميزة",
+      },
+      priority: "P1",
+      story: {
+        en: "User details › اجراءات › «إضافة ميزة استثنائية» (Figma 9062:138895, owner decision D37): «الاعلانات الاساسية», «الاعلانات المميزة», «عدد الصور», «مدة نشر الإعلان» (each typed or changed with the arrows), «مدة المميزات» (a future date), and the notice boxes. «إضافة المزايا» stays grey until there is something to grant. Featured ads arrive as a credit whose every ad publishes featured. Success shows «تم منح مميزات استثنائية للمستخدم “name” بنجاح.» and the page reloads; a failure shows why and keeps the drawer open. The «أولوية الظهور» and «الظهور في النتائج المميزة» switches are gone.",
+        ar: "تفاصيل المستخدم › اجراءات › «إضافة ميزة استثنائية» (فيجما 9062:138895، قرار المالك D37): «الاعلانات الاساسية» و«الاعلانات المميزة» و«عدد الصور» و«مدة نشر الإعلان» (كل منها يُكتب أو يُغيَّر بالسهمين)، و«مدة المميزات» (تاريخ قادم)، وخانات الإشعار. ويبقى «إضافة المزايا» رمادياً حتى يوجد ما يُمنح. وتصل الإعلانات المميزة رصيداً كل إعلان منه يُنشر مميزاً. والنجاح يعرض «تم منح مميزات استثنائية للمستخدم “الاسم” بنجاح.» وتتحدث الصفحة؛ والفشل يعرض السبب وتبقى النافذة مفتوحة. وأُزيل مفتاحا «أولوية الظهور» و«الظهور في النتائج المميزة».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Granting 1 featured ad adds a featured credit in the user's wallet in the app; an ad published from it is featured.",
+          "Only digits can be typed; the arrows never go below 0.",
+          "Dates before today can't be picked.",
+        ],
+        ar: [
+          "منح إعلان مميز واحد يضيف رصيداً مميزاً في محفظة المستخدم في التطبيق، والإعلان المنشور منه مميز.",
+          "لا تُكتب إلا الأرقام، ولا ينزل السهمان تحت 0.",
+          "لا يمكن اختيار تاريخ قبل اليوم.",
+        ],
+      },
+      testScenarios: {
+        en: ["Grant 1 featured ad to a test user, then publish an ad from that credit in the Beta app."],
+        ar: ["امنح مستخدماً تجريبياً إعلاناً مميزاً واحداً، ثم انشر إعلاناً من ذلك الرصيد في تطبيق Beta."],
+      },
+      updatedIn: "feat/admin-users-list-design",
+    },
+    {
       id: "admin-user-detail-grant-coupon",
       title: {
         en: "«منح كوبون خصم» from a user's page",

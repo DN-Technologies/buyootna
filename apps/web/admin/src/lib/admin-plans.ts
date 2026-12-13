@@ -96,6 +96,8 @@ export async function changeUserPlan(
 export interface GrantExceptionalFeatureInput {
   identityId?: string
   adsCount?: number
+  // «الاعلانات المميزة»: ads that publish featured
+  featuredAdsCount?: number
   photosCount?: number
   durationDays?: number
   priorityVisibility?: boolean

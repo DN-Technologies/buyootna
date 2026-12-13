@@ -71,6 +71,7 @@ Still open:
 - [x] **D34. Deleted ads.** Answered: snapshot on delete. An admin's delete keeps a copy of the ad in `PropertyDeletionLog` (`snapshot`, `deletedByAdminId`, plus `identityId`; additive migration `20261213124659_property_deletion_snapshot`), and the user's details send those ads with status `DELETED` and who / when / why. Live ad queries and the app are untouched. Only ads deleted after the deploy appear; an owner's own deletes keep no copy; reports on a deleted ad lose their link (as before), so its «البلاغات» tab is empty.
 - [x] **D35. «تحميل» on a service invoice.** Answered: a printable invoice. The admin prints the invoice as the app's (company, invoice and client, service, items, totals) from the page, and the browser's «Save as PDF» makes the file; no API PDF.
 - [x] **D36. «الباقات» credit cards.** Answered: the free ad and one card per tier, «اعلان مجاني / عادي / فضي / ذهبي», in the newest frame's styles (10700:253888 shows «مجاني / اساسي / ذهبي»; silver gets a neutral tone of its own).
+- [x] **D37. «إضافة ميزة استثنائية» toggles.** Answered: as the frame (9062:138895): «الاعلانات الاساسية», the new «الاعلانات المميزة» (a credit whose ads publish featured), عدد الصور, مدة نشر الإعلان, مدة المميزات; the «أولوية الظهور» and «الظهور في النتائج المميزة» toggles leave the drawer (the API still takes them; nothing granted changes).
 
 ### D1 proposal: the admin buys a package for a user
 
@@ -864,15 +865,21 @@ Checked locally: granted a coupon from the user page; the message names the user
 
 Admin now: `packages/AddExceptionalFeatureDrawer`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`9062:138895`, D37): rebuilt to the frame: 500px, the title and close icon, five fields (14px medium labels, 46px boxes with the frame's up/down caret: top +1, bottom −1, arrow keys too; digits only), «مدة المميزات» as a box with the frame's calendar opening the date picker (no past days), the notice boxes, «إضافة المزايا» grey until there is something to grant. The two toggles are gone (D37). A failed grant shows the API's message and the drawer stays open; it used to close silently. Opens empty each time. The message «تم منح مميزات استثنائية للمستخدم “name” بنجاح.» is `5634:113543`; `5634:113558` is the drawer over the overview tab (its page part is the Overview group's).
+
+Backend: `featuredAdsCount` on `POST /admin/users/:id/exceptional-feature`: a second credit of that many ads with `perkFeatured` (until «مدة المميزات», like the basic ads), so each ad published from it is featured; the app's wallet already marks it featured. In the notices («N إعلان مميز») and the audit log. The page reloads after a grant.
+
+Checked locally: 2 basic + 1 featured (the caret) + 10 photos with «داخل التطبيق» → the message, and two credits: 2 ads and 1 featured ad, both with 10 photos; the drawer within 1px of the frame.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:113558`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113558) | users - overview | 1440×1024 | ☐ | ☐ |
-| [`5634:113543`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113543) | update ad success mess | 445×66 | ☐ | ☐ |
-| [`9062:138895`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9062-138895) | add user default | 500×1024 | ☐ | ☐ |
+| [`5634:113558`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113558) | users - overview | 1440×1024 | ☑ | ☐ |
+| [`5634:113543`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-113543) | update ad success mess | 445×66 | ☑ | ☑ |
+| [`9062:138895`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=9062-138895) | add user default | 500×1024 | ☑ | ☑ |
 
 ### User profile: activity dropdown
 

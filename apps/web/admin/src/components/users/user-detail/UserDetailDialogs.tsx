@@ -57,9 +57,10 @@ export default function UserDetailDialogs({
         identityId={identityId}
         open={openDialog === 'add_exceptional_feature'}
         onClose={closeDialog}
-        onSuccess={() =>
+        onSuccess={() => {
           showToast(`تم منح مميزات استثنائية للمستخدم “${name}” بنجاح.`)
-        }
+          onRefresh?.()
+        }}
       />
 
       {/* Add Discount Coupon Modal (Figma Nodes 5634:71560, 5634:71598, 5634:71780) */}

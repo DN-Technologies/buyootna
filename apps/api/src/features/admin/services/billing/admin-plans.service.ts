@@ -126,7 +126,7 @@ export class AdminPlansService {
       }));
     }
 
-    if (dto.adsCount) {
+    if (dto.adsCount || dto.featuredAdsCount) {
       const latestSlot = await this.prisma.userPlanSlot.findFirst({
         where: { identityId },
         orderBy: { createdAt: 'desc' },
@@ -141,18 +141,23 @@ export class AdminPlansService {
         )?.id;
 
       if (planId) {
-        await this.prisma.userPlanSlot.create({
-          data: {
-            planId,
-            identityId,
-            userId,
-            adsRemaining: dto.adsCount,
-            status: SlotStatus.ACTIVE,
-            expiresAt: until,
-            ...perks,
-            perksUntil: until,
-          },
-        });
+        const credit = (adsRemaining: number, featured: boolean) =>
+          this.prisma.userPlanSlot.create({
+            data: {
+              planId,
+              identityId,
+              userId,
+              adsRemaining,
+              status: SlotStatus.ACTIVE,
+              expiresAt: until,
+              ...perks,
+              // Each ad from this credit publishes featured (slotBenefits)
+              ...(featured ? { perkFeatured: true } : {}),
+              perksUntil: until,
+            },
+          });
+        if (dto.adsCount) await credit(dto.adsCount, false);
+        if (dto.featuredAdsCount) await credit(dto.featuredAdsCount, true);
       }
     }
 
@@ -172,6 +177,7 @@ export class AdminPlansService {
       metadata: {
         identityId,
         adsCount: dto.adsCount,
+        featuredAdsCount: dto.featuredAdsCount,
         photosCount: dto.photosCount,
         durationDays: dto.durationDays,
         priorityVisibility: dto.priorityVisibility,
@@ -286,6 +292,7 @@ export function grantLines(
 ): string[] {
   const lines: string[] = [];
   if (dto.adsCount) lines.push(`${dto.adsCount} إعلان`);
+  if (dto.featuredAdsCount) lines.push(`${dto.featuredAdsCount} إعلان مميز`);
   if (dto.photosCount) lines.push(`حتى ${dto.photosCount} صورة لكل إعلان`);
   if (dto.durationDays) lines.push(`مدة نشر ${dto.durationDays} يوم`);
   if (dto.priorityVisibility) lines.push('أولوية الظهور');
