@@ -4,31 +4,22 @@ import { useCallback, useEffect, useState } from 'react'
 import TabPager from '@/components/users/requests/TabPager'
 import LogDetailDrawer from './LogDetailDrawer'
 import { AdminLogRow, fetchUserLogs } from '@/lib/admin-logs'
-import { LOG_ACTION_LABEL } from '@/lib/log-labels'
+import type { AdminUserProperty } from '@/lib/admin-users'
+import { LOG_ACTION_LABEL, logReference, logTime } from '@/lib/log-labels'
 
 const PAGE_SIZE = 10
 
-const MONTHS = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
-]
 
-// «8 يوليو 2026 - 10:30 ص» as the frame
-export function logTime(iso: string): string {
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
-  const h = d.getHours()
-  const hh = String(h % 12 === 0 ? 12 : h % 12).padStart(2, '0')
-  const mm = String(d.getMinutes()).padStart(2, '0')
-  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} - ${hh}:${mm} ${h < 12 ? 'ص' : 'م'}`
-}
-
-// «LOG-3F2A9C»: a short, stable reference (entries have no running number)
-export function logReference(id: string): string {
-  return `LOG-${id.replace(/-/g, '').slice(0, 6).toUpperCase()}`
-}
-
-export default function UserLogsTabContent({ userId }: { userId: string }) {
+export default function UserLogsTabContent({
+  userId,
+  properties = [],
+  onRefresh,
+}: {
+  userId: string
+  // The account's ads, for the details of an ad entry
+  properties?: AdminUserProperty[]
+  onRefresh?: () => void
+}) {
   const [logs, setLogs] = useState<AdminLogRow[]>([])
   const [loading, setLoading] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
@@ -152,6 +143,11 @@ export default function UserLogsTabContent({ userId }: { userId: string }) {
         open={!!selectedLog}
         log={selectedLog}
         onClose={() => setSelectedLog(null)}
+        properties={properties}
+        onRefresh={() => {
+          onRefresh?.()
+          load()
+        }}
       />
     </div>
   )

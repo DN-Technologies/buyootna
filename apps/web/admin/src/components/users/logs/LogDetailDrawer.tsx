@@ -1,136 +1,202 @@
 'use client'
 
-import { useEffect } from 'react'
-import { X } from 'lucide-react'
-import { AdminLogRow } from '@/lib/admin-logs'
-import { LOG_ACTION_LABEL, LOG_TARGET_TYPE_LABEL } from '@/lib/log-labels'
-import { formatArabicDate } from '@/lib/property-labels'
+/* eslint-disable @next/next/no-img-element -- local SVG icon from Figma */
+import { useEffect, useState } from 'react'
+import type { AdminLogRow } from '@/lib/admin-logs'
+import type { AdminUserProperty } from '@/lib/admin-users'
+import { LOG_ACTION_LABEL, logReference, logTime } from '@/lib/log-labels'
+import { getAdLabel } from '@/lib/property-labels'
+import AdDetailInfo from '@/components/users/ads/AdDetailInfo'
+import ConfirmActionDialog from '@/components/users/ads/ConfirmActionDialog'
+import { runAdAction } from '@/components/users/ads/runAdAction'
 
 export interface LogDetailDrawerProps {
   open: boolean
   onClose: () => void
   log: AdminLogRow | null
+  // The account's ads (deleted ones as kept, D34), to show the one the
+  // entry is about
+  properties?: AdminUserProperty[]
+  onRefresh?: () => void
 }
 
-function formatMetadataKey(key: string): string {
-  return key
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/^./, (c) => c.toUpperCase())
+// «نوع العملية»: the verb, as the frames («حذف», «اخفاء»)
+const KIND: Partial<Record<AdminLogRow['action'], string>> = {
+  PROPERTY_DELETED: 'حذف',
+  PROPERTY_HIDDEN: 'اخفاء',
+  PROPERTY_UNHIDDEN: 'إظهار',
+  PROPERTY_REPUBLISHED: 'اعادة نشر',
+  PROPERTY_FEATURED: 'تمييز',
 }
 
-function formatMetadataValue(value: unknown): string {
-  if (value === null || value === undefined) return '—'
-  if (typeof value === 'boolean') return value ? 'نعم' : 'لا'
-  return String(value)
+const STATUS_LABEL: Record<string, string> = {
+  active: 'نشط',
+  blocked: 'محظور',
+  suspended: 'موقوف',
 }
 
+function Field({ label, value, wide }: { label: string; value: string; wide?: boolean }) {
+  return (
+    <div className={`${wide ? 'w-full' : 'flex-1'} flex flex-col gap-2.5 min-w-0 text-right`}>
+      <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
+        {label}
+      </p>
+      <p className="text-[14px] leading-[1.5] tracking-[-0.408px] text-[#111111] [text-box:trim-both_cap_alphabetic]">
+        {value}
+      </p>
+    </div>
+  )
+}
+
+// Figma 5634:108076 (delete), 5634:108496 (hide), 5634:108752 (others)
 export default function LogDetailDrawer({
   open,
   onClose,
   log,
+  properties = [],
+  onRefresh,
 }: LogDetailDrawerProps) {
+  const [republishing, setRepublishing] = useState(false)
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape' && !republishing) onClose()
     }
-    if (open) {
-      document.addEventListener('keydown', onKeyDown)
-    }
+    if (open) document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [open, onClose])
+  }, [open, onClose, republishing])
 
   if (!open || !log) return null
 
-  const metadataEntries = Object.entries(log.metadata || {})
+  const action = LOG_ACTION_LABEL[log.action] || log.action
+  const system = log.actorType === 'SYSTEM'
+  const by = system ? 'النظام' : `${log.actorAdmin?.name || 'مشرف'} (مشرف)`
+  const meta = (log.metadata ?? {}) as Record<string, unknown>
+  const text = (key: string) =>
+    typeof meta[key] === 'string' && meta[key] ? (meta[key] as string) : null
+
+  const ad =
+    log.targetType === 'PROPERTY' && log.targetId
+      ? properties.find((p) => p.id === log.targetId)
+      : undefined
+  const tone =
+    log.action === 'PROPERTY_DELETED'
+      ? 'bg-[#FFF9F9] border-r-2 border-[#9C1E28]'
+      : log.action === 'PROPERTY_HIDDEN'
+        ? 'bg-[#F9FAFE] border-r-2 border-[#15304D]'
+        : 'bg-[#F9FAFE]'
+  // «اعادة النشر» while the ad this entry hid is still hidden
+  const canRepublish = log.action === 'PROPERTY_HIDDEN' && !!ad?.isHidden && ad.status !== 'DELETED'
+
+  // What the entry recorded, after نوع العملية and بواسطة
+  const extra: { label: string; value: string }[] = []
+  if (text('planName')) extra.push({ label: 'الباقة', value: text('planName')! })
+  if (text('couponName') || text('couponCode'))
+    extra.push({ label: 'الكوبون', value: [text('couponName'), text('couponCode')].filter(Boolean).join(' · ') })
+  if (text('status')) extra.push({ label: 'الحالة', value: STATUS_LABEL[text('status')!] ?? text('status')! })
+  if (text('title')) extra.push({ label: 'العنوان', value: text('title')! })
+  if (log.targetType === 'REPORT' && log.targetLabel) extra.push({ label: 'البلاغ', value: log.targetLabel })
 
   return (
     <div className="fixed inset-0 z-50 font-['Cairo'] flex">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
-      {/* Drawer Container */}
       <div
-        className="relative bg-white w-full max-w-lg h-full shadow-2xl flex flex-col z-10 text-right overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تفاصيل العملية"
+        className="relative bg-white w-full max-w-125 h-full z-10 flex flex-col text-right"
         dir="rtl"
       >
-        {/* Header */}
-        <div className="p-5 border-b border-[#ECECEC] flex items-center justify-between gap-4 sticky top-0 bg-white z-10">
-          <div className="flex flex-col text-right">
-            <h2 className="text-[16px] font-bold text-[#111111]">
-              {LOG_ACTION_LABEL[log.action] || log.action}
-            </h2>
-            <span className="text-[12px] font-medium text-[#6B6A6A]">
-              {formatArabicDate(log.createdAt)}
-            </span>
+        <div className="border-b border-[#ECECEC] flex gap-1.5 items-start p-5 shrink-0">
+          <div className="flex-1 flex flex-col gap-1 min-w-0">
+            <p className="text-[16px] font-bold leading-normal text-[#111111] truncate">
+              عملية رقم # <bdi>{logReference(log.id)}</bdi>
+              <span className="font-normal"> · </span>
+              {action}
+            </p>
+            <p className="h-5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A]">
+              {logTime(log.createdAt)}
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="size-8 flex items-center justify-center rounded-lg hover:bg-[#F8FAFC] text-[#6B6A6A] transition-colors cursor-pointer"
+            aria-label="إغلاق"
+            className="size-8 flex items-center justify-center rounded-full hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <img src="/icons/sheet-close.svg" width={32} height={32} alt="" />
           </button>
         </div>
 
-        {/* Content Body */}
-        <div className="p-5 flex flex-col gap-6 flex-1">
-          <div className="bg-white border border-[#ECECEC] rounded-2xl p-4 flex flex-col gap-3 text-right border-r-4 border-r-primary">
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="font-medium text-[#6B6A6A]">نوع العملية</span>
-              <span className="font-bold text-[#111111]">
-                {LOG_ACTION_LABEL[log.action] || log.action}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="font-medium text-[#6B6A6A]">بواسطة</span>
-              <span className="font-bold text-[#111111]">
-                {log.actorType === 'SYSTEM'
-                  ? 'النظام'
-                  : log.actorAdmin?.name || 'مشرف'}
-              </span>
-            </div>
-            {log.targetType && (
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="font-medium text-[#6B6A6A]">النوع</span>
-                <span className="font-bold text-[#111111]">
-                  {LOG_TARGET_TYPE_LABEL[log.targetType] || log.targetType}
-                </span>
+        <div className="flex-1 overflow-y-auto">
+          <div className="px-5 pt-4">
+            <div className={`rounded-lg pr-4.5 pl-4 py-4 flex flex-col gap-6 ${tone}`}>
+              <div className="flex items-start justify-between gap-4">
+                <Field label="نوع العملية" value={KIND[log.action] ?? action} />
+                <Field label="بواسطة" value={by} />
               </div>
-            )}
-            {log.targetId && (
-              <div className="flex items-center justify-between text-[13px]">
-                <span className="font-medium text-[#6B6A6A]">المعرف</span>
-                <span className="font-mono text-[12px] text-[#111111]">
-                  {log.targetId}
-                </span>
-              </div>
-            )}
+              {text('reason') && <Field label="السبب" value={text('reason')!} wide />}
+              {extra.length > 0 && (
+                <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+                  {extra.map((f) => (
+                    <Field key={f.label} label={f.label} value={f.value} />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
-          {metadataEntries.length > 0 && (
-            <div className="flex flex-col gap-1">
-              <span className="text-[12px] font-medium text-[#6B6A6A] mb-1">
-                تفاصيل إضافية
-              </span>
-              <div className="bg-[#F8FAFC] rounded-2xl p-4 flex flex-col gap-3 text-right">
-                {metadataEntries.map(([key, value]) => (
-                  <div
-                    key={key}
-                    className="flex items-center justify-between text-[13px]"
-                  >
-                    <span className="font-medium text-[#6B6A6A]">
-                      {formatMetadataKey(key)}
-                    </span>
-                    <span className="font-bold text-[#111111]">
-                      {formatMetadataValue(value)}
-                    </span>
-                  </div>
-                ))}
+          {ad ? (
+            <>
+              <div className="mx-5 mt-5 pt-5 border-t border-[#ECECEC] flex flex-col gap-3">
+                <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
+                  الاعلان
+                </p>
+                <p className="text-[16px] font-medium leading-[1.3] text-[#111111]">
+                  {log.targetLabel || getAdLabel(ad)}
+                </p>
               </div>
+              <AdDetailInfo property={ad} showModeration={false} />
+            </>
+          ) : log.targetType === 'PROPERTY' && log.targetLabel ? (
+            <div className="mx-5 mt-5 pt-5 border-t border-[#ECECEC] flex flex-col gap-3">
+              <p className="h-2.5 flex items-center text-[13px] font-semibold leading-none tracking-[0.26px] text-[#6B6A6A]">
+                الاعلان
+              </p>
+              <p className="text-[16px] font-medium leading-[1.3] text-[#111111]">{log.targetLabel}</p>
             </div>
-          )}
+          ) : null}
         </div>
+
+        {canRepublish && (
+          <div className="border-t border-[#ECECEC] px-5 py-4 shrink-0">
+            <button
+              type="button"
+              onClick={() => setRepublishing(true)}
+              className="w-full h-11.5 flex items-center justify-center rounded-3xl bg-primary text-white text-[14px] font-semibold tracking-[0.28px] cursor-pointer hover:bg-primary-dark"
+            >
+              اعادة النشر
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* Figma 5634:112724 (the republish dialog of the ads) */}
+      {republishing && ad && (
+        <ConfirmActionDialog
+          type="republish"
+          adLabel={getAdLabel(ad)}
+          referenceNumber={ad.referenceNumber}
+          onClose={() => setRepublishing(false)}
+          onConfirm={async (payload) => {
+            await runAdAction(ad, 'republish', payload)
+            setRepublishing(false)
+            onRefresh?.()
+            onClose()
+          }}
+        />
+      )}
     </div>
   )
 }

@@ -23,11 +23,13 @@ export const admin: DocSection = {
         en: [
           "Each row says what the action was about when there is something to name.",
           "The admin's name shows (their email when the account has no name).",
+          "«عرض» opens the entry (Figma 5634:108076 / 108496 / 108752): who, why and the ad it was about; a hide entry whose ad is still hidden offers «اعادة النشر».",
           "The pager counts the real entries.",
         ],
         ar: [
           "يذكر كل صف موضوع الإجراء متى كان له ما يُسمّى.",
           "يظهر اسم المشرف (أو بريده إن لم يكن للحساب اسم).",
+          "تفتح «عرض» العملية (فيجما 5634:108076 / 108496 / 108752): من قام بها ولماذا والإعلان المعني؛ وعملية الإخفاء التي ما زال إعلانها مخفياً تعرض «اعادة النشر».",
           "الصفحات تعدّ العمليات الحقيقية.",
         ],
       },

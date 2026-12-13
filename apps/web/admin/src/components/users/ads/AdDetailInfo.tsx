@@ -134,8 +134,11 @@ function ModerationBox({
 
 export default function AdDetailInfo({
   property,
+  showModeration = true,
 }: {
   property: AdminUserProperty
+  // The who/when/why box; the log details show their own
+  showModeration?: boolean
 }) {
   const typeLabel = adTypeNouns[property.type] || property.type
   const categoryLabel = categoryLabels[property.category] || property.category
@@ -143,7 +146,7 @@ export default function AdDetailInfo({
   return (
     // Figma 5634:111320
     <div className="flex flex-col gap-5 w-full pt-4 pb-5" dir="rtl">
-      {property.status === 'DELETED' && property.deletion ? (
+      {!showModeration ? null : property.status === 'DELETED' && property.deletion ? (
         // Figma 5634:111494 (D34)
         <ModerationBox
           tone="deleted"

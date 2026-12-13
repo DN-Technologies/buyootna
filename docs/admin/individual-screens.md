@@ -767,16 +767,22 @@ Checked locally (21 entries): labels on every row but one ad deleted before D34 
 
 Admin now: `logs/LogDetailDrawer`
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:108076` delete, `5634:108496` hide, `5634:108752` other, `5634:112724` popup): 500px; «عملية رقم # LOG-… · action» and «8 يوليو 2026 - 10:30 ص»; the box (red for a delete, blue for a hide, grey otherwise) with نوع العملية, بواسطة and what the entry kept (السبب, الباقة, the coupon, the status, the notice's title, the report); for an ad entry «الاعلان» with its name and the ad as in the ad sheet (a deleted one from its D34 copy); on a hide entry whose ad is still hidden, «اعادة النشر» opens the republish dialog (the ads' one, with the reason and the notices, D33) and the page refreshes. The frame's popup button reads «اخفاء الاعلان», a slip: ours says «اعادة نشر الاعلان».
+
+Data: the ads come from the user's page (already loaded, deleted copies included); no new API.
+
+Checked locally: the three kinds of entry as their frames; republishing from a hide entry showed the ad again and added «إظهار اعلان» at the top of the log.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:108076`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108076) | users - audit log details | 1440×1024 | ☐ | ☐ |
-| [`5634:108496`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108496) | users - audit log details 1 | 1440×1024 | ☐ | ☐ |
-| [`5634:112724`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112724) | unhide ad popup | 500×500 | ☐ | ☐ |
-| [`5634:108752`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108752) | users - audit log details 2 | 1440×1024 | ☐ | ☐ |
+| [`5634:108076`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108076) | users - audit log details | 1440×1024 | ☑ | ☑ |
+| [`5634:108496`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108496) | users - audit log details 1 | 1440×1024 | ☑ | ☑ |
+| [`5634:112724`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112724) | unhide ad popup | 500×500 | ☑ | ☑ |
+| [`5634:108752`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-108752) | users - audit log details 2 | 1440×1024 | ☑ | ☑ |
 
 ### Notes
 

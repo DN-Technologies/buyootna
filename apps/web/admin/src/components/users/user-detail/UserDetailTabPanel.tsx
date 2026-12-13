@@ -91,7 +91,13 @@ export default function UserDetailTabPanel({
     case 'التقييمات':
       return <UserRatingsTabContent userId={userId} identityId={identityId} />
     case 'السجل':
-      return <UserLogsTabContent userId={userId} />
+      return (
+        <UserLogsTabContent
+          userId={userId}
+          properties={user.identities?.flatMap((i) => i.properties ?? []) ?? []}
+          onRefresh={onRefresh}
+        />
+      )
     case 'ملاحظات':
       return <UserNotesTabContent userId={userId} />
     default:
