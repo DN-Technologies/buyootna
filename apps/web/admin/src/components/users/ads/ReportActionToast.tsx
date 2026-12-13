@@ -13,9 +13,12 @@ export interface ToastState {
 export default function ReportActionToast({
   toast,
   onDismiss,
+  placement = 'sheet',
 }: {
   toast: ToastState
   onDismiss: () => void
+  // At the top of a sheet, or of the page (a tab)
+  placement?: 'sheet' | 'page'
 }) {
   useEffect(() => {
     const timer = setTimeout(onDismiss, 5000)
@@ -25,7 +28,7 @@ export default function ReportActionToast({
   return (
     <div
       role="status"
-      className="absolute top-4 left-1/2 -translate-x-1/2 w-111.25 max-w-[calc(100%-2rem)] z-30 bg-white border border-[#15A72B] rounded-lg px-4 py-1.5 flex items-center gap-2 shadow-[0_2px_1px_rgba(33,37,41,0.06),0_0_0.5px_rgba(33,37,41,0.08)] font-['Cairo']"
+      className={`${placement === 'page' ? 'fixed top-24 z-60' : 'absolute top-4 z-30'} left-1/2 -translate-x-1/2 w-111.25 max-w-[calc(100%-2rem)] bg-white border border-[#15A72B] rounded-lg px-4 py-1.5 flex items-center gap-2 shadow-[0_2px_1px_rgba(33,37,41,0.06),0_0_0.5px_rgba(33,37,41,0.08)] font-['Cairo']`}
       dir="rtl"
     >
       <div className="flex-1 flex items-center gap-2.5 py-2 min-w-0">

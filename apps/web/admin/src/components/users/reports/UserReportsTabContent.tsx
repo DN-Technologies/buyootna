@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
-import { AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 import ReportDetailDrawer from './ReportDetailDrawer'
-import AssignUserReportDialog, { AdminOption } from './AssignUserReportDialog'
+import AssignReportDialog from '@/components/users/ads/AssignReportDialog'
+import ReportActionToast from '@/components/users/ads/ReportActionToast'
 import {
+  AdminModerator,
   AdminReportRow,
   fetchUserReports,
   updateReport,
@@ -114,6 +116,7 @@ export default function UserReportsTabContent({
     null,
   )
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const dismissToast = useCallback(() => setToastMessage(null), [])
 
   const loadReports = useCallback(async () => {
     try {
@@ -182,23 +185,13 @@ export default function UserReportsTabContent({
 
   return (
     <div className="flex flex-col gap-6 w-full font-['Cairo']" dir="rtl">
-      {/* Toast Notification (Node 4043:136729) */}
+      {/* Figma 5634:112819 (shared with the ad reports; no «تراجع», D32) */}
       {toastMessage && (
-        <div className="bg-white border border-[#15A72B] rounded-xl p-4 flex items-center justify-between gap-4 shadow-sm w-full">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-[#15A72B] shrink-0" />
-            <span className="text-[15px] font-medium text-[#111111]">
-              {toastMessage}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setToastMessage(null)}
-            className="text-primary font-bold text-[15px] hover:underline cursor-pointer"
-          >
-            إغلاق
-          </button>
-        </div>
+        <ReportActionToast
+          toast={{ message: toastMessage }}
+          onDismiss={dismissToast}
+          placement="page"
+        />
       )}
 
       {/* Figma 5634:107809: the counts, a line under them */}
@@ -352,27 +345,28 @@ export default function UserReportsTabContent({
       />
 
       {/* Assign Dialog (Nodes 4043:136666, 4043:136676, 4043:136772) */}
-      <AssignUserReportDialog
-        open={assignDialogOpen}
-        onClose={() => {
-          setAssignDialogOpen(false)
-          setReportForAssign(null)
-        }}
-        onAssignSuccess={async (admin: AdminOption) => {
-          if (!reportForAssign) return
-          try {
-            await updateReport(reportForAssign.id, {
-              assignedAdminId: admin.id,
-            })
-            setToastMessage(`تم إسناد البلاغ للمشرف ${admin.name} بنجاح.`)
-            await loadReports()
-          } catch (err) {
-            console.error('Failed to assign report:', err)
-            setToastMessage('حدث خطأ أثناء اسناد البلاغ.')
-          }
-          setReportForAssign(null)
-        }}
-      />
+      {/* Figma 5634:112766 / 112862 (shared with the ad reports) */}
+      {assignDialogOpen && (
+        <AssignReportDialog
+          onClose={() => {
+            setAssignDialogOpen(false)
+            setReportForAssign(null)
+          }}
+          onConfirm={async (admin: AdminModerator) => {
+            if (!reportForAssign) return
+            setAssignDialogOpen(false)
+            try {
+              await updateReport(reportForAssign.id, { assignedAdminId: admin.id })
+              setToastMessage(`تم اسناد البلاغ إلى ${admin.name} بنجاح.`)
+              await loadReports()
+            } catch (err) {
+              console.error('Failed to assign report:', err)
+              setToastMessage('حدث خطأ أثناء اسناد البلاغ.')
+            }
+            setReportForAssign(null)
+          }}
+        />
+      )}
     </div>
   )
 }

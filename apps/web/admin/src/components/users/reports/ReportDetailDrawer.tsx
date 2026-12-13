@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import { UserReportItem } from './UserReportsTabContent'
-import AssignReportModal, { Moderator } from './AssignReportModal'
-import ReportSuccessToast from './ReportSuccessToast'
-import { updateReport } from '@/lib/admin-reports'
+import AssignReportDialog from '@/components/users/ads/AssignReportDialog'
+import ReportActionToast from '@/components/users/ads/ReportActionToast'
+import { AdminModerator, updateReport } from '@/lib/admin-reports'
 
 export interface ReportDetailDrawerProps {
   open: boolean
@@ -40,6 +40,7 @@ export default function ReportDetailDrawer({
 }: ReportDetailDrawerProps) {
   const [assignModalOpen, setAssignModalOpen] = useState(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const dismissToast = useCallback(() => setToastMessage(null), [])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -55,22 +56,21 @@ export default function ReportDetailDrawer({
 
   const isClosed = report.status === 'مغلقة'
 
-  const handleAssignModerator = async (moderator: Moderator) => {
+  const handleAssignModerator = async (moderator: AdminModerator) => {
+    setAssignModalOpen(false)
     try {
       await updateReport(report.id, { assignedAdminId: moderator.id })
       onAssign?.(report)
-      setToastMessage(`تم إسناد البلاغ للمشرف ${moderator.name} بنجاح.`)
+      setToastMessage(`تم اسناد البلاغ إلى ${moderator.name} بنجاح.`)
     } catch (err) {
       console.error('Failed to assign report:', err)
       setToastMessage('حدث خطأ أثناء اسناد البلاغ.')
     }
-    setTimeout(() => setToastMessage(null), 5000)
   }
 
   const handleCloseReportAction = () => {
     onCloseReport?.(report)
     setToastMessage('تم وضع علامة تم الحل (مغلق) للبلاغ بنجاح.')
-    setTimeout(() => setToastMessage(null), 5000)
   }
 
   const code = report.code.replace(/\s*#\s*$/, '')
@@ -103,9 +103,15 @@ export default function ReportDetailDrawer({
               <span className="h-2.5 flex items-center text-[14px] leading-none tracking-[-0.408px] text-[#6B6A6A] whitespace-nowrap">
                 <bdi>{report.submitter}</bdi>&nbsp;· {report.date}
               </span>
-              <span className={`${chip} ${statusBadgeStyles[report.status]}`}>{report.status}</span>
+              <span className={`${chip} ${statusBadgeStyles[report.status]}`}>
+                {report.status}
+              </span>
               {!isClosed && report.priority && (
-                <span className={`${chip} ${priorityBadgeStyles[report.priority]}`}>{report.priority}</span>
+                <span
+                  className={`${chip} ${priorityBadgeStyles[report.priority]}`}
+                >
+                  {report.priority}
+                </span>
               )}
             </div>
           </div>
@@ -138,20 +144,38 @@ export default function ReportDetailDrawer({
                       {report.submitterEmail && (
                         <span className="flex items-center gap-1 min-w-0">
                           <span className="size-4 flex items-center justify-center shrink-0">
-                            <img src="/icons/header-mail.svg" width={14.3333} height={10.3333} alt="" />
+                            <img
+                              src="/icons/header-mail.svg"
+                              width={14.3333}
+                              height={10.3333}
+                              alt=""
+                            />
                           </span>
-                          <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] truncate" dir="ltr">
+                          <span
+                            className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px] truncate"
+                            dir="ltr"
+                          >
                             {report.submitterEmail}
                           </span>
                         </span>
                       )}
                       {report.submitterEmail && report.submitterPhone && (
-                        <span className="text-[16px]" aria-hidden>·</span>
+                        <span className="text-[16px]" aria-hidden>
+                          ·
+                        </span>
                       )}
                       {report.submitterPhone && (
                         <span className="flex items-center gap-1 shrink-0">
-                          <img src="/icons/report-mobile.svg" width={16} height={16} alt="" />
-                          <span className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]" dir="ltr">
+                          <img
+                            src="/icons/report-mobile.svg"
+                            width={16}
+                            height={16}
+                            alt=""
+                          />
+                          <span
+                            className="h-2.5 flex items-center text-[14px] font-medium leading-none tracking-[-0.408px]"
+                            dir="ltr"
+                          >
                             {report.submitterPhone}
                           </span>
                         </span>
@@ -165,7 +189,12 @@ export default function ReportDetailDrawer({
                     aria-label={`فتح حساب ${report.submitter}`}
                     className="shrink-0 hover:opacity-70"
                   >
-                    <img src="/icons/report-open.svg" width={20} height={20} alt="" />
+                    <img
+                      src="/icons/report-open.svg"
+                      width={20}
+                      height={20}
+                      alt=""
+                    />
                   </Link>
                 )}
               </div>
@@ -214,20 +243,20 @@ export default function ReportDetailDrawer({
         )}
       </div>
 
-      {/* Assign Report Modal */}
+      {/* Figma 5634:112766 / 112862 (shared with the ad reports) */}
       {assignModalOpen && (
-        <AssignReportModal
-          isOpen={assignModalOpen}
+        <AssignReportDialog
           onClose={() => setAssignModalOpen(false)}
-          onAssign={handleAssignModerator}
+          onConfirm={handleAssignModerator}
         />
       )}
 
-      {/* Toast Notification */}
+      {/* Figma 5634:112819 */}
       {toastMessage && (
-        <ReportSuccessToast
-          message={toastMessage}
-          onDismiss={() => setToastMessage(null)}
+        <ReportActionToast
+          toast={{ message: toastMessage }}
+          onDismiss={dismissToast}
+          placement="page"
         />
       )}
     </div>

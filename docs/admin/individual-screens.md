@@ -670,18 +670,22 @@ Design pass (`5634:109716` open, `5634:109565` closed): 500px, «بلاغ رقم
 
 ### Actions (Reports)
 
-Admin now: `ads/ConfirmActionDialog`, `ads/FeatureAdDialog`, `reports/AssignUserReportDialog`
+Admin now: `ads/AssignReportDialog`, `ads/ReportActionToast` (shared with Ads REPORT)
 
-- [ ] Backend  
-- [ ] Wired  
-- [ ] Works
+Design pass (`5634:112756` / `112766` dialog, `5634:112862` admin list, `5634:112819` toast): the same dialog, list and toast as the ad reports, so the user reports tab and its drawer now use those (type a name or email, D31's email line; the toast without «تراجع», D32, at the top of the page). The tab's own copies (`AssignUserReportDialog`, `AssignReportModal`, `ReportSuccessToast`) and the old green bar above the cards are gone.
+
+Checked locally: assigning from the row menu saved and showed «تم اسناد البلاغ إلى … بنجاح.»; closing from the drawer saved, closed the drawer and showed «تم وضع علامة تم الحل (مغلق) للبلاغ بنجاح.»; dialog 500px, toast 445px.
+
+- [x] Backend  
+- [x] Wired  
+- [x] Works
 
 | Node | Frame | Size | Design | Identical check |
 |---|---|---|:-:|:-:|
-| [`5634:112756`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112756) | popup | 500×270 | ☐ | ☐ |
-| [`5634:112862`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112862) | dropdown | 452×196 | ☐ | ☐ |
-| [`5634:112819`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112819) | toast | 445×58 | ☐ | ☐ |
-| [`5634:112766`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112766) | popup | 500×272 | ☐ | ☐ |
+| [`5634:112756`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112756) | popup | 500×270 | ☑ | ☑ |
+| [`5634:112862`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112862) | dropdown | 452×196 | ☑ | ☑ |
+| [`5634:112819`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112819) | toast | 445×58 | ☑ | ☑ |
+| [`5634:112766`](https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/?node-id=5634-112766) | popup | 500×272 | ☑ | ☑ |
 
 ### Empty state (Reports)
 
