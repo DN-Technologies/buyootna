@@ -13,6 +13,10 @@ export interface StepperInputProps {
   optional?: boolean;
   // 'lg' is the add-ad form's field: 46px tall
   size?: 'md' | 'lg';
+  // Stacked in a column (the add / edit form's category fields), not side by
+  // side in a row: there `flex-1` means a zero base height, and a re-layout
+  // (hiding رقم الهاتف) collapsed it, its box drawn over the next field (QA)
+  stacked?: boolean;
 }
 
 export default function StepperInput({
@@ -24,6 +28,7 @@ export default function StepperInput({
   required,
   optional,
   size = 'md',
+  stacked = false,
 }: StepperInputProps) {
   const isLarge = size === 'lg';
   const handleDecrement = () => {
@@ -42,7 +47,7 @@ export default function StepperInput({
   const isAtMax = value >= max;
 
   return (
-    <View className="flex-1">
+    <View className={stacked ? 'w-full' : 'flex-1'}>
       <Text
         className={`font-cairo-medium text-sm text-[#111111] ${isLarge ? 'mb-3' : 'mb-1'}`}
         style={{

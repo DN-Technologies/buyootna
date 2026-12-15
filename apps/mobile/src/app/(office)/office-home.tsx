@@ -8,6 +8,7 @@ import {
   ScrollView,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -59,6 +60,10 @@ export default function OfficeHomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const home = useOfficeHome();
   const { dashboard } = home;
+  // The office's only ad fills the row (owner), inside ContentContainer's
+  // 680pt cap and its 16pt sides
+  const { width: screenWidth } = useWindowDimensions();
+  const singleCardWidth = Math.min(screenWidth, 680) - 32;
 
   // Not on the first focus: the profile and home were just loaded (sign-in,
   // launch or a profile switch). Coming back to the home refreshes them
@@ -150,7 +155,20 @@ export default function OfficeHomeScreen() {
                     }
                   />
                 </ContentContainer>
-                {dashboard.listings.length ? (
+                {dashboard.listings.length === 1 ? (
+                  <ContentContainer className="px-4">
+                    <OfficeListingCard
+                      listing={dashboard.listings[0]}
+                      width={singleCardWidth}
+                      onPress={() =>
+                        router.push(`/property/${dashboard.listings[0].id}`)
+                      }
+                      onManagePress={() =>
+                        router.push('/(office)/office-properties')
+                      }
+                    />
+                  </ContentContainer>
+                ) : dashboard.listings.length ? (
                   <CardRow>
                     {dashboard.listings.map((listing) => (
                       <OfficeListingCard

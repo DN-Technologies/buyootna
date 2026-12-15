@@ -133,9 +133,17 @@ export function useEditListing(id: string | undefined) {
       else router.replace('/');
     } catch (error) {
       console.error('Failed to update property listing:', error);
-      showAlert('خطأ', 'حدث خطأ أثناء تعديل الإعلان. حاول مرة أخرى.', [
-        { text: 'حسناً' },
-      ]);
+      // The API's reason when it gives one (PRICE_REQUIRED, PRICE_NOT_CLEAR…),
+      // not a bare «حدث خطأ» (QA: an office couldn't tell why a save failed)
+      const reason = (error as { response?: { data?: { message?: unknown } } })
+        ?.response?.data?.message;
+      showAlert(
+        'خطأ',
+        typeof reason === 'string' && reason
+          ? reason
+          : 'حدث خطأ أثناء تعديل الإعلان. حاول مرة أخرى.',
+        [{ text: 'حسناً' }],
+      );
     } finally {
       setSaveLoading(false);
     }
