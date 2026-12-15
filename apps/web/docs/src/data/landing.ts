@@ -25,12 +25,14 @@ export const landing: DocSection = {
           "A company still under review, rejected, suspended or blocked: page not found.",
           "Sent in WhatsApp, the link previews the name and logo (Buyootna's logo when it has none).",
           "An old ad link, buyootna.cloud/property/<id>, opens that ad.",
+          "«حمّله من App Store» on the page, and the App Store buttons on the home page and footer, open Buyootna in the App Store. Google Play stays a placeholder until the app is published there.",
         ],
         ar: [
           "رابط شركة أو مكتب معتمد يفتح صفحته، على الهاتف والحاسوب.",
           "شركة قيد المراجعة أو مرفوضة أو معطلة أو محظورة: الصفحة غير موجودة.",
           "عند إرساله في واتساب تظهر معاينة بالاسم والشعار (شعار بيوتنا إن لم يكن له شعار).",
           "رابط إعلان قديم buyootna.cloud/property/<id> يفتح الإعلان نفسه.",
+          "«حمّله من App Store» في الصفحة، وأزرار App Store في الرئيسية وأسفل الموقع، تفتح بيوتنا في App Store. ويبقى زر Google Play بلا رابط حتى يُنشر التطبيق فيه.",
         ],
       },
       testScenarios: {
@@ -45,7 +47,7 @@ export const landing: DocSection = {
           "آلياً: users-directory.service.spec (isListed).",
         ],
       },
-      updatedIn: "feat/profile-share-links",
+      updatedIn: "feat/app-store-link",
     },
     {
       id: "landing-public-invoice",

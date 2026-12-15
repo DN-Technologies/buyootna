@@ -13,10 +13,12 @@ const APP_SCHEME = IS_DEV_SITE ? 'buyootnabeta' : 'buyootnamobile'
 export const appLink = (path: string) => `${APP_SCHEME}://${path}`
 
 // Links and contact details shown on the public site.
-// TODO(content): the store and social links are placeholders until the real
-// ones are supplied; replace them here and every button follows.
+// TODO(content): Google Play (the app isn't published there yet) and the
+// social links are placeholders until the real ones are supplied; replace
+// them here and every button follows.
 export const STORE_LINKS = {
-  appStore: '#',
+  // No country in it: Apple opens the visitor's own store
+  appStore: 'https://apps.apple.com/app/id6824025096',
   googlePlay: '#',
 }
 
