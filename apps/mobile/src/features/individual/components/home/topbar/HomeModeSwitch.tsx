@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 
+import StoriesModeIcon from '@/features/stories/components/StoriesModeIcon';
 import ModeSwitch from '@/shared/components/ui/ModeSwitch';
 
 export type HomeMode = 'home' | 'stories';
@@ -9,39 +10,36 @@ interface HomeModeSwitchProps {
   onChange: (mode: HomeMode) => void;
 }
 
-const MODES = [
-  // In reading order: «الرئيسية» on the right
-  {
-    id: 'home' as const,
-    label: 'الرئيسية',
-    icon: (
-      <Image
-        source={require('@/assets/icons/home/topbar/home.svg')}
-        // The house sits in a 16pt square, the circle fills its 18
-        style={{ width: 14.133, height: 14.133 }}
-        contentFit="contain"
-      />
-    ),
-  },
-  {
-    id: 'stories' as const,
-    label: 'القصص',
-    icon: (
-      <Image
-        source={require('@/assets/icons/home/topbar/circle-dashed.svg')}
-        style={{ width: 18, height: 18 }}
-        contentFit="contain"
-      />
-    ),
-  },
-];
+const homeMode = {
+  id: 'home' as const,
+  label: 'الرئيسية',
+  icon: (
+    <Image
+      source={require('@/assets/icons/home/topbar/home.svg')}
+      // The house sits in a 16pt square, the circle fills its 18
+      style={{ width: 14.133, height: 14.133 }}
+      contentFit="contain"
+    />
+  ),
+};
 
-/** «الرئيسية» / «القصص» on the individual home. */
+/**
+ * «الرئيسية» / «القصص» on the individual home. «القصص»'s icon lights up with
+ * new stories (StoriesModeIcon).
+ */
 export default function HomeModeSwitch({ mode, onChange }: HomeModeSwitchProps) {
   return (
     <ModeSwitch
       testID="home-mode-switch"
-      modes={MODES}
+      // In reading order: «الرئيسية» on the right
+      modes={[
+        homeMode,
+        {
+          id: 'stories' as const,
+          label: 'القصص',
+          icon: <StoriesModeIcon open={mode === 'stories'} />,
+        },
+      ]}
       value={mode}
       onChange={onChange}
       floating
