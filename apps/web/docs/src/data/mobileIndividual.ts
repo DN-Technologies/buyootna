@@ -482,6 +482,67 @@ export const mobileIndividual: DocSection = {
       updatedIn: 'feat/avatar-pill-idle-state',
     },
     {
+      id: 'mobile-home-stories-new-indicator',
+      title: {
+        en: '«القصص» icon lights up when new stories are published',
+        ar: 'أيقونة «القصص» تُضيء عند نشر قصص جديدة',
+      },
+      priority: 'P2',
+      figmaFrameUrls: [
+        {
+          url: 'https://www.figma.com/design/UKbISBqMsuU82l0FGIev5L/Byoutna-App---Dashboard?node-id=11618-24844&m=dev',
+          label: { en: 'Home, new stories', ar: 'الرئيسية، قصص جديدة' },
+        },
+      ],
+      endUserStory: {
+        en: 'As an individual user, I want the «القصص» icon to tell me when companies and offices have posted new stories, so that I open them while they are live.',
+        ar: 'بصفتي مستخدماً فردياً، أريد أن تخبرني أيقونة «القصص» حين تنشر الشركات والمكاتب قصصاً جديدة، حتى أفتحها وهي حية.',
+      },
+      story: {
+        en: "Individual home, behind the `stories-new-indicator` flag (OFF in production; TESTERS on the dev server for Buyootna Beta). Flag off or signed out: the plain dashed circle, as before. With a story published since I last opened «القصص» (or never opened it) that I haven't watched, «القصص»'s icon animates (Figma 11618:24844): a green ring draws round the dashed circle from 12 o'clock, the circle swells into it and settles, and a dot pops at the top right; green on the first loop, navy on the next two. It plays 3 loops (2 s each) every time the home comes into view or the app comes back, then rests on the finished frame (full ring + dot). Opening «القصص» stops the animation; while unwatched stories remain the ring and dot stay, still; watching every story brings back the plain circle, and a newer story makes it animate again. Remembered per profile on the phone. It pauses off screen, and with the phone's Reduce Motion on it shows the finished frame only.",
+        ar: 'الرئيسية للأفراد، خلف مفتاح `stories-new-indicator` (مغلق في الإنتاج؛ للمختبرين على خادم التطوير لتطبيق Buyootna Beta). المفتاح مغلق أو بلا تسجيل دخول: الدائرة المتقطعة العادية كما كانت. وإن نُشرت قصة لم أشاهدها منذ آخر مرة فتحت فيها «القصص» (أو لم أفتحها قط) تتحرك أيقونة «القصص» (Figma 11618:24844): حلقة خضراء تُرسم حول الدائرة المتقطعة بدءاً من الأعلى، وتنتفخ الدائرة نحوها ثم تستقر، وتظهر نقطة أعلى اليمين؛ خضراء في الدورة الأولى وكحلية في الدورتين التاليتين. تعمل 3 دورات (ثانيتان لكل منها) في كل مرة تظهر فيها الرئيسية أو يعود التطبيق، ثم تستقر على الإطار الأخير (حلقة كاملة + نقطة). فتح «القصص» يوقف الحركة؛ وما دامت هناك قصص لم تُشاهد تبقى الحلقة والنقطة ثابتتين؛ ومشاهدة كل القصص تُعيد الدائرة العادية، وأي قصة أحدث تُعيد الحركة. يُحفظ لكل ملف على الهاتف. تتوقف خارج الشاشة، ومع «تقليل الحركة» في الهاتف يظهر الإطار الأخير فقط.',
+      },
+      acceptanceCriteria: {
+        en: [
+          'Flag off, or signed out: «القصص» shows the plain dashed circle.',
+          'A new unwatched story since the last visit to «القصص»: 3 loops of the animation (green dot, then navy), then the finished frame.',
+          'Leaving the home or backgrounding the app pauses it; coming back replays the 3 loops.',
+          'After opening «القصص» with stories still unwatched: the ring and dot show, still.',
+          'All stories watched: the plain dashed circle; a newer story animates again.',
+          'Reduce Motion on: the finished frame, no motion.',
+          'Each profile keeps its own state.',
+        ],
+        ar: [
+          'المفتاح مغلق أو بلا تسجيل دخول: «القصص» تعرض الدائرة المتقطعة العادية.',
+          'قصة جديدة لم تُشاهد منذ آخر زيارة لـ«القصص»: 3 دورات من الحركة (نقطة خضراء ثم كحلية) ثم الإطار الأخير.',
+          'مغادرة الرئيسية أو إرسال التطبيق للخلفية يوقفها؛ والعودة تُعيد الدورات الثلاث.',
+          'بعد فتح «القصص» مع بقاء قصص لم تُشاهد: الحلقة والنقطة ظاهرتان بلا حركة.',
+          'مشاهدة كل القصص: الدائرة المتقطعة العادية؛ وقصة أحدث تُعيد الحركة.',
+          'مع «تقليل الحركة»: الإطار الأخير بلا حركة.',
+          'لكل ملف حالته.',
+        ],
+      },
+      testScenarios: {
+        en: [
+          'Flag on for my account. From a company account, publish a story; on the individual home: the icon draws the ring 3 times (green dot first, then navy) and rests.',
+          'Go to another tab and back, and send the app to the background and back: it replays.',
+          'Open «القصص» and back to الرئيسية: ring and dot, still. Watch every story: the plain circle. Publish another: it animates again.',
+          'Turn on Reduce Motion: the finished frame without motion.',
+          'Switch to another profile: its own state.',
+          'Automated: storiesIndicator.spec, storiesOpenedStore.spec, StoriesModeIcon.spec.',
+        ],
+        ar: [
+          'افتح المفتاح لحسابي. من حساب شركة انشر قصة؛ في رئيسية الأفراد: ترسم الأيقونة الحلقة 3 مرات (النقطة خضراء أولاً ثم كحلية) ثم تستقر.',
+          'انتقل لتبويب آخر وعد، وأرسل التطبيق للخلفية وعد: تُعاد الحركة.',
+          'افتح «القصص» وعد للرئيسية: الحلقة والنقطة ثابتتان. شاهد كل القصص: الدائرة العادية. انشر قصة أخرى: تتحرك من جديد.',
+          'فعّل «تقليل الحركة»: الإطار الأخير بلا حركة.',
+          'بدّل لملف آخر: حالته الخاصة.',
+          'آلياً: storiesIndicator.spec وstoriesOpenedStore.spec وStoriesModeIcon.spec.',
+        ],
+      },
+      updatedIn: 'feat/stories-new-indicator',
+    },
+    {
       id: 'mobile-property-details-rent-price-suffix',
       title: {
         en: "Rental prices don't say 'per month' anywhere",

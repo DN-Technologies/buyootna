@@ -9,6 +9,8 @@ jest.mock('@react-navigation/native', () => {
   return { useFocusEffect: (effect: () => void) => useEffect(effect, [effect]) };
 });
 jest.mock('expo-image', () => ({ Image: 'Image' }));
+// It reads the stories feed; its own spec covers it
+jest.mock('@/features/stories/components/StoriesModeIcon', () => 'StoriesModeIcon');
 jest.mock('react-native-gesture-handler', () => {
   const chain: Record<string, unknown> = {};
   for (const m of ['activeOffsetX', 'onEnd']) chain[m] = () => chain;
