@@ -8,7 +8,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { StartChatButton } from '@/components/property/AdvertiserCard'
 import InitialTile from '@/components/ui/InitialTile'
 import ShareButton from '@/components/ui/ShareButton'
-import { appLink, SITE_URL } from '@/lib/siteLinks'
+import { appLink, SITE_URL, STORE_LINKS } from '@/lib/siteLinks'
 import type { CompanyProfile, OfficeProfile } from '@/lib/types'
 import { summarizeWeek } from '@/lib/workingHours'
 
@@ -230,6 +230,15 @@ export default function ProviderProfile({
               >
                 فتح في التطبيق
               </a>
+              <p className="py-1 text-center text-sm font-medium text-muted">
+                ليس لديك التطبيق؟{' '}
+                <a
+                  href={STORE_LINKS.appStore}
+                  className="font-bold text-brand underline underline-offset-4"
+                >
+                  حمّله من App Store
+                </a>
+              </p>
               <StartChatButton />
               {profile.phone && (
                 <a
