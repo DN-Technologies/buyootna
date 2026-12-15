@@ -93,6 +93,12 @@ export class OfficeDetailsResponseDto {
   @ApiProperty()
   isVerified: boolean;
 
+  @ApiProperty({
+    description:
+      'Whether the public directory lists it (approved, account active). The website has a page only for listed profiles',
+  })
+  isListed: boolean;
+
   @ApiProperty()
   isActiveNow: boolean;
 

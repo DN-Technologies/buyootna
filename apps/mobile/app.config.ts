@@ -64,7 +64,13 @@ checkApiUrl();
 // and the "beta" update channel. Production's values below are unchanged
 // (pinned by __tests__/appConfig.spec.ts).
 const IS_BETA = process.env.APP_VARIANT === 'beta';
-const LINK_HOST = IS_BETA ? 'dev.buyootna.com' : 'buyootna.cloud';
+// The website's domains whose shared links open the app. buyootna.com (what
+// the app shares) is new after 1.8.0: it's in the binary, so it takes effect
+// with the next native build, not an OTA. Reels still share buyootna.cloud,
+// which 1.8.0 opens; move them once that build is out
+const LINK_HOSTS = IS_BETA ? ['dev.buyootna.com'] : ['buyootna.cloud', 'buyootna.com'];
+// One thing's page on the site; +native-intent.tsx routes each
+const LINK_PATHS = ['/reels/', '/companies/', '/offices/', '/properties/', '/property/'];
 // Google Sign-In's iOS URL scheme is the iOS OAuth client ID reversed. The
 // Beta app has its own client (EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID in the
 // beta profile); production keeps its fixed one.
@@ -99,9 +105,9 @@ const config: ExpoConfig = {
     supportsTablet: true,
     bundleIdentifier: IS_BETA ? 'com.buyootna.app.beta' : 'com.buyootna.app',
     usesAppleSignIn: true,
-    // A shared reel link (https://buyootna.cloud/reels/<id>) opens the app;
-    // the site serves /.well-known/apple-app-site-association (web landing)
-    associatedDomains: [`applinks:${LINK_HOST}`],
+    // A shared link to the site opens the app; which pages is the site's
+    // side: /.well-known/apple-app-site-association (web landing)
+    associatedDomains: LINK_HOSTS.map((host) => `applinks:${host}`),
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       NSLocationWhenInUseUsageDescription:
@@ -126,13 +132,15 @@ const config: ExpoConfig = {
     package: IS_BETA
       ? 'com.constyoussef.buyootna.login.beta'
       : 'com.constyoussef.buyootna.login',
-    // A shared reel link opens the app (verified by the site's
+    // A shared link to the site opens the app (verified by the site's
     // /.well-known/assetlinks.json); src/app/+native-intent.tsx routes it
     intentFilters: [
       {
         action: 'VIEW',
         autoVerify: true,
-        data: [{ scheme: 'https', host: LINK_HOST, pathPrefix: '/reels/' }],
+        data: LINK_HOSTS.flatMap((host) =>
+          LINK_PATHS.map((pathPrefix) => ({ scheme: 'https', host, pathPrefix })),
+        ),
         category: ['BROWSABLE', 'DEFAULT'],
       },
     ],

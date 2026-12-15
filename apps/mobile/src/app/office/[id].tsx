@@ -126,7 +126,16 @@ export default function OfficeProfileScreen() {
           onOpenReport={() => guardAction(handleOpenReport)}
           onToggleBlock={toggleBlock && (() => guardAction(toggleBlock))}
           blocked={!!blockedByMe}
-          onShareProfile={office ? () => void shareProfile(officeName) : undefined}
+          onShareProfile={
+            office
+              ? () =>
+                  void shareProfile({
+                    id: office.id,
+                    type: 'OFFICE',
+                    name: officeName,
+                  })
+              : undefined
+          }
         />
 
         {isLoading ? (

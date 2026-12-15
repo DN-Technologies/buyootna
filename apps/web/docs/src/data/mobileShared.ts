@@ -3031,32 +3031,36 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "On an office's or company's profile, ⋮ → «مشاركة الملف الشخصي» opens the phone's share sheet with «تابع {name} على بيوتنا» and the site link, for guests and signed-in users. It did nothing: neither page passed a share action, and on iOS a share sheet asked for while the app's alert was still closing was dropped. The alert now runs a button's action once it has closed on iOS, which also covers anything else opened from an alert button. Without a share action the option isn't offered.",
-        ar: "في ملف مكتب أو شركة، يفتح ⋮ ← «مشاركة الملف الشخصي» نافذة المشاركة في الهاتف بنص «تابع {الاسم} على بيوتنا» ورابط الموقع، للزائر والمسجّل. وكان لا يفعل شيئاً: لم تمرر الصفحتان إجراء المشاركة، وعلى iOS كانت نافذة المشاركة تُتجاهل إن طُلبت والتنبيه ما زال يُغلق. والآن ينفذ التنبيه إجراء الزر بعد أن يُغلق على iOS، وهذا يشمل كل ما يُفتح من زر تنبيه. وبلا إجراء مشاركة لا يظهر الخيار.",
+        en: "On an office's or company's profile, ⋮ → «مشاركة الملف الشخصي» opens the phone's share sheet with «تابع {name} على بيوتنا» and the link to that profile, buyootna.com/companies/<id> or /offices/<id> (it was the site's front page), for guests and signed-in users. A shared story's invitation sends the same link, and an ad shares buyootna.com/properties/<id> (it sent /property/<id>, a page that didn't exist). Buyootna Beta shares dev.buyootna.com. The link opens the web page; from the first native build after 1.8.0 it opens the app when it's installed. It did nothing: neither page passed a share action, and on iOS a share sheet asked for while the app's alert was still closing was dropped. The alert now runs a button's action once it has closed on iOS, which also covers anything else opened from an alert button. Without a share action the option isn't offered.",
+        ar: "في ملف مكتب أو شركة، يفتح ⋮ ← «مشاركة الملف الشخصي» نافذة المشاركة في الهاتف بنص «تابع {الاسم} على بيوتنا» ورابط الملف نفسه buyootna.com/companies/<id> أو /offices/<id> (كان رابط الصفحة الرئيسية)، للزائر والمسجّل. ودعوة القصة المشاركة ترسل الرابط نفسه، والإعلان يُشارَك برابط buyootna.com/properties/<id> (كان /property/<id> وهي صفحة غير موجودة). تطبيق Buyootna Beta يشارك dev.buyootna.com. يفتح الرابط صفحة الويب؛ ومن أول نسخة بعد 1.8.0 يفتح التطبيق إن كان مثبتاً. وكان لا يفعل شيئاً: لم تمرر الصفحتان إجراء المشاركة، وعلى iOS كانت نافذة المشاركة تُتجاهل إن طُلبت والتنبيه ما زال يُغلق. والآن ينفذ التنبيه إجراء الزر بعد أن يُغلق على iOS، وهذا يشمل كل ما يُفتح من زر تنبيه. وبلا إجراء مشاركة لا يظهر الخيار.",
       },
       acceptanceCriteria: {
         en: [
-          "Office and company profiles: ⋮ → «مشاركة الملف الشخصي» opens the share sheet with the profile's name.",
+          "Office and company profiles: ⋮ → «مشاركة الملف الشخصي» opens the share sheet with the profile's name and its own link (buyootna.com/companies/<id>, /offices/<id>).",
+          "Sharing an ad sends buyootna.com/properties/<id>, which opens that ad.",
+          "On a build after 1.8.0: tapping a buyootna.com (or buyootna.cloud) company, office or ad link opens it in the app; without the app, its web page.",
           "Works signed out as well as signed in.",
           "Other alert buttons (report, block, cancel) still work as before.",
         ],
         ar: [
-          "ملفا المكتب والشركة: ⋮ ← «مشاركة الملف الشخصي» يفتح نافذة المشاركة باسم الملف.",
+          "ملفا المكتب والشركة: ⋮ ← «مشاركة الملف الشخصي» يفتح نافذة المشاركة باسم الملف ورابطه (buyootna.com/companies/<id> أو /offices/<id>).",
+          "مشاركة إعلان ترسل buyootna.com/properties/<id> الذي يفتح الإعلان نفسه.",
+          "في نسخة بعد 1.8.0: الضغط على رابط شركة أو مكتب أو إعلان من buyootna.com (أو buyootna.cloud) يفتحه في التطبيق؛ وبلا التطبيق تفتح صفحته على الويب.",
           "يعمل للزائر كما للمسجّل.",
           "أزرار التنبيه الأخرى (إبلاغ، حظر، إلغاء) تعمل كما كانت.",
         ],
       },
       testScenarios: {
         en: [
-          "Open any office profile on iOS, ⋮ → «مشاركة الملف الشخصي»: the share sheet appears; copy the text.",
+          "Open any office profile on iOS, ⋮ → «مشاركة الملف الشخصي»: the share sheet appears; copy the text and open its link in a browser: that office's page.",
           "Repeat on a company profile, and signed out.",
         ],
         ar: [
-          "افتح ملف أي مكتب على iOS، ⋮ ← «مشاركة الملف الشخصي»: تظهر نافذة المشاركة؛ انسخ النص.",
+          "افتح ملف أي مكتب على iOS، ⋮ ← «مشاركة الملف الشخصي»: تظهر نافذة المشاركة؛ انسخ النص وافتح رابطه في المتصفح: صفحة المكتب نفسه.",
           "كرر ذلك في ملف شركة، ثم دون تسجيل دخول.",
         ],
       },
-      updatedIn: "fix/profile-share",
+      updatedIn: "feat/profile-share-links",
     },
     {
       id: "mobile-chat-inbox-redesign",

@@ -66,7 +66,7 @@ Nothing else: the same security defaults as production apply (`NODE_ENV=producti
 | iOS bundle ID | `com.buyootna.app` | `com.buyootna.app.beta` |
 | Android package | `com.constyoussef.buyootna.login` | `com.constyoussef.buyootna.login.beta` |
 | Scheme | `buyootnamobile` | `buyootnabeta` |
-| Link domain | `buyootna.cloud` | `dev.buyootna.com` |
+| Link domain | `buyootna.cloud`, and `buyootna.com` from the build after 1.8.0 | `dev.buyootna.com` |
 | API | `https://api.buyootna.cloud` | `https://api.dev.buyootna.com` |
 | EAS Update channel | `production` (from `main` only) | `beta` (from `dev` only) |
 | Sentry environment | `production` | `beta` |

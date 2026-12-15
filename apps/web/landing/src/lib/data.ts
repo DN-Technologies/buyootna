@@ -1,7 +1,9 @@
 import type {
   Company,
+  CompanyProfile,
   ListingType,
   Office,
+  OfficeProfile,
   Page,
   Property,
   PropertyDetails,
@@ -128,6 +130,33 @@ export async function getProperty(id: string): Promise<PropertyDetails | null> {
     return null
   }
 }
+
+/**
+ * A company's or office's public profile, or null when it doesn't exist or
+ * the lists don't show it (not approved yet, suspended): a page on this site
+ * would make it look approved. Refreshed every minute, like the ads.
+ */
+async function getProfile<T extends { isListed: boolean }>(
+  kind: 'company' | 'office',
+  id: string,
+): Promise<T | null> {
+  try {
+    const response = await fetch(
+      `${API_URL}/users/${kind}/${encodeURIComponent(id)}`,
+      { next: { revalidate: 60 } },
+    )
+    if (!response.ok) return null
+    const profile = (await response.json()) as T
+    return profile.isListed ? profile : null
+  } catch {
+    return null
+  }
+}
+
+export const getCompany = (id: string) =>
+  getProfile<CompanyProfile>('company', id)
+
+export const getOffice = (id: string) => getProfile<OfficeProfile>('office', id)
 
 /** An invoice as its private link shows it (no contact or delivery details). */
 export interface PublicInvoice {

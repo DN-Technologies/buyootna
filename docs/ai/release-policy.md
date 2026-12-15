@@ -54,15 +54,16 @@ existed; don't reintroduce a path around them.
 
 `release-ota.js` publishes `--channel production` only when HEAD is `main`'s tip, and `--channel beta` (the «Buyootna Beta» app, `APP_VARIANT=beta`) only when HEAD is `dev`'s tip. Any other channel is refused. It also pins `APP_VARIANT` to the profile's, so a stray shell value can't turn a production bundle into the Beta app's. Environments overview: [`docs/architecture/environments.md`](../architecture/environments.md).
 
-## Reel links opening the app (from app 1.8.0)
+## Shared links opening the app
 
-A shared `https://buyootna.cloud/reels/:id` opens the app on 1.8.0 and later:
-- **iOS:** `ios.associatedDomains: ['applinks:buyootna.cloud']`.
-- **Android:** an `intentFilters` entry (`https`, `buyootna.cloud`, `/reels/`, `autoVerify`) in `apps/mobile/app.config.ts`.
-- **Routing:** `apps/mobile/src/app/+native-intent.tsx` turns the link into `/reels?startId=:id`, the same screen the site's «فتح في التطبيق» (`buyootnamobile://` scheme) opens.
-- **Verification files:** the landing site serves `/.well-known/apple-app-site-association` (Team `WQK745C8P6`, `com.buyootna.app`, `/reels/*`) and `/.well-known/assetlinks.json` (package `com.constyoussef.buyootna.login`). Both are route handlers in `apps/web/landing/src/app/.well-known/`.
+A shared link to a reel, company, office or ad opens the app when it's installed, its web page otherwise.
+- **Which domains (in the binary, so a change needs a native build, not an OTA):** `LINK_HOSTS` in `apps/mobile/app.config.ts`. 1.8.0 has `buyootna.cloud`; `buyootna.com` comes with the next build. Buyootna Beta has `dev.buyootna.com`.
+- **What the app shares:** `buyootna.com/companies/:id`, `/offices/:id`, `/properties/:id` (`siteLinks.ts`). Reels still share `buyootna.cloud/reels/:id`, the domain 1.8.0 opens; move them to .com once the next build is out.
+- **Which pages:** iOS reads them from the site (`apple-app-site-association`), Android from the binary (`LINK_PATHS`).
+- **Routing (JS, ships by OTA):** `apps/mobile/src/app/+native-intent.tsx` turns a page's address into the app's screen. A new page type goes there before it's added to the association file.
+- **Verification files:** the landing site serves `/.well-known/apple-app-site-association` (Team `WQK745C8P6`) and `/.well-known/assetlinks.json` (package `com.constyoussef.buyootna.login`). Both are route handlers in `apps/web/landing/src/app/.well-known/`.
 - **Keep the fingerprints current:** `assetlinks.json` must list the SHA-256 of every key that signs the installed Android app: the EAS signing key, and Google Play's app-signing key if the app comes from Play. A missing one means links open the website on those installs. Adding one needs no app build.
-- **Older builds:** 1.7.0 and earlier still open the website, then «فتح في التطبيق».
+- **Older builds:** they open the website, then «فتح في التطبيق».
 
 ## Release flow (dev → main)
 

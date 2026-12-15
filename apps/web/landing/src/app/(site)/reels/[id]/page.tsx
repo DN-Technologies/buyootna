@@ -6,6 +6,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { CATEGORY_LABELS } from '@/lib/categories'
 import { getReel } from '@/lib/data'
 import { formatNumber, timeAgo } from '@/lib/format'
+import { appLink } from '@/lib/siteLinks'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -121,7 +122,7 @@ export default async function ReelPage({ params }: PageProps) {
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
               data-testid="reel-open-app"
-              href={`buyootnamobile://reels?startId=${reel.id}`}
+              href={appLink(`reels?startId=${reel.id}`)}
               className="flex-1 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white"
             >
               فتح في التطبيق
