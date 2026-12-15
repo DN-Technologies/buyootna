@@ -453,12 +453,14 @@ export const mobileOffice: DocSection = {
         en: [
           "As an office: open a published ad › تعديل › «إخفاء رقم الهاتف» › حفظ: back on the office's ads (or the governorate page it came from), with «تم تحديث بيانات الإعلان بنجاح.», the office's tab bar only.",
           "No user screens or user tab bar appear at any point, while editing or after saving.",
+          "Turning رقم الهاتف (or رقم الواتساب) on or off keeps every field in place: عدد الوحدات أو المحلات, رقم الدور and عدد الشقق never collapse over the next field (QA: the units stepper was drawn over الدخل الشهري).",
           "The ad shows its new setting (the phone hidden on its page).",
           "As an individual: edit an ad from نشاطي and save: back on نشاطي with the same toast.",
         ],
         ar: [
           "كمكتب: افتح إعلاناً منشوراً › تعديل › «إخفاء رقم الهاتف» › حفظ: العودة إلى إعلانات المكتب (أو صفحة المحافظة التي فُتح منها) مع «تم تحديث بيانات الإعلان بنجاح.» وشريط المكتب وحده.",
           "لا تظهر شاشات المستخدم ولا شريطه في أي لحظة أثناء التعديل أو بعد الحفظ.",
+          "تشغيل رقم الهاتف (أو رقم الواتساب) أو إيقافه يُبقي كل حقل مكانه: عدد الوحدات أو المحلات ورقم الدور وعدد الشقق لا تنطوي فوق الحقل التالي (QA: عدّاد الوحدات رُسم فوق الدخل الشهري).",
           "الإعلان يعرض الإعداد الجديد (الهاتف مخفي في صفحته).",
           "كفرد: عدّل إعلاناً من نشاطي واحفظ: العودة إلى نشاطي مع الرسالة نفسها.",
         ],
@@ -475,7 +477,7 @@ export const mobileOffice: DocSection = {
           "آلياً: office-edit.navigation.spec وedit-then-add / edit-phone-fresh.",
         ],
       },
-      updatedIn: "fix/office-edit-ad-layout",
+      updatedIn: "hotfix/office-edit-ad-save",
     },
     {
       id: "mobile-office-dashboard-figma",
@@ -504,6 +506,7 @@ export const mobileOffice: DocSection = {
           "The header is the home pill alone, as in mobile-business-home-pill (no greeting, name or story row); the Studio switch still opens the stories studio.",
           "Stats grid (right to left): الإعلانات النشطة with 'N هذا الأسبوع' (ads published in the last 7 days; the active count when none), خدمات نشطة, المشاهدات (lifetime, rounded down to the hundred with '+', e.g. 712 → '700+'), الرسائل الجديدة with 'N اليوم' (messages others sent since midnight Kuwait time).",
           "اعلانات المكتب with active ads: a row of cards (photo carousel with dots, 'مميز' or 'التمييز نشط حتى <day month>' while featured, title from category and deal, price in د.ك or 'السعر غير معلن', views / saves / chats, 'إدارة الإعلان'). 'عرض الكل' and 'إدارة الإعلان' open العقارات; the card opens the ad.",
+          "With a single active ad, its card fills the row (the photo keeps its shape); with two or more, the row of cards scrolls. The price is never cut at the top.",
           "No ads and no way to publish (no active package, free ad used): the navy card with the three ✓ perks and 'اشتر باقة اعلانات', opening the plans screen (home-state1).",
           "No ads but a package or the free ad left: the navy card with 'ابدأ بإضافة أول إعلان لك', opening add-listing (home-state2).",
           "الخدمات: one card per service in the office profile with its icon and blurb by kind (rent / buy / exchange), 'إدارة الخدمة' and 'N طلب نشط' when requests sent to the office mention it; hidden when the profile lists no services. The cards and 'عرض الكل' open the office profile editor.",
@@ -517,6 +520,7 @@ export const mobileOffice: DocSection = {
           "الترويسة هي كبسولة الرئيسية وحدها، كما في mobile-business-home-pill (بلا تحية أو اسم أو شريط قصص)؛ ومفتاح الاستوديو ما زال يفتح استوديو القصص.",
           "شبكة الإحصاءات (من اليمين): الإعلانات النشطة مع 'N هذا الأسبوع' (الإعلانات المنشورة في آخر 7 أيام؛ وعدد النشطة إن لم يوجد)، خدمات نشطة، المشاهدات (الإجمالي، مقرّباً للمئة الأدنى مع '+'، مثلاً 712 ← '700+')، الرسائل الجديدة مع 'N اليوم' (رسائل الآخرين منذ منتصف الليل بتوقيت الكويت).",
           "اعلانات المكتب مع إعلانات نشطة: صف بطاقات (صور متتالية بنقاط، 'مميز' أو 'التمييز نشط حتى <يوم شهر>' أثناء التمييز، عنوان من الفئة ونوع الصفقة، السعر بالدينار أو 'السعر غير معلن'، المشاهدات / الحفظ / المحادثات، 'إدارة الإعلان'). 'عرض الكل' و'إدارة الإعلان' يفتحان العقارات؛ والبطاقة تفتح الإعلان.",
+          "مع إعلان نشط واحد تملأ بطاقته الصف (والصورة بنسبتها)؛ ومع إعلانين أو أكثر يُمرَّر صف البطاقات. والسعر لا يُقص من الأعلى أبداً.",
           "بلا إعلانات ولا إمكانية للنشر (لا باقة نشطة واستُخدم الإعلان المجاني): البطاقة الكحلية بالمزايا الثلاث ✓ و'اشتر باقة اعلانات'، تفتح شاشة الباقات (home-state1).",
           "بلا إعلانات مع باقة أو إعلان مجاني متبقٍ: البطاقة الكحلية مع 'ابدأ بإضافة أول إعلان لك'، تفتح إضافة إعلان (home-state2).",
           "الخدمات: بطاقة لكل خدمة في ملف المكتب بأيقونتها ووصفها حسب النوع (إيجار / شراء / تبادل)، 'إدارة الخدمة' و'N طلب نشط' حين تذكرها طلبات مرسلة للمكتب؛ ويختفي القسم إن لم يذكر الملف خدمات. البطاقات و'عرض الكل' تفتح تعديل ملف المكتب.",
@@ -545,7 +549,7 @@ export const mobileOffice: DocSection = {
           "قارن كل حالة جنباً إلى جنب مع إطارات فيجما الخمسة أعلاه.",
         ],
       },
-      updatedIn: "feat/office-home-dashboard",
+      updatedIn: "hotfix/office-edit-ad-save",
     },
     {
       id: "mobile-office-dashboard-live-data",

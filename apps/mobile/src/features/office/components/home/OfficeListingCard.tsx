@@ -29,6 +29,8 @@ interface OfficeListingCardProps {
   listing: OfficeDashboardListing;
   onPress?: () => void;
   onManagePress?: () => void;
+  // The office's only ad fills the row (owner); the photo keeps its shape
+  width?: number;
 }
 
 // "التمييز نشط حتى 25 مايو" while a paid feature runs, else just "مميز"
@@ -60,7 +62,9 @@ export default function OfficeListingCard({
   listing,
   onPress,
   onManagePress,
+  width = CARD_WIDTH,
 }: OfficeListingCardProps) {
+  const imageHeight = Math.round((IMAGE_HEIGHT * width) / CARD_WIDTH);
   const [activeIndex, setActiveIndex] = useState(0);
   const images = listing.images.length ? listing.images : [null];
   const title = [
@@ -72,7 +76,7 @@ export default function OfficeListingCard({
   const badge = featuredBadgeLabel(listing);
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const raw = Math.round(event.nativeEvent.contentOffset.x / CARD_WIDTH);
+    const raw = Math.round(event.nativeEvent.contentOffset.x / width);
     // In RTL the first photo sits at the largest raw offset
     const last = images.length - 1;
     const index = I18nManager.isRTL ? last - raw : raw;
@@ -80,8 +84,8 @@ export default function OfficeListingCard({
   };
 
   return (
-    <View className="w-[247px] rounded-[4px]" style={{ elevation: 1 }}>
-      <View style={{ height: IMAGE_HEIGHT }} className="overflow-hidden rounded-[2px] bg-gray-100">
+    <View className="rounded-[4px]" style={{ width, elevation: 1 }}>
+      <View style={{ height: imageHeight }} className="overflow-hidden rounded-[2px] bg-gray-100">
         <ScrollView
           horizontal
           pagingEnabled
@@ -99,7 +103,7 @@ export default function OfficeListingCard({
             >
               <Image
                 source={uri ? { uri } : NO_IMAGE_SOURCE}
-                style={{ width: CARD_WIDTH, height: IMAGE_HEIGHT }}
+                style={{ width, height: imageHeight }}
                 contentFit="cover"
                 cachePolicy="memory-disk"
               />
@@ -159,7 +163,7 @@ export default function OfficeListingCard({
         <View className="mt-1.5 flex-row items-end gap-0.5 pb-1">
           {listing.price !== null ? (
             <>
-              <Text className="font-cairo-semibold text-[22px] leading-[26px] text-[#15304D]">
+              <Text className="font-cairo-semibold text-[22px] leading-[32px] text-[#15304D]">
                 {formatNumber(listing.price)}
               </Text>
               <Text className="font-cairo-semibold text-[12px] text-[#15304D]">
