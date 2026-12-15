@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- company logos are uploaded to
    storage hosts the image optimizer isn't configured for */
 import Image from 'next/image'
+import Link from 'next/link'
 
 import InitialTile from '@/components/ui/InitialTile'
 import { splitServices } from '@/lib/format'
@@ -28,7 +29,12 @@ export default function CompanyCard({ company }: { company: Company }) {
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex items-center gap-1.5">
             <h3 className="truncate text-base font-semibold leading-tight text-ink">
-              {company.name}
+              <Link
+                href={`/companies/${company.id}`}
+                className="transition hover:text-brand"
+              >
+                {company.name}
+              </Link>
             </h3>
             {company.isVerified && (
               <Image

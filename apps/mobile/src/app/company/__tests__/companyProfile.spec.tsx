@@ -440,8 +440,12 @@ describe('CompanyProfileScreen', () => {
       const screen = await render(<CompanyProfileScreen />);
       await fireEvent.press(screen.getByTestId('profile-options'));
       await pickOption(screen, 'مشاركة الملف الشخصي');
-      expect(shareProfile).toHaveBeenCalledWith(expect.any(String));
-      expect(shareProfile.mock.calls[0][0]).not.toBe('');
+      // Its own page's link needs which profile it is, not just the name
+      expect(shareProfile).toHaveBeenCalledWith({
+        id: expect.stringMatching(/.+/),
+        type: 'COMPANY',
+        name: expect.stringMatching(/.+/),
+      });
     });
 
     it('offers «حظر الشركة», which asks to block the account and its profile', async () => {

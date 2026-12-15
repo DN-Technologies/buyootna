@@ -114,7 +114,14 @@ export default function CompanyProfileScreen() {
           onToggleBlock={toggleBlock && (() => guardAction(toggleBlock))}
           blocked={!!blockedByMe}
           onShareProfile={
-            company ? () => void shareProfile(company.name) : undefined
+            company
+              ? () =>
+                  void shareProfile({
+                    id: company.id,
+                    type: 'COMPANY',
+                    name: company.name,
+                  })
+              : undefined
           }
         />
 

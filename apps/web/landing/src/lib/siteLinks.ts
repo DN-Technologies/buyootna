@@ -1,3 +1,17 @@
+// The dev site talks to the dev API and hands over to Buyootna Beta
+// (docs/architecture/environments.md); the real site to the real app
+const IS_DEV_SITE = (process.env.NEXT_PUBLIC_API_URL ?? '').includes('.dev.')
+
+/** Where shared links point, whichever domain served the page. */
+export const SITE_URL = IS_DEV_SITE
+  ? 'https://dev.buyootna.com'
+  : 'https://buyootna.com'
+
+const APP_SCHEME = IS_DEV_SITE ? 'buyootnabeta' : 'buyootnamobile'
+
+/** Opens a screen of the app: appLink('company/<id>'). */
+export const appLink = (path: string) => `${APP_SCHEME}://${path}`
+
 // Links and contact details shown on the public site.
 // TODO(content): the store and social links are placeholders until the real
 // ones are supplied; replace them here and every button follows.

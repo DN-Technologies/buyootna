@@ -352,6 +352,8 @@ export class UsersDirectoryService {
       // Its cover (3:1) behind the logo; null keeps the navy band
       coverUrl: companyData.coverUrl ?? null,
       isVerified: companyData.isVerified,
+      // The website shows a shared profile only when the directory lists it
+      isListed: isListed(companyData.status, identity.user),
       // «التخصص»: طلب عرض سعر shows it as the request's field (مجال التخصص)
       specialty: companyData.specialty ?? null,
       acceptsRequests,
@@ -440,6 +442,8 @@ export class UsersDirectoryService {
       logoUrl: officeData.logoUrl,
       coverUrl: officeData.coverUrl ?? null,
       isVerified: officeData.isVerified,
+      // The website shows a shared profile only when the directory lists it
+      isListed: isListed(officeData.status, identity.user),
       isActiveNow: stats.presence.isOnline,
       lastSeenAt: stats.presence.lastSeenAt,
       rating: stats.rating,
@@ -466,6 +470,17 @@ export class UsersDirectoryService {
       properties: formatOfficeListings(identity.properties, officeData.name),
     };
   }
+}
+
+/**
+ * Whether the public lists show this company or office: approved, and its
+ * account neither suspended nor blocked (as findCompanies / findOffices).
+ */
+function isListed(
+  status: string,
+  user: { isDisabled: boolean; isBlocked: boolean },
+): boolean {
+  return status === 'APPROVED' && !user.isDisabled && !user.isBlocked;
 }
 
 type CompanyCard = Awaited<

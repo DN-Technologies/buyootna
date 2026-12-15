@@ -59,7 +59,7 @@ describe('StoryViewer: the author’s own stories', () => {
       });
       expect(share).toHaveBeenCalledWith({
         title: 'شركتي',
-        message: 'تابع شركتي على بيوتنا\nhttps://buyootna.cloud',
+        message: 'تابع شركتي على بيوتنا\nhttps://buyootna.com/companies/co-me',
       });
     });
 

@@ -123,6 +123,12 @@ export class CompanyDetailsResponseDto {
   isVerified: boolean;
 
   @ApiProperty({
+    description:
+      'Whether the public directory lists it (approved, account active). The website has a page only for listed profiles',
+  })
+  isListed: boolean;
+
+  @ApiProperty({
     description: 'False while the company has no active subscription',
   })
   acceptsRequests: boolean;

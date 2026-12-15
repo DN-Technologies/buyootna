@@ -15,6 +15,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { propertyLink } from '@/shared/utils/helpers/siteLinks';
 import { openChatWith } from '@/shared/utils/openChat';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 import { PropertyDetailsDto } from '@/types/property';
@@ -104,7 +105,7 @@ export function usePropertyActions({
     try {
       await Share.share({
         title: displayTitle,
-        message: `شاهد هذا العقار على بيوتنا:\n${displayTitle}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: https://buyootna.cloud/property/${property.id}`,
+        message: `شاهد هذا العقار على بيوتنا:\n${displayTitle}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: ${propertyLink(property.id)}`,
       });
     } catch (error) {
       console.error('Error sharing property:', error);

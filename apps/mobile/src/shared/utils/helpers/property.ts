@@ -1,5 +1,7 @@
 import { Share } from 'react-native';
 
+import { propertyLink } from './siteLinks';
+
 /**
  * When an ad went live: its latest publish or republish, falling back to
  * creation for APIs that predate publishedAt.
@@ -101,7 +103,7 @@ export const shareProperty = async (
   try {
     await Share.share({
       title,
-      message: `شاهد هذا العقار على بيوتنا:\n${title}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: https://buyootna.cloud/property/${property.id}`,
+      message: `شاهد هذا العقار على بيوتنا:\n${title}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: ${propertyLink(property.id)}`,
     });
   } catch (error) {
     console.error('Error sharing property:', error);

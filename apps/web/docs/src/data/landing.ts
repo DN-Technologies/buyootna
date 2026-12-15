@@ -9,6 +9,45 @@ export const landing: DocSection = {
   },
   stories: [
     {
+      id: "landing-provider-profile",
+      title: {
+        en: "/companies/<id> and /offices/<id>: the page a shared profile link opens",
+        ar: "/companies/<id> و /offices/<id>: الصفحة التي يفتحها رابط الملف المشارَك",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: sharing a company sent the site's front page. Each approved company and office now has a page: cover, logo, name, verified badge, specialty or «مكتب عقاري», rating, location, about, services, working hours, call and chat buttons, a company's معرض الأعمال or an office's newest 12 live ads, and «فتح في التطبيق». WhatsApp previews its name, about and logo. Cards on /companies and /offices open it. Only profiles the lists show have a page (GET /users/company/:id and /users/office/:id return `isListed`: approved, account not suspended or blocked); any other is a 404. /property/<id>, the address the app shared ads with, redirects to /properties/<id>, and the ad page has «فتح في التطبيق» too.",
+        ar: "المالك: مشاركة شركة كانت ترسل الصفحة الرئيسية للموقع. لكل شركة ومكتب معتمد الآن صفحة: الغلاف والشعار والاسم وشارة التوثيق والتخصص أو «مكتب عقاري» والتقييم والموقع والنبذة والخدمات ومواعيد العمل وزرا الاتصال والمحادثة، ومعرض أعمال الشركة أو أحدث 12 إعلاناً للمكتب، و«فتح في التطبيق». وتعرض معاينة واتساب الاسم والنبذة والشعار. وبطاقات /companies و/offices تفتحها. الصفحة للملفات الظاهرة في القوائم فقط (يعيد GET /users/company/:id و/users/office/:id الحقل `isListed`: معتمد وحسابه غير معطل أو محظور)، وغيرها 404. و/property/<id>، العنوان الذي كان التطبيق يشارك به الإعلانات، يحوّل إلى /properties/<id>، وفي صفحة الإعلان «فتح في التطبيق» أيضاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An approved company's and office's link opens its own page, on a phone and a computer.",
+          "A company still under review, rejected, suspended or blocked: page not found.",
+          "Sent in WhatsApp, the link previews the name and logo (Buyootna's logo when it has none).",
+          "An old ad link, buyootna.cloud/property/<id>, opens that ad.",
+        ],
+        ar: [
+          "رابط شركة أو مكتب معتمد يفتح صفحته، على الهاتف والحاسوب.",
+          "شركة قيد المراجعة أو مرفوضة أو معطلة أو محظورة: الصفحة غير موجودة.",
+          "عند إرساله في واتساب تظهر معاينة بالاسم والشعار (شعار بيوتنا إن لم يكن له شعار).",
+          "رابط إعلان قديم buyootna.cloud/property/<id> يفتح الإعلان نفسه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open /companies, tap a company's name; copy the address into WhatsApp and check the preview.",
+          "On a phone with the app, tap «فتح في التطبيق»: the same profile opens in the app.",
+          "Automated: users-directory.service.spec (isListed).",
+        ],
+        ar: [
+          "افتح /companies واضغط اسم شركة؛ انسخ العنوان إلى واتساب وتحقق من المعاينة.",
+          "على هاتف فيه التطبيق اضغط «فتح في التطبيق»: يفتح الملف نفسه في التطبيق.",
+          "آلياً: users-directory.service.spec (isListed).",
+        ],
+      },
+      updatedIn: "feat/profile-share-links",
+    },
+    {
       id: "landing-public-invoice",
       title: {
         en: "/invoice/<code>: the invoice a company sent a client outside the app",

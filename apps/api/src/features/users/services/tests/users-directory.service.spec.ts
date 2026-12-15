@@ -357,6 +357,35 @@ describe('UsersDirectoryService', () => {
     });
   });
 
+  // The website's shared profile page shows only what the directory lists
+  describe('isListed', () => {
+    const active = { phone: null, isDisabled: false, isBlocked: false };
+    const data = { name: 'اسم', services: null, about: null };
+    const identity = (status: string, user: object) => ({
+      id: 'i1',
+      userId: 'u1',
+      useAccountPhone: true,
+      contactPhone: null,
+      user,
+      companyData: { ...data, status },
+      officeData: { ...data, status },
+      properties: [],
+      projects: [],
+    });
+
+    it.each([
+      ['approved and active', 'APPROVED', active, true],
+      ['still under review', 'PENDING', active, false],
+      ['rejected', 'REJECTED', active, false],
+      ['suspended', 'APPROVED', { ...active, isDisabled: true }, false],
+      ['blocked', 'APPROVED', { ...active, isBlocked: true }, false],
+    ])('%s: %s', async (_case, status, user, expected) => {
+      prisma.identity.findFirst.mockResolvedValue(identity(status, user));
+      expect((await service.findCompanyDetails('i1')).isListed).toBe(expected);
+      expect((await service.findOfficeDetails('i1')).isListed).toBe(expected);
+    });
+  });
+
   describe('findOfficeDetails listings', () => {
     const office = (properties: unknown[]) => ({
       id: 'office-1',

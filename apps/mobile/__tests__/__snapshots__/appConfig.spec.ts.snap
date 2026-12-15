@@ -25,6 +25,51 @@ exports[`app.config production (no APP_VARIANT) is exactly the shipped identity 
             "pathPrefix": "/reels/",
             "scheme": "https",
           },
+          {
+            "host": "buyootna.cloud",
+            "pathPrefix": "/companies/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.cloud",
+            "pathPrefix": "/offices/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.cloud",
+            "pathPrefix": "/properties/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.cloud",
+            "pathPrefix": "/property/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.com",
+            "pathPrefix": "/reels/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.com",
+            "pathPrefix": "/companies/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.com",
+            "pathPrefix": "/offices/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.com",
+            "pathPrefix": "/properties/",
+            "scheme": "https",
+          },
+          {
+            "host": "buyootna.com",
+            "pathPrefix": "/property/",
+            "scheme": "https",
+          },
         ],
       },
     ],
@@ -45,6 +90,7 @@ exports[`app.config production (no APP_VARIANT) is exactly the shipped identity 
   "ios": {
     "associatedDomains": [
       "applinks:buyootna.cloud",
+      "applinks:buyootna.com",
     ],
     "bundleIdentifier": "com.buyootna.app",
     "infoPlist": {
