@@ -3,11 +3,15 @@ import { View } from 'react-native';
 import AdLevelSection from '@/shared/components/add-listing/AdLevelSection';
 import ContactToggles from '@/shared/components/add-listing/ContactToggles';
 import { TextAreaField } from '@/shared/components/add-listing/FormField';
-import PriceToggleField from '@/shared/components/add-listing/PriceToggleField';
+import PriceToggleField, {
+  usePriceRequired,
+} from '@/shared/components/add-listing/PriceToggleField';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
 import { useListingStore } from '@/shared/store/useListingStore';
 
 export default function RentPropertyTab() {
+  // A company's or office's ad always states its price (Ministry of Commerce)
+  const priceLocked = usePriceRequired();
   const {
     showPrice,
     monthlyRent,
@@ -29,6 +33,7 @@ export default function RentPropertyTab() {
         price={monthlyRent}
         onChangePrice={(text) => updateField('monthlyRent', text)}
         required
+        locked={priceLocked}
       />
 
       <ContactToggles />

@@ -134,6 +134,7 @@ export default function CategoryDetailsFields() {
           min={0}
           max={60}
           size="lg"
+            stacked
         />
       )}
 
@@ -146,6 +147,7 @@ export default function CategoryDetailsFields() {
             min={0}
             max={200}
             size="lg"
+            stacked
           />
           <FormField label="حالة التأجير">
             <ChoiceChips
@@ -205,6 +207,7 @@ export default function CategoryDetailsFields() {
             min={0}
             max={500}
             size="lg"
+            stacked
           />
           <FormField label="الدخل الشهري">
             <AmountInput

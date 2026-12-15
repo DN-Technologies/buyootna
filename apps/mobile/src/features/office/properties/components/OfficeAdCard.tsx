@@ -157,7 +157,7 @@ export default function OfficeAdCard({
               <View className="flex-row items-end" style={{ gap: 2 }}>
                 {ad.price != null ? (
                   <>
-                    <Text className="font-cairo-semibold text-[22px] leading-[26px] text-[#15304D]">
+                    <Text className="font-cairo-semibold text-[22px] leading-[32px] text-[#15304D]">
                       {formatNumber(ad.price)}
                     </Text>
                     <Text className="font-cairo-semibold text-[12px] leading-[15px] text-[#15304D]">
