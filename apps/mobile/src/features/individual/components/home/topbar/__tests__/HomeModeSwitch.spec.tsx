@@ -3,6 +3,8 @@ import { fireEvent, render } from '@testing-library/react-native';
 import HomeModeSwitch from '../HomeModeSwitch';
 
 jest.mock('expo-image', () => ({ Image: 'Image' }));
+// Its own spec covers it (it reads the stories feed)
+jest.mock('@/features/stories/components/StoriesModeIcon', () => 'StoriesModeIcon');
 
 describe('HomeModeSwitch', () => {
   it('names only the selected side, and switches', async () => {
