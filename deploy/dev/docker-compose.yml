@@ -7,8 +7,8 @@
 # - ports are published on 127.0.0.1 only; the host's nginx fronts them
 #   (deploy/dev/nginx/buyootna-dev.conf);
 # - memory limits keep it from starving the other project.
-# Lives at /opt/buyootna on the server with .env.api and .env.postgres
-# (created on the server, never committed).
+# Lives at /opt/buyootna on the server with .env.api, .env.postgres and
+# .env.testing (created on the server, never committed).
 name: buyootna-dev
 
 x-web: &web
@@ -70,6 +70,21 @@ services:
     <<: *web
     image: ghcr.io/dn-technologies/buyootna-web-admin:dev-${TAG:?}
     ports: ["127.0.0.1:8105:3005"]
+
+  # The testers' portal (testing.dev.buyootna.com), as in production
+  web-testing:
+    <<: *web
+    image: ghcr.io/dn-technologies/buyootna-web-testing:dev-${TAG:?}
+    ports: ["127.0.0.1:8106:3007"]
+    environment:
+      NODE_ENV: production
+      # Server-to-server: the portal signs testers in through the API
+      API_URL: http://api:8000
+    # TESTING_JWT_SECRET (the same value as in .env.api). Without the file
+    # the portal stays locked, and the stack still starts.
+    env_file:
+      - path: ./.env.testing
+        required: false
 
 volumes:
   postgres_data:
