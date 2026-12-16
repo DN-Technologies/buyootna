@@ -8,6 +8,7 @@ import { AdminUsersNotifyService } from './admin-users-notify.service';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { MailService } from '../../../../core/mail/mail.service';
+import { PushService } from '../../../../core/push/push.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 import { IdentityStatsService } from '../../../../core/trust-signals/identity-stats.service';
 import { Role, IdentityType } from '@prisma/client';
@@ -23,7 +24,7 @@ interface MockPrismaService {
     update: jest.Mock;
     delete: jest.Mock;
   };
-  session: { deleteMany: jest.Mock; aggregate: jest.Mock };
+  session: { deleteMany: jest.Mock; aggregate: jest.Mock; findMany: jest.Mock };
   propertyDeletionLog: { findMany: jest.Mock };
   adminActionLog: { findMany: jest.Mock };
   individualProfile: {
@@ -50,6 +51,7 @@ describe('AdminUsersService', () => {
   let prisma: MockPrismaService;
   let notifications: MockNotificationsService;
   let mail: MockMailService;
+  let push: { sendToTokens: jest.Mock };
   let auditLog: { log: jest.Mock };
   let identityStats: { getStats: jest.Mock };
 
@@ -66,6 +68,7 @@ describe('AdminUsersService', () => {
       },
       session: {
         deleteMany: jest.fn(),
+        findMany: jest.fn().mockResolvedValue([]),
         aggregate: jest
           .fn()
           .mockResolvedValue({ _max: { createdAt: null, lastActive: null } }),
@@ -94,6 +97,8 @@ describe('AdminUsersService', () => {
       sendMail: jest.fn().mockResolvedValue({ success: true }),
     };
 
+    push = { sendToTokens: jest.fn().mockResolvedValue(undefined) };
+
     auditLog = { log: jest.fn().mockResolvedValue(undefined) };
     identityStats = { getStats: jest.fn().mockResolvedValue(new Map()) };
 
@@ -119,6 +124,10 @@ describe('AdminUsersService', () => {
         {
           provide: MailService,
           useValue: mail,
+        },
+        {
+          provide: PushService,
+          useValue: push,
         },
         {
           provide: AdminAuditLogService,
@@ -745,6 +754,76 @@ describe('AdminUsersService', () => {
       });
 
       expect(mail.sendMail).not.toHaveBeenCalled();
+    });
+
+    it("pushes to the user's signed-in phones with the message", async () => {
+      prisma.user.findMany.mockResolvedValue([
+        { id: 'u-1', email: null, name: 'أحمد' },
+      ]);
+      prisma.session.findMany.mockResolvedValue([
+        { pushToken: 'ExponentPushToken[a]' },
+        { pushToken: 'ExponentPushToken[b]' },
+      ]);
+
+      await service.notifyUsers({
+        userIds: ['u-1'],
+        title: 'تنبيه',
+        message: 'رسالة',
+      });
+
+      expect(prisma.session.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { userId: 'u-1', pushToken: { not: null } },
+        }),
+      );
+      expect(push.sendToTokens).toHaveBeenCalledWith(
+        ['ExponentPushToken[a]', 'ExponentPushToken[b]'],
+        {
+          title: 'تنبيه',
+          body: 'رسالة',
+          data: { type: 'ADMIN_CUSTOM_MESSAGE' },
+        },
+      );
+    });
+
+    it('no push when notifyInApp is false, and a failed push still counts as sent', async () => {
+      prisma.user.findMany.mockResolvedValue([
+        { id: 'u-1', email: null, name: 'أحمد' },
+      ]);
+      await service.notifyUsers({
+        userIds: ['u-1'],
+        title: 'تنبيه',
+        message: 'رسالة',
+        notifyInApp: false,
+      });
+      expect(push.sendToTokens).not.toHaveBeenCalled();
+
+      push.sendToTokens.mockRejectedValueOnce(new Error('Expo down'));
+      const res = await service.notifyUsers({
+        userIds: ['u-1'],
+        title: 'تنبيه',
+        message: 'رسالة',
+      });
+      expect(res.notifiedCount).toBe(1);
+      expect(res.failedUserIds).toEqual([]);
+    });
+
+    it("escapes the admin's text in the email's HTML", async () => {
+      prisma.user.findMany.mockResolvedValue([
+        { id: 'u-1', email: 'a@example.com', name: 'أحمد' },
+      ]);
+
+      await service.notifyUsers({
+        userIds: ['u-1'],
+        title: 'عرض <b>',
+        message: '<script>x</script>',
+        notifyInApp: false,
+      });
+
+      const [[sent]] = mail.sendMail.mock.calls as [[{ html: string }]];
+      const html = sent.html;
+      expect(html).toContain('&lt;script&gt;x&lt;/script&gt;');
+      expect(html).not.toContain('<script>x</script>');
     });
 
     it('still counts the user as notified when only the email fails', async () => {
