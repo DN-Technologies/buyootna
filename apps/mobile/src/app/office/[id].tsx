@@ -25,6 +25,7 @@ import { useBlockFlow, useBlockStatus } from '@/shared/hooks/blocks/useBlocks';
 import { useOfficeDetails } from '@/shared/hooks/providers/useOfficeDetails';
 import { useOfficeReport } from '@/shared/hooks/providers/useOfficeReport';
 import { useOfficeReviews } from '@/shared/hooks/providers/useOfficeReviews';
+import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
@@ -67,8 +68,11 @@ export default function OfficeProfileScreen() {
   const accountId = useAuthStore((state) => state.user?.id);
   const officeUserId = office?.userId;
   const officeName = office?.name ?? 'المكتب';
+  // Nothing behind the profile (opened by a link, or replaced into place):
+  // the active profile's home, never a back button that does nothing (QA)
+  const activeType = useAuthStore((state) => state.activeIdentity?.type);
   const leaveProfile = () =>
-    router.canGoBack() ? router.back() : router.replace('/(individual)/home');
+    router.canGoBack() ? router.back() : resetToIdentityHome(activeType);
   const toggleBlock =
     officeUserId && officeUserId !== accountId
       ? () =>
@@ -120,7 +124,7 @@ export default function OfficeProfileScreen() {
       <ContentContainer className="flex-1">
         {/* Navigation Bar */}
         <OfficeNavBar
-          onBack={() => router.back()}
+          onBack={leaveProfile}
           // Reporting and blocking need an account: a guest gets the
           // sign-in sheet instead
           onOpenReport={() => guardAction(handleOpenReport)}

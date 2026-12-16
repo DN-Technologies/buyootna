@@ -1170,5 +1170,38 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-add-ad-package-check",
     },
+    {
+      id: "mobile-office-view-service-back",
+      title: {
+        en: "«عرض الخدمة» after adding a service: back works",
+        ar: "«عرض الخدمة» بعد إضافة خدمة: زر الرجوع يعمل",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug (High): after المزيد › الخدمات › إضافة خدمة › «عرض الخدمة», the profile's back did nothing and the user had to restart the app. «عرض الخدمة» replaced the form with the profile from inside the office's tabs, which replaced the whole office group, so nothing was behind the profile. It now closes the form and opens the profile over the screen the form came from; back returns there. And an office profile with nothing behind it (opened from a link, say) goes to the active profile's home on back instead of doing nothing.",
+        ar: "بلاغ QA (عالي): بعد المزيد › الخدمات › إضافة خدمة › «عرض الخدمة» لم يكن زر الرجوع في الملف يفعل شيئاً واضطر المستخدم لإعادة تشغيل التطبيق. كان «عرض الخدمة» يستبدل النموذج بالملف من داخل تبويبات المكتب، فيستبدل مجموعة المكتب كلها ولا يبقى شيء خلف الملف. الآن يُغلق النموذج ويفتح الملف فوق الشاشة التي فُتح منها النموذج، والرجوع يعود إليها. وملف مكتب لا شيء خلفه (فُتح من رابط مثلاً) يذهب عند الرجوع إلى الرئيسية للملف النشط بدل ألا يفعل شيئاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المزيد › الخدمات › add a service › «عرض الخدمة» › back: returns to المزيد; the form doesn't show again.",
+          "The same from + › إضافة خدمة: back returns to the screen + was tapped on.",
+          "«العودة للرئيسية» still goes to the office's home.",
+        ],
+        ar: [
+          "المزيد › الخدمات › أضف خدمة › «عرض الخدمة» › رجوع: يعود إلى المزيد؛ ولا يظهر النموذج مرة أخرى.",
+          "وكذلك من + › إضافة خدمة: الرجوع يعود إلى الشاشة التي ضُغط عليها +.",
+          "«العودة للرئيسية» ما زال يذهب إلى رئيسية المكتب.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: المزيد › الخدمات, add a service, «عرض الخدمة», then back (and the swipe from the edge).",
+        ],
+        ar: [
+          "كمكتب: المزيد › الخدمات، أضف خدمة، «عرض الخدمة»، ثم رجوع (والسحب من الحافة).",
+        ],
+      },
+      updatedIn: "fix/office-view-service-back",
+    },
   ],
 };
