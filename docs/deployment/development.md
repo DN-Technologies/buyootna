@@ -15,9 +15,10 @@ The development environment: where `dev` runs before anything reaches production
 | web-companies | 127.0.0.1:8102 | `companies.dev.buyootna.com` |
 | web-offices | 127.0.0.1:8103 | `offices.dev.buyootna.com` |
 | web-admin | 127.0.0.1:8105 | `admin.dev.buyootna.com` |
+| web-testing | 127.0.0.1:8106 | `testing.dev.buyootna.com` (the testers' portal, for Buyootna Beta) |
 | postgres, postgres-backup | not published | |
 
-Not on dev for now (the server is small): web-management, web-docs, web-testing. `management.dev`, `docs.dev` and `testing.dev` have DNS records but no site yet.
+Not on dev for now (the server is small): web-management, web-docs. `management.dev` and `docs.dev` have DNS records but no site yet.
 
 ## Files
 
@@ -25,7 +26,7 @@ Not on dev for now (the server is small): web-management, web-docs, web-testing.
 |---|---|
 | `deploy/dev/docker-compose.yml` | `/opt/buyootna/docker-compose.yml` |
 | `deploy/dev/nginx/buyootna-dev.conf` | `/etc/nginx/sites-available/buyootna-dev.conf` (linked in `sites-enabled`) |
-| (never committed) | `/opt/buyootna/.env.api`, `/opt/buyootna/.env.postgres` (mode 600) |
+| (never committed) | `/opt/buyootna/.env.api`, `/opt/buyootna/.env.postgres`, `/opt/buyootna/.env.testing` (mode 600) |
 | | `/opt/buyootna/.deployed`: the SHA running now; `.deployed.previous`; `.env` (`TAG=<sha>`, so plain `docker compose …` uses the running images) |
 
 `.env.api` holds the dev values from the table in `environments.md`: `APP_ENV=development`, `MESSAGING_ALLOWLIST`, the dev database URL (`postgres:5432`), the dev buckets, the Tap test key, and so on. Names only here; the values live on the server.
@@ -67,7 +68,16 @@ echo "$TAG" > .deployed
 
 ## Data
 
-Seed and demo data only. **Never** copy production data here. Seed with `docker compose run --rm api npx ts-node prisma/seeds/seed.ts`, or from the testing portal once it runs on dev.
+Seed and demo data only. **Never** copy production data here. Seed with `docker compose run --rm api npx ts-node prisma/seeds/seed.ts`, or from the testing portal (`testing.dev.buyootna.com` › الأدوات).
+
+## Testing portal (testing.dev.buyootna.com)
+
+The same portal as production (`apps/web/testing`), on dev's API and data. The deploy doesn't copy the compose or nginx files, so it was set up once by hand:
+
+1. `/opt/buyootna/.env.testing` (mode 600): `TESTING_JWT_SECRET=<new value, not production's>`. Put the same value in `.env.api`, plus `TESTING_HEALTH_WEB_URLS=landing=http://web-landing:3001,companies=http://web-companies:3002,offices=http://web-offices:3003,admin=http://web-admin:3005` so الحالة checks dev's sites.
+2. Copy `deploy/dev/docker-compose.yml` to `/opt/buyootna/`, then `docker compose up -d` (the API restarts to read the new values).
+3. Copy `deploy/dev/nginx/buyootna-dev.conf` to `/etc/nginx/sites-available/`, then `sudo certbot --nginx -d testing.dev.buyootna.com` and `sudo nginx -t && sudo systemctl reload nginx`.
+4. The passwords, dev's own: `docker compose run --rm api node dist/src/scripts/testing-set-password.js LOGIN`, and again with `DANGER`.
 
 ## Logs
 

@@ -4,8 +4,8 @@ export const testing: DocSection = {
   slug: "web-testing",
   title: { en: "Testing Portal", ar: "بوابة الاختبار" },
   summary: {
-    en: "testing.buyootna.cloud / .com (apps/web/testing, port 3007): the testers' and QA team's mobile-first portal, installable as an app. Health of every part of the platform, API metrics, live logs, the builds in use, bug reports from the phone, seeding or wiping the database (backup first), and an audit log, behind its own password. It runs on the production server, against production data.",
-    ar: "testing.buyootna.cloud / .com (apps/web/testing، المنفذ 3007): بوابة فريق الاختبار وضمان الجودة، مصممة للجوال أولاً وقابلة للتثبيت كتطبيق. حالة كل أجزاء المنصة، ومقاييس الـ API، والسجلات المباشرة، والنسخ المستخدمة، وبلاغات الأخطاء من الجوال، وتعبئة قاعدة البيانات أو مسحها (بعد نسخة احتياطية)، وسجل البوابة، خلف كلمة مرور خاصة بها. تعمل على خادم الإنتاج وبياناته.",
+    en: "testing.buyootna.cloud / .com (apps/web/testing, port 3007): the testers' and QA team's mobile-first portal, installable as an app. Health of every part of the platform, API metrics, live logs, the builds in use, bug reports from the phone, seeding or wiping the database (backup first), and an audit log, behind its own password. It runs on the production server, against production data, and on the development server as testing.dev.buyootna.com, against dev's seed data.",
+    ar: "testing.buyootna.cloud / .com (apps/web/testing، المنفذ 3007): بوابة فريق الاختبار وضمان الجودة، مصممة للجوال أولاً وقابلة للتثبيت كتطبيق. حالة كل أجزاء المنصة، ومقاييس الـ API، والسجلات المباشرة، والنسخ المستخدمة، وبلاغات الأخطاء من الجوال، وتعبئة قاعدة البيانات أو مسحها (بعد نسخة احتياطية)، وسجل البوابة، خلف كلمة مرور خاصة بها. تعمل على خادم الإنتاج وبياناته، وعلى خادم التطوير باسم testing.dev.buyootna.com على بيانات التطوير التجريبية.",
   },
   stories: [
     {
@@ -351,6 +351,43 @@ export const testing: DocSection = {
         ],
       },
       updatedIn: "feat/safe-wipe",
+    },
+    {
+      id: "testing-dev-portal",
+      title: {
+        en: "The same portal runs on dev, for Buyootna Beta",
+        ar: "البوابة نفسها تعمل على التطوير، لتطبيق Buyootna Beta",
+      },
+      priority: "P1",
+      story: {
+        en: "testing.dev.buyootna.com runs the same portal image as production, against the dev API (api.dev.buyootna.com) and dev's seed data, so QA testing Buyootna Beta gets the same tools: the login codes Beta's sign-ins send (الرموز), health, logs, seeding and wiping. It has its own TESTING_JWT_SECRET and its own LOGIN and DANGER passwords, separate from production's, and is marked noindex like every dev site.",
+        ar: "testing.dev.buyootna.com يشغّل نفس نسخة البوابة في الإنتاج، على API التطوير (api.dev.buyootna.com) وبياناته التجريبية، ليحصل فريق اختبار Buyootna Beta على نفس الأدوات: رموز الدخول التي يرسلها Beta (الرموز)، والحالة، والسجلات، والتعبئة والمسح. لها TESTING_JWT_SECRET وكلمتا مرور LOGIN و DANGER خاصة بها، منفصلة عن الإنتاج، ومعلّمة noindex مثل كل مواقع التطوير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "الحالة's banner shows the development environment and dev's deployed commit, not production's.",
+          "Production's portal password doesn't open the dev portal, and the other way round.",
+          "Signing in to Buyootna Beta with a number outside MESSAGING_ALLOWLIST shows its code in الرموز on the dev portal, never on production's.",
+          "Wiping or seeding from the dev portal changes only dev's database.",
+        ],
+        ar: [
+          "شريط الحالة يعرض بيئة التطوير والـ commit المنشور على التطوير، لا الإنتاج.",
+          "كلمة مرور بوابة الإنتاج لا تفتح بوابة التطوير، والعكس.",
+          "الدخول إلى Buyootna Beta برقم خارج MESSAGING_ALLOWLIST يُظهر رمزه في الرموز ببوابة التطوير، ولا يظهر أبداً في الإنتاج.",
+          "المسح أو التعبئة من بوابة التطوير يغيّر قاعدة بيانات التطوير فقط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open testing.dev.buyootna.com, sign in with the dev LOGIN password, and check الحالة: the web apps listed are dev's (TESTING_HEALTH_WEB_URLS on the dev API).",
+          "Request a login code in Buyootna Beta for a test number, then find it in الرموز.",
+        ],
+        ar: [
+          "افتح testing.dev.buyootna.com، وادخل بكلمة مرور LOGIN الخاصة بالتطوير، وتحقق من الحالة: مواقع الويب المعروضة هي مواقع التطوير (TESTING_HEALTH_WEB_URLS في API التطوير).",
+          "اطلب رمز دخول في Buyootna Beta لرقم تجريبي، ثم ابحث عنه في الرموز.",
+        ],
+      },
+      updatedIn: "feat/testing-portal-dev",
     },
   ],
 };
