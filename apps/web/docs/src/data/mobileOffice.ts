@@ -1098,5 +1098,42 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "feat/more-redesign-company-office",
     },
+    {
+      id: "mobile-office-add-service-back",
+      title: {
+        en: "Back from «إضافة خدمة» returns where it was opened, never to «إضافة إعلان»",
+        ar: "الرجوع من «إضافة خدمة» يعود إلى حيث فُتحت، لا إلى «إضافة إعلان»",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug (High): an office (with no ads left) tapped + › إضافة خدمة, then back, and landed on «إضافة إعلان», its form open past the package check. إضافة إعلان, إضافة خدمة and معاينة share a full-screen stack inside the office's tabs, and the tabs kept that stack after the office left it: an «إضافة إعلان» opened earlier stayed under the next «إضافة خدمة». Leaving that stack for another tab now starts it afresh, so each opens alone and back (or the iOS swipe) returns to the screen it came from. Going from the form to الباقات (/plans) and back still returns to the form.",
+        ar: "بلاغ QA (عالي): مكتب (بلا رصيد إعلانات) ضغط + › إضافة خدمة ثم رجوع، فوصل إلى «إضافة إعلان» ونموذجه مفتوح متجاوزاً فحص الباقة. إضافة إعلان وإضافة خدمة والمعاينة تتشارك شاشة كاملة داخل تبويبات المكتب، وكانت التبويبات تُبقيها بعد خروج المكتب منها: «إضافة إعلان» فُتحت سابقاً بقيت تحت «إضافة خدمة» التالية. الآن الخروج منها إلى تبويب آخر يبدأها من جديد، فتُفتح كل واحدة وحدها والرجوع (أو السحب في iOS) يعود إلى الشاشة السابقة. والانتقال من النموذج إلى الباقات (/plans) ثم الرجوع ما زال يعود إلى النموذج.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Office, no ads left: + › إضافة خدمة › back returns to the previous screen; «إضافة إعلان» never shows.",
+          "The same after «إضافة إعلان» was opened earlier in the session (from عقاراتي, a governorate, or with ads left).",
+          "The other way: after إضافة خدمة, + › إضافة إعلان › back doesn't show «إضافة خدمة».",
+          "From the ad form to الباقات and back: the form is still there.",
+        ],
+        ar: [
+          "مكتب بلا رصيد: + › إضافة خدمة › رجوع يعود إلى الشاشة السابقة؛ ولا تظهر «إضافة إعلان» أبداً.",
+          "وكذلك بعد فتح «إضافة إعلان» سابقاً في نفس الجلسة (من عقاراتي أو محافظة أو مع رصيد متبقٍ).",
+          "والعكس: بعد إضافة خدمة، + › إضافة إعلان › رجوع لا يُظهر «إضافة خدمة».",
+          "من نموذج الإعلان إلى الباقات والرجوع: النموذج ما زال موجوداً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: open «إضافة إعلان» (or عقاراتي › اضافة اعلان), back; then + › إضافة خدمة, back, and also swipe back from the edge.",
+          "With 0 ads left: + › إضافة خدمة › back.",
+        ],
+        ar: [
+          "كمكتب: افتح «إضافة إعلان» (أو عقاراتي › اضافة اعلان) ثم رجوع؛ ثم + › إضافة خدمة ثم رجوع، وجرّب السحب من الحافة أيضاً.",
+          "برصيد 0: + › إضافة خدمة › رجوع.",
+        ],
+      },
+      updatedIn: "fix/office-add-service-back",
+    },
   ],
 };
