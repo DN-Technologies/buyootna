@@ -1,6 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { PushService } from '../../../../core/push/push.service';
 import { MailService } from '../../../../core/mail/mail.service';
+import { escapeHtml } from '../../../../core/mail/escape-html';
 import { adminCustomMessageTemplate } from '../../../../core/mail/templates/admin-custom-message.template';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import {
@@ -9,12 +11,18 @@ import {
 } from '../../dto/admin-notify-users.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 
-/** «ارسال اشعار»: one message to the chosen users, in the app and/or by email. */
+/**
+ * «ارسال اشعار»: one message to the chosen users, in the app (its
+ * notifications list and a push to their phones) and/or by email.
+ */
 @Injectable()
 export class AdminUsersNotifyService {
+  private readonly logger = new Logger(AdminUsersNotifyService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly notificationsService: NotificationsService,
+    private readonly push: PushService,
     private readonly mailService: MailService,
     private readonly auditLog: AdminAuditLogService,
   ) {}
@@ -46,6 +54,7 @@ export class AdminUsersNotifyService {
             title: dto.title,
             body: dto.message,
           });
+          await this.pushBestEffort(user.id, dto.title, dto.message);
         }
 
         if (dto.notifyEmail !== false && user.email) {
@@ -57,9 +66,10 @@ export class AdminUsersNotifyService {
               to: user.email,
               subject: dto.title,
               html: adminCustomMessageTemplate({
-                userName: user.name || 'مستخدم بيوتنا',
-                title: dto.title,
-                message: dto.message,
+                // The admin's text goes into HTML: escaped, as the ad notices do
+                userName: escapeHtml(user.name || 'مستخدم بيوتنا'),
+                title: escapeHtml(dto.title),
+                message: escapeHtml(dto.message),
               }),
             });
           } catch {
@@ -88,5 +98,23 @@ export class AdminUsersNotifyService {
       notifiedUserIds,
       failedUserIds,
     };
+  }
+
+  // A push to each phone the user is signed in on, as the ad notices do. Best
+  // effort: the notice is already in their list, so a push failure (no
+  // phone, Expo down) doesn't fail the send.
+  private async pushBestEffort(userId: string, title: string, body: string) {
+    try {
+      const sessions = await this.prisma.session.findMany({
+        where: { userId, pushToken: { not: null } },
+        select: { pushToken: true },
+      });
+      await this.push.sendToTokens(
+        sessions.map((s) => s.pushToken).filter((t): t is string => !!t),
+        { title, body, data: { type: 'ADMIN_CUSTOM_MESSAGE' } },
+      );
+    } catch (error) {
+      this.logger.warn(`Push to user ${userId} failed: ${error}`);
+    }
   }
 }

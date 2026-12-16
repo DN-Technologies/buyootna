@@ -113,7 +113,7 @@ export default function UserDetailDialogs({
         user={row}
         isOpen={openDialog === 'send_notification'}
         onClose={closeDialog}
-        onSuccess={(_id, title) => {
+        onSuccess={(_count, title) => {
           closeDialog()
           showToast(`تم إرسال إشعار "${title}" للمستخدم بنجاح`)
         }}
