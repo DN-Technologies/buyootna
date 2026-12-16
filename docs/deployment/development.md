@@ -72,12 +72,14 @@ Seed and demo data only. **Never** copy production data here. Seed with `docker 
 
 ## Testing portal (testing.dev.buyootna.com)
 
-The same portal as production (`apps/web/testing`), on dev's API and data. The deploy doesn't copy the compose or nginx files, so it was set up once by hand:
+The same portal as production (`apps/web/testing`), on dev's API and data. The deploy doesn't copy the compose or nginx files, so it was set up once by hand (2026-12-16), in this order:
 
-1. `/opt/buyootna/.env.testing` (mode 600): `TESTING_JWT_SECRET=<new value, not production's>`. Put the same value in `.env.api`, plus `TESTING_HEALTH_WEB_URLS=landing=http://web-landing:3001,companies=http://web-companies:3002,offices=http://web-offices:3003,admin=http://web-admin:3005` so الحالة checks dev's sites.
-2. Copy `deploy/dev/docker-compose.yml` to `/opt/buyootna/`, then `docker compose up -d` (the API restarts to read the new values).
-3. Copy `deploy/dev/nginx/buyootna-dev.conf` to `/etc/nginx/sites-available/`, then `sudo certbot --nginx -d testing.dev.buyootna.com` and `sudo nginx -t && sudo systemctl reload nginx`.
-4. The passwords, dev's own: `docker compose run --rm api node dist/src/scripts/testing-set-password.js LOGIN`, and again with `DANGER`.
+1. **Secrets.** `/opt/buyootna/.env.testing`: `TESTING_JWT_SECRET=<new value, not production's>`. Put the same value in `.env.api`, plus `TESTING_HEALTH_WEB_URLS=landing=http://web-landing:3001,companies=http://web-companies:3002,offices=http://web-offices:3003,admin=http://web-admin:3005` so الحالة checks dev's sites. Give it `.env.api`'s owner and mode: `chown --reference=.env.api .env.testing && chmod --reference=.env.api .env.testing`. Deploys run as `deploy`: a root-owned file fails them with `open /opt/buyootna/.env.testing: permission denied`.
+2. **Compose.** Add the `web-testing` service from `deploy/dev/docker-compose.yml` to `/opt/buyootna/docker-compose.yml`. Then re-run Actions → Deploy Dev, not `docker compose up -d`: the server keeps no registry login, so a pull by hand fails with `unauthorized`. The deploy pulls, starts the portal and restarts the API with the new values.
+3. **nginx, before certbot.** Append the `testing.dev.buyootna.com` block from `deploy/dev/nginx/buyootna-dev.conf` to the server's copy. Don't copy the whole file over it: the server's copy has the `ssl` lines certbot added for the other dev sites, and the repo's doesn't. Then `sudo nginx -t && sudo systemctl reload nginx`, and only then `sudo certbot --nginx -d testing.dev.buyootna.com`. If no loaded block has that name, certbot writes it into `sites-available/default`, the host's catch-all shared with the other project; certbot's blocks there are appended after the original one, so remove them and run `certbot install --cert-name testing.dev.buyootna.com --nginx -d testing.dev.buyootna.com`.
+4. **Passwords**, dev's own: `docker compose run --rm api node dist/src/scripts/testing-set-password.js LOGIN`, and again with `DANGER`.
+
+The same order applies to any new dev site: its nginx block loaded first, then certbot.
 
 ## Logs
 
