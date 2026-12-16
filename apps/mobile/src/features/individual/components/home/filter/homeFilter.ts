@@ -44,7 +44,11 @@ export const EMPTY_FILTERS_BY_TAB: HomeFiltersByTab = {
   offices: EMPTY_HOME_FILTERS,
 };
 
-/** فئة العقار on بيع and ايجار, in the design's order (Figma 5550:138897). */
+/**
+ * فئة العقار on بيع and ايجار, in the design's order (Figma 5550:138897),
+ * then أرض, جاخور, مزرعة and مصنع / مخزن (owner, 2026-12-16). مصنع / مخزن
+ * is the INDUSTRIAL category (صناعي on the add form).
+ */
 export const SALE_RENT_CATEGORIES = [
   { id: 'CHALET', label: 'شاليه' },
   { id: 'APARTMENT', label: 'شقة' },
@@ -52,6 +56,10 @@ export const SALE_RENT_CATEGORIES = [
   { id: 'COMMERCIAL', label: 'تجاري' },
   { id: 'BUILDING', label: 'عمارة' },
   { id: 'OFFICE', label: 'مكتب' },
+  { id: 'LAND', label: 'أرض' },
+  { id: 'JAKHOUR', label: 'جاخور' },
+  { id: 'FARM', label: 'مزرعة' },
+  { id: 'INDUSTRIAL', label: 'مصنع / مخزن' },
 ];
 
 /** الحالة on بدل: a swap is a house or a plot (the add form offers those two). */

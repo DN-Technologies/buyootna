@@ -80,9 +80,10 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        # Dev runs only these four (the shared dev server is small);
-        # management, docs and testing are added when prod switches over
-        app: [landing, admin, companies, offices]
+        # Dev runs only these five (the shared dev server is small);
+        # management and docs are added when prod switches over. testing
+        # reads its API address at runtime (API_URL), so its build arg is unused
+        app: [landing, admin, companies, offices, testing]
     steps:
       - uses: actions/checkout@v4
       - id: meta
