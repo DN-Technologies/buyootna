@@ -11,6 +11,7 @@ import {
 import ActivitySuccessToast from '@/features/individual/components/activity/ActivitySuccessToast';
 import { useActivityToast } from '@/features/individual/hooks/useActivityToast';
 import { useAdActions } from '@/features/individual/hooks/useAdActions';
+import { useOfficeStartNewAd } from '@/features/office/components/add/useOfficeStartNewAd';
 import MultiSelectBar from '@/features/office/properties/components/MultiSelectBar';
 import OfficeAdCard from '@/features/office/properties/components/OfficeAdCard';
 import OfficeAdSheets, {
@@ -50,6 +51,9 @@ import {
 /** One governorate of the office's own ads (Figma 4494:145820). */
 export default function OfficeGovernorateAdsScreen() {
   const router = useRouter();
+  // «اضافة اعلان»: the package check first, as the «+» sheet (QA: no ads
+  // left, the form opened)
+  const newAd = useOfficeStartNewAd();
   const insets = useSafeAreaInsets();
   const { governorateId = 'other' } = useLocalSearchParams<{
     governorateId: string;
@@ -298,7 +302,7 @@ export default function OfficeGovernorateAdsScreen() {
             <TouchableOpacity
               testID="governorate-add-ad"
               activeOpacity={0.85}
-              onPress={() => router.push('/(office)/(listing)/office-add-listing')}
+              onPress={newAd.start}
               className="h-12 items-center justify-center rounded-3xl bg-[#15304D] px-5"
             >
               <Text className="font-cairo-semibold text-[14px] text-white">اضافة اعلان</Text>
@@ -332,6 +336,7 @@ export default function OfficeGovernorateAdsScreen() {
         onSelect={(item) => setAreaId(item.id || null)}
       />
       <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={markDone} />
+      {newAd.sheets}
       <ActivitySuccessToast
         visible={toast.showToast}
         message={toast.toastMessage}

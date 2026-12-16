@@ -1135,5 +1135,40 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-add-service-back",
     },
+    {
+      id: "mobile-office-add-ad-package-check",
+      title: {
+        en: "Every office «اضافة اعلان» checks the packages first",
+        ar: "كل «اضافة اعلان» للمكتب يتحقق من الباقات أولاً",
+      },
+      priority: "P1",
+      story: {
+        en: "QA: the «+» sheet checked the ad packages before the form, but عقاراتي's «اضافة اعلان» (the header's +) and a governorate's «اضافة اعلان» opened the form straight away, even with no ads left; only «نشر» caught it, after the whole form. Both now go through the same check (useOfficeStartNewAd): no ads left shows «الباقات»; one package opens the form with it; several ask «اختر الباقة» first.",
+        ar: "بلاغ QA: كانت نافذة «+» تتحقق من باقات الإعلانات قبل النموذج، لكن «اضافة اعلان» في عقاراتي (زر + في الأعلى) وفي صفحة المحافظة تفتح النموذج مباشرة حتى بلا رصيد، ولا يُكتشف ذلك إلا عند «نشر» بعد ملء النموذج كله. الآن يمر الاثنان بنفس التحقق (useOfficeStartNewAd): بلا رصيد تظهر «الباقات»؛ باقة واحدة تفتح النموذج بها؛ أكثر من باقة يُطلب «اختر الباقة» أولاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Office with no ads left: عقاراتي › + and a governorate › «اضافة اعلان» show «الباقات», never the form.",
+          "With one package: the form opens on it. With several: «اختر الباقة» first.",
+          "The «+» sheet behaves as before.",
+        ],
+        ar: [
+          "مكتب بلا رصيد: عقاراتي › + وصفحة المحافظة › «اضافة اعلان» تُظهران «الباقات» ولا تفتحان النموذج.",
+          "بباقة واحدة: يفتح النموذج بها. بأكثر من باقة: «اختر الباقة» أولاً.",
+          "نافذة «+» كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "With 0 ads left, tap عقاراتي › +, then open a governorate and tap «اضافة اعلان».",
+          "With two kinds of package, tap either: «اختر الباقة» opens.",
+        ],
+        ar: [
+          "برصيد 0، اضغط عقاراتي › +، ثم افتح محافظة واضغط «اضافة اعلان».",
+          "بنوعين من الباقات، اضغط أيّاً منهما: تظهر «اختر الباقة».",
+        ],
+      },
+      updatedIn: "fix/office-add-ad-package-check",
+    },
   ],
 };

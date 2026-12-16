@@ -10,6 +10,11 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ governorateId: 'capital' }),
 }));
 jest.mock('@gorhom/bottom-sheet');
+// «اضافة اعلان» goes through the package check (as the «+» sheet)
+const mockStartNewAd = jest.fn();
+jest.mock('@/features/office/components/add/useOfficeStartNewAd', () => ({
+  useOfficeStartNewAd: () => ({ start: mockStartNewAd, sheets: null, checking: false }),
+}));
 jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context'),
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -105,6 +110,15 @@ describe('عقارات المكتب', () => {
     });
   });
 
+  it('«اضافة اعلان» checks the packages first, never opens the form directly', async () => {
+    mockPush.mockClear();
+    mockStartNewAd.mockClear();
+    const screen = await render(<OfficePropertiesScreen />);
+    await fireEvent.press(screen.getByTestId('office-properties-add'));
+    expect(mockStartNewAd).toHaveBeenCalledTimes(1);
+    expect(mockPush).not.toHaveBeenCalledWith('/(office)/(listing)/office-add-listing');
+  });
+
   it('⋮ on الاعلانات hides every shown ad, after confirming', async () => {
     setData([ad({ id: 'a' }), ad({ id: 'b', isHidden: true })]);
     const screen = await render(<OfficePropertiesScreen />);
@@ -143,6 +157,15 @@ describe('a governorate of the office', () => {
     expect(screen.queryByTestId('office-ad-r1')).toBeNull();
     await fireEvent.press(screen.getByTestId('governorate-deals-RENT'));
     expect(screen.getByTestId('office-ad-r1')).toBeTruthy();
+  });
+
+  it('«اضافة اعلان» checks the packages first, never opens the form directly', async () => {
+    mockPush.mockClear();
+    mockStartNewAd.mockClear();
+    const screen = await render(<OfficeGovernorateAdsScreen />);
+    await fireEvent.press(screen.getByTestId('governorate-add-ad'));
+    expect(mockStartNewAd).toHaveBeenCalledTimes(1);
+    expect(mockPush).not.toHaveBeenCalledWith('/(office)/(listing)/office-add-listing');
   });
 
   it('the menu acts on this governorate only', async () => {

@@ -8,6 +8,7 @@ import ArchivedAdCard from '@/features/individual/components/activity/ads/Archiv
 import DraftAdCard from '@/features/individual/components/activity/ads/DraftAdCard';
 import { useActivityToast } from '@/features/individual/hooks/useActivityToast';
 import { useAdActions } from '@/features/individual/hooks/useAdActions';
+import { useOfficeStartNewAd } from '@/features/office/components/add/useOfficeStartNewAd';
 import OfficeAdSheets, {
   type OfficeAdSheetsHandle,
 } from '@/features/office/properties/components/OfficeAdSheets';
@@ -51,7 +52,9 @@ export default function OfficePropertiesScreen() {
   });
 
   const summaries = useMemo(() => governorateSummaries(data.ads), [data.ads]);
-  const addAd = () => router.push('/(office)/(listing)/office-add-listing');
+  // The package check first, as the «+» sheet (QA: no ads left, the form opened)
+  const newAd = useOfficeStartNewAd();
+  const addAd = newAd.start;
 
   const ask = (
     confirm: Parameters<OfficeAdSheetsHandle['confirm']>[0],
@@ -224,6 +227,7 @@ export default function OfficePropertiesScreen() {
 
       <OptionsMenu visible={menuOpen} items={menuItems} onClose={() => setMenuOpen(false)} />
       <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={markDone} />
+      {newAd.sheets}
       <ActivitySuccessToast
         visible={toast.showToast}
         message={toast.toastMessage}
