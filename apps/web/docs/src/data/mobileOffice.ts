@@ -1203,5 +1203,38 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-view-service-back",
     },
+    {
+      id: "mobile-office-profile-no-sample-data",
+      title: {
+        en: "An office's empty رقم الرخصة, العنوان and نبذة show nothing made up",
+        ar: "رقم الرخصة والعنوان والنبذة الفارغة للمكتب لا تُظهر بيانات وهمية",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug (High): a new office that gave no licence, address or bio saw sample values. The profile's رقم الرخصة fell back to a sample number (2454685), and «تعديل الملف الشخصي» (the office's «الملف الشخصي») used sample data as placeholders: «المنار», an email, a phone number and a full bio, in grey, which read as the office's own. The licence row now shows only a number the office gave, and the placeholders are prompts: «اسم المكتب», «البريد الإلكتروني», «رقم الهاتف», «اكتب نبذة عن المكتب...». العنوان shows «حدد المقر على الخريطة» until it's picked, and the profile hides an empty address and bio, as before.",
+        ar: "بلاغ QA (عالي): مكتب جديد لم يُدخل رخصة أو عنواناً أو نبذة رأى قيماً وهمية. كان رقم الرخصة في الملف يعرض رقماً تجريبياً (2454685)، و«تعديل الملف الشخصي» (الملف الشخصي للمكتب) يستخدم بيانات تجريبية كنص توضيحي: «المنار» وبريداً ورقم هاتف ونبذة كاملة، بالرمادي، فتبدو كأنها بيانات المكتب. الآن يظهر سطر الرخصة فقط برقم أدخله المكتب، والنصوص التوضيحية طلبات: «اسم المكتب» و«البريد الإلكتروني» و«رقم الهاتف» و«اكتب نبذة عن المكتب...». والعنوان يعرض «حدد المقر على الخريطة» حتى يُحدَّد، والملف يُخفي العنوان والنبذة الفارغين كما كان.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "New office without licence, address or bio: its profile shows no رقم الرخصة row, no address and no bio.",
+          "«تعديل الملف الشخصي»: the empty fields show the prompts above, never a name, email, number or bio that looks real.",
+          "An office with a licence number still shows «رقم الرخصة <number>».",
+        ],
+        ar: [
+          "مكتب جديد بلا رخصة أو عنوان أو نبذة: ملفه لا يُظهر سطر رقم الرخصة ولا عنواناً ولا نبذة.",
+          "«تعديل الملف الشخصي»: الحقول الفارغة تعرض الطلبات أعلاه، لا اسماً أو بريداً أو رقماً أو نبذة تبدو حقيقية.",
+          "مكتب له رقم رخصة ما زال يُظهر «رقم الرخصة <الرقم>».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Register an office with only the required fields; open المزيد › الملف الشخصي, then its public profile › عن المكتب.",
+        ],
+        ar: [
+          "سجّل مكتباً بالحقول الإلزامية فقط؛ افتح المزيد › الملف الشخصي، ثم ملفه العام › عن المكتب.",
+        ],
+      },
+      updatedIn: "fix/office-profile-no-dummy-data",
+    },
   ],
 };
