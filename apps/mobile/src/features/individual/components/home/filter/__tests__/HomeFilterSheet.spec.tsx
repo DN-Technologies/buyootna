@@ -74,6 +74,23 @@ describe('HomeFilterSheet', () => {
     expect(mockDismiss).toHaveBeenCalled();
   });
 
+  // Owner, 2026-12-16: أرض, جاخور, مزرعة and مصنع / مخزن (INDUSTRIAL) after مكتب
+  it('ايجار: أرض, جاخور, مزرعة and مصنع / مخزن filter by their categories', async () => {
+    const { screen, onApply } = renderSheet('rent');
+    const s = await screen;
+    for (const label of ['أرض', 'جاخور', 'مزرعة', 'مصنع / مخزن']) {
+      expect(s.getByText(label)).toBeTruthy();
+    }
+    for (const id of ['LAND', 'JAKHOUR', 'FARM', 'INDUSTRIAL']) {
+      await fireEvent.press(s.getByTestId(`home-filter-category-${id}`));
+    }
+    await fireEvent.press(s.getByTestId('home-filter-apply'));
+    expect(onApply).toHaveBeenCalledWith('rent', {
+      ...EMPTY_HOME_FILTERS,
+      categories: ['LAND', 'JAKHOUR', 'FARM', 'INDUSTRIAL'],
+    });
+  });
+
   it('بدل: the years and الحالة instead of فئة العقار', async () => {
     const { screen, onApply } = renderSheet('sale');
     const s = await screen;
