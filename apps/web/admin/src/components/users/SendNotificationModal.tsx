@@ -3,16 +3,26 @@
 import React, { useState } from 'react'
 import { X, Send, Bell } from 'lucide-react'
 import { UserRow } from './UserTable'
+import { notifyUsers } from '@/lib/admin-verifications'
 
 interface SendNotificationModalProps {
   user: UserRow | null
+  // «ارسال اشعار جماعي»: every selected user (else just `user`)
+  users?: UserRow[] | null
   isOpen: boolean
   onClose: () => void
-  onSuccess: (userId: string, title: string, message: string) => void
+  // How many got it, and the title (for the toast)
+  onSuccess: (notifiedCount: number, title: string) => void
 }
 
+/**
+ * «إرسال إشعار للمستخدم»: POST /admin/users/notify puts the message in each
+ * user's notifications in the app, pushes it to their phones and emails it.
+ * It used to only wait and close, so nothing was ever sent.
+ */
 export default function SendNotificationModal({
   user,
+  users,
   isOpen,
   onClose,
   onSuccess,
@@ -20,21 +30,47 @@ export default function SendNotificationModal({
   const [title, setTitle] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  if (!isOpen || !user) return null
+  const recipients = users && users.length > 0 ? users : user ? [user] : []
+  if (!isOpen || recipients.length === 0) return null
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const close = () => {
+    setError(null)
+    onClose()
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!title.trim() || !message.trim()) return
+    if (!title.trim() || !message.trim() || loading) return
 
     setLoading(true)
-    setTimeout(() => {
-      onSuccess(user.id, title, message)
+    setError(null)
+    try {
+      const res = await notifyUsers({
+        userIds: recipients.map((r) => r.id),
+        title: title.trim(),
+        message: message.trim(),
+      })
+      if (res.notifiedCount === 0) {
+        setError('لم يتم إرسال الإشعار. حاول مرة أخرى.')
+        return
+      }
+      onSuccess(res.notifiedCount, title.trim())
       setTitle('')
       setMessage('')
+      close()
+    } catch (err: unknown) {
+      const apiMessage = (err as { response?: { data?: { message?: unknown } } })
+        ?.response?.data?.message
+      setError(
+        typeof apiMessage === 'string'
+          ? apiMessage
+          : 'تعذر إرسال الإشعار. حاول مرة أخرى.',
+      )
+    } finally {
       setLoading(false)
-      onClose()
-    }, 400)
+    }
   }
 
   return (
@@ -50,7 +86,7 @@ export default function SendNotificationModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={close}
             className="p-1 rounded-lg text-[#6B6A6A] hover:bg-[#F8FAFC] hover:text-[#111111] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -61,8 +97,18 @@ export default function SendNotificationModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-4 font-['Cairo']">
           {/* User Info Snippet */}
           <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#ECECEC] text-right">
-            <p className="font-semibold text-[14px] text-[#111111]">إلى: {user.name}</p>
-            <p className="text-[12px] text-[#6B6A6A] mt-0.5">{user.email}</p>
+            {recipients.length === 1 ? (
+              <>
+                <p className="font-semibold text-[14px] text-[#111111]">
+                  إلى: {recipients[0].name}
+                </p>
+                <p className="text-[12px] text-[#6B6A6A] mt-0.5">{recipients[0].email}</p>
+              </>
+            ) : (
+              <p className="font-semibold text-[14px] text-[#111111]">
+                إلى: {recipients.length} مستخدمين
+              </p>
+            )}
           </div>
 
           {/* Title input */}
@@ -95,19 +141,25 @@ export default function SendNotificationModal({
             />
           </div>
 
+          {error && (
+            <p role="alert" className="text-[13px] text-[#E01E1E] text-right">
+              {error}
+            </p>
+          )}
+
           {/* Action Buttons */}
           <div className="flex items-center gap-3 pt-4 border-t border-[#ECECEC]">
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-primary hover:bg-[#10243B] text-white py-2.5 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="flex-1 bg-primary disabled:opacity-60 hover:bg-[#10243B] text-white py-2.5 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Send className="w-4 h-4" />
               <span>{loading ? 'جاري الإرسال...' : 'إرسال الإشعار'}</span>
             </button>
             <button
               type="button"
-              onClick={onClose}
+              onClick={close}
               className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#111111] font-medium text-[14px] hover:bg-[#F8FAFC] cursor-pointer transition-colors"
             >
               إلغاء

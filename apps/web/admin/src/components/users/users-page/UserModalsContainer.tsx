@@ -14,6 +14,7 @@ export interface UserModalsState {
   addDialogOpen: boolean
   planModalUser: UserRow | null
   notificationModalUser: UserRow | null
+  notificationModalUsers?: UserRow[] | null
   couponModalUser: UserRow | null
   couponModalUsers?: UserRow[] | null
   suspendModalUser: UserRow | null
@@ -27,6 +28,7 @@ export interface UserModalsHandlers {
   setAddDialogOpen: (open: boolean) => void
   setPlanModalUser: (user: UserRow | null) => void
   setNotificationModalUser: (user: UserRow | null) => void
+  setNotificationModalUsers?: (users: UserRow[] | null) => void
   setCouponModalUser: (user: UserRow | null) => void
   setCouponModalUsers?: (users: UserRow[] | null) => void
   setSuspendModalUser: (user: UserRow | null) => void
@@ -36,7 +38,7 @@ export interface UserModalsHandlers {
   setToastMessage: (msg: string | null) => void
   onAddUserSuccess: (notified: boolean) => void
   onPlanSuccess: (userId: string, planName: string) => void
-  onNotificationSuccess: (userId: string, title: string) => void
+  onNotificationSuccess: (notifiedCount: number, title: string) => void
   onCouponSuccess: (targetIds: string[]) => void
   onResetPasswordSuccess: () => void
   onSuspendConfirm: (
@@ -92,8 +94,15 @@ export const UserModalsContainer: React.FC<UserModalsContainerProps> = ({
 
       <SendNotificationModal
         user={state.notificationModalUser}
-        isOpen={!!state.notificationModalUser}
-        onClose={() => handlers.setNotificationModalUser(null)}
+        users={state.notificationModalUsers}
+        isOpen={
+          !!state.notificationModalUser ||
+          !!(state.notificationModalUsers && state.notificationModalUsers.length > 0)
+        }
+        onClose={() => {
+          handlers.setNotificationModalUser(null)
+          handlers.setNotificationModalUsers?.(null)
+        }}
         onSuccess={handlers.onNotificationSuccess}
       />
 

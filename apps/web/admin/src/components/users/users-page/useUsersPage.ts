@@ -51,6 +51,10 @@ export function useUsersPage() {
   const [planModalUser, setPlanModalUser] = useState<UserRow | null>(null)
   const [notificationModalUser, setNotificationModalUser] =
     useState<UserRow | null>(null)
+  // «ارسال اشعار جماعي»: all the selected users
+  const [notificationModalUsers, setNotificationModalUsers] = useState<
+    UserRow[] | null
+  >(null)
   const [couponModalUser, setCouponModalUser] = useState<UserRow | null>(null)
   const [couponModalUsers, setCouponModalUsers] = useState<UserRow[] | null>(
     null,
@@ -195,7 +199,7 @@ export function useUsersPage() {
   const handleBulkNotification = () => {
     const selectedUsers = data.data.filter((u) => selectedIds.includes(u.id))
     if (selectedUsers.length > 0) {
-      setNotificationModalUser(selectedUsers[0])
+      setNotificationModalUsers(selectedUsers)
     }
   }
 
@@ -340,8 +344,12 @@ export function useUsersPage() {
     showToast('تم تغيير الباقة بنجاح.')
   }
 
-  const handleNotificationSuccess = (_userId: string, title: string) => {
-    showToast(`تم إرسال إشعار "${title}" للمستخدم بنجاح`)
+  const handleNotificationSuccess = (notifiedCount: number, title: string) => {
+    showToast(
+      notifiedCount > 1
+        ? `تم إرسال إشعار "${title}" إلى ${notifiedCount} مستخدمين بنجاح`
+        : `تم إرسال إشعار "${title}" للمستخدم بنجاح`,
+    )
   }
 
   const handleCouponSuccess = (targetIds: string[]) => {
@@ -441,6 +449,7 @@ export function useUsersPage() {
     addDialogOpen,
     planModalUser,
     notificationModalUser,
+    notificationModalUsers,
     couponModalUser,
     couponModalUsers,
     suspendModalUser,
@@ -454,6 +463,7 @@ export function useUsersPage() {
     setAddDialogOpen,
     setPlanModalUser,
     setNotificationModalUser,
+    setNotificationModalUsers,
     setCouponModalUser,
     setCouponModalUsers,
     setSuspendModalUser,

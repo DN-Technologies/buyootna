@@ -1609,5 +1609,40 @@ export const admin: DocSection = {
       },
       updatedIn: "hotfix/exceptional-feature-real",
     },
+    {
+      id: "admin-users-send-notification",
+      title: {
+        en: "«إرسال إشعار للمستخدم» and «ارسال اشعار جماعي» really send",
+        ar: "«إرسال إشعار للمستخدم» و«ارسال اشعار جماعي» يرسلان فعلاً",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug: the dialog only waited and closed with a success toast; nothing reached the user, and «ارسال اشعار جماعي» opened it for the first selected user only. It now sends through POST /admin/users/notify, to one user (a row's ⋮ or the user's page) or every selected user: the message goes into their notifications in the app, as a push to each phone they're signed in on, and by email when they have one. A failed send keeps the dialog open with the reason. Each user sent to is recorded in سجل العمليات (USER_NOTIFIED). The admin's text is escaped in the email.",
+        ar: "بلاغ QA: كانت النافذة تنتظر ثم تُغلق برسالة نجاح دون أن يصل شيء للمستخدم، و«ارسال اشعار جماعي» يفتحها لأول مستخدم محدد فقط. الآن ترسل عبر POST /admin/users/notify لمستخدم واحد (⋮ في الصف أو صفحة المستخدم) أو لكل المحددين: تصل الرسالة إلى إشعاراتهم في التطبيق، وكإشعار على كل جوال مسجّل الدخول، وبالبريد إن وُجد. عند الفشل تبقى النافذة مفتوحة مع السبب. كل مستخدم أُرسل له يُسجَّل في سجل العمليات (USER_NOTIFIED). نص المشرف يُهرَّب في البريد.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Sending to a user signed in on Buyootna Beta: the push arrives and the message is in الإشعارات.",
+          "Selecting 3 users and «ارسال اشعار جماعي»: the dialog says «إلى: 3 مستخدمين», and all 3 get it; the toast gives the count.",
+          "With the API unreachable, the dialog stays open with «تعذر إرسال الإشعار»; nothing says it was sent.",
+        ],
+        ar: [
+          "الإرسال لمستخدم مسجّل في Buyootna Beta: يصل الإشعار على الجوال والرسالة في الإشعارات.",
+          "تحديد 3 مستخدمين ثم «ارسال اشعار جماعي»: النافذة تقول «إلى: 3 مستخدمين» ويصل للثلاثة؛ ورسالة النجاح تذكر العدد.",
+          "إذا تعذّر الوصول للـ API تبقى النافذة مفتوحة مع «تعذر إرسال الإشعار»؛ ولا شيء يقول إنه أُرسل.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev, الأفراد › a Beta tester's ⋮ › إرسال إشعار; check the phone and الإشعارات.",
+          "Select two users, «ارسال اشعار جماعي», then check سجل العمليات for two USER_NOTIFIED rows.",
+        ],
+        ar: [
+          "في admin.dev: الأفراد › ⋮ لمختبر Beta › إرسال إشعار؛ تحقق من الجوال والإشعارات.",
+          "حدد مستخدمين، «ارسال اشعار جماعي»، ثم تحقق من صفّي USER_NOTIFIED في سجل العمليات.",
+        ],
+      },
+      updatedIn: "fix/admin-send-notification",
+    },
   ],
 };
