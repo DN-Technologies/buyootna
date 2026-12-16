@@ -115,9 +115,11 @@ describe('OfficeEditProfile (Figma Design Implementation 4494:136911 / 4494:1389
     expect(queryByText('حفظ الرخصة')).toBeNull();
 
     // Initial input placeholders
-    expect(getByPlaceholderText('المنار')).toBeTruthy();
-    expect(getByPlaceholderText('salemelshekh@gmail.com')).toBeTruthy();
-    expect(getByPlaceholderText('58094586')).toBeTruthy();
+    // Prompts, not sample values that read as the office's data (QA)
+    expect(getByPlaceholderText('اسم المكتب')).toBeTruthy();
+    expect(getByPlaceholderText('البريد الإلكتروني')).toBeTruthy();
+    expect(getByPlaceholderText('رقم الهاتف')).toBeTruthy();
+    expect(getByPlaceholderText('اكتب نبذة عن المكتب...')).toBeTruthy();
     // المقر الرئيسي is picked on the map; the saved address shows in it
     expect(getByTestId('hq-location-field')).toHaveTextContent('السالمية');
 
