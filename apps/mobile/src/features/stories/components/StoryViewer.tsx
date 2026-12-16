@@ -279,7 +279,12 @@ export default function StoryViewer({
                         chrome.setViewersFor(current.id);
                         sheets.viewers.current?.present();
                       },
-                      onShare: () => void shareProfile(author.author.name),
+                      onShare: () =>
+                        void shareProfile({
+                          id: author.author.identityId,
+                          type: author.author.type,
+                          name: author.author.name,
+                        }),
                     }
                   : undefined
               }

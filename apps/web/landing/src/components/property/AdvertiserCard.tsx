@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import AccountAction from '@/components/ui/AccountAction'
 import InitialTile from '@/components/ui/InitialTile'
+import { appLink } from '@/lib/siteLinks'
 import type { PropertyDetails } from '@/lib/types'
 
 const ROLE_LINES: Record<string, string> = {
@@ -95,6 +96,13 @@ export default function AdvertiserCard({
         </div>
 
         <div className="flex flex-col gap-2">
+          <a
+            data-testid="property-open-app"
+            href={appLink(`property/${property.id}`)}
+            className="flex h-12 w-full items-center justify-center rounded-3xl border border-brand bg-white text-sm font-bold tracking-[0.28px] text-brand transition hover:bg-surface"
+          >
+            فتح في التطبيق
+          </a>
           <StartChatButton />
           {phone && (
             <a

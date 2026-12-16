@@ -47,6 +47,44 @@ export interface Office {
   phone: string | null
 }
 
+/** What a company's and an office's public profile share. */
+interface ProviderProfile {
+  id: string
+  name: string
+  logoUrl: string | null
+  coverUrl: string | null
+  isVerified: boolean
+  // Approved, its account active: only these have a page here
+  isListed: boolean
+  rating: number
+  reviewsCount: number
+  bio: string | null
+  location: string | null
+  latitude: number | null
+  longitude: number | null
+  phone: string | null
+  workingHours: unknown
+  services: { id: string; title: string; description: string }[]
+}
+
+// GET /users/company/:id
+export interface CompanyProfile extends ProviderProfile {
+  specialty: string | null
+  projects: {
+    id: string
+    title: string
+    description?: string | null
+    imageUrl?: string
+  }[]
+}
+
+// GET /users/office/:id
+export interface OfficeProfile extends ProviderProfile {
+  licenseNumber: string | null
+  listingsCount: number
+  properties: Property[]
+}
+
 export interface PageMeta {
   total: number
   current: number

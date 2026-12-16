@@ -1,6 +1,6 @@
 /**
- * Android App Links: lets a shared reel link (https://buyootna.cloud/reels/<id>)
- * open the Buyootna app (1.8.0 on: android.intentFilters in apps/mobile/app.config.ts).
+ * Android App Links: lets a shared link open the Buyootna app. Which links
+ * is the app's side (android.intentFilters in apps/mobile/app.config.ts).
  */
 export const dynamic = "force-static";
 

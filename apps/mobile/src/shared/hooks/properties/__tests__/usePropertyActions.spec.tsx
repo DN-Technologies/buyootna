@@ -199,7 +199,7 @@ describe('usePropertyActions', () => {
 
       expect(Share.share).toHaveBeenCalledWith(
         expect.objectContaining({
-          message: expect.stringContaining('https://buyootna.cloud/property/prop-100'),
+          message: expect.stringContaining('https://buyootna.com/properties/prop-100'),
         }),
       );
     });

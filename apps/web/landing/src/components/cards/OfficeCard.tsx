@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- office logos are uploaded to
    storage hosts the image optimizer isn't configured for */
 import Image from 'next/image'
+import Link from 'next/link'
 
 import InitialTile from '@/components/ui/InitialTile'
 import type { Office } from '@/lib/types'
@@ -25,7 +26,12 @@ export default function OfficeCard({ office }: { office: Office }) {
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-center gap-1">
             <h3 className="truncate text-[15px] font-bold leading-tight text-[#0F172B]">
-              {office.name}
+              <Link
+                href={`/offices/${office.id}`}
+                className="transition hover:text-brand"
+              >
+                {office.name}
+              </Link>
             </h3>
             {office.isVerified && (
               <Image
