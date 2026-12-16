@@ -21,6 +21,7 @@ import { OFFICE_SERVICE_TYPES } from '@/shared/api/office.service';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { presentSheet } from '@/shared/utils/presentSheet';
 
+import { showOfficeProfileAfterService } from './showOfficeProfile';
 import {
   OFFICE_SERVICE_DESCRIPTION_MAX,
   useOfficeAddService,
@@ -187,8 +188,9 @@ export default function OfficeAddServiceScreen() {
           primaryLabel="عرض الخدمة"
           onPrimary={() => {
             successRef.current?.dismiss();
-            // The office's profile, as users see it
-            if (form.officeId) router.replace(`/office/${form.officeId}` as never);
+            // The office's profile, as users see it, over where the form
+            // was opened (back returns there)
+            if (form.officeId) showOfficeProfileAfterService(form.officeId);
           }}
           secondaryLabel="العودة للرئيسية"
           onSecondary={() => {

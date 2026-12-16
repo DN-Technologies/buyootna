@@ -8,6 +8,12 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 
 const mockPush = jest.fn();
 const mockBack = jest.fn();
+let mockCanGoBack = true;
+const mockResetToIdentityHome = jest.fn();
+jest.mock('@/shared/navigation/getIdentityHomeRoute', () => ({
+  ...jest.requireActual('@/shared/navigation/getIdentityHomeRoute'),
+  resetToIdentityHome: (...args: unknown[]) => mockResetToIdentityHome(...args),
+}));
 jest.mock('@/features/reels/components/ProfileReels', () => ({
   __esModule: true,
   default: () => null,
@@ -15,7 +21,7 @@ jest.mock('@/features/reels/components/ProfileReels', () => ({
 jest.mock('expo-router', () => ({
   useRouter: jest.fn(() => ({
     back: mockBack,
-    canGoBack: () => true,
+    canGoBack: () => mockCanGoBack,
     replace: jest.fn(),
     push: mockPush,
   })),
@@ -499,6 +505,25 @@ describe('OfficeProfileScreen', () => {
       mockBack.mockClear();
       mockAskToBlock.mock.calls[0][2]();
       expect(mockBack).toHaveBeenCalledTimes(1);
+    });
+
+    // QA (High): opened with nothing behind it («عرض الخدمة» used to replace
+    // the office's tabs), back did nothing and trapped the user
+    it('back goes back, or home when nothing is behind the profile', async () => {
+      mockBack.mockClear();
+      mockResetToIdentityHome.mockClear();
+      const screen = await render(<OfficeProfileScreen />);
+      await fireEvent.press(screen.getByTestId('profile-back'));
+      expect(mockBack).toHaveBeenCalledTimes(1);
+
+      mockCanGoBack = false;
+      try {
+        await fireEvent.press(screen.getByTestId('profile-back'));
+        expect(mockBack).toHaveBeenCalledTimes(1);
+        expect(mockResetToIdentityHome).toHaveBeenCalledTimes(1);
+      } finally {
+        mockCanGoBack = true;
+      }
     });
 
     it('a blocked office offers no chat or call', async () => {

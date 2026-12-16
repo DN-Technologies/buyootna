@@ -12,6 +12,12 @@ const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, replace: mockReplace, back: jest.fn() }),
 }));
+// «عرض الخدمة» closes the form, then opens the profile (see
+// view-service-back.navigation.spec.tsx for the real router)
+const mockShowProfile = jest.fn();
+jest.mock('../showOfficeProfile', () => ({
+  showOfficeProfileAfterService: (id: string) => mockShowProfile(id),
+}));
 const mockInvalidate = jest.fn();
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
@@ -117,7 +123,8 @@ describe('«إضافة خدمة» (Figma 11104:91584 / 11104:54723)', () => {
     expect(screen.queryByTestId('office-service-submit')).toBeNull();
 
     await fireEvent.press(screen.getByText('عرض الخدمة'));
-    expect(mockReplace).toHaveBeenCalledWith('/office/office-1');
+    expect(mockShowProfile).toHaveBeenCalledWith('office-1');
+    expect(mockReplace).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByText('العودة للرئيسية'));
     expect(resetToIdentityHome).toHaveBeenCalledWith('OFFICE');
   });
