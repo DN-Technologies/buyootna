@@ -4,13 +4,15 @@ import { LicenseIcon } from '@/assets/icons/home/property';
 import { readWeek, summarizeWeek } from '@/shared/utils/workingHours';
 
 interface OfficeWorkingHoursProps {
-  licenseNumber?: string;
+  licenseNumber?: string | null;
   // The saved مواعيد العمل (the API's WorkingDay[]); none: not shown
   hours?: unknown;
 }
 
 export default function OfficeWorkingHours({
-  licenseNumber = '2454685',
+  // None entered: no row (QA: a sample number showed for an office that
+  // never gave one)
+  licenseNumber,
   hours,
 }: OfficeWorkingHoursProps) {
   // What the office set; nothing made up when it hasn't

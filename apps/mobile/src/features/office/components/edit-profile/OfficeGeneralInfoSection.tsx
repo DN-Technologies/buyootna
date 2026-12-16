@@ -78,7 +78,7 @@ export default function OfficeGeneralInfoSection({
             <TextInput
               value={name}
               onChangeText={setName}
-              placeholder="المنار"
+              placeholder="اسم المكتب"
               placeholderTextColor="#979797"
               textAlign="right"
               className="font-cairo-regular text-[14px] text-[#111111]"
@@ -99,7 +99,7 @@ export default function OfficeGeneralInfoSection({
             <TextInput
               value={email}
               onChangeText={setEmail}
-              placeholder="salemelshekh@gmail.com"
+              placeholder="البريد الإلكتروني"
               placeholderTextColor="#979797"
               keyboardType="email-address"
               autoCapitalize="none"
@@ -124,7 +124,7 @@ export default function OfficeGeneralInfoSection({
               <TextInput
                 value={phone}
                 onChangeText={(text) => (setPhone)(latinDigits(text))}
-                placeholder="58094586"
+                placeholder="رقم الهاتف"
                 placeholderTextColor="#979797"
                 keyboardType="phone-pad"
                 textAlign="right"
@@ -204,7 +204,7 @@ export default function OfficeGeneralInfoSection({
               multiline
               numberOfLines={4}
               maxLength={ABOUT_MAX_LENGTH}
-              placeholder="مكتب متخصص في بيع وتأجير العقارات السكنية والتجارية مع خدمات استشارية متكاملة."
+              placeholder="اكتب نبذة عن المكتب..."
               placeholderTextColor="#979797"
               textAlign="right"
               className="font-cairo-regular text-[14px] leading-[22px] text-[#111111]"
