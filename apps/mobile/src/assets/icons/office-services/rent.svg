@@ -1,0 +1,17 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(0.323 1.281)">
+<path id="Vector" d="M10.1488 5.3869C10.1488 8.01683 8.01683 10.1488 5.3869 10.1488C2.75698 10.1488 0.625 8.01683 0.625 5.3869C0.625 2.75698 2.75698 0.625 5.3869 0.625C8.01683 0.625 10.1488 2.75698 10.1488 5.3869Z" stroke-width="1.25" stroke="white"/>
+</g>
+<g transform="translate(10.483 6.042)">
+<path id="Vector" d="M0.625 0.625H7.29167" stroke-width="1.25" stroke-linecap="round" stroke="white"/>
+</g>
+<g transform="translate(12.708 6.042)">
+<path id="Vector" d="M2.52976 0.625V3.48214H0.625V1.57738" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<g transform="translate(10.168 9.059)">
+<g id="elements">
+<path id="Vector" d="M2.61746 1.65675L2.04609 2.06987C1.28136 2.62279 0.898999 2.89925 0.726656 3.30332C0.554313 3.70739 0.624357 4.16319 0.764444 5.07478L0.883903 5.85214C1.08249 7.14441 1.18178 7.79055 1.64524 8.17603C2.1087 8.56151 2.78625 8.56151 4.14135 8.56151H5.04517C6.40027 8.56151 7.07782 8.56151 7.54127 8.17603C8.00473 7.79055 8.10402 7.14441 8.30261 5.85214L8.42207 5.07478C8.56216 4.16319 8.6322 3.70739 8.45986 3.30332C8.28751 2.89925 7.90515 2.62279 7.14042 2.06987L6.56905 1.65675C5.61774 0.968915 5.14209 0.625 4.59326 0.625C4.04442 0.625 3.56877 0.968915 2.61746 1.65675Z" stroke-width="1.25" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M3.79395 6.97388L5.38125 6.97388" stroke-width="1.11111" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</svg>

@@ -2,12 +2,17 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsIn, IsString, Length } from 'class-validator';
 
-/** «اختر نوع الخدمة» (Figma 4494:142347). */
+/** «نوع الخدمة» (Figma 11104:62129). */
 export const OFFICE_SERVICE_TYPES = [
   'البحث عن عقار للايجار',
+  'البحث عن عقار للبيع',
+  'البحث عن عقار للبدل',
+  // The names before: app builds that haven't updated yet still send them
   'البحث عن عقار للشراء',
   'البحث عن طلبات للبدل',
 ] as const;
+
+export const OFFICE_SERVICE_DESCRIPTION_MAX = 200;
 
 // An office's services share the companies' table under one specialty
 export const OFFICE_SERVICE_SPECIALTY = 'عقاري';
@@ -27,10 +32,11 @@ export class CreateOfficeServiceDto {
   @Length(1, 60, { message: 'عنوان الخدمة بين 1 و60 حرفاً' })
   title: string;
 
-  // «يجب أن لا يتخطى الوصف 100 حرف»
-  @ApiProperty({ maxLength: 100 })
+  @ApiProperty({ maxLength: OFFICE_SERVICE_DESCRIPTION_MAX })
   @Transform(trim)
   @IsString({ message: 'وصف الخدمة مطلوب' })
-  @Length(1, 100, { message: 'يجب أن لا يتخطى الوصف 100 حرف' })
+  @Length(1, OFFICE_SERVICE_DESCRIPTION_MAX, {
+    message: `وصف الخدمة بين 1 و${OFFICE_SERVICE_DESCRIPTION_MAX} حرف`,
+  })
   description: string;
 }

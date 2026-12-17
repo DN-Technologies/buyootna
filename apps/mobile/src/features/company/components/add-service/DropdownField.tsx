@@ -13,8 +13,8 @@ interface DropdownFieldProps {
   onToggle: () => void;
   // A locked field shows its value greyed, with a padlock (Figma 8461:26357)
   locked?: boolean;
-  // The field's border: 1 unless a design says otherwise (the office's
-  // «إضافة خدمة», Figma 11104:54723, has 0.5)
+  // The field's border: 1 unless a design says otherwise (the verification
+  // activities have 0.5)
   borderWidth?: number;
   // The field's corners: 6 unless a design says otherwise (the verification
   // forms, Figma 10541:181051, have 8)
@@ -22,11 +22,9 @@ interface DropdownFieldProps {
   // The red * after the label (a locked field has none, Figma 10541:181415)
   required?: boolean;
   // Label to field, and field to the open panel: 6 and 8 unless a design
-  // says otherwise (the office's «إضافة خدمة», Figma 10562:81778: 12 and 2)
+  // says otherwise (the office's «اضافة خدمة», Figma 11120:180289: 12 and 2)
   labelGap?: number;
   panelGap?: number;
-  // A flat panel padded evenly, no shadow (Figma 9975:142701)
-  flatPanel?: boolean;
   children: ReactNode;
 }
 
@@ -52,7 +50,6 @@ export default function DropdownField({
   required = true,
   labelGap = 6,
   panelGap = 8,
-  flatPanel = false,
   children,
 }: DropdownFieldProps) {
   const [panelHeight, setPanelHeight] = useState(0);
@@ -111,21 +108,15 @@ export default function DropdownField({
         <View
           testID={`${testID}-options`}
           onLayout={(e) => setPanelHeight(e.nativeEvent.layout.height)}
-          className={`max-h-[320px] rounded-[6px] border border-[#ECECEC] bg-white ${
-            flatPanel ? 'p-3' : 'px-[14px] py-3'
-          }`}
+          className="max-h-[320px] rounded-[6px] border border-[#ECECEC] bg-white px-[14px] py-3"
           style={{
             marginTop: panelGap - labelGap,
             // Hidden for the first frame, until its height is known
             opacity: panelHeight ? 1 : 0,
-            ...(flatPanel
-              ? null
-              : {
-                  shadowColor: '#212529',
-                  shadowOpacity: 0.08,
-                  shadowRadius: 4,
-                  shadowOffset: { width: 0, height: 2 },
-                }),
+            shadowColor: '#212529',
+            shadowOpacity: 0.08,
+            shadowRadius: 4,
+            shadowOffset: { width: 0, height: 2 },
           }}
         >
           <ScrollView

@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
@@ -11,6 +21,10 @@ import {
   OfficeAdSettingsDto,
   UpdateOfficeAdSettingsDto,
 } from './dto/office-ad-settings.dto';
+import {
+  UpdateAllOfficeServicesDto,
+  UpdateOfficeServiceDto,
+} from './dto/update-office-service.dto';
 import { OfficeAdSettingsService } from './office-ad-settings.service';
 import { OfficeServicesService } from './office-services.service';
 import { OfficesService } from './offices.service';
@@ -75,6 +89,75 @@ export class OfficesController {
     return this.officeServices.listMine(
       reqUser.identityId,
       reqUser.identityType,
+    );
+  }
+
+  @Patch('me/services')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({ summary: "Hide or show all the current office's services" })
+  @ApiBody({ type: UpdateAllOfficeServicesDto })
+  @ApiCommonErrors()
+  async updateAllServices(
+    @CurrentUser() reqUser: RequestUser,
+    @Body() dto: UpdateAllOfficeServicesDto,
+  ) {
+    return this.officeServices.setAllHidden(
+      reqUser.identityId,
+      reqUser.identityType,
+      dto.isHidden,
+    );
+  }
+
+  @Patch('me/services/:id')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({
+    summary:
+      "Change one of the current office's services: its name, description or visibility",
+  })
+  @ApiBody({ type: UpdateOfficeServiceDto })
+  @ApiResponse({ status: 404, description: "Not one of the office's" })
+  @ApiCommonErrors()
+  async updateService(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateOfficeServiceDto,
+  ) {
+    return this.officeServices.update(
+      reqUser.identityId,
+      reqUser.identityType,
+      id,
+      dto,
+    );
+  }
+
+  @Delete('me/services')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({ summary: "Delete all the current office's services" })
+  @ApiCommonErrors()
+  async deleteAllServices(@CurrentUser() reqUser: RequestUser) {
+    return this.officeServices.removeAll(
+      reqUser.identityId,
+      reqUser.identityType,
+    );
+  }
+
+  @Delete('me/services/:id')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({ summary: "Delete one of the current office's services" })
+  @ApiResponse({ status: 404, description: "Not one of the office's" })
+  @ApiCommonErrors()
+  async deleteService(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.officeServices.remove(
+      reqUser.identityId,
+      reqUser.identityType,
+      id,
     );
   }
 
