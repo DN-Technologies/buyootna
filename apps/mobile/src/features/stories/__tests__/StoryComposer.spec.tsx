@@ -15,7 +15,11 @@ import { useStoryUploadStore } from '../storyUploadStore';
 
 jest.mock('@gorhom/bottom-sheet');
 const mockRouter = { back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true };
-jest.mock('expo-router', () => ({ useRouter: () => mockRouter }));
+let mockParams: Record<string, string> = {};
+jest.mock('expo-router', () => ({
+  useRouter: () => mockRouter,
+  useLocalSearchParams: () => mockParams,
+}));
 jest.mock('expo-image', () => ({ Image: 'Image' }));
 jest.mock('expo-image-picker', () => ({
   launchImageLibraryAsync: jest.fn(),
@@ -255,6 +259,22 @@ describe('StoryComposer', () => {
       await fireEvent.press(screen.getByTestId('composer-unlink'));
     });
     expect(screen.queryByTestId('composer-linked')).toBeNull();
+  });
+
+  // Business Stories B6: «نشر قصة تم البيع», from closing the ad
+  it('opened for a closed ad: already linked to it, and published so', async () => {
+    mockParams = { propertyId: 'closed-1', propertyLabel: 'تم البيع · بيت · حولي' };
+    const screen = await renderComposer();
+    await pick(screen);
+    expect(screen.getByTestId('composer-linked')).toHaveTextContent(/تم البيع · بيت · حولي/);
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('composer-publish'));
+    });
+    expect(storiesService.publish).toHaveBeenCalledWith(
+      's1',
+      expect.objectContaining({ propertyId: 'closed-1' }),
+    );
+    mockParams = {};
   });
 
   it('× on the preview goes back to choosing', async () => {

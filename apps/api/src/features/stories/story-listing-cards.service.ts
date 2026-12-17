@@ -26,7 +26,8 @@ export class StoryListingCardsService {
     if (!(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, userId))) {
       return answer;
     }
-    const links = collectPropertyLinks(answer);
+    await this.fillClosed(answer);
+    const links = collectPropertyLinks(answer).filter((link) => !link.closed);
     if (links.length === 0) return answer;
 
     const rows = await this.prisma.property.findMany({
@@ -49,6 +50,93 @@ export class StoryListingCardsService {
     }
     return answer;
   }
+
+  /**
+   * B6: a story whose listing closed or expired has no link in the answer;
+   * it gets one saying so, without the price. Sold, rented or exchanged
+   * when its author closed it that way, else just not available.
+   */
+  private async fillClosed(answer: unknown): Promise<void> {
+    const unlinked = collectUnlinkedStories(answer);
+    if (unlinked.length === 0) return;
+    const rows = await this.prisma.story.findMany({
+      where: {
+        id: { in: [...new Set(unlinked.map((s) => s.id))] },
+        property: { status: { in: ['CLOSED', 'EXPIRED'] } },
+      },
+      select: {
+        id: true,
+        identityId: true,
+        property: {
+          select: {
+            id: true,
+            type: true,
+            category: true,
+            location: true,
+            images: true,
+            status: true,
+            identityId: true,
+            closing: { select: { reason: true } },
+          },
+        },
+      },
+    });
+    const byStory = new Map(rows.map((r) => [r.id, r]));
+    for (const story of unlinked) {
+      const row = byStory.get(story.id);
+      const p = row?.property;
+      if (!p || p.identityId !== row.identityId) continue;
+      const reason = p.status === 'CLOSED' ? p.closing?.reason : undefined;
+      story.property = {
+        id: p.id,
+        type: p.type,
+        category: p.category,
+        location: p.location,
+        coverUrl: p.images[0] ?? null,
+        closed: reason && reason !== 'OTHER' ? reason : 'UNAVAILABLE',
+      };
+    }
+  }
+}
+
+interface UnlinkedStory {
+  id: string;
+  property: StoryPropertyLinkDto | null;
+}
+
+/** Every story in an answer with no listing link, whatever its nesting. */
+export function collectUnlinkedStories(value: unknown): UnlinkedStory[] {
+  const found: UnlinkedStory[] = [];
+  visitObjects(value, (node) => {
+    if (
+      typeof node.id === 'string' &&
+      'mediaUrl' in node &&
+      node.property === null
+    ) {
+      found.push(node as unknown as UnlinkedStory);
+    }
+  });
+  return found;
+}
+
+/** Every plain object inside a value, each once. */
+function visitObjects(
+  value: unknown,
+  onObject: (node: Record<string, unknown>) => void,
+): void {
+  const seen = new Set<object>();
+  const visit = (node: unknown): void => {
+    if (node === null || typeof node !== 'object' || seen.has(node)) return;
+    seen.add(node);
+    if (node instanceof Date) return;
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    onObject(node as Record<string, unknown>);
+    Object.values(node).forEach(visit);
+  };
+  visit(value);
 }
 
 /**
@@ -57,23 +145,9 @@ export class StoryListingCardsService {
  */
 export function collectPropertyLinks(value: unknown): StoryPropertyLinkDto[] {
   const found: StoryPropertyLinkDto[] = [];
-  const seen = new Set<object>();
-  const visit = (node: unknown): void => {
-    if (node === null || typeof node !== 'object' || seen.has(node)) return;
-    seen.add(node);
-    if (Array.isArray(node)) {
-      node.forEach(visit);
-      return;
-    }
-    if (node instanceof Date) return;
-    const record = node as Record<string, unknown>;
-    const property = record.property;
-    if (isPropertyLink(property)) found.push(property);
-    for (const [key, child] of Object.entries(record)) {
-      if (key !== 'property') visit(child);
-    }
-  };
-  visit(value);
+  visitObjects(value, (node) => {
+    if (isPropertyLink(node.property)) found.push(node.property);
+  });
   return found;
 }
 

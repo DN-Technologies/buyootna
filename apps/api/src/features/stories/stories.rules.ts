@@ -74,14 +74,24 @@ export async function assertWithinLimits(
   }
 }
 
-/** A story may link only to one of its author's own active listings. */
+/**
+ * A story may link only to one of its author's own active listings, or one
+ * it closed with a deal («نشر قصة تم البيع», Business Stories B6).
+ */
 export async function assertOwnListing(
   db: Db,
   propertyId: string,
   identityId: string,
 ): Promise<void> {
   const property = await db.property.findFirst({
-    where: { id: propertyId, identityId, status: 'ACTIVE' },
+    where: {
+      id: propertyId,
+      identityId,
+      OR: [
+        { status: 'ACTIVE' },
+        { status: 'CLOSED', closing: { reason: { not: 'OTHER' } } },
+      ],
+    },
     select: { id: true },
   });
   if (!property) throw propertyNotOwn();

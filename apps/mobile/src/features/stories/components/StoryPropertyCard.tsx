@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { CLOSED_LABEL } from '@/features/business-stories/closing/strings';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
@@ -15,7 +16,8 @@ import { STORY_GLASS } from './composer/storyGlass';
  * Business Stories B1: the story's listing as a card (photo, what and
  * where, price, size and rooms), read live from the listing. Tapping it
  * opens the listing. Shown instead of the «عرض الإعلان» pill while the
- * `business-stories` flag is on.
+ * `business-stories` flag is on. A listing no longer on the market (B6)
+ * shows «تم البيع» / «تم التأجير» / «غير متاح» for its price and opens nothing.
  */
 export default function StoryPropertyCard({
   property,
@@ -31,15 +33,21 @@ export default function StoryPropertyCard({
     .filter(Boolean)
     .join(' ');
   const facts = storyCardFacts(property);
+  const { closed } = property;
   const hasPrice = typeof property.price === 'number' && property.price > 0;
 
   return (
     <TouchableOpacity
       testID="story-property-card"
       onPress={() => onOpen(property.id)}
+      disabled={!!closed}
       activeOpacity={0.85}
-      accessibilityRole="button"
-      accessibilityLabel={`عرض الإعلان: ${title}، ${property.location}`}
+      accessibilityRole={closed ? undefined : 'button'}
+      accessibilityLabel={
+        closed
+          ? `${CLOSED_LABEL[closed]}: ${title}، ${property.location}`
+          : `عرض الإعلان: ${title}، ${property.location}`
+      }
       className="flex-row items-center gap-3 rounded-2xl p-2"
       style={STORY_GLASS}
     >
@@ -62,7 +70,18 @@ export default function StoryPropertyCard({
           {title}
           {property.location ? ` · ${property.location}` : ''}
         </Text>
-        {hasPrice ? (
+        {closed ? (
+          <View
+            testID="story-property-closed"
+            className={`mt-1 self-start rounded-full px-3 py-0.5 ${
+              closed === 'UNAVAILABLE' ? 'bg-white/20' : 'bg-[#9C1E28]'
+            }`}
+          >
+            <Text className="font-cairo-bold text-[13px] leading-[20px] text-white">
+              {CLOSED_LABEL[closed]}
+            </Text>
+          </View>
+        ) : hasPrice ? (
           <Text
             testID="story-property-price"
             className="text-left font-cairo-bold text-[16px] leading-[24px] text-white"
@@ -84,14 +103,14 @@ export default function StoryPropertyCard({
           </Text>
         )}
       </View>
-      <Feather name="chevron-left" size={20} color="#FFFFFF" />
+      {!closed && <Feather name="chevron-left" size={20} color="#FFFFFF" />}
     </TouchableOpacity>
   );
 }
 
 /** Whether the server sent the card's fields (flag on for this account). */
 export function hasStoryCard(p: StoryPropertyLink): boolean {
-  return 'price' in p;
+  return 'price' in p || !!p.closed;
 }
 
 /** «120 م² · 3 غرف · 2 حمامات», only what the listing has (Western digits). */

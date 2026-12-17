@@ -26,7 +26,9 @@ export type NotificationType =
   // The verified company's/office's licence expires within 30 days
   | 'IDENTITY_LICENSE_EXPIRING'
   // The office's live ads that end within days
-  | 'AD_EXPIRING';
+  | 'AD_EXPIRING'
+  // Business Stories B6: an ad expired while its story is live
+  | 'STORY_LISTING_CLOSED';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {

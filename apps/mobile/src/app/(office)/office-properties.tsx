@@ -22,9 +22,9 @@ import OwnerGovernorateCard from '@/features/office/properties/components/OwnerG
 import UnderlineTabs from '@/features/office/properties/components/UnderlineTabs';
 import {
   governorateSummaries,
-  markDoneLabel,
   type OfficeTab,
 } from '@/features/office/properties/officeProperties';
+import { useCloseAd } from '@/features/office/properties/useCloseAd';
 import {
   useOfficeBulkActions,
   useOfficeProperties,
@@ -125,16 +125,7 @@ export default function OfficePropertiesScreen() {
           ]
         : [];
 
-  const markDone = (propertyId: string) => {
-    const ad = data.ads.find((a) => a.id === propertyId);
-    if (!ad) return;
-    sheets.current?.confirm(
-      { kind: 'markDone', label: markDoneLabel(ad) },
-      async () => {
-        if (await bulk.markDone(propertyId)) triggerToast('تم نقل الإعلان إلى المؤرشفة');
-      },
-    );
-  };
+  const closing = useCloseAd({ ads: data.ads, sheets, bulk, notify: triggerToast });
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -226,7 +217,8 @@ export default function OfficePropertiesScreen() {
       </ContentContainer>
 
       <OptionsMenu visible={menuOpen} items={menuItems} onClose={() => setMenuOpen(false)} />
-      <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={markDone} />
+      <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={closing.closeAd} />
+      {closing.sheet}
       {newAd.sheets}
       <ActivitySuccessToast
         visible={toast.showToast}

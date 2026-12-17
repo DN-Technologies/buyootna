@@ -148,3 +148,41 @@ describe('storyCardFacts', () => {
     ]);
   });
 });
+
+describe('StoryFooter: a closed listing (Business Stories B6)', () => {
+  beforeEach(() => {
+    mockFlagOn = true;
+  });
+  afterEach(() => {
+    mockFlagOn = false;
+  });
+
+  it.each([
+    ['SOLD', 'تم البيع'],
+    ['RENTED', 'تم التأجير'],
+    ['EXCHANGED', 'تمت المبادلة'],
+    ['UNAVAILABLE', 'غير متاح'],
+  ] as const)('%s: «%s» for the price, nothing to open, ask or book', async (closed, label) => {
+    const onOpenProperty = jest.fn();
+    await render(
+      <StoryFooter
+        story={story({ ...link, closed })}
+        onOpenProperty={onOpenProperty}
+        onReply={jest.fn()}
+        replying={false}
+        onRequestDetails={jest.fn()}
+        onBookViewing={jest.fn()}
+        interest={{ on: false, onToggle: jest.fn() }}
+      />,
+    );
+    expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.queryByText('السعر غير معلن')).toBeNull();
+    expect(screen.queryByTestId('story-request-details')).toBeNull();
+    expect(screen.queryByTestId('story-book-viewing')).toBeNull();
+    expect(screen.queryByTestId('story-interest')).toBeNull();
+    await fireEvent.press(screen.getByTestId('story-property-card'));
+    expect(onOpenProperty).not.toHaveBeenCalled();
+    // The business can still be written to
+    expect(screen.getByTestId('story-reply')).toBeTruthy();
+  });
+});

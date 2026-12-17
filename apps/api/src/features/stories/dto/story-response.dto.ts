@@ -64,6 +64,13 @@ export class StoryPropertyLinkDto {
 
   @ApiPropertyOptional({ nullable: true })
   baths?: number | null;
+
+  // Business Stories B6, flag on only: the listing is no longer on the
+  // market (sent without its price)
+  @ApiPropertyOptional({
+    enum: ['SOLD', 'RENTED', 'EXCHANGED', 'UNAVAILABLE'],
+  })
+  closed?: 'SOLD' | 'RENTED' | 'EXCHANGED' | 'UNAVAILABLE';
 }
 
 export class StoryAuthorDto {

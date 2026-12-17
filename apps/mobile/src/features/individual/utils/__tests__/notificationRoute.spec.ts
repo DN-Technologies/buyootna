@@ -30,6 +30,13 @@ describe('getNotificationRoute', () => {
     expect(opensAsPersona('AD_EXPIRING')).toBe(true);
   });
 
+  it('opens the story whose ad expired, as that business', () => {
+    const route = '/stories/biz?source=archive&storyId=s1';
+    const notice = notification({ type: 'STORY_LISTING_CLOSED', data: { route } });
+    expect(getNotificationRoute(notice)).toBe(route);
+    expect(opensAsPersona('STORY_LISTING_CLOSED')).toBe(true);
+  });
+
   it('opens nothing for an alert match without link data (older rows)', () => {
     expect(getNotificationRoute(notification({ data: null }))).toBeNull();
   });

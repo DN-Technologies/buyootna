@@ -82,6 +82,8 @@ model Property {
   reports            Report[]
   // Stories that link to this listing
   stories            Story[]
+  // Business Stories B6: how it was closed (only while it's CLOSED)
+  closing            ListingClosing?
   // Reels that link to this listing
   reels              Reel[]
   featureInvoices    Invoice[]
@@ -123,4 +125,22 @@ model PropertyDeletionLog {
   deletedByAdminId String?
 
   @@index([identityId])
+}
+
+enum ListingCloseReason {
+  SOLD
+  RENTED
+  EXCHANGED
+  // Closed without a deal
+  OTHER
+}
+
+// Business Stories B6: why a listing was closed, for «تم البيع» on its
+// stories. Its own table, not a column: the ad's answers include the whole
+// row, and must not change while the flag is off (decision 11)
+model ListingClosing {
+  propertyId String             @id
+  property   Property           @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  reason     ListingCloseReason
+  closedAt   DateTime           @default(now())
 }

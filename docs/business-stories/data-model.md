@@ -136,10 +136,11 @@ model ViewingAvailability {            // weekly windows per business (optionall
 
 ### B6 / B5 Listing changes
 ```prisma
-enum ListingCloseReason { SOLD RENTED OTHER }
-// on Property: closedReason ListingCloseReason?
+enum ListingCloseReason { SOLD RENTED EXCHANGED OTHER }
+// its own table, not a column on Property (decision 36)
+model ListingClosing { propertyId String @id; reason ListingCloseReason; closedAt DateTime @default(now()) }
 model PropertyPriceChange { id String @id @default(uuid()); propertyId String; oldPrice Float; newPrice Float; changedAt DateTime @default(now()); @@index([propertyId, changedAt]) }
-// on Story: kind StoryKind @default(STANDARD)   // STANDARD PRICE_DROP CLOSED_DEAL INVESTMENT TOUR
+// on Story: kind StoryKind @default(STANDARD)   // STANDARD PRICE_DROP INVESTMENT TOUR (a closed deal needs none, decision 37)
 ```
 
 ### D1 Preferences

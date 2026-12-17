@@ -32,9 +32,9 @@ import {
   type GovernorateAdFilter,
   governorateAds,
   type GovernorateAdSort,
-  markDoneLabel,
   visibleAds,
 } from '@/features/office/properties/officeProperties';
+import { useCloseAd } from '@/features/office/properties/useCloseAd';
 import {
   useOfficeBulkActions,
   useOfficeProperties,
@@ -167,13 +167,7 @@ export default function OfficeGovernorateAdsScreen() {
       return next;
     });
 
-  const markDone = (propertyId: string) => {
-    const ad = inGovernorate.find((a) => a.id === propertyId);
-    if (!ad) return;
-    sheets.current?.confirm({ kind: 'markDone', label: markDoneLabel(ad) }, async () => {
-      if (await bulk.markDone(propertyId)) triggerToast('تم نقل الإعلان إلى المؤرشفة');
-    });
-  };
+  const closing = useCloseAd({ ads: inGovernorate, sheets, bulk, notify: triggerToast });
 
   const dealTabs = OFFICE_DEAL_TABS.map((t) => ({
     id: t.id,
@@ -335,7 +329,8 @@ export default function OfficeGovernorateAdsScreen() {
         selectedItem={area ?? { id: '', label: 'الكل' }}
         onSelect={(item) => setAreaId(item.id || null)}
       />
-      <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={markDone} />
+      <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={closing.closeAd} />
+      {closing.sheet}
       {newAd.sheets}
       <ActivitySuccessToast
         visible={toast.showToast}

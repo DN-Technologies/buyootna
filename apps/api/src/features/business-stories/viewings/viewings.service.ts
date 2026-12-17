@@ -12,6 +12,7 @@ import { ChatService } from '../../chat/chat.service';
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { advanceLead } from '../leads/lead-progress';
+import { assertListingOpen } from '../listings/listing-state';
 import {
   freeSlots,
   isSlot,
@@ -221,6 +222,7 @@ export class ViewingsService {
     });
     if (!story) throw new NotFoundException(VIEWINGS_TEXT.notFound);
     const p = story.property;
+    assertListingOpen(p, story.identityId);
     if (!p || p.status !== 'ACTIVE' || p.identityId !== story.identityId) {
       throw new BadRequestException(VIEWINGS_TEXT.noListing);
     }

@@ -21,7 +21,8 @@ import { StoryListingCardsService } from './story-listing-cards.service';
     StoriesCleanupService,
     StoryListingCardsService,
   ],
-  // Reels reuse the upload slot and the file checks
-  exports: [StoriesMediaService],
+  // Reels reuse the upload slot and the file checks; Business Stories B6
+  // deletes a closed listing's stories
+  exports: [StoriesMediaService, StoriesService],
 })
 export class StoriesModule {}

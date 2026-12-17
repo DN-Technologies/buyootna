@@ -19,7 +19,10 @@ const VERIFICATION_PAGE: Partial<
 
 /** Notices opened as the persona they're for (see openAsPersona). */
 export const opensAsPersona = (type: NotificationType) =>
-  type === 'REQUEST_RECEIVED' || type === 'AD_EXPIRING' || type in VERIFICATION_PAGE;
+  type === 'REQUEST_RECEIVED' ||
+  type === 'AD_EXPIRING' ||
+  type === 'STORY_LISTING_CLOSED' ||
+  type in VERIFICATION_PAGE;
 
 /**
  * Screen a notification opens when tapped, or null if it only marks read.
@@ -60,6 +63,11 @@ export function getNotificationRoute(
   // The office's ads about to end: «عقارات المكتب»
   if (notification.type === 'AD_EXPIRING') {
     return '/(office)/office-properties';
+  }
+  // An ad expired under its live story: that story, to delete or keep
+  if (notification.type === 'STORY_LISTING_CLOSED') {
+    const route = notification.data?.route;
+    return typeof route === 'string' && route.startsWith('/') ? route : null;
   }
   // Security alert: open Active Devices so an unknown device can be removed
   if (notification.type === 'NEW_DEVICE_LOGIN') {
