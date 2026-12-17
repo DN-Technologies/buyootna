@@ -186,3 +186,25 @@ describe('StoryFooter: a closed listing (Business Stories B6)', () => {
     expect(screen.getByTestId('story-reply')).toBeTruthy();
   });
 });
+
+describe('StoryFooter: a price drop (Business Stories B5)', () => {
+  beforeEach(() => {
+    mockFlagOn = true;
+  });
+  afterEach(() => {
+    mockFlagOn = false;
+  });
+
+  it('shows the old price struck through and the percent off', async () => {
+    await renderFooter({ ...card, oldPrice: 100000 });
+    expect(screen.getByText('85,000 د.ك')).toBeTruthy();
+    expect(screen.getByTestId('story-property-old-price')).toHaveTextContent('100,000');
+    expect(screen.getByTestId('story-property-off')).toHaveTextContent('-15%');
+  });
+
+  it.each([undefined, 85000, 80000])('old price %p: nothing to show', async (oldPrice) => {
+    await renderFooter({ ...card, oldPrice });
+    expect(screen.queryByTestId('story-property-old-price')).toBeNull();
+    expect(screen.queryByTestId('story-property-off')).toBeNull();
+  });
+});

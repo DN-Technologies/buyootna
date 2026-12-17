@@ -87,6 +87,33 @@ describe('PropertiesMutationsService clear price', () => {
     });
   });
 
+  // Business Stories B5
+  describe('the price history', () => {
+    const live = { type: 'SALE', price: 90000, description: 'شقة' };
+
+    it('an edit of a live ad hands over what it was and what it is', async () => {
+      h.owned('ACTIVE', live, OFFICE);
+      const after = { id: 'prop-1', status: 'ACTIVE', type: 'SALE', price: 80 };
+      h.property.update.mockResolvedValue(after);
+      await h.service.update(OFFICE, 'prop-1', { price: 80 });
+      expect(h.priceHistory.record).toHaveBeenCalledWith(
+        OFFICE,
+        'prop-1',
+        expect.objectContaining({ type: 'SALE', price: 90000 }),
+        after,
+      );
+    });
+
+    it.each(['DRAFT', 'EXPIRED'])(
+      'not of a %s one: nobody saw that price',
+      async (status) => {
+        h.owned(status, live, OFFICE);
+        await h.service.update(OFFICE, 'prop-1', { price: 80 });
+        expect(h.priceHistory.record).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   // QA: «سعر غير معلن» on an edit was ignored; the ad kept its old price
   describe('an edit to «سعر غير معلن»', () => {
     it("clears the price and the income of an individual's ad", async () => {

@@ -123,6 +123,45 @@ describe('StoriesService: publishing with Business Stories', () => {
       expect(prisma.storyPoll.create).not.toHaveBeenCalled();
     });
 
+    it('«تخفيض السعر»: the server’s own prices are written (B5)', async () => {
+      prisma.property.findFirst.mockResolvedValue({
+        id: 'p',
+        price: 80,
+        priceChanges: [{ oldPrice: 100, newPrice: 80, changedAt: NOW }],
+      });
+      const propertyId = '33333333-3333-4333-8333-333333333333';
+      await service.publish(
+        STORY,
+        AUTHOR,
+        { propertyId, priceDrop: true },
+        NOW,
+      );
+      expect(prisma.storyPriceDrop.create).toHaveBeenCalledWith({
+        data: { storyId: STORY, oldPrice: 100, newPrice: 80 },
+      });
+    });
+
+    it('raised again since: refused before the file is checked (B5)', async () => {
+      prisma.property.findFirst.mockResolvedValue({
+        id: 'p',
+        price: 100,
+        priceChanges: [{ oldPrice: 100, newPrice: 80, changedAt: NOW }],
+      });
+      await expect(
+        service.publish(
+          STORY,
+          AUTHOR,
+          {
+            propertyId: '33333333-3333-4333-8333-333333333333',
+            priceDrop: true,
+          },
+          NOW,
+        ),
+      ).rejects.toThrow('لا يوجد تخفيض حالي');
+      expect(media.checkImage).not.toHaveBeenCalled();
+      expect(prisma.storyPriceDrop.create).not.toHaveBeenCalled();
+    });
+
     it('no poll: none written', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyPoll.create).not.toHaveBeenCalled();

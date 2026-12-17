@@ -11,7 +11,7 @@ import {
   type TrimRange,
 } from '../../videoEditor';
 import ComposerBottomBar from './ComposerBottomBar';
-import ComposerChips from './ComposerChips';
+import ComposerChips, { type ComposerChipsProps } from './ComposerChips';
 import ComposerTopBar from './ComposerTopBar';
 import PreviewVideo from './PreviewVideo';
 import { STORY_SCRIM } from './storyGlass';
@@ -50,6 +50,8 @@ export interface ComposerPreviewProps {
   // Business Stories C3 «الأسئلة» (flag on only): the switch and its chip
   onToggleQuestions?: () => void;
   questionsOn?: boolean;
+  // Business Stories B5 «تخفيض السعر» (flag on only)
+  priceDrop?: ComposerChipsProps['priceDrop'];
 }
 
 /**
@@ -83,6 +85,7 @@ export default function ComposerPreview({
   pollLabel = null,
   onToggleQuestions,
   questionsOn = false,
+  priceDrop,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -144,6 +147,7 @@ export default function ComposerPreview({
           pollLabel={pollLabel}
           onToggleQuestions={onToggleQuestions}
           questionsOn={questionsOn}
+          priceDrop={priceDrop}
         />
         <ComposerBottomBar
           busy={busy}

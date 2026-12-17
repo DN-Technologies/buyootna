@@ -143,12 +143,13 @@ export class StoriesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: PublishStoryDto,
   ) {
-    // A private audience (A1), a poll (B2) and questions (C3) are Business
-    // Stories features: refused while the flag is off for this account
+    // A private audience (A1), a poll (B2), questions (C3) and a price drop
+    // (B5) are Business Stories features: refused while the flag is off for this account
     if (
       (dto.audience && dto.audience.mode !== 'EVERYONE') ||
       dto.poll ||
-      dto.questionsEnabled
+      dto.questionsEnabled ||
+      dto.priceDrop
     ) {
       if (
         !(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, reqUser.userId))

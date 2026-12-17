@@ -1,3 +1,4 @@
+import { PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 
 import { ComposerChip } from './ComposerGlass';
@@ -12,11 +13,18 @@ export interface ComposerChipsProps {
   pollLabel: string | null;
   onToggleQuestions?: () => void;
   questionsOn: boolean;
+  // B5: the discount shown, and the clients who asked about the ad before
+  priceDrop?: {
+    percent: number | null;
+    remove: () => void;
+    interested: { count: number; on: boolean; onToggle: () => void } | null;
+  };
 }
 
 /**
  * What's set on the story, as white chips above the caption: a private
- * audience (A1), questions open (C3), the poll (B2), the linked listing.
+ * audience (A1), questions open (C3), the poll (B2), a price drop (B5), the
+ * linked listing.
  */
 export default function ComposerChips({
   busy,
@@ -28,6 +36,7 @@ export default function ComposerChips({
   pollLabel,
   onToggleQuestions,
   questionsOn,
+  priceDrop,
 }: ComposerChipsProps) {
   return (
     <>
@@ -59,6 +68,26 @@ export default function ComposerChips({
           disabled={busy}
         />
       )}
+      {priceDrop?.interested && (
+        <ComposerChip
+          testID="composer-interested-chip"
+          icon={priceDrop.interested.on ? 'lock' : 'users'}
+          label={PRICE_DROP_TEXT.interested(priceDrop.interested.count)}
+          onPress={priceDrop.interested.onToggle}
+          disabled={busy}
+          trailingX={priceDrop.interested.on}
+        />
+      )}
+      {priceDrop?.percent ? (
+        <ComposerChip
+          testID="composer-price-drop"
+          icon="trending-down"
+          label={PRICE_DROP_TEXT.chip(priceDrop.percent)}
+          onPress={priceDrop.remove}
+          disabled={busy}
+          trailingX
+        />
+      ) : null}
       {linkedLabel && (
         <ComposerChip
           testID="composer-linked"

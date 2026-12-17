@@ -86,6 +86,8 @@ export async function publishStory(
     poll?: StoryPollInput;
     // Business Stories C3 «الأسئلة»
     questionsEnabled?: boolean;
+    // Business Stories B5 «تخفيض السعر»
+    priceDrop?: boolean;
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
@@ -98,6 +100,7 @@ export async function publishStory(
     ...audienceBody(details.audience),
     ...(details.poll ? { poll: details.poll } : {}),
     ...(details.questionsEnabled ? { questionsEnabled: true } : {}),
+    ...(details.priceDrop ? { priceDrop: true } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];

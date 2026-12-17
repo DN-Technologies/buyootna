@@ -4,6 +4,7 @@ import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
 import { lockKeys } from '../identities/persona-rules';
+import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import { resolveStoryAudience } from '../business-stories/audience/story-audience.resolver';
 import { CreateStoryUploadDto } from './dto/create-story-upload.dto';
 import { PublishStoryDto } from './dto/publish-story.dto';
@@ -191,6 +192,10 @@ export class StoriesPublishing {
     if (dto.propertyId) {
       await assertOwnListing(this.prisma, dto.propertyId, identityId);
     }
+    // B5: the prices are the server's own, from the ad's history
+    const drop = dto.priceDrop
+      ? await requirePriceDrop(this.prisma, dto.propertyId, identityId, now)
+      : null;
     // A private story's people, checked before reading S3 (an empty
     // audience is refused); written with the publish below
     const audience = dto.audience
@@ -241,6 +246,15 @@ export class StoriesPublishing {
             question: dto.poll.question,
             options: dto.poll.options,
             showResults: dto.poll.showResults ?? true,
+          },
+        });
+      }
+      if (result.count > 0 && drop) {
+        await tx.storyPriceDrop.create({
+          data: {
+            storyId: id,
+            oldPrice: drop.oldPrice,
+            newPrice: drop.newPrice,
           },
         });
       }

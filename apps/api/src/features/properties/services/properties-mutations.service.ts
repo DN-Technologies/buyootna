@@ -10,6 +10,7 @@ import { PrismaService } from 'src/core/prisma/prisma.service';
 import { AlertMatchingService } from '../../alerts/alert-matching.service';
 import { CreatePropertyDto } from '../dto/create-property.dto';
 import { UpdatePropertyDto } from '../dto/update-property.dto';
+import { PriceHistoryService } from './price-history.service';
 import { PropertiesQuotaService } from './properties-quota.service';
 import { generateReferenceNumber } from './property-formatting.util';
 import { assertApprovedProvider } from '../../identities/persona-rules';
@@ -52,6 +53,7 @@ export class PropertiesMutationsService {
     private readonly prisma: PrismaService,
     private readonly quotaService: PropertiesQuotaService,
     private readonly alertMatching: AlertMatchingService,
+    private readonly priceHistory: PriceHistoryService,
   ) {}
 
   // A listing just went live: notify matching alerts. Runs after the
@@ -358,6 +360,18 @@ export class PropertiesMutationsService {
       existingProperty.status !== ListingStatus.ACTIVE
     ) {
       this.notifyAlertMatches(propertyId);
+    }
+    // Live before and after: a price people saw (Business Stories B5)
+    if (
+      newStatus === ListingStatus.ACTIVE &&
+      existingProperty.status === ListingStatus.ACTIVE
+    ) {
+      await this.priceHistory.record(
+        identityId,
+        propertyId,
+        existingProperty,
+        updatedProperty,
+      );
     }
 
     return {

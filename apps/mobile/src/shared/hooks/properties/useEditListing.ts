@@ -4,12 +4,16 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { offerPriceDropStory } from '@/features/business-stories/priceDrop/offerPriceDropStory';
 import { propertiesService } from '@/shared/api/properties.service';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import {
   isListingFormValid,
   useListingStore,
 } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
+import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
 import { hasListingChanges } from '@/shared/utils/listingChanges';
 import { notifyListingUpdated } from '@/shared/utils/listingUpdated';
 import { refreshEditedAd } from '@/shared/utils/refreshEditedAd';
@@ -27,6 +31,12 @@ export function useEditListing(id: string | undefined) {
   const queryClient = useQueryClient();
   const form = useListingStore();
   const { populateFromProperty, resetForm, buildApiPayload, images } = form;
+
+  // Business Stories B5: companies and offices post stories
+  const personaType = useAuthStore((s) => s.activeIdentity?.type);
+  const storiesOn =
+    useFeatureFlag('business-stories') &&
+    (personaType === 'OFFICE' || personaType === 'COMPANY');
 
   const [saveLoading, setSaveLoading] = useState(false);
   const isSavedRef = useRef(false);
@@ -131,6 +141,16 @@ export function useEditListing(id: string | undefined) {
       notifyListingUpdated();
       if (router.canGoBack()) router.back();
       else router.replace('/');
+
+      const oldPrice = initialProperty?.price;
+      if (storiesOn && oldPrice && payload.price && payload.price < oldPrice) {
+        void offerPriceDropStory({
+          id,
+          label: [getArabicCategoryLabel(payload.category), payload.location]
+            .filter(Boolean)
+            .join(' · '),
+        });
+      }
     } catch (error) {
       console.error('Failed to update property listing:', error);
       // The API's reason when it gives one (PRICE_REQUIRED, PRICE_NOT_CLEAR…),

@@ -1,30 +1,30 @@
 model Property {
-  id                 String           @id @default(uuid())
-  referenceNumber    Int              @unique
+  id                 String               @id @default(uuid())
+  referenceNumber    Int                  @unique
   type               ListingType
   category           PropertyCategory
-  isFeatured         Boolean          @default(false)
+  isFeatured         Boolean              @default(false)
   featuredUntil      DateTime?
-  isPriority         Boolean          @default(false)
+  isPriority         Boolean              @default(false)
   price              Float?
-  beds               Int?             @default(1)
-  baths              Int?             @default(1)
+  beds               Int?                 @default(1)
+  baths              Int?                 @default(1)
   location           String
   description        String
   images             String[]
-  createdAt          DateTime         @default(now())
-  updatedAt          DateTime         @updatedAt
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
   // When the ad last went live (first publish, publishing a draft, or
   // republishing an archived ad). Listings sort by it; createdAt stays the
   // true creation date. Null for drafts never published.
   publishedAt        DateTime?
-  views              Int              @default(0)
+  views              Int                  @default(0)
   areaId             String?
   areaSize           Float?
   auctionStatus      AuctionStatus?
   endDate            DateTime?
   floors             Int?
-  features           Json             @default("[]")
+  features           Json                 @default("[]")
   governorateId      String?
   requestYear        Int?
   requiredYear       Int?
@@ -37,8 +37,8 @@ model Property {
   longitude          Float?
   propertyAge        Int?
   propertyIncome     Float?
-  status             ListingStatus    @default(DRAFT)
-  isHidden           Boolean          @default(false)
+  status             ListingStatus        @default(DRAFT)
+  isHidden           Boolean              @default(false)
   additionalExpenses String?
   automatedNumber    String?
   phoneNumber        String?
@@ -47,8 +47,8 @@ model Property {
   // «طرق التواصل» chosen when the ad was made: off hides «اتصال» /
   // «واتساب» on it, and with both off its numbers aren't sent at all (QA:
   // they showed though switched off). Older ads keep both on
-  showPhone          Boolean          @default(true)
-  showWhatsapp       Boolean          @default(true)
+  showPhone          Boolean              @default(true)
+  showWhatsapp       Boolean              @default(true)
   // حالة التخصيص, free text on exchange ads
   allocationStatus   String?
   rentConditions     String?
@@ -70,12 +70,12 @@ model Property {
   // An individual declared they own the property (Ministry of Commerce rule)
   isOwner            Boolean?
   planSlotId         String?
-  planSlot           UserPlanSlot?    @relation(fields: [planSlotId], references: [id])
+  planSlot           UserPlanSlot?        @relation(fields: [planSlotId], references: [id])
   // One per publish attempt, sent by the app: a repeated request with the
   // same key returns the ad it already created instead of spending again
   submissionKey      String?
-  area               Area?            @relation(fields: [areaId], references: [id])
-  governorate        Governorate?     @relation(fields: [governorateId], references: [id])
+  area               Area?                @relation(fields: [areaId], references: [id])
+  governorate        Governorate?         @relation(fields: [governorateId], references: [id])
   favorites          Favorite[]
   conversations      Conversation[]
   alertMatches       AlertMatch[]
@@ -84,6 +84,8 @@ model Property {
   stories            Story[]
   // Business Stories B6: how it was closed (only while it's CLOSED)
   closing            ListingClosing?
+  // Business Stories B5: its price changes while live
+  priceChanges       ListingPriceChange[]
   // Reels that link to this listing
   reels              Reel[]
   featureInvoices    Invoice[]
@@ -143,4 +145,17 @@ model ListingClosing {
   property   Property           @relation(fields: [propertyId], references: [id], onDelete: Cascade)
   reason     ListingCloseReason
   closedAt   DateTime           @default(now())
+}
+
+// Business Stories B5: each price change of a company's or office's live
+// ad, up or down, so a «تخفيض السعر» story can only show a price it had
+model ListingPriceChange {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  oldPrice   Float
+  newPrice   Float
+  changedAt  DateTime @default(now())
+
+  @@index([propertyId, changedAt])
 }

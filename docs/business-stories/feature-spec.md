@@ -165,7 +165,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Chapters show and seek on iOS and Android.
 16. M · 17. expo-video seek accuracy on Android.
 
-### B5 · Price drop stories
+### B5 · Price drop stories · ✅ Done (decisions 41–45 replace points 6–9 and 12 where they differ)
 1. B5 · 2. Price drop (تخفيض السعر)
 3. Promote a reduced listing honestly.
 4. When I lower a price, the app suggests a «تخفيض السعر» story showing old → new price and suggests clients who showed interest.

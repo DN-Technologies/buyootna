@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   Param,
   ParseUUIDPipe,
   Post,
@@ -17,9 +18,10 @@ import type { RequestUser } from '../../auth/strategies/jwt.strategy';
 import { BusinessStoriesGuard } from '../business-stories.guard';
 import { CloseListingDto } from './listings.dto';
 import { ListingsService } from './listings.service';
+import { PriceDropsService } from './price-drops.service';
 
 /**
- * Business Stories B6 «تم البيع / تم التأجير». 404 while the
+ * Business Stories B6 «تم البيع / تم التأجير» and B5 «تخفيض السعر». 404 while the
  * `business-stories` flag is off for the caller.
  */
 @ApiTags('Business Stories: listings')
@@ -27,7 +29,23 @@ import { ListingsService } from './listings.service';
 @UseGuards(AuthGuard('jwt'), BusinessStoriesGuard)
 @Controller('business-stories/listings')
 export class ListingsController {
-  constructor(private readonly listings: ListingsService) {}
+  constructor(
+    private readonly listings: ListingsService,
+    private readonly priceDrops: PriceDropsService,
+  ) {}
+
+  @Get(':id/price-drop')
+  @ApiOperation({
+    summary:
+      'Your ad’s recent price drop, if any, and your clients who asked about it or one like it',
+  })
+  @ApiCommonErrors()
+  priceDrop(
+    @CurrentUser() u: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.priceDrops.suggestion(u, id);
+  }
 
   @Post(':id/close')
   @ApiOperation({

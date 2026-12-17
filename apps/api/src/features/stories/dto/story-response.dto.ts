@@ -65,6 +65,11 @@ export class StoryPropertyLinkDto {
   @ApiPropertyOptional({ nullable: true })
   baths?: number | null;
 
+  // Business Stories B5, flag on only: on a live «تخفيض السعر» story, the
+  // price before the drop, while today's is still no higher than then
+  @ApiPropertyOptional({ description: 'KWD' })
+  oldPrice?: number;
+
   // Business Stories B6, flag on only: the listing is no longer on the
   // market (sent without its price)
   @ApiPropertyOptional({

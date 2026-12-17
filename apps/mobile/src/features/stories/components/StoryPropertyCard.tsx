@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CLOSED_LABEL } from '@/features/business-stories/closing/strings';
+import { percentOff,PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
@@ -33,7 +34,9 @@ export default function StoryPropertyCard({
     .filter(Boolean)
     .join(' ');
   const facts = storyCardFacts(property);
-  const { closed } = property;
+  const { closed, oldPrice, price } = property;
+  // B5 «تخفيض السعر»
+  const off = oldPrice && price && oldPrice > price ? percentOff(oldPrice, price) : 0;
   const hasPrice = typeof property.price === 'number' && property.price > 0;
 
   return (
@@ -82,12 +85,37 @@ export default function StoryPropertyCard({
             </Text>
           </View>
         ) : hasPrice ? (
-          <Text
-            testID="story-property-price"
-            className="text-left font-cairo-bold text-[16px] leading-[24px] text-white"
-          >
-            {formatNumber(property.price as number)} د.ك
-          </Text>
+          <View className="flex-row flex-wrap items-center gap-x-2">
+            <Text
+              testID="story-property-price"
+              className="text-left font-cairo-bold text-[16px] leading-[24px] text-white"
+            >
+              {formatNumber(property.price as number)} د.ك
+            </Text>
+            {off > 0 && (
+              <>
+                <Text
+                  testID="story-property-old-price"
+                  accessibilityLabel={`السعر السابق ${formatNumber(oldPrice as number)} د.ك`}
+                  className="font-cairo text-[13px] leading-[20px] text-white/70 line-through"
+                >
+                  {formatNumber(oldPrice as number)}
+                </Text>
+                <View
+                  testID="story-property-off"
+                  accessibilityLabel={PRICE_DROP_TEXT.chip(off)}
+                  className="rounded-full bg-[#9C1E28] px-2"
+                >
+                  <Text
+                    className="font-cairo-bold text-[12px] leading-[20px] text-white"
+                    style={{ writingDirection: 'ltr' }}
+                  >
+                    -{off}%
+                  </Text>
+                </View>
+              </>
+            )}
+          </View>
         ) : (
           <Text className="text-left font-cairo-medium text-[13px] leading-[22px] text-white/80">
             السعر غير معلن

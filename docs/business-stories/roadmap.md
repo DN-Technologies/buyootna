@@ -73,7 +73,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Close reason (`ListingClosing`, its own table, decision 36) · ☑ closed listing card «تم البيع» / «تم التأجير» / «تمت المبادلة» / «غير متاح» (from B1) · ☑ close sheet: how, then its live stories (keep / delete / announce) · ☑ refuse «مهتم», details and viewings on closed listings (409) · ☑ waiting viewings declined on closing (from B3) · ☑ hourly notice for an expired listing with live stories · ☑ tests · ☑ QA (decisions 36–40)
 
 ### 13 · B5 Price drop
-- ☐ Price history · ☐ suggestion endpoint · ☐ toast + prefilled composer · ☐ server-verified overlay · ☐ tests · ☐ QA
+- ☑ Price history (`ListingPriceChange`, live ads, flag on only) · ☑ suggestion endpoint (drop + «مهتمون سابقاً») · ☑ offer after saving a lower price, composer opened on the ad · ☑ server-worked old price on the card · ☑ tests · ☑ QA (decisions 41–45)
 
 ### 14 · D1 Preferences
 - ☐ Business-recorded preferences · ☐ customer share/revoke · ☐ consent sheet · ☐ settings screen · ☐ tests · ☐ QA
