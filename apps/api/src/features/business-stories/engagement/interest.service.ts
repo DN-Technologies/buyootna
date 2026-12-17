@@ -15,6 +15,7 @@ import {
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { advanceLead } from '../leads/lead-progress';
+import { assertListingOpen } from '../listings/listing-state';
 import { InterestNotifier } from './interest.notifier';
 
 /** «مهتم» taps a persona may make per hour (spam guard). */
@@ -76,6 +77,9 @@ export class InterestService {
       select: { id: true },
     });
     if (already) return { interested: true };
+
+    // A lead about a sold or expired listing helps nobody (B6)
+    assertListingOpen(story.property, story.identityId);
 
     const recent = await this.prisma.storyEvent.count({
       where: {

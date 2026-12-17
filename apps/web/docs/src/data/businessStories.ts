@@ -615,5 +615,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b3-viewings",
     },
+    {
+      id: "business-stories-sold-rented",
+      title: {
+        en: "B6 «تم البيع / تم التأجير»: a closed ad's stories say so, and take no more requests",
+        ar: "B6 «تم البيع / تم التأجير»: قصص الإعلان المغلق تعرض ذلك ولا تستقبل طلبات",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag. On عقارات المكتب (or a governorate), an ad's «تم البيع» / «تم التأجير» / «تمت المبادلة» opens «إغلاق الإعلان»: with the deal, or «إغلاق لسبب آخر». The ad moves to المؤرشفة, and the viewing requests still waiting on it are declined with a line in the chat (accepted ones stay). Then, if it has live stories: keep them, «حذف القصص», or after a deal «نشر قصة «تم البيع»», which opens the composer linked to the ad. Nothing is posted or deleted without a tap. On the story, the listing card shows the deal's label for the price, opens nothing, and «مهتم», «اطلب تفاصيل» and «حجز معاينة» are gone; «إرسال رسالة» stays. An ad that expired, was closed for another reason or before this feature shows «غير متاح». Republishing it brings the card back. An ad that expires under a live story sends its business one notice, opening that story.",
+        ar: "خلف مفتاح `business-stories`. في عقارات المكتب (أو محافظة) يفتح «تم البيع» / «تم التأجير» / «تمت المبادلة» نافذة «إغلاق الإعلان»: بالصفقة أو «إغلاق لسبب آخر». ينتقل الإعلان إلى المؤرشفة، وتُرفض طلبات المعاينة المنتظرة عليه مع رسالة في المحادثة (والمقبولة تبقى). ثم إن كانت له قصص نشطة: إبقاؤها، أو «حذف القصص»، أو بعد الصفقة «نشر قصة «تم البيع»» التي تفتح شاشة النشر مرتبطة بالإعلان. ولا يُنشر أو يُحذف شيء دون ضغطة. وفي القصة تعرض بطاقة الإعلان وسم الصفقة بدل السعر ولا تفتح شيئاً، وتختفي «مهتم» و«اطلب تفاصيل» و«حجز معاينة»، ويبقى «إرسال رسالة». والإعلان المنتهي أو المغلق لسبب آخر أو قبل هذه الميزة يعرض «غير متاح». وإعادة نشره تعيد البطاقة. والإعلان الذي ينتهي وله قصة نشطة يرسل لصاحبه إشعاراً واحداً يفتح تلك القصة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: «تم البيع» asks and closes as before; story and ad answers are unchanged; /business-stories/listings routes answer 404.",
+          "The label follows the ad: للبيع → تم البيع, للإيجار → تم التأجير, للبدل → تمت المبادلة.",
+          "A customer can't tap «مهتم», ask for details or book on a closed ad's story; a screen opened before it closed answers «العقار لم يعد متاحاً».",
+          "A waiting viewing request is declined, and the customer sees why in the chat; an accepted one stays.",
+          "Closing the sheet without choosing keeps the stories, with the label.",
+          "An expired ad never shows «تم البيع».",
+          "The expired notice comes once per ad, within the hour.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: «تم البيع» يسأل ويغلق كما كان؛ وبيانات القصص والإعلانات لا تتغير؛ ومسارات /business-stories/listings تجيب 404.",
+          "الوسم حسب الإعلان: للبيع ← تم البيع، للإيجار ← تم التأجير، للبدل ← تمت المبادلة.",
+          "لا يمكن للعميل الضغط على «مهتم» أو طلب تفاصيل أو الحجز في قصة إعلان مغلق؛ والشاشة المفتوحة قبل الإغلاق تجيب «العقار لم يعد متاحاً».",
+          "طلب المعاينة المنتظر يُرفض ويرى العميل السبب في المحادثة؛ والمقبول يبقى.",
+          "إغلاق النافذة دون اختيار يُبقي القصص بالوسم.",
+          "الإعلان المنتهي لا يعرض «تم البيع» أبداً.",
+          "إشعار الانتهاء يصل مرة واحدة لكل إعلان خلال ساعة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: listings.service.spec.ts, expired-listings.service.spec.ts, story-listing-cards.service.spec.ts (API); closing.spec.tsx, useCloseAd.spec.tsx, StoryFooter.spec.tsx, StoryComposer.spec.tsx (app).",
+          "Beta, flag on: as a tester office post a story with one of its ads; from a customer book a viewing on it. As the office: عقاراتي › the ad › «تم البيع», close with the deal, keep the stories.",
+          "As the customer: the story's card says «تم البيع» with no buttons but «إرسال رسالة»; the viewing is declined in the chat with the reason.",
+          "Close a rental ad and tap «نشر قصة «تم التأجير»»: the composer opens linked to it; post it and check its card.",
+          "Republish the sold ad from المؤرشفة: the same story's card shows the price and buttons again.",
+        ],
+        ar: [
+          "آلياً: listings.service.spec.ts وexpired-listings.service.spec.ts وstory-listing-cards.service.spec.ts في الخادم؛ وclosing.spec.tsx وuseCloseAd.spec.tsx وStoryFooter.spec.tsx وStoryComposer.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب مختبر انشر قصة مع أحد إعلاناته؛ ومن حساب عميل احجز معاينة عليها. وكالمكتب: عقاراتي › الإعلان › «تم البيع»، أغلقه بالصفقة وأبقِ القصص.",
+          "كالعميل: بطاقة القصة «تم البيع» دون أزرار غير «إرسال رسالة»؛ والمعاينة مرفوضة في المحادثة مع السبب.",
+          "أغلق إعلان إيجار واضغط «نشر قصة «تم التأجير»»: تُفتح شاشة النشر مرتبطة به؛ انشرها وافحص بطاقتها.",
+          "أعد نشر الإعلان المباع من المؤرشفة: تعود بطاقة القصة نفسها بالسعر والأزرار.",
+        ],
+      },
+      updatedIn: "feat/bstories-b6-sold-rented",
+    },
   ],
 };

@@ -39,11 +39,15 @@ function setup(enabled: boolean) {
     { id: 'p2', price: null, areaSize: null, beds: 1, baths: 1 },
   ]);
   const isEnabled = jest.fn().mockResolvedValue(enabled);
+  const findStories = jest.fn().mockResolvedValue([]);
   const service = new StoryListingCardsService(
-    { property: { findMany } } as unknown as PrismaService,
+    {
+      property: { findMany },
+      story: { findMany: findStories },
+    } as unknown as PrismaService,
     { isEnabled } as unknown as FeatureFlagsService,
   );
-  return { service, findMany, isEnabled };
+  return { service, findMany, findStories, isEnabled };
 }
 
 describe('StoryListingCardsService (Business Stories B1)', () => {
@@ -91,5 +95,71 @@ describe('StoryListingCardsService (Business Stories B1)', () => {
         property: { id: 'not-a-link' },
       }).map((l) => l.id),
     ).toEqual(['x']);
+  });
+});
+
+describe('a closed listing on its story (Business Stories B6)', () => {
+  const answer = () => ({
+    stories: [
+      { id: 's1', mediaUrl: 'x', property: null },
+      { id: 's2', mediaUrl: 'y', property: link('p1') },
+    ],
+  });
+  const row = (
+    status: string,
+    reason: string | null,
+    identityId: string | null = 'biz',
+  ) => ({
+    id: 's1',
+    identityId: 'biz',
+    property: {
+      id: 'p9',
+      type: 'RENT',
+      category: 'APARTMENT',
+      location: 'حولي',
+      images: ['cover.jpg'],
+      status,
+      identityId,
+      closing: reason ? { reason } : null,
+    },
+  });
+
+  it.each([
+    ['CLOSED', 'RENTED', 'RENTED'],
+    ['CLOSED', 'OTHER', 'UNAVAILABLE'],
+    // Closed before B6, or by an app without it
+    ['CLOSED', null, 'UNAVAILABLE'],
+    // Sold, republished, then expired: not a sale
+    ['EXPIRED', 'SOLD', 'UNAVAILABLE'],
+  ])('%s, reason %s → %s, without a price', async (status, reason, closed) => {
+    const { service, findMany, findStories } = setup(true);
+    findStories.mockResolvedValue([row(status, reason)]);
+    const { stories } = await service.fill('u', answer());
+    expect(stories[0].property).toEqual({
+      id: 'p9',
+      type: 'RENT',
+      category: 'APARTMENT',
+      location: 'حولي',
+      coverUrl: 'cover.jpg',
+      closed,
+    });
+    // The open ones still get their card, the closed one isn't asked for
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: { in: ['p1'] } } }),
+    );
+    expect(stories[1].property).toMatchObject({ price: 85000 });
+  });
+
+  it('a listing that went to someone else shows nothing', async () => {
+    const { service, findStories } = setup(true);
+    findStories.mockResolvedValue([row('CLOSED', 'SOLD', 'other')]);
+    const { stories } = await service.fill('u', answer());
+    expect(stories[0].property).toBeNull();
+  });
+
+  it('flag off: nothing is asked for or changed', async () => {
+    const { service, findStories } = setup(false);
+    expect(await service.fill('u', answer())).toEqual(answer());
+    expect(findStories).not.toHaveBeenCalled();
   });
 });

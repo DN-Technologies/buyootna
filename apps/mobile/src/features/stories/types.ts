@@ -31,6 +31,8 @@ export interface StoryPropertyLink {
   areaSize?: number | null;
   beds?: number | null;
   baths?: number | null;
+  // B6: no longer on the market (sent without the fields above)
+  closed?: 'SOLD' | 'RENTED' | 'EXCHANGED' | 'UNAVAILABLE';
 }
 
 export interface ViewerStory {

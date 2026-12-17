@@ -171,7 +171,7 @@ describe('DetailsService.request (C2)', () => {
     ).rejects.toThrow(NotFoundException);
     for (const property of [
       null,
-      { id: 'prop', status: 'CLOSED', identityId: 'biz' },
+      { id: 'prop', status: 'CLOSED', identityId: 'someone-else' },
       { id: 'prop', status: 'ACTIVE', identityId: 'someone-else' },
     ]) {
       const b = setup();
@@ -184,6 +184,18 @@ describe('DetailsService.request (C2)', () => {
       ).rejects.toThrow(BadRequestException);
       expect(b.chat.findOrCreateConversation).not.toHaveBeenCalled();
     }
+  });
+
+  it('a closed listing (B6): 409, and no chat is opened', async () => {
+    const { prisma, chat, service } = setup();
+    prisma.story.findFirst.mockResolvedValue({
+      identityId: 'biz',
+      property: { id: 'prop', status: 'CLOSED', identityId: 'biz' },
+    });
+    await expect(
+      service.request(actor, STORY, { topics: ['PRICE'] }, NOW),
+    ).rejects.toThrow('العقار لم يعد متاحاً');
+    expect(chat.findOrCreateConversation).not.toHaveBeenCalled();
   });
 
   it('a refusal from chat (blocked, unavailable) sends nothing and records nothing', async () => {

@@ -94,6 +94,8 @@ export default function StoryFooter({
     cardsOn && story.property && hasStoryCard(story.property)
       ? story.property
       : null;
+  // B6: sold, rented or expired: nothing to ask about or book
+  const open = !!card && !card.closed;
   return (
     <View className="gap-3">
       {!!story.caption && (
@@ -106,9 +108,9 @@ export default function StoryFooter({
         </Text>
       )}
       {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
-      {(card && (onRequestDetails || onBookViewing)) || questions ? (
+      {(open && (onRequestDetails || onBookViewing)) || questions ? (
         <View className="flex-row flex-wrap gap-2">
-          {card && onRequestDetails && (
+          {open && onRequestDetails && (
             <Pill
               testID="story-request-details"
               icon="help-circle"
@@ -116,7 +118,7 @@ export default function StoryFooter({
               onPress={onRequestDetails}
             />
           )}
-          {card && onBookViewing && (
+          {open && onBookViewing && (
             <Pill
               testID="story-book-viewing"
               icon="calendar"
@@ -200,7 +202,7 @@ export default function StoryFooter({
           </View>
         ) : (
           <>
-          {interest && <InterestButton on={interest.on} onPress={interest.onToggle} />}
+          {interest && !card?.closed && <InterestButton on={interest.on} onPress={interest.onToggle} />}
           <TouchableOpacity
             testID="story-reply"
             onPress={onReply}

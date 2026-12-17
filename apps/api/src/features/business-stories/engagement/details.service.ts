@@ -11,6 +11,7 @@ import { contactPhoneOf } from '../../identities/utils/contact-phone.util';
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { advanceLead } from '../leads/lead-progress';
+import { assertListingOpen } from '../listings/listing-state';
 import type { DetailsTopic, RequestDetailsDto } from './details.dto';
 
 /** The same request again within this time only opens the chat again. */
@@ -89,6 +90,7 @@ export class DetailsService {
     });
     if (!story) throw new NotFoundException(DETAILS_TEXT.notFound);
     const p = story.property;
+    assertListingOpen(p, story.identityId);
     if (!p || p.status !== 'ACTIVE' || p.identityId !== story.identityId) {
       throw new BadRequestException(DETAILS_TEXT.noListing);
     }

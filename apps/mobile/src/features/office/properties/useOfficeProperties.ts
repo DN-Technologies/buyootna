@@ -86,5 +86,5 @@ export function useOfficeBulkActions() {
     [refresh],
   );
 
-  return { run, markDone, isWorking };
+  return { run, markDone, isWorking, refresh };
 }

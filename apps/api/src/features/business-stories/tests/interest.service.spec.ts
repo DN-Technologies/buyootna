@@ -128,10 +128,24 @@ describe('InterestService.express (C1)', () => {
     });
   });
 
-  it('a listing that is no longer active (or not the author’s): a lead about the business', async () => {
+  it.each(['CLOSED', 'EXPIRED'])(
+    'a listing that is %s (B6): 409, and no lead',
+    async (status) => {
+      const { prisma, service } = setup();
+      prisma.story.findFirst.mockResolvedValue(
+        story({ property: { id: 'prop', status, identityId: 'biz' } }),
+      );
+      await expect(service.express(actor, STORY, NOW)).rejects.toThrow(
+        'العقار لم يعد متاحاً',
+      );
+      expect(prisma.storyEvent.create).not.toHaveBeenCalled();
+    },
+  );
+
+  it('a listing that is not the author’s any more: a lead about the business', async () => {
     const { prisma, service } = setup();
     prisma.story.findFirst.mockResolvedValue(
-      story({ property: { id: 'prop', status: 'CLOSED', identityId: 'biz' } }),
+      story({ property: { id: 'prop', status: 'ACTIVE', identityId: 'x' } }),
     );
     await service.express(actor, STORY, NOW);
     expect(prisma.lead.findFirst).toHaveBeenCalledWith(

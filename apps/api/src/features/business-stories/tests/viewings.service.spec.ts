@@ -120,14 +120,21 @@ describe('ViewingsService.slots (B3)', () => {
     });
   });
 
-  it('no active listing of the author: 400; a story it may not see: 404', async () => {
+  it('no listing of the author: 400, closed (B6): 409; a story it may not see: 404', async () => {
     const { prisma, service } = setup();
+    prisma.story.findFirst.mockResolvedValueOnce({
+      identityId: 'biz',
+      property: null,
+    });
+    await expect(service.slots(actor, STORY, NOW)).rejects.toThrow(
+      BadRequestException,
+    );
     prisma.story.findFirst.mockResolvedValueOnce({
       identityId: 'biz',
       property: { id: 'prop', status: 'CLOSED', identityId: 'biz' },
     });
     await expect(service.slots(actor, STORY, NOW)).rejects.toThrow(
-      BadRequestException,
+      ConflictException,
     );
     prisma.story.findFirst.mockResolvedValueOnce(null);
     await expect(service.slots(actor, STORY, NOW)).rejects.toThrow(

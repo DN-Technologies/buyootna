@@ -10,6 +10,10 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ governorateId: 'capital' }),
 }));
 jest.mock('@gorhom/bottom-sheet');
+// Business Stories off: «تم البيع» as before (useCloseAd.spec has both)
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: () => false,
+}));
 // «اضافة اعلان» goes through the package check (as the «+» sheet)
 const mockStartNewAd = jest.fn();
 jest.mock('@/features/office/components/add/useOfficeStartNewAd', () => ({

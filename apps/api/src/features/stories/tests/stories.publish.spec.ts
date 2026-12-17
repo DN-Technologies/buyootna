@@ -177,7 +177,11 @@ describe('StoriesService: publishing', () => {
         where: {
           id: '33333333-3333-4333-8333-333333333333',
           identityId: AUTHOR,
-          status: 'ACTIVE',
+          // «نشر قصة تم البيع» (Business Stories B6)
+          OR: [
+            { status: 'ACTIVE' },
+            { status: 'CLOSED', closing: { reason: { not: 'OTHER' } } },
+          ],
         },
         select: { id: true },
       });

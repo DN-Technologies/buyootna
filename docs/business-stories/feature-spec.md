@@ -182,7 +182,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Overlay shows server-verified prices; no story is created without the author tapping publish.
 16. M · 17. Low.
 
-### B6 · Sold / rented announcements
+### B6 · Sold / rented announcements · ✅ Done (decisions 36–40)
 1. B6 · 2. Sold/rented (تم البيع / تم التأجير)
 3. Keep stories truthful when a listing closes; let the biz celebrate a deal.
 4. When I close a listing as sold, I'm warned about its live stories and can end them or post «تم البيع».

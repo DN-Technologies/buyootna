@@ -5,6 +5,8 @@ import { ChatModule } from '../chat/chat.module';
 import { CompanyClientsModule } from '../company-clients/company-clients.module';
 import { FeatureFlagsModule } from '../feature-flags/feature-flags.module';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { PropertiesModule } from '../properties/properties.module';
+import { StoriesModule } from '../stories/stories.module';
 import { AudiencePreviewController } from './audience/audience-preview.controller';
 import { AudiencePreviewService } from './audience/audience-preview.service';
 import { BusinessStoriesGuard } from './business-stories.guard';
@@ -16,6 +18,9 @@ import { InterestNotifier } from './engagement/interest.notifier';
 import { InterestService } from './engagement/interest.service';
 import { LeadsController } from './leads/leads.controller';
 import { LeadsService } from './leads/leads.service';
+import { ExpiredListingsService } from './listings/expired-listings.service';
+import { ListingsController } from './listings/listings.controller';
+import { ListingsService } from './listings/listings.service';
 import { PollsController } from './polls/polls.controller';
 import { PollsService } from './polls/polls.service';
 import {
@@ -39,6 +44,8 @@ import { ViewingsService } from './viewings/viewings.service';
     NotificationsModule,
     PushModule,
     ChatModule,
+    PropertiesModule,
+    StoriesModule,
   ],
   controllers: [
     ClientListsController,
@@ -49,6 +56,7 @@ import { ViewingsService } from './viewings/viewings.service';
     StoryQuestionsController,
     QuestionsInboxController,
     ViewingsController,
+    ListingsController,
   ],
   providers: [
     ClientListsService,
@@ -62,6 +70,8 @@ import { ViewingsService } from './viewings/viewings.service';
     QuestionsInboxService,
     QuestionsNotifier,
     ViewingsService,
+    ListingsService,
+    ExpiredListingsService,
     BusinessStoriesGuard,
   ],
 })

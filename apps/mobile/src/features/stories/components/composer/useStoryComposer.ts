@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getInfoAsync } from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import { useState } from 'react';
 
@@ -140,7 +140,10 @@ export function useStoryComposer() {
   const [preparing, setPreparing] = useState(false);
   const queryClient = useQueryClient();
   const [caption, setCaption] = useState('');
-  const [propertyId, setPropertyId] = useState<string>(NO_LISTING);
+  // B6 «نشر قصة تم البيع»: opened with the ad just closed, already linked
+  // (a closed ad isn't in the list below)
+  const announced = useLocalSearchParams<{ propertyId?: string; propertyLabel?: string }>();
+  const [propertyId, setPropertyId] = useState<string>(announced.propertyId ?? NO_LISTING);
   // Business Stories A1: who sees it (only offered with the flag on)
   const audienceOn = useFeatureFlag('business-stories');
   const [audience, setAudience] = useState<StoryAudienceChoice>(EVERYONE);
@@ -162,6 +165,9 @@ export function useStoryComposer() {
   });
   const listingOptions = [
     { value: NO_LISTING, label: 'بدون إعلان' },
+    ...(announced.propertyId
+      ? [{ value: announced.propertyId, label: announced.propertyLabel ?? 'إعلانك' }]
+      : []),
     ...(listings.data ?? []).map((p) => ({
       value: p.id,
       label: [p.categoryLabel ?? p.type, p.location].filter(Boolean).join(' · '),
