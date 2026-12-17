@@ -3,10 +3,10 @@ import { Image as ExpoImage } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import ProfileNameRow from '@/shared/components/profile/ProfileNameRow';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
@@ -85,36 +85,11 @@ export default function OfficeHeaderCard({
 
       {/* ── 2. Office Identity Info ── */}
       <View className="px-5 pb-4 pt-10">
-        <View className="flex-row items-center justify-between">
-          {/* Name & Verified Badge */}
-          <View className="flex-row items-center gap-1.5">
-            <Text className="font-cairo-bold text-lg leading-[24px] text-[#111111]">
-              {office.name}
-            </Text>
-            {office.isVerified && (
-              // The app's «موثق» seal (owner: the blue tick was wrong)
-                <View testID="verified-badge" accessibilityLabel="موثق">
-                  <VerifiedBadgeIcon size={16} />
-                </View>
-            )}
-          </View>
-
-          {/* Activity Badge (hidden after a week of no activity) */}
-          {activity && (
-            <View className="flex-row items-center gap-1.5 rounded-full px-2.5 py-1">
-              {activity.isOnline && (
-                <View className="h-2 w-2 rounded-full bg-[#22C55E]" />
-              )}
-              <Text
-                className={`font-cairo-medium text-xs leading-[16px] ${
-                  activity.isOnline ? 'text-[#15803D]' : 'text-[#6B6A6A]'
-                }`}
-              >
-                {activity.label}
-              </Text>
-            </View>
-          )}
-        </View>
+        <ProfileNameRow
+          name={office.name}
+          isVerified={office.isVerified}
+          activity={activity}
+        />
 
         {/* Rating Row */}
         <View className="mb-2 flex-row items-center gap-1.5">
