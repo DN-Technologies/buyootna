@@ -21,6 +21,7 @@ import { LeadsService } from './leads/leads.service';
 import { ExpiredListingsService } from './listings/expired-listings.service';
 import { ListingsController } from './listings/listings.controller';
 import { ListingsService } from './listings/listings.service';
+import { PriceDropsService } from './listings/price-drops.service';
 import { PollsController } from './polls/polls.controller';
 import { PollsService } from './polls/polls.service';
 import {
@@ -72,6 +73,7 @@ import { ViewingsService } from './viewings/viewings.service';
     ViewingsService,
     ListingsService,
     ExpiredListingsService,
+    PriceDropsService,
     BusinessStoriesGuard,
   ],
 })

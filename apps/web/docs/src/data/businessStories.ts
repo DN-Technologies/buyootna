@@ -664,5 +664,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b6-sold-rented",
     },
+    {
+      id: "business-stories-price-drop",
+      title: {
+        en: "B5 «تخفيض السعر»: lowering an ad's price offers a story with the real old price",
+        ar: "B5 «تخفيض السعر»: خفض سعر الإعلان يعرض نشر قصة بالسعر السابق الحقيقي",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. Saving a live sale or rent ad with a lower price asks «هل تريد نشر قصة عن التخفيض؟». «إنشاء قصة» opens the composer linked to the ad, with «تخفيض السعر n%» (✕ takes the discount off). The story is for everyone; «للمهتمين سابقاً فقط (n)» makes it private to the business's own clients who asked about this ad or one like it. Nothing is posted without «نشر». The story's ad card shows the new price, the old one struck through and the percent off. The old price is the server's: the lowest the ad had in the 30 days before, so raising a price to lower it again shows no discount. If the price goes back up, the old one disappears from the story.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. حفظ إعلان بيع أو إيجار نشط بسعر أقل يسأل «هل تريد نشر قصة عن التخفيض؟». و«إنشاء قصة» تفتح شاشة النشر مرتبطة بالإعلان، مع «تخفيض السعر n%» (و✕ تزيل التخفيض). القصة للجميع؛ و«للمهتمين سابقاً فقط (n)» تجعلها خاصة بعملاء النشاط الذين سألوا عن هذا الإعلان أو ما يشبهه. ولا يُنشر شيء دون «نشر». وتعرض بطاقة الإعلان في القصة السعر الجديد والسابق مشطوباً ونسبة التخفيض. والسعر السابق من الخادم: أقل سعر للإعلان في الثلاثين يوماً قبل التخفيض، فرفع السعر ثم خفضه لا يظهر تخفيضاً. وإذا ارتفع السعر مجدداً يختفي السابق من القصة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: saving a lower price does what it did; no history is kept; story answers are unchanged.",
+          "No offer for a higher price, under 1%, an exchange ad, an archived ad or an individual's.",
+          "100 → 200 → 100 offers nothing; 100 → 200 → 90 shows 100 and 10%.",
+          "The percent is rounded down.",
+          "Turning a sale ad into rent never shows a discount, and clears the old price from its stories.",
+          "Publishing after the price went back up is refused: «لا يوجد تخفيض حالي على سعر هذا الإعلان».",
+          "The old price shows only while the story is live, not in a highlight or the archive.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: حفظ سعر أقل كما كان؛ ولا يُحفظ سجل؛ وبيانات القصص لا تتغير.",
+          "لا عرض عند رفع السعر أو تخفيض أقل من 1% أو إعلان بدل أو مؤرشف أو إعلان فرد.",
+          "100 ← 200 ← 100 لا يعرض شيئاً؛ و100 ← 200 ← 90 يعرض 100 و10%.",
+          "النسبة تُقرَّب للأسفل.",
+          "تحويل إعلان بيع إلى إيجار لا يظهر تخفيضاً أبداً، ويزيل السعر السابق من قصصه.",
+          "النشر بعد عودة السعر للارتفاع يُرفض: «لا يوجد تخفيض حالي على سعر هذا الإعلان».",
+          "السعر السابق يظهر والقصة نشطة فقط، لا في المميزة أو الأرشيف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: price-drop.rules.spec.ts, price-drops.service.spec.ts, price-history.service.spec.ts, story-listing-cards.service.spec.ts (API); priceDrop.spec.tsx, StoryComposer.spec.tsx, StoryFooter.spec.tsx, office-edit.navigation.spec.tsx (app).",
+          "Beta, flag on: as an office lower a live ad's price by 10% and save: the question appears; «إنشاء قصة», pick a photo, publish. From a customer check the card.",
+          "Raise the ad's price above the published one: the customer's story shows no old price.",
+          "With a client in «قائمة العملاء» who tapped «مهتم» on the ad's story: lower the price again and choose «للمهتمين سابقاً فقط»; only that client sees the story.",
+        ],
+        ar: [
+          "آلياً: price-drop.rules.spec.ts وprice-drops.service.spec.ts وprice-history.service.spec.ts وstory-listing-cards.service.spec.ts في الخادم؛ وpriceDrop.spec.tsx وStoryComposer.spec.tsx وStoryFooter.spec.tsx وoffice-edit.navigation.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب خفّض سعر إعلان نشط 10% واحفظ: يظهر السؤال؛ «إنشاء قصة»، اختر صورة وانشر. ومن حساب عميل افحص البطاقة.",
+          "ارفع سعر الإعلان فوق السعر المنشور: لا تعرض قصة العميل سعراً سابقاً.",
+          "مع عميل في «قائمة العملاء» ضغط «مهتم» على قصة الإعلان: خفّض السعر مجدداً واختر «للمهتمين سابقاً فقط»؛ يرى القصة هذا العميل فقط.",
+        ],
+      },
+      updatedIn: "feat/bstories-b5-price-drop",
+    },
   ],
 };

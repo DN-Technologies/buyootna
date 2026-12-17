@@ -11,6 +11,7 @@ import {
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
+import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -140,13 +141,27 @@ export function useStoryComposer() {
   const [preparing, setPreparing] = useState(false);
   const queryClient = useQueryClient();
   const [caption, setCaption] = useState('');
-  // B6 «نشر قصة تم البيع»: opened with the ad just closed, already linked
-  // (a closed ad isn't in the list below)
-  const announced = useLocalSearchParams<{ propertyId?: string; propertyLabel?: string }>();
+  // B6 «نشر قصة تم البيع» and B5 «تخفيض السعر»: opened already linked to the
+  // ad (a closed one isn't in the list below)
+  const announced = useLocalSearchParams<{
+    propertyId?: string;
+    propertyLabel?: string;
+    priceDrop?: string;
+  }>();
   const [propertyId, setPropertyId] = useState<string>(announced.propertyId ?? NO_LISTING);
   // Business Stories A1: who sees it (only offered with the flag on)
   const audienceOn = useFeatureFlag('business-stories');
   const [audience, setAudience] = useState<StoryAudienceChoice>(EVERYONE);
+  // Business Stories B5, until another ad is linked
+  const priceDrop = usePriceDropStory({
+    propertyId:
+      audienceOn && announced.priceDrop && propertyId === announced.propertyId
+        ? propertyId
+        : null,
+    audience,
+    setAudience,
+    everyone: EVERYONE,
+  });
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
   // Business Stories C3 «الأسئلة» open on the story
@@ -163,9 +178,10 @@ export function useStoryComposer() {
     queryFn: () => userService.getUserProperties(identityId ?? ''),
     enabled: isBusiness && !!identityId,
   });
+  const listed = (listings.data ?? []).some((p) => p.id === announced.propertyId);
   const listingOptions = [
     { value: NO_LISTING, label: 'بدون إعلان' },
-    ...(announced.propertyId
+    ...(announced.propertyId && !listed
       ? [{ value: announced.propertyId, label: announced.propertyLabel ?? 'إعلانك' }]
       : []),
     ...(listings.data ?? []).map((p) => ({
@@ -327,6 +343,7 @@ export function useStoryComposer() {
       ...(audienceOn && isPrivateChoice(audience) ? { audience } : {}),
       ...(audienceOn && poll ? { poll } : {}),
       ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
+      ...(priceDrop.percent ? { priceDrop: true } : {}),
     };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
@@ -379,6 +396,7 @@ export function useStoryComposer() {
     setPoll,
     questionsOn,
     setQuestionsOn,
+    priceDrop,
     trim,
     setTrim,
     muted,

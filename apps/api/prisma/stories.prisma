@@ -74,6 +74,8 @@ model Story {
   events           StoryEvent[]
   // Business Stories B2
   poll             StoryPoll?
+  // Business Stories B5
+  priceDrop        StoryPriceDrop?
   // Business Stories C3: «الأسئلة» open on this story, and its questions
   questionsEnabled Boolean               @default(false)
   questions        StoryQuestion[]
@@ -134,4 +136,13 @@ model StoryHighlightItem {
 
   @@id([highlightId, storyId])
   @@index([storyId])
+}
+
+// Business Stories B5 «تخفيض السعر»: the prices when it was published,
+// worked out by the server from ListingPriceChange
+model StoryPriceDrop {
+  storyId  String @id
+  story    Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  oldPrice Float
+  newPrice Float
 }

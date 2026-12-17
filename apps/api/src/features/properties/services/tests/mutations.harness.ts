@@ -11,6 +11,7 @@ import { PrismaService } from 'src/core/prisma/prisma.service';
 
 import { AlertMatchingService } from '../../../alerts/alert-matching.service';
 import { CreatePropertyDto } from '../../dto/create-property.dto';
+import { PriceHistoryService } from '../price-history.service';
 import { PropertiesMutationsService } from '../properties-mutations.service';
 import { PropertiesQuotaService } from '../properties-quota.service';
 
@@ -68,6 +69,7 @@ export function setupMutationsService() {
   };
   const quotaService = { resolvePublishQuota: jest.fn() };
   const alertMatching = { notifyMatchesForProperty: jest.fn() };
+  const priceHistory = { record: jest.fn() };
 
   const harness = {
     prisma,
@@ -75,6 +77,7 @@ export function setupMutationsService() {
     identity,
     quotaService,
     alertMatching,
+    priceHistory,
     service: undefined as unknown as PropertiesMutationsService,
 
     /** The ad being edited belongs to `identityId`, with this status. */
@@ -124,6 +127,7 @@ export function setupMutationsService() {
         { provide: PrismaService, useValue: prisma },
         { provide: PropertiesQuotaService, useValue: quotaService },
         { provide: AlertMatchingService, useValue: alertMatching },
+        { provide: PriceHistoryService, useValue: priceHistory },
       ],
     }).compile();
     harness.service = module.get(PropertiesMutationsService);

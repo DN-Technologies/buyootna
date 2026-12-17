@@ -21,7 +21,11 @@ export class StoryListingCardsService {
     private readonly flags: FeatureFlagsService,
   ) {}
 
-  async fill<T>(userId: string, pending: T | Promise<T>): Promise<T> {
+  async fill<T>(
+    userId: string,
+    pending: T | Promise<T>,
+    now = new Date(),
+  ): Promise<T> {
     const answer = await pending;
     if (!(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, userId))) {
       return answer;
@@ -48,7 +52,32 @@ export class StoryListingCardsService {
       link.beds = row?.beds ?? null;
       link.baths = row?.baths ?? null;
     }
+    await this.fillPriceDrops(answer, now);
     return answer;
+  }
+
+  /** B5: the old price on «تخفيض السعر» stories, only while it's true. */
+  private async fillPriceDrops(answer: unknown, now: Date): Promise<void> {
+    // Not once it's over (in a highlight or the archive): old news by then
+    const stories = collectStories(answer).filter(
+      (s) =>
+        isPropertyLink(s.property) &&
+        !s.property.closed &&
+        new Date(s.expiresAt) > now,
+    );
+    if (stories.length === 0) return;
+    const drops = await this.prisma.storyPriceDrop.findMany({
+      where: { storyId: { in: [...new Set(stories.map((s) => s.id))] } },
+      select: { storyId: true, oldPrice: true, newPrice: true },
+    });
+    const byStory = new Map(drops.map((d) => [d.storyId, d]));
+    for (const { id, property } of stories) {
+      const drop = byStory.get(id);
+      const price = property?.price;
+      if (drop && property && price && price <= drop.newPrice) {
+        property.oldPrice = drop.oldPrice;
+      }
+    }
   }
 
   /**
@@ -57,7 +86,7 @@ export class StoryListingCardsService {
    * when its author closed it that way, else just not available.
    */
   private async fillClosed(answer: unknown): Promise<void> {
-    const unlinked = collectUnlinkedStories(answer);
+    const unlinked = collectStories(answer).filter((s) => s.property === null);
     if (unlinked.length === 0) return;
     const rows = await this.prisma.story.findMany({
       where: {
@@ -99,21 +128,22 @@ export class StoryListingCardsService {
   }
 }
 
-interface UnlinkedStory {
+interface StoryNode {
   id: string;
+  expiresAt: string;
   property: StoryPropertyLinkDto | null;
 }
 
-/** Every story in an answer with no listing link, whatever its nesting. */
-export function collectUnlinkedStories(value: unknown): UnlinkedStory[] {
-  const found: UnlinkedStory[] = [];
+/** Every story in an answer, whatever its nesting. */
+function collectStories(value: unknown): StoryNode[] {
+  const found: StoryNode[] = [];
   visitObjects(value, (node) => {
     if (
       typeof node.id === 'string' &&
       'mediaUrl' in node &&
-      node.property === null
+      'property' in node
     ) {
-      found.push(node as unknown as UnlinkedStory);
+      found.push(node as unknown as StoryNode);
     }
   });
   return found;

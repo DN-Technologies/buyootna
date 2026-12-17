@@ -139,8 +139,9 @@ model ViewingAvailability {            // weekly windows per business (optionall
 enum ListingCloseReason { SOLD RENTED EXCHANGED OTHER }
 // its own table, not a column on Property (decision 36)
 model ListingClosing { propertyId String @id; reason ListingCloseReason; closedAt DateTime @default(now()) }
-model PropertyPriceChange { id String @id @default(uuid()); propertyId String; oldPrice Float; newPrice Float; changedAt DateTime @default(now()); @@index([propertyId, changedAt]) }
-// on Story: kind StoryKind @default(STANDARD)   // STANDARD PRICE_DROP INVESTMENT TOUR (a closed deal needs none, decision 37)
+model ListingPriceChange { id String @id @default(uuid()); propertyId String; oldPrice Float; newPrice Float; changedAt DateTime @default(now()); @@index([propertyId, changedAt]) }
+model StoryPriceDrop { storyId String @id; oldPrice Float; newPrice Float } // at publish, worked out by the server
+// on Story: kind StoryKind @default(STANDARD)   // STANDARD INVESTMENT TOUR (a closed deal and a price drop need none, decisions 37, 44)
 ```
 
 ### D1 Preferences

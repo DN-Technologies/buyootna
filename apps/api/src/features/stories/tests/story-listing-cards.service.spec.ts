@@ -1,5 +1,6 @@
 import type { PrismaService } from '../../../core/prisma/prisma.service';
 import type { FeatureFlagsService } from '../../feature-flags/feature-flags.service';
+import type { StoryPropertyLinkDto } from '../dto/story-response.dto';
 import {
   collectPropertyLinks,
   StoryListingCardsService,
@@ -40,14 +41,16 @@ function setup(enabled: boolean) {
   ]);
   const isEnabled = jest.fn().mockResolvedValue(enabled);
   const findStories = jest.fn().mockResolvedValue([]);
+  const findDrops = jest.fn().mockResolvedValue([]);
   const service = new StoryListingCardsService(
     {
       property: { findMany },
       story: { findMany: findStories },
+      storyPriceDrop: { findMany: findDrops },
     } as unknown as PrismaService,
     { isEnabled } as unknown as FeatureFlagsService,
   );
-  return { service, findMany, findStories, isEnabled };
+  return { service, findMany, findStories, findDrops, isEnabled };
 }
 
 describe('StoryListingCardsService (Business Stories B1)', () => {
@@ -161,5 +164,44 @@ describe('a closed listing on its story (Business Stories B6)', () => {
     const { service, findStories } = setup(false);
     expect(await service.fill('u', answer())).toEqual(answer());
     expect(findStories).not.toHaveBeenCalled();
+  });
+});
+
+describe('the old price on a «تخفيض السعر» story (Business Stories B5)', () => {
+  const NOW = new Date('2026-12-17T10:00:00.000Z');
+  const LIVE = '2026-12-18T09:00:00.000Z';
+  const one = (id: string, expiresAt = LIVE) => ({
+    stories: [{ id, mediaUrl: 'x', expiresAt, property: link('p1') }],
+  });
+  // Today's price in setup() is 85000
+  const drop = (newPrice: number) => [
+    { storyId: 's1', oldPrice: 100000, newPrice },
+  ];
+  const oldPriceOf = async (
+    drops: unknown[],
+    answer: ReturnType<typeof one>,
+  ) => {
+    const { service, findDrops } = setup(true);
+    findDrops.mockResolvedValue(drops);
+    const { stories } = await service.fill('u', answer, NOW);
+    return (stories[0].property as StoryPropertyLinkDto).oldPrice;
+  };
+
+  it('shown while today’s price is the one published, or lower still', async () => {
+    expect(await oldPriceOf(drop(85000), one('s1'))).toBe(100000);
+    expect(await oldPriceOf(drop(90000), one('s1'))).toBe(100000);
+  });
+
+  it('gone once the price went back up', async () => {
+    expect(await oldPriceOf(drop(80000), one('s1'))).toBeUndefined();
+  });
+
+  it('not on another story of the same ad', async () => {
+    expect(await oldPriceOf(drop(85000), one('s2'))).toBeUndefined();
+  });
+
+  it('not once the story is over (a highlight, the archive)', async () => {
+    const over = one('s1', '2026-12-16T09:00:00.000Z');
+    expect(await oldPriceOf(drop(85000), over)).toBeUndefined();
   });
 });

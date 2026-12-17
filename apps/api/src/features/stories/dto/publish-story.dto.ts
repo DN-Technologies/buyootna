@@ -55,4 +55,12 @@ export class PublishStoryDto {
   @IsOptional()
   @IsBoolean()
   questionsEnabled?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      "Business Stories B5 «تخفيض السعر»: show the listing's price drop; the server works out the prices, and refuses when there's none. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @IsBoolean()
+  priceDrop?: boolean;
 }

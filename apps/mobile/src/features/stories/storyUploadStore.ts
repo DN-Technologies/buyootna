@@ -22,6 +22,8 @@ type Details = {
   poll?: StoryPollInput;
   // Business Stories C3 «الأسئلة»
   questionsEnabled?: boolean;
+  // Business Stories B5 «تخفيض السعر»
+  priceDrop?: boolean;
 };
 
 export interface PendingStoryPost {

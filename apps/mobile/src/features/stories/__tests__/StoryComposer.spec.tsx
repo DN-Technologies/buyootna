@@ -5,6 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 
 import { storiesService } from '@/shared/api/stories.service';
+import { storyListingsService } from '@/shared/api/storyListings.service';
 import { userService } from '@/shared/api/user.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -79,6 +80,14 @@ jest.mock('@/shared/api/user.service', () => ({
 }));
 jest.mock('@/shared/utils/alert', () => ({ showAlert: jest.fn() }));
 jest.mock('@/shared/utils/permissionDenied', () => ({ showPermissionDenied: jest.fn() }));
+
+let mockStoriesOn = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => key === 'business-stories' && mockStoriesOn,
+}));
+jest.mock('@/shared/api/storyListings.service', () => ({
+  storyListingsService: { priceDrop: jest.fn() },
+}));
 
 let mockIsBusiness = true;
 jest.mock('@/shared/hooks/auth/useIdentity', () => ({
@@ -275,6 +284,74 @@ describe('StoryComposer', () => {
       expect.objectContaining({ propertyId: 'closed-1' }),
     );
     mockParams = {};
+  });
+
+  // Business Stories B5, from lowering the ad's price
+  describe('«تخفيض السعر»', () => {
+    beforeEach(() => {
+      mockStoriesOn = true;
+      mockParams = { propertyId: 'p1', propertyLabel: 'شقة · السالمية', priceDrop: '1' };
+      (storyListingsService.priceDrop as jest.Mock).mockResolvedValue({
+        drop: { oldPrice: 400, newPrice: 350, percent: 12 },
+        interestedClientIds: ['c1', 'c2'],
+      });
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      mockParams = {};
+    });
+    const open = async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await waitFor(() => expect(screen.getByTestId('composer-price-drop')).toBeTruthy());
+      return screen;
+    };
+    const press = (screen: Awaited<ReturnType<typeof open>>, id: string) =>
+      act(async () => {
+        await fireEvent.press(screen.getByTestId(id));
+      });
+
+    it('is for everyone by default, with the ad and its drop', async () => {
+      const screen = await open();
+      expect(screen.getByText('تخفيض السعر 12%')).toBeTruthy();
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', {
+        propertyId: 'p1',
+        priceDrop: true,
+      });
+    });
+
+    it('one tap makes it for those who asked before, another undoes it', async () => {
+      const screen = await open();
+      await press(screen, 'composer-interested-chip');
+      // Its own chip says it: no second one for the audience
+      expect(screen.queryByTestId('composer-audience-chip')).toBeNull();
+      await press(screen, 'composer-interested-chip');
+      await press(screen, 'composer-interested-chip');
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', {
+        propertyId: 'p1',
+        priceDrop: true,
+        audience: { mode: 'SELECTED', clientIds: ['c1', 'c2'], listIds: [] },
+      });
+    });
+
+    it('taking the discount off leaves a normal story, for everyone', async () => {
+      const screen = await open();
+      await press(screen, 'composer-interested-chip');
+      await press(screen, 'composer-price-drop');
+      expect(screen.queryByTestId('composer-interested-chip')).toBeNull();
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', { propertyId: 'p1' });
+    });
+
+    it('so does unlinking the ad', async () => {
+      const screen = await open();
+      await press(screen, 'composer-unlink');
+      expect(screen.queryByTestId('composer-price-drop')).toBeNull();
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', {});
+    });
   });
 
   it('× on the preview goes back to choosing', async () => {

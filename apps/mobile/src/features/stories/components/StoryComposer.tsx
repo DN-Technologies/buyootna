@@ -80,7 +80,9 @@ export default function StoryComposer() {
           {...(c.audienceOn
             ? {
                 onAudience: () => audienceSheet.current?.present(),
-                audienceLabel: isPrivateChoice(c.audience)
+                priceDrop: c.priceDrop,
+                // Its own chip says who, when it's the interested ones
+                audienceLabel: isPrivateChoice(c.audience) && !c.priceDrop.interested?.on
                   ? AUDIENCE_TEXT.chip(audienceLabel(c.audience))
                   : null,
                 onPoll: () => pollSheet.current?.present(),
