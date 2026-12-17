@@ -407,6 +407,7 @@ export const mobileOffice: DocSection = {
       acceptanceCriteria: {
         en: [
           "Every governorate has a card, with 0 when the office has nothing there; the counts match the ads.",
+          "The governorates with most ads come first and the empty ones last; equal counts keep the usual order. Adding, deleting or selling an ad moves its governorate.",
           "A governorate's بيع / ايجار / بدل counts match its ads, and المنطقة, the filter and the sort narrow and order the cards.",
           "«اخفاء جميع الاعلانات», «اظهار الاعلانات المخفية» and «حذف» ask first with the Figma texts, then act on that tab or governorate only.",
           "«تحديد متعدد» picks cards instead of opening them, and the bar hides, shows or deletes only the picked ones.",
@@ -415,6 +416,7 @@ export const mobileOffice: DocSection = {
         ],
         ar: [
           "لكل محافظة بطاقة، وفيها 0 إن لم يكن للمكتب شيء فيها؛ والأعداد تطابق الإعلانات.",
+          "المحافظات الأكثر إعلانات أولاً والفارغة أخيراً؛ وعند التساوي يبقى الترتيب المعتاد. وإضافة إعلان أو حذفه أو بيعه يغيّر موضع محافظته.",
           "أعداد بيع / ايجار / بدل في المحافظة تطابق إعلاناتها، والمنطقة والتصفية والترتيب تحصر البطاقات وترتبها.",
           "«اخفاء جميع الاعلانات» و«اظهار الاعلانات المخفية» و«حذف» تسأل أولاً بنصوص فيجما، ثم تعمل على ذلك التبويب أو تلك المحافظة فقط.",
           "«تحديد متعدد» يختار البطاقات بدل فتحها، والشريط يخفي أو يظهر أو يحذف المختار فقط.",
@@ -436,7 +438,7 @@ export const mobileOffice: DocSection = {
           "افتح إعلاناً نشطاً واضغط «تم البيع»: يظهر في المؤرشفة وترتفع بطاقة المباعة؛ ثم أعد نشره من هناك.",
         ],
       },
-      updatedIn: "feat/office-properties",
+      updatedIn: "fix/office-governorates-order",
     },
     {
       id: "mobile-office-edit-ad-stays-office",
