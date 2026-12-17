@@ -2627,31 +2627,33 @@ export const api: DocSection = {
     {
       id: "api-office-services",
       title: {
-        en: "Offices add services: POST /offices/me/services",
-        ar: "المكاتب تضيف خدمات: POST /offices/me/services",
+        en: "An office's services: add, list, change, hide and delete (/offices/me/services)",
+        ar: "خدمات المكتب: إضافة وعرض وتعديل وإخفاء وحذف (/offices/me/services)",
       },
       priority: "P1",
       story: {
-        en: "POST /offices/me/services (an approved office) takes a type (one of البحث عن عقار للايجار / للشراء / طلبات للبدل), a title (1–60) and a description (1–100). It stores a row in the services table under the specialty «عقاري», and appends the title to the office's services text, so search, cards, the profile and the dashboard read it. A second service with the same title is refused («هذه الخدمة مضافة مسبقاً»). GET /offices/me/services lists them, newest first. GET /users/office/:id shows each service's own description.",
-        ar: "POST /offices/me/services (مكتب معتمد) يأخذ نوعاً (أحد: البحث عن عقار للايجار / للشراء / طلبات للبدل) وعنواناً (1–60) ووصفاً (1–100)، ويخزن صفاً في جدول الخدمات بتخصص «عقاري»، ويضيف العنوان إلى نص خدمات المكتب فيقرؤه البحث والبطاقات والملف ولوحة الرئيسية. والخدمة الثانية بالعنوان نفسه تُرفض («هذه الخدمة مضافة مسبقاً»). وGET /offices/me/services يعرضها الأحدث أولاً، وGET /users/office/:id يعرض وصف كل خدمة.",
+        en: "POST (an approved office) takes a type (البحث عن عقار للايجار / للبيع / للبدل; the earlier للشراء and طلبات للبدل are still accepted, for app builds that haven't updated), a title (1–60) and a description (1–200). GET lists them, newest first, with isHidden. PATCH /offices/me/services/:id changes the title, description or isHidden; PATCH /offices/me/services { isHidden } all of them; DELETE, with or without an id, removes one or all. Each change answers with the list, and rewrites the office's services text (search, cards, profile and dashboard read it) under a lock, so changes sent together don't undo each other. A name already used is refused («هذه الخدمة مضافة مسبقاً»).",
+        ar: "يأخذ POST (مكتب معتمد) نوعاً (البحث عن عقار للايجار / للبيع / للبدل؛ وما زال يُقبل للشراء وطلبات للبدل للنسخ التي لم تُحدَّث) وعنواناً (1–60) ووصفاً (1–200). ويعرضها GET الأحدث أولاً مع isHidden. ويغيّر PATCH /offices/me/services/:id العنوان أو الوصف أو isHidden؛ وPATCH /offices/me/services { isHidden } كلها؛ ويحذف DELETE واحدة بمعرّفها أو الكل. وكل تغيير يعيد القائمة ويعيد كتابة نص خدمات المكتب (يقرؤه البحث والبطاقات والملف واللوحة) تحت قفل فلا يلغي تغييران متزامنان أحدهما الآخر. والاسم المستخدم يُرفض («هذه الخدمة مضافة مسبقاً»).",
       },
       acceptanceCriteria: {
         en: [
-          "An approved office adds a service; a company, an individual or a pending office are refused (403).",
-          "An unknown type, an empty title or a description over 100 letters is refused (400).",
-          "The office profile and the dashboard's activeServices include it.",
+          "A company or an individual gets 403, signed out 401, another office's service 404.",
+          "An unknown type, an empty title or a description over 200 letters is refused (400).",
+          "A hidden or deleted service is gone from GET /users/office/:id and from activeServices.",
+          "Three services hidden at the same moment: none is left in the profile.",
         ],
         ar: [
-          "المكتب المعتمد يضيف خدمة؛ والشركة والفرد والمكتب قيد المراجعة يُرفضون (403).",
-          "النوع غير المعروف أو العنوان الفارغ أو الوصف فوق 100 حرف يُرفض (400).",
-          "ملف المكتب وactiveServices في لوحته يتضمنانها.",
+          "الشركة والفرد 403، وبلا تسجيل دخول 401، وخدمة مكتب آخر 404.",
+          "النوع غير المعروف أو العنوان الفارغ أو الوصف فوق 200 حرف يُرفض (400).",
+          "الخدمة المخفية أو المحذوفة لا تظهر في GET /users/office/:id ولا في activeServices.",
+          "إخفاء ثلاث خدمات في اللحظة نفسها: لا تبقى أي منها في الملف.",
         ],
       },
       testScenarios: {
-        en: ["As an office token: POST /offices/me/services, then GET /users/office/:id and GET /offices/me/dashboard."],
-        ar: ["برمز مكتب: POST /offices/me/services ثم GET /users/office/:id وGET /offices/me/dashboard."],
+        en: ["As an office token: add two, PATCH one hidden, GET /users/office/:id; rename; DELETE one, then all. Automated: office-services.service.spec.ts."],
+        ar: ["برمز مكتب: أضف اثنتين، أخفِ واحدة بـ PATCH، ثم GET /users/office/:id؛ غيّر الاسم؛ احذف واحدة ثم الكل. آلياً: office-services.service.spec.ts."],
       },
-      updatedIn: "feat/office-add-service",
+      updatedIn: "fix/office-manage-services",
     },
   ],
 };

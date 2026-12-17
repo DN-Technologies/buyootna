@@ -962,45 +962,80 @@ export const mobileOffice: DocSection = {
     {
       id: "mobile-office-add-service",
       title: {
-        en: "Office: «إضافة خدمة» adds a service to its profile, straight from the form (Figma 11104:54723)",
-        ar: "المكتب: «إضافة خدمة» تضيف خدمة إلى ملفه مباشرة من النموذج (فيجما 11104:54723)",
+        en: "Office: «اضافة خدمة» publishes a service to its profile (Figma 11120:180106)",
+        ar: "المكتب: «اضافة خدمة» تنشر خدمة في ملفه (فيجما 11120:180106)",
       },
       priority: "P1",
       story: {
-        en: "From the office's «إضافة جديد» sheet, «اضافة خدمة» opens «إضافة خدمة» full screen, drawn as Figma 11104:91584 / 11104:91752 / 11104:54723: a light grey page with a thin line under the header. It has «اختر نوع الخدمة», whose list (البحث عن عقار للايجار / للشراء / طلبات للبدل) opens just under the field (Figma 10562:81778 / 9975:142701: a flat white panel, rows 4 apart) over the fields below, which fade while it's open; «عنوان الخدمة»; and «وصف الخدمة», up to 100 letters («يجب أن لا يتخطى الوصف 100 حرف.»). The fields have hairline borders. «إضافة الخدمة» sits in a white rounded bar at the bottom, pale blue-grey until all three are filled, then navy. The owner removed the «معاينة الخدمة» step: «إضافة الخدمة» adds the service at once and shows «تمت إضافة الخدمة بنجاح!» (11104:54784, spacing as 10562:81870), a sheet floating off the screen's edges with a light gold handle. «عرض الخدمة» opens the office's profile, and «العودة للرئيسية» the office home. The service shows in the profile's «الخدمات» with its own description, and the home's «خدمات نشطة» counts it. A service the office already has is refused with the server's reason, and the form keeps what was typed.",
-        ar: "من نافذة «إضافة جديد» للمكتب يفتح «اضافة خدمة» شاشة «إضافة خدمة» بملء الشاشة كما في فيجما 11104:91584 / 11104:91752 / 11104:54723: صفحة رمادية فاتحة بخط رفيع تحت العنوان. فيها «اختر نوع الخدمة» وقائمته (البحث عن عقار للايجار / للشراء / طلبات للبدل) تفتح مباشرة تحت الحقل (فيجما 10562:81778 / 9975:142701: لوحة بيضاء مسطحة، صفوفها متباعدة 4) فوق الحقول التي تحتها، وتبهت تلك الحقول أثناء فتحها، و«عنوان الخدمة»، و«وصف الخدمة» حتى 100 حرف («يجب أن لا يتخطى الوصف 100 حرف.»). وحدود الحقول رفيعة. وزر «إضافة الخدمة» في شريط أبيض مستدير أسفل الشاشة، أزرق رمادي فاتح حتى تُعبّأ الثلاثة ثم كحلي. وأزال المالك خطوة «معاينة الخدمة»: «إضافة الخدمة» تضيف الخدمة فوراً وتعرض «تمت إضافة الخدمة بنجاح!» (11104:54784، والمسافات كما في 10562:81870) في نافذة طافية بعيدة عن حواف الشاشة بمقبض ذهبي فاتح. «عرض الخدمة» يفتح ملف المكتب و«العودة للرئيسية» رئيسية المكتب. وتظهر الخدمة في «الخدمات» بالملف بوصفها، وتُحسب في «خدمات نشطة» بالرئيسية. والخدمة الموجودة مسبقاً تُرفض بسبب الخادم، ويبقى ما كُتب في النموذج.",
+        en: "Opened from «ادارة الخدمات» and from + › اضافة خدمة. «نوع الخدمة» (البحث عن عقار للايجار / للبيع / للبدل) and «وصف الخدمة» (up to 200 letters) are required; «اسم الخدمة» isn't: without it the service goes by its type. «اضافة ونشر الخدمة» is grey until it can be sent. Then «تم نشر خدمتك بنجاح!»: «إضافة خدمة أخرى» leaves an empty form, «العودة للرئيسية» opens the office's home. This design replaces the earlier one (10562:81296), with its types للشراء / طلبات للبدل and its «عرض الخدمة» button; services added with those types keep them.",
+        ar: "تُفتح من «ادارة الخدمات» ومن + › اضافة خدمة. «نوع الخدمة» (البحث عن عقار للايجار / للبيع / للبدل) و«وصف الخدمة» (حتى 200 حرف) مطلوبان؛ و«اسم الخدمة» اختياري: بدونه تحمل الخدمة اسم نوعها. زر «اضافة ونشر الخدمة» رمادي حتى يمكن الإرسال. ثم «تم نشر خدمتك بنجاح!»: «إضافة خدمة أخرى» تترك نموذجاً فارغاً، و«العودة للرئيسية» تفتح رئيسية المكتب. يحل هذا التصميم محل السابق (10562:81296) بأنواعه للشراء / طلبات للبدل وزر «عرض الخدمة»؛ والخدمات المضافة بتلك الأنواع تبقى عليها.",
       },
       acceptanceCriteria: {
         en: [
-          "«إضافة جديد» › «اضافة خدمة» opens «إضافة خدمة» full screen, with no tab bar: a light grey page, a thin line under the header, hairline field borders, and the button in a white rounded bar.",
-          "The type list has the three types and opens over the fields below; «إضافة الخدمة» is pale blue-grey and disabled until the type, title and description are filled; the description stops at 100 letters.",
-          "«إضافة الخدمة» adds the service with no preview screen, and the floating success sheet (light gold handle) opens over the form; tapping again doesn't add it twice.",
-          "«عرض الخدمة» opens the office profile, with the service and its description under «الخدمات»; «العودة للرئيسية» goes to the office home, where «خدمات نشطة» went up by one.",
-          "Adding a service with the same title again shows «هذه الخدمة مضافة مسبقاً», and the form keeps its text.",
-          "The company's «إضافة خدمة» and its success sheets (service, project, invoice) look as before.",
+          "The type list shows exactly the three types above.",
+          "The button works only with a type and a description.",
+          "After publishing, the service is in «ادارة الخدمات», the office's profile and «خدمات نشطة».",
+          "A name already used shows «هذه الخدمة مضافة مسبقاً», and the form keeps its text.",
         ],
         ar: [
-          "«إضافة جديد» › «اضافة خدمة» يفتح «إضافة خدمة» بملء الشاشة دون شريط التبويبات: صفحة رمادية فاتحة، وخط رفيع تحت العنوان، وحدود حقول رفيعة، والزر في شريط أبيض مستدير.",
-          "قائمة النوع فيها الأنواع الثلاثة وتفتح فوق الحقول؛ و«إضافة الخدمة» أزرق رمادي فاتح ومعطل حتى تعبئة النوع والعنوان والوصف؛ والوصف يتوقف عند 100 حرف.",
-          "«إضافة الخدمة» تضيف الخدمة دون شاشة معاينة، وتفتح نافذة النجاح الطافية (بمقبض ذهبي فاتح) فوق النموذج؛ والضغط مرة أخرى لا يضيفها مرتين.",
-          "«عرض الخدمة» يفتح ملف المكتب والخدمة بوصفها تحت «الخدمات»؛ و«العودة للرئيسية» تذهب لرئيسية المكتب وقد زادت «خدمات نشطة» واحدة.",
-          "إضافة خدمة بالعنوان نفسه مجدداً تعرض «هذه الخدمة مضافة مسبقاً» ويبقى نص النموذج.",
-          "«إضافة خدمة» للشركة ونوافذ النجاح فيها (الخدمة والمشروع والفاتورة) كما كانت.",
+          "قائمة النوع تعرض الأنواع الثلاثة أعلاه فقط.",
+          "الزر يعمل فقط مع نوع ووصف.",
+          "بعد النشر تظهر الخدمة في «ادارة الخدمات» وملف المكتب و«خدمات نشطة».",
+          "الاسم المستخدم يعرض «هذه الخدمة مضافة مسبقاً» ويبقى نص النموذج.",
         ],
       },
       testScenarios: {
         en: [
-          "As an approved office: + › اضافة خدمة; compare with Figma 10562:81296 / 10562:81778 / 10562:81895; pick «البحث عن طلبات للبدل», a title and a description; إضافة الخدمة; the sheet; عرض الخدمة.",
-          "Repeat with the same title: refused, the text stays. Then العودة للرئيسية and check «خدمات نشطة».",
-          "Automated: OfficeAddService.spec (required fields, direct add, one add on a double tap, the refusal, 100 letters).",
+          "As an approved office: add one with a name and one without; then one with a name already used.",
+          "Automated: OfficeAddService.spec.",
         ],
         ar: [
-          "كمكتب معتمد: + › اضافة خدمة؛ قارن بفيجما 10562:81296 / 10562:81778 / 10562:81895؛ اختر «البحث عن طلبات للبدل» وعنواناً ووصفاً؛ إضافة الخدمة؛ النافذة؛ عرض الخدمة.",
-          "كرّر بالعنوان نفسه: يُرفض ويبقى النص. ثم العودة للرئيسية وتحقق من «خدمات نشطة».",
-          "آلياً: OfficeAddService.spec (الحقول المطلوبة، والإضافة المباشرة، وإضافة واحدة عند الضغط مرتين، والرفض، و100 حرف).",
+          "كمكتب معتمد: أضف خدمة باسم وأخرى بلا اسم، ثم واحدة باسم مستخدم.",
+          "آلياً: OfficeAddService.spec.",
         ],
       },
-      updatedIn: "feat/office-add-service-figma",
+      updatedIn: "fix/office-manage-services",
+    },
+    {
+      id: "mobile-office-manage-services",
+      title: {
+        en: "المزيد › الخدمات opens «ادارة الخدمات» for an office (Figma 11104:62126)",
+        ar: "المزيد › الخدمات يفتح «ادارة الخدمات» للمكتب (فيجما 11104:62126)",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug (High): an office's المزيد › الخدمات went straight to the add form, with no way to see, edit, hide or delete its services. It now lists them as cards: an icon for the type, a switch (off hides it from clients, without deleting), the name, the description and «ادارة الخدمة». That opens the service's page, with the switch, «تعديل» (the name and description; the type is locked) and «حذف». ⋮ and «اجراءات اضافية»: hide all (or show all, once all are hidden) and delete all. Hiding all and every delete ask first. With no service: «ابدأ بإضافة خدماتك العقارية». A company's الخدمات is unchanged.",
+        ar: "بلاغ QA (عالي): كان المزيد › الخدمات للمكتب يفتح نموذج الإضافة مباشرة، دون طريقة لعرض خدماته أو تعديلها أو إخفائها أو حذفها. الآن يعرضها كبطاقات: أيقونة للنوع، ومفتاح (إيقافه يخفيها عن العملاء دون حذفها)، والاسم، والوصف، و«ادارة الخدمة». وهذه تفتح صفحة الخدمة وفيها المفتاح و«تعديل» (الاسم والوصف؛ والنوع مقفل) و«حذف». و⋮ و«اجراءات اضافية»: إخفاء الجميع (أو إظهارهم إذا كانوا كلهم مخفيين) وحذف الكل. إخفاء الجميع وكل حذف يسأل أولاً. ودون خدمات: «ابدأ بإضافة خدماتك العقارية». وخدمات الشركة كما كانت.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المزيد › الخدمات opens «ادارة الخدمات»; back returns to المزيد.",
+          "A hidden service isn't on the office's public profile, and «خدمة نشطة» doesn't count it; shown again, it's back.",
+          "A new name or description shows on the card and the public profile; the old name is gone.",
+          "«حذف» and «حذف الكل» remove services from the list and the profile, after the confirmation.",
+          "Back from a service's page or the add form returns to «ادارة الخدمات».",
+          "A change that can't be saved shows a message, and nothing changes.",
+        ],
+        ar: [
+          "المزيد › الخدمات يفتح «ادارة الخدمات»؛ والرجوع يعود إلى المزيد.",
+          "الخدمة المخفية لا تظهر في ملف المكتب العام ولا تُحسب في «خدمة نشطة»؛ وتعود عند إظهارها.",
+          "الاسم أو الوصف الجديد يظهر في البطاقة والملف العام، ويختفي الاسم القديم.",
+          "«حذف» و«حذف الكل» يزيلان الخدمات من القائمة والملف بعد التأكيد.",
+          "الرجوع من صفحة الخدمة أو نموذج الإضافة يعود إلى «ادارة الخدمات».",
+          "التغيير الذي يتعذر حفظه يعرض رسالة ولا يتغير شيء.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office: add two services; hide one; check the public profile from another account; rename the other; hide all, show all; delete one, then all.",
+          "Automated: OfficeServices.spec, manage-services.navigation.spec, office-services.service.spec (API).",
+        ],
+        ar: [
+          "كمكتب: أضف خدمتين؛ أخفِ واحدة؛ افحص الملف العام من حساب آخر؛ غيّر اسم الأخرى؛ أخفِ الجميع ثم أظهرهم؛ احذف واحدة ثم الكل.",
+          "آلياً: OfficeServices.spec وmanage-services.navigation.spec وoffice-services.service.spec.",
+        ],
+      },
+      updatedIn: "fix/office-manage-services",
     },
     {
       id: "mobile-office-profile-qa",
@@ -1173,35 +1208,29 @@ export const mobileOffice: DocSection = {
     {
       id: "mobile-office-view-service-back",
       title: {
-        en: "«عرض الخدمة» after adding a service: back works",
-        ar: "«عرض الخدمة» بعد إضافة خدمة: زر الرجوع يعمل",
+        en: "Back on an office's profile always goes somewhere",
+        ar: "زر الرجوع في ملف المكتب يعمل دائماً",
       },
       priority: "P0",
       story: {
-        en: "QA bug (High): after المزيد › الخدمات › إضافة خدمة › «عرض الخدمة», the profile's back did nothing and the user had to restart the app. «عرض الخدمة» replaced the form with the profile from inside the office's tabs, which replaced the whole office group, so nothing was behind the profile. It now closes the form and opens the profile over the screen the form came from; back returns there. And an office profile with nothing behind it (opened from a link, say) goes to the active profile's home on back instead of doing nothing.",
-        ar: "بلاغ QA (عالي): بعد المزيد › الخدمات › إضافة خدمة › «عرض الخدمة» لم يكن زر الرجوع في الملف يفعل شيئاً واضطر المستخدم لإعادة تشغيل التطبيق. كان «عرض الخدمة» يستبدل النموذج بالملف من داخل تبويبات المكتب، فيستبدل مجموعة المكتب كلها ولا يبقى شيء خلف الملف. الآن يُغلق النموذج ويفتح الملف فوق الشاشة التي فُتح منها النموذج، والرجوع يعود إليها. وملف مكتب لا شيء خلفه (فُتح من رابط مثلاً) يذهب عند الرجوع إلى الرئيسية للملف النشط بدل ألا يفعل شيئاً.",
+        en: "QA bug (High): with nothing behind an office's profile, back did nothing and the user had to restart the app. It now returns to the screen before it, or, with none (the profile opened from a link, say), to the active profile's home. The button that led there, «عرض الخدمة» after adding a service, is gone with the new design (see mobile-office-add-service).",
+        ar: "بلاغ QA (عالي): عندما لا يكون خلف ملف المكتب شيء لم يكن زر الرجوع يفعل شيئاً واضطر المستخدم لإعادة تشغيل التطبيق. الآن يعود إلى الشاشة السابقة، أو إن لم توجد (فُتح الملف من رابط مثلاً) إلى رئيسية الملف النشط. والزر الذي كان يؤدي إلى ذلك، «عرض الخدمة» بعد إضافة خدمة، أُزيل مع التصميم الجديد (راجع mobile-office-add-service).",
       },
       acceptanceCriteria: {
         en: [
-          "المزيد › الخدمات › add a service › «عرض الخدمة» › back: returns to المزيد; the form doesn't show again.",
-          "The same from + › إضافة خدمة: back returns to the screen + was tapped on.",
-          "«العودة للرئيسية» still goes to the office's home.",
+          "An office's profile opened from a list: back returns to the list.",
+          "Opened from a shared link with the app closed: back opens the active profile's home.",
         ],
         ar: [
-          "المزيد › الخدمات › أضف خدمة › «عرض الخدمة» › رجوع: يعود إلى المزيد؛ ولا يظهر النموذج مرة أخرى.",
-          "وكذلك من + › إضافة خدمة: الرجوع يعود إلى الشاشة التي ضُغط عليها +.",
-          "«العودة للرئيسية» ما زال يذهب إلى رئيسية المكتب.",
+          "ملف مكتب فُتح من قائمة: الرجوع يعود إلى القائمة.",
+          "فُتح من رابط والتطبيق مغلق: الرجوع يفتح رئيسية الملف النشط.",
         ],
       },
       testScenarios: {
-        en: [
-          "As an office: المزيد › الخدمات, add a service, «عرض الخدمة», then back (and the swipe from the edge).",
-        ],
-        ar: [
-          "كمكتب: المزيد › الخدمات، أضف خدمة، «عرض الخدمة»، ثم رجوع (والسحب من الحافة).",
-        ],
+        en: ["Open an office's profile both ways and go back. Automated: officeProfile.spec."],
+        ar: ["افتح ملف مكتب بالطريقتين ثم ارجع. آلياً: officeProfile.spec."],
       },
-      updatedIn: "fix/office-view-service-back",
+      updatedIn: "fix/office-manage-services",
     },
     {
       id: "mobile-office-profile-no-sample-data",

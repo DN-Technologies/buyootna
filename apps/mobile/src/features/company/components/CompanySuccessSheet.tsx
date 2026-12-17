@@ -3,7 +3,6 @@ import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
 import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
@@ -20,11 +19,6 @@ interface CompanySuccessSheetProps {
   tertiaryLoading?: boolean;
   // A line under the description (how an invoice went out)
   note?: string | null;
-  // Floating 16 pt off the sides and the bottom (the office's «إضافة خدمة»,
-  // Figma 11104:54784); the company flows sit on the bottom edge
-  detached?: boolean;
-  // The handle's colour: black unless a design says otherwise
-  handleColor?: string;
 }
 
 /**
@@ -48,22 +42,19 @@ const CompanySuccessSheet = forwardRef<
       onTertiary,
       tertiaryLoading = false,
       note,
-      detached = false,
-      handleColor = '#000000',
     },
     ref,
   ) => {
-    const insets = useSafeAreaInsets();
     const renderBackdrop = useCallback(
       (props: any) => (
         <BottomSheetBackdrop
           {...props}
           disappearsOnIndex={-1}
           appearsOnIndex={0}
-          opacity={detached ? 0.25 : 0.5}
+          opacity={0.5}
         />
       ),
-      [detached],
+      [],
     );
 
     return (
@@ -72,43 +63,22 @@ const CompanySuccessSheet = forwardRef<
         index={0}
         enableDynamicSizing
         backdropComponent={renderBackdrop}
-        {...(detached
-          ? {
-              detached: true,
-              bottomInset: insets.bottom + 16,
-              style: { marginHorizontal: 16 },
-            }
-          : {})}
         handleIndicatorStyle={{
-          backgroundColor: handleColor,
+          backgroundColor: '#000000',
           width: 45,
           height: 5,
         }}
         backgroundStyle={{ backgroundColor: '#FFFFFF', borderRadius: 24 }}
       >
         <SafeBottomSheetView accessible={false}>
-          {/* The floating one follows its own frame (Figma 10562:81870):
-              20 / 12 / 24 apart, 16 at the bottom, the title on 22 */}
-          <View
-            className={`items-center px-4 pt-3 ${
-              detached ? 'gap-6 pb-4' : 'gap-5 pb-6'
-            }`}
-          >
-            <View
-              className={`w-full items-center ${detached ? 'gap-5' : 'gap-4'}`}
-            >
+          <View className="items-center gap-5 px-4 pb-6 pt-3">
+            <View className="w-full items-center gap-4">
               <Image
                 source={require('@/assets/icons/success-icon.svg')}
                 style={{ width: 73.44, height: 75 }}
               />
-              <View
-                className={`w-full items-center ${detached ? 'gap-3' : 'gap-2'}`}
-              >
-                <Text
-                  className={`text-center font-cairo-semibold text-[20px] text-[#111111] ${
-                    detached ? 'leading-[22px]' : 'leading-[30px]'
-                  }`}
-                >
+              <View className="w-full items-center gap-2">
+                <Text className="text-center font-cairo-semibold text-[20px] leading-[30px] text-[#111111]">
                   {title}
                 </Text>
                 {/* No negative letterSpacing: iOS measured the Arabic lines

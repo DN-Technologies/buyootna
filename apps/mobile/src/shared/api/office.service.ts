@@ -38,11 +38,11 @@ export interface OfficeDetailsResponse extends OfficeHeaderData {
   properties: PropertyDto[];
 }
 
-/** «اختر نوع الخدمة» (Figma 4494:142347); the API accepts these only. */
+/** «نوع الخدمة» (Figma 11104:62129); the API accepts these only. */
 export const OFFICE_SERVICE_TYPES = [
   'البحث عن عقار للايجار',
-  'البحث عن عقار للشراء',
-  'البحث عن طلبات للبدل',
+  'البحث عن عقار للبيع',
+  'البحث عن عقار للبدل',
 ] as const;
 
 export interface OfficeServiceInput {
@@ -53,8 +53,16 @@ export interface OfficeServiceInput {
 
 export interface OfficeService extends OfficeServiceInput {
   id: string;
+  isHidden: boolean;
   createdAt: string;
 }
+
+export type OfficeServicePatch = Partial<
+  Pick<OfficeService, 'title' | 'description' | 'isHidden'>
+>;
+
+const listOf = (response: { data: { services: OfficeService[] } }) =>
+  response.data.services;
 
 /** «ادارة الاعلانات»: the office's switches. */
 export interface OfficeAdSettings {
@@ -89,6 +97,25 @@ export const officeService = {
     );
     return response.data.service;
   },
+
+  /** «ادارة الخدمات»: its services, newest first. Each change returns them. */
+  listServices: async (): Promise<OfficeService[]> =>
+    listOf(await apiClient.get('/offices/me/services')),
+
+  updateService: async (
+    id: string,
+    patch: OfficeServicePatch,
+  ): Promise<OfficeService[]> =>
+    listOf(await apiClient.patch(`/offices/me/services/${id}`, patch)),
+
+  setAllServicesHidden: async (isHidden: boolean): Promise<OfficeService[]> =>
+    listOf(await apiClient.patch('/offices/me/services', { isHidden })),
+
+  deleteService: async (id: string): Promise<OfficeService[]> =>
+    listOf(await apiClient.delete(`/offices/me/services/${id}`)),
+
+  deleteAllServices: async (): Promise<OfficeService[]> =>
+    listOf(await apiClient.delete('/offices/me/services')),
 
   /**
    * The signed-in office's home: stats, ad-package state, its active ads
