@@ -61,10 +61,29 @@ describe('office properties model', () => {
     expect(summaries[2]).toMatchObject({ count: 0, featuredCount: 0, categories: [] });
   });
 
+  // QA: the empty governorates came before the ones with ads
+  it('puts the governorates with most ads first, and the empty ones last', () => {
+    const summaries = governorateSummaries([
+      ad({ id: '1', governorateId: 'jahra' }),
+      ad({ id: '2', governorateId: 'farwaniya' }),
+      ad({ id: '3', governorateId: 'farwaniya', isHidden: true }),
+      ad({ id: '4', governorateId: 'hawally' }),
+    ]);
+    expect(summaries.map((s) => [s.governorateId, s.count])).toEqual([
+      ['farwaniya', 2],
+      // Equal counts, and the empty ones, in the usual order
+      ['hawally', 1],
+      ['jahra', 1],
+      ['capital', 0],
+      ['ahmadi', 0],
+      ['mubarak_alkabeer', 0],
+    ]);
+  });
+
   it('adds «مناطق أخرى» only when an ad has no governorate', () => {
     expect(governorateSummaries([ad()]).map((s) => s.governorateId)).not.toContain('other');
     const withOther = governorateSummaries([ad({ governorateId: null })]);
-    expect(withOther[withOther.length - 1]).toMatchObject({
+    expect(withOther[0]).toMatchObject({
       governorateId: 'other',
       count: 1,
     });
