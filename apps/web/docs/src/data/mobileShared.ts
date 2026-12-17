@@ -3553,6 +3553,7 @@ export const mobileShared: DocSection = {
         en: [
           "A profile with no reviews shows لا توجد تقييمات بعد, never 4.5 or 214; with reviews the header matches ملخص التقييم.",
           "نشط الآن shows only while that advertiser's app is open; otherwise نشط منذ X up to 7 days, then no badge.",
+          "On a company's or an office's profile, a long name wraps to a second line; نشط منذ X beside it is always whole, never cut at the card's edge.",
           "العقارات المباعة shows the real count (0 for none).",
           "سرعة الرد is hidden until there are 3 answered chats, then shows a bucket, never an invented number.",
           "Company cards and the ad host card hide the star when there are no reviews.",
@@ -3562,6 +3563,7 @@ export const mobileShared: DocSection = {
         ar: [
           "الملف بلا تقييمات يعرض لا توجد تقييمات بعد، وليس 4.5 أو 214؛ ومع وجود تقييمات يطابق الرأس ملخص التقييم.",
           "يظهر نشط الآن فقط ما دام تطبيق المعلن مفتوحاً؛ وإلا نشط منذ X حتى 7 أيام، ثم لا شارة.",
+          "في ملف الشركة أو المكتب ينتقل الاسم الطويل إلى سطر ثانٍ، ويظهر نشط منذ X بجانبه كاملاً دائماً، ولا يُقطع عند حافة البطاقة.",
           "العقارات المباعة تعرض العدد الحقيقي (0 عند عدم وجودها).",
           "سرعة الرد مخفية حتى 3 ردود على محادثات، ثم تعرض فئة، وليس رقماً مخترعاً.",
           "بطاقات الشركات وبطاقة المعلن تخفي النجمة عند عدم وجود تقييمات.",
@@ -3585,7 +3587,7 @@ export const mobileShared: DocSection = {
           "اجعل المعلن يرد على 3 محادثات خلال 10 دقائق تقريباً — تظهر سرعة الرد خلال دقائق.",
         ],
       },
-      updatedIn: "feat/real-trust-signals",
+      updatedIn: "fix/profile-name-overflow",
     },
     {
       id: "mobile-chat-push",
