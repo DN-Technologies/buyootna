@@ -156,10 +156,10 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             <MoreRow
               icon="services"
               title="الخدمات"
-              // An office's own «إضافة خدمة» (no «التخصص»); a company's list
+              // Each its own: an office has no «التخصص»
               onPress={go(
                 isOffice
-                  ? '/(office)/(listing)/office-add-service'
+                  ? '/(office)/(more)/office-services'
                   : '/company-services',
               )}
             />

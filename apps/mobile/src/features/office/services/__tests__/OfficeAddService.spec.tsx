@@ -12,12 +12,6 @@ const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, replace: mockReplace, back: jest.fn() }),
 }));
-// «عرض الخدمة» closes the form, then opens the profile (see
-// view-service-back.navigation.spec.tsx for the real router)
-const mockShowProfile = jest.fn();
-jest.mock('../showOfficeProfile', () => ({
-  showOfficeProfileAfterService: (id: string) => mockShowProfile(id),
-}));
 const mockInvalidate = jest.fn();
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
@@ -70,82 +64,80 @@ jest.mock('@/shared/store/useAuthStore', () => ({
     select({ activeIdentity: { id: 'office-1', type: 'OFFICE' } }),
 }));
 
-const TYPE = 'البحث عن طلبات للبدل';
+const TYPE = 'البحث عن عقار للبدل';
 
-// Fills the form with a valid service
-const fill = async (description = 'نطابق طلبات البدل ') => {
+const disabled = () =>
+  screen.getByTestId('company-submit').props.accessibilityState?.disabled;
+
+const pickType = async () => {
   await fireEvent.press(screen.getByTestId('office-service-type'));
   await fireEvent.press(screen.getByTestId(`office-service-type-${TYPE}`));
-  await fireEvent.changeText(screen.getByTestId('office-service-title'), ' طلب تنسيق وتبادل عقاري');
-  await fireEvent.changeText(screen.getByTestId('office-service-description'), description);
 };
-
-describe('«إضافة خدمة» (Figma 11104:91584 / 11104:54723)', () => {
-  beforeEach(() => jest.clearAllMocks());
-
-  it('needs a type, a title and a description', async () => {
-    await render(<OfficeAddServiceScreen />);
-    const submit = () => screen.getByTestId('office-service-submit');
-    expect(submit().props.accessibilityState.disabled).toBe(true);
-
-    // The three types (Figma 11104:54774)
-    await fireEvent.press(screen.getByTestId('office-service-type'));
-    expect(screen.getByText('البحث عن عقار للايجار')).toBeTruthy();
-    expect(screen.getByText('البحث عن عقار للشراء')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId(`office-service-type-${TYPE}`));
-    expect(screen.getByTestId('office-service-type-value').props.children).toBe(TYPE);
-
-    await fireEvent.changeText(screen.getByTestId('office-service-title'), 'طلب تنسيق وتبادل عقاري');
-    expect(submit().props.accessibilityState.disabled).toBe(true);
-    await fireEvent.changeText(screen.getByTestId('office-service-description'), 'نطابق طلبات البدل');
-    expect(submit().props.accessibilityState.disabled).toBe(false);
-    expect(screen.getByText('إضافة الخدمة')).toBeTruthy();
+const type = (field: string, value: string) =>
+  fireEvent.changeText(screen.getByTestId(`office-service-${field}`), value);
+const submit = () =>
+  act(async () => {
+    fireEvent.press(screen.getByTestId('company-submit'));
   });
 
-  // Owner: no «معاينة الخدمة» step any more (Figma 11104:54723)
-  it('adds the service straight away, then «تمت إضافة الخدمة بنجاح!»', async () => {
+describe('«اضافة خدمة» (Figma 11120:180106)', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  // QA: the list of types wasn't the design's
+  it("offers the office's three types", async () => {
+    await render(<OfficeAddServiceScreen />);
+    await fireEvent.press(screen.getByTestId('office-service-type'));
+    for (const name of [
+      'البحث عن عقار للايجار',
+      'البحث عن عقار للبيع',
+      'البحث عن عقار للبدل',
+    ]) {
+      expect(screen.getByText(name)).toBeTruthy();
+    }
+  });
+
+  it('needs a type and a description', async () => {
+    await render(<OfficeAddServiceScreen />);
+    expect(disabled()).toBe(true);
+    await pickType();
+    expect(disabled()).toBe(true);
+    await type('description', 'نطابق طلبات البدل');
+    expect(disabled()).toBe(false);
+  });
+
+  it('publishes it, empties the form, and offers another', async () => {
     (officeService.createService as jest.Mock).mockResolvedValue({ id: 's1' });
     await render(<OfficeAddServiceScreen />);
-    await fill();
-
-    await act(async () => fireEvent.press(screen.getByTestId('office-service-submit')));
+    await pickType();
+    await type('title', ' طلب تنسيق ');
+    await type('description', 'نطابق طلبات البدل ');
+    await submit();
 
     expect(officeService.createService).toHaveBeenCalledWith({
       type: TYPE,
-      title: 'طلب تنسيق وتبادل عقاري',
+      title: 'طلب تنسيق',
       description: 'نطابق طلبات البدل',
     });
-    expect(mockPush).not.toHaveBeenCalled();
     expect(presentSheet).toHaveBeenCalled();
-    expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ['officeHome'] });
-    expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ['office', 'office-1'] });
-    // Added: no second add
-    expect(screen.queryByTestId('office-service-submit')).toBeNull();
-
-    await fireEvent.press(screen.getByText('عرض الخدمة'));
-    expect(mockShowProfile).toHaveBeenCalledWith('office-1');
-    expect(mockReplace).not.toHaveBeenCalled();
+    for (const key of ['officeServices', 'office']) {
+      expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: [key, 'office-1'] });
+    }
+    expect(screen.getByTestId('office-service-title').props.value).toBe('');
+    expect(disabled()).toBe(true);
+    expect(screen.getByText('إضافة خدمة أخرى')).toBeTruthy();
     await fireEvent.press(screen.getByText('العودة للرئيسية'));
     expect(resetToIdentityHome).toHaveBeenCalledWith('OFFICE');
   });
 
-  it('a second tap while saving adds it once', async () => {
-    let finish: (v: unknown) => void = () => undefined;
-    (officeService.createService as jest.Mock).mockReturnValue(
-      new Promise((resolve) => {
-        finish = resolve;
-      }),
-    );
+  it('without a name it goes by its type', async () => {
+    (officeService.createService as jest.Mock).mockResolvedValue({ id: 's1' });
     await render(<OfficeAddServiceScreen />);
-    await fill();
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('office-service-submit'));
-    });
-    await act(async () => {
-      fireEvent.press(screen.getByTestId('office-service-submit'));
-    });
-    await act(async () => finish({ id: 's1' }));
-    expect(officeService.createService).toHaveBeenCalledTimes(1);
+    await pickType();
+    await type('description', 'وصف');
+    await submit();
+    expect(officeService.createService).toHaveBeenCalledWith(
+      expect.objectContaining({ title: TYPE }),
+    );
   });
 
   it("shows the server's reason when it can't be added, and keeps the form", async () => {
@@ -153,18 +145,11 @@ describe('«إضافة خدمة» (Figma 11104:91584 / 11104:54723)', () => {
       response: { data: { message: 'هذه الخدمة مضافة مسبقاً' } },
     });
     await render(<OfficeAddServiceScreen />);
-    await fill();
-    await act(async () => fireEvent.press(screen.getByTestId('office-service-submit')));
+    await pickType();
+    await type('description', 'وصف');
+    await submit();
     expect(showAlert).toHaveBeenCalledWith('خطأ', 'هذه الخدمة مضافة مسبقاً');
     expect(presentSheet).not.toHaveBeenCalled();
-    expect(screen.getByTestId('office-service-submit')).toBeTruthy();
-    expect(screen.getByTestId('office-service-title').props.value).toBe(' طلب تنسيق وتبادل عقاري');
-  });
-
-  it('keeps the description to 100 letters', async () => {
-    await render(<OfficeAddServiceScreen />);
-    await fireEvent.changeText(screen.getByTestId('office-service-description'), 'ا'.repeat(130));
-    expect(screen.getByTestId('office-service-description').props.value).toHaveLength(100);
-    expect(screen.getByText('يجب أن لا يتخطى الوصف 100 حرف.')).toBeTruthy();
+    expect(screen.getByTestId('office-service-description').props.value).toBe('وصف');
   });
 });

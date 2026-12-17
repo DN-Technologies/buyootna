@@ -245,7 +245,7 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     // The office's own «إضافة خدمة», never the company's with «التخصص»
     await fireEvent.press(getByText('الخدمات'));
     expect(router.push).toHaveBeenCalledWith(
-      '/(office)/(listing)/office-add-service',
+      '/(office)/(more)/office-services',
     );
     expect(router.push).not.toHaveBeenCalledWith('/add-service');
 
