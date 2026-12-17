@@ -9,6 +9,35 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-office-ad-settings",
+      title: {
+        en: "GET/PATCH /offices/me/ad-settings: an office's ad switches, and the ad expiry notice",
+        ar: "GET/PATCH /offices/me/ad-settings: مفاتيح إعلانات المكتب، وإشعار قرب انتهاء الإعلان",
+      },
+      priority: "P1",
+      story: {
+        en: "{ allowCall, notifyExpiry, notifyMessages }, all true by default (migration 20261217120000_office_ad_settings, additive). PATCH changes only what is sent. allowCall false: GET /properties, /properties/:id and /users/office/:id send the office's ads with showPhone false and no number; the office's own GET /properties/:id is unmasked, so editing doesn't save the switch into the ad. OfficeAdExpiryService runs daily at 9:00 (server time): one AD_EXPIRING notification, with a push, per office whose live ads end in 2 to 3 days.",
+        ar: "{ allowCall, notifyExpiry, notifyMessages } وكلها true افتراضياً (ترحيل إضافي). يغيّر PATCH ما يُرسل فقط. عند allowCall=false تُرسل إعلانات المكتب بلا رقم وshowPhone=false في القوائم والتفاصيل وملف المكتب؛ ويرى المكتب نفسه إعلانه كما نُشر حتى لا يُحفظ المفتاح داخل الإعلان عند التعديل. وتعمل OfficeAdExpiryService يومياً الساعة 9:00 (توقيت الخادم): إشعار AD_EXPIRING واحد لكل مكتب تنتهي إعلاناته خلال يومين إلى 3 أيام.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signed out 401; an individual or company 403; a non-boolean 400.",
+          "allowCall false: the number is nowhere in the three responses for a visitor.",
+          "An office with several ads ending the same day gets one notice; with notifyExpiry false, none.",
+        ],
+        ar: [
+          "بلا تسجيل دخول 401؛ فرد أو شركة 403؛ قيمة غير منطقية 400.",
+          "allowCall=false: لا يظهر الرقم للزائر في أي من الردود الثلاثة.",
+          "مكتب تنتهي عدة إعلانات له في اليوم نفسه يصله إشعار واحد؛ ومع notifyExpiry=false لا شيء.",
+        ],
+      },
+      testScenarios: {
+        en: ["Automated: office-ad-settings.service.spec.ts, office-ad-expiry.service.spec.ts, ad-contact.rules.spec.ts, properties-feed.service.spec.ts."],
+        ar: ["آلياً: office-ad-settings.service.spec.ts وoffice-ad-expiry.service.spec.ts وad-contact.rules.spec.ts وproperties-feed.service.spec.ts."],
+      },
+      updatedIn: "fix/office-manage-ads",
+    },
+    {
       id: "api-feature-flags",
       title: {
         en: "Feature flags: OFF / testers / percent / ON per environment, resolved for the caller, admin-managed and audit-logged",

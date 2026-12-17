@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Post, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
@@ -7,6 +7,11 @@ import { ApiCommonErrors } from '../../core/swagger/api-common-errors.decorator'
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
 import { OfficeDashboardResponseDto } from './dto/office-dashboard-response.dto';
 import { CreateOfficeServiceDto } from './dto/create-office-service.dto';
+import {
+  OfficeAdSettingsDto,
+  UpdateOfficeAdSettingsDto,
+} from './dto/office-ad-settings.dto';
+import { OfficeAdSettingsService } from './office-ad-settings.service';
 import { OfficeServicesService } from './office-services.service';
 import { OfficesService } from './offices.service';
 
@@ -16,6 +21,7 @@ export class OfficesController {
   constructor(
     private readonly officesService: OfficesService,
     private readonly officeServices: OfficeServicesService,
+    private readonly adSettings: OfficeAdSettingsService,
   ) {}
 
   @Get('me/dashboard')
@@ -69,6 +75,44 @@ export class OfficesController {
     return this.officeServices.listMine(
       reqUser.identityId,
       reqUser.identityType,
+    );
+  }
+
+  @Get('me/ad-settings')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({ summary: "«ادارة الاعلانات»: the current office's switches" })
+  @ApiResponse({ status: 200, type: OfficeAdSettingsDto })
+  @ApiResponse({
+    status: 403,
+    description: 'The active persona is not an office',
+  })
+  @ApiCommonErrors()
+  async getAdSettings(@CurrentUser() reqUser: RequestUser) {
+    return this.adSettings.get(reqUser.identityId, reqUser.identityType);
+  }
+
+  @Patch('me/ad-settings')
+  @UseGuards(AuthGuard('jwt'))
+  @ApiAuth()
+  @ApiOperation({
+    summary: '«ادارة الاعلانات»: change any of the switches',
+  })
+  @ApiBody({ type: UpdateOfficeAdSettingsDto })
+  @ApiResponse({ status: 200, type: OfficeAdSettingsDto })
+  @ApiResponse({
+    status: 403,
+    description: 'The active persona is not an office',
+  })
+  @ApiCommonErrors()
+  async updateAdSettings(
+    @CurrentUser() reqUser: RequestUser,
+    @Body() dto: UpdateOfficeAdSettingsDto,
+  ) {
+    return this.adSettings.update(
+      reqUser.identityId,
+      reqUser.identityType,
+      dto,
     );
   }
 }

@@ -1236,5 +1236,46 @@ export const mobileOffice: DocSection = {
       },
       updatedIn: "fix/office-profile-no-dummy-data",
     },
+    {
+      id: "mobile-office-manage-ads",
+      title: {
+        en: "المزيد › الاعلانات opens «ادارة الاعلانات» for an office",
+        ar: "المزيد › الاعلانات يفتح «ادارة الاعلانات» للمكتب",
+      },
+      priority: "P0",
+      story: {
+        en: "QA bug (High): an office's المزيد › الاعلانات switched to the عقارات tab; its own screen didn't exist. It now opens «ادارة الاعلانات» (Figma 11120:178447). التواصل: «السماح بالاتصال المباشر»; off, visitors see no «اتصال» and get no number on any of the office's ads (its profile's own number is separate), and on again brings back what each ad was published with. الاشعارات: «اقتراب انتهاء الإعلان» (one notice a day for all ads ending in 3 days) and «رسائل جديدة» (chat pushes to this office; the messages still arrive). اجراءات اضافية: hide all, show hidden, delete all, with the same confirmations as عقارات المكتب. All switches start on. With no ad published yet: «استعرض الباقات» without a package, «إضافة إعلان» with one. The design's «السماح بالتواصل عبر واتساب» is left out on purpose: offices are never reached by WhatsApp.",
+        ar: "بلاغ QA (عالي): كان المزيد › الاعلانات للمكتب ينتقل إلى تبويب العقارات، ولم تكن شاشته موجودة. الآن يفتح «ادارة الاعلانات» (فيجما 11120:178447). التواصل: «السماح بالاتصال المباشر»؛ عند إيقافه لا يظهر «اتصال» ولا يُرسل رقم في أي من إعلانات المكتب (ورقم ملفه مستقل)، وعند تشغيله يعود ما نُشر به كل إعلان. الاشعارات: «اقتراب انتهاء الإعلان» (إشعار واحد يومياً لكل الإعلانات التي تنتهي خلال 3 أيام) و«رسائل جديدة» (إشعارات المحادثات لهذا المكتب؛ والرسائل تصل كالمعتاد). اجراءات اضافية: إخفاء الجميع وإظهار المخفية وحذف الكل، بنفس رسائل التأكيد في عقارات المكتب. كل المفاتيح مفعّلة في البداية. ودون أي إعلان منشور: «استعرض الباقات» بلا باقة، و«إضافة إعلان» مع باقة. و«السماح بالتواصل عبر واتساب» في التصميم غير موجود عمداً: لا يُتواصل مع المكاتب عبر واتساب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "المزيد › الاعلانات opens «ادارة الاعلانات»; back returns to المزيد.",
+          "«السماح بالاتصال المباشر» off: another account sees no «اتصال» on the office's ads; on: it's back.",
+          "Editing an ad while the switch is off keeps the ad's own phone choice.",
+          "«رسائل جديدة» off: a new chat message sends this office no push, and is in المحادثات.",
+          "«اخفاء جميع الاعلانات» and «حذف الكل» ask first.",
+          "A switch that can't be saved goes back, with a message.",
+        ],
+        ar: [
+          "المزيد › الاعلانات يفتح «ادارة الاعلانات»؛ والرجوع يعود إلى المزيد.",
+          "إيقاف «السماح بالاتصال المباشر»: لا يرى حساب آخر «اتصال» في إعلانات المكتب؛ وتشغيله يعيده.",
+          "تعديل إعلان والمفتاح متوقف يُبقي اختيار الهاتف الخاص بالإعلان.",
+          "إيقاف «رسائل جديدة»: لا يصل إشعار للمكتب برسالة جديدة، وتظهر في المحادثات.",
+          "«اخفاء جميع الاعلانات» و«حذف الكل» يسألان أولاً.",
+          "المفتاح الذي يتعذر حفظه يعود كما كان مع رسالة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office with ads: open the screen, turn calls off, open one of its ads from another account, turn calls on again.",
+          "As a new office, without and with a package: open the screen and tap the button.",
+        ],
+        ar: [
+          "كمكتب لديه إعلانات: افتح الشاشة، أوقف الاتصال، افتح أحد إعلاناته من حساب آخر، ثم شغّله.",
+          "كمكتب جديد، بلا باقة ثم مع باقة: افتح الشاشة واضغط الزر.",
+        ],
+      },
+      updatedIn: "fix/office-manage-ads",
+    },
   ],
 };

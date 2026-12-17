@@ -430,6 +430,26 @@ describe('UsersDirectoryService', () => {
       expect(res.servicesCount).toBe(2);
     });
 
+    // «ادارة الاعلانات» › «السماح بالاتصال المباشر»
+    it.each([
+      [true, '+96551112222'],
+      [false, null],
+    ])('calls allowed %s: each ad carries %s', async (allowed, phone) => {
+      const row = office([{ id: 'p1', phoneNumber: '+96551112222' }]);
+      prisma.identity.findFirst.mockResolvedValue({
+        ...row,
+        officeData: { ...row.officeData, adsAllowCall: allowed },
+      });
+
+      const res = await service.findOfficeDetails('office-1');
+
+      expect(res.properties[0]).toMatchObject({
+        showPhone: allowed,
+        phoneNumber: phone,
+        phone,
+      });
+    });
+
     it('asks only for live ads, newest first', async () => {
       prisma.identity.findFirst.mockResolvedValue(office([]));
 

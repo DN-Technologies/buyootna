@@ -19,7 +19,7 @@ const VERIFICATION_PAGE: Partial<
 
 /** Notices opened as the persona they're for (see openAsPersona). */
 export const opensAsPersona = (type: NotificationType) =>
-  type === 'REQUEST_RECEIVED' || type in VERIFICATION_PAGE;
+  type === 'REQUEST_RECEIVED' || type === 'AD_EXPIRING' || type in VERIFICATION_PAGE;
 
 /**
  * Screen a notification opens when tapped, or null if it only marks read.
@@ -56,6 +56,10 @@ export function getNotificationRoute(
   // A comment on the company's or office's reel: that reel
   if (notification.type === 'REEL_COMMENT' && notification.data?.reelId) {
     return `/reels?startId=${notification.data.reelId}`;
+  }
+  // The office's ads about to end: «عقارات المكتب»
+  if (notification.type === 'AD_EXPIRING') {
+    return '/(office)/office-properties';
   }
   // Security alert: open Active Devices so an unknown device can be removed
   if (notification.type === 'NEW_DEVICE_LOGIN') {

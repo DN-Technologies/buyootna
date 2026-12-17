@@ -467,7 +467,11 @@ export class UsersDirectoryService {
       // مواعيد العمل as the office set them (null: not set yet)
       workingHours: officeData.workingHours ?? null,
       services: formattedServices,
-      properties: formatOfficeListings(identity.properties, officeData.name),
+      properties: formatOfficeListings(
+        identity.properties,
+        officeData.name,
+        officeData,
+      ),
     };
   }
 }

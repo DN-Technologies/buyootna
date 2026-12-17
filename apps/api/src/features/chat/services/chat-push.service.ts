@@ -130,6 +130,17 @@ export class ChatPushService {
     return sessions.map((s) => s.pushToken).filter((t): t is string => !!t);
   }
 
+  // Without the offices that turned off «رسائل جديدة» («ادارة الاعلانات»)
+  private async wantingMessages(identityIds: string[]): Promise<string[]> {
+    if (identityIds.length === 0) return [];
+    const off = await this.prisma.officeIdentityData.findMany({
+      where: { identityId: { in: identityIds }, notifyNewMessages: false },
+      select: { identityId: true },
+    });
+    const muted = new Set(off.map((o) => o.identityId));
+    return identityIds.filter((id) => !muted.has(id));
+  }
+
   // The name a persona shows in chat
   private async nameOf(identityId: string): Promise<string> {
     const identity = await this.prisma.identity.findUnique({
@@ -198,7 +209,9 @@ export class ChatPushService {
           (id) =>
             id !== input.senderIdentityId && !input.viewingIdentityIds.has(id),
         );
-      const tokens = await this.tokensFor(recipientIds);
+      const tokens = await this.tokensFor(
+        await this.wantingMessages(recipientIds),
+      );
       if (tokens.length === 0) return;
 
       const name = await this.nameOf(input.senderIdentityId);
