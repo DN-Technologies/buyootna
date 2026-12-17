@@ -148,7 +148,9 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
               <MoreRow
                 icon="ads"
                 title="الاعلانات"
-                onPress={go('/(office)/office-properties')}
+                testID="more-ads"
+                // «ادارة الاعلانات», not the عقارات tab (QA)
+                onPress={go('/(office)/(more)/office-manage-ads')}
               />
             )}
             <MoreRow

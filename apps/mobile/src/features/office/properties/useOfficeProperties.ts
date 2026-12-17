@@ -35,6 +35,7 @@ export function useOfficeProperties() {
     error: activity.error,
     refetch: () => Promise.all([activity.refetch(), dashboard.refetch()]),
     dashboard: dashboard.data,
+    isDashboardLoading: dashboard.isLoading,
     freeAdsRemaining: activity.freeAdsRemaining,
   };
 }

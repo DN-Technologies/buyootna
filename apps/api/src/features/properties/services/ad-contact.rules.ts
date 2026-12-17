@@ -16,12 +16,20 @@ export interface OwnerContactPrefs {
   showWhatsapp?: boolean | null;
 }
 
+/** The office's «ادارة الاعلانات» switch; null: not an office. */
+export interface OfficeContactPrefs {
+  adsAllowCall?: boolean | null;
+}
+
 /**
  * The owner's «اظهار رقم الهاتف» / «اظهار رقم الواتساب» switched off hides
  * that way of contact on every one of their ads, whatever each ad was
  * published with (QA: the number still showed, and was in the ad's data).
  * The switches live in the individual app's settings, so they cover ads
  * posted as an individual; a company or office has its own contact number.
+ *
+ * An office's «السماح بالاتصال المباشر» off hides «اتصال» on all its ads.
+ * Offices have no WhatsApp, so no number is left to send.
  */
 export function adContactWithOwnerPrefs<
   T extends {
@@ -34,12 +42,18 @@ export function adContactWithOwnerPrefs<
   ad: T,
   identityType: string | null | undefined,
   owner: OwnerContactPrefs | null | undefined,
+  office?: OfficeContactPrefs | null,
 ) {
   const applies = identityType === 'INDIVIDUAL' && !!owner;
+  const officeOff = identityType === 'OFFICE' && office?.adsAllowCall === false;
   const showPhone =
-    ad.showPhone !== false && !(applies && owner.showPhone === false);
+    ad.showPhone !== false &&
+    !officeOff &&
+    !(applies && owner.showPhone === false);
   const showWhatsapp =
-    ad.showWhatsapp !== false && !(applies && owner.showWhatsapp === false);
+    ad.showWhatsapp !== false &&
+    !officeOff &&
+    !(applies && owner.showWhatsapp === false);
   const numbersVisible = adNumbersVisible({ showPhone, showWhatsapp });
   return {
     showPhone,

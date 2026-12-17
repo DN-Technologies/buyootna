@@ -279,6 +279,7 @@ export class PropertiesFeedService {
                 logoUrl: true,
                 isVerified: true,
                 licenseNumber: true,
+                adsAllowCall: true,
               },
             },
           },
@@ -332,6 +333,11 @@ export class PropertiesFeedService {
       property,
       identity?.type,
       identity?.user?.settings,
+      // The office itself gets the ad as published: its edit form would
+      // save the switch into the ad, and turning it back on do nothing
+      viewerUserId && viewerUserId === ownerUserId
+        ? null
+        : identity?.officeData,
     );
     return {
       ...property,
@@ -382,10 +388,16 @@ function withoutPrivateContact<
   I extends {
     contactPhone?: string | null;
     user?: Record<string, unknown> | null;
+    officeData?: Record<string, unknown> | null;
   },
 >(identity: I) {
   const safe: Record<string, unknown> = { ...identity };
   delete safe.contactPhone;
+  if (identity.officeData) {
+    const officeData = { ...identity.officeData };
+    delete officeData.adsAllowCall;
+    safe.officeData = officeData;
+  }
   if (identity.user) {
     const user = { ...identity.user };
     delete user.phone;

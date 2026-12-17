@@ -13,6 +13,7 @@ describe('ChatPushService', () => {
   let prisma: {
     conversationParticipant: { findMany: jest.Mock };
     session: { findMany: jest.Mock };
+    officeIdentityData: { findMany: jest.Mock };
     identity: { findUnique: jest.Mock };
     conversation: { findUnique: jest.Mock };
   };
@@ -43,6 +44,7 @@ describe('ChatPushService', () => {
           .fn()
           .mockResolvedValue([{ pushToken: 'ExponentPushToken[a]' }]),
       },
+      officeIdentityData: { findMany: jest.fn().mockResolvedValue([]) },
       identity: {
         findUnique: jest.fn().mockResolvedValue({ userId: 'u-me' }),
       },
@@ -112,6 +114,17 @@ describe('ChatPushService', () => {
         { notifPreferences: { is: { appEnabled: true } } },
       ],
     });
+  });
+
+  it('skips an office that turned off «رسائل جديدة»', async () => {
+    prisma.officeIdentityData.findMany.mockResolvedValue([
+      { identityId: 'them' },
+    ]);
+
+    await send();
+
+    expect(prisma.session.findMany).not.toHaveBeenCalled();
+    expect(push.sendToTokens).not.toHaveBeenCalled();
   });
 
   it('sends nothing when no recipient device has a push token', async () => {

@@ -191,6 +191,11 @@ model OfficeIdentityData {
   // Profile cover (3:1), shown behind the logo; null: the navy band
   coverUrl                 String?
   licenseFileUrl           String?
+  // «ادارة الاعلانات»: «السماح بالاتصال المباشر» (off: no «اتصال» and no
+  // number on any of its ads), «اقتراب انتهاء الإعلان» and «رسائل جديدة»
+  adsAllowCall             Boolean        @default(true)
+  adsNotifyExpiry          Boolean        @default(true)
+  notifyNewMessages        Boolean        @default(true)
   isVerified               Boolean        @default(false)
   status                   ApprovalStatus @default(PENDING)
   createdAt                DateTime       @default(now())

@@ -23,6 +23,13 @@ describe('getNotificationRoute', () => {
     ).toBe('/property/p1');
   });
 
+  it("opens the office's ads for ads about to end, as that office", () => {
+    expect(getNotificationRoute(notification({ type: 'AD_EXPIRING' }))).toBe(
+      '/(office)/office-properties',
+    );
+    expect(opensAsPersona('AD_EXPIRING')).toBe(true);
+  });
+
   it('opens nothing for an alert match without link data (older rows)', () => {
     expect(getNotificationRoute(notification({ data: null }))).toBeNull();
   });

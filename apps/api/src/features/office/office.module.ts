@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
 import { IdentitiesModule } from '../identities/identities.module';
+import { NotificationsModule } from '../notifications/notifications.module';
+import { PushModule } from '../../core/push/push.module';
+import { OfficeAdExpiryService } from './office-ad-expiry.service';
+import { OfficeAdSettingsService } from './office-ad-settings.service';
 import { OfficeIdentityController } from './office-identity.controller';
 import { OfficesController } from './offices.controller';
 import { OfficeServicesService } from './office-services.service';
@@ -12,8 +16,13 @@ import { OfficesService } from './offices.service';
 // `/identities/office` route and the `/offices/*` routes, which don't share
 // a method+path with any catch-all, so they're safe on their own.
 @Module({
-  imports: [IdentitiesModule],
+  imports: [IdentitiesModule, NotificationsModule, PushModule],
   controllers: [OfficeIdentityController, OfficesController],
-  providers: [OfficesService, OfficeServicesService],
+  providers: [
+    OfficesService,
+    OfficeServicesService,
+    OfficeAdSettingsService,
+    OfficeAdExpiryService,
+  ],
 })
 export class OfficeModule {}

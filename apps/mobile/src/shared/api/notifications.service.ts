@@ -24,7 +24,9 @@ export type NotificationType =
   // Someone commented on the company's/office's reel
   | 'REEL_COMMENT'
   // The verified company's/office's licence expires within 30 days
-  | 'IDENTITY_LICENSE_EXPIRING';
+  | 'IDENTITY_LICENSE_EXPIRING'
+  // The office's live ads that end within days
+  | 'AD_EXPIRING';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {
