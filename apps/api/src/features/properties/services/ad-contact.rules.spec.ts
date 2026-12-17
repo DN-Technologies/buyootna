@@ -73,4 +73,27 @@ describe('adContactWithOwnerPrefs', () => {
       ).toMatchObject({ showPhone: true, phoneNumber: '+96550000000' });
     },
   );
+
+  it('an office with «السماح بالاتصال المباشر» off sends no number', () => {
+    expect(
+      adContactWithOwnerPrefs(ad, 'OFFICE', null, { adsAllowCall: false }),
+    ).toEqual({
+      showPhone: false,
+      showWhatsapp: false,
+      phoneNumber: null,
+      whatsappNumber: null,
+      numbersVisible: false,
+    });
+  });
+
+  it("the office's switch on keeps what each ad was published with", () => {
+    const on = { adsAllowCall: true };
+    expect(adContactWithOwnerPrefs(ad, 'OFFICE', null, on)).toMatchObject({
+      showPhone: true,
+      phoneNumber: '+96550000000',
+    });
+    expect(
+      adContactWithOwnerPrefs({ ...ad, showPhone: false }, 'OFFICE', null, on),
+    ).toMatchObject({ showPhone: false });
+  });
 });

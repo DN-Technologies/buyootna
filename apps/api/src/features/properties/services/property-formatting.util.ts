@@ -42,7 +42,7 @@ export const propertyFeedPayload =
           user: { select: OWNER_CONTACT_PREFS_SELECT },
           individualData: { select: { name: true } },
           companyData: { select: { name: true } },
-          officeData: { select: { name: true } },
+          officeData: { select: { name: true, adsAllowCall: true } },
         },
       },
     },
@@ -77,7 +77,12 @@ export function formatDateToMonthYear(date: Date): string {
 
 function contactOf(p: PropertyFeedPayload) {
   const { showPhone, showWhatsapp, phoneNumber, whatsappNumber } =
-    adContactWithOwnerPrefs(p, p.identity?.type, p.identity?.user?.settings);
+    adContactWithOwnerPrefs(
+      p,
+      p.identity?.type,
+      p.identity?.user?.settings,
+      p.identity?.officeData,
+    );
   return { showPhone, showWhatsapp, phoneNumber, whatsappNumber };
 }
 

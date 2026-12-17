@@ -6,6 +6,9 @@ interface ServiceSwitchProps {
   onValueChange: (value: boolean) => void;
   testID: string;
   disabled?: boolean;
+  accessibilityLabel?: string;
+  // «ادارة الاعلانات» (Figma 11120:178481): the same pill at 35.6 × 20
+  large?: boolean;
 }
 
 // Figma famicons:toggle (8455:25731 off / 8455:25732 on): a 28.4 × 16 pill
@@ -23,11 +26,14 @@ export default function ServiceSwitch({
   onValueChange,
   testID,
   disabled,
+  accessibilityLabel,
+  large = false,
 }: ServiceSwitchProps) {
   return (
     <Pressable
       testID={testID}
       accessibilityRole="switch"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ checked: value, disabled: !!disabled }}
       disabled={disabled}
       onPress={() => onValueChange(!value)}
@@ -36,8 +42,14 @@ export default function ServiceSwitch({
       style={{ opacity: disabled ? 0.5 : 1 }}
     >
       {/* The design's 49.6 × 24 slot, the pill on its left (end, under RTL) */}
-      <View className="h-6 w-[49.6px] items-end justify-center">
-        <Svg width={28.444} height={16} viewBox="0 0 28.4444 16">
+      <View
+        className={`items-end justify-center ${large ? 'h-[30px] w-[62px]' : 'h-6 w-[49.6px]'}`}
+      >
+        <Svg
+          width={large ? 35.556 : 28.444}
+          height={large ? 20 : 16}
+          viewBox="0 0 28.4444 16"
+        >
           <Path d={value ? ON_PATH : OFF_PATH} fill={value ? '#15304D' : '#A0A0A0'} />
         </Svg>
       </View>

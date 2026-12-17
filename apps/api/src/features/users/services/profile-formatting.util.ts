@@ -1,4 +1,8 @@
-import { Prisma, PropertyCategory } from '@prisma/client';
+import { IdentityType, Prisma, PropertyCategory } from '@prisma/client';
+import {
+  adContactWithOwnerPrefs,
+  type OfficeContactPrefs,
+} from '../../properties/services/ad-contact.rules';
 
 // --- Map a property's DB category to the Arabic label shown in the app ---
 const PROPERTY_CATEGORY_LABELS: Record<PropertyCategory, string> = {
@@ -87,6 +91,8 @@ const officeListingProperty = Prisma.validator<Prisma.PropertyDefaultArgs>()({
     createdAt: true,
     publishedAt: true,
     phoneNumber: true,
+    showPhone: true,
+    showWhatsapp: true,
     propertyIncome: true,
     // The profile's الاعلانات tab groups by governorate, then by deal type
     type: true,
@@ -100,10 +106,25 @@ export type OfficeListingProperty = Prisma.PropertyGetPayload<
 >;
 export const OFFICE_LISTING_PROPERTY_SELECT = officeListingProperty.select;
 
+// «طرق التواصل» of the ad, under the office's «السماح بالاتصال المباشر»
+function listingContact(
+  p: OfficeListingProperty,
+  office?: OfficeContactPrefs | null,
+) {
+  const { showPhone, showWhatsapp, phoneNumber } = adContactWithOwnerPrefs(
+    p,
+    IdentityType.OFFICE,
+    null,
+    office,
+  );
+  return { showPhone, showWhatsapp, phoneNumber, phone: phoneNumber };
+}
+
 // --- Format an office's raw listings into the mobile app's PropertyDto shape ---
 export function formatOfficeListings(
   properties: OfficeListingProperty[],
   companyName: string,
+  office?: OfficeContactPrefs | null,
 ) {
   return properties.map((p) => ({
     id: p.id,
@@ -119,8 +140,7 @@ export function formatOfficeListings(
     location: p.location,
     createdAt: p.createdAt,
     publishedAt: p.publishedAt,
-    phoneNumber: p.phoneNumber,
-    phone: p.phoneNumber,
+    ...listingContact(p, office),
     propertyIncome: p.propertyIncome,
     // `type` above is the category group; this is SALE / RENT / EXCHANGE
     listingType: p.type,

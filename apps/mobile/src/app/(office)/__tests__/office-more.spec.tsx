@@ -107,6 +107,12 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     );
   });
 
+  it('الاعلانات opens «ادارة الاعلانات», not the عقارات tab (QA)', async () => {
+    const { getByTestId } = await render(<OfficeMoreScreen />);
+    await fireEvent.press(getByTestId('more-ads'));
+    expect(router.push).toHaveBeenCalledWith('/(office)/(more)/office-manage-ads');
+  });
+
   it('renders all sections and items matching Figma 4494:136610', async () => {
     const { getByText, getAllByText } = await render(<OfficeMoreScreen />);
 
@@ -234,7 +240,7 @@ describe('OfficeMoreScreen (Figma Design Implementation 4494:136610)', () => {
     expect(router.push).toHaveBeenCalledWith('/office-edit-profile');
 
     await fireEvent.press(getByText('الاعلانات'));
-    expect(router.push).toHaveBeenCalledWith('/(office)/office-properties');
+    expect(router.push).toHaveBeenCalledWith('/(office)/(more)/office-manage-ads');
 
     // The office's own «إضافة خدمة», never the company's with «التخصص»
     await fireEvent.press(getByText('الخدمات'));

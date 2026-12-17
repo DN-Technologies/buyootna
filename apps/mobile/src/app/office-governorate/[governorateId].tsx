@@ -16,8 +16,8 @@ import MultiSelectBar from '@/features/office/properties/components/MultiSelectB
 import OfficeAdCard from '@/features/office/properties/components/OfficeAdCard';
 import OfficeAdSheets, {
   type OfficeAdSheetsHandle,
-  type OfficeConfirm,
 } from '@/features/office/properties/components/OfficeAdSheets';
+import type { OfficeConfirm } from '@/features/office/properties/components/OfficeConfirmSheet';
 import OfficeEmptyState from '@/features/office/properties/components/OfficeEmptyState';
 import OfficePropertiesHeader from '@/features/office/properties/components/OfficePropertiesHeader';
 import OptionsMenu, {

@@ -319,6 +319,37 @@ describe('PropertiesFeedService.findOne host card', () => {
     expect(ad).toMatchObject({ showPhone: false, showWhatsapp: true });
   });
 
+  describe('an office with «السماح بالاتصال المباشر» off', () => {
+    beforeEach(() =>
+      withIdentity(
+        {
+          type: 'OFFICE',
+          userId: 'owner',
+          officeData: { name: 'المنار', adsAllowCall: false },
+          user: { phone: '+96550000000' },
+        },
+        { showPhone: true, showWhatsapp: true, phoneNumber: '+96550000000' },
+      ),
+    );
+
+    it('visitors get no call button and no number', async () => {
+      const ad = await service.findOne('p1');
+
+      expect(ad).toMatchObject({ showPhone: false, phoneNumber: null });
+      expect(JSON.stringify(ad)).not.toContain('+96550000000');
+      expect(ad.identity?.officeData).not.toHaveProperty('adsAllowCall');
+    });
+
+    // Its edit form would otherwise save the switch into the ad
+    it('the office itself gets the ad as published', async () => {
+      await expect(service.findOne('p1', 'owner')).resolves.toMatchObject({
+        showPhone: true,
+        showWhatsapp: true,
+        phoneNumber: '+96550000000',
+      });
+    });
+  });
+
   it('uses the user name when the identity has no name', async () => {
     withIdentity({ user: { name: 'Account name' } });
 

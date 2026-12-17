@@ -56,7 +56,31 @@ export interface OfficeService extends OfficeServiceInput {
   createdAt: string;
 }
 
+/** «ادارة الاعلانات»: the office's switches. */
+export interface OfficeAdSettings {
+  allowCall: boolean;
+  notifyExpiry: boolean;
+  notifyMessages: boolean;
+}
+
 export const officeService = {
+  getAdSettings: async (): Promise<OfficeAdSettings> => {
+    const response = await apiClient.get<OfficeAdSettings>(
+      '/offices/me/ad-settings',
+    );
+    return response.data;
+  },
+
+  updateAdSettings: async (
+    patch: Partial<OfficeAdSettings>,
+  ): Promise<OfficeAdSettings> => {
+    const response = await apiClient.patch<OfficeAdSettings>(
+      '/offices/me/ad-settings',
+      patch,
+    );
+    return response.data;
+  },
+
   /** «إضافة خدمة»: one service for the signed-in office. */
   createService: async (input: OfficeServiceInput): Promise<OfficeService> => {
     const response = await apiClient.post<{ service: OfficeService }>(

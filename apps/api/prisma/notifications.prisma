@@ -26,6 +26,8 @@ enum NotificationType {
   // Business Stories C3: a question on a business's story; its answer
   STORY_QUESTION
   STORY_QUESTION_ANSWERED
+  // An office's live ads that end within days («اقتراب انتهاء الإعلان»)
+  AD_EXPIRING
 }
 
 model Notification {
