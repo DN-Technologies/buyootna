@@ -6,7 +6,9 @@ import apiClient from '@/shared/api/api';
 export type AudienceReason =
   | { kind: 'all' }
   | { kind: 'client' }
-  | { kind: 'list'; listId: string; name: string };
+  | { kind: 'list'; listId: string; name: string }
+  // A2: brought in by a smart segment
+  | { kind: 'segment'; segmentId: string; name: string };
 
 export interface AudiencePerson {
   clientId: string;
@@ -29,6 +31,7 @@ export interface AudienceRequest {
   mode: 'ALL_CLIENTS' | 'SELECTED';
   clientIds?: string[];
   listIds?: string[];
+  segmentIds?: string[];
   exclude?: { clientIds: string[]; listIds: string[] };
 }
 

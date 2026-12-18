@@ -165,8 +165,9 @@ model PreferenceShare {                // the customer's opt-in, per business, r
 ```prisma
 model AudienceSegment {
   id String @id @default(uuid()); businessIdentityId String; name String @db.VarChar(40)
-  rules Json                           // { op: AND|OR, conditions: [{ field, cmp, value }] }, validated
-  cachedCount Int?; countedAt DateTime?
+  rules Json                           // { op: ALL|ANY, conditions: [{ field, … }] }, segment-rules.ts
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt   // no cached count (decision 52)
+  @@unique([businessIdentityId, name])
   @@index([businessIdentityId])
 }
 ```

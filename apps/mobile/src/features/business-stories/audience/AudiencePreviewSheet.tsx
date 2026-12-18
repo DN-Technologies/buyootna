@@ -23,6 +23,7 @@ interface Props {
 export function reasonLabel(reason: AudienceReason): string {
   if (reason.kind === 'all') return AUDIENCE_TEXT.fromAll;
   if (reason.kind === 'client') return AUDIENCE_TEXT.fromClients;
+  if (reason.kind === 'segment') return AUDIENCE_TEXT.fromSegment(reason.name);
   return AUDIENCE_TEXT.fromList(reason.name);
 }
 
@@ -112,7 +113,7 @@ const AudiencePreviewSheet = forwardRef<BottomSheetModal, Props>(
             <View className="flex-row flex-wrap gap-2">
               {preview.sources.map((s) => (
                 <Chip
-                  key={s.kind === 'list' ? s.listId : s.kind}
+                  key={s.kind === 'list' ? s.listId : s.kind === 'segment' ? s.segmentId : s.kind}
                   label={`${reasonLabel(s)} · ${s.count}`}
                 />
               ))}

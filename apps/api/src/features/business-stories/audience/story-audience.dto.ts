@@ -19,6 +19,8 @@ export type StoryAudienceMode = (typeof STORY_AUDIENCE_MODES)[number];
 /** Chosen clients per story; a list brings its members on top. */
 export const STORY_AUDIENCE_MAX_CLIENTS = 500;
 export const STORY_AUDIENCE_MAX_LISTS = 50;
+/** A2: «شرائح ذكية» per story. */
+export const STORY_AUDIENCE_MAX_SEGMENTS = 20;
 
 /** A4 «استثناء»: clients and lists left out, whatever brought them in. */
 export class StoryAudienceExcludeDto {
@@ -52,7 +54,8 @@ export class StoryAudienceExcludeDto {
 /**
  * Who a story is for (Business Stories A1). EVERYONE is today's story;
  * ALL_CLIENTS is every client in the business's book who has the app;
- * SELECTED is the chosen clients plus the members of the chosen lists.
+ * SELECTED is the chosen clients plus the members of the chosen lists and
+ * the clients the chosen segments (A2) take in at that moment.
  */
 export class StoryAudienceDto {
   @ApiProperty({ enum: STORY_AUDIENCE_MODES })
@@ -84,6 +87,20 @@ export class StoryAudienceDto {
   })
   @IsUUID('4', { each: true, message: 'قائمة غير صالحة' })
   listIds?: string[];
+
+  @ApiPropertyOptional({
+    type: [String],
+    maxItems: STORY_AUDIENCE_MAX_SEGMENTS,
+    description:
+      "SELECTED: the business's smart segments (A2), worked out at publish",
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(STORY_AUDIENCE_MAX_SEGMENTS, {
+    message: `${STORY_AUDIENCE_MAX_SEGMENTS} شريحة على الأكثر`,
+  })
+  @IsUUID('4', { each: true, message: 'شريحة غير صالحة' })
+  segmentIds?: string[];
 
   @ApiPropertyOptional({
     type: () => StoryAudienceExcludeDto,

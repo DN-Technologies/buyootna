@@ -21,6 +21,7 @@ import type {
 import { showAlert } from '@/shared/utils/alert';
 import { GOVERNORATES } from '@/shared/utils/data/locations';
 import { categoryOptionsFor, PROPERTY_CATEGORIES } from '@/shared/utils/data/propertyCategories';
+import { latinDigits } from '@/shared/utils/latinDigits';
 
 import ChoiceChips from './ChoiceChips';
 import { PREFS_TEXT } from './strings';
@@ -36,8 +37,9 @@ const INTENTS = (Object.keys(INTENT_LABELS) as Intent[]).map((id) => ({
 const CATEGORIES = categoryOptionsFor('sell').map((c) => ({ id: c.apiValue, label: c.label }));
 
 const toText = (n: number | null | undefined) => (n ? String(n) : '');
+// Arabic digits (٥٠٠) typed on an Arabic keyboard count too
 const toNumber = (s: string) => {
-  const n = Number(s.replace(/[^\d.]/g, ''));
+  const n = Number(latinDigits(s).replace(/[^\d.]/g, ''));
   return s.trim() && Number.isFinite(n) && n > 0 ? n : null;
 };
 const toggle = (list: string[], id: string) =>

@@ -5,6 +5,8 @@ export interface StoryAudienceChoice {
   mode: 'EVERYONE' | 'ALL_CLIENTS' | 'SELECTED';
   clientIds?: string[];
   listIds?: string[];
+  // A2: «شرائح ذكية», worked out by the server at publish
+  segmentIds?: string[];
   // A4: left out, whatever brought them in
   exclude?: { clientIds?: string[]; listIds?: string[] };
 }
@@ -34,8 +36,11 @@ export function audienceLabel(choice: StoryAudienceChoice): string {
   const base =
     choice.mode === 'ALL_CLIENTS'
       ? AUDIENCE_TEXT.allClients
-      : AUDIENCE_TEXT.chosen(choice.listIds?.length ?? 0, choice.clientIds?.length ?? 0) ||
-        AUDIENCE_TEXT.selected;
+      : AUDIENCE_TEXT.chosen(
+          choice.listIds?.length ?? 0,
+          choice.clientIds?.length ?? 0,
+          choice.segmentIds?.length ?? 0,
+        ) || AUDIENCE_TEXT.selected;
   const out = excludedItems(choice);
   // «كل العملاء · مستثنى 2»
   return out > 0 ? `${base} · ${AUDIENCE_TEXT.excludedCount(out)}` : base;
@@ -52,6 +57,8 @@ export function audienceBody(choice: StoryAudienceChoice | undefined) {
       mode: 'SELECTED' as const,
       clientIds: choice.clientIds ?? [],
       listIds: choice.listIds ?? [],
+      // Only when chosen: a body without segments is as before A2
+      ...(choice.segmentIds?.length ? { segmentIds: choice.segmentIds } : {}),
       ...excludeBody(choice),
     },
   };

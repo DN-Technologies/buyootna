@@ -261,3 +261,20 @@ model PreferenceShare {
   // The business's side: is this customer sharing with me
   @@index([businessIdentityId])
 }
+
+// A2 «شرائح ذكية»: a business's saved rules over its own client book
+// (preferences, status, lists, activity). Evaluated when used, never
+// stored as members: a story's audience is still the snapshot taken at
+// publish. `rules` is checked against a fixed schema (segment-rules.ts)
+model AudienceSegment {
+  id                 String   @id @default(uuid())
+  businessIdentityId String
+  business           Identity @relation("AudienceSegments", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String   @db.VarChar(40)
+  rules              Json
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([businessIdentityId, name])
+  @@index([businessIdentityId])
+}

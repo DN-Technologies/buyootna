@@ -13,7 +13,7 @@ interface SheetFieldProps {
   multiline?: boolean;
   testID: string;
   error?: string | null;
-  keyboardType?: 'default' | 'email-address' | 'phone-pad';
+  keyboardType?: 'default' | 'email-address' | 'phone-pad' | 'number-pad';
   maxLength?: number;
   icon?: ReactNode;
 }

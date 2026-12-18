@@ -104,6 +104,18 @@ export default function ClientsScreen() {
             <Text className="font-cairo-semibold text-[13px] text-[#15304D]">القوائم</Text>
           </TouchableOpacity>
         )}
+        {/* Business Stories A2 «الشرائح الذكية» */}
+        {listsOn && (
+          <TouchableOpacity
+            testID="clients-segments"
+            activeOpacity={0.7}
+            onPress={() => router.push('/segments' as never)}
+            accessibilityLabel="الشرائح"
+            className="h-9 flex-row items-center justify-center rounded-full border-[0.5px] border-[#C5A36D] px-3"
+          >
+            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">الشرائح</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           testID="clients-sort"
           activeOpacity={0.7}
