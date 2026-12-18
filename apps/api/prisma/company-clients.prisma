@@ -38,6 +38,8 @@ model CompanyClient {
   invoices        CompanyInvoice[]
   // Business Stories A3: the business's lists it is in
   listMemberships ClientListMember[]
+  // Business Stories D1: what the business noted this client wants
+  preference      ClientPreference?
 
   // One entry per persona per company (outside clients: checked by phone /
   // email in the service)

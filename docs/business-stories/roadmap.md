@@ -76,7 +76,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Price history (`ListingPriceChange`, live ads, flag on only) · ☑ suggestion endpoint (drop + «مهتمون سابقاً») · ☑ offer after saving a lower price, composer opened on the ad · ☑ server-worked old price on the card · ☑ tests · ☑ QA (decisions 41–45)
 
 ### 14 · D1 Preferences
-- ☐ Business-recorded preferences · ☐ customer share/revoke · ☐ consent sheet · ☐ settings screen · ☐ tests · ☐ QA
+- ☑ Business-recorded preferences · ☑ customer share/revoke · ☑ consent sheet · ☑ settings screen · ☑ seen before adding, add or ignore («شاركوا تفضيلاتهم») · ☑ tests · ☑ QA (decisions 46–50)
 
 ### 15 · A2 Smart audiences
 - ☐ Segment rules schema + SQL builder · ☐ CRUD + count · ☐ editor · ☐ segments in audience sheet · ☐ tests · ☐ QA

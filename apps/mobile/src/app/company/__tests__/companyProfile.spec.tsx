@@ -6,6 +6,10 @@ import { useCompanyReport } from '@/shared/hooks/providers/useCompanyReport';
 import { useCompanyReviews } from '@/shared/hooks/providers/useCompanyReviews';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
+// Business Stories D1 «شارك تفضيلاتي»: its own spec (preferences.spec)
+jest.mock('@/features/business-stories/preferences/useSharePreferences', () => ({
+  useSharePreferences: () => ({ options: [], sheet: null }),
+}));
 jest.mock('@/features/reels/components/ProfileReels', () => ({
   __esModule: true,
   default: () => null,

@@ -37,6 +37,15 @@ describe('getNotificationRoute', () => {
     expect(opensAsPersona('STORY_LISTING_CLOSED')).toBe(true);
   });
 
+  it.each([
+    ['their client page', '/company-client/c1'],
+    ['what they shared, to add or ignore', '/shared-preferences/cust'],
+  ])('a customer shared their searches: opens %s, as that business', (_, route) => {
+    const notice = notification({ type: 'PREFERENCES_SHARED', data: { route } });
+    expect(getNotificationRoute(notice)).toBe(route);
+    expect(opensAsPersona('PREFERENCES_SHARED')).toBe(true);
+  });
+
   it('opens nothing for an alert match without link data (older rows)', () => {
     expect(getNotificationRoute(notification({ data: null }))).toBeNull();
   });

@@ -319,8 +319,8 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 8. `PreferencesService`: business-recorded CRUD; share/revoke; read shared = customer's active Alerts while share active.
 9. `ClientPreference`, `PreferenceShare`.
 10. Shared data readable only by that biz, only while not revoked; never in other biz's queries.
-11. Biz: «شارك عميل تفضيلاته معك» (optional).
-12. Revoke → immediately excluded from segments/matching; customer not in book → sharing adds them as a client? → no, only creates the share; biz can add.
+11. Biz: «شارك عميل تفضيلاته معك», at most once a day per customer (decision 46).
+12. Revoke → immediately excluded from segments/matching; customer not in book → sharing doesn't add them; the business sees what they shared first («شاركوا تفضيلاتهم»), then «إضافة إلى قائمة العملاء» or «تجاهل» (decision 47).
 13. F-1.
 14. Consent enforcement tests.
 15. After revoke, no API returns that customer's alerts to the biz.

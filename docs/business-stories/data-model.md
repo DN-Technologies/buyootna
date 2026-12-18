@@ -155,6 +155,7 @@ model ClientPreference {               // recorded by the business on its client
 model PreferenceShare {                // the customer's opt-in, per business, revocable
   customerIdentityId String; businessIdentityId String
   sharedAt DateTime @default(now()); revokedAt DateTime?
+  dismissedAt DateTime?                // the business's «تجاهل» (decision 47)
   @@id([customerIdentityId, businessIdentityId])
 }
 // a shared preference = the customer's own Alerts, read only while the share is active

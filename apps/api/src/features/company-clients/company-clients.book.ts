@@ -155,7 +155,17 @@ export class ClientBook {
     const count = await this.prisma.lead.count({
       where: { businessIdentityId: companyId, customerIdentityId: personaId },
     });
-    return count > 0;
+    if (count > 0) return true;
+    // D1: a customer sharing their saved searches with it counts too
+    // (owner, 2026-12-18: «إضافة إلى قائمة العملاء» from what they shared)
+    const shares = await this.prisma.preferenceShare.count({
+      where: {
+        businessIdentityId: companyId,
+        customerIdentityId: personaId,
+        revokedAt: null,
+      },
+    });
+    return shares > 0;
   }
 
   /** An outside client of this company with the same phone or email. */

@@ -28,7 +28,9 @@ export type NotificationType =
   // The office's live ads that end within days
   | 'AD_EXPIRING'
   // Business Stories B6: an ad expired while its story is live
-  | 'STORY_LISTING_CLOSED';
+  | 'STORY_LISTING_CLOSED'
+  // Business Stories D1: a customer shared their saved searches with it
+  | 'PREFERENCES_SHARED';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {

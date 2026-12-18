@@ -14,6 +14,10 @@ jest.mock('@/shared/navigation/getIdentityHomeRoute', () => ({
   ...jest.requireActual('@/shared/navigation/getIdentityHomeRoute'),
   resetToIdentityHome: (...args: unknown[]) => mockResetToIdentityHome(...args),
 }));
+// Business Stories D1 «شارك تفضيلاتي»: its own spec (preferences.spec)
+jest.mock('@/features/business-stories/preferences/useSharePreferences', () => ({
+  useSharePreferences: () => ({ options: [], sheet: null }),
+}));
 jest.mock('@/features/reels/components/ProfileReels', () => ({
   __esModule: true,
   default: () => null,

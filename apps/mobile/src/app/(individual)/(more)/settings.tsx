@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ShowIcon } from '@/assets/icons/settings';
+import { PREFS_TEXT } from '@/features/business-stories/preferences/strings';
 import { DeactivateAccountSheet } from '@/features/individual/components/settings';
 import AccountActions from '@/features/individual/components/settings/AccountActions';
 import AccountSecuritySection from '@/features/individual/components/settings/AccountSecuritySection';
@@ -15,10 +17,13 @@ import NotificationsSection from '@/features/individual/components/settings/Noti
 import PoliciesSection from '@/features/individual/components/settings/PoliciesSection';
 import PrivacySettingsSection from '@/features/individual/components/settings/PrivacySettingsSection';
 import SettingsHeader from '@/features/individual/components/settings/SettingsHeader';
+import SettingsSection from '@/features/individual/components/settings/SettingsSection';
 import SettingsSkeleton from '@/features/individual/components/settings/SettingsSkeleton';
 import SupportSection from '@/features/individual/components/settings/SupportSection';
 import { useDeleteAccount } from '@/features/individual/hooks/useDeleteAccount';
 import { useUserSettings } from '@/features/individual/hooks/useUserSettings';
+import MenuItem from '@/shared/components/ui/MenuItem';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export default function SettingsScreen() {
@@ -35,6 +40,9 @@ export default function SettingsScreen() {
   }, [savedToast]);
 
   const settings = useUserSettings();
+  // Business Stories D1: a customer's shares of their saved searches
+  const storiesOn = useFeatureFlag('business-stories');
+  const isCustomer = useAuthStore((state) => state.activeIdentity?.type === 'INDIVIDUAL');
   const handleDeleteAccount = useDeleteAccount();
 
   return (
@@ -65,6 +73,15 @@ export default function SettingsScreen() {
               hideOfficeAds={settings.hideOfficeAds}
               onChange={settings.updateSettings}
             />
+            {storiesOn && isCustomer && (
+              <SettingsSection title={PREFS_TEXT.section}>
+                <MenuItem
+                  icon={ShowIcon}
+                  title={PREFS_TEXT.settingsRow}
+                  onPress={() => router.push('/preference-shares' as never)}
+                />
+              </SettingsSection>
+            )}
             <SupportSection
               onAbout={() => router.push('/about')}
               onFaq={() => router.push('/faq')}

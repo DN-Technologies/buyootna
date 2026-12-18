@@ -28,6 +28,9 @@ enum NotificationType {
   STORY_QUESTION_ANSWERED
   // Business Stories B6: a listing expired while its stories are live
   STORY_LISTING_CLOSED
+  // Business Stories D1: a customer shared their saved searches with the
+  // company or office
+  PREFERENCES_SHARED
   // An office's live ads that end within days («اقتراب انتهاء الإعلان»)
   AD_EXPIRING
 }

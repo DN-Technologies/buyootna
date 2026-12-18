@@ -12,6 +12,8 @@ interface CompanyNavBarProps {
   onToggleBlock?: () => void;
   blocked?: boolean;
   onShareProfile?: () => void;
+  // More options of the page's own (Business Stories D1 «شارك تفضيلاتي»)
+  extraOptions?: ProfileOption[];
 }
 
 export default function CompanyNavBar({
@@ -20,6 +22,7 @@ export default function CompanyNavBar({
   onToggleBlock,
   blocked = false,
   onShareProfile,
+  extraOptions = [],
 }: CompanyNavBarProps) {
   // The profile's own ⋮ menu (ProfileOptionsMenu)
   const options: ProfileOption[] = [
@@ -34,6 +37,7 @@ export default function CompanyNavBar({
           },
         ]
       : []),
+    ...extraOptions,
     {
       key: 'report',
       label: 'إبلاغ عن الشركة',

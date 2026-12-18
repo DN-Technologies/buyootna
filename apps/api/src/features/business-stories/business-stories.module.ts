@@ -23,6 +23,13 @@ import { ListingsController } from './listings/listings.controller';
 import { ListingsService } from './listings/listings.service';
 import { PriceDropsService } from './listings/price-drops.service';
 import { PollsController } from './polls/polls.controller';
+import {
+  ClientPreferencesController,
+  PreferenceSharesController,
+  SharedPreferencesController,
+} from './preferences/preferences.controller';
+import { PreferencesNotifier } from './preferences/preferences.notifier';
+import { PreferencesService } from './preferences/preferences.service';
 import { PollsService } from './polls/polls.service';
 import {
   QuestionsInboxController,
@@ -58,6 +65,9 @@ import { ViewingsService } from './viewings/viewings.service';
     QuestionsInboxController,
     ViewingsController,
     ListingsController,
+    ClientPreferencesController,
+    PreferenceSharesController,
+    SharedPreferencesController,
   ],
   providers: [
     ClientListsService,
@@ -74,6 +84,8 @@ import { ViewingsService } from './viewings/viewings.service';
     ListingsService,
     ExpiredListingsService,
     PriceDropsService,
+    PreferencesService,
+    PreferencesNotifier,
     BusinessStoriesGuard,
   ],
 })
