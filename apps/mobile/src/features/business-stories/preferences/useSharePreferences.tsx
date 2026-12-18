@@ -1,7 +1,7 @@
-import { BottomSheetModal, BottomSheetScrollView } from '@gorhom/bottom-sheet';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { preferencesService } from '@/shared/api/preferences.service';
@@ -101,11 +101,13 @@ export function useSharePreferences(business: Business | null | undefined) {
             {data.alerts.length ? PREFS_TEXT.consent(business!.name) : PREFS_TEXT.consentNone}
           </Text>
           {data.alerts.length > 0 && (
-            <BottomSheetScrollView style={{ maxHeight: 260 }} contentContainerStyle={{ gap: 8 }}>
+            // A plain ScrollView, as in «اضافة عميل»: the sheet sizes itself
+            // to it (BottomSheetScrollView left it as tall as its title)
+            <ScrollView style={{ maxHeight: 260 }} contentContainerStyle={{ gap: 8 }}>
               {data.alerts.map((a) => (
                 <SharedAlertCard key={a.id} alert={a} />
               ))}
-            </BottomSheetScrollView>
+            </ScrollView>
           )}
           <View className="flex-row pt-1">
             {data.shared ? (
