@@ -56,7 +56,9 @@ function setup() {
             id: 'biz',
             type: 'OFFICE',
             userId: 'u-biz',
-            isActive: true,
+            // Its owner last used another persona: still shareable
+            isActive: false,
+            user: { isDisabled: false, isBlocked: false },
           });
         return Promise.resolve(null);
       }),
@@ -262,7 +264,29 @@ describe('PreferencesService (D1): the customer side', () => {
       Promise.resolve(
         where.id === 'cust'
           ? { ...persona('INDIVIDUAL'), userId: 'u-same' }
-          : { id: 'biz', type: 'COMPANY', userId: 'u-same', isActive: true },
+          : {
+              id: 'biz',
+              type: 'COMPANY',
+              userId: 'u-same',
+              user: { isDisabled: false, isBlocked: false },
+            },
+      ),
+    );
+    await expect(service.share('cust', 'biz', NOW)).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
+
+  it.each([
+    ['disabled', { isDisabled: true, isBlocked: false }],
+    ['banned', { isDisabled: false, isBlocked: true }],
+  ])('refuses a business whose account is %s', async (_, user) => {
+    const { prisma, service } = setup();
+    prisma.identity.findUnique.mockImplementation(({ where }: ById) =>
+      Promise.resolve(
+        where.id === 'cust'
+          ? { ...persona('INDIVIDUAL'), userId: 'u-cust' }
+          : { id: 'biz', type: 'OFFICE', userId: 'u-biz', user },
       ),
     );
     await expect(service.share('cust', 'biz', NOW)).rejects.toBeInstanceOf(

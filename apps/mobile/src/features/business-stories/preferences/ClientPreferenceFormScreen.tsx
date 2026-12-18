@@ -66,7 +66,7 @@ const INPUT =
 export default function ClientPreferenceFormScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { data, isLoading } = useClientPreferences(id);
+  const { data, isLoading, isError } = useClientPreferences(id);
   const { save, clear } = useSavePreferences(id);
 
   const [intent, setIntent] = useState<Intent | null>(null);
@@ -145,7 +145,15 @@ export default function ClientPreferenceFormScreen() {
   return (
     <SafeAreaView className="flex-1 bg-[#F8F8F8]" edges={['top', 'left', 'right']}>
       <ClientsHeader title={PREFS_TEXT.formTitle} onBack={() => router.back()} />
-      {isLoading || !loaded ? (
+      {isError ? (
+        <Text
+          testID="prefs-load-failed"
+          style={{ writingDirection: 'rtl' }}
+          className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
+        >
+          {PREFS_TEXT.loadFailedClient}
+        </Text>
+      ) : isLoading || !loaded ? (
         <ActivityIndicator className="mt-10" color="#15304D" />
       ) : (
         <KeyboardAvoidingView

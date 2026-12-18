@@ -48,6 +48,8 @@ export function useSharePreferences(business: Business | null | undefined) {
     queryKey: [SHARES_KEY, persona?.id, business?.id],
     queryFn: () => preferencesService.shareState(business!.id),
     enabled: usable && open,
+    // A refusal won't change on retrying: say so at once
+    retry: false,
   });
   const done = (message: string) => {
     void qc.invalidateQueries({ queryKey: [SHARES_KEY] });
@@ -89,7 +91,25 @@ export function useSharePreferences(business: Business | null | undefined) {
       title={PREFS_TEXT.shareTitle}
       onDismiss={() => setOpen(false)}
     >
-      {!data ? (
+      {state.isError ? (
+        // Never a spinner that turns forever (owner, Beta)
+        <View className="items-center gap-3 py-6">
+          <Text
+            testID="share-preferences-error"
+            style={{ writingDirection: 'rtl' }}
+            className="text-center font-cairo text-[14px] text-[#454545]"
+          >
+            {getApiErrorMessage(state.error, PREFS_TEXT.loadFailed)}
+          </Text>
+          <View className="w-full flex-row">
+            <SheetButton
+              testID="share-preferences-retry"
+              label={PREFS_TEXT.retry}
+              onPress={() => void state.refetch()}
+            />
+          </View>
+        </View>
+      ) : !data ? (
         <ActivityIndicator className="my-8" color="#15304D" />
       ) : (
         <View className="gap-3 pt-2">

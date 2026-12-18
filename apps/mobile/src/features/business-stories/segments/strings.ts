@@ -32,6 +32,7 @@ export const SEGMENTS_TEXT = {
   from: 'من',
   to: 'إلى',
   deletedList: 'قائمة محذوفة',
+  loadFailed: 'تعذر تحميل الشريحة، حاول مرة أخرى',
   members: (n: number) => (n === 1 ? 'عميل واحد' : `${n} عملاء`),
 };
 
