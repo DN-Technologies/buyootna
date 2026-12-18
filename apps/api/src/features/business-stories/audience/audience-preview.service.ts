@@ -19,7 +19,9 @@ export const AUDIENCE_PREVIEW_MAX = 200;
 export type PreviewReason =
   | { kind: 'all' }
   | { kind: 'client' }
-  | { kind: 'list'; listId: string; name: string };
+  | { kind: 'list'; listId: string; name: string }
+  // A2: brought in by a smart segment
+  | { kind: 'segment'; segmentId: string; name: string };
 
 export interface PreviewPerson {
   clientId: string;
@@ -31,6 +33,7 @@ export interface AudiencePreview {
   // How many will see the story (what publish would write now)
   total: number;
   // Where they come from: «كل العملاء», «عملاء محددون», one per list
+  // and per segment
   sources: (PreviewReason & { count: number })[];
   // The first AUDIENCE_PREVIEW_MAX, by name, each with why
   members: (PreviewPerson & { reason: PreviewReason })[];
@@ -90,7 +93,14 @@ export class AudiencePreviewService {
           .map((m) => m.reason.slice('list:'.length)),
       ),
     ];
-    const [entries, lists] = await Promise.all([
+    const segmentIds = [
+      ...new Set(
+        computed.members
+          .filter((m) => m.reason.startsWith('segment:'))
+          .map((m) => m.reason.slice('segment:'.length)),
+      ),
+    ];
+    const [entries, lists, segments] = await Promise.all([
       this.prisma.companyClient.findMany({
         where: { id: { in: ids }, companyIdentityId: businessIdentityId },
         select: {
@@ -104,9 +114,18 @@ export class AudiencePreviewService {
         where: { id: { in: listIds }, businessIdentityId },
         select: { id: true, name: true },
       }),
+      segmentIds.length
+        ? this.prisma.audienceSegment.findMany({
+            where: { id: { in: segmentIds }, businessIdentityId },
+            select: { id: true, name: true },
+          })
+        : Promise.resolve([] as { id: string; name: string }[]),
     ]);
     const entryOf = new Map(entries.map((e) => [e.id, e]));
     const listName = new Map(lists.map((l) => [l.id, l.name]));
+    const segmentName = new Map(
+      segments.map((g): [string, string] => [g.id, g.name]),
+    );
     const person = (clientId: string): PreviewPerson => {
       const e = entryOf.get(clientId);
       const persona = e?.clientIdentity ?? null;
@@ -125,11 +144,17 @@ export class AudiencePreviewService {
         ? { kind: 'all' }
         : reason === 'client'
           ? { kind: 'client' }
-          : {
-              kind: 'list',
-              listId: reason.slice('list:'.length),
-              name: listName.get(reason.slice('list:'.length)) ?? '',
-            };
+          : reason.startsWith('segment:')
+            ? {
+                kind: 'segment',
+                segmentId: reason.slice('segment:'.length),
+                name: segmentName.get(reason.slice('segment:'.length)) ?? '',
+              }
+            : {
+                kind: 'list',
+                listId: reason.slice('list:'.length),
+                name: listName.get(reason.slice('list:'.length)) ?? '',
+              };
 
     const counts = new Map<string, number>();
     for (const m of computed.members) {

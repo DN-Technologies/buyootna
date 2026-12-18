@@ -1,13 +1,15 @@
 import { BadRequestException } from '@nestjs/common';
 import type { Prisma, PrismaClient } from '@prisma/client';
 
+import { segmentClientIds } from '../segments/segment-clients';
+import { storedRules } from '../segments/segment-rules';
 import type { StoryAudienceDto } from './story-audience.dto';
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
 export interface AudienceMember {
   viewerIdentityId: string;
-  // "all", "client" or "list:<listId>"
+  // "all", "client", "list:<listId>" or "segment:<segmentId>"
   reason: string;
 }
 
@@ -18,6 +20,8 @@ export interface ResolvedAudience {
     mode: string;
     clientIds: string[];
     listIds: string[];
+    // A2: only when segments were chosen
+    segmentIds?: string[];
     // A4: only when something was left out
     exclude?: { clientIds: string[]; listIds: string[] };
   };
@@ -31,6 +35,7 @@ export const AUDIENCE_TEXT = {
   nothingChosen: 'اختر عملاء أو قوائم',
   clientNotFound: 'عميل غير موجود',
   listNotFound: 'قائمة غير موجودة',
+  segmentNotFound: 'شريحة غير موجودة',
 };
 
 const unique = (ids: string[] | undefined) => [...new Set(ids ?? [])];
@@ -70,12 +75,18 @@ export async function computeStoryAudience(
   if (choice.mode === 'EVERYONE') return null;
   const clientIds = unique(choice.clientIds);
   const listIds = unique(choice.listIds);
+  const segmentIds = unique(choice.segmentIds);
   const excludeClientIds = unique(choice.exclude?.clientIds);
   const excludeListIds = unique(choice.exclude?.listIds);
   const selected = choice.mode === 'SELECTED';
   const excluding = excludeClientIds.length > 0 || excludeListIds.length > 0;
 
-  if (selected && clientIds.length === 0 && listIds.length === 0) {
+  if (
+    selected &&
+    clientIds.length === 0 &&
+    listIds.length === 0 &&
+    segmentIds.length === 0
+  ) {
     throw new BadRequestException(AUDIENCE_TEXT.nothingChosen);
   }
   await assertOwned(
@@ -84,6 +95,29 @@ export async function computeStoryAudience(
     unique([...clientIds, ...excludeClientIds]),
     unique([...listIds, ...excludeListIds]),
   );
+  // A2: who each chosen segment takes in now (a snapshot, like lists)
+  const segmentOf = new Map<string, string>();
+  if (selected && segmentIds.length) {
+    const segments = await db.audienceSegment.findMany({
+      where: { id: { in: segmentIds }, businessIdentityId },
+      select: { id: true, rules: true },
+    });
+    if (segments.length !== segmentIds.length) {
+      throw new BadRequestException(AUDIENCE_TEXT.segmentNotFound);
+    }
+    const ordered = segmentIds.map((id) => segments.find((s) => s.id === id)!);
+    const matched = await segmentClientIds(
+      db,
+      businessIdentityId,
+      ordered.map((s) => storedRules(s.rules) ?? { op: 'ALL', conditions: [] }),
+    );
+    ordered.forEach((s, i) => {
+      for (const clientId of matched[i]) {
+        if (!segmentOf.has(clientId)) segmentOf.set(clientId, s.id);
+      }
+    });
+  }
+  const segmentClients = [...segmentOf.keys()];
 
   // Who the choice covers in the book, before who can see stories
   const chosenWhere: Prisma.CompanyClientWhereInput = selected
@@ -93,6 +127,7 @@ export async function computeStoryAudience(
           ...(listIds.length
             ? [{ listMemberships: { some: { listId: { in: listIds } } } }]
             : []),
+          ...(segmentClients.length ? [{ id: { in: segmentClients } }] : []),
         ],
       }
     : {};
@@ -161,7 +196,9 @@ export async function computeStoryAudience(
         ? 'all'
         : chosen.has(row.id)
           ? 'client'
-          : `list:${list}`,
+          : list
+            ? `list:${list}`
+            : `segment:${segmentOf.get(row.id)}`,
     });
   }
 
@@ -195,6 +232,7 @@ export async function computeStoryAudience(
       mode: choice.mode,
       clientIds,
       listIds,
+      ...(segmentIds.length ? { segmentIds } : {}),
       ...(excluding
         ? { exclude: { clientIds: excludeClientIds, listIds: excludeListIds } }
         : {}),

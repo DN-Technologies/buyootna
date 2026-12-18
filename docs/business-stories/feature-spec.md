@@ -25,14 +25,14 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. **Acceptance** A story for list VIP is in VIP members' feed and rings, absent everywhere for others including direct `GET /stories/authors/:id` and view/report/chat-reply calls (404); public stories unchanged; production payload unchanged with flag off.
 16. **Size** L · 17. **Risks** Leak via a missed path (mitigated by predicate + per-path specs); feed latency.
 
-### A2 · Smart audiences
+### A2 · Smart audiences · ✅ Done (decisions 51–55)
 1. A2 · 2. Smart audiences (شرائح ذكية)
 3. Dynamic segments the biz defines once and reuses.
 4. As a biz I define «مشترون، الفروانية، ٢٠٠–٣٥٠ ألف، ٣ غرف» and post to it; it updates as clients change.
 5. Clients → «الشرائح» → «شريحة جديدة» → add conditions (field · comparison · value), choose «كل الشروط / أي شرط» → live count → save. In the composer it appears under «شرائح ذكية».
 6. Condition rows as chips; count updates as you edit (debounced); explain each condition in plain Arabic.
 7. `SegmentsScreen`, `SegmentEditor`, `ConditionRow`, `SegmentCountBadge`.
-8. `SegmentsService` CRUD; `segmentSql(rules)` builds a parameterised WHERE from a fixed field whitelist: intent, category, area, budget, beds, client status, list membership, engagement (events in last N days), last interaction, lead status. Count endpoint.
+8. `SegmentsService` CRUD; rules parsed field by field (`segment-rules.ts`) and matched in code over the book (`segment-matcher.ts`, decision 52), fields: intent, category, governorate, budget, rooms (recorded or shared, decision 51), client status, list membership, engagement (events in the last 7/30/90 days), lead stage. Count endpoint.
 9. `AudienceSegment`.
 10. Only own clients; rules validated by schema; only opt-in/business-recorded preferences (decision 5).
 11. None.

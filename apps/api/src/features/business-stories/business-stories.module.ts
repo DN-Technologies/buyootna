@@ -38,6 +38,8 @@ import {
 import { QuestionsInboxService } from './questions/questions-inbox.service';
 import { QuestionsNotifier } from './questions/questions.notifier';
 import { QuestionsService } from './questions/questions.service';
+import { SegmentsController } from './segments/segments.controller';
+import { SegmentsService } from './segments/segments.service';
 import { ViewingsController } from './viewings/viewings.controller';
 import { ViewingsService } from './viewings/viewings.service';
 
@@ -68,6 +70,7 @@ import { ViewingsService } from './viewings/viewings.service';
     ClientPreferencesController,
     PreferenceSharesController,
     SharedPreferencesController,
+    SegmentsController,
   ],
   providers: [
     ClientListsService,
@@ -86,6 +89,7 @@ import { ViewingsService } from './viewings/viewings.service';
     PriceDropsService,
     PreferencesService,
     PreferencesNotifier,
+    SegmentsService,
     BusinessStoriesGuard,
   ],
 })

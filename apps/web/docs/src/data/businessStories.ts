@@ -760,5 +760,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-d1-preferences",
     },
+    {
+      id: "business-stories-segments",
+      title: {
+        en: "A2 «شرائح ذكية»: saved rules over the client book, to send stories to",
+        ar: "A2 «شرائح ذكية»: شروط محفوظة على قائمة العملاء لإرسال القصص إليها",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. «قائمة العملاء» › «الشرائح» lists the business's segments with who each reaches now. «شريحة جديدة»: a name, «كل الشروط» or «أي شرط», then conditions as chips in plain Arabic (offer type, property type, governorate, budget, rooms, client status, list, story activity in the last 7/30/90 days, lead stage), with a live count and a warning when nobody matches. What a client wants is read from what the business recorded and the searches the client shares; with «كل الشروط» it must all fit one of them. In the composer, «الجمهور» › «عملاء محددون» offers «شرائح ذكية»; the people are worked out at publish, and «عرض الجمهور» says «شريحة …» for them.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. «قائمة العملاء» › «الشرائح» تعرض شرائح النشاط ومن تصله كل منها الآن. «شريحة جديدة»: اسم، و«كل الشروط» أو «أي شرط»، ثم شروط تظهر كرقائق بعربية واضحة (نوع العرض، نوع العقار، المحافظة، الميزانية، الغرف، حالة العميل، القائمة، التفاعل مع القصص في آخر 7/30/90 يوماً، مرحلة الاهتمام)، مع عدد مباشر وتنبيه حين لا يطابق أحد. وما يريده العميل يُقرأ مما سجله النشاط ومن عمليات البحث التي يشاركها العميل؛ ومع «كل الشروط» يجب أن تنطبق كلها على أحدها. وفي شاشة النشر «الجمهور» › «عملاء محددون» تظهر «شرائح ذكية»؛ ويُحدد الأشخاص عند النشر، و«عرض الجمهور» يذكر «شريحة …» لهم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no «الشرائح», no section in the audience sheet; segment routes answer 404; publish and preview answers unchanged without `segmentIds`.",
+          "A customer's search counts only while they share it with this business.",
+          "«كل الشروط»: wanted-property conditions never combine two sources; «أي شرط»: any one is enough.",
+          "A client who never stated a field isn't in a condition on it.",
+          "Another business's segment: 404 on its routes, «شريحة غير موجودة» when used in an audience.",
+          "The count equals who a story sent to the segment gets (app clients, blocks applied); clients outside the app are said apart.",
+          "A deleted list in a condition is shown as «قائمة محذوفة» and ignored; a segment left with no conditions matches nobody.",
+          "Unknown fields or values are refused (400); nothing typed reaches a query.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا «الشرائح» ولا قسم في نافذة الجمهور؛ ومسارات الشرائح 404؛ والنشر والمعاينة دون `segmentIds` كما كانا.",
+          "بحث العميل يُحتسب فقط ما دام يشاركه مع هذا النشاط.",
+          "«كل الشروط»: شروط ما يريده العميل لا تجمع مصدرين أبداً؛ و«أي شرط»: يكفي أحدها.",
+          "العميل الذي لم يذكر قيمة لحقل لا يدخل في شرط عليه.",
+          "شريحة نشاط آخر: 404 في مساراتها، و«شريحة غير موجودة» عند استخدامها في جمهور.",
+          "العدد يساوي من تصله قصة مرسلة للشريحة (عملاء التطبيق، مع الحظر)؛ ويُذكر العملاء خارج التطبيق منفصلين.",
+          "القائمة المحذوفة في شرط تظهر «قائمة محذوفة» وتُتجاهل؛ والشريحة التي لا يبقى لها شروط لا تطابق أحداً.",
+          "الحقول أو القيم غير المعروفة تُرفض (400)؛ ولا يصل أي نص مكتوب إلى استعلام.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: segment-rules.spec.ts, segment-matcher.spec.ts, segment-clients.spec.ts, segments.service.spec.ts, segments-audience.spec.ts (API); segments.spec.tsx, audience.spec.tsx (app).",
+          "Beta, flag on: as an office with a few clients (one with recorded preferences, one sharing a search), «الشرائح» › «شريحة جديدة»: add «نوع العرض: الشراء», check the count, add «المحافظة», switch «كل الشروط» / «أي شرط» and watch the count.",
+          "Save it, then publish a story with «الجمهور» › «عملاء محددون» › the segment; «عرض الجمهور» shows «شريحة …». From a matching customer the story shows; from another it doesn't.",
+          "Have the sharing customer stop sharing: the segment's count drops.",
+        ],
+        ar: [
+          "آلياً: segment-rules.spec.ts وsegment-matcher.spec.ts وsegment-clients.spec.ts وsegments.service.spec.ts وsegments-audience.spec.ts في الخادم؛ وsegments.spec.tsx وaudience.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب لديه بعض العملاء (أحدهم بتفضيلات مسجلة وآخر يشارك بحثاً)، «الشرائح» › «شريحة جديدة»: أضف «نوع العرض: الشراء» وافحص العدد، ثم أضف «المحافظة» وبدّل بين «كل الشروط» و«أي شرط» وراقب العدد.",
+          "احفظها ثم انشر قصة بـ«الجمهور» › «عملاء محددون» › الشريحة؛ و«عرض الجمهور» يذكر «شريحة …». يرى القصة عميل مطابق ولا يراها غيره.",
+          "اجعل العميل المشارك يوقف المشاركة: ينخفض عدد الشريحة.",
+        ],
+      },
+      updatedIn: "feat/bstories-a2-segments",
+    },
   ],
 };

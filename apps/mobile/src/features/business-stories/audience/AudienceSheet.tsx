@@ -11,6 +11,7 @@ import { useClientLists } from '@/features/company-clients/lists/useClientLists'
 import type { ClientList } from '@/shared/api/clientLists.service';
 import { clientDisplayName, type CompanyClient } from '@/shared/api/companyClients.service';
 
+import { useSegments } from '../segments/useSegments';
 import type { StoryAudienceChoice } from './audience';
 import AudiencePreviewSheet from './AudiencePreviewSheet';
 import { AUDIENCE_TEXT } from './strings';
@@ -123,6 +124,8 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const [mode, setMode] = useState<Mode>(value.mode);
   const [listIds, setListIds] = useState<string[]>(value.listIds ?? []);
   const [clientIds, setClientIds] = useState<string[]>(value.clientIds ?? []);
+  // A2: «شرائح ذكية», worked out at publish
+  const [segmentIds, setSegmentIds] = useState<string[]>(value.segmentIds ?? []);
   const [exListIds, setExListIds] = useState<string[]>(value.exclude?.listIds ?? []);
   const [exClientIds, setExClientIds] = useState<string[]>(value.exclude?.clientIds ?? []);
   const [excluding, setExcluding] = useState(exListIds.length + exClientIds.length > 0);
@@ -130,8 +133,9 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const isPrivate = mode !== 'EVERYONE';
   const lists = useClientLists(undefined, isPrivate);
   const book = useCompanyClients();
+  const segments = useSegments(selecting);
   const appClients = book.clients.filter((c) => !c.isExternal && !!c.clientIdentityId);
-  const chosen = listIds.length + clientIds.length;
+  const chosen = listIds.length + clientIds.length + segmentIds.length;
   const excluded = exListIds.length + exClientIds.length;
   const dismiss = () => {
     if (ref && 'current' in ref) ref.current?.dismiss();
@@ -140,7 +144,7 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const exclude = excluded > 0 ? { exclude: { listIds: exListIds, clientIds: exClientIds } } : {};
   const draft: StoryAudienceChoice =
     mode === 'SELECTED'
-      ? { mode, listIds, clientIds, ...exclude }
+      ? { mode, listIds, clientIds, ...(segmentIds.length ? { segmentIds } : {}), ...exclude }
       : mode === 'ALL_CLIENTS'
         ? { mode, ...exclude }
         : { mode };
@@ -151,6 +155,7 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
     setMode(value.mode);
     setListIds(value.listIds ?? []);
     setClientIds(value.clientIds ?? []);
+    setSegmentIds(value.segmentIds ?? []);
     setExListIds(value.exclude?.listIds ?? []);
     setExClientIds(value.exclude?.clientIds ?? []);
     setExcluding((value.exclude?.listIds?.length ?? 0) + (value.exclude?.clientIds?.length ?? 0) > 0);
@@ -201,6 +206,22 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
           style={{ maxHeight: 320 }}
           keyboardShouldPersistTaps="handled"
         >
+          {selecting && (segments.data?.length ?? 0) > 0 && (
+            <>
+              <SectionTitle>{AUDIENCE_TEXT.segments}</SectionTitle>
+              {segments.data!.map((g) => (
+                <CheckRow
+                  key={g.id}
+                  testID={`audience-segment-${g.id}`}
+                  title={g.name}
+                  subtitle={AUDIENCE_TEXT.segmentHint(g.count)}
+                  tone="gold"
+                  checked={segmentIds.includes(g.id)}
+                  onPress={() => setSegmentIds((ids) => toggled(ids, g.id))}
+                />
+              ))}
+            </>
+          )}
           {selecting && (
             <PickRows
               prefix="audience"

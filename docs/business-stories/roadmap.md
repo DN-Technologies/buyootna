@@ -79,7 +79,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Business-recorded preferences · ☑ customer share/revoke · ☑ consent sheet · ☑ settings screen · ☑ seen before adding, add or ignore («شاركوا تفضيلاتهم») · ☑ tests · ☑ QA (decisions 46–50)
 
 ### 15 · A2 Smart audiences
-- ☐ Segment rules schema + SQL builder · ☐ CRUD + count · ☐ editor · ☐ segments in audience sheet · ☐ tests · ☐ QA
+- ☑ Segment rules schema + matcher (in code, not SQL, decision 52) · ☑ CRUD + count · ☑ editor · ☑ segments in audience sheet · ☑ tests · ☑ QA (decisions 51–55)
 
 ### 16 · D2 Matching
 - ☐ Matching service · ☐ «عملاء مطابقون» sheet · ☐ add to audience with reason · ☐ tests · ☐ QA

@@ -68,6 +68,11 @@ jest.mock('../audience/useAudiencePreview', () => ({
     return { preview: mockPreview, isLoading: false, isError: false };
   },
 }));
+// A2: the business's segments, as the API lists them
+let mockSegments: { id: string; name: string; count: number }[] = [];
+jest.mock('../segments/useSegments', () => ({
+  useSegments: () => ({ data: mockSegments }),
+}));
 jest.mock('@/features/company-clients/hooks/useCompanyClients', () => ({
   useCompanyClients: () => ({ clients: mockClients, isLoading: false }),
 }));
@@ -109,6 +114,23 @@ describe('AudienceSheet', () => {
     expect(screen.getByTestId('audience-help')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('audience-done'));
     expect(onChange).toHaveBeenCalledWith({ mode: 'ALL_CLIENTS' });
+  });
+
+  it('A2: a segment alone is a choice, and goes to the composer', async () => {
+    mockSegments = [{ id: 's-1', name: 'مشترون', count: 3 }];
+    const onChange = jest.fn();
+    await render(<AudienceSheet ref={createRef()} value={{ mode: 'EVERYONE' }} onChange={onChange} />);
+    await fireEvent.press(screen.getByTestId('audience-mode-SELECTED'));
+    expect(screen.getByText('3 عملاء الآن')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('audience-segment-s-1'));
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenCalledWith({
+      mode: 'SELECTED',
+      listIds: [],
+      clientIds: [],
+      segmentIds: ['s-1'],
+    });
+    mockSegments = [];
   });
 
   it('chosen: lists and app clients only, «تم» needs at least one', async () => {

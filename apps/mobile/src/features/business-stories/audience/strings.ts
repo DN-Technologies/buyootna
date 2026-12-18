@@ -9,7 +9,11 @@ export const AUDIENCE_TEXT = {
   allClients: 'كل العملاء',
   allClientsHint: 'عملاؤك في «قائمة العملاء» ممن لديهم التطبيق',
   selected: 'عملاء محددون',
-  selectedHint: 'اختر قوائم أو عملاء',
+  selectedHint: 'اختر شرائح أو قوائم أو عملاء',
+  // A2
+  segments: 'شرائح ذكية',
+  segmentHint: (n: number) => (n === 1 ? 'عميل واحد الآن' : `${n} عملاء الآن`),
+  fromSegment: (name: string) => `شريحة ${name}`,
   lists: 'القوائم',
   clients: 'العملاء',
   noLists: 'لا توجد قوائم بعد',
@@ -38,8 +42,9 @@ export const AUDIENCE_TEXT = {
   emptyHint: 'لا يوجد في هذا الجمهور عملاء لديهم التطبيق',
   privateBadge: (count: number) => `خاصة · ${count}`,
   privateLocked: 'القصص الخاصة لا تضاف إلى المميزة',
-  chosen: (lists: number, clients: number) =>
+  chosen: (lists: number, clients: number, segments = 0) =>
     [
+      segments === 1 ? 'شريحة واحدة' : segments > 1 ? `${segments} شرائح` : null,
       lists === 1 ? 'قائمة واحدة' : lists > 1 ? `${lists} قوائم` : null,
       clients === 1 ? 'عميل واحد' : clients > 1 ? `${clients} عملاء` : null,
     ]
