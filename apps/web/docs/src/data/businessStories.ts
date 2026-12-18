@@ -731,6 +731,7 @@ export const businessStories: DocSection = {
           "After «إيقاف المشاركة» or a block, nothing of the customer's searches is shown anywhere to the business.",
           "«إضافة إلى قائمة العملاء» works for a sharing customer the business never dealt with; «تجاهل» takes them off «شاركوا تفضيلاتهم» until they share again.",
           "Sharing again within a day sends no second notification.",
+          "Any company or office whose account is open can be shared with, whichever persona its owner used last; a failed load shows its message and «إعادة المحاولة», never an endless spinner.",
         ],
         ar: [
           "المفتاح مُطفأ: لا خيار ولا قسم ولا شريط؛ وكل المسارات الجديدة 404؛ وبيانات العملاء والصفحات لا تتغير.",
@@ -740,6 +741,7 @@ export const businessStories: DocSection = {
           "بعد «إيقاف المشاركة» أو الحظر لا يظهر للنشاط أي شيء من عمليات بحث العميل.",
           "«إضافة إلى قائمة العملاء» تعمل لعميل يشارك ولم يتعامل معه النشاط؛ و«تجاهل» يخفيه من «شاركوا تفضيلاتهم» حتى يشارك مجدداً.",
           "المشاركة مجدداً خلال يوم لا ترسل إشعاراً ثانياً.",
+          "يمكن المشاركة مع أي شركة أو مكتب حسابه مفتوح، أياً كانت الهوية التي استخدمها صاحبه آخر مرة؛ والتحميل الفاشل يعرض رسالته و«إعادة المحاولة»، لا مؤشر تحميل لا ينتهي.",
         ],
       },
       testScenarios: {

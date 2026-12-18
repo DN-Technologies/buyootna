@@ -295,6 +295,19 @@ describe('useSharePreferences: «شارك تفضيلاتي» on a business page'
     expect(mockPrefs.share).not.toHaveBeenCalled();
   });
 
+  it('a refusal shows its message and «إعادة المحاولة», not a spinner', async () => {
+    mockPersona = { id: 'me', type: 'INDIVIDUAL' };
+    mockPrefs.shareState.mockRejectedValueOnce({
+      response: { data: { message: 'الحساب غير موجود' } },
+    });
+    mockPrefs.shareState.mockResolvedValueOnce({ shared: false, sharedAt: null, alerts: [alert] });
+    await renderQ(<ShareHost business={office} />);
+    await fireEvent.press(screen.getByTestId('option-share-preferences'));
+    expect(await screen.findByText('الحساب غير موجود')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('share-preferences-retry'));
+    expect(await screen.findByTestId('share-preferences-share')).toBeTruthy();
+  });
+
   it('shared already: «إيقاف المشاركة»', async () => {
     mockPersona = { id: 'me', type: 'INDIVIDUAL' };
     mockPrefs.shareState.mockResolvedValue({

@@ -109,7 +109,15 @@ export default function SegmentEditorScreen() {
         title={isNew ? SEGMENTS_TEXT.newTitle : SEGMENTS_TEXT.editTitle}
         onBack={() => router.back()}
       />
-      {!loaded ? (
+      {existing.isError ? (
+        <Text
+          testID="segment-load-failed"
+          style={{ writingDirection: 'rtl' }}
+          className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
+        >
+          {SEGMENTS_TEXT.loadFailed}
+        </Text>
+      ) : !loaded ? (
         <ActivityIndicator className="mt-10" color="#15304D" />
       ) : (
         <KeyboardAvoidingView

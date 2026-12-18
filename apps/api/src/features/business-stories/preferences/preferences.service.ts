@@ -370,8 +370,10 @@ export class PreferencesService {
   }
 
   /**
-   * A company or office of someone else, active, and not blocked either
-   * way; anything else reads as not found.
+   * A company or office of someone else whose account is open, and not
+   * blocked either way; anything else reads as not found. Not
+   * Identity.isActive: that only marks the persona its owner used last, so
+   * an office whose owner last used another persona is still there.
    */
   private async businessOf(customerId: string, businessId: string) {
     const [customer, business] = await Promise.all([
@@ -381,13 +383,19 @@ export class PreferencesService {
       }),
       this.prisma.identity.findUnique({
         where: { id: businessId },
-        select: { id: true, type: true, userId: true, isActive: true },
+        select: {
+          id: true,
+          type: true,
+          userId: true,
+          user: { select: { isDisabled: true, isBlocked: true } },
+        },
       }),
     ]);
     if (
       !customer ||
       !business ||
-      !business.isActive ||
+      business.user.isDisabled ||
+      business.user.isBlocked ||
       !BUSINESS_TYPES.has(business.type) ||
       business.userId === customer.userId ||
       (await isBlockedEitherWay(this.prisma, customer.userId, business.userId))
