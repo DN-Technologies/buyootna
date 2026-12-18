@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useSharePreferences } from '@/features/business-stories/preferences/useSharePreferences';
 import ProfileReels from '@/features/reels/components/ProfileReels';
 import ProfileHighlights from '@/features/stories/components/ProfileHighlights';
 import { useProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
@@ -50,6 +51,10 @@ export default function CompanyProfileScreen() {
     useCompanyDetails(companyId);
   // Its live stories, as a ring on the logo (company.id is the identity)
   const storyRing = useProviderStoryRing(company?.id);
+  // Business Stories D1: «شارك تفضيلاتي» in ⋮, and its consent sheet
+  const sharePrefs = useSharePreferences(
+    company && { id: company.id, name: company.name, userId: company.userId },
+  );
   // Block / unblock the account behind the profile (not your own)
   const blockedByMe = useBlockStatus(company?.userId);
   const { askToBlock, askToUnblock } = useBlockFlow();
@@ -113,6 +118,7 @@ export default function CompanyProfileScreen() {
           onOpenReport={() => guardAction(handleOpenReport)}
           onToggleBlock={toggleBlock && (() => guardAction(toggleBlock))}
           blocked={!!blockedByMe}
+          extraOptions={sharePrefs.options}
           onShareProfile={
             company
               ? () =>
@@ -229,6 +235,7 @@ export default function CompanyProfileScreen() {
           onSubmitReport={handleSubmitReport}
         />
         <AuthGuardSheet ref={authSheetRef} />
+        {sharePrefs.sheet}
       </ContentContainer>
     </SafeAreaView>
   );

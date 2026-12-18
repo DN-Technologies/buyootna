@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useSharePreferences } from '@/features/business-stories/preferences/useSharePreferences';
 import ProfileReels from '@/features/reels/components/ProfileReels';
 import ProfileHighlights from '@/features/stories/components/ProfileHighlights';
 import { useProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
@@ -62,6 +63,10 @@ export default function OfficeProfileScreen() {
   } = useOfficeDetails(officeId);
   // Its live stories, as a ring on the logo (office.id is the identity)
   const storyRing = useProviderStoryRing(office?.id);
+  // Business Stories D1: «شارك تفضيلاتي» in ⋮, and its consent sheet
+  const sharePrefs = useSharePreferences(
+    office && { id: office.id, name: office.name ?? 'المكتب', userId: office.userId },
+  );
   // Block / unblock the account behind the profile (not your own)
   const blockedByMe = useBlockStatus(office?.userId);
   const { askToBlock, askToUnblock } = useBlockFlow();
@@ -130,6 +135,7 @@ export default function OfficeProfileScreen() {
           onOpenReport={() => guardAction(handleOpenReport)}
           onToggleBlock={toggleBlock && (() => guardAction(toggleBlock))}
           blocked={!!blockedByMe}
+          extraOptions={sharePrefs.options}
           onShareProfile={
             office
               ? () =>
@@ -244,6 +250,7 @@ export default function OfficeProfileScreen() {
           onSubmitReport={handleSubmitReport}
         />
         <AuthGuardSheet ref={authSheetRef} />
+        {sharePrefs.sheet}
       </ContentContainer>
     </SafeAreaView>
   );

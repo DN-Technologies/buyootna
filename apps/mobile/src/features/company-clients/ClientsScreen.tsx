@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ReceivedSharesBanner from '@/features/business-stories/preferences/ReceivedSharesBanner';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
@@ -170,6 +171,9 @@ export default function ClientsScreen() {
             />
           </View>
         </View>
+
+        {/* Business Stories D1: customers who shared their searches */}
+        {listsOn && <ReceivedSharesBanner />}
 
         <View className="gap-2 px-4">
           {list.isLoading ? (

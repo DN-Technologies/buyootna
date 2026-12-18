@@ -66,6 +66,27 @@ describe('CompanyClientsService: adding a client and the row menu', () => {
       });
     });
 
+    it('adds a customer sharing their searches with it (Business Stories D1)', async () => {
+      prisma.preferenceShare.count.mockResolvedValue(1);
+      prisma.identity.findFirst.mockResolvedValue(persona('p-s', 'سارة'));
+      prisma.companyClient.findMany.mockResolvedValue([
+        entry({
+          id: 'new',
+          clientIdentityId: 'p-s',
+          clientIdentity: persona('p-s', 'سارة'),
+        }),
+      ]);
+      await service.add('co-1', { identityId: 'p-s' });
+      expect(prisma.preferenceShare.count).toHaveBeenCalledWith({
+        where: {
+          businessIdentityId: 'co-1',
+          customerIdentityId: 'p-s',
+          revokedAt: null,
+        },
+      });
+      expect(prisma.companyClient.create).toHaveBeenCalled();
+    });
+
     it('refuses a persona already in the list', async () => {
       prisma.companyRequest.findMany.mockResolvedValueOnce([
         { clientIdentityId: 'p-a' },

@@ -222,3 +222,42 @@ model ViewingWindow {
 
   @@index([businessIdentityId, weekday])
 }
+
+// D1 «التفضيلات»: what a business noted one of its clients wants. Only the
+// business that wrote it ever reads it (decision 5: matching uses opt-in
+// data only). Removing the client removes it
+model ClientPreference {
+  clientId       String             @id
+  client         CompanyClient      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  // SALE, RENT or EXCHANGE; null = any
+  intent         ListingType?
+  categories     PropertyCategory[] @default([])
+  // The same location ids as a listing's and an alert's
+  governorateIds String[]           @default([])
+  areaIds        String[]           @default([])
+  budgetMin      Float?
+  budgetMax      Float?
+  bedsMin        Int?
+  notes          String?            @db.VarChar(300)
+  updatedAt      DateTime           @updatedAt
+}
+
+// D1 «شارك تفضيلاتي»: a customer letting one company or office read their
+// saved searches (their active property Alerts, read live) until they stop
+// it. Stopping keeps the row with revokedAt set, so a share again is a
+// reactivation, not a new notice storm
+model PreferenceShare {
+  customerIdentityId String
+  customer           Identity  @relation("PreferenceSharesMade", fields: [customerIdentityId], references: [id], onDelete: Cascade)
+  businessIdentityId String
+  business           Identity  @relation("PreferenceSharesReceived", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  sharedAt           DateTime  @default(now())
+  revokedAt          DateTime?
+  // The business's «تجاهل»: off its list of shares received (it can still
+  // open them); a share again clears it
+  dismissedAt        DateTime?
+
+  @@id([customerIdentityId, businessIdentityId])
+  // The business's side: is this customer sharing with me
+  @@index([businessIdentityId])
+}

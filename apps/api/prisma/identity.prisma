@@ -72,6 +72,10 @@ model Identity {
   storyAudiences       StoryAudienceMember[]     @relation("StoryAudienceMemberships")
   storyEvents          StoryEvent[]              @relation("StoryEventActor")
   storyPollVotes       StoryPollVote[]           @relation("StoryPollVotes")
+  // Business Stories D1: shares of this customer's saved searches, and
+  // the ones businesses received
+  preferenceSharesMade PreferenceShare[]         @relation("PreferenceSharesMade")
+  preferenceSharesGot  PreferenceShare[]         @relation("PreferenceSharesReceived")
   storyQuestions       StoryQuestion[]           @relation("StoryQuestionsAsked")
   viewingWindows       ViewingWindow[]           @relation("ViewingWindows")
   leadsOfBusiness      Lead[]                    @relation("LeadsOfBusiness")

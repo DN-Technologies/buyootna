@@ -711,5 +711,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b5-price-drop",
     },
+    {
+      id: "business-stories-preferences",
+      title: {
+        en: "D1 «التفضيلات»: what a client wants, noted by the business or shared by the customer",
+        ar: "D1 «التفضيلات»: ما يريده العميل، يسجله النشاط أو يشاركه العميل",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag. On a client's page a company or office notes what they want («التفضيلات»: offer type, property types, governorates, budget, rooms, notes); only it sees that. A customer opens a company's or office's ⋮ › «شارك تفضيلاتي»: the sheet lists exactly the saved searches (active property alerts) that will be shown, and «مشاركة» shares them, live, until they stop it there or in Settings › «مشاركة التفضيلات». The business is notified «شارك عميل تفضيلاته معك» (once a day per customer at most). It sees what was shared before the customer is in its book (the notice, or «شاركوا تفضيلاتهم» in «قائمة العملاء»), then «إضافة إلى قائمة العملاء» or «تجاهل». Once a client, the shared searches show on their page marked «شاركها العميل».",
+        ar: "خلف مفتاح `business-stories`. في صفحة العميل تسجل الشركة أو المكتب ما يريده («التفضيلات»: نوع العرض وأنواع العقار والمحافظات والميزانية والغرف والملاحظات)، ولا يراها غيرها. ويفتح العميل ⋮ في صفحة شركة أو مكتب › «شارك تفضيلاتي»: تعرض النافذة بالضبط عمليات البحث المحفوظة (تنبيهات العقارات المفعلة) التي ستظهر، و«مشاركة» تشاركها مباشرة حتى يوقفها من هناك أو من الإعدادات › «مشاركة التفضيلات». ويصل النشاط إشعار «شارك عميل تفضيلاته معك» (مرة في اليوم لكل عميل على الأكثر). ويرى ما شاركه العميل قبل أن يكون في قائمة عملائه (من الإشعار أو «شاركوا تفضيلاتهم» في «قائمة العملاء»)، ثم «إضافة إلى قائمة العملاء» أو «تجاهل». وبعد إضافته تظهر عمليات البحث المشتركة في صفحته بعلامة «شاركها العميل».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no option, no section, no banner; every new route answers 404; client and profile answers unchanged.",
+          "Sharing with no active property alert is refused; paused and auction alerts are never shown to the business.",
+          "Only a customer persona can share; not with its own account's business; not across a block either way.",
+          "Another business never sees a customer's shared searches or a client's noted preferences (404).",
+          "After «إيقاف المشاركة» or a block, nothing of the customer's searches is shown anywhere to the business.",
+          "«إضافة إلى قائمة العملاء» works for a sharing customer the business never dealt with; «تجاهل» takes them off «شاركوا تفضيلاتهم» until they share again.",
+          "Sharing again within a day sends no second notification.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا خيار ولا قسم ولا شريط؛ وكل المسارات الجديدة 404؛ وبيانات العملاء والصفحات لا تتغير.",
+          "المشاركة دون تنبيه عقارات مفعل تُرفض؛ والتنبيهات المتوقفة وتنبيهات المزادات لا تظهر للنشاط أبداً.",
+          "يشارك حساب العميل فقط؛ لا مع نشاط حسابه نفسه؛ ولا مع وجود حظر من أي طرف.",
+          "لا يرى نشاط آخر عمليات بحث العميل المشتركة ولا التفضيلات المسجلة لعميل (404).",
+          "بعد «إيقاف المشاركة» أو الحظر لا يظهر للنشاط أي شيء من عمليات بحث العميل.",
+          "«إضافة إلى قائمة العملاء» تعمل لعميل يشارك ولم يتعامل معه النشاط؛ و«تجاهل» يخفيه من «شاركوا تفضيلاتهم» حتى يشارك مجدداً.",
+          "المشاركة مجدداً خلال يوم لا ترسل إشعاراً ثانياً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: preferences.service.spec.ts, preferences.notifier.spec.ts, company-clients.entries.spec.ts (API); preferences.spec.tsx, notificationRoute.spec.ts, companyProfile.spec.tsx, officeProfile.spec.tsx (app).",
+          "Beta, flag on: as a customer with a saved property alert, open an office's page › ⋮ › «شارك تفضيلاتي»: check the list, share. As the office: the notification opens the shared searches; «إضافة إلى قائمة العملاء» opens the client's page with them marked «شاركها العميل».",
+          "On that client's page «إضافة تفضيلات»: fill some fields, save, reopen.",
+          "As the customer, Settings › «مشاركة التفضيلات» › «إيقاف المشاركة»: the client's page no longer shows the searches.",
+          "Share with a second business and «تجاهل» it there: it leaves «شاركوا تفضيلاتهم».",
+        ],
+        ar: [
+          "آلياً: preferences.service.spec.ts وpreferences.notifier.spec.ts وcompany-clients.entries.spec.ts في الخادم؛ وpreferences.spec.tsx وnotificationRoute.spec.ts وcompanyProfile.spec.tsx وofficeProfile.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كعميل لديه تنبيه عقارات محفوظ افتح صفحة مكتب › ⋮ › «شارك تفضيلاتي»: افحص القائمة وشارك. وكالمكتب: يفتح الإشعار عمليات البحث المشتركة؛ و«إضافة إلى قائمة العملاء» تفتح صفحة العميل وعليها «شاركها العميل».",
+          "في صفحة هذا العميل «إضافة تفضيلات»: املأ بعض الحقول واحفظ وأعد الفتح.",
+          "كعميل: الإعدادات › «مشاركة التفضيلات» › «إيقاف المشاركة»: لا تعود صفحة العميل تعرض عمليات البحث.",
+          "شارك مع نشاط ثانٍ واضغط «تجاهل» عنده: يختفي من «شاركوا تفضيلاتهم».",
+        ],
+      },
+      updatedIn: "feat/bstories-d1-preferences",
+    },
   ],
 };

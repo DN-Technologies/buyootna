@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ClientPreferencesSection from '@/features/business-stories/preferences/ClientPreferencesSection';
 import InvoiceDetailsSheet from '@/features/service-invoices/components/InvoiceDetailsSheet';
 import { clientDisplayName, type ClientNote } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
@@ -39,7 +40,8 @@ export default function ClientProfileScreen() {
   const m = useClientMutations();
   const inv = useInvoiceActions();
   const chat = useStartClientChat(client?.clientIdentityId);
-  // Business Stories A3 «القوائم»; an office's book has no invoices
+  // Business Stories (A3 «القوائم», D1 «التفضيلات»); an office's book has
+  // no invoices
   const storiesOn = useFeatureFlag('business-stories');
   const isOffice = useAuthStore((s) => s.activeIdentity?.type === 'OFFICE');
 
@@ -162,6 +164,8 @@ export default function ClientProfileScreen() {
               onChat={() => void chat.startChat()}
               onOpenLists={storiesOn ? openLists : undefined}
             />
+            {/* Business Stories D1 «التفضيلات» */}
+            {storiesOn && <ClientPreferencesSection clientId={client.id} />}
             {!client.isExternal && requestsSection(true)}
             {!isOffice && invoicesSection(true)}
             {notesSection(true)}

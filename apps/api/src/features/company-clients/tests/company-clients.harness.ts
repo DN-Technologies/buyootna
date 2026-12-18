@@ -80,6 +80,8 @@ export function clientsHarness() {
     companyInvoice: { findMany: jest.fn().mockResolvedValue([]) },
     // Business Stories C4: no lead unless a test says
     lead: { count: jest.fn().mockResolvedValue(0) },
+    // Business Stories D1: no share unless a test says
+    preferenceShare: { count: jest.fn().mockResolvedValue(0) },
   };
   const service = new CompanyClientsService(prisma as unknown as PrismaService);
 
@@ -94,6 +96,7 @@ export function clientsHarness() {
     prisma.companyInvoice.findMany.mockResolvedValue([]);
     prisma.companyClientNote.findMany.mockResolvedValue([]);
     prisma.lead.count.mockResolvedValue(0);
+    prisma.preferenceShare.count.mockResolvedValue(0);
   });
   return { prisma, service };
 }

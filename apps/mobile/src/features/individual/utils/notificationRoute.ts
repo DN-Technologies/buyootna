@@ -22,6 +22,7 @@ export const opensAsPersona = (type: NotificationType) =>
   type === 'REQUEST_RECEIVED' ||
   type === 'AD_EXPIRING' ||
   type === 'STORY_LISTING_CLOSED' ||
+  type === 'PREFERENCES_SHARED' ||
   type in VERIFICATION_PAGE;
 
 /**
@@ -64,8 +65,10 @@ export function getNotificationRoute(
   if (notification.type === 'AD_EXPIRING') {
     return '/(office)/office-properties';
   }
-  // An ad expired under its live story: that story, to delete or keep
-  if (notification.type === 'STORY_LISTING_CLOSED') {
+  // An ad expired under its live story: that story, to delete or keep.
+  // A customer shared their searches: their client page, or what they
+  // shared (to add them or ignore)
+  if (notification.type === 'STORY_LISTING_CLOSED' || notification.type === 'PREFERENCES_SHARED') {
     const route = notification.data?.route;
     return typeof route === 'string' && route.startsWith('/') ? route : null;
   }

@@ -12,6 +12,8 @@ interface OfficeNavBarProps {
   onToggleBlock?: () => void;
   blocked?: boolean;
   onShareProfile?: () => void;
+  // More options of the page's own (Business Stories D1 «شارك تفضيلاتي»)
+  extraOptions?: ProfileOption[];
 }
 
 export default function OfficeNavBar({
@@ -20,6 +22,7 @@ export default function OfficeNavBar({
   onToggleBlock,
   blocked = false,
   onShareProfile,
+  extraOptions = [],
 }: OfficeNavBarProps) {
   // The profile's own ⋮ menu (ProfileOptionsMenu)
   const options: ProfileOption[] = [
@@ -34,6 +37,7 @@ export default function OfficeNavBar({
           },
         ]
       : []),
+    ...extraOptions,
     {
       key: 'report',
       label: 'إبلاغ عن المكتب',
