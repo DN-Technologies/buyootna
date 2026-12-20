@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface EditListingHeaderProps {
@@ -21,7 +22,7 @@ export default function EditListingHeader({ onBack }: EditListingHeaderProps) {
         />
       </TouchableOpacity>
       <Text className="font-cairo-bold text-lg text-[#111111]">
-        تعديل الاعلان
+        {t('editListing.editAd')}
       </Text>
       <View className="w-8" />
     </View>

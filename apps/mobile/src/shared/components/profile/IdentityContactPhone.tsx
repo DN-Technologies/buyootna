@@ -15,6 +15,7 @@ import {
 } from '@/shared/api/contactPhone.service';
 import { useOtpVerification } from '@/shared/hooks/verification/useOtpVerification';
 import { localPhone } from '@/shared/hooks/verification/usePhoneVerification';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -47,7 +48,7 @@ export default function IdentityContactPhone() {
     async () => {
       const next = await contactPhoneService.get();
       setState(next);
-      showAlert('نجاح', 'تم التحقق من رقم التواصل لهذه الهوية');
+      showAlert(t('common.successTitle'), t('profile.contactPhone.verified'));
     },
   );
 
@@ -71,7 +72,7 @@ export default function IdentityContactPhone() {
       setState(await contactPhoneService.setUseAccountPhone(true));
     } catch (error: any) {
       setEditingOwn(true);
-      showAlert('خطأ', error?.response?.data?.message || 'تعذر حفظ رقم التواصل');
+      showAlert(t('common.error'), error?.response?.data?.message || t('profile.contactPhone.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -79,7 +80,7 @@ export default function IdentityContactPhone() {
 
   const saveOwnNumber = async () => {
     if (localPhone(ownNumber).length !== 8) {
-      showAlert('تنبيه', 'أدخل رقم هاتف كويتياً صحيحاً من 8 أرقام');
+      showAlert(t('common.notice'), t('profile.contactPhone.invalid'));
       return;
     }
     // The verified number is just switched back on; a new one needs the code
@@ -88,7 +89,7 @@ export default function IdentityContactPhone() {
       try {
         setState(await contactPhoneService.setUseAccountPhone(false));
       } catch (error: any) {
-        showAlert('خطأ', error?.response?.data?.message || 'تعذر حفظ رقم التواصل');
+        showAlert(t('common.error'), error?.response?.data?.message || t('profile.contactPhone.saveFailed'));
       } finally {
         setIsSaving(false);
       }
@@ -121,7 +122,7 @@ export default function IdentityContactPhone() {
           className="flex-1 font-cairo-medium leading-[22px] text-sm text-[#111111]"
           style={TEXT_DIR}
         >
-          استخدم رقم هاتف الحساب للتواصل مع هذه الهوية
+          {t('profile.contactPhone.useAccount')}
         </Text>
         {isSaving && <ActivityIndicator size="small" color="#15304D" />}
       </TouchableOpacity>
@@ -132,8 +133,8 @@ export default function IdentityContactPhone() {
           style={TEXT_DIR}
         >
           {state.accountPhone
-            ? `يتواصل معك الناس على ${localPhone(state.accountPhone)}`
-            : 'أضف رقم هاتف للحساب ليتمكن الناس من التواصل معك'}
+            ? t('profile.contactPhone.accountPhone', { phone: localPhone(state.accountPhone) })
+            : t('profile.contactPhone.addAccountPhone')}
         </Text>
       ) : (
         <View className="mt-3">
@@ -141,7 +142,7 @@ export default function IdentityContactPhone() {
             className="mb-1.5 font-cairo-medium text-sm text-[#111111]"
             style={TEXT_DIR}
           >
-            رقم التواصل لهذه الهوية
+            {t('profile.contactPhone.title')}
           </Text>
           <View className="flex-row gap-2">
             <TextInput
@@ -164,7 +165,7 @@ export default function IdentityContactPhone() {
               className="mt-1.5 font-cairo text-xs text-[#15803D]"
               style={TEXT_DIR}
             >
-              ✓ رقم موثّق، يتواصل الناس مع هذه الهوية عليه
+              {t('profile.contactPhone.verifiedNote')}
             </Text>
           ) : (
             <TouchableOpacity
@@ -175,7 +176,7 @@ export default function IdentityContactPhone() {
               className="mt-2 self-start rounded-full bg-[#15304D] px-4 py-2"
             >
               <Text className="font-cairo-semibold leading-[20px] text-xs text-white">
-                {ownIsSavedAndVerified ? 'استخدم هذا الرقم' : 'تحقق من الرقم واحفظه'}
+                {ownIsSavedAndVerified ? t('profile.contactPhone.useThis') : t('profile.contactPhone.verifyAndSave')}
               </Text>
             </TouchableOpacity>
           )}

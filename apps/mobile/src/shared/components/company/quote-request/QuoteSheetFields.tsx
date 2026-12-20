@@ -13,6 +13,7 @@ import {
   requestQuoteInputStyle,
 } from '@/features/individual/components/request-quote/styles';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -42,7 +43,7 @@ export function QuotePriceRangeFields({
           className="font-cairo-medium text-[14px] text-[#111111]"
           style={TEXT_DIR}
         >
-          نطاق السعر
+          {t('quoteRequest.priceRange')}
           <RequirementMark optional />
         </Text>
         <Feather name="info" size={13} color="#94A3B8" />
@@ -54,7 +55,7 @@ export function QuotePriceRangeFields({
           <BottomSheetTextInput
             value={priceFrom}
             onChangeText={(text) => (onPriceFromChange)(latinDigits(text))}
-            placeholder="من"
+            placeholder={t('common.from')}
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
             returnKeyType="done"
@@ -67,7 +68,7 @@ export function QuotePriceRangeFields({
           <BottomSheetTextInput
             value={priceTo}
             onChangeText={(text) => (onPriceToChange)(latinDigits(text))}
-            placeholder="الى"
+            placeholder={t('common.toPlain')}
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
             returnKeyType="done"
@@ -103,7 +104,7 @@ export function QuoteDescriptionField({
         className="mb-2 font-cairo-medium text-[14px] text-[#111111]"
         style={TEXT_DIR}
       >
-        وصف
+        {t('quoteRequest.description')}
         <RequirementMark required />
       </Text>
       <BottomSheetTextInput
@@ -111,7 +112,7 @@ export function QuoteDescriptionField({
         value={value}
         onChangeText={onChange}
         onFocus={onFocus}
-        placeholder="اشرح تفاصيل الخدمة المطلوبة..."
+        placeholder={t('quoteRequest.descriptionPlaceholder')}
         placeholderTextColor={PLACEHOLDER_COLOR}
         multiline
         numberOfLines={4}

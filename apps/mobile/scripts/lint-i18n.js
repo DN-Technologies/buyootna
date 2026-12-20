@@ -28,7 +28,28 @@ const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const I18N = path.join(SRC, 'shared/i18n');
 
-const FINISHED = ['src/shared/utils'];
+const FINISHED = [
+  'src/shared/utils',
+  ...[
+    'auth',
+    'avatar-pill',
+    'company',
+    'edit-listing',
+    'environment',
+    'feedback',
+    'forms',
+    'launch',
+    'media',
+    'navigation',
+    'office',
+    'profile',
+    'pulse',
+    'report',
+    'search',
+    'skeletons',
+    'ui',
+  ].map((folder) => `src/shared/components/${folder}`),
+];
 
 // Inside a finished folder, but not finished yet or not app text
 const NOT_FINISHED = [
@@ -44,6 +65,8 @@ const NOT_FINISHED = [
   'src/shared/utils/data',
   // The map's Arabic address, tidied before it is saved
   'src/shared/utils/placeAddress.ts',
+  // Sample reviews, people's own words (not used)
+  'src/shared/components/profile/types.ts',
 ];
 
 // Looked up by the stored value, t(`serviceCatalog.${key}`): not "unused"

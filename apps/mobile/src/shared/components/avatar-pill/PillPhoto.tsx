@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
@@ -20,8 +21,8 @@ export default function PillPhoto({ avatarUrl, type, open, onPress }: PillPhotoP
     <TouchableOpacity
       testID="avatar-pill-photo"
       accessibilityRole="button"
-      accessibilityLabel={open ? 'إغلاق' : 'الإشعارات والمحادثات'}
-      accessibilityHint="انقر مرتين لتبديل الحساب"
+      accessibilityLabel={open ? t('common.close') : t('avatarPill.notificationsAndChats')}
+      accessibilityHint={t('avatarPill.switchAccountHint')}
       activeOpacity={0.8}
       onPress={onPress}
     >

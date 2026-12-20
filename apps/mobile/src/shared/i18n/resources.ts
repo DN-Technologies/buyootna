@@ -1,64 +1,112 @@
 // Every feature's text, by file: ar/<feature>.json and en/<feature>.json.
 // A new feature file is added to both lists (lint:i18n checks).
 import arAccount from './ar/account.json';
+import arAuth from './ar/auth.json';
+import arAvatarPill from './ar/avatarPill.json';
 import arChat from './ar/chat.json';
 import arCommon from './ar/common.json';
+import arCompany from './ar/company.json';
+import arEditListing from './ar/editListing.json';
 import arErrors from './ar/errors.json';
+import arFeedback from './ar/feedback.json';
+import arForms from './ar/forms.json';
 import arInvoices from './ar/invoices.json';
 import arLocations from './ar/locations.json';
 import arMedia from './ar/media.json';
+import arOffice from './ar/office.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
 import arPropertyCategories from './ar/propertyCategories.json';
+import arPulse from './ar/pulse.json';
+import arQuoteRequest from './ar/quoteRequest.json';
+import arReport from './ar/report.json';
+import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
 import arSettings from './ar/settings.json';
+import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
 import enAccount from './en/account.json';
+import enAuth from './en/auth.json';
+import enAvatarPill from './en/avatarPill.json';
 import enChat from './en/chat.json';
 import enCommon from './en/common.json';
+import enCompany from './en/company.json';
+import enEditListing from './en/editListing.json';
 import enErrors from './en/errors.json';
+import enFeedback from './en/feedback.json';
+import enForms from './en/forms.json';
 import enInvoices from './en/invoices.json';
 import enLocations from './en/locations.json';
 import enMedia from './en/media.json';
+import enOffice from './en/office.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
 import enPropertyCategories from './en/propertyCategories.json';
+import enPulse from './en/pulse.json';
+import enQuoteRequest from './en/quoteRequest.json';
+import enReport from './en/report.json';
+import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
 import enSettings from './en/settings.json';
+import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
 
 export const ar = {
   account: arAccount,
+  auth: arAuth,
+  avatarPill: arAvatarPill,
   chat: arChat,
   common: arCommon,
+  company: arCompany,
+  editListing: arEditListing,
   errors: arErrors,
+  feedback: arFeedback,
+  forms: arForms,
   invoices: arInvoices,
   locations: arLocations,
   media: arMedia,
+  office: arOffice,
   profile: arProfile,
   property: arProperty,
   propertyCategories: arPropertyCategories,
+  pulse: arPulse,
+  quoteRequest: arQuoteRequest,
+  report: arReport,
+  search: arSearch,
   serviceCatalog: arServiceCatalog,
   settings: arSettings,
+  tabs: arTabs,
   time: arTime,
   workingHours: arWorkingHours,
 };
 
 export const en = {
   account: enAccount,
+  auth: enAuth,
+  avatarPill: enAvatarPill,
   chat: enChat,
   common: enCommon,
+  company: enCompany,
+  editListing: enEditListing,
   errors: enErrors,
+  feedback: enFeedback,
+  forms: enForms,
   invoices: enInvoices,
   locations: enLocations,
   media: enMedia,
+  office: enOffice,
   profile: enProfile,
   property: enProperty,
   propertyCategories: enPropertyCategories,
+  pulse: enPulse,
+  quoteRequest: enQuoteRequest,
+  report: enReport,
+  search: enSearch,
   serviceCatalog: enServiceCatalog,
   settings: enSettings,
+  tabs: enTabs,
   time: enTime,
   workingHours: enWorkingHours,
 };

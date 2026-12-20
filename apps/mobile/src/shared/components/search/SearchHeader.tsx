@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { HomeSearchIcon } from '@/assets/icons/home/header';
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN_CLASS, MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 export interface SearchHeaderProps {
@@ -69,7 +70,7 @@ export default function SearchHeader({
         {/* Input Field */}
         <TextInput
           className={`h-full flex-1 px-2 ${INPUT_ALIGN_CLASS} font-cairo-medium text-[#111111]`}
-          placeholder="ابحث عن عقار أو خدمة..."
+          placeholder={t('search.placeholder')}
           placeholderTextColor="#94A3B8"
           value={searchText}
           onChangeText={setSearchText}

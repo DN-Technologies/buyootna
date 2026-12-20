@@ -9,6 +9,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { useKeyboardHeight } from '@/shared/hooks/device/useKeyboardHeight';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR } from '@/shared/utils/rtlText';
 
 interface AddReviewSheetProps {
@@ -92,7 +93,7 @@ const AddReviewSheet = forwardRef<BottomSheetModal, AddReviewSheetProps>(
           {/* Header Row */}
           <View className="mb-3 flex-row items-center justify-between">
             <Text className="font-cairo-bold text-lg text-[#111111]">
-              شارك برأيك
+              {t('profile.writeReview')}
             </Text>
             <TouchableOpacity
               activeOpacity={0.7}
@@ -126,7 +127,7 @@ const AddReviewSheet = forwardRef<BottomSheetModal, AddReviewSheetProps>(
             <BottomSheetTextInput
               value={commentText}
               onChangeText={setCommentText}
-              placeholder="شاركونا رأيك (اختياري)..."
+              placeholder={t('profile.reviewPlaceholder')}
               placeholderTextColor="#A0AEC0"
               multiline
               textAlignVertical="top"
@@ -149,7 +150,7 @@ const AddReviewSheet = forwardRef<BottomSheetModal, AddReviewSheetProps>(
               isSubmitActive ? 'bg-[#15304D]' : 'bg-[#A0AEC0]'
             }`}
           >
-            <Text className="font-cairo-bold text-base text-white">نشر</Text>
+            <Text className="font-cairo-bold text-base text-white">{t('profile.post')}</Text>
           </TouchableOpacity>
         </SafeBottomSheetView>
       </BottomSheetModal>

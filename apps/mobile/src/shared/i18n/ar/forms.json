@@ -1,0 +1,20 @@
+{
+  "governorate": "المحافظة",
+  "chooseGovernorate": "اختر المحافظة",
+  "area": "المنطقة",
+  "chooseArea": "اختر المنطقة",
+  "chooseGovernorateFirst": "اختر المحافظة أولاً",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "undo": "تراجع",
+  "email": {
+    "label": "البريد الالكتروني",
+    "invalid": "بريد الكتروني غير صالح",
+    "placeholder": "ادخل البريد الالكتروني",
+    "sendCode": "ارسال رمز التحقق"
+  },
+  "phone": {
+    "codeOnSave": "سنرسل رمز تحقق إلى الرقم الجديد عند الحفظ",
+    "notVerified": "الرقم غير موثق — تحقق من الرقم"
+  }
+}

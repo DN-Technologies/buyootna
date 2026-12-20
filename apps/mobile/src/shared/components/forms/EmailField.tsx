@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Control, Controller, FieldErrors } from 'react-hook-form';
 import { Text, TextInput, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FieldLabel from './FieldLabel';
@@ -39,7 +40,7 @@ export default function EmailField({
         optional={showOptional && !required}
         className={labelClassName}
       >
-        البريد الالكتروني
+        {t('forms.email.label')}
       </FieldLabel>
       <Controller
         control={control}
@@ -48,7 +49,7 @@ export default function EmailField({
           validate: (value) =>
             !value?.trim() ||
             EMAIL_PATTERN.test(value.trim()) ||
-            'بريد الكتروني غير صالح',
+            t('forms.email.invalid'),
         }}
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
@@ -59,7 +60,7 @@ export default function EmailField({
             value={value}
             onChangeText={onChange}
             onBlur={onBlur}
-            placeholder="ادخل البريد الالكتروني"
+            placeholder={t('forms.email.placeholder')}
             placeholderTextColor="#979797"
             keyboardType="email-address"
             autoCapitalize="none"

@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, INPUT_ALIGN, INPUT_ALIGN_CLASS, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -133,7 +134,7 @@ export default function FormInput<T extends FieldValues>({
                     activeOpacity={0.7}
                     onPress={() => setIsSecureText(!isSecureText)}
                     accessibilityRole="button"
-                    accessibilityLabel={isSecureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'}
+                    accessibilityLabel={isSecureText ? t('forms.showPassword') : t('forms.hidePassword')}
                     style={{ marginStart: 8 }}
                   >
                     {isSecureText ? (
@@ -254,7 +255,7 @@ export default function FormInput<T extends FieldValues>({
                   onPress={() => setIsSecureText(!isSecureText)}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    isSecureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'
+                    isSecureText ? t('forms.showPassword') : t('forms.hidePassword')
                   }
                   className="p-1"
                   style={{ marginStart: 12 }}

@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { readWeek, summarizeWeek } from '@/shared/utils/workingHours';
 
@@ -24,7 +25,7 @@ export default function CompanyWorkingHours({
       <Text className="mb-3 font-cairo-semibold text-[14px] leading-[22px] text-[#6B6A6A]"
         style={TEXT_DIR}
       >
-        مواعيد العمل
+        {t('company.workingHours')}
       </Text>
 
       <View className="space-y-2.5">

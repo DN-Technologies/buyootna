@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PhoneVerificationHintProps {
@@ -21,7 +22,7 @@ export default function PhoneVerificationHint({
         className="mt-1.5 font-cairo text-xs text-[#6B6A6A]"
         style={TEXT_DIR}
       >
-        سنرسل رمز تحقق إلى الرقم الجديد عند الحفظ
+        {t('forms.phone.codeOnSave')}
       </Text>
     );
   }
@@ -33,7 +34,7 @@ export default function PhoneVerificationHint({
       className="mt-1.5 self-start"
     >
       <Text className="font-cairo-semibold text-xs text-[#15304D] underline">
-        الرقم غير موثق — تحقق من الرقم
+        {t('forms.phone.notVerified')}
       </Text>
     </TouchableOpacity>
   );

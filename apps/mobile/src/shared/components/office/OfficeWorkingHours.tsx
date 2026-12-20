@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { LicenseIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { readWeek, summarizeWeek } from '@/shared/utils/workingHours';
 
@@ -27,7 +28,7 @@ export default function OfficeWorkingHours({
         <View className="flex-row items-center gap-2">
           <LicenseIcon color="#15304D" size={18} />
           <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-            رقم الرخصة {licenseNumber}
+            {t('office.licenseNo', { licenseNumber })}
           </Text>
         </View>
       ) : null}
@@ -39,7 +40,7 @@ export default function OfficeWorkingHours({
           className="mb-3 font-cairo-semibold text-[14px] leading-[22px] text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          مواعيد العمل
+          {t('office.workingHours')}
         </Text>
 
         <View className="space-y-2.5">

@@ -1,5 +1,7 @@
 import { Text } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface RequirementMarkProps {
   required?: boolean;
   optional?: boolean;
@@ -26,7 +28,7 @@ export default function RequirementMark({
         testID="optional-mark"
         className="font-cairo text-[12px] text-[#6B6A6A]"
       >
-        {' (اختياري)'}
+        {t('common.optionalSuffix')}
       </Text>
     );
   }

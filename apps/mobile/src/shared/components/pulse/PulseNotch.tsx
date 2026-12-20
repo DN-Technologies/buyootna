@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { PulseItem } from '@/shared/api/pulse.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { PULSE_TONE_COLORS, pulseView } from './pulseItems';
@@ -48,7 +49,7 @@ export default function PulseNotch({ items, paused, onPress }: PulseNotchProps) 
       testID="pulse-notch"
       accessibilityRole="button"
       accessibilityLabel={view.title}
-      accessibilityHint="يعرض ما يحدث في حسابك"
+      accessibilityHint={t('pulse.notchHint')}
       hitSlop={8}
       onPress={onPress}
     >

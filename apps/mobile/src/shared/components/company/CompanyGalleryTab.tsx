@@ -2,6 +2,7 @@ import { Image as ExpoImage } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyProjectItemData {
@@ -34,7 +35,7 @@ export default function CompanyGalleryTab({
     return (
       <View testID="company-gallery-empty" className="items-center py-12">
         <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-          لا توجد أعمال في المعرض بعد
+          {t('company.portfolioEmpty')}
         </Text>
       </View>
     );
@@ -53,7 +54,7 @@ export default function CompanyGalleryTab({
             disabled={!proj.imageUrl && !proj.images?.length}
             testID={`company-project-photo-${proj.id}`}
             accessibilityRole="imagebutton"
-            accessibilityLabel={`صور ${proj.title}`}
+            accessibilityLabel={t('company.photosOf', { title: proj.title })}
             onPress={() =>
               // A project opens its details; an ad, its photos as before
               onOpenProject && proj.description !== undefined
@@ -74,7 +75,7 @@ export default function CompanyGalleryTab({
             {(proj.images?.length ?? 0) > 1 && (
               <View className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-0.5">
                 <Text className="font-cairo-semibold text-xs text-white">
-                  {proj.images!.length} صور
+                  {t('company.photos', { count: proj.images!.length })}
                 </Text>
               </View>
             )}

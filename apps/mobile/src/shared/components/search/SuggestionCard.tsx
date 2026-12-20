@@ -9,6 +9,7 @@ import {
 
 import { HeartIcon } from '@/assets/icons/home/cards';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface SuggestionCardProps {
@@ -122,7 +123,7 @@ export default function SuggestionCard({
                 {serviceArea}
               </Text>
               <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-                النطاق
+                {t('search.range')}
               </Text>
             </View>
 
@@ -139,7 +140,7 @@ export default function SuggestionCard({
                   {projectsCount}
                 </Text>
                 <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-                  مشاريع مكتملة
+                  {t('search.completedProjects')}
                 </Text>
               </View>
             </View>

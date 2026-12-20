@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CalendarClockIcon } from '@/assets/icons/more';
 import WorkingHoursEditor from '@/shared/components/profile/WorkingHoursEditor';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import {
   readWeek,
@@ -33,7 +34,7 @@ export default function WorkingHoursField({
   return (
     <View>
       <Text className={labelClassName} style={TEXT_DIR}>
-        مواعيد العمل
+        {t('profile.workingHours')}
       </Text>
       <TouchableOpacity
         testID="working-hours-field"
@@ -57,7 +58,7 @@ export default function WorkingHoursField({
               className="font-cairo-regular text-[14px] leading-[22px] text-[#979797]"
               style={TEXT_DIR}
             >
-              حدد أيام وساعات العمل
+              {t('profile.setWorkingHours')}
             </Text>
           )}
         </View>

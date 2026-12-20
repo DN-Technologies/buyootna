@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 
 import { SearchResultItem } from '@/shared/api/search.service';
+import { t } from '@/shared/i18n';
 
 import SuggestionCardSkeleton from '../skeletons/SuggestionCardSkeleton';
 import SuggestionCard from './SuggestionCard';
@@ -57,9 +58,7 @@ export default function LiveSearchSuggestions({
       ) : (
         <View className="flex-1 items-center justify-center pt-20">
           <Text className="font-cairo-semibold text-[#94A3B8]">
-            {'لا توجد نتائج مطابقة لـ "'}
-            {searchText}
-            {'"'}
+            {t('search.noResultsFor', { searchText })}
           </Text>
         </View>
       )}

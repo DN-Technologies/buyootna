@@ -13,6 +13,7 @@ import {
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { PulseItem } from '@/shared/api/pulse.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -52,7 +53,7 @@ export default function PulseQuickView({
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}>
       <Pressable
         testID="pulse-quick-view-backdrop"
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         className="flex-1"
         onPress={onClose}
       >
@@ -90,7 +91,7 @@ export default function PulseQuickView({
                   style={{ backgroundColor: PULSE_TONE_COLORS.gold }}
                 />
                 <Text className="text-left font-cairo-bold text-[14px] leading-[25px] text-[#15304D]">
-                  يحدث الآن
+                  {t('pulse.happeningNow')}
                 </Text>
               </View>
               <View className="h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#15304D] px-[7px]">

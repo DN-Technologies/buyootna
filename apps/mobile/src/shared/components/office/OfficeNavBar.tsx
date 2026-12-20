@@ -4,6 +4,7 @@ import { TouchableOpacity, View } from 'react-native';
 import ProfileOptionsButton, {
   type ProfileOption,
 } from '@/shared/components/profile/ProfileOptionsButton';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface OfficeNavBarProps {
@@ -32,7 +33,7 @@ export default function OfficeNavBar({
       ? [
           {
             key: 'share',
-            label: 'مشاركة الملف الشخصي',
+            label: t('office.shareProfile'),
             icon: 'share-2' as const,
             onPress: onShareProfile,
           },
@@ -41,7 +42,7 @@ export default function OfficeNavBar({
     ...extraOptions,
     {
       key: 'report',
-      label: 'إبلاغ عن المكتب',
+      label: t('office.reportOffice'),
       icon: 'flag',
       destructive: true,
       onPress: onOpenReport,
@@ -50,7 +51,7 @@ export default function OfficeNavBar({
       ? [
           {
             key: 'block',
-            label: blocked ? 'إلغاء حظر المكتب' : 'حظر المكتب',
+            label: blocked ? t('office.unblockOffice') : t('office.blockOffice'),
             icon: blocked ? ('user-check' as const) : ('user-x' as const),
             destructive: !blocked,
             onPress: onToggleBlock,
@@ -64,7 +65,7 @@ export default function OfficeNavBar({
       <TouchableOpacity
         activeOpacity={0.7}
         testID="profile-back"
-        accessibilityLabel="رجوع"
+        accessibilityLabel={t('common.back')}
         onPress={onBack}
         className="h-9 w-9 items-center justify-center rounded-full"
       >

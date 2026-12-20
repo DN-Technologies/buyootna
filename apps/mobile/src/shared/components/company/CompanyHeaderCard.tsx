@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
 import ProfileNameRow from '@/shared/components/profile/ProfileNameRow';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
@@ -94,7 +95,7 @@ export default function CompanyHeaderCard({
           activeOpacity={0.8}
           accessibilityRole={logoRing ? 'button' : undefined}
           accessibilityState={{ disabled: !logoRing, selected: !!logoRing?.hasUnseen }}
-          accessibilityLabel={logoRing ? `قصص ${company.name}` : undefined}
+          accessibilityLabel={logoRing ? t('company.storiesOf', { name: company.name }) : undefined}
           className={`absolute -bottom-8 left-5 h-16 w-16 items-center justify-center rounded-2xl ${ring} bg-[#111111] overflow-hidden shadow-sm`}
         >
           {company.logoUrl ? (
@@ -144,7 +145,7 @@ export default function CompanyHeaderCard({
                 className="font-cairo-regular text-xs text-[#A0A0A0]"
                 style={{ lineHeight: 20 }}
               >
-                ({company.reviewsCount} تقييم)
+                {t('company.reviewsInBrackets', { count: company.reviewsCount })}
               </Text>
             </>
           ) : (
@@ -152,7 +153,7 @@ export default function CompanyHeaderCard({
               className="font-cairo-regular text-xs text-[#A0A0A0]"
               style={{ lineHeight: 20 }}
             >
-              لا توجد تقييمات بعد
+              {t('company.noReviewsYet')}
             </Text>
           )}
         </View>
@@ -172,7 +173,7 @@ export default function CompanyHeaderCard({
           <TouchableOpacity
             testID="company-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${address} على الخريطة`}
+            accessibilityLabel={t('company.openOnMap', { address })}
             activeOpacity={0.7}
             onPress={() =>
               openInMaps(address, company.latitude, company.longitude)
@@ -200,7 +201,7 @@ export default function CompanyHeaderCard({
               {company.servicesCount}
             </Text>
             <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-              الخدمات
+              {t('company.services')}
             </Text>
           </View>
 
@@ -212,7 +213,7 @@ export default function CompanyHeaderCard({
               {company.projectsCount}
             </Text>
             <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-              الأعمال
+              {t('company.projects')}
             </Text>
           </View>
 
@@ -226,7 +227,7 @@ export default function CompanyHeaderCard({
                   {responseTime}
                 </Text>
                 <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-                  سرعة الرد
+                  {t('company.responseTime')}
                 </Text>
               </View>
             </>

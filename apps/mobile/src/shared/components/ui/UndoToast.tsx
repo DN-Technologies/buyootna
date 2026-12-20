@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface UndoToastProps {
@@ -84,7 +85,7 @@ export default function UndoToast({
         className="h-10 justify-center"
       >
         <Text className="font-cairo-bold text-[14px] text-[#15304D]">
-          تراجع
+          {t('forms.undo')}
         </Text>
       </TouchableOpacity>
     </Animated.View>

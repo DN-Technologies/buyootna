@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface OfficeServiceItemData {
@@ -17,13 +18,13 @@ interface OfficeServicesTabProps {
 const DEFAULT_SERVICES: OfficeServiceItemData[] = [
   {
     id: '1',
-    title: 'بيع وتأجير العقارات',
-    description: 'تسويق وإدارة العقارات السكنية والتجارية في جميع مناطق الكويت.',
+    title: t('office.sample.sales'),
+    description: t('office.sample.salesDescription'),
   },
   {
     id: '2',
-    title: 'استشارات عقارية',
-    description: 'تقديم دراسات واستشارات متخصصة للسوق العقاري.',
+    title: t('office.sample.consulting'),
+    description: t('office.sample.consultingDescription'),
   },
 ];
 

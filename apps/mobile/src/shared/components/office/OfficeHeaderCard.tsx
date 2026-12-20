@@ -7,6 +7,7 @@ import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
 import ProfileNameRow from '@/shared/components/profile/ProfileNameRow';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
@@ -65,7 +66,7 @@ export default function OfficeHeaderCard({
           activeOpacity={0.8}
           accessibilityRole={logoRing ? 'button' : undefined}
           accessibilityState={{ disabled: !logoRing, selected: !!logoRing?.hasUnseen }}
-          accessibilityLabel={logoRing ? `قصص ${office.name}` : undefined}
+          accessibilityLabel={logoRing ? t('office.storiesOf', { name: office.name }) : undefined}
           className={`absolute -bottom-8 left-5 h-16 w-16 items-center justify-center overflow-hidden rounded-2xl ${ring} bg-[#15304D] shadow-sm`}
         >
           {office.logoUrl ? (
@@ -104,7 +105,7 @@ export default function OfficeHeaderCard({
                 className="font-cairo-regular text-xs text-[#A0A0A0]"
                 style={{ lineHeight: 20 }}
               >
-                ({office.reviewsCount} تقييم)
+                {t('office.reviewsInBrackets', { count: office.reviewsCount })}
               </Text>
             </>
           ) : (
@@ -112,7 +113,7 @@ export default function OfficeHeaderCard({
               className="font-cairo-regular text-xs text-[#A0A0A0]"
               style={{ lineHeight: 20 }}
             >
-              لا توجد تقييمات بعد
+              {t('office.noReviewsYet')}
             </Text>
           )}
         </View>
@@ -134,7 +135,7 @@ export default function OfficeHeaderCard({
           <TouchableOpacity
             testID="office-location"
             accessibilityRole="link"
-            accessibilityLabel={`افتح ${address} على الخريطة`}
+            accessibilityLabel={t('office.openOnMap', { address })}
             activeOpacity={0.7}
             onPress={() =>
               openInMaps(address, office.latitude, office.longitude)
@@ -161,7 +162,7 @@ export default function OfficeHeaderCard({
               {office.listingsCount}
             </Text>
             <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-              الاعلانات
+              {t('office.ads')}
             </Text>
           </View>
 
@@ -173,7 +174,7 @@ export default function OfficeHeaderCard({
               {office.servicesCount}
             </Text>
             <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-              الخدمات
+              {t('office.services')}
             </Text>
           </View>
 
@@ -187,7 +188,7 @@ export default function OfficeHeaderCard({
                   {responseTime}
                 </Text>
                 <Text className="font-cairo-medium text-[13px] text-[#A0A0A0]">
-                  سرعة الرد
+                  {t('office.responseTime')}
                 </Text>
               </View>
             </>

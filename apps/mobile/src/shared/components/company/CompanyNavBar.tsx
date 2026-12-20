@@ -4,6 +4,7 @@ import { TouchableOpacity, View } from 'react-native';
 import ProfileOptionsButton, {
   type ProfileOption,
 } from '@/shared/components/profile/ProfileOptionsButton';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface CompanyNavBarProps {
@@ -32,7 +33,7 @@ export default function CompanyNavBar({
       ? [
           {
             key: 'share',
-            label: 'مشاركة الملف الشخصي',
+            label: t('company.shareProfile'),
             icon: 'share-2' as const,
             onPress: onShareProfile,
           },
@@ -41,7 +42,7 @@ export default function CompanyNavBar({
     ...extraOptions,
     {
       key: 'report',
-      label: 'إبلاغ عن الشركة',
+      label: t('company.reportCompany'),
       icon: 'flag',
       destructive: true,
       onPress: onOpenReport,
@@ -50,7 +51,7 @@ export default function CompanyNavBar({
       ? [
           {
             key: 'block',
-            label: blocked ? 'إلغاء حظر الشركة' : 'حظر الشركة',
+            label: blocked ? t('company.unblockCompany') : t('company.blockCompany'),
             icon: blocked ? ('user-check' as const) : ('user-x' as const),
             destructive: !blocked,
             onPress: onToggleBlock,
@@ -64,7 +65,7 @@ export default function CompanyNavBar({
       <TouchableOpacity
         activeOpacity={0.7}
         testID="profile-back"
-        accessibilityLabel="رجوع"
+        accessibilityLabel={t('common.back')}
         onPress={onBack}
         className="h-9 w-9 items-center justify-center rounded-full"
       >

@@ -8,6 +8,7 @@ import React, { forwardRef, useCallback, useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReportReasonSheetProps {
@@ -15,12 +16,13 @@ interface ReportReasonSheetProps {
   onClose?: () => void;
 }
 
+// The reason is sent in Arabic, as the admin reads it; shown in the language
 const REPORT_REASONS = [
-  'احتيال أو نصب',
-  'معلومات غير صحيحة',
-  'سلوك مسيء أو غير لائق',
-  'انتحال شخصية',
-  'أخرى',
+  { value: 'احتيال أو نصب', label: t('report.fraudOrScam') }, // i18n-ok: sent
+  { value: 'معلومات غير صحيحة', label: t('report.incorrectInformation') }, // i18n-ok: sent
+  { value: 'سلوك مسيء أو غير لائق', label: t('report.abusiveOrInappropriateBehavior') }, // i18n-ok: sent
+  { value: 'انتحال شخصية', label: t('report.impersonation') }, // i18n-ok: sent
+  { value: 'أخرى', label: t('report.other') }, // i18n-ok: sent
 ];
 
 const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
@@ -80,7 +82,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
           {/* Header Row */}
           <View className="mb-3 flex-row items-center justify-between">
             <Text className="font-cairo-bold text-lg text-[#111111]">
-              الإبلاغ
+              {t('report.report')}
             </Text>
             <TouchableOpacity
               activeOpacity={0.7}
@@ -97,12 +99,12 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             // Full-width labels: without it they lined up on the left (QA)
             style={TEXT_DIR}
           >
-            سبب البلاغ
+            {t('report.reasonForReport')}
           </Text>
 
           {/* Reason Chips */}
           <View className="mb-4 flex-row flex-wrap gap-2">
-            {REPORT_REASONS.map((reason) => {
+            {REPORT_REASONS.map(({ value: reason, label }) => {
               const isSelected = selectedReason === reason;
               return (
                 <TouchableOpacity
@@ -120,7 +122,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
                       isSelected ? 'text-white' : 'text-[#111111]'
                     }`}
                   >
-                    {reason}
+                    {label}
                   </Text>
                 </TouchableOpacity>
               );
@@ -133,7 +135,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             // Full-width labels: without it they lined up on the left (QA)
             style={TEXT_DIR}
           >
-            تفاصيل إضافية (اختياري)
+            {t('report.moreDetailsOptional')}
           </Text>
 
           {/* Description Input Box */}
@@ -141,7 +143,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             <BottomSheetTextInput
               value={description}
               onChangeText={setDescription}
-              placeholder="اكتب المزيد عن البلاغ..."
+              placeholder={t('report.tellUsMoreAbout')}
               placeholderTextColor="#A0AEC0"
               multiline
               textAlignVertical="top"
@@ -165,7 +167,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             }`}
           >
             <Text className="font-cairo-bold text-base text-white">
-              إرسال البلاغ
+              {t('report.sendReport')}
             </Text>
           </TouchableOpacity>
         </SafeBottomSheetView>

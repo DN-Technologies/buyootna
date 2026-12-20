@@ -1,6 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface SaveLoadingOverlayProps {
   visible: boolean;
 }
@@ -17,7 +19,7 @@ export default function SaveLoadingOverlay({
       <View className="items-center rounded-2xl bg-white px-10 py-8 shadow-xl">
         <ActivityIndicator size="large" color="#15304D" />
         <Text className="mt-4 font-cairo-semibold text-[15px] text-[#15304D]">
-          جاري تحديث الإعلان...
+          {t('editListing.updatingAd')}
         </Text>
       </View>
     </View>

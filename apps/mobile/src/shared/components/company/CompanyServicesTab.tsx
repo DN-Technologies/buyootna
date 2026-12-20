@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ChevronLeftSmallIcon } from '@/assets/icons/more';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyServiceItemData {
@@ -19,13 +20,13 @@ interface CompanyServicesTabProps {
 const DEFAULT_SERVICES: CompanyServiceItemData[] = [
   {
     id: '1',
-    title: 'الأثاث',
-    description: 'أثاث منزلي ومكتبي بجودة عالية.',
+    title: t('company.sample.furniture'),
+    description: t('company.sample.furnitureDescription'),
   },
   {
     id: '2',
-    title: 'شبكات نت',
-    description: 'تركيب وصيانة شبكات الإنترنت والاتصالات.',
+    title: t('company.sample.networks'),
+    description: t('company.sample.networksDescription'),
   },
 ];
 
@@ -66,7 +67,7 @@ export default function CompanyServicesTab({
               key={svc.id}
               testID={`company-service-${svc.id}`}
               accessibilityRole="button"
-              accessibilityLabel={`اطلب عرض سعر: ${svc.title}`}
+              accessibilityLabel={t('company.requestQuoteFor', { title: svc.title })}
               activeOpacity={0.7}
               onPress={() => onSelectService(svc.id)}
               className={cardClass}
@@ -78,7 +79,7 @@ export default function CompanyServicesTab({
                   className="font-cairo-semibold text-[12px] text-[#15304D]"
                   style={{ lineHeight: 20, ...TEXT_DIR }}
                 >
-                  اطلب عرض سعر
+                  {t('company.requestQuote')}
                 </Text>
                 <View style={MIRROR_IN_LTR}>
                   <ChevronLeftSmallIcon size={12} color="#15304D" />

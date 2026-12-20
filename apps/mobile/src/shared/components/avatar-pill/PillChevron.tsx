@@ -3,6 +3,7 @@ import type { ViewStyle } from 'react-native';
 import { TouchableOpacity } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface PillChevronProps {
@@ -18,7 +19,7 @@ export default function PillChevron({ open, chevronStyle, onPress }: PillChevron
     <TouchableOpacity
       testID="avatar-pill-toggle"
       accessibilityRole="button"
-      accessibilityLabel={open ? 'إغلاق' : 'فتح'}
+      accessibilityLabel={open ? t('common.close') : t('common.open')}
       hitSlop={10}
       onPress={onPress}
       className="size-[20px] items-center justify-center"

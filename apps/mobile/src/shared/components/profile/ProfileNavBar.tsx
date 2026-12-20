@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface ProfileNavBarProps {
@@ -27,7 +28,7 @@ export default function ProfileNavBar({ onBack, onMore }: ProfileNavBarProps) {
         onPress={handleBack}
         className="p-2"
         accessibilityRole="button"
-        accessibilityLabel="رجوع"
+        accessibilityLabel={t('common.back')}
       >
         <ExpoImage
           source={require('@/assets/icons/arrow-back.svg')}
@@ -44,7 +45,7 @@ export default function ProfileNavBar({ onBack, onMore }: ProfileNavBarProps) {
           onPress={onMore}
           className="p-2"
           accessibilityRole="button"
-          accessibilityLabel="المزيد"
+          accessibilityLabel={t('common.more')}
         >
           <Feather name="more-vertical" size={20} color="#111111" />
         </TouchableOpacity>

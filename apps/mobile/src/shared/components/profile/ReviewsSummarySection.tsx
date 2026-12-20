@@ -2,6 +2,7 @@ import { Feather, FontAwesome } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReviewsSummarySectionProps {
@@ -40,7 +41,7 @@ export default function ReviewsSummarySection({
           <Feather name="sliders" size={16} color="#111111" />
           {/* The line height centres Cairo's glyphs on the icon */}
           <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]">
-            الترتيب حسب
+            {t('common.sortBy')}
           </Text>
         </TouchableOpacity>
       )}
@@ -53,7 +54,7 @@ export default function ReviewsSummarySection({
           className="mt-4 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white py-3.5"
         >
           <Text className="font-cairo-medium text-[16px] leading-[24px] text-[#111111]">
-            شارك برأيك
+            {t('profile.writeReview')}
           </Text>
         </TouchableOpacity>
       )}
@@ -64,7 +65,7 @@ export default function ReviewsSummarySection({
           className="font-cairo-bold text-base text-[#111111]"
           style={TEXT_DIR}
         >
-          ملخص التقييم
+          {t('profile.ratingSummary')}
         </Text>
 
         <View className="mt-3 flex-row items-center justify-between">
@@ -113,7 +114,7 @@ export default function ReviewsSummarySection({
               </Text>
             </View>
             <Text className="font-cairo text-xs text-[#6B6A6A]">
-              {totalRatingsCount} تقييم
+              {t('profile.reviewsCount', { count: totalRatingsCount })}
             </Text>
           </View>
         </View>
