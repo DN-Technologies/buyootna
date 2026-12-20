@@ -49,9 +49,11 @@ export default function ActivityFilterPills<T extends string = ActivityFilterTyp
                 borderColor: isActive ? '#B28648' : 'transparent',
               }}
             >
+              {/* Negative spacing wraps the last letter on Android */}
               <Text
-                className="font-cairo text-[14px] text-[#111111]"
-                style={{ letterSpacing: -0.408 }}
+                numberOfLines={1}
+                textBreakStrategy="simple"
+                className="px-0.5 font-cairo text-[14px] text-[#111111]"
               >
                 {pill.label}
               </Text>

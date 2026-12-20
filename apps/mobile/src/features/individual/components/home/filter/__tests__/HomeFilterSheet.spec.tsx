@@ -127,4 +127,22 @@ describe('HomeFilterSheet', () => {
     expect(onReset).toHaveBeenCalledWith('rent');
     expect(s.getByTestId('home-filter-apply').props.accessibilityState?.disabled).toBe(true);
   });
+
+  // Owner QA (Android): «بيع» showed as «بيـ», «أرض» as «أر». Negative letter
+  // spacing is measured narrower than it's drawn, so the last letter wrapped
+  it('keeps the tab and chip names whole on one line', async () => {
+    const s = await renderSheet('exchange').screen;
+    for (const [testID, label] of [
+      ['home-filter-tab-label-sale', 'بيع'],
+      ['home-filter-tab-label-rent', 'ايجار'],
+      ['home-filter-tab-label-exchange', 'بدل'],
+      ['home-filter-tab-label-offices', 'مكاتب'],
+      ['home-filter-exchange-LAND-label', 'أرض'],
+    ]) {
+      const text = s.getByTestId(testID);
+      expect(text.props.children).toBe(label);
+      expect(text.props.numberOfLines).toBe(1);
+      expect(String(text.props.className)).not.toContain('tracking-[-');
+    }
+  });
 });

@@ -83,7 +83,13 @@ function Chip({
         borderColor: selected ? '#C5A36D' : 'transparent',
       }}
     >
-      <Text className="font-cairo text-[14px] leading-[21px] tracking-[-0.408px] text-[#111111]">
+      {/* One line, no negative spacing: see the tabs below */}
+      <Text
+        testID={`${testID}-label`}
+        numberOfLines={1}
+        textBreakStrategy="simple"
+        className="px-0.5 font-cairo text-[14px] leading-[21px] text-[#111111]"
+      >
         {label}
       </Text>
     </TouchableOpacity>
@@ -326,8 +332,14 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
                   onPress={() => setTab(option.id)}
                   className="h-[44px] flex-1 items-center justify-between pt-[14px]"
                 >
+                  {/* Android measures negative letter spacing narrower than it
+                      draws it: the last letter wrapped onto a hidden second
+                      line («بيـ / ع», owner QA). One line, across the tab */}
                   <Text
-                    className={`text-[15px] leading-[18px] tracking-[-0.408px] ${
+                    testID={`home-filter-tab-label-${option.id}`}
+                    numberOfLines={1}
+                    textBreakStrategy="simple"
+                    className={`w-full text-center text-[15px] leading-[18px] ${
                       active
                         ? 'font-almarai-bold text-[#15304D]'
                         : 'font-almarai text-[#6B6A6A]'

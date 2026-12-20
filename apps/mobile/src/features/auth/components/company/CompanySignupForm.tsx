@@ -12,7 +12,9 @@ import {
   STEP_2_FIELDS,
 } from '@/features/auth/companyAuthSchemas';
 import { TermsAgreement } from '@/features/auth/components/TermsAgreement';
+import { useSignupServices } from '@/features/auth/hooks/useSignupServices';
 import { requireTermsAccepted, useTermsAgreement } from '@/features/auth/terms';
+import SubServicePickerSheet from '@/features/company/components/services/SubServicePickerSheet';
 import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSheet';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
@@ -92,6 +94,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   const selectedActivity = watch('licenseActivity');
   const selectedSpecialty = watch('specialty');
   const selectedServiceAreas = watch('serviceAreas');
+  const services = useSignupServices(selectedSpecialty, (value) =>
+    setValue('services', value, { shouldValidate: true }),
+  );
 
   useEffect(() => {
     setValue('type', type);
@@ -168,6 +173,12 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
           pickLogo={pickLogo}
           addingIdentity={!includeAccountFields}
           onOpenSpecialtySheet={() => specialtySheetRef.current?.present()}
+          // The services belong to a specialty: that first
+          onOpenServicesSheet={() =>
+            selectedSpecialty
+              ? services.open()
+              : specialtySheetRef.current?.present()
+          }
           onOpenServiceAreasSheet={() =>
             serviceAreasSheetRef.current?.present()
           }
@@ -239,7 +250,25 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
         title="اختر التخصص"
         options={SPECIALTIES}
         selectedValue={selectedSpecialty}
-        onSelect={(val) => setValue('specialty', val, { shouldValidate: true })}
+        onSelect={(val) => {
+          if (val !== selectedSpecialty) services.reset();
+          setValue('specialty', val, { shouldValidate: true });
+        }}
+      />
+
+      {/* «الخدمات»: the chosen specialty's services */}
+      <SubServicePickerSheet
+        ref={services.sheetRef}
+        options={services.options}
+        selected={services.selected}
+        disabled={[]}
+        onToggle={services.toggle}
+        canAdd={services.canAdd}
+        needsTitle={services.needsTitle}
+        title={services.title}
+        onTitleChange={services.setTitle}
+        isSubmitting={false}
+        onAdd={services.add}
       />
 
       <SelectionBottomSheet

@@ -44,9 +44,11 @@ const Notice = ({ testID, icon, title, subtitle, onPressPlans }: NoticeProps) =>
       onPress={onPressPlans}
       className="flex-row justify-end px-1 py-[6px]"
     >
+      {/* Negative spacing wraps the last letter on Android */}
       <Text
-        className="font-cairo-bold text-[14px] leading-[21px] text-[#15304D]"
-        style={{ letterSpacing: -0.408 }}
+        numberOfLines={1}
+        textBreakStrategy="simple"
+        className="px-0.5 font-cairo-bold text-[14px] leading-[21px] text-[#15304D]"
       >
         استعرض الباقات
       </Text>

@@ -1246,6 +1246,47 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/company-signup-two-steps",
     },
     {
+      id: "mobile-company-signup-services-list",
+      title: {
+        en: "Company sign-up: «الخدمات» is ticked from the specialty's list, not typed",
+        ar: "تسجيل الشركة: «الخدمات» تُختار من قائمة التخصص ولا تُكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner QA (2026-12-20): on company sign-up and on «إضافة هوية شركة», «الخدمات» was a free text box, so a company typed its services by hand. It now opens the services of the chosen «التخصص» (the same picker as «اضافة خدمة فرعية»): الكل, the listed services and اخرى, which asks for a name. The choice is sent as the same text as before, so the API is unchanged. An office's «الخدمات» is still typed: offices have no «التخصص».",
+        ar: "ملاحظة المالك (2026-12-20): في تسجيل الشركة وفي «إضافة هوية شركة» كانت «الخدمات» خانة كتابة حرة، فتكتب الشركة خدماتها بيدها. أصبحت تفتح خدمات «التخصص» المختار (نفس نافذة «اضافة خدمة فرعية»): الكل، والخدمات المدرجة، و«اخرى» التي تطلب اسماً. ويُرسل الاختيار بنفس النص السابق، فلا تغيير في الخادم. وتبقى «الخدمات» في المكتب كتابة لأن المكاتب بلا «تخصص».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping «الخدمات» before «التخصص» opens the «التخصص» list.",
+          "With a specialty chosen it lists that specialty's services; «اضافة» puts the ticked ones in the field.",
+          "«الكل» ticks every listed service; «اخرى» needs a name before «اضافة».",
+          "Choosing another specialty clears the services; choosing the same one keeps them.",
+          "Going back without «اضافة» leaves the field as it was. «الخدمات» stays optional.",
+        ],
+        ar: [
+          "الضغط على «الخدمات» قبل «التخصص» يفتح قائمة «التخصص».",
+          "بعد اختيار التخصص تظهر خدماته؛ و«اضافة» تضع المحدد منها في الخانة.",
+          "«الكل» تحدد كل الخدمات المدرجة؛ و«اخرى» تتطلب اسماً قبل «اضافة».",
+          "اختيار تخصص آخر يمسح الخدمات؛ واختيار نفسه يبقيها.",
+          "الرجوع دون «اضافة» يترك الخانة كما كانت. و«الخدمات» تبقى اختيارية.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Android and iPhone: المزيد → add a company, choose a specialty, tick two services, finish; the company's profile shows both.",
+          "Repeat on a new company sign-up (step 2).",
+          "Automated: CompanySignupForm.services.spec.tsx.",
+        ],
+        ar: [
+          "على أندرويد وآيفون: المزيد ← إضافة شركة، اختر تخصصاً، وحدد خدمتين، وأكمل؛ يعرض ملف الشركة الخدمتين.",
+          "كرر ذلك في تسجيل شركة جديدة (الخطوة 2).",
+          "آلياً: CompanySignupForm.services.spec.tsx.",
+        ],
+      },
+      updatedIn: "hotfix/android-filter-tabs",
+    },
+    {
       id: "mobile-company-signup-specialty",
       title: {
         en: "Company sign-up asks «التخصص», not the licence; the quote sheet shows it fixed",
