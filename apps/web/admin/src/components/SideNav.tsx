@@ -16,6 +16,7 @@ import {
   ReportsNavIcon,
 } from '@/components/icons/AdminIcons'
 import {
+  Activity as ActivityNavIcon,
   History as LogsNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
@@ -35,7 +36,10 @@ interface NavGroup {
 const navGroups: NavGroup[] = [
   {
     label: 'نظرة عامة',
-    items: [{ title: 'لوحة التحكم', href: '/', icon: DashboardIcon }],
+    items: [
+      { title: 'لوحة التحكم', href: '/', icon: DashboardIcon },
+      { title: 'النشاط اليومي', href: '/activity', icon: ActivityNavIcon },
+    ],
   },
   {
     label: 'إدارة الحسابات',
