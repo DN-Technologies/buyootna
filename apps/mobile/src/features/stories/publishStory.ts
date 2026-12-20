@@ -4,6 +4,10 @@ import {
 } from '@/features/business-stories/audience/audience';
 import type { storiesService as StoriesService } from '@/shared/api/stories.service';
 import type { StoryPollInput } from '@/shared/api/storyPolls.service';
+import type {
+  ScheduledStory,
+  storyScheduleService as StoryScheduleService,
+} from '@/shared/api/storySchedule.service';
 
 import type {
   AuthorStory,
@@ -37,7 +41,9 @@ type Service = Pick<
   typeof StoriesService,
   'createUpload' | 'uploadToSlot' | 'publish'
 > &
-  Partial<Pick<typeof StoriesService, 'remove'>>;
+  Partial<Pick<typeof StoriesService, 'remove'>> &
+  // Business Stories F3: only needed to schedule
+  Partial<Pick<typeof StoryScheduleService, 'schedule'>>;
 
 /** The author cancelled while it uploaded: nothing is posted. */
 export class StoryCancelledError extends Error {
@@ -88,11 +94,13 @@ export async function publishStory(
     questionsEnabled?: boolean;
     // Business Stories B5 «تخفيض السعر»
     priceDrop?: boolean;
+    // Business Stories F3 «جدولة»: uploaded now, published then (ISO)
+    publishAt?: string;
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
   signal?: AbortSignal,
-): Promise<AuthorStory> {
+): Promise<AuthorStory | ScheduledStory> {
   const body = {
     ...(details.caption?.trim() ? { caption: details.caption.trim() } : {}),
     ...(details.propertyId ? { propertyId: details.propertyId } : {}),
@@ -104,7 +112,9 @@ export async function publishStory(
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];
-  const posting = uploadThenPublish<StoryUploadSlot, AuthorStory>({
+  const { publishAt } = details;
+  const schedule = service.schedule;
+  const posting = uploadThenPublish<StoryUploadSlot, AuthorStory | ScheduledStory>({
     createSlot: async () => {
       const slot = await service.createUpload(request);
       storyIds.push(slot.storyId);
@@ -115,7 +125,11 @@ export async function publishStory(
       : service.uploadToSlot,
     mediaUri: media.uri,
     posterUri: media.kind === 'VIDEO' ? media.poster.uri : undefined,
-    publish: (slot) => service.publish(slot.storyId, body),
+    // Scheduled: the same checks now, live at publishAt (same retries)
+    publish: (slot) =>
+      publishAt && schedule
+        ? schedule(slot.storyId, { ...body, publishAt })
+        : service.publish(slot.storyId, body),
     incompleteCode: 'STORY_UPLOAD_INCOMPLETE',
     uploadError: (status) => new StoryUploadError(status, media.kind),
     onProgress,
@@ -172,6 +186,8 @@ export function storyPublishErrorMessage(error: unknown): string {
       return 'انتهت مهلة الرفع، حاول مرة أخرى';
     case 'STORY_PROPERTY_INVALID':
       return 'يمكن ربط القصة بإعلاناتك النشطة فقط';
+    case 'STORY_SCHEDULE_LIMIT':
+      return 'لديك 30 قصة مجدولة، وهو الحد الأقصى';
     default:
       return serverMessage(error) ?? 'تعذر نشر القصة، حاول مرة أخرى';
   }

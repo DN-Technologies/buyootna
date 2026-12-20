@@ -7,6 +7,7 @@ import * as VideoThumbnails from 'expo-video-thumbnails';
 import { listingMatchesService } from '@/shared/api/listingMatches.service';
 import { storiesService } from '@/shared/api/stories.service';
 import { storyListingsService } from '@/shared/api/storyListings.service';
+import { storyScheduleService } from '@/shared/api/storySchedule.service';
 import { userService } from '@/shared/api/user.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -75,6 +76,9 @@ jest.mock('@/features/stories/components/camera/StoryCamera', () => {
 jest.mock('expo-file-system/legacy', () => ({ getInfoAsync: jest.fn() }));
 jest.mock('@/shared/api/stories.service', () => ({
   storiesService: { createUpload: jest.fn(), uploadToSlot: jest.fn(), publish: jest.fn() },
+}));
+jest.mock('@/shared/api/storySchedule.service', () => ({
+  storyScheduleService: { schedule: jest.fn() },
 }));
 jest.mock('@/shared/api/user.service', () => ({
   userService: { getUserProperties: jest.fn() },
@@ -444,6 +448,82 @@ describe('StoryComposer', () => {
         'تنبيه',
         expect.stringContaining('لم تختر من يرى القصة'),
       );
+    });
+  });
+
+  describe('«جدولة» (Business Stories F3)', () => {
+    // 12:00 in Kuwait
+    const NOW = Date.parse('2026-12-20T09:00:00.000Z');
+    beforeEach(() => {
+      mockStoriesOn = true;
+      jest.spyOn(Date, 'now').mockReturnValue(NOW);
+      (storyScheduleService.schedule as jest.Mock).mockResolvedValue({ id: 's1' });
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      jest.restoreAllMocks();
+      useStoryUploadStore.getState().discard();
+    });
+
+    it('flag off: no clock, publishes now', async () => {
+      mockStoriesOn = false;
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.queryByTestId('composer-schedule')).toBeNull();
+      expect(screen.queryByTestId('schedule-sheet')).toBeNull();
+    });
+
+    it('a chosen time shows as a chip; send uploads now and schedules it instead of publishing', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.getByTestId('composer-schedule')).toBeTruthy();
+      // Tomorrow, 00:00
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-day-2026-12-21'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-hour-0'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-confirm'));
+      });
+      expect(screen.getByTestId('composer-schedule-chip')).toBeTruthy();
+      expect(screen.getByText(/^تُنشر غداً 00:00$/)).toBeTruthy();
+      expect(screen.getByLabelText('جدولة القصة')).toBeTruthy();
+
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storyScheduleService.schedule).toHaveBeenCalled());
+      const [id, body] = (storyScheduleService.schedule as jest.Mock).mock.calls[0];
+      expect(id).toBe('s1');
+      // 00:00 Kuwait is 21:00 UTC the day before
+      expect(body.publishAt).toBe('2026-12-20T21:00:00.000Z');
+      expect(storiesService.publish).not.toHaveBeenCalled();
+      expect(mockRouter.back).toHaveBeenCalled();
+    });
+
+    it('✕ on the chip takes the time off: published now', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await act(async () => {
+        await fireEvent.press(screen.getAllByTestId(/^schedule-day-/)[1]);
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getAllByTestId(/^schedule-hour-/)[0]);
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-confirm'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-schedule-clear'));
+      });
+      expect(screen.queryByTestId('composer-schedule-chip')).toBeNull();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect(storyScheduleService.schedule).not.toHaveBeenCalled();
     });
   });
 

@@ -16,6 +16,7 @@ import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
+import { SCHEDULE_MIN_LEAD_MS } from '@/features/business-stories/scheduling/schedule';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -46,6 +47,7 @@ import {
 import type { CapturedStoryMedia } from '../camera/useStoryCamera';
 
 export const NO_LISTING = 'none';
+const SCHEDULE_TEXT_TOO_SOON = 'اقترب وقت الجدولة، اختر وقتاً بعد 5 دقائق على الأقل';
 const VIDEO_MAX_SECONDS = STORY_VIDEO_MAX_MS / 1000;
 
 export const sizeOf = async (uri: string, reported?: number | null) => {
@@ -180,6 +182,8 @@ export function useStoryComposer() {
   const [poll, setPoll] = useState<PollDraft | null>(null);
   // Business Stories C3 «الأسئلة» open on the story
   const [questionsOn, setQuestionsOn] = useState(false);
+  // Business Stories F3 «جدولة»: when it goes live (ISO), null = now
+  const [publishAt, setPublishAt] = useState<string | null>(null);
   // The upload runs in the background now (storyUploadStore): the composer
   // never shows a progress of its own
   const progress: number | null = null;
@@ -351,6 +355,15 @@ export function useStoryComposer() {
       showAlert('تنبيه', AUDIENCE_TEXT.nobodyChosen);
       return;
     }
+    // F3: a time that has come too close meanwhile is chosen again
+    if (
+      audienceOn &&
+      publishAt &&
+      new Date(publishAt).getTime() < Date.now() + SCHEDULE_MIN_LEAD_MS
+    ) {
+      showAlert('تنبيه', SCHEDULE_TEXT_TOO_SOON);
+      return;
+    }
     if (storyPostBusy(useStoryUploadStore.getState().post)) {
       showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
       return;
@@ -362,6 +375,7 @@ export function useStoryComposer() {
       ...(audienceOn && poll ? { poll } : {}),
       ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
       ...(priceDrop.percent ? { priceDrop: true } : {}),
+      ...(audienceOn && publishAt ? { publishAt } : {}),
     };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
@@ -414,6 +428,8 @@ export function useStoryComposer() {
     setPoll,
     questionsOn,
     setQuestionsOn,
+    publishAt,
+    setPublishAt,
     priceDrop,
     matches,
     trim,
