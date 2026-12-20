@@ -13,6 +13,8 @@ import {
   fetchLogs,
 } from '@/lib/admin-logs'
 import { LOG_ACTION_LABEL, LOG_TARGET_TYPE_LABEL } from '@/lib/log-labels'
+import AuditLogView from '@/components/logs/AuditLogView'
+import { useAdminAccess } from '@/components/access/AdminAccessContext'
 
 const PAGE_SIZE = 20
 
@@ -28,8 +30,25 @@ function formatDateTime(iso: string) {
   }).format(new Date(iso))
 }
 
-/** Every admin action (AdminActionLog), newest first. */
+/** سجل العمليات: the new append-only log with `admin-v2-access`, else the old one. */
 export default function LogsPage() {
+  const { flag } = useAdminAccess()
+  if (!flag('admin-v2-access')) return <LegacyLogsPage />
+  return (
+    <div className="space-y-6 text-right font-['Cairo']" dir="rtl">
+      <PageHeader
+        breadcrumbs={['الرئيسية', 'سجل العمليات']}
+        title="سجل العمليات"
+        subtitle="كل إجراء نفّذه المشرفون ودخولهم وتصديرهم: من، وماذا، وعلى أي عنصر، ومتى، ومن أي IP. السجل لا يُعدَّل ولا يُحذف."
+        showExport={false}
+      />
+      <AuditLogView />
+    </div>
+  )
+}
+
+/** Every admin action (AdminActionLog), newest first. */
+function LegacyLogsPage() {
   const [page, setPage] = useState(1)
   const [action, setAction] = useState<BackendAdminActionType | ''>('')
   const [result, setResult] = useState<AdminLogsResponse | null>(null)

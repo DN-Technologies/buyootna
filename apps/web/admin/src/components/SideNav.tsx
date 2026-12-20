@@ -6,6 +6,8 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { useActiveAccountType } from '@/lib/active-account-type'
+import { pagePermission } from '@/lib/admin-access'
+import { useAdminAccess } from '@/components/access/AdminAccessContext'
 import {
   DashboardIcon,
   IndividualsIcon,
@@ -19,12 +21,15 @@ import {
   History as LogsNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
+  UsersRound as TeamNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
   title: string
   href: string
   icon: React.ComponentType<{ className?: string; color?: string }>
+  // Shown only while this feature flag is on for the admin
+  flag?: string
 }
 
 interface NavGroup {
@@ -79,9 +84,32 @@ const navGroups: NavGroup[] = [
         href: '/feature-flags',
         icon: FeatureFlagsIcon,
       },
+      {
+        title: 'فريق الإدارة والأدوار',
+        href: '/roles',
+        icon: TeamNavIcon,
+        flag: 'admin-v2-access',
+      },
     ],
   },
 ]
+
+/**
+ * The menu items this admin may open (each needs its page's view
+ * permission), in menu order. Hiding only: the server checks every request.
+ */
+export function useVisibleNavGroups(): NavGroup[] {
+  const { can, flag } = useAdminAccess()
+  return navGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) =>
+          (!item.flag || flag(item.flag)) && can(pagePermission(item.href)),
+      ),
+    }))
+    .filter((group) => group.items.length > 0)
+}
 
 function SideNavContent() {
   const pathname = usePathname()
@@ -89,6 +117,7 @@ function SideNavContent() {
   // A user's page has no ?type=: it's the type of the identity it shows
   const pageType = useActiveAccountType()
   const currentType = searchParams?.get('type') || pageType
+  const visibleGroups = useVisibleNavGroups()
 
   const isItemActive = (href: string) => {
     const [targetPath, queryString] = href.split('?')
@@ -131,7 +160,7 @@ function SideNavContent() {
 
       {/* Navigation Groups matching Figma 2954:143129 */}
       <div className="flex-1 overflow-y-auto px-4 pt-4 pb-6 space-y-3.5">
-        {navGroups.map((group) => (
+        {visibleGroups.map((group) => (
           <div key={group.label} className="space-y-1">
             {/* Group Label */}
             <div className="px-3 py-1 text-right">
