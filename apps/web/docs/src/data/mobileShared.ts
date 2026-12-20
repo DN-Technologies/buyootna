@@ -79,6 +79,49 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/beta-look",
     },
     {
+      id: "mobile-app-language",
+      title: {
+        en: "App language: Arabic by default, English chosen in settings (hidden behind a flag while being translated)",
+        ar: "لغة التطبيق: العربية افتراضياً، والإنجليزية تُختار من الإعدادات (مخفية بمفتاح أثناء الترجمة)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 1 of Arabic + English: the switch, the layout direction and the language sent to the API. Most screens are still Arabic after switching; their text and left-to-right details come in the next phases. The row shows in اعدادات الحساب (every persona) and the guest's المزيد while the `english-language` flag is on, and only on app version 1.9 or later: older iPhone builds force right-to-left on every launch. Changing the language restarts the app.",
+        ar: "المرحلة 1 من العربية + الإنجليزية: تبديل اللغة واتجاه الواجهة وإرسال اللغة إلى الخادم. ما زالت معظم الشاشات بالعربية بعد التبديل، ونصوصها وتفاصيل اتجاهها في المراحل التالية. يظهر الخيار في اعدادات الحساب (لكل الهويات) وفي «المزيد» للزائر ما دام مفتاح `english-language` مفعلاً، وفي الإصدار 1.9 وما بعده فقط: نسخ iPhone الأقدم تفرض الاتجاه من اليمين في كل تشغيل. تغيير اللغة يعيد تشغيل التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new install, and an update from an older version, open in Arabic, right-to-left, whatever the phone's language.",
+          "With the flag off and the app in Arabic, no language row shows.",
+          "«English» asks to confirm, then restarts the app left-to-right; it stays so after the app is closed and opened again.",
+          "In English the row reads «العربية» and is there even with the flag off.",
+          "While a story is being posted the language can't be changed; a message says to wait.",
+          "Every API request carries X-App-Language: ar or en.",
+        ],
+        ar: [
+          "التثبيت الجديد والتحديث من إصدار أقدم يفتحان بالعربية من اليمين لليسار مهما كانت لغة الهاتف.",
+          "والمفتاح متوقف والتطبيق بالعربية، لا يظهر خيار اللغة.",
+          "«English» يطلب التأكيد ثم يعيد تشغيل التطبيق من اليسار لليمين، ويبقى كذلك بعد إغلاقه وفتحه.",
+          "في الإنجليزية يظهر الخيار باسم «العربية» حتى لو كان المفتاح متوقفاً.",
+          "أثناء نشر قصة لا يمكن تغيير اللغة، وتظهر رسالة بالانتظار.",
+          "كل طلب إلى الخادم يحمل X-App-Language بقيمة ar أو en.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On a new native build (iPhone and Android): install, switch to English, force-quit, reopen, switch back.",
+          "Repeat the first launch on a phone set to English and on one set to Arabic.",
+          "Automated: i18n.spec.ts, rtl.spec.ts, useLanguageChoice.spec.tsx.",
+        ],
+        ar: [
+          "على نسخة جديدة (iPhone وAndroid): ثبّت، وبدّل إلى الإنجليزية، وأغلق التطبيق تماماً، وافتحه، ثم ارجع للعربية.",
+          "كرر التشغيل الأول على هاتف لغته الإنجليزية وآخر لغته العربية.",
+          "آلياً: i18n.spec.ts وrtl.spec.ts وuseLanguageChoice.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/i18n-foundation",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

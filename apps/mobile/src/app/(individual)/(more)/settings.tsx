@@ -22,8 +22,11 @@ import SettingsSkeleton from '@/features/individual/components/settings/Settings
 import SupportSection from '@/features/individual/components/settings/SupportSection';
 import { useDeleteAccount } from '@/features/individual/hooks/useDeleteAccount';
 import { useUserSettings } from '@/features/individual/hooks/useUserSettings';
+import LanguageMenuItem from '@/shared/components/ui/LanguageMenuItem';
 import MenuItem from '@/shared/components/ui/MenuItem';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { useLanguageChoice } from '@/shared/hooks/config/useLanguageChoice';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export default function SettingsScreen() {
@@ -44,6 +47,7 @@ export default function SettingsScreen() {
   const storiesOn = useFeatureFlag('business-stories');
   const isCustomer = useAuthStore((state) => state.activeIdentity?.type === 'INDIVIDUAL');
   const handleDeleteAccount = useDeleteAccount();
+  const languageChoice = useLanguageChoice();
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -60,6 +64,14 @@ export default function SettingsScreen() {
             <NotificationsSection
               onNotifications={() => router.push('/notifications')}
             />
+            {languageChoice.visible && (
+              <SettingsSection title={t('اللغة')}>
+                <LanguageMenuItem
+                  label={languageChoice.label}
+                  onPress={languageChoice.choose}
+                />
+              </SettingsSection>
+            )}
             <AccountSecuritySection
               onChangePassword={() => router.push('/change-password')}
               onDevices={() => router.push('/devices')}

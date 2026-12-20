@@ -81,19 +81,23 @@ Read extra docs only when relevant — don't load all of them for every task:
    that no longer applies is removed, not left stale. Pure refactors with no
    behaviour change are exempt, and the PR says so. Run
    `pnpm --filter @buyootna/web-docs check` before handing work back.
-6. **RTL text alignment (mobile).** The app is forced right-to-left
-   (`apps/mobile/src/shared/utils/rtl.ts`), and on `<Text>` React Native
+6. **Direction and text (mobile).** The layout follows the app's language
+   (`apps/mobile/src/shared/utils/rtl.ts`): right-to-left in Arabic, the
+   default, and left-to-right in English. In Arabic, on `<Text>` React Native
    swaps left and right, on iOS and Android alike: `textAlign: 'right'` /
    `text-right` puts text on the **left** edge, and `'left'` / `text-left`
    on the **right** (start) edge. Text inputs (`TextInput`,
    `BottomSheetTextInput`…) are **not** swapped: `text-right` is right
-   there. Write `text-left` / `textAlign: 'left'` for "start from the
-   right" on text. `pnpm --filter buyootna lint:rtl` (also in CI) fails on
+   there. Write `text-left` / `textAlign: 'left'` on text for
+   "start from the beginning of the line": the right in Arabic, the left in
+   English. `pnpm --filter buyootna lint:rtl` (also in CI) fails on
    a `right` alignment outside an input; when it is truly meant (an input
    style kept in a constant, an LTR row), keep it with
    `// eslint-disable-next-line no-restricted-syntax -- rtl-ok: <why>`.
    Verified on the iOS simulator and in React Native's Android
    `TextLayoutManager` / `ReactTextInputManager` (owner QA, Dec 2026).
+   New text goes through `t('النص العربي')` from `@/shared/i18n`, with its
+   English in `src/shared/i18n/en/`; see "Languages" in `architecture.md`.
 
 7. **Production only on an explicit instruction.** Production is real
    users and real money; nothing reaches it as a side effect of other work.

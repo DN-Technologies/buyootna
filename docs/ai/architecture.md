@@ -73,6 +73,28 @@ out. When adding a new model that belongs to an account:
   newest first; scores refresh hourly either way, so it can be turned on once
   there is real watch data.
 
+## Languages (mobile)
+
+Arabic (the default) and English. The plan ships in phases; until the last,
+most screens are still Arabic only and the choice is behind the
+`english-language` flag.
+
+- **`t()`** (`src/shared/i18n/`, i18next): the Arabic text is the key,
+  `t('الباقات')`. Arabic shows the key; English shows its entry in
+  `en/*.json`, or the Arabic if there is none. Values: `{{name}}`; two
+  meanings of a word: `context`; counts: `count`, with forms in
+  `ar/plurals.json` and `en/*.json`.
+- **A change restarts the app** (the layout direction needs it), so `t()` is
+  a plain function, fine in module-level constants and Zod schemas.
+- **The choice** is a file read synchronously at start (`language.ts`). The
+  phone's language is not followed.
+- **English needs a 1.9+ binary** (`ENGLISH_MIN_RUNTIME`): older iOS builds
+  force RTL on every cold launch.
+- **The API** is told by `X-App-Language`, never by `Accept-Language`, which
+  phones fill in themselves.
+- **Never translate what is stored or sent**: service specialties and request
+  types are saved as Arabic strings. Translate on display only.
+
 ## Deeper reference
 
 - `docs/plans/` — historical feature-design docs (already implemented;
