@@ -61,8 +61,8 @@ export interface MyCompanyServices {
 // What تعديل الخدمة can change
 export interface ServicesUpdate {
   servicesHidden?: boolean;
-  description?: string;
-  rows?: { id: string; isHidden: boolean }[];
+  // Each sub-service's own visibility and «الوصف»
+  rows?: { id: string; isHidden?: boolean; description?: string }[];
 }
 
 // What تعديل المشروع can change
@@ -104,7 +104,8 @@ export const companyService = {
     specialty: string;
     types: string[];
     title?: string;
-    description?: string;
+    // Each service's own «الوصف»; only the ones written
+    descriptions?: { type: string; description: string }[];
   }): Promise<{ success: boolean; created: number }> => {
     const response = await apiClient.post('/users/profile/services', data);
     return response.data;
@@ -130,8 +131,8 @@ export const companyService = {
   },
 
   /**
-   * تعديل الخدمة's save: the whole service hidden or shown, the
-   * description, and which sub-services are hidden.
+   * تعديل الخدمة's save: the whole service hidden or shown, and each
+   * sub-service's visibility and description.
    */
   updateServices: async (
     patch: ServicesUpdate,

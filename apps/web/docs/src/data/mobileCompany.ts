@@ -1287,6 +1287,45 @@ export const mobileCompany: DocSection = {
       updatedIn: "feat/company-signup-specialty-app",
     },
     {
+      id: "mobile-company-service-own-description",
+      title: {
+        en: "Each company service has its own «الوصف»",
+        ar: "لكل خدمة في الشركة «وصف» خاص بها",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner QA (2026-12-20): إضافة خدمة lets several services be ticked at once, but had one «الوصف» that was copied onto all of them. Each ticked service now has its own optional «الوصف» under its name, and «تعديل الخدمة» has one per sub-service instead of one for all. Clients see it on the company's «الخدمات» tab, where a made-up line («خدمات … المقدمة من …») was always shown; a service with none keeps that line. API: POST /users/profile/services takes descriptions [{ type, description }], PATCH /users/profile/services takes rows[].description. Older app builds keep sending one description for all. The API must be deployed before the app update.",
+        ar: "ملاحظة المالك (2026-12-20): تسمح إضافة خدمة بتحديد عدة خدمات معاً، لكن فيها «وصف» واحد يُنسخ عليها كلها. أصبح لكل خدمة محددة «وصف» اختياري تحت اسمها، وفي «تعديل الخدمة» وصف لكل خدمة فرعية بدل وصف واحد للكل. ويراه العملاء في تبويب «الخدمات» في ملف الشركة، حيث كان يظهر دائماً نص جاهز («خدمات … المقدمة من …»)؛ والخدمة بلا وصف تبقى بهذا النص. الخادم: يقبل POST /users/profile/services الحقل descriptions [{ type, description }]، ويقبل PATCH /users/profile/services الحقل rows[].description. وتبقى نسخ التطبيق الأقدم ترسل وصفاً واحداً للكل. ويجب نشر الخادم قبل تحديث التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "إضافة خدمة shows no «الوصف» until a service is ticked, then one per ticked service; unticking removes it.",
+          "Each description is saved on its own service only, up to 100 characters; leaving one empty is fine.",
+          "«تعديل الخدمة» shows each sub-service's description under it, and saves only the ones changed.",
+          "The company's profile shows each service's own description to clients.",
+        ],
+        ar: [
+          "لا تعرض إضافة خدمة «الوصف» حتى تُحدد خدمة، ثم وصفاً لكل خدمة محددة؛ وإلغاء التحديد يزيله.",
+          "يُحفظ كل وصف على خدمته فقط، حتى 100 حرف؛ ويمكن ترك أي منها فارغاً.",
+          "تعرض «تعديل الخدمة» وصف كل خدمة فرعية تحتها، وتحفظ ما تغيّر فقط.",
+          "يعرض ملف الشركة للعملاء وصف كل خدمة الخاص بها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company, add three services at once with two different descriptions and one empty; open the company as an individual: each shows its own text, the third the default line.",
+          "In «تعديل الخدمة» change one description: the others stay as they were.",
+          "Automated: AddServiceScreen.spec.tsx, EditServiceScreen.spec.tsx, company-services.service.spec.ts, users-directory.service.spec.ts.",
+        ],
+        ar: [
+          "كشركة، أضف ثلاث خدمات معاً بوصفين مختلفين وثالثة بلا وصف؛ وافتح الشركة كفرد: تعرض كل خدمة نصها، والثالثة النص الجاهز.",
+          "في «تعديل الخدمة» غيّر وصفاً واحداً: تبقى الأوصاف الأخرى كما هي.",
+          "آلياً: AddServiceScreen.spec.tsx وEditServiceScreen.spec.tsx وcompany-services.service.spec.ts وusers-directory.service.spec.ts.",
+        ],
+      },
+      updatedIn: "hotfix/company-service-descriptions",
+    },
+    {
       id: "mobile-company-services",
       title: {
         en: "More › الخدمات from Figma: sub-service switches, edit, add a sub-service, hide or delete the service",

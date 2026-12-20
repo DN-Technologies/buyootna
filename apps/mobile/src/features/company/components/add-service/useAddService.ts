@@ -20,7 +20,7 @@ type OpenField = 'specialty' | 'types' | null;
 /**
  * إضافة خدمة's form (Figma 4410:167341): the specialty, the service types
  * picked from its list, a title when "اخرى" is one of them, and an
- * optional description. A company's first service fixes its specialty; the
+ * optional description for each. A company's first service fixes its specialty; the
  * next times (Figma 8455:24216, 8453:24047) the specialty is locked and the
  * types already added show ticked and greyed, out of the choice.
  */
@@ -38,7 +38,9 @@ export function useAddService() {
     myServices.specialty || activeIdentity?.companyData?.specialty || null;
   const [pickedSpecialty, setPickedSpecialty] = useState('');
   const [serviceTitle, setServiceTitle] = useState('');
-  const [description, setDescription] = useState('');
+  // «الوصف» of each chosen service, by its type (owner: one text was
+  // copied onto every service picked together)
+  const [descriptions, setDescriptions] = useState<Record<string, string>>({});
   const [openField, setOpenField] = useState<OpenField>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -57,13 +59,13 @@ export function useAddService() {
   const isValid =
     specialty.length > 0 &&
     types.length > 0 &&
-    (!hasOther || serviceTitle.trim().length > 0) &&
-    description.length <= DESCRIPTION_MAX_LENGTH;
+    (!hasOther || serviceTitle.trim().length > 0);
 
   const selectSpecialty = (value: string) => {
     setPickedSpecialty(value);
     // Another specialty has another list
     setSelectedTypes([]);
+    setDescriptions({});
     setServiceTitle('');
     setOpenField(null);
   };
@@ -85,12 +87,17 @@ export function useAddService() {
     // success sheet, an error, the subscription prompt) opened under it (QA)
     Keyboard.dismiss();
     setIsSubmitting(true);
+    // Only what is still ticked: an unticked service keeps its text in the
+    // form, in case it is ticked again
+    const written = types
+      .map((type) => ({ type, description: (descriptions[type] ?? '').trim() }))
+      .filter((item) => item.description);
     try {
       await companyService.createService({
         specialty,
         types,
         title: hasOther ? serviceTitle.trim() : undefined,
-        description: description.trim() || undefined,
+        descriptions: written.length ? written : undefined,
       });
       refreshProfile();
       // The services list refetches with the new service
@@ -134,8 +141,10 @@ export function useAddService() {
     // Fields
     serviceTitle,
     setServiceTitle,
-    description,
-    setDescription,
+    types,
+    descriptions,
+    setDescription: (type: string, value: string) =>
+      setDescriptions((current) => ({ ...current, [type]: value })),
     // Submit
     isValid,
     isSubmitting,

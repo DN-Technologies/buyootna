@@ -74,6 +74,14 @@ export class CompanyServicesService {
       throw new BadRequestException('عنوان الخدمة مطلوب عند اختيار اخرى');
     }
 
+    // Clients read these on the profile
+    const described = new Map(
+      dto.descriptions?.map((item) => [item.type, item.description]),
+    );
+    for (const text of [dto.description, ...described.values()]) {
+      assertCleanContent(text);
+    }
+
     const existing = await this.prisma.companyService.findMany({
       where: { identityId: identity.id },
     });
@@ -86,7 +94,8 @@ export class CompanyServicesService {
         specialty: dto.specialty,
         type,
         title: type === OTHER_SERVICE_TYPE ? (dto.title ?? null) : null,
-        description: dto.description || null,
+        description:
+          (dto.descriptions ? described.get(type) : dto.description) || null,
       }))
       .filter((row) => !taken.has(displayName(row)));
 
@@ -125,7 +134,7 @@ export class CompanyServicesService {
     return {
       specialty: companyData.specialty,
       servicesHidden: companyData.servicesHidden,
-      // The rows share one description (اضافة خدمة / تعديل الخدمة)
+      // Older builds edit one description for all; each row has its own
       description: services.find((s) => s.description)?.description ?? null,
       createdAt: oldest?.createdAt ?? null,
       services,
@@ -151,14 +160,16 @@ export class CompanyServicesService {
 
   /**
    * تعديل الخدمة's save: the whole service hidden or shown, the
-   * description (on every row), and which sub-services are hidden. Only
-   * what is sent changes.
+   * description (older builds: one for every row), and each sub-service's
+   * own description and visibility. Only what is sent changes.
    */
   async updateMine(userId: string, dto: UpdateCompanyServicesDto) {
     const { identity } = await this.findCompany(userId);
-    assertCleanContent(dto.description);
-
     const rows = dto.rows ?? [];
+    for (const text of [dto.description, ...rows.map((r) => r.description)]) {
+      assertCleanContent(text);
+    }
+
     if (rows.length) {
       const owned = await this.prisma.companyService.count({
         where: { identityId: identity.id, id: { in: rows.map((r) => r.id) } },
@@ -169,12 +180,6 @@ export class CompanyServicesService {
     }
 
     await this.prisma.$transaction([
-      ...rows.map((row) =>
-        this.prisma.companyService.update({
-          where: { id: row.id },
-          data: { isHidden: row.isHidden },
-        }),
-      ),
       ...(dto.description !== undefined
         ? [
             this.prisma.companyService.updateMany({
@@ -183,6 +188,18 @@ export class CompanyServicesService {
             }),
           ]
         : []),
+      // After the shared one, so a row's own description wins
+      ...rows.map((row) =>
+        this.prisma.companyService.update({
+          where: { id: row.id },
+          data: {
+            ...(row.isHidden !== undefined && { isHidden: row.isHidden }),
+            ...(row.description !== undefined && {
+              description: row.description || null,
+            }),
+          },
+        }),
+      ),
       ...(dto.servicesHidden !== undefined
         ? [
             this.prisma.companyIdentityData.update({
