@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -40,6 +40,16 @@ export default function ChatInboxScreen({
   // Searched on the server (name, ad title, message text)
   const { results: searchResults, isSearching } =
     useConversationSearch(searchQuery);
+
+  const { hasMore, isLoading, loadMore, page } = inbox;
+  const chats = chatsForTab(inbox.conversations, activeTab);
+  // «غير المقروء» with none among the loaded chats: look in the older ones
+  // before saying there are none. Once per page, so a failed load isn't
+  // retried in a loop
+  const lookFurther = activeTab === 'UNREAD' && hasMore && chats.length === 0;
+  useEffect(() => {
+    if (lookFurther) void loadMore();
+  }, [lookFurther, loadMore, page, isLoading]);
 
   const header = (
     <InboxHeader onBack={variant === 'screen' ? () => router.back() : undefined} />
@@ -104,15 +114,18 @@ export default function ChatInboxScreen({
                 ) : null
               }
             />
-          ) : inbox.isLoading && inbox.conversations.length === 0 ? (
+          ) : (inbox.isLoading && inbox.conversations.length === 0) ||
+            (lookFurther && inbox.isLoadingMore) ? (
             <ChatListSkeleton count={6} />
           ) : (
             <InboxChatList
               {...listProps}
-              chats={chatsForTab(inbox.conversations, activeTab)}
+              chats={chats}
               empty={EmptyChatState}
               refreshing={inbox.pullToRefresh.refreshing}
               onRefresh={inbox.pullToRefresh.onRefresh}
+              onEndReached={loadMore}
+              isLoadingMore={inbox.isLoadingMore}
             />
           )}
         </ContentContainer>

@@ -82,7 +82,8 @@ export function useBlockFlow() {
       void queryClient.invalidateQueries({ queryKey: [key] });
     }
     useBlocksVersion.setState((s) => ({ version: s.version + 1 }));
-    void useChatStore.getState().loadConversations(1);
+    // From the start: the blocked account's chats leave the older pages too
+    void useChatStore.getState().loadConversations(true);
   }, [accountId, queryClient]);
 
   // Blocks now, without asking: for screens that confirm in their own way

@@ -6,6 +6,9 @@ import ChatInboxScreen from '../ChatInboxScreen';
 
 const mockPush = jest.fn();
 let mockToken: string | null = 'token';
+const mockLoadConversations = jest.fn();
+const mockLoadMore = jest.fn();
+let mockChat: Record<string, unknown> = {};
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
@@ -26,12 +29,13 @@ jest.mock('expo-image', () => {
 jest.mock('@shopify/flash-list', () => {
   const { View } = require('react-native');
   return {
-    FlashList: ({ data, renderItem, ListEmptyComponent }: any) =>
+    FlashList: ({ data, renderItem, ListEmptyComponent, ListFooterComponent, onEndReached }: any) =>
       data?.length ? (
-        <View>
+        <View testID="inbox-list" onEndReached={onEndReached}>
           {data.map((item: { id: string }) => (
             <View key={item.id}>{renderItem({ item })}</View>
           ))}
+          {ListFooterComponent}
         </View>
       ) : typeof ListEmptyComponent === 'function' ? (
         <ListEmptyComponent />
@@ -42,7 +46,7 @@ jest.mock('@shopify/flash-list', () => {
 });
 
 jest.mock('@/shared/components/auth/GuestEmptyState', () => 'GuestEmptyState');
-jest.mock('@/shared/components/chat/EmptyChatState', () => 'EmptyChatState');
+jest.mock('@/shared/components/chat/EmptyChatState', () => () => null);
 jest.mock('@/shared/components/skeletons/ChatSkeleton', () => 'ChatSkeleton');
 
 jest.mock('@/shared/hooks/chat/useConversationSearch', () => ({
@@ -105,11 +109,21 @@ jest.mock('@/shared/store/useChatStore', () => ({
     (selector: (state: unknown) => unknown) =>
       selector({
         conversations: mockConversations,
-        loadConversations: jest.fn(),
+        loadConversations: mockLoadConversations,
+        loadMoreConversations: mockLoadMore,
         receiveMessage: jest.fn(),
         isLoadingConversations: false,
+        isLoadingMoreConversations: false,
+        hasMoreConversations: false,
+        conversationsPage: 1,
+        ...mockChat,
       }),
-    { getState: () => ({ applyReceipt: jest.fn() }) },
+    {
+      getState: () => ({
+        applyReceipt: jest.fn(),
+        conversations: mockConversations,
+      }),
+    },
   ),
 }));
 
@@ -117,6 +131,7 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockToken = 'token';
+    mockChat = {};
     useChatLiveStore.getState().reset();
   });
 
@@ -192,6 +207,39 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
       expect(getByTestId('chat-inbox-search').props.value).toBe('');
     },
   );
+
+  // Only the newest 20 chats could ever be seen
+  it('loads older chats near the end of the list, with a spinner meanwhile', async () => {
+    mockChat = { hasMoreConversations: true, isLoadingMoreConversations: true };
+    const { getByTestId } = await render(<ChatInboxScreen />);
+    expect(getByTestId('inbox-loading-more')).toBeTruthy();
+    getByTestId('inbox-list').props.onEndReached();
+    expect(mockLoadMore).toHaveBeenCalledTimes(1);
+  });
+
+  it('غير المقروء looks in the older chats when none loaded is unread', async () => {
+    mockChat = {
+      conversations: [mockConversations[1]],
+      hasMoreConversations: true,
+    };
+    const { getByTestId } = await render(<ChatInboxScreen />);
+    expect(mockLoadMore).not.toHaveBeenCalled();
+    await fireEvent.press(getByTestId('chat-inbox-tab-UNREAD'));
+    expect(mockLoadMore).toHaveBeenCalledTimes(1);
+  });
+
+  it('a message in a chat not loaded yet reloads the list', async () => {
+    const { socketService } = require('@/shared/services/socket.service');
+    await render(<ChatInboxScreen />);
+    const onUpdated = (data: object) =>
+      socketService.onConversationUpdated.mock.calls.forEach(
+        ([listener]: [(d: object) => void]) => listener(data),
+      );
+    onUpdated({ conversationId: 'c-request', lastMessage: {} });
+    expect(mockLoadConversations).not.toHaveBeenCalled();
+    onUpdated({ conversationId: 'c-old', lastMessage: {} });
+    expect(mockLoadConversations).toHaveBeenCalledTimes(1);
+  });
 
   it('as a tab it has no back arrow', async () => {
     const { queryByTestId, getByText } = await render(

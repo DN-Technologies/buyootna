@@ -12,6 +12,8 @@ import {
   replaceWithServerCopy,
   withConversationMeta,
   withLastMessage,
+  withNewestPage,
+  withOlderPage,
   withoutRefusedSend,
 } from './chat/messageLists';
 import { ChatState, EMPTY_CHAT_STATE } from './chat/types';
@@ -20,12 +22,17 @@ import { useAuthStore } from './useAuthStore';
 
 export { quoteOf } from './chat/messageLists';
 
+const CHATS_PER_PAGE = 20;
+
 /**
  * Chats and their messages, keyed by conversation (see ChatState). The
  * list logic lives in ./chat/messageLists as plain functions; this store
  * wires it to the API, the socket and the state.
  */
 export const useChatStore = create<ChatState>((set, get) => {
+  // The latest load of the chats list; answers to earlier ones are dropped
+  let listRequest = 0;
+
   // One conversation's message list, changed by `update`
   const setMessages = (
     conversationId: string,
@@ -65,18 +72,65 @@ export const useChatStore = create<ChatState>((set, get) => {
   return {
     ...EMPTY_CHAT_STATE,
 
-    loadConversations: async (page = 1) => {
+    loadConversations: async (reset = false) => {
+      const request = ++listRequest;
       set({ isLoadingConversations: true });
       try {
-        const res = await chatService.getConversations(page, 20);
-        set((state) => ({
-          conversations:
-            page === 1 ? res.data : [...state.conversations, ...res.data],
-          isLoadingConversations: false,
-        }));
+        const res = await chatService.getConversations(1, CHATS_PER_PAGE);
+        // A later load, or a cleared store (another persona), owns the list
+        if (request !== listRequest) return;
+        set((state) => {
+          const keepOlder =
+            !reset && res.meta.hasNextPage && state.conversationsPage > 1;
+          return {
+            conversations: keepOlder
+              ? withNewestPage(state.conversations, res.data)
+              : res.data,
+            conversationsPage: keepOlder ? state.conversationsPage : 1,
+            hasMoreConversations: keepOlder
+              ? state.hasMoreConversations
+              : res.meta.hasNextPage,
+            isLoadingConversations: false,
+            isLoadingMoreConversations: false,
+          };
+        });
       } catch (error) {
         console.error('Failed to load conversations:', error);
-        set({ isLoadingConversations: false });
+        if (request === listRequest) {
+          set({
+            isLoadingConversations: false,
+            isLoadingMoreConversations: false,
+          });
+        }
+      }
+    },
+
+    loadMoreConversations: async () => {
+      const state = get();
+      if (
+        !state.hasMoreConversations ||
+        state.isLoadingConversations ||
+        state.isLoadingMoreConversations
+      ) {
+        return;
+      }
+      const request = listRequest;
+      const page = state.conversationsPage + 1;
+      set({ isLoadingMoreConversations: true });
+      try {
+        const res = await chatService.getConversations(page, CHATS_PER_PAGE);
+        // The list was reloaded meanwhile: that load cleared the flag, and
+        // the next scroll asks again
+        if (request !== listRequest) return;
+        set((current) => ({
+          conversations: withOlderPage(current.conversations, res.data),
+          conversationsPage: page,
+          hasMoreConversations: res.meta.hasNextPage,
+          isLoadingMoreConversations: false,
+        }));
+      } catch (error) {
+        console.error('Failed to load older conversations:', error);
+        if (request === listRequest) set({ isLoadingMoreConversations: false });
       }
     },
 
@@ -280,6 +334,9 @@ export const useChatStore = create<ChatState>((set, get) => {
       }
     },
 
-    clear: () => set({ ...EMPTY_CHAT_STATE }),
+    clear: () => {
+      listRequest++;
+      set({ ...EMPTY_CHAT_STATE });
+    },
   };
 });

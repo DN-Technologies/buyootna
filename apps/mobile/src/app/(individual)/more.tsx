@@ -49,7 +49,7 @@ export default function ProfileDashboardScreen() {
     useCallback(() => {
       if (token) {
         refreshProfile();
-        loadConversations(1);
+        loadConversations();
       }
     }, [refreshProfile, token, loadConversations])
   );

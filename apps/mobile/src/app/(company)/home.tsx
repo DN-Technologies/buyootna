@@ -78,7 +78,7 @@ export default function CompanyHomeScreen() {
 
   const refresh = useCallback(() => {
     refreshProfile();
-    loadConversations(1);
+    loadConversations();
     refetchDashboard();
     refetchPrivate();
     refetchPublic();
@@ -104,7 +104,7 @@ export default function CompanyHomeScreen() {
         refresh();
       } else {
         focusedBefore.current = true;
-        loadConversations(1);
+        loadConversations();
       }
     }, [refresh, loadConversations, token]),
   );
