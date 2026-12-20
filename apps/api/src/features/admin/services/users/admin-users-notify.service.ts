@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
 import { PushService } from '../../../../core/push/push.service';
 import { MailService } from '../../../../core/mail/mail.service';
@@ -10,6 +10,15 @@ import {
   AdminNotifyUsersResponseDto,
 } from '../../dto/admin-notify-users.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
+
+/**
+ * The most users one «ارسال اشعار» may reach. The portal selects at most
+ * one page of users (10, on the users and verifications pages), so 50 is
+ * room to spare, not a target. Each user is a notification, a push, an
+ * email and an audit row, one after another inside this one request: a
+ * mass send belongs to «رسائل بيوتنا الرسمية», not here.
+ */
+export const NOTIFY_MAX_RECIPIENTS = 50;
 
 /**
  * «ارسال اشعار»: one message to the chosen users, in the app (its
@@ -31,15 +40,25 @@ export class AdminUsersNotifyService {
     dto: AdminNotifyUsersDto,
     adminUserId?: string,
   ): Promise<AdminNotifyUsersResponseDto> {
+    // A user listed twice gets it once (the verifications page lists a user
+    // once per request)
+    const userIds = [...new Set(dto.userIds)];
+    if (userIds.length > NOTIFY_MAX_RECIPIENTS) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'NOTIFY_TOO_MANY_RECIPIENTS',
+        message: `يمكن إرسال الإشعار إلى ${NOTIFY_MAX_RECIPIENTS} مستخدماً كحد أقصى في المرة الواحدة (المحدد: ${userIds.length}).`,
+      });
+    }
     const users = await this.prisma.user.findMany({
-      where: { id: { in: dto.userIds } },
+      where: { id: { in: userIds } },
     });
     const userMap = new Map(users.map((u) => [u.id, u]));
 
     const notifiedUserIds: string[] = [];
     const failedUserIds: string[] = [];
 
-    for (const userId of dto.userIds) {
+    for (const userId of userIds) {
       const user = userMap.get(userId);
       if (!user) {
         failedUserIds.push(userId);

@@ -1,6 +1,9 @@
+import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text, TouchableOpacity, View } from 'react-native';
+
+import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
 
 import type { StoryMedia } from '../../publishStory';
 import type { TrimRange } from '../../videoEditor';
@@ -21,6 +24,9 @@ interface Props {
   maxMs?: number;
   // «4.8 MB»: about what the video uploads; null for a photo or reels
   sizeLabel: string | null;
+  // Business Stories F3 «جدولة» (flag on only); `scheduled` adds the dot
+  onSchedule?: () => void;
+  scheduled?: boolean;
 }
 
 /**
@@ -40,6 +46,8 @@ export default function ComposerTopBar({
   onToggleMuted,
   maxMs,
   sizeLabel,
+  onSchedule,
+  scheduled = false,
 }: Props) {
   const isVideo = media.kind === 'VIDEO';
   return (
@@ -49,7 +57,7 @@ export default function ComposerTopBar({
       style={{ paddingTop: topInset + 16, paddingBottom: 24, gap: 8 }}
       pointerEvents="box-none"
     >
-      <View className="flex-row px-[6px]" pointerEvents="box-none">
+      <View className="flex-row justify-between px-[6px]" pointerEvents="box-none">
         <TouchableOpacity
           testID="composer-change"
           onPress={onDiscard}
@@ -65,6 +73,25 @@ export default function ComposerTopBar({
             contentFit="contain"
           />
         </TouchableOpacity>
+        {onSchedule && (
+          <TouchableOpacity
+            testID="composer-schedule"
+            onPress={onSchedule}
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityLabel={SCHEDULE_TEXT.button}
+            className="size-[40px] items-center justify-center rounded-full"
+            style={STORY_GLASS}
+          >
+            <Feather name="clock" size={19} color="#FFFFFF" />
+            {scheduled && (
+              <View
+                className="absolute size-[8px] rounded-full bg-[#C5A36D]"
+                style={{ top: 4, right: 4 }}
+              />
+            )}
+          </TouchableOpacity>
+        )}
       </View>
       {isVideo && canTrim && media.durationMs ? (
         <VideoTrimBar

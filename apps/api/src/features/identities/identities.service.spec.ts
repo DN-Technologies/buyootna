@@ -692,4 +692,89 @@ describe('IdentitiesService', () => {
       );
     });
   });
+
+  // «رسائل بيوتنا الرسمية»: no profile may pose as Buyootna
+  describe('reserved names', () => {
+    const reserved = {
+      response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+    };
+
+    it('refuses «بيوتنا» as a new individual profile', async () => {
+      await expect(
+        service.createIndividual('user-1', { name: 'بيـوتنا' }),
+      ).rejects.toMatchObject(reserved);
+      expect(mockPrismaService.identity.create).not.toHaveBeenCalled();
+    });
+
+    it('refuses a company or an office named «دعم بيوتنا» before any upload', async () => {
+      await expect(
+        service.createCompany(
+          'user-1',
+          { acceptTerms: true, name: 'دعم بيوتنا', specialty: 'x' },
+          file,
+        ),
+      ).rejects.toMatchObject(reserved);
+      await expect(
+        service.createOffice(
+          'user-1',
+          { acceptTerms: true, name: 'Buyootna Support' },
+          file,
+        ),
+      ).rejects.toMatchObject(reserved);
+      expect(mockStorage.uploadFile).not.toHaveBeenCalled();
+      expect(mockPrismaService.identity.create).not.toHaveBeenCalled();
+    });
+
+    it('refuses it in the shared persona create (direct company/office signup)', async () => {
+      await expect(
+        service.createProviderPersonaInTx(
+          mockPrismaService as never,
+          IdentityType.OFFICE,
+          'user-1',
+          { name: 'إدارة بيوتنا' },
+          { isActive: true },
+        ),
+      ).rejects.toMatchObject(reserved);
+      expect(mockPrismaService.identity.create).not.toHaveBeenCalled();
+    });
+
+    it('allows a business name with words of its own', async () => {
+      mockPrismaService.identity.create.mockResolvedValue({ id: 'identity-c' });
+      await service.createCompany('user-1', {
+        acceptTerms: true,
+        name: 'عقارات بيوتنا الكويت',
+        specialty: 'x',
+      });
+      expect(mockPrismaService.identity.create).toHaveBeenCalled();
+    });
+
+    it('refuses a rename to a reserved name on edit profile', async () => {
+      mockPrismaService.identity.findFirst.mockResolvedValue({
+        id: 'identity-o',
+        userId: 'user-1',
+        type: IdentityType.OFFICE,
+        officeData: { id: 'od-1', name: 'مكتب الخليج' },
+      });
+      await expect(
+        service.update('user-1', 'identity-o', { name: 'BUYOOTNA' }),
+      ).rejects.toMatchObject(reserved);
+      expect(
+        mockPrismaService.officeIdentityData.update,
+      ).not.toHaveBeenCalled();
+    });
+
+    it('lets a profile already named so keep its name and save the rest', async () => {
+      mockPrismaService.identity.findFirst.mockResolvedValue({
+        id: 'identity-i',
+        userId: 'user-1',
+        type: IdentityType.INDIVIDUAL,
+        individualData: { id: 'id-1', name: 'بيوتنا' },
+      });
+      mockPrismaService.individualIdentityData.update.mockResolvedValue({});
+      await service.update('user-1', 'identity-i', { name: 'بيوتنا' });
+      expect(
+        mockPrismaService.individualIdentityData.update,
+      ).toHaveBeenCalled();
+    });
+  });
 });

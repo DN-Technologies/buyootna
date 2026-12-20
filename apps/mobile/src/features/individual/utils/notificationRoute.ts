@@ -23,6 +23,7 @@ export const opensAsPersona = (type: NotificationType) =>
   type === 'AD_EXPIRING' ||
   type === 'STORY_LISTING_CLOSED' ||
   type === 'PREFERENCES_SHARED' ||
+  type === 'STORY_SCHEDULE_FAILED' ||
   type in VERIFICATION_PAGE;
 
 /**
@@ -68,7 +69,12 @@ export function getNotificationRoute(
   // An ad expired under its live story: that story, to delete or keep.
   // A customer shared their searches: their client page, or what they
   // shared (to add them or ignore)
-  if (notification.type === 'STORY_LISTING_CLOSED' || notification.type === 'PREFERENCES_SHARED') {
+  // A scheduled story couldn't go out: a new story (its files are gone)
+  if (
+    notification.type === 'STORY_LISTING_CLOSED' ||
+    notification.type === 'PREFERENCES_SHARED' ||
+    notification.type === 'STORY_SCHEDULE_FAILED'
+  ) {
     const route = notification.data?.route;
     return typeof route === 'string' && route.startsWith('/') ? route : null;
   }

@@ -142,7 +142,29 @@ export default function ChatInboxScreen({
               action={
                 archived ? { label: 'أرشفة', run: startArchive } : undefined
               }
-              empty={EmptyChatState}
+              empty={
+                // Every chat is in «المؤرشفة» (shown above): not «لا توجد
+                // محادثات», which read as if they were gone (QA)
+                archived && archived.total > 0 ? (
+                  <Text
+                    testID="chat-all-archived"
+                    className="py-10 text-center font-cairo text-[14px] leading-[22px] text-[#94A3B8]"
+                  >
+                    {activeTab === 'UNREAD'
+                      ? 'لا توجد محادثات غير مقروءة'
+                      : 'كل محادثاتك في «المؤرشفة»'}
+                  </Text>
+                ) : activeTab === 'UNREAD' && inbox.conversations.length > 0 ? (
+                  <Text
+                    testID="chat-unread-empty"
+                    className="py-10 text-center font-cairo text-[14px] text-[#94A3B8]"
+                  >
+                    لا توجد محادثات غير مقروءة
+                  </Text>
+                ) : (
+                  EmptyChatState
+                )
+              }
               refreshing={inbox.pullToRefresh.refreshing}
               onRefresh={inbox.pullToRefresh.onRefresh}
               onEndReached={loadMore}
