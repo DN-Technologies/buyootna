@@ -138,13 +138,21 @@ export default function OfficeHeaderCard({
             onPress={() =>
               openInMaps(address, office.latitude, office.longitude)
             }
-            className="mb-4 flex-row items-center gap-1 self-start"
+            className="mb-4 max-w-full flex-row items-start gap-1 self-start"
           >
             {/* Raised to the text's middle, as on the company card */}
-            <View style={{ transform: [{ translateY: -2 }] }}>
+            <View
+              className="h-5 justify-center"
+              style={{ transform: [{ translateY: -2 }] }}
+            >
               <LocationIcon color="#15304D" size={16} />
             </View>
-            <Text className="font-cairo-medium text-xs text-[#6B6A6A] underline">
+            {/* A long address wraps inside the card, its lines starting under
+                each other on the right (QA: it ran past the edge) */}
+            <Text
+              className="shrink font-cairo-medium text-xs leading-5 text-[#6B6A6A] underline"
+              style={{ writingDirection: 'rtl' }}
+            >
               {address}
             </Text>
           </TouchableOpacity>

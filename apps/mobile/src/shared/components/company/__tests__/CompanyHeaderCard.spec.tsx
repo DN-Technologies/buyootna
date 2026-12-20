@@ -65,4 +65,14 @@ describe('CompanyHeaderCard', () => {
     await fireEvent.press(getByTestId('company-location'));
     expect(openInMaps).toHaveBeenCalledWith('الشرق، قطعة 5', null, null);
   });
+
+  // QA: a long address ran past the card, its second line on the left
+  it('a long address wraps inside the card, from the right', async () => {
+    const address =
+      'الشويخ الصناعية - قطعة 1 - شارع 26 - مجمع الحياه - محل رقم 15 الكويت';
+    const { getByText } = await renderCard({ location: address });
+    const text = getByText(address);
+    expect(String(text.props.className).split(' ')).toContain('shrink');
+    expect(text.props.style).toMatchObject({ writingDirection: 'rtl' });
+  });
 });
