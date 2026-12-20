@@ -62,6 +62,7 @@ jest.mock('@/shared/services/socket.service', () => ({
     onConversationReceipt: jest.fn(() => jest.fn()),
     onTyping: jest.fn(() => jest.fn()),
     onPresenceChanged: jest.fn(() => jest.fn()),
+    onConversationArchived: jest.fn(() => jest.fn()),
     emitTyping: jest.fn(),
   },
 }));

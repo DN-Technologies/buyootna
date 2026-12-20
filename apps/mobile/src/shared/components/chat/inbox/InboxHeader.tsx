@@ -1,8 +1,16 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-/** «محادثاتي», with back on the right when it's a pushed screen. */
-export default function InboxHeader({ onBack }: { onBack?: () => void }) {
+interface InboxHeaderProps {
+  title?: string;
+  onBack?: () => void;
+}
+
+/** The title, with back on the right when it's a pushed screen. */
+export default function InboxHeader({
+  title = 'محادثاتي',
+  onBack,
+}: InboxHeaderProps) {
   return (
     <View className="h-[52px] flex-row items-center justify-between px-4 py-[6px]">
       {onBack ? (
@@ -22,7 +30,7 @@ export default function InboxHeader({ onBack }: { onBack?: () => void }) {
         <View className="h-8 w-8" />
       )}
       <Text className="flex-1 text-center font-cairo-semibold text-[18px] leading-[24px] text-[#111111]">
-        محادثاتي
+        {title}
       </Text>
       {/* Balances the back button so the title stays centred */}
       <View className="h-8 w-8" />

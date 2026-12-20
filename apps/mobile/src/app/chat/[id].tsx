@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Pressable, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChatMessage } from '@/shared/api/chat.service';
+import ArchiveChoiceSheet from '@/shared/components/chat/ArchiveChoiceSheet';
 import AttachmentPreviewSheet from '@/shared/components/chat/AttachmentPreviewSheet';
 import ChatComposerSheets from '@/shared/components/chat/ChatComposerSheets';
 import ChatHeader from '@/shared/components/chat/ChatHeader';
@@ -18,7 +19,9 @@ import ReplyComposeBar from '@/shared/components/chat/ReplyComposeBar';
 import VideoPlayerModal from '@/shared/components/chat/VideoPlayerModal';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import UndoToast from '@/shared/components/ui/UndoToast';
 import { useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
+import { useArchiveChat } from '@/shared/hooks/chat/useArchiveChat';
 import { useChatComposer } from '@/shared/hooks/chat/useChatComposer';
 import { useChatConversation } from '@/shared/hooks/chat/useChatConversation';
 import {
@@ -120,6 +123,15 @@ export default function ChatDetailsScreen() {
     useChatReport(chat.otherUserId);
   const router = useRouter();
   const { askToBlock } = useBlockFlow();
+  const archive = useArchiveChat();
+  const { conversation } = chat;
+  const toggleArchive =
+    conversation && chat.isArchived !== undefined
+      ? () =>
+          chat.isArchived
+            ? archive.unarchive(conversation.id)
+            : archive.start(conversation)
+      : undefined;
   // Blocked: the conversation leaves the list, so leave it too
   const handleBlockUser = () =>
     chat.otherUserId &&
@@ -158,6 +170,8 @@ export default function ChatDetailsScreen() {
             isLoading={chat.isHeaderLoading}
             onReportUser={handleReportUser}
             onBlockUser={chat.otherUserId ? handleBlockUser : undefined}
+            isArchived={chat.isArchived}
+            onToggleArchive={toggleArchive}
             showMoreMenu={chat.showMoreMenu}
             setShowMoreMenu={chat.setShowMoreMenu}
             onPressSearch={search.open}
@@ -270,6 +284,9 @@ export default function ChatDetailsScreen() {
         onClose={composer.discardPickedFiles}
         onSend={composer.sendPickedFiles}
       />
+
+      <ArchiveChoiceSheet {...archive.sheet} />
+      <UndoToast {...archive.toast} testID="archive-toast" />
 
       <ReportReasonSheet ref={reportSheetRef} onSubmit={handleSubmitReport} />
     </SafeAreaView>
