@@ -10,6 +10,11 @@ export type IdentityWithData = Identity & {
   } | null;
   companyData?: { name: string; logoUrl: string | null } | null;
   officeData?: { name: string; logoUrl: string | null } | null;
+  providerData?: {
+    name: string;
+    avatarUrl: string | null;
+    status: string;
+  } | null;
 };
 
 const IDENTITY_INCLUDE = {
@@ -21,6 +26,11 @@ const IDENTITY_INCLUDE = {
   },
   officeData: {
     select: { name: true, logoUrl: true },
+  },
+  // «مزود خدمة فردي»: the app shows the name and photo in the persona
+  // switcher, and the status picks its home (under review or approved)
+  providerData: {
+    select: { name: true, avatarUrl: true, status: true },
   },
 } as const;
 

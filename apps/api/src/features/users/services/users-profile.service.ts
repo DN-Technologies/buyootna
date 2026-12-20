@@ -409,6 +409,10 @@ export class UsersProfileService {
         individualData: true,
         companyData: true,
         officeData: true,
+        // The provider's name, photo and review status, not the rest
+        providerData: {
+          select: { name: true, avatarUrl: true, status: true },
+        },
       },
     },
   } satisfies Prisma.UserSelect;
