@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { VerifyBadgeIcon } from '@/assets/icons/more';
+import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
@@ -106,7 +107,9 @@ export default function BusinessProfileCard({
           className="overflow-hidden rounded-full border-[0.8px] border-white bg-white"
           style={{ width: AVATAR, height: AVATAR }}
         >
-          <Avatar uri={avatarUrl} type={type} name={displayName} />
+          <ProfilePhotoZoom uri={avatarUrl}>
+            <Avatar uri={avatarUrl} type={type} name={displayName} />
+          </ProfilePhotoZoom>
         </View>
         <Image
           source={ONLINE_DOT}

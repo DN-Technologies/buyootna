@@ -46,32 +46,40 @@ const renderBar = () =>
     />,
   );
 
-const layout = (width: number) => ({
-  nativeEvent: { layout: { x: 0, y: 0, width, height: 46 } },
-});
-
-describe('HomeTopBar', () => {
-  it('on a narrow phone the map steps aside while the pill is open', async () => {
-    const screen = await renderBar();
-    await act(() => {
-      fireEvent(screen.getByTestId('home-pill-room'), 'layout', layout(150));
+const measure = (screen: Awaited<ReturnType<typeof renderBar>>, width: number) =>
+  act(() => {
+    fireEvent(screen.getByTestId('home-bar'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width, height: 44 } },
     });
-    const map = () => screen.getByTestId('home-map-slot').props.pointerEvents;
-    expect(map()).toBe('auto');
-
-    await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
-    await waitFor(() => expect(map()).toBe('none'));
-
-    await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
-    await waitFor(() => expect(map()).toBe('auto'));
   });
 
-  it('where the open pill fits, the map stays', async () => {
+describe('HomeTopBar', () => {
+  const centre = (screen: Awaited<ReturnType<typeof renderBar>>) =>
+    screen.getByTestId('home-bar-centre', { includeHiddenElements: true }).props
+      .pointerEvents;
+
+  it('on a phone the map steps aside while the pill is open', async () => {
     const screen = await renderBar();
-    await act(() => {
-      fireEvent(screen.getByTestId('home-pill-room'), 'layout', layout(220));
-    });
+    await measure(screen, 343);
+    expect(centre(screen)).toBe('auto');
+
     await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
-    expect(screen.getByTestId('home-map-slot').props.pointerEvents).toBe('auto');
+    await waitFor(() => expect(centre(screen)).toBe('none'));
+
+    await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
+    await waitFor(() => expect(centre(screen)).toBe('auto'));
+  });
+
+  it('on a tablet, where the open pill fits, the map stays', async () => {
+    const screen = await renderBar();
+    await measure(screen, 648);
+    await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
+    expect(centre(screen)).toBe('auto');
+  });
+
+  it('the map button opens the map', async () => {
+    const screen = await renderBar();
+    await fireEvent.press(screen.getByTestId('home-map-button'));
+    expect(mockPush).toHaveBeenCalledWith('/map');
   });
 });

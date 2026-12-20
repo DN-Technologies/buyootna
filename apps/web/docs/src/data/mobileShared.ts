@@ -1576,6 +1576,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/avatar-pill-idle-state",
     },
     {
+      id: "mobile-home-bar",
+      title: {
+        en: "One symmetrical top bar for the individual, company and office homes",
+        ar: "شريط علوي واحد متناظر لرئيسية الفرد والشركة والمكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: make the home's top bar symmetrical. The avatar pill (right) and the mode switch (left) now have the same width, every piece is 44pt tall with the same border and shadow, and the map button sits exactly in the middle of the individual home's bar. Company and office homes use the same bar, with its middle empty until «مركز العمل». The closed pill keeps its width whatever it shows, with the red count, the notch or the time-of-day glyph centred between the photo and ‹. Opening the pill fades the map out on phones (both fit on a tablet) and the switch doesn't move. Chats and the bell are 44pt to touch. With large system fonts the switch's name grows only as far as its side allows, and on a 320pt phone it shows without its icon. What each part does is unchanged (mobile-home-top-bar-and-stories, mobile-business-home-pill).",
+        ar: "المالك: اجعل الشريط العلوي للرئيسية متناظراً. لكبسولة الصورة (يمين) والمبدّل (يسار) الآن العرض نفسه، وكل قطعة بارتفاع 44 نقطة وبالإطار والظل نفسيهما، وزر الخريطة في منتصف شريط رئيسية الأفراد تماماً. وتستخدم رئيسية الشركة والمكتب الشريط نفسه، ووسطه فارغ إلى حين «مركز العمل». وتحافظ الكبسولة المغلقة على عرضها أياً كان ما تعرضه، والرقم الأحمر أو النبض أو رمز وقت اليوم في المنتصف بين الصورة و‹. وفتح الكبسولة يخفي الخريطة على الهواتف (ويتسع الجهاز اللوحي لهما) ولا يتحرك المبدّل. ومساحة لمس المحادثات والجرس 44 نقطة. ومع خطوط النظام الكبيرة يكبر اسم المبدّل بقدر ما يتسع له جانبه فقط، ويظهر بلا أيقونته على هاتف بعرض 320 نقطة. ووظيفة كل جزء كما هي (mobile-home-top-bar-and-stories وmobile-business-home-pill).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The pill and the switch are equally wide, and the map is centred on the screen, on 360, 375, 393 and 430pt phones.",
+          "Nothing in the bar moves when an unread count or the notch appears or goes.",
+          "Opening the pill shows chats and the bell in full, fades the map out on a phone, and leaves the switch in place; closing brings the map back.",
+          "Switching the mode keeps both sides' widths.",
+        ],
+        ar: [
+          "الكبسولة والمبدّل بالعرض نفسه، والخريطة في منتصف الشاشة، على هواتف بعرض 360 و375 و393 و430 نقطة.",
+          "لا يتحرك شيء في الشريط عند ظهور الرقم الأحمر أو النبض أو اختفائهما.",
+          "فتح الكبسولة يعرض المحادثات والجرس كاملين ويخفي الخريطة على الهاتف ويبقي المبدّل مكانه؛ وإغلاقها يعيد الخريطة.",
+          "تبديل الوضع يحافظ على عرض الجانبين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone and an Android phone, open the individual, company and office homes; open and close the pill with a tap and with a swipe, and switch modes.",
+          "Set the largest system font: the switch's name stays readable and inside its side.",
+          "Run the home-bar, avatar-pill and HomeTopBar specs.",
+        ],
+        ar: [
+          "على iPhone وهاتف Android افتح رئيسية الفرد والشركة والمكتب؛ وافتح الكبسولة وأغلقها بالضغط وبالسحب، وبدّل الوضع.",
+          "اختر أكبر خط للنظام: يبقى اسم المبدّل مقروءاً وداخل جانبه.",
+          "شغّل اختبارات home-bar وavatar-pill وHomeTopBar.",
+        ],
+      },
+      updatedIn: "feat/home-bar-symmetry",
+    },
+    {
       id: "mobile-business-home-pill",
       title: {
         en: "Company and office homes: the avatar pill with its notch, and «الرئيسية / الاستوديو»",
@@ -5527,6 +5566,49 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "fix/image-cache-and-upload-size",
+    },
+    {
+      id: "mobile-profile-photo-zoom",
+      title: {
+        en: "Tapping a profile photo opens it full screen",
+        ar: "الضغط على صورة الملف الشخصي يكبّرها بملء الشاشة",
+      },
+      priority: "P2",
+      story: {
+        en: "Client request: tapping a profile photo makes it large. On a company's, an office's and a person's profile page, on a client's profile in the client book (ملف العميل), and on your own card in المزيد (individual, company and office), tapping the photo or logo opens it full screen in the app's photo viewer (pinch or double-tap to zoom; swipe down, ✕ or Android back to close). Only a real photo opens: the default picture, letters or person icon do nothing. Where a tap already did something it still does: a logo with a story ring plays the stories (so it can't be enlarged while the stories are live), the home's avatar pill, the edit-profile photo buttons, and list rows and chat headers that open a profile.",
+        ar: "طلب العميل: الضغط على صورة الملف الشخصي يكبّرها. في صفحة الشركة والمكتب والفرد، وفي ملف العميل ضمن قائمة العملاء، وفي بطاقتك في المزيد (فرد وشركة ومكتب)، الضغط على الصورة أو الشعار يفتحها بملء الشاشة في عارض الصور (تكبير بإصبعين أو بضغط مزدوج؛ والإغلاق بالسحب للأسفل أو ✕ أو زر الرجوع في Android). تُفتح الصورة الحقيقية فقط: الصورة الافتراضية أو الأحرف أو أيقونة الشخص لا تفعل شيئاً. وما كان له إجراء عند الضغط يبقى كما هو: الشعار الذي حوله حلقة قصص يشغّل القصص (فلا يمكن تكبيره ما دامت القصص متاحة)، وزر الصورة في الرئيسية، وأزرار الصورة في تعديل الملف، وصفوف القوائم ورأس المحادثة التي تفتح الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Company, office and person profile pages, a client's profile and your own المزيد card: tapping the photo opens that photo full screen; closing returns to the same place.",
+          "With no photo a tap does nothing, and the screen reader doesn't announce a button; with one it says «تكبير الصورة».",
+          "A company or office logo with a story ring plays the stories; without one it enlarges.",
+          "The home's avatar pill, the edit-profile photo buttons, list rows and the chat header act as before.",
+        ],
+        ar: [
+          "صفحة الشركة والمكتب والفرد وملف العميل وبطاقتك في المزيد: الضغط على الصورة يفتحها بملء الشاشة، والإغلاق يعيدك إلى المكان نفسه.",
+          "بلا صورة لا يفعل الضغط شيئاً ولا يعلن قارئ الشاشة عن زر؛ ومع صورة يقول «تكبير الصورة».",
+          "شعار الشركة أو المكتب الذي حوله حلقة قصص يشغّل القصص؛ وبدونها يكبّر.",
+          "زر الصورة في الرئيسية وأزرار الصورة في تعديل الملف وصفوف القوائم ورأس المحادثة تعمل كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company with a logo and no live stories; tap the logo, including its lower half: full screen; zoom, then swipe down. Repeat on an office and a person.",
+          "Open a company with live stories: tapping its logo plays them.",
+          "As a company, open a client with a photo from قائمة العملاء and tap it; then a client without one: nothing.",
+          "المزيد as an individual, a company and an office: tap your photo.",
+          "Automated: ProfilePhotoZoom.spec.",
+        ],
+        ar: [
+          "افتح شركة لها شعار وبلا قصص متاحة؛ اضغط الشعار، ونصفه السفلي أيضاً: بملء الشاشة؛ كبّر ثم اسحب للأسفل. كرر ذلك لمكتب ولفرد.",
+          "افتح شركة لها قصص متاحة: الضغط على شعارها يشغّلها.",
+          "كشركة، افتح من قائمة العملاء عميلاً له صورة واضغطها؛ ثم عميلاً بلا صورة: لا شيء.",
+          "المزيد كفرد وشركة ومكتب: اضغط صورتك.",
+          "آلياً: ProfilePhotoZoom.spec.",
+        ],
+      },
+      updatedIn: "feat/profile-photo-zoom",
     },
   ],
 };

@@ -7,6 +7,7 @@ import { LocationIcon } from '@/assets/icons/home/cards';
 import { OfficeHeaderData } from '@/shared/api/office.service';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
 import ProfileNameRow from '@/shared/components/profile/ProfileNameRow';
+import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
@@ -59,6 +60,8 @@ export default function OfficeHeaderCard({
         {/* Office Logo Badge */}
         <TouchableOpacity
           testID="profile-logo"
+          // Without stories the photo inside is the button, not this badge
+          accessible={!!logoRing}
           disabled={!logoRing}
           onPress={logoRing?.onPress}
           activeOpacity={0.8}
@@ -67,19 +70,21 @@ export default function OfficeHeaderCard({
           accessibilityLabel={logoRing ? `قصص ${office.name}` : undefined}
           className={`absolute -bottom-8 left-5 h-16 w-16 items-center justify-center overflow-hidden rounded-2xl ${ring} bg-[#15304D] shadow-sm`}
         >
-          {office.logoUrl ? (
-            <ExpoImage
-              source={{ uri: office.logoUrl }}
-              className="h-full w-full"
-              contentFit="cover"
-            />
-          ) : (
-            <ExpoImage
-              source={DEFAULT_AVATARS.OFFICE}
-              className="h-full w-full"
-              contentFit="cover"
-            />
-          )}
+          <ProfilePhotoZoom uri={office.logoUrl} disabled={!!logoRing}>
+            {office.logoUrl ? (
+              <ExpoImage
+                source={{ uri: office.logoUrl }}
+                className="h-full w-full"
+                contentFit="cover"
+              />
+            ) : (
+              <ExpoImage
+                source={DEFAULT_AVATARS.OFFICE}
+                className="h-full w-full"
+                contentFit="cover"
+              />
+            )}
+          </ProfilePhotoZoom>
         </TouchableOpacity>
       </ProfileCover>
 

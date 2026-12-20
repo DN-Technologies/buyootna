@@ -14,42 +14,35 @@ import {
 
 import { IOS_SPRING } from '@/shared/components/ui/SlidingSegment';
 
-import {
-  ACTIONS_WIDTH,
-  CLOSED_SLOT,
-  NUDGE_PAUSE_MS,
-  NUDGE_PX,
-  NUDGE_STEP_MS,
-  PULSE_SLOT,
-} from './constants';
+import { NUDGE_PAUSE_MS, NUDGE_PX, NUDGE_STEP_MS } from './constants';
 
 interface PillMotionOptions {
   open: boolean;
   // Something unread: the closed ‹ nudges
   unread: boolean;
-  // The notch shows: the closed slot widens for it
-  notch: boolean;
+  // The pill's width, closed and open
+  width: number;
+  openWidth: number;
 }
 
 /**
- * The pill's motion. One spring drives opening: the slot grows from beside
- * the photo (which never moves), the icons fade in, the gap fades out, ‹
- * turns to ›. The closed slot widens for the notch, and ‹ nudges while
- * something is unread (never with Reduce Motion).
+ * The pill's motion. One spring drives opening: the pill grows away from the
+ * photo (which never moves), the icons fade in, the gap fades out, ‹ turns
+ * to ›. ‹ nudges while something is unread (never with Reduce Motion).
  */
-export function usePillMotion({ open, unread, notch }: PillMotionOptions) {
+export function usePillMotion({
+  open,
+  unread,
+  width,
+  openWidth,
+}: PillMotionOptions) {
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(0);
-  const closedSlot = useSharedValue(CLOSED_SLOT);
   const nudge = useSharedValue(0);
 
   useEffect(() => {
     progress.value = withSpring(open ? 1 : 0, IOS_SPRING);
   }, [open, progress]);
-
-  useEffect(() => {
-    closedSlot.value = withSpring(notch ? PULSE_SLOT : CLOSED_SLOT, IOS_SPRING);
-  }, [notch, closedSlot]);
 
   const nudging = unread && !open && !reduceMotion;
   useEffect(() => {
@@ -73,8 +66,10 @@ export function usePillMotion({ open, unread, notch }: PillMotionOptions) {
     return () => cancelAnimation(nudge);
   }, [nudging, nudge]);
 
-  const slotStyle = useAnimatedStyle(() => ({
-    width: interpolate(progress.value, [0, 1], [closedSlot.value, ACTIONS_WIDTH]),
+  const pillStyle = useAnimatedStyle(() => ({
+    width: interpolate(progress.value, [0, 1], [width, openWidth]),
+  }));
+  const actionsStyle = useAnimatedStyle(() => ({
     opacity: interpolate(progress.value, [0, 0.35, 1], [0, 0, 1]),
   }));
   const chevronStyle = useAnimatedStyle(() => ({
@@ -87,5 +82,5 @@ export function usePillMotion({ open, unread, notch }: PillMotionOptions) {
     opacity: interpolate(progress.value, [0, 0.3], [1, 0], 'clamp'),
   }));
 
-  return { slotStyle, chevronStyle, gapStyle };
+  return { pillStyle, actionsStyle, chevronStyle, gapStyle };
 }

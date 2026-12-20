@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import MessageTicks from '@/shared/components/chat/MessageTicks';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { nameInitials } from '@/shared/utils/nameInitials';
+import { isRealPhoto } from '@/shared/utils/realPhoto';
 
 export interface ChatItemProps {
   id: string;
@@ -29,15 +30,6 @@ export interface ChatItemProps {
   isArchived?: boolean;
 }
 
-// The API's stand-in for "no photo" is not a loadable image
-// Not a photo: the API's no-image stand-in, or the app's old
-// via.placeholder.com one that older accounts still have (QA: a grey circle)
-const hasPhoto = (url?: string) =>
-  !!url &&
-  /^https?:/.test(url) &&
-  !url.includes('no-image') &&
-  !/^https?:\/\/via\.placeholder\.com\//i.test(url);
-
 /**
  * One chat on the chats list (Figma 9191:26630): a card, tinted while it has
  * unread messages. The avatar on the right with its online dot, then the
@@ -61,7 +53,7 @@ export default function ChatListItem({
   // A photo that can't load (deleted, blocked) shows the initial too, as on
   // the profile, rather than an empty grey circle
   const [photoFailed, setPhotoFailed] = useState<string | null>(null);
-  const showPhoto = hasPhoto(user.avatarUrl) && photoFailed !== user.avatarUrl;
+  const showPhoto = isRealPhoto(user.avatarUrl) && photoFailed !== user.avatarUrl;
   return (
     <TouchableOpacity
       testID={`chat-list-item-${id}`}
