@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { runOnJS } from 'react-native-reanimated';
 
+import { notchItems } from '@/shared/components/business-hub/hubItems';
 import PulseQuickView from '@/shared/components/pulse/PulseQuickView';
 import { usePulse } from '@/shared/components/pulse/usePulse';
 import { FLOATING } from '@/shared/components/ui/floating';
@@ -33,6 +34,8 @@ interface AvatarPillProps {
   onSwitchProfile: () => void;
   // Opening or closing (the bar makes room for it)
   onOpenChange?: (open: boolean) => void;
+  // «مركز العمل» is on: the notch keeps only good news (business-hub)
+  businessHub?: boolean;
 }
 
 /**
@@ -47,11 +50,12 @@ export default function AvatarPill({
   authSheetRef,
   onSwitchProfile,
   onOpenChange,
+  businessHub = false,
 }: AvatarPillProps) {
   const token = useAuthStore((s) => s.token);
   const { avatarUrl, activeIdentity } = useIdentity();
   const { notifications, chats } = useHomeBadges();
-  const pulse = usePulse();
+  const pulse = notchItems(usePulse(), businessHub);
   const [open, setOpen] = useState(false);
   const [quickView, setQuickView] = useState(false);
   const { pillRef, anchor, measure } = useQuickViewAnchor();

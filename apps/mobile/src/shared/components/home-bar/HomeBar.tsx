@@ -20,8 +20,12 @@ interface HomeBarProps {
   authSheetRef?: RefObject<BottomSheetModal | null>;
   // A double tap on the photo: the profile switcher
   onSwitchProfile: () => void;
-  // Between the two sides (CENTRE_SIZE wide); without one its place stays free
-  centre?: ReactNode;
+  // Between the two sides (CENTRE_SIZE wide); without one its place stays free.
+  // A function is told whether the pill is open
+  centre?: ReactNode | ((pillOpen: boolean) => ReactNode);
+  // «مركز العمل» is in the middle: the pill's notch keeps only good news,
+  // and the open pill hides the centre on a tablet too (never both open)
+  businessHub?: boolean;
   // The home's two-way switch; it fills its side
   modeSwitch: ReactNode;
 }
@@ -36,6 +40,7 @@ export default function HomeBar({
   onSwitchProfile,
   centre,
   modeSwitch,
+  businessHub = false,
 }: HomeBarProps) {
   const { width: screenWidth } = useWindowDimensions();
   const [measured, setMeasured] = useState(0);
@@ -43,7 +48,7 @@ export default function HomeBar({
   const { side, pillOpen: openWidth, hidesCentre } = homeBarLayout(
     measured || screenWidth - SCREEN_MARGINS,
   );
-  const hidden = pillOpen && hidesCentre;
+  const hidden = pillOpen && (hidesCentre || businessHub);
 
   const shown = useSharedValue(1);
   useEffect(() => {
@@ -67,6 +72,7 @@ export default function HomeBar({
         authSheetRef={authSheetRef}
         onSwitchProfile={onSwitchProfile}
         onOpenChange={setPillOpen}
+        businessHub={businessHub}
       />
       {/* Takes what the sides leave, so it narrows as the pill opens */}
       <View className="flex-1 items-center">
@@ -77,7 +83,7 @@ export default function HomeBar({
           importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
           style={centreStyle}
         >
-          {centre}
+          {typeof centre === 'function' ? centre(pillOpen) : centre}
         </Animated.View>
       </View>
       <View testID="home-bar-switch" style={{ width: side }}>
