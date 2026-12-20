@@ -214,6 +214,53 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-data-labels",
     },
     {
+      id: "mobile-app-text-shared",
+      title: {
+        en: "App text in English: the shared parts (relative times, dates, messages, profile and company cards, forms, search, report, the Pulse notch)",
+        ar: "نصوص التطبيق بالإنجليزية: الأجزاء المشتركة (الأوقات النسبية، والتواريخ، والرسائل، وبطاقات الملفات والشركات، والنماذج، والبحث، والإبلاغ، ونافذة النبض)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, first slice. The text of the shared components and helpers now comes from named English keys, t('time.minutesAgo'), with the Arabic in ar/<feature>.json and the English in en/<feature>.json (owner, 2026-12-20: keys in English, not the Arabic text). Arabic stays exactly as it was. In English: «5 minutes ago» / «A minute ago», «Active 3 hours ago», chat times «2:05 PM» and days «5 December 2026», the tab bar, the sign-in sheets, company and office profiles, the quote request sheet, the report sheet, search, forms and the Pulse notch. What is sent stays Arabic: the report reason, the quote request's offer type and price range, the whole-of-Kuwait service area. A check, lint:i18n (also in CI), fails on Arabic left outside the text files in a finished folder, on a key without Arabic or English, and on an unused entry. Still Arabic in English: chat, stories, reels, filters, add-alert, add-listing, the map and property cards, and the feature screens, which come in later slices; the switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء الأول. نصوص المكونات والأدوات المشتركة صارت تأتي من مفاتيح إنجليزية بأسماء، t('time.minutesAgo')، والعربية في ar/<feature>.json والإنجليزية في en/<feature>.json (المالك، 2026-12-20: المفاتيح بالإنجليزية لا بالنص العربي). العربية كما كانت تماماً. وفي الإنجليزية: «5 minutes ago» و«A minute ago»، و«Active 3 hours ago»، وأوقات المحادثة «2:05 PM» وأيامها «5 December 2026»، وشريط التبويبات، ونوافذ تسجيل الدخول، وملفات الشركات والمكاتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، والبحث، والنماذج، ونافذة النبض. ما يُرسل يبقى بالعربية: سبب البلاغ، ونوع العرض ونطاق السعر في طلب عرض السعر، ومنطقة الخدمة «كل المحافظات». وفحص lint:i18n (وفي CI) يرفض نصاً عربياً خارج ملفات النصوص في مجلد منتهٍ، ومفتاحاً بلا عربي أو إنجليزي، ومدخلاً غير مستخدم. ما زال بالعربية في الإنجليزية: المحادثة، والقصص، والريلز، والفلاتر، وإضافة التنبيه، وإضافة الإعلان، والخريطة وبطاقات العقار، وشاشات الميزات، وتأتي في أجزاء لاحقة؛ والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen reads exactly as before.",
+          "In English, a notification or ad from a minute ago reads «A minute ago», from 5 minutes «5 minutes ago», from 2 hours «2 hours ago».",
+          "In English the tab bar reads Home / Companies / My activity / Requests / Properties / Chats / More, as the account type allows.",
+          "In English a company's and an office's profile header, tabs, working hours and «Request a quote» are English; the company's own names and descriptions stay as typed.",
+          "Reporting in English shows English reasons, and the admin panel receives the reason in Arabic.",
+          "A quote request sent in English reaches the company with «عرض مخصص» and the price range in «د.ك».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر كل شاشة كما كانت تماماً.",
+          "في الإنجليزية يظهر إشعار أو إعلان من دقيقة «A minute ago»، ومن 5 دقائق «5 minutes ago»، ومن ساعتين «2 hours ago».",
+          "في الإنجليزية يظهر شريط التبويبات Home / Companies / My activity / Requests / Properties / Chats / More حسب نوع الحساب.",
+          "في الإنجليزية رأس ملف الشركة والمكتب وتبويباته ومواعيد العمل و«Request a quote» بالإنجليزية، وأسماء الشركة وأوصافها كما كُتبت.",
+          "الإبلاغ بالإنجليزية يعرض أسباباً بالإنجليزية، ولوحة الإدارة تستلم السبب بالعربية.",
+          "طلب عرض السعر المرسل بالإنجليزية يصل إلى الشركة بـ«عرض مخصص» ونطاق السعر بـ«د.ك».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the tab bar, a company and an office profile, the quote request sheet, the report sheet, search with no results, a chat list's last-message previews and times.",
+          "Turn on english-language (TESTERS), switch to English, and walk the same screens; note any Arabic left in these parts.",
+          "In English, report a review and send a quote request; check in admin and in the company's requests that both arrived in Arabic.",
+          "Automated: i18n.spec.ts, sharedText.spec.ts, dataNames.spec.ts, useLanguageChoice.spec.tsx and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: شريط التبويبات، وملف شركة ومكتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، وبحث بلا نتائج، ومعاينات وأوقات آخر رسالة في قائمة المحادثات.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية، ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ في هذه الأجزاء.",
+          "في الإنجليزية أبلغ عن تقييم وأرسل طلب عرض سعر، وتأكد في الإدارة وفي طلبات الشركة أن كليهما وصل بالعربية.",
+          "آلياً: i18n.spec.ts وsharedText.spec.ts وdataNames.spec.ts وuseLanguageChoice.spec.tsx وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-shared",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

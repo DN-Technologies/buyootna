@@ -105,8 +105,11 @@ Read extra docs only when relevant — don't load all of them for every task:
    `// eslint-disable-next-line no-restricted-syntax -- rtl-ok: <why>`.
    Verified on the iOS simulator and in React Native's Android
    `TextLayoutManager` / `ReactTextInputManager` (owner QA, Dec 2026).
-   New text goes through `t('النص العربي')` from `@/shared/i18n`, with its
-   English in `src/shared/i18n/en/`; see "Languages" in `architecture.md`.
+   New text goes through `t('feature.group.name')` from `@/shared/i18n`, a
+   named English key with its Arabic in `src/shared/i18n/ar/<feature>.json`
+   and its English in `en/<feature>.json`; `pnpm --filter buyootna
+   lint:i18n` (also in CI) checks both. See "Languages" in
+   `architecture.md`.
 
 7. **Production only on an explicit instruction.** Production is real
    users and real money; nothing reaches it as a side effect of other work.

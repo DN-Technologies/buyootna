@@ -79,11 +79,19 @@ Arabic (the default) and English. The plan ships in phases; until the last,
 most screens are still Arabic only and the choice is behind the
 `english-language` flag.
 
-- **`t()`** (`src/shared/i18n/`, i18next): the Arabic text is the key,
-  `t('الباقات')`. Arabic shows the key; English shows its entry in
-  `en/*.json`, or the Arabic if there is none. Values: `{{name}}`; two
-  meanings of a word: `context`; counts: `count`, with forms in
-  `ar/plurals.json` and `en/*.json`.
+- **`t()`** (`src/shared/i18n/`, i18next) takes a named English key by
+  feature, `t('settings.language.title')` (owner, 2026-12-20). The first
+  part is the file: the Arabic is in `ar/settings.json`, the English in
+  `en/settings.json`, both listed in `resources.ts`. Arabic is the default
+  and the fallback: a key without English shows its Arabic, never the key.
+  Values: `{{name}}`; counts: `count`, with `_one` / `_other` in both files
+  (Arabic may add `_zero`, `_two`, `_few`, `_many`; a missing form reads
+  `_other`); two meanings: two keys, or a `context` (`key_room`).
+- **`pnpm --filter buyootna lint:i18n`** (also in CI): no Arabic outside
+  `ar/*.json` in finished folders (`FINISHED` in `scripts/lint-i18n.js`;
+  a stored or sent value is kept with `// i18n-ok: <why>`), every key with
+  its Arabic and its English, every Arabic entry used, the same `{{values}}`
+  in both. `--missing` lists the keys still without English.
 - **A change restarts the app** (the layout direction needs it), so `t()` is
   a plain function, fine in module-level constants and Zod schemas.
 - **Direction-dependent styles** are constants in
@@ -98,10 +106,13 @@ most screens are still Arabic only and the choice is behind the
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
   `placeName()` (`utils/data/locations.ts`) and `categoryName()` /
-  `rentalStatusName()` (`utils/data/propertyCategories.ts`) show the English
-  of a stored Arabic value, from `en/serviceCatalog.json`, `en/locations.json`
-  and `en/propertyCategories.json`. Picker options keep the Arabic as `id`
-  and send the `id`, never the `label`.
+  `rentalStatusName()` (`utils/data/propertyCategories.ts`) show a stored
+  Arabic value in the language. Each value has an English key in
+  `ar/serviceCatalog.json`, `ar/locations.json` and
+  `ar/propertyCategories.json` («finishing»: «التشطيب»), with its English
+  under the same key in `en/`; the helper finds the key from the stored
+  value, and a value not in the list shows as it is. Picker options keep the
+  Arabic as `id` and send the `id`, never the `label`.
 - **Logic never reads the words shown**: decide by a type, an id or the API's
   enum (a notification's `type`, the map tab's `MapPinType`, a card's
   `category`), not by Arabic text that will be English in English.
