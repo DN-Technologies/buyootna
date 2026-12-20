@@ -7,9 +7,13 @@ import { useState } from 'react';
 
 import {
   EVERYONE,
+  forListing,
   isPrivateChoice,
+  nothingChosen,
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
+import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
 import { userService } from '@/shared/api/user.service';
@@ -162,6 +166,16 @@ export function useStoryComposer() {
     setAudience,
     everyone: EVERYONE,
   });
+  // Business Stories D2 «عملاء مطابقون» of the linked ad
+  const matches = useMatchStory({
+    propertyId: audienceOn && propertyId !== NO_LISTING ? propertyId : null,
+    audience,
+    setAudience,
+  });
+  const linkListing = (id: string) => {
+    setPropertyId(id);
+    setAudience((choice) => forListing(choice, id));
+  };
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
   // Business Stories C3 «الأسئلة» open on the story
@@ -333,6 +347,10 @@ export function useStoryComposer() {
 
   const publish = async () => {
     if (!media || preparing) return;
+    if (audienceOn && nothingChosen(audience)) {
+      showAlert('تنبيه', AUDIENCE_TEXT.nobodyChosen);
+      return;
+    }
     if (storyPostBusy(useStoryUploadStore.getState().post)) {
       showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
       return;
@@ -385,10 +403,10 @@ export function useStoryComposer() {
     caption,
     setCaption,
     propertyId,
-    setPropertyId,
+    setPropertyId: linkListing,
     listingOptions,
     linkedLabel,
-    unlink: () => setPropertyId(NO_LISTING),
+    unlink: () => linkListing(NO_LISTING),
     audienceOn,
     audience,
     setAudience,
@@ -397,6 +415,7 @@ export function useStoryComposer() {
     questionsOn,
     setQuestionsOn,
     priceDrop,
+    matches,
     trim,
     setTrim,
     muted,

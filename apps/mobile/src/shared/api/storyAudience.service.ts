@@ -6,6 +6,8 @@ import apiClient from '@/shared/api/api';
 export type AudienceReason =
   | { kind: 'all' }
   | { kind: 'client' }
+  // D2: picked from the matches of the story's ad
+  | { kind: 'match' }
   | { kind: 'list'; listId: string; name: string }
   // A2: brought in by a smart segment
   | { kind: 'segment'; segmentId: string; name: string };
@@ -32,6 +34,7 @@ export interface AudienceRequest {
   clientIds?: string[];
   listIds?: string[];
   segmentIds?: string[];
+  match?: { propertyId: string; clientIds: string[] };
   exclude?: { clientIds: string[]; listIds: string[] };
 }
 

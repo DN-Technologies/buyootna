@@ -1,3 +1,4 @@
+import { matchedClients } from '@/features/business-stories/matching/strings';
 import { PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 
@@ -19,12 +20,14 @@ export interface ComposerChipsProps {
     remove: () => void;
     interested: { count: number; on: boolean; onToggle: () => void } | null;
   };
+  // D2: how many clients the linked ad suits; opens them
+  matches?: { count: number; onPress: () => void } | null;
 }
 
 /**
  * What's set on the story, as white chips above the caption: a private
  * audience (A1), questions open (C3), the poll (B2), a price drop (B5), the
- * linked listing.
+ * clients the linked listing suits (D2), the linked listing.
  */
 export default function ComposerChips({
   busy,
@@ -37,6 +40,7 @@ export default function ComposerChips({
   onToggleQuestions,
   questionsOn,
   priceDrop,
+  matches,
 }: ComposerChipsProps) {
   return (
     <>
@@ -88,6 +92,15 @@ export default function ComposerChips({
           trailingX
         />
       ) : null}
+      {matches && (
+        <ComposerChip
+          testID="composer-matches-chip"
+          icon="user-check"
+          label={matchedClients(matches.count)}
+          onPress={matches.onPress}
+          disabled={busy}
+        />
+      )}
       {linkedLabel && (
         <ComposerChip
           testID="composer-linked"

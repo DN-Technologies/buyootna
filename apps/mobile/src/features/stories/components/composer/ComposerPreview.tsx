@@ -52,6 +52,8 @@ export interface ComposerPreviewProps {
   questionsOn?: boolean;
   // Business Stories B5 «تخفيض السعر» (flag on only)
   priceDrop?: ComposerChipsProps['priceDrop'];
+  // Business Stories D2 «عملاء مطابقون» (flag on only)
+  matches?: ComposerChipsProps['matches'];
 }
 
 /**
@@ -86,6 +88,7 @@ export default function ComposerPreview({
   onToggleQuestions,
   questionsOn = false,
   priceDrop,
+  matches,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -148,6 +151,7 @@ export default function ComposerPreview({
           onToggleQuestions={onToggleQuestions}
           questionsOn={questionsOn}
           priceDrop={priceDrop}
+          matches={matches}
         />
         <ComposerBottomBar
           busy={busy}

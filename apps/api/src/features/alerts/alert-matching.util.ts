@@ -73,66 +73,99 @@ function maxPrice(alert: AlertCriteria): number | null {
   return null;
 }
 
+/** A minimum («على الأقل»): an unknown value doesn't meet it. */
+export const atLeast = (actual: number | null, min: number): boolean =>
+  actual !== null && actual >= min;
+
+/** A budget: a listing without a price doesn't fit it. */
+export const withinBudget = (price: number | null, max: number): boolean =>
+  price !== null && price <= max;
+
+export type CriterionKey =
+  | 'type'
+  | 'location'
+  | 'category'
+  | 'price'
+  | 'areaSize'
+  | 'beds'
+  | 'baths'
+  | 'floors'
+  | 'years'
+  | 'startDate';
+
+/** One thing asked for, and whether the listing has it. */
+export interface Criterion {
+  key: CriterionKey;
+  met: boolean;
+}
+
+/**
+ * Everything the alert states, each with whether the listing meets it;
+ * what it leaves open isn't listed. An alert matches when all are met
+ * (propertyMatchesAlert); Business Stories D2 scores the share that are.
+ */
+export function alertCriteria(
+  alert: AlertCriteria,
+  property: MatchableProperty,
+): Criterion[] {
+  const criteria: Criterion[] = [];
+  const add = (key: CriterionKey, met: boolean) => criteria.push({ key, met });
+
+  const listingType = alertListingType(alert);
+  if (listingType) add('type', property.type === listingType);
+
+  add(
+    'location',
+    property.governorateId === alert.governorateId &&
+      (!alert.areaId || property.areaId === alert.areaId),
+  );
+
+  const category = toCategory(alert.categoryId);
+  if (category) add('category', property.category === category);
+
+  if (alert.type === 'AUCTIONS') {
+    if (alert.startDate || alert.endDate) {
+      const at = property.startDate;
+      add(
+        'startDate',
+        !!at &&
+          !(alert.startDate && at < alert.startDate) &&
+          !(alert.endDate && at > alert.endDate),
+      );
+    }
+    return criteria;
+  }
+
+  const priceCap = maxPrice(alert);
+  if (priceCap !== null) add('price', withinBudget(property.price, priceCap));
+  if (isSet(alert.areaSize)) {
+    add('areaSize', atLeast(property.areaSize, alert.areaSize));
+  }
+
+  if (alert.operationType === 'EXCHANGE') {
+    if (isSet(alert.rooms)) add('beds', atLeast(property.beds, alert.rooms));
+    if (isSet(alert.baths)) add('baths', atLeast(property.baths, alert.baths));
+    if (isSet(alert.floors)) {
+      add('floors', atLeast(property.floors, alert.floors));
+    }
+    if (isSet(alert.requestYear) || isSet(alert.requiredYear)) {
+      add(
+        'years',
+        (!isSet(alert.requestYear) ||
+          property.requestYear === alert.requestYear) &&
+          (!isSet(alert.requiredYear) ||
+            property.requiredYear === alert.requiredYear),
+      );
+    }
+  }
+  return criteria;
+}
+
 export function propertyMatchesAlert(
   alert: AlertCriteria,
   property: MatchableProperty,
 ): boolean {
-  const listingType = alertListingType(alert);
-  if (listingType && property.type !== listingType) return false;
-
-  if (property.governorateId !== alert.governorateId) return false;
-  if (alert.areaId && property.areaId !== alert.areaId) return false;
-
-  const category = toCategory(alert.categoryId);
-  if (category && property.category !== category) return false;
-
-  if (alert.type === 'AUCTIONS') {
-    if (alert.startDate || alert.endDate) {
-      if (!property.startDate) return false;
-      if (alert.startDate && property.startDate < alert.startDate) return false;
-      if (alert.endDate && property.startDate > alert.endDate) return false;
-    }
-    return true;
-  }
-
-  const priceCap = maxPrice(alert);
-  if (
-    priceCap !== null &&
-    (property.price === null || property.price > priceCap)
-  ) {
-    return false;
-  }
-
-  if (isSet(alert.areaSize)) {
-    if (property.areaSize === null || property.areaSize < alert.areaSize) {
-      return false;
-    }
-  }
-
-  if (alert.operationType === 'EXCHANGE') {
-    const minimums: [number | null, number | null][] = [
-      [alert.rooms, property.beds],
-      [alert.baths, property.baths],
-      [alert.floors, property.floors],
-    ];
-    for (const [min, actual] of minimums) {
-      if (isSet(min) && (actual === null || actual < min)) return false;
-    }
-    if (
-      isSet(alert.requestYear) &&
-      property.requestYear !== alert.requestYear
-    ) {
-      return false;
-    }
-    if (
-      isSet(alert.requiredYear) &&
-      property.requiredYear !== alert.requiredYear
-    ) {
-      return false;
-    }
-  }
-
-  return true;
+  return alertCriteria(alert, property).every((c) => c.met);
 }
 
 export function alertMatchWhere(

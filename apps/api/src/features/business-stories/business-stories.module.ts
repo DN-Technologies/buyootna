@@ -22,6 +22,8 @@ import { ExpiredListingsService } from './listings/expired-listings.service';
 import { ListingsController } from './listings/listings.controller';
 import { ListingsService } from './listings/listings.service';
 import { PriceDropsService } from './listings/price-drops.service';
+import { MatchingController } from './matching/matching.controller';
+import { MatchingService } from './matching/matching.service';
 import { PollsController } from './polls/polls.controller';
 import {
   ClientPreferencesController,
@@ -71,6 +73,7 @@ import { ViewingsService } from './viewings/viewings.service';
     PreferenceSharesController,
     SharedPreferencesController,
     SegmentsController,
+    MatchingController,
   ],
   providers: [
     ClientListsService,
@@ -90,6 +93,7 @@ import { ViewingsService } from './viewings/viewings.service';
     PreferencesService,
     PreferencesNotifier,
     SegmentsService,
+    MatchingService,
     BusinessStoriesGuard,
   ],
 })

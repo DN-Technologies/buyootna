@@ -82,7 +82,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Segment rules schema + matcher (in code, not SQL, decision 52) · ☑ CRUD + count · ☑ editor · ☑ segments in audience sheet · ☑ tests · ☑ QA (decisions 51–55)
 
 ### 16 · D2 Matching
-- ☐ Matching service · ☐ «عملاء مطابقون» sheet · ☐ add to audience with reason · ☐ tests · ☐ QA
+- ☑ Matching service (recorded preferences and shared searches, the alerts' own rules) · ☑ «عملاء مطابقون» chip and sheet in the composer · ☑ add to audience with reason `match`, checked again at publish · ☑ tests · ☑ QA (decisions 56–61)
+- Not in D2: weights per business, an area picker in the preferences form
 
 ### 17 · D3 Matching insights
 - ☐ Aggregates · ☐ insights screen · ☐ tests · ☐ QA

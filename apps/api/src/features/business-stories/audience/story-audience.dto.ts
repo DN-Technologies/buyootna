@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
+  ArrayMinSize,
   IsArray,
   IsIn,
   IsOptional,
@@ -51,11 +52,33 @@ export class StoryAudienceExcludeDto {
   listIds?: string[];
 }
 
+/** D2 «عملاء مطابقون»: the matches picked for the story's listing. */
+export class StoryAudienceMatchDto {
+  @ApiProperty({ description: "The story's listing they were matched with" })
+  @IsUUID(undefined, { message: 'إعلان غير صالح' })
+  propertyId: string;
+
+  @ApiProperty({
+    type: [String],
+    maxItems: STORY_AUDIENCE_MAX_CLIENTS,
+    description:
+      'Client-book entries picked from its matches; one it no longer suits (or who stopped sharing) is left out',
+  })
+  @IsArray()
+  @ArrayMinSize(1, { message: 'اختر عميلاً واحداً على الأقل' })
+  @ArrayMaxSize(STORY_AUDIENCE_MAX_CLIENTS, {
+    message: `${STORY_AUDIENCE_MAX_CLIENTS} عميل على الأكثر`,
+  })
+  @IsUUID('4', { each: true, message: 'عميل غير صالح' })
+  clientIds: string[];
+}
+
 /**
  * Who a story is for (Business Stories A1). EVERYONE is today's story;
  * ALL_CLIENTS is every client in the business's book who has the app;
  * SELECTED is the chosen clients plus the members of the chosen lists and
- * the clients the chosen segments (A2) take in at that moment.
+ * the clients the chosen segments (A2) take in at that moment, and the
+ * picked matches of its listing (D2) it still suits.
  */
 export class StoryAudienceDto {
   @ApiProperty({ enum: STORY_AUDIENCE_MODES })
@@ -101,6 +124,15 @@ export class StoryAudienceDto {
   })
   @IsUUID('4', { each: true, message: 'شريحة غير صالحة' })
   segmentIds?: string[];
+
+  @ApiPropertyOptional({
+    type: () => StoryAudienceMatchDto,
+    description: "SELECTED: clients picked from the story's listing's matches",
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryAudienceMatchDto)
+  match?: StoryAudienceMatchDto;
 
   @ApiPropertyOptional({
     type: () => StoryAudienceExcludeDto,
