@@ -4,6 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 
 import { ChatProposal, LocalAttachment } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { proposalPreview } from '@/shared/utils/chatProposals';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -169,7 +170,9 @@ export function uploadRefusal(error: unknown): string | null {
     ?.response;
   if (!response) return null;
   if (response.status === 413) {
-    return `حجم الملف أكبر من الحد المسموح به (${VIDEO_MAX_BYTES / MB} ميجابايت للفيديو)`;
+    return t('حجم الملف أكبر من الحد المسموح به ({{max}} ميجابايت للفيديو)', {
+      max: VIDEO_MAX_BYTES / MB,
+    });
   }
   const message = response.data?.message;
   if (response.status === 400 && typeof message === 'string' && message) return message;
@@ -179,20 +182,24 @@ export function uploadRefusal(error: unknown): string | null {
 /** Why these files can't be sent, or null when they're fine. */
 export function attachmentsProblem(files: LocalAttachment[]): string | null {
   if (files.length > MAX_CHAT_ATTACHMENTS) {
-    return `يمكن إرسال ${MAX_CHAT_ATTACHMENTS} ملفات كحد أقصى في المرة الواحدة`;
+    return t('يمكن إرسال {{max}} ملفات كحد أقصى في المرة الواحدة', {
+      max: MAX_CHAT_ATTACHMENTS,
+    });
   }
   for (const f of files) {
     const max = MAX_BYTES[f.kind];
     if (f.kind === 'VIDEO' && (f.durationMs ?? 0) > (VIDEO_MAX_SECONDS + 1) * 1000) {
-      return `مدة الفيديو أطول من الحد المسموح به (${VIDEO_MAX_SECONDS / 60} دقيقة)`;
+      return t('مدة الفيديو أطول من الحد المسموح به ({{minutes}} دقيقة)', {
+        minutes: VIDEO_MAX_SECONDS / 60,
+      });
     }
     if (f.size && f.size > max) {
       return f.kind === 'VIDEO'
-        ? `حجم الفيديو يتجاوز الحد المسموح به (الحد الأقصى ${max / MB} ميجابايت)`
-        : `حجم ${f.name} أكبر من ${max / MB} ميجابايت`;
+        ? t('حجم الفيديو يتجاوز الحد المسموح به (الحد الأقصى {{max}} ميجابايت)', { max: max / MB })
+        : t('حجم {{name}} أكبر من {{max}} ميجابايت', { name: f.name, max: max / MB });
     }
     if (f.kind === 'FILE' && !DOCUMENT_TYPES.includes(f.mimeType)) {
-      return 'نوع الملف غير مدعوم. المسموح: PDF و Word و Excel';
+      return t('نوع الملف غير مدعوم. المسموح: PDF و Word و Excel');
     }
   }
   return null;
@@ -249,25 +256,25 @@ export function lastMessagePreview(
     proposal?: ChatProposal | null;
   } | null,
 ): string {
-  if (!last) return 'بدء المحادثة';
+  if (!last) return t('بدء المحادثة');
   if (last.type === 'LOCATION') {
     const label = last.locationLabel ?? last.location?.label;
-    return label ? `📍 ${label}` : '📍 موقع';
+    return label ? `📍 ${label}` : t('📍 موقع');
   }
   if (last.type === 'APPOINTMENT' || last.type === 'OFFER') {
     return proposalPreview(last.proposal, last.type);
   }
-  if (last.type === 'VIDEO') return '🎥 فيديو';
+  if (last.type === 'VIDEO') return t('🎥 فيديو');
   if (last.type === 'VOICE') {
     return last.attachmentDurationMs
-      ? `🎤 رسالة صوتية (${formatDuration(last.attachmentDurationMs)})`
-      : '🎤 رسالة صوتية';
+      ? t('🎤 رسالة صوتية ({{duration}})', { duration: formatDuration(last.attachmentDurationMs) })
+      : t('🎤 رسالة صوتية');
   }
   const count = last.attachmentsCount ?? 0;
   if (last.type === 'FILE') {
-    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : 'ملف'}`;
+    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : t('ملف')}`;
   }
-  if (last.type === 'IMAGE') return count > 1 ? `📷 ${count} صور` : '📷 صورة';
-  if (last.type === 'PROPERTY') return '🏠 مشاركة عقار';
+  if (last.type === 'IMAGE') return count > 1 ? t('📷 {{count}} صور', { count }) : t('📷 صورة');
+  if (last.type === 'PROPERTY') return t('🏠 مشاركة عقار');
   return last.content || '';
 }

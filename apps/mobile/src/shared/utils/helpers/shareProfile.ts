@@ -1,5 +1,7 @@
 import { Share } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { providerLink, type ProviderType } from './siteLinks';
 
 interface SharedProfile {
@@ -17,7 +19,7 @@ export async function shareProfile({ id, type, name }: SharedProfile): Promise<v
   try {
     await Share.share({
       title: name,
-      message: `تابع ${name} على بيوتنا\n${providerLink(type, id)}`,
+      message: t('تابع {{name}} على بيوتنا\n{{link}}', { name, link: providerLink(type, id) }),
     });
   } catch (error) {
     console.warn('Sharing the profile failed:', error);

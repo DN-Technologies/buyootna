@@ -29,7 +29,9 @@ export function areaOfLocation(location?: string | null): string {
 }
 
 /** «مناطق تقديم الخدمة»: the whole of Kuwait (owner: «كل المناطق» was wrong). */
+// i18n-ok: stored and sent as it is; shown through placeName()
 export const ALL_GOVERNORATES = 'كل المحافظات';
+// i18n-ok: older stored values
 const OLD_ALL_GOVERNORATES = ['كل المناطق', 'جميع مناطق الكويت'];
 
 /** A saved service area, with an older whole-of-Kuwait label renamed. */

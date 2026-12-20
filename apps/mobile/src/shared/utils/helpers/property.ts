@@ -1,5 +1,7 @@
 import { Share } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { propertyLink } from './siteLinks';
 
 /**
@@ -20,12 +22,12 @@ export const formatTimeAgo = (dateStr: string): string => {
     const diffHours = Math.floor(diffMins / 60);
     const diffDays = Math.floor(diffHours / 24);
 
-    if (diffMins < 1) return 'الآن';
-    if (diffMins < 60) return `منذ ${diffMins} دقيقة`;
-    if (diffHours < 24) return `منذ ${diffHours} ساعة`;
-    return `منذ ${diffDays} يوم`;
+    if (diffMins < 1) return t('الآن');
+    if (diffMins < 60) return t('منذ {{diffMins}} دقيقة', { diffMins });
+    if (diffHours < 24) return t('منذ {{diffHours}} ساعة', { diffHours });
+    return t('منذ {{diffDays}} يوم', { diffDays });
   } catch {
-    return 'منذ فترة';
+    return t('منذ فترة');
   }
 };
 
@@ -34,11 +36,11 @@ export const getArabicTypeLabel = (type?: string | null): string => {
   const key = type.toUpperCase();
   switch (key) {
     case 'SALE':
-      return 'للبيع';
+      return t('للبيع');
     case 'RENT':
-      return 'للإيجار';
+      return t('للإيجار');
     case 'EXCHANGE':
-      return 'للبدل';
+      return t('للبدل');
     default:
       return type;
   }
@@ -49,39 +51,39 @@ export const getArabicCategoryLabel = (cat?: string | null): string => {
   const key = cat.toUpperCase();
   switch (key) {
     case 'APARTMENT':
-      return 'شقة';
+      return t('شقة', { context: 'category' });
     case 'HOUSE':
-      return 'بيت';
+      return t('بيت', { context: 'category' });
     case 'VILLA':
-      return 'فيلا';
+      return t('فيلا', { context: 'category' });
     case 'DUPLIX':
-      return 'دوبلكس';
+      return t('دوبلكس');
     case 'LAND':
-      return 'أرض';
+      return t('أرض', { context: 'category' });
     case 'BUILDING':
-      return 'عمارة';
+      return t('عمارة', { context: 'category' });
     case 'OFFICE':
-      return 'مكتب';
+      return t('مكتب', { context: 'category' });
     case 'CHALET':
-      return 'شاليه';
+      return t('شاليه', { context: 'category' });
     case 'FARM':
-      return 'مزرعة';
+      return t('مزرعة', { context: 'category' });
     case 'JAKHOUR':
-      return 'جاخور';
+      return t('جاخور', { context: 'category' });
     case 'REST_HOUSE':
-      return 'استراحة';
+      return t('استراحة');
     case 'RESIDENTIAL':
-      return 'عقار سكني';
+      return t('عقار سكني');
     case 'COMMERCIAL':
-      return 'عقار تجاري';
+      return t('عقار تجاري');
     case 'INVESTMENT':
-      return 'عقار استثماري';
+      return t('عقار استثماري');
     case 'INDUSTRIAL':
-      return 'عقار صناعي';
+      return t('عقار صناعي');
     case 'COASTAL':
-      return 'عقار ساحلي';
+      return t('عقار ساحلي');
     case 'PRIVATE':
-      return 'سكن خاص';
+      return t('سكن خاص');
     default:
       return cat;
   }
@@ -99,11 +101,14 @@ export const shareProperty = async (
   property: ShareablePropertyInfo,
 ): Promise<void> => {
   const title =
-    property.categoryLabel || getArabicCategoryLabel(property.category) || 'عقار';
+    property.categoryLabel || getArabicCategoryLabel(property.category) || t('عقار');
   try {
     await Share.share({
       title,
-      message: `شاهد هذا العقار على بيوتنا:\n${title}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: ${propertyLink(property.id)}`,
+      message: t(
+        'شاهد هذا العقار على بيوتنا:\n{{title}}\nالسعر: {{price}} د.ك\nالموقع: {{location}}\nالرابط: {{link}}',
+        { title, price: property.price, location: property.location, link: propertyLink(property.id) },
+      ),
     });
   } catch (error) {
     console.error('Error sharing property:', error);
@@ -111,18 +116,18 @@ export const shareProperty = async (
 };
 
 const ARABIC_MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
+  t('يناير'),
+  t('فبراير'),
+  t('مارس'),
+  t('أبريل'),
+  t('مايو'),
+  t('يونيو'),
+  t('يوليو'),
+  t('أغسطس'),
+  t('سبتمبر'),
+  t('أكتوبر'),
+  t('نوفمبر'),
+  t('ديسمبر'),
 ];
 
 export const formatArabicDate = (dateStr?: string | Date | null): string => {

@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /**
@@ -7,8 +8,8 @@ import { showAlert } from '@/shared/utils/alert';
 export function notifyIfReactivated(loginResponse: { reactivated?: boolean }) {
   if (loginResponse?.reactivated) {
     showAlert(
-      'مرحباً بعودتك',
-      'تم إعادة تفعيل حسابك، وعادت إعلاناتك وخدماتك للظهور.',
+      t('مرحباً بعودتك'),
+      t('تم إعادة تفعيل حسابك، وعادت إعلاناتك وخدماتك للظهور.'),
     );
   }
 }

@@ -1,6 +1,8 @@
+import { t } from '@/shared/i18n';
+
 import { getApiErrorMessage } from './getApiErrorMessage';
 
-const PAYMENT_FAILED_MESSAGE = 'حدث خطأ أثناء معالجة الدفع.';
+const PAYMENT_FAILED_MESSAGE = t('حدث خطأ أثناء معالجة الدفع.');
 
 /**
  * What a failed checkout tells the user. A failed API call goes through

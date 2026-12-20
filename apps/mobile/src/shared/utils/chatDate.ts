@@ -1,4 +1,5 @@
 import { ChatMessage } from '@/shared/api/chat.service';
+import { isEnglish, t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface DateSeparatorItem {
@@ -20,7 +21,7 @@ export function formatMessageTime(isoDate: string): string {
   const hours = date.getHours();
   const hour12 = hours % 12 === 0 ? 12 : hours % 12;
   const minutes = String(date.getMinutes()).padStart(2, '0');
-  return `${hour12}:${minutes} ${hours < 12 ? 'ص' : 'م'}`;
+  return `${hour12}:${minutes} ${hours < 12 ? t('ص', { context: 'time' }) : t('م', { context: 'time' })}`;
 }
 
 /** أمس / اليوم / full date label for the day a message was sent on. */
@@ -28,9 +29,9 @@ export function formatDayLabel(date: Date): string {
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
-  if (date.toDateString() === today.toDateString()) return 'اليوم';
-  if (date.toDateString() === yesterday.toDateString()) return 'أمس';
-  return latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
+  if (date.toDateString() === today.toDateString()) return t('اليوم');
+  if (date.toDateString() === yesterday.toDateString()) return t('أمس');
+  return latinDigits(date.toLocaleDateString(isEnglish ? 'en-GB' : 'ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

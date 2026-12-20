@@ -3,6 +3,7 @@ import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /**
@@ -120,7 +121,12 @@ export async function sharePdf(
 
 /** Tells the user where it went (QA expected a "download complete" message). */
 export function confirmPdfSaved(what: 'الفاتورة' | 'كشف الفواتير') {
-  showAlert('تم التحميل', `تم حفظ ${what} في المجلد الذي اخترته.`);
+  showAlert(
+    t('تم التحميل'),
+    what === 'الفاتورة' // i18n-ok: which file, not shown
+      ? t('تم حفظ الفاتورة في المجلد الذي اخترته.')
+      : t('تم حفظ كشف الفواتير في المجلد الذي اخترته.'),
+  );
 }
 
 /** For tests: forget the session's folder. */

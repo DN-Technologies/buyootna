@@ -1,13 +1,14 @@
-import { GOVERNORATES } from '@/shared/utils/data/locations';
+import { t } from '@/shared/i18n';
+import { GOVERNORATES, placeName } from '@/shared/utils/data/locations';
 import { PropertyDto } from '@/types/feed';
 
 export type OfficeDeal = 'SALE' | 'RENT' | 'EXCHANGE';
 
 // بيع / ايجار / بدل, in the order the governorate screen's tabs show them
 export const OFFICE_DEAL_TABS: { id: OfficeDeal; label: string }[] = [
-  { id: 'SALE', label: 'بيع' },
-  { id: 'RENT', label: 'ايجار' },
-  { id: 'EXCHANGE', label: 'بدل' },
+  { id: 'SALE', label: t('بيع') },
+  { id: 'RENT', label: t('ايجار') },
+  { id: 'EXCHANGE', label: t('بدل') },
 ];
 
 export interface OfficeGovernorateGroup {
@@ -22,7 +23,7 @@ export interface OfficeGovernorateGroup {
 
 export const governorateTitle = (governorateId: string) => {
   const label = GOVERNORATES.find((g) => g.id === governorateId)?.label;
-  return label ? `محافظة ${label}` : 'مناطق أخرى';
+  return label ? t('محافظة {{label}}', { label: placeName(label) }) : t('مناطق أخرى');
 };
 
 const latestOf = (item: PropertyDto) => item.publishedAt || item.createdAt;

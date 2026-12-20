@@ -1,3 +1,6 @@
+import { t } from '@/shared/i18n';
+
+
 // An ad was saved on the edit screen. The edit screen goes back to where it
 // was opened from (an individual's «نشاطي», an office's ads), and the screen
 // there says so: each screen that opens edits (useAdActions) listens.
@@ -7,7 +10,7 @@
 type Listener = () => void;
 const listeners = new Set<Listener>();
 
-export const LISTING_UPDATED_MESSAGE = 'تم تحديث بيانات الإعلان بنجاح.';
+export const LISTING_UPDATED_MESSAGE = t('تم تحديث بيانات الإعلان بنجاح.');
 
 /** Called once the edit is saved. */
 export function notifyListingUpdated() {

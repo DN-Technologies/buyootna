@@ -8,6 +8,7 @@ import common from './en/common.json';
 import locations from './en/locations.json';
 import propertyCategories from './en/propertyCategories.json';
 import serviceCatalog from './en/serviceCatalog.json';
+import shared from './en/shared.json';
 import { type Language, language } from './language';
 
 export { type Language, language } from './language';
@@ -49,7 +50,13 @@ export function createTranslator(lng: Language, resources: Resource) {
 export const t = createTranslator(language, {
   ar: { translation: arPlurals },
   en: {
-    translation: { ...common, ...serviceCatalog, ...locations, ...propertyCategories },
+    translation: {
+      ...common,
+      ...shared,
+      ...serviceCatalog,
+      ...locations,
+      ...propertyCategories,
+    },
   },
 });
 

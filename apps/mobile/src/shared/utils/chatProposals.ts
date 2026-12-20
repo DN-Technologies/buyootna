@@ -1,15 +1,16 @@
 import type { ChatProposal, OfferPeriod } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { formatMessageTime } from '@/shared/utils/chatDate';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 const WEEKDAYS = [
-  'الأحد',
-  'الإثنين',
-  'الثلاثاء',
-  'الأربعاء',
-  'الخميس',
-  'الجمعة',
-  'السبت',
+  t('الأحد'),
+  t('الإثنين'),
+  t('الثلاثاء'),
+  t('الأربعاء'),
+  t('الخميس'),
+  t('الجمعة'),
+  t('السبت'),
 ];
 
 /** "الخميس 15/10" on this device. */
@@ -26,17 +27,17 @@ export function formatAppointment(iso?: string | null): string {
 }
 
 export const OFFER_PERIOD_LABELS: Record<OfferPeriod, string> = {
-  TOTAL: 'إجمالي',
-  MONTHLY: 'شهري',
-  YEARLY: 'سنوي',
+  TOTAL: t('إجمالي'),
+  MONTHLY: t('شهري'),
+  YEARLY: t('سنوي'),
 };
 
 /** "250,000 د.ك / شهرياً". */
 export function formatOffer(amount?: number | null, period?: OfferPeriod | null) {
   if (amount == null) return '';
   const suffix =
-    period === 'MONTHLY' ? ' / شهرياً' : period === 'YEARLY' ? ' / سنوياً' : '';
-  return `${formatNumber(amount)} د.ك${suffix}`;
+    period === 'MONTHLY' ? t(' / شهرياً') : period === 'YEARLY' ? t(' / سنوياً') : '';
+  return t('{{amount}} د.ك', { amount: formatNumber(amount) }) + suffix;
 }
 
 /** "📅 موعد معاينة: الخميس 15/10 · 4:30 م" / "💰 عرض سعر: 250,000 د.ك". */
@@ -44,18 +45,18 @@ export function proposalPreview(p?: ChatProposal | null, type?: string): string 
   const kind = p?.kind ?? type;
   if (kind === 'APPOINTMENT') {
     const when = formatAppointment(p?.scheduledAt);
-    return when ? `📅 موعد معاينة: ${when}` : '📅 موعد معاينة';
+    return when ? t('📅 موعد معاينة: {{when}}', { when }) : t('📅 موعد معاينة');
   }
   const amount = formatOffer(p?.amount, p?.period);
-  return amount ? `💰 عرض سعر: ${amount}` : '💰 عرض سعر';
+  return amount ? t('💰 عرض سعر: {{amount}}', { amount }) : t('💰 عرض سعر');
 }
 
 export const PROPOSAL_STATUS_LABELS: Record<ChatProposal['status'], string> = {
-  PENDING: 'بانتظار الرد',
-  ACCEPTED: 'مقبول',
-  DECLINED: 'مرفوض',
-  COUNTERED: 'تم الرد بعرض مقابل',
-  CANCELLED: 'ملغي',
+  PENDING: t('بانتظار الرد'),
+  ACCEPTED: t('مقبول'),
+  DECLINED: t('مرفوض'),
+  COUNTERED: t('تم الرد بعرض مقابل'),
+  CANCELLED: t('ملغي'),
 };
 
 /** Maps app links for a pin. */

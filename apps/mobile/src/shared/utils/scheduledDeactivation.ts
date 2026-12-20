@@ -1,6 +1,7 @@
 import type { AxiosResponse } from 'axios';
 
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /**
@@ -20,9 +21,9 @@ export function isReactivationDeclined(error: unknown): boolean {
 
 function askToReactivate(message: string): Promise<boolean> {
   return new Promise((resolve) => {
-    showAlert('الحساب معطل مؤقتاً', message, [
-      { text: 'لا', style: 'cancel', onPress: () => resolve(false) },
-      { text: 'نعم، إعادة التفعيل', onPress: () => resolve(true) },
+    showAlert(t('الحساب معطل مؤقتاً'), message, [
+      { text: t('لا'), style: 'cancel', onPress: () => resolve(false) },
+      { text: t('نعم، إعادة التفعيل'), onPress: () => resolve(true) },
     ]);
   });
 }

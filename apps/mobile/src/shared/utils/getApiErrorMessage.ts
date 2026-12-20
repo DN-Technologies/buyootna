@@ -1,7 +1,10 @@
+import { t } from '@/shared/i18n';
+
+
 const NETWORK_ERROR_MESSAGE =
-  'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+  t('يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.');
 export const SERVER_UNAVAILABLE_MESSAGE =
-  'الخدمة غير متاحة مؤقتاً، يرجى المحاولة مرة أخرى بعد قليل.';
+  t('الخدمة غير متاحة مؤقتاً، يرجى المحاولة مرة أخرى بعد قليل.');
 // Nest's answer to an unhandled error; English, and says nothing useful
 const NEST_DEFAULT_500 = 'Internal server error';
 
