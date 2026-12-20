@@ -37,6 +37,7 @@ const IDENTITY_TYPE_LABELS: Record<IdentityType, string> = {
   INDIVIDUAL: 'فرد',
   COMPANY: 'شركة',
   OFFICE: 'مكتب',
+  PROVIDER: 'مزود خدمة',
 };
 
 /**

@@ -2670,6 +2670,49 @@ export const api: DocSection = {
       updatedIn: "fix/claimed-public-request",
     },
     {
+      id: "api-individual-providers",
+      title: {
+        en: "Individual service providers, step 1: the profile, the civil ID check and sending it (/providers)",
+        ar: "مزودو الخدمة الأفراد، الخطوة 1: الملف وتحقق البطاقة المدنية والإرسال (/providers)",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the individual-providers flag: every /providers route answers 404 while it is off for the caller. GET /providers/trades lists the trades and their services (ids stored, Arabic labels shown). POST /providers/me adds a «مزود خدمة فردي» profile (new identity type PROVIDER) to the caller's account: name, main trade, up to 2 extra trades, services of those trades only, service areas (the six governorates or «جميع المحافظات»), experience, bio, working hours, «استقبال طلبات»; the terms must be accepted. It starts as DRAFT and isn't listed. One per account. With that profile active: PATCH /providers/me edits it (name and date of birth are locked once sent); POST /providers/me/avatar and /providers/me/portfolio (10 photos at most) upload public photos; POST /providers/me/identity-check takes the civil ID's front, back and a selfie, kept in private storage (never a public link, never sent back), with the 12-digit civil ID number (Arabic digits accepted), its expiry and the residency/work declaration. A civil ID already held by another provider is refused. POST /providers/me/submit sends the application (PENDING) once there are services, areas and a check. Admin review comes in step 3.",
+        ar: "خلف مفتاح individual-providers: كل مسارات /providers تعيد 404 ما دام مغلقاً للمستخدم. GET /providers/trades يعرض التخصصات وخدماتها (تُخزن المعرفات وتُعرض الأسماء العربية). POST /providers/me يضيف ملف «مزود خدمة فردي» (نوع هوية جديد PROVIDER) إلى حساب المستخدم: الاسم، التخصص الرئيسي، حتى تخصصين إضافيين، خدمات من تلك التخصصات فقط، مناطق الخدمة (المحافظات الست أو «جميع المحافظات»)، الخبرة، النبذة، أوقات العمل، «استقبال طلبات»، مع الموافقة على الشروط. يبدأ مسودة (DRAFT) ولا يظهر في القوائم، وواحد فقط لكل حساب. ومع تفعيل هذا الملف: PATCH /providers/me يعدّله (الاسم وتاريخ الميلاد يُقفلان بعد الإرسال)، وPOST /providers/me/avatar و/providers/me/portfolio (10 صور كحد أقصى) لرفع صور عامة، وPOST /providers/me/identity-check يأخذ وجه البطاقة المدنية وظهرها وصورة سلفي في تخزين خاص (بلا رابط عام ولا تُعاد في الردود) مع الرقم المدني من 12 رقماً (تُقبل الأرقام العربية) وتاريخ انتهائها والإقرار بسريان الإقامة وحق العمل. ويُرفض رقم مدني مسجل لمزود آخر. وPOST /providers/me/submit يرسل الطلب (PENDING) متى وُجدت خدمات ومناطق وتحقق. مراجعة الإدارة في الخطوة 3.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: every /providers route is 404, including /providers/trades.",
+          "A second POST /providers/me on the same account is 409.",
+          "A service from another trade, or an unknown trade, is 400.",
+          "A text file sent as the selfie is 400, and nothing is uploaded.",
+          "GET /providers/me never contains a storage key or a photo link of the ID check, only hasImages.",
+          "Submit with nothing filled in lists what is missing: «الخدمات، مناطق الخدمة، تحقق الهوية».",
+          "The same civil ID on a second provider account is 409 once the first has sent theirs.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح: كل مسارات /providers تعيد 404 ومنها /providers/trades.",
+          "POST /providers/me ثانٍ على الحساب نفسه يعيد 409.",
+          "خدمة من تخصص آخر أو تخصص غير معروف تعيد 400.",
+          "ملف نصي بدل السلفي يعيد 400 ولا يُرفع شيء.",
+          "GET /providers/me لا يحوي أبداً مفتاح تخزين أو رابط صورة من التحقق، فقط hasImages.",
+          "الإرسال بلا بيانات يذكر الناقص: «الخدمات، مناطق الخدمة، تحقق الهوية».",
+          "الرقم المدني نفسه على حساب مزود ثانٍ يعيد 409 بعد أن يرسل الأول طلبه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server with the flag on TESTERS: create, fill in, upload the three photos, submit; then check in the database that the check's keys sit under provider-id-checks/ and the bucket has no public link to them.",
+          "Automated: providers.service.spec.ts.",
+        ],
+        ar: [
+          "على خادم التطوير مع المفتاح على TESTERS: أنشئ واملأ وارفع الصور الثلاث وأرسل، ثم تأكد في قاعدة البيانات أن مفاتيح التحقق تحت provider-id-checks/ وأنه لا رابط عام لها.",
+          "آلياً: providers.service.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/providers-data",
+    },
+    {
       id: "api-office-services",
       title: {
         en: "An office's services: add, list, change, hide and delete (/offices/me/services)",

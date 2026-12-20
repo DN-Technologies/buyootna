@@ -2,6 +2,9 @@ enum IdentityType {
   INDIVIDUAL
   COMPANY
   OFFICE
+  // «مزود خدمة فردي»: an electrician, plumber… working on their own
+  // (behind the individual-providers flag)
+  PROVIDER
 }
 
 model Identity {
@@ -36,6 +39,9 @@ model Identity {
   individualData IndividualIdentityData?
   companyData    CompanyIdentityData?
   officeData     OfficeIdentityData?
+  providerData   ProviderIdentityData?
+  // Its civil ID checks («تحقق الهوية»), newest first
+  providerChecks ProviderIdentityCheck[]
 
   // Devices currently using this persona
   activeOnSessions     Session[]
