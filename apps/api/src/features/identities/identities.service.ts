@@ -119,6 +119,11 @@ const IDENTITY_INCLUDE = {
       status: true,
     },
   },
+  // «مزود خدمة فردي»: its name, photo and review status (the rest through
+  // GET /providers/me)
+  providerData: {
+    select: { name: true, avatarUrl: true, status: true },
+  },
 };
 
 // A map coordinate from JSON (a number) or a multipart body (text);

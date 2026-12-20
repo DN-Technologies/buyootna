@@ -32,7 +32,9 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx."],
+        en: [
+          "Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx.",
+        ],
         ar: ["آلياً: useFeatureFlag.spec.tsx."],
       },
       updatedIn: "feat/feature-flags",
@@ -270,12 +272,24 @@ export const mobileShared: DocSection = {
         ar: "QA (متوسط): بعد «تراجع» في تأكيد تسجيل الخروج، الضغط على «تسجيل الخروج» مباشرة لم يفعل شيئاً وتحتاج ضغطة ثانية، لأن النافذة كانت ما زالت تُغلق. صارت تحفظ الضغطة أثناء الإغلاق وتُفتح فور انتهائه، في «المزيد» للأفراد والشركات والمكاتب.",
       },
       acceptanceCriteria: {
-        en: ["Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.", "«تسجيل الخروج» in the confirmation still logs out."],
-        ar: ["اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.", "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج."],
+        en: [
+          "Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.",
+          "«تسجيل الخروج» in the confirmation still logs out.",
+        ],
+        ar: [
+          "اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.",
+          "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج.",
+        ],
       },
       testScenarios: {
-        en: ["As an individual, a company and an office: المزيد → the steps above, quickly.", "Automated: LogoutBottomSheet.spec (fails without the fix)."],
-        ar: ["كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.", "آلياً: LogoutBottomSheet.spec."],
+        en: [
+          "As an individual, a company and an office: المزيد → the steps above, quickly.",
+          "Automated: LogoutBottomSheet.spec (fails without the fix).",
+        ],
+        ar: [
+          "كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.",
+          "آلياً: LogoutBottomSheet.spec.",
+        ],
       },
       updatedIn: "fix/logout-sheet-reopen",
     },
@@ -291,12 +305,22 @@ export const mobileShared: DocSection = {
         ar: "المالك: عطّلت آبل خصائص حساب المطوّر فلا يمكن بناء iOS لنسخة 1.8.0؛ وحتى تُعاد تُرسل كل التحديثات إلى 1.7.0. رقم الإصدار من 1.8.0 إلى 1.7.0. آمن لنسخة 1.7.0: لم تُضف مكتبات أصلية منذ بنائها، وضغط الفيديو يعمل فقط على النسخ التي تدعمه، وروابط الريلز تحتاج النسخة الجديدة. وتصل الإصلاحات المعلقة لمستخدمي 1.7.0 بالتحديث. ويُرفع إلى 1.8.0 مجدداً قبل البناء.",
       },
       acceptanceCriteria: {
-        en: ["release-ota.js targets runtime 1.7.0.", "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial."],
-        ar: ["سكربت التحديث يستهدف 1.7.0.", "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول."],
+        en: [
+          "release-ota.js targets runtime 1.7.0.",
+          "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial.",
+        ],
+        ar: [
+          "سكربت التحديث يستهدف 1.7.0.",
+          "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول.",
+        ],
       },
       testScenarios: {
-        en: ["After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before."],
-        ar: ["بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل."],
+        en: [
+          "After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before.",
+        ],
+        ar: [
+          "بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل.",
+        ],
       },
       updatedIn: "release/ota-back-to-1.7.0",
     },
@@ -392,8 +416,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story."],
-        ar: ["ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض."],
+        en: [
+          "Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story.",
+        ],
+        ar: [
+          "ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض.",
+        ],
       },
       updatedIn: "release/app-1.8.0",
     },
@@ -717,7 +745,9 @@ export const mobileShared: DocSection = {
         ar: "QA (منخفض): عندما يكون الطرف الآخر متصلاً كان رأس المحادثة يعرض النقطة الخضراء مرتين — على صورته وبجانب «متصل». بقيت النقطة على الصورة (كما في قائمة المحادثات) وصارت «متصل» كلمة وحدها.",
       },
       acceptanceCriteria: {
-        en: ["Online: one green dot, on the photo; «متصل» under the name without a dot."],
+        en: [
+          "Online: one green dot, on the photo; «متصل» under the name without a dot.",
+        ],
         ar: ["متصل: نقطة خضراء واحدة على الصورة، و«متصل» تحت الاسم دون نقطة."],
       },
       testScenarios: {
@@ -1205,9 +1235,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every text in «الإبلاغ» starts from the right, wherever it's opened from.",
         ],
-        ar: [
-          "كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها.",
-        ],
+        ar: ["كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها."],
       },
       testScenarios: {
         en: [
@@ -1267,9 +1295,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every name in «المحظورون» starts from the right, whatever its first letter.",
         ],
-        ar: [
-          "كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه.",
-        ],
+        ar: ["كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه."],
       },
       testScenarios: {
         en: [
@@ -2387,8 +2413,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens."],
-        ar: ["سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة."],
+        en: [
+          "Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens.",
+        ],
+        ar: [
+          "سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة.",
+        ],
       },
       updatedIn: "fix/new-company-goes-home",
     },
@@ -2416,8 +2446,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond."],
-        ar: ["أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب."],
+        en: [
+          "Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond.",
+        ],
+        ar: [
+          "أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب.",
+        ],
       },
       updatedIn: "fix/own-company-actions, feat/own-company-tag",
     },
@@ -2482,8 +2516,14 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.", "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع."],
-        ar: ["كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.", "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع."],
+        en: [
+          "As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.",
+          "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع.",
+        ],
+        ar: [
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.",
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع.",
+        ],
       },
       updatedIn: "fix/more-stack-back-again",
     },
@@ -2626,7 +2666,8 @@ export const mobileShared: DocSection = {
           "فعّل وضع الطيران ثم بدّل: تعود إلى الرئيسية السابقة مع «تعذر تبديل الهوية».",
         ],
       },
-      updatedIn: "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
+      updatedIn:
+        "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
     },
     {
       id: "mobile-payments",
@@ -5241,8 +5282,14 @@ export const mobileShared: DocSection = {
         ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 3 ثوانٍ بدلاً من 5.6، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.32 ثانية بدلاً من 0.6.",
       },
       acceptanceCriteria: {
-        en: ["From a cold start, the logo animation ends in about 3 seconds.", "It still plays in full, without being cut, and fades to home."],
-        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
+        en: [
+          "From a cold start, the logo animation ends in about 3 seconds.",
+          "It still plays in full, without being cut, and fades to home.",
+        ],
+        ar: [
+          "من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.",
+          "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية.",
+        ],
       },
       testScenarios: {
         en: ["Close the app fully, open it, and time the animation."],
@@ -5336,8 +5383,14 @@ export const mobileShared: DocSection = {
         ar: "بعد نشر الإعلان تظهر «تم إضافة الاعلان بنجاح!» مع الشارة الخضراء وعلامة الصح. وكانت حافتاها اليمنى واليسرى مقصوصتين (نسخة مرسومة يدوياً تتجاوز إطارها)؛ وهي الآن أيقونة النجاح في التطبيق، نفسها في نوافذ النجاح الأخرى، بمقاس 74×75.",
       },
       acceptanceCriteria: {
-        en: ["The badge's scalloped edge is round all the way, with nothing cut on either side.", "It matches the badge on the other success sheets."],
-        ar: ["حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.", "تطابق الشارة في نوافذ النجاح الأخرى."],
+        en: [
+          "The badge's scalloped edge is round all the way, with nothing cut on either side.",
+          "It matches the badge on the other success sheets.",
+        ],
+        ar: [
+          "حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.",
+          "تطابق الشارة في نوافذ النجاح الأخرى.",
+        ],
       },
       testScenarios: {
         en: ["Publish an ad and look at the badge on the success sheet."],
@@ -5392,12 +5445,24 @@ export const mobileShared: DocSection = {
         ar: "حين تمنح الإدارة «مميزات استثنائية» مع «إشعار داخل التطبيق» لم يعد الإشعار ينتظر في «الإشعارات» فقط: يعرضه التطبيق مرة واحدة في نافذة منبثقة بعنوانه ونصه، مع «عرض الرصيد» (يفتح «رصيد الحساب» بالهوية التي مُنحت لها) و«إغلاق». تظهر عند فتح التطبيق أو العودة إليه أو وصول الإشعار وهو مفتوح. وظهورها يعني قراءته فلا يتكرر، ويبقى الإشعار في «الإشعارات».",
       },
       acceptanceCriteria: {
-        en: ["After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.", "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.", "Reopening the app doesn't show it again; the notice is read in «الإشعارات»."],
-        ar: ["بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.", "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.", "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات»."],
+        en: [
+          "After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.",
+          "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.",
+          "Reopening the app doesn't show it again; the notice is read in «الإشعارات».",
+        ],
+        ar: [
+          "بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.",
+          "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.",
+          "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات».",
+        ],
       },
       testScenarios: {
-        en: ["In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup."],
-        ar: ["من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة."],
+        en: [
+          "In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup.",
+        ],
+        ar: [
+          "من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة.",
+        ],
       },
       updatedIn: "feat/admin-grant-popup",
     },
@@ -5413,12 +5478,22 @@ export const mobileShared: DocSection = {
         ar: "في «تعذر إتمام الدفع» كان سطرا «لم نتمكن من إتمام عملية الدفع…» يتداخلان: ارتفاع سطر 21 بكسل وتباعد حروف سالب يكسر الحروف العربية. والآن للرسالة ارتفاع سطر 24 بكسل دون تباعد حروف، وللعنوان 26 بكسل، وكذلك رسالة النجاح.",
       },
       acceptanceCriteria: {
-        en: ["The failed payment message shows two clear lines, nothing overlapping or cut.", "The success message reads the same way."],
-        ar: ["رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.", "وكذلك رسالة النجاح."],
+        en: [
+          "The failed payment message shows two clear lines, nothing overlapping or cut.",
+          "The success message reads the same way.",
+        ],
+        ar: [
+          "رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.",
+          "وكذلك رسالة النجاح.",
+        ],
       },
       testScenarios: {
-        en: ["Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message."],
-        ar: ["ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح."],
+        en: [
+          "Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message.",
+        ],
+        ar: [
+          "ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح.",
+        ],
       },
       updatedIn: "fix/payment-failed-text",
     },
@@ -5434,12 +5509,26 @@ export const mobileShared: DocSection = {
         ar: "حين ترفض Tap إنشاء عملية الدفع (مفتاح غير صالح أو تعطل البوابة) لم يعد «اتمام الدفع» يعرض رسالة Tap «Invalid API Key». شراء باقة إعلانات يمنح الحساب بدلاً منها إعلاناً مجانياً واحداً مرة واحدة: «هدية من بيوتنا» وفاتورة بصفر د.ك «هدية — تعطل الدفع: إعلان واحد». وبعدها، ولتمييز إعلان أو اشتراك شركة، تظهر «نعتذر عن هذا العطل» مع «تواصل عبر واتساب» (96599507399) و«إغلاق»، وتُلغى فاتورة المحاولة. والإصدارات التي لا تعرف النافذة تعرض الاعتذار نفسه مع الرقم في «خطأ». وحين تعود Tap للعمل يعود الدفع كما كان.",
       },
       acceptanceCriteria: {
-        en: ["With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.", "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.", "No «Invalid API Key» text reaches the user.", "With Tap working, payment opens Tap's page as before."],
-        ar: ["مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.", "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.", "لا يصل نص «Invalid API Key» إلى المستخدم.", "حين تعمل Tap يفتح الدفع صفحة Tap كما كان."],
+        en: [
+          "With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.",
+          "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.",
+          "No «Invalid API Key» text reaches the user.",
+          "With Tap working, payment opens Tap's page as before.",
+        ],
+        ar: [
+          "مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.",
+          "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.",
+          "لا يصل نص «Invalid API Key» إلى المستخدم.",
+          "حين تعمل Tap يفتح الدفع صفحة Tap كما كان.",
+        ],
       },
       testScenarios: {
-        en: ["On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts."],
-        ar: ["على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة."],
+        en: [
+          "On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts.",
+        ],
+        ar: [
+          "على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة.",
+        ],
       },
       updatedIn: "hotfix/payment-outage-gift",
     },
@@ -5711,6 +5800,65 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/profile-photo-zoom",
     },
     {
+      id: "mobile-provider-signup",
+      title: {
+        en: "Individual service providers, step 2: signing up as «مقدم خدمة فردي» in the app",
+        ar: "مزودو الخدمة الأفراد، الخطوة 2: التسجيل كـ«مقدم خدمة فردي» في التطبيق",
+      },
+      priority: "P1",
+      endUserStory: {
+        en: "As an electrician, plumber or other craftsman working on my own, I want to sign up in the app, list my trade and services and prove who I am, so that Buyootna can approve me and customers can find me.",
+        ar: "بصفتي كهربائياً أو سباكاً أو حرفياً مستقلاً، أريد أن أسجل في التطبيق وأحدد تخصصي وخدماتي وأثبت هويتي، حتى توافق عليّ بيوتنا ويجدني العملاء.",
+      },
+      story: {
+        en: "Behind the individual-providers flag (off: nothing of this shows, and every /providers call is 404). «اختر نوع حسابك للبدء» gets a fourth card, «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». It opens the usual phone (or email) sign-up and its code, which make the account; then seven steps with «خطوة 7/n» over a bar, as the company sign-up: 1 «البيانات الشخصية» (photo, full name as on the civil ID, prefilled from the sign-up, date of birth, 18 or older); 2 «مجال التخصص» (one main trade and up to 2 extra ones, from GET /providers/trades, plus the terms box): here POST /providers/me makes the profile and the app switches to the new PROVIDER persona; 3 «الخدمات» (a checklist of the chosen trades' services, at least one); 4 «تفاصيل العمل» (service areas, at least one, «جميع المحافظات» alone or governorates; years of experience; a bio up to 500; working hours; «استقبال طلبات»); 5 «معرض الأعمال» (optional, up to 10 photos, uploaded as added, «تخطي» when empty); 6 «تحقق الهوية» (civil ID front, back and a selfie from the camera or the photo library, the 12-digit civil ID number, its expiry, the declaration «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل», and the note that the photos are only for verification and deleted 90 days after the decision); 7 «مراجعة الطلب» (everything, each part with «تعديل»), then «إرسال الطلب» and «تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». Each step saves to the server, so closing the app half way and opening it again carries on from the saved state. An existing account adds one from «إضافة هوية جديدة» (flag on). A provider persona's home shows its status: «طلبك قيد المراجعة» (PENDING), «مطلوب تعديل على طلبك» with the admin's points and «تعديل الطلب» (CHANGES_REQUESTED), «تعذر قبول طلبك» (REJECTED), an unfinished application reopens the form, and APPROVED shows «تم تفعيل حسابك» on a placeholder (the full provider home comes in a later step). «تبديل الحساب» on it opens the persona switcher. Certificates are not in this step: the API has no endpoint for them yet. The account's personas (login, switch, /users/me, /identities) now carry the provider's name, photo and status.",
+        ar: "خلف مفتاح individual-providers (مغلق: لا يظهر شيء من هذا، وكل طلبات /providers تعيد 404). تضاف إلى «اختر نوع حسابك للبدء» بطاقة رابعة «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». تفتح التسجيل المعتاد بالهاتف (أو البريد) ورمزه، فيُنشأ الحساب، ثم سبع خطوات مع «خطوة 7/n» فوق شريط كما في تسجيل الشركة: 1 «البيانات الشخصية» (الصورة، الاسم الكامل كما في البطاقة المدنية مملوءاً من التسجيل، تاريخ الميلاد، 18 سنة فأكثر)؛ 2 «مجال التخصص» (تخصص رئيسي واحد وحتى تخصصين إضافيين من GET /providers/trades، مع مربع الشروط): هنا ينشئ POST /providers/me الملف وينتقل التطبيق إلى هوية PROVIDER الجديدة؛ 3 «الخدمات» (قائمة اختيار بخدمات التخصصات المختارة، خدمة واحدة على الأقل)؛ 4 «تفاصيل العمل» (مناطق الخدمة، واحدة على الأقل، «جميع المحافظات» وحدها أو محافظات؛ سنوات الخبرة؛ نبذة حتى 500 حرف؛ مواعيد العمل؛ «استقبال طلبات»)؛ 5 «معرض الأعمال» (اختياري، حتى 10 صور تُرفع عند إضافتها، و«تخطي» إن كان فارغاً)؛ 6 «تحقق الهوية» (وجه البطاقة المدنية وظهرها وصورة سلفي من الكاميرا أو المعرض، الرقم المدني من 12 رقماً، تاريخ انتهائها، الإقرار «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل»، وملاحظة أن الصور للتحقق فقط وتُحذف بعد 90 يوماً من القرار)؛ 7 «مراجعة الطلب» (كل البيانات مع «تعديل» لكل جزء)، ثم «إرسال الطلب» و«تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». كل خطوة تُحفظ في الخادم، فإغلاق التطبيق في المنتصف ثم فتحه يكمل من حيث توقف. ويضيف الحساب الموجود ملفاً من «إضافة هوية جديدة» (مع تشغيل المفتاح). وتعرض رئيسية هوية مقدم الخدمة حالتها: «طلبك قيد المراجعة» (PENDING)، و«مطلوب تعديل على طلبك» مع ملاحظات الإدارة و«تعديل الطلب» (CHANGES_REQUESTED)، و«تعذر قبول طلبك» (REJECTED)، والطلب غير المكتمل يعيد فتح النموذج، وAPPROVED يعرض «تم تفعيل حسابك» في صفحة مؤقتة (الرئيسية الكاملة لمقدم الخدمة في خطوة لاحقة). و«تبديل الحساب» فيها يفتح مبدّل الهويات. الشهادات ليست في هذه الخطوة: لا يوجد لها مسار في الخادم بعد. وصارت هويات الحساب (الدخول، التبديل، /users/me، /identities) تحمل اسم مقدم الخدمة وصورته وحالته.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no «مقدم خدمة فردي» card on «اختر نوع حسابك للبدء» or «إضافة هوية جديدة».",
+          "Flag on: the card opens the phone sign-up labelled «مقدم خدمة فردي»; after the code, the provider steps open (not the success sheet).",
+          "The progress reads «خطوة 7/1» to «خطوة 7/7».",
+          "Nothing is created before step 2 is passed with the terms ticked; then the persona switcher lists «مقدم خدمة».",
+          "Each step refuses to go on with Arabic messages: «الاسم الكامل قصير جداً», «تاريخ الميلاد مطلوب», «اختر تخصصك الرئيسي», «اختر خدمة واحدة على الأقل», «اختر منطقة خدمة واحدة على الأقل», «الرقم المدني يتكون من 12 رقماً», «البطاقة المدنية منتهية الصلاحية», «يجب الإقرار بأن إقامتك سارية…».",
+          "A third extra trade is refused: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "Changing the main trade drops the services of the trade no longer chosen.",
+          "The portfolio stops at 10 photos.",
+          "Closed at step 4 and opened again: it opens on the provider persona and continues at «تفاصيل العمل».",
+          "After «إرسال الطلب»: «تم إرسال طلبك للمراجعة», then the home shows «طلبك قيد المراجعة».",
+          "An older app build (before this change) with a PROVIDER persona on the account doesn't crash: it treats it as an unknown profile.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح: لا توجد بطاقة «مقدم خدمة فردي» في «اختر نوع حسابك للبدء» ولا في «إضافة هوية جديدة».",
+          "مع تشغيله: البطاقة تفتح التسجيل بالهاتف بعنوان «مقدم خدمة فردي»، وبعد الرمز تفتح خطوات مقدم الخدمة (لا نافذة النجاح).",
+          "التقدم يقرأ من «خطوة 7/1» إلى «خطوة 7/7».",
+          "لا يُنشأ شيء قبل اجتياز الخطوة 2 مع تحديد الشروط، وبعدها يظهر «مقدم خدمة» في مبدّل الهويات.",
+          "كل خطوة ترفض المتابعة برسائل عربية: «الاسم الكامل قصير جداً»، «تاريخ الميلاد مطلوب»، «اختر تخصصك الرئيسي»، «اختر خدمة واحدة على الأقل»، «اختر منطقة خدمة واحدة على الأقل»، «الرقم المدني يتكون من 12 رقماً»، «البطاقة المدنية منتهية الصلاحية»، «يجب الإقرار بأن إقامتك سارية…».",
+          "التخصص الإضافي الثالث يُرفض: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "تغيير التخصص الرئيسي يحذف خدمات التخصص الذي لم يعد مختاراً.",
+          "معرض الأعمال يتوقف عند 10 صور.",
+          "الإغلاق في الخطوة 4 ثم الفتح: يفتح على هوية مقدم الخدمة ويكمل من «تفاصيل العمل».",
+          "بعد «إرسال الطلب»: «تم إرسال طلبك للمراجعة»، ثم تعرض الرئيسية «طلبك قيد المراجعة».",
+          "نسخة أقدم من التطبيق (قبل هذا التغيير) مع هوية PROVIDER في الحساب لا تتعطل: تعاملها كملف غير معروف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta, flag on TESTERS, a tester account: «إضافة هوية جديدة» › «مقدم خدمة فردي», go through all steps with real civil ID photos from the camera, send; check «طلبك قيد المراجعة».",
+          "Fresh install with the flag on for everyone (a guest gets flags only when on for everyone): «إنشاء حساب» › «مقدم خدمة فردي», sign up by phone, quit the app at step 4, reopen: it continues at «تفاصيل العمل».",
+          "Set the profile to CHANGES_REQUESTED with reviewIssues in the database (the admin queue comes in step 3): the home lists the points; «تعديل الطلب» opens the form.",
+          "Automated: features/providers/__tests__ (steps, ProviderSignupScreen, ProviderHomeScreen), (auth)/__tests__/selection.spec.tsx and add-identity.spec.tsx.",
+        ],
+        ar: [
+          "على Beta مع المفتاح على TESTERS بحساب مختبر: «إضافة هوية جديدة» › «مقدم خدمة فردي»، أكمل كل الخطوات بصور حقيقية للبطاقة من الكاميرا، وأرسل، وتحقق من «طلبك قيد المراجعة».",
+          "تثبيت جديد مع المفتاح مفتوحاً للجميع (الزائر لا يرى المفاتيح إلا إن كانت للجميع): «إنشاء حساب» › «مقدم خدمة فردي»، سجّل بالهاتف، أغلق التطبيق في الخطوة 4 ثم افتحه: يكمل من «تفاصيل العمل».",
+          "اجعل الملف CHANGES_REQUESTED مع reviewIssues في قاعدة البيانات (قائمة الإدارة في الخطوة 3): تعرض الرئيسية الملاحظات و«تعديل الطلب» يفتح النموذج.",
+          "آلياً: features/providers/__tests__ (steps وProviderSignupScreen وProviderHomeScreen) و(auth)/__tests__/selection.spec.tsx وadd-identity.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/providers-signup",
+    },
+    {
       id: "mobile-reserved-names",
       title: {
         en: "A name reserved for Buyootna is refused at sign-up and in edit profile",
@@ -5734,8 +5882,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA»."],
-        ar: ["على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA»."],
+        en: [
+          "On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA».",
+        ],
+        ar: [
+          "على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA».",
+        ],
       },
       updatedIn: "feat/official-reserved-names",
     },

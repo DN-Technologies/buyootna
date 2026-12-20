@@ -10,7 +10,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CompanyIcon, IndividualIcon, OwnerIcon } from '@/assets/icons/account';
 import { ArrowBackIcon } from '@/assets/icons/home/property';
+import { PROVIDERS_FLAG } from '@/features/providers/api';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { IdentityType } from '@/shared/store/useAuthStore';
 
 interface IdentityOption {
@@ -43,11 +45,21 @@ const identityOptions: IdentityOption[] = [
   },
 ];
 
+// «مقدم خدمة فردي»: only while the individual-providers flag is on
+const providerOption: IdentityOption = {
+  type: 'PROVIDER',
+  title: 'مقدم خدمة فردي',
+  description: 'للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)',
+  route: '/(provider)/provider-signup',
+};
+
 export default function AddIdentityScreen() {
   const { canCreateIdentity } = useIdentity();
+  const providersOn = useFeatureFlag(PROVIDERS_FLAG);
+  const options = providersOn ? [...identityOptions, providerOption] : identityOptions;
 
   const handleSelect = (option: IdentityOption) => {
-    if (!canCreateIdentity(option.type)) {
+    if (option.type !== 'PROVIDER' && !canCreateIdentity(option.type)) {
       // TODO: Show toast that this identity type is already created
       return;
     }
@@ -86,8 +98,11 @@ export default function AddIdentityScreen() {
         </Text>
 
         {/* Identity Options */}
-        {identityOptions.map((option) => {
-          const isDisabled = !canCreateIdentity(option.type);
+        {options.map((option) => {
+          // An existing provider profile opens too: the form carries on, or
+          // its home shows where the application stands
+          const isDisabled =
+            option.type !== 'PROVIDER' && !canCreateIdentity(option.type);
 
           return (
             <TouchableOpacity
@@ -106,6 +121,9 @@ export default function AddIdentityScreen() {
                 {option.type === 'INDIVIDUAL' && <IndividualIcon size={28} />}
                 {option.type === 'COMPANY' && <CompanyIcon size={28} />}
                 {option.type === 'OFFICE' && <OwnerIcon size={28} />}
+                {option.type === 'PROVIDER' && (
+                  <Feather name="tool" size={24} color="#C5A36D" />
+                )}
               </View>
 
               {/* Info */}

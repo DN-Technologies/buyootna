@@ -14,6 +14,7 @@ const HOME: Record<IdentityType, { group: string; screen: string }> = {
   INDIVIDUAL: { group: '(individual)', screen: 'home' },
   COMPANY: { group: '(company)', screen: 'home' },
   OFFICE: { group: '(office)', screen: 'office-home' },
+  PROVIDER: { group: '(provider)', screen: 'provider-home' },
 };
 
 /** The stack holding the profile groups side by side. */
@@ -45,7 +46,8 @@ export function resetToProfileHome(
   if (!navigationRef.isReady()) return false;
   const stack = findGroupsStack(navigationRef.getRootState());
   if (!stack?.key) return false;
-  const home = HOME[type];
+  // An unknown type (an older or newer server) opens the individual home
+  const home = HOME[type] ?? HOME.INDIVIDUAL;
   navigationRef.dispatch({
     ...CommonActions.reset({
       index: 0,

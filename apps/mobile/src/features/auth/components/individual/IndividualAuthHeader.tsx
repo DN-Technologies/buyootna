@@ -7,11 +7,14 @@ import AppLogo from '@/shared/components/ui/AppLogo';
 interface IndividualAuthHeaderProps {
   onSelectAccountType: () => void;
   onBack?: () => void;
+  // The account type shown: فرد, or «مقدم خدمة فردي» on its sign-up
+  label?: string;
 }
 
 export const IndividualAuthHeader: React.FC<IndividualAuthHeaderProps> = ({
   onSelectAccountType,
   onBack,
+  label = 'فرد',
 }) => {
   return (
     <View>
@@ -50,7 +53,7 @@ export const IndividualAuthHeader: React.FC<IndividualAuthHeaderProps> = ({
             }}
           />
           <Text className="mx-2 font-cairo-semibold text-base leading-[22px] text-charcoal">
-            فرد
+            {label}
           </Text>
           <Feather name="chevron-up" size={16} color="#6B6A6A" />
         </TouchableOpacity>
