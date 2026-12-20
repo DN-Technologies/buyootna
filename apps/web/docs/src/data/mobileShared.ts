@@ -169,6 +169,51 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-layout",
     },
     {
+      id: "mobile-labels-used-as-data",
+      title: {
+        en: "Labels used as data: what the app decides and sends no longer depends on the words shown",
+        ar: "النصوص كبيانات: ما يقرره التطبيق وما يرسله لم يعد يعتمد على الكلمات المعروضة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 3 of Arabic + English. Some logic read Arabic words to decide things, and would have broken once the words are English: the receipt icon of an invoice notification, the map's بيع / ايجار / بدل / شركات tabs, the house icon on ad cards, «نشط الآن» on profiles, and the specialty and request type sent by the companies list's and the requests list's filters. These now go by the notification's type, the tab's id, the ad's category (the API now also returns it on ad cards) and the catalogue's own value. Specialties and request types, governorates and areas, and property categories also have English names, shown in English only: the request-a-quote pickers already show them. What is stored, sent and matched stays the exact Arabic, so a request made in English reaches the same companies.",
+        ar: "المرحلة 3 من العربية + الإنجليزية. بعض المنطق كان يقرأ كلمات عربية ليقرر، وكان سيتعطل حين تصير الكلمات إنجليزية: أيقونة الفاتورة في الإشعارات، وتبويبات الخريطة بيع / ايجار / بدل / شركات، وأيقونة البيت في بطاقات الإعلانات، و«نشط الآن» في الملفات، والتخصص ونوع الطلب المرسلان من فلاتر قائمة الشركات وقائمة الطلبات. صارت تعتمد على نوع الإشعار، ومعرّف التبويب، وفئة الإعلان (يرسلها الخادم الآن أيضاً مع بطاقات الإعلانات)، وقيمة الدليل نفسها. وللتخصصات وأنواع الطلبات والمحافظات والمناطق وفئات العقار أسماء إنجليزية تظهر في الإنجليزية فقط، وتظهر الآن في قوائم طلب عرض السعر. ما يُحفظ ويُرسل ويُطابق يبقى بالعربية نفسها، فالطلب المرسل بالإنجليزية يصل إلى الشركات نفسها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic everything looks and works exactly as before this change.",
+          "An invoice notification (issued, paid or cancelled) shows the receipt icon; other notifications keep their icons.",
+          "Each map tab shows its own pins and its own empty card; شركات shows companies and its filter button opens المحافظة.",
+          "Ad cards show the house icon for بيت and فيلا only.",
+          "In English the specialty and request type pickers of a quote request show English names; the request is saved with the Arabic and reaches the companies that offer it.",
+          "Filtering the companies list or the requests list by specialty or type gives the same results in both languages.",
+        ],
+        ar: [
+          "في العربية كل شيء يظهر ويعمل كما كان تماماً قبل هذا التغيير.",
+          "إشعار الفاتورة (إصدار أو تأكيد دفع أو إلغاء) يظهر بأيقونة الفاتورة، وبقية الإشعارات بأيقوناتها.",
+          "كل تبويب في الخريطة يعرض دبابيسه وبطاقة «لا توجد نتائج» الخاصة به، وشركات يعرض الشركات وزر الفلتر فيه يفتح المحافظة.",
+          "بطاقات الإعلانات تظهر بأيقونة البيت لبيت وفيلا فقط.",
+          "في الإنجليزية تظهر قائمتا التخصص ونوع الطلب في طلب عرض السعر بأسماء إنجليزية، ويُحفظ الطلب بالعربية ويصل إلى الشركات التي تقدم الخدمة.",
+          "فلترة قائمة الشركات أو قائمة الطلبات حسب التخصص أو النوع تعطي النتائج نفسها في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the notifications list with an invoice notice, the four map tabs with and without results, home ad cards, a profile's activity badge, and the companies and requests filters.",
+          "Switch to English and send a quote request with an English-named specialty and type; check in the company's requests that it arrived with the Arabic names.",
+          "In English, filter the companies list by a specialty and the company requests list by a specialty and type; compare with the same filters in Arabic.",
+          "Automated: dataNames.spec.ts, NotificationCardIcon.spec.tsx, MapOverlayUI.spec.tsx, MapBottom.spec.tsx, isHouseOrVilla.spec.ts, activityLanguage.spec.ts, requestFiltersLanguage.spec.ts.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: قائمة الإشعارات وفيها إشعار فاتورة، وتبويبات الخريطة الأربعة مع نتائج ومن دونها، وبطاقات الإعلانات في الرئيسية، وشارة النشاط في ملف، وفلاتر الشركات والطلبات.",
+          "بدّل إلى الإنجليزية وأرسل طلب عرض سعر بتخصص ونوع بالإنجليزية، وتأكد في طلبات الشركة أنه وصل بالأسماء العربية.",
+          "في الإنجليزية فلتر قائمة الشركات حسب تخصص، وقائمة طلبات الشركة حسب تخصص ونوع، وقارن مع الفلاتر نفسها بالعربية.",
+          "آلياً: dataNames.spec.ts وNotificationCardIcon.spec.tsx وMapOverlayUI.spec.tsx وMapBottom.spec.tsx وisHouseOrVilla.spec.ts وactivityLanguage.spec.ts وrequestFiltersLanguage.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/i18n-data-labels",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

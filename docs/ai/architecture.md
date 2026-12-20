@@ -96,6 +96,15 @@ most screens are still Arabic only and the choice is behind the
   phones fill in themselves.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
+- **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
+  `placeName()` (`utils/data/locations.ts`) and `categoryName()` /
+  `rentalStatusName()` (`utils/data/propertyCategories.ts`) show the English
+  of a stored Arabic value, from `en/serviceCatalog.json`, `en/locations.json`
+  and `en/propertyCategories.json`. Picker options keep the Arabic as `id`
+  and send the `id`, never the `label`.
+- **Logic never reads the words shown**: decide by a type, an id or the API's
+  enum (a notification's `type`, the map tab's `MapPinType`, a card's
+  `category`), not by Arabic text that will be English in English.
 
 ## Deeper reference
 

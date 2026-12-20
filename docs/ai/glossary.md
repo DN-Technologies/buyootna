@@ -61,3 +61,9 @@ thing. Draft until the owner has reviewed it.
 | موثق | Verified |
 | محافظة / منطقة | Governorate / Area |
 | د.ك | KWD |
+
+Kuwait's place names (`en/locations.json`): governorates as officially
+written in English (Capital, Hawalli, Al Ahmadi, Al Jahra, Al Farwaniyah,
+Mubarak Al-Kabeer); areas in their common spelling without «Al» (Salmiya,
+Jabriya, Rumaithiya), with «Al-» inside people's names (Jaber Al-Ahmad City,
+Abdullah Al-Salem).
