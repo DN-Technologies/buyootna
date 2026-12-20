@@ -218,3 +218,58 @@ export async function takeCoverPhoto(name = 'cover.jpg'): Promise<PickedImage | 
   }
   return coverFrom(await ImagePicker.launchCameraAsync(COVER_PICK), name);
 }
+
+/** A whole photo (no crop) as a JPEG, its long side at most PHOTO_MAX_SIDE. */
+async function toPhoto(
+  result: ImagePicker.ImagePickerResult,
+  name: string,
+): Promise<PickedImage | null> {
+  if (result.canceled || !result.assets[0]) return null;
+  const asset = result.assets[0];
+  try {
+    const context = ImageManipulator.manipulate(asset.uri);
+    const size = shrinkSize(asset.width, asset.height);
+    if (size) context.resize(size);
+    const image = await context.renderAsync();
+    // JPEG whatever was picked: the API takes JPG or PNG, not HEIC
+    const saved = await image.saveAsync({
+      compress: PHOTO_COMPRESS,
+      format: SaveFormat.JPEG,
+    });
+    const base = (asset.fileName || name).replace(/\.\w+$/, '');
+    return { uri: saved.uri, name: `${base}.jpg`, mimeType: 'image/jpeg' };
+  } catch {
+    return toPicked(result, name);
+  }
+}
+
+/**
+ * A document photo (a civil ID's side) or a photo of work done, from the
+ * photo library, uncropped. Null when cancelled.
+ */
+export async function pickPhoto(name = 'photo.jpg'): Promise<PickedImage | null> {
+  return toPhoto(
+    await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 }),
+    name,
+  );
+}
+
+/** The same from the camera; `front` for a selfie. */
+export async function takePhoto(
+  name = 'photo.jpg',
+  options: { front?: boolean } = {},
+): Promise<PickedImage | null> {
+  const { status } = await ImagePicker.requestCameraPermissionsAsync();
+  if (status !== 'granted') {
+    showPermissionDenied('camera');
+    return null;
+  }
+  return toPhoto(
+    await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      quality: 0.9,
+      ...(options.front && { cameraType: ImagePicker.CameraType.front }),
+    }),
+    name,
+  );
+}

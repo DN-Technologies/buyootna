@@ -39,6 +39,7 @@ export function useIdentity() {
   const isIndividual = activeIdentity?.type === 'INDIVIDUAL';
   const isCompany = activeIdentity?.type === 'COMPANY';
   const isOffice = activeIdentity?.type === 'OFFICE';
+  const isProvider = activeIdentity?.type === 'PROVIDER';
   const isBusiness = isCompany || isOffice;
 
   // Identity counts by type
@@ -47,6 +48,7 @@ export function useIdentity() {
       individual: 0,
       company: 0,
       office: 0,
+      provider: 0,
       total: identities.length,
     };
 
@@ -60,6 +62,9 @@ export function useIdentity() {
           break;
         case 'OFFICE':
           counts.office++;
+          break;
+        case 'PROVIDER':
+          counts.provider++;
           break;
       }
     });
@@ -76,6 +81,7 @@ export function useIdentity() {
         INDIVIDUAL: identityCounts.individual,
         COMPANY: identityCounts.company,
         OFFICE: identityCounts.office,
+        PROVIDER: identityCounts.provider,
       }[type];
       return count === 0;
     },
@@ -88,10 +94,12 @@ export function useIdentity() {
       INDIVIDUAL: [],
       COMPANY: [],
       OFFICE: [],
+      PROVIDER: [],
     };
 
     identities.forEach((identity) => {
-      grouped[identity.type].push(identity);
+      // A type this app doesn't know yet is left out, never a crash
+      grouped[identity.type]?.push(identity);
     });
 
     return grouped;
@@ -118,6 +126,8 @@ export function useIdentity() {
         return 'شركة';
       case 'OFFICE':
         return 'مكتب';
+      case 'PROVIDER':
+        return 'مقدم خدمة';
       default:
         return '';
     }
@@ -132,6 +142,8 @@ export function useIdentity() {
         return '#2563EB'; // blue
       case 'OFFICE':
         return '#059669'; // green
+      case 'PROVIDER':
+        return '#C5A36D'; // gold
       default:
         return '#6B7280';
     }
@@ -149,6 +161,7 @@ export function useIdentity() {
     isIndividual,
     isCompany,
     isOffice,
+    isProvider,
     isBusiness,
 
     // Counts
