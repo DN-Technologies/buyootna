@@ -18,13 +18,19 @@ export function useInboxConversations() {
   const token = useAuthStore((state) => state.token);
   const conversations = useChatStore((state) => state.conversations);
   const loadConversations = useChatStore((state) => state.loadConversations);
+  const loadMore = useChatStore((state) => state.loadMoreConversations);
+  const isLoadingMore = useChatStore(
+    (state) => state.isLoadingMoreConversations,
+  );
+  const hasMore = useChatStore((state) => state.hasMoreConversations);
+  const page = useChatStore((state) => state.conversationsPage);
   const receiveMessage = useChatStore((state) => state.receiveMessage);
   const isLoading = useChatStore((state) => state.isLoadingConversations);
 
   // Back from another app: pick up chats that changed meanwhile
-  useReloadOnResume(() => loadConversations(1));
+  useReloadOnResume(() => loadConversations());
   const pullToRefresh = usePullToRefresh(
-    useCallback(() => loadConversations(1, true), [loadConversations]),
+    useCallback(() => loadConversations(true), [loadConversations]),
   );
 
   // "متصل" dots and "يكتب الان..." rows
@@ -41,7 +47,7 @@ export function useInboxConversations() {
   useFocusEffect(
     useCallback(() => {
       if (token) {
-        loadConversations(1);
+        loadConversations();
       }
     }, [token, loadConversations]),
   );
@@ -52,6 +58,11 @@ export function useInboxConversations() {
     // Listen for socket events to update unread count / last message dynamically
     const unsubscribe = socketService.onConversationUpdated((data) => {
       receiveMessage(data.conversationId, data.lastMessage);
+      // A chat not loaded (an old one, or new): it belongs at the top now
+      const { conversations: loaded } = useChatStore.getState();
+      if (!loaded.some((c) => c.id === data.conversationId)) {
+        loadConversations();
+      }
     });
     // The other person received / read a chat: the tick on my last message
     const unsubscribeReceipt = socketService.onConversationReceipt((receipt) =>
@@ -62,12 +73,16 @@ export function useInboxConversations() {
       unsubscribe();
       unsubscribeReceipt();
     };
-  }, [token, receiveMessage]);
+  }, [token, receiveMessage, loadConversations]);
 
   return {
     token,
     conversations,
     isLoading,
+    loadMore,
+    isLoadingMore,
+    hasMore,
+    page,
     pullToRefresh,
     onlineByIdentity,
     typingByConversation,

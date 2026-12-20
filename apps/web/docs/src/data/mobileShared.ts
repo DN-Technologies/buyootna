@@ -3065,6 +3065,47 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/profile-share-links",
     },
     {
+      id: "mobile-chat-list-older-chats",
+      title: {
+        en: "Chats list: older chats load as you scroll",
+        ar: "قائمة المحادثات: المحادثات الأقدم تظهر عند التمرير",
+      },
+      priority: "P1",
+      story: {
+        en: "«محادثاتي» showed only the 20 most recent chats; older ones could be reached only by search. The list now loads 20 more near its end, with a spinner. Coming back to it, or a new message, refreshes the newest chats and keeps the older ones already loaded and the place in the list; pull-to-refresh starts over. «غير المقروء» looks in the older chats when none of the loaded ones is unread. A message in a chat that wasn't loaded brings it to the top. First step of archiving chats.",
+        ar: "كانت «محادثاتي» تعرض أحدث 20 محادثة فقط، ولا يُوصل إلى الأقدم إلا بالبحث. أصبحت القائمة تحمّل 20 محادثة أخرى قرب نهايتها مع مؤشر تحميل. والعودة إليها أو وصول رسالة يحدّث أحدث المحادثات ويُبقي الأقدم المحمّلة وموضعك في القائمة؛ والسحب للتحديث يبدأ من جديد. و«غير المقروء» يبحث في المحادثات الأقدم إن لم يكن بين المحمّلة غير مقروءة. ورسالة في محادثة غير محمّلة ترفعها إلى الأعلى. وهذه أول خطوة في أرشفة المحادثات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With more than 20 chats, scrolling down shows them all, each once.",
+          "Opening an old chat and going back keeps the place in the list.",
+          "A message in an old chat puts it first, with its unread count.",
+          "«غير المقروء» shows an unread chat however old it is.",
+          "After switching profile, only that profile's chats show.",
+        ],
+        ar: [
+          "مع أكثر من 20 محادثة، يُظهر التمرير للأسفل جميعها، كل واحدة مرة.",
+          "فتح محادثة قديمة والرجوع يُبقي موضعك في القائمة.",
+          "رسالة في محادثة قديمة تضعها أولاً مع عدد غير المقروء.",
+          "«غير المقروء» يعرض المحادثة غير المقروءة مهما كانت قديمة.",
+          "بعد تبديل الهوية تظهر محادثاتها فقط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an account with 45 chats, scroll to the end: 45 chats. Open the last one, go back: still at the end.",
+          "From another phone, write in the oldest chat: it jumps to the top.",
+          "Automated: useChatStore.paging.spec.ts, ChatInboxScreen.spec.tsx, chat.service.spec.ts.",
+        ],
+        ar: [
+          "في حساب به 45 محادثة، مرر إلى النهاية: 45 محادثة. افتح الأخيرة وارجع: ما زلت في النهاية.",
+          "من هاتف آخر اكتب في أقدم محادثة: تنتقل إلى الأعلى.",
+          "آلياً: useChatStore.paging.spec.ts وChatInboxScreen.spec.tsx وchat.service.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/chat-list-paging",
+    },
+    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",

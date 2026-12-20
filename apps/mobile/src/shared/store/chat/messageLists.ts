@@ -267,3 +267,36 @@ export function withLastMessage(
   }
   return updated;
 }
+
+/**
+ * The newest page put over the chats already loaded: the older ones stay
+ * below it. A loaded chat that should be on the newest page and isn't has
+ * left the list (its account was blocked, say), so it goes.
+ */
+export function withNewestPage(
+  loaded: ConversationSummary[],
+  newest: ConversationSummary[],
+): ConversationSummary[] {
+  const last = newest[newest.length - 1];
+  if (!last) return [];
+  const ids = new Set(newest.map((c) => c.id));
+  const oldest = Date.parse(last.updatedAt);
+  return [
+    ...newest,
+    ...loaded.filter(
+      (c) => !ids.has(c.id) && Date.parse(c.updatedAt) <= oldest,
+    ),
+  ];
+}
+
+/**
+ * An older page added at the end. A chat that moved up since the page
+ * before was loaded comes twice: it is kept once, where it is.
+ */
+export function withOlderPage(
+  loaded: ConversationSummary[],
+  older: ConversationSummary[],
+): ConversationSummary[] {
+  const ids = new Set(loaded.map((c) => c.id));
+  return [...loaded, ...older.filter((c) => !ids.has(c.id))];
+}

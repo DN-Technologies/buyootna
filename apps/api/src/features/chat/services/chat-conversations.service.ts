@@ -292,16 +292,18 @@ export class ChatConversationsService {
       ],
     };
 
+    // One filter for the page and the total: the app loads pages until
+    // `total` is reached
+    const where: Prisma.ConversationWhereInput = {
+      AND: [
+        ...(mine.AND as Prisma.ConversationWhereInput[]),
+        ...(query?.trim() ? [conversationSearchWhere(identityId, query)] : []),
+        listedFor(identityId),
+      ],
+    };
+
     const conversations = await this.prisma.conversation.findMany({
-      where: {
-        AND: [
-          ...(mine.AND as Prisma.ConversationWhereInput[]),
-          ...(query?.trim()
-            ? [conversationSearchWhere(identityId, query)]
-            : []),
-          listedFor(identityId),
-        ],
-      },
+      where,
       include: {
         property: {
           select: {
@@ -342,7 +344,8 @@ export class ChatConversationsService {
           },
         },
       },
-      orderBy: { updatedAt: 'desc' },
+      // The id settles equal dates, so no chat falls between two pages
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
       skip,
       take: limit,
     });
@@ -422,16 +425,7 @@ export class ChatConversationsService {
       }),
     );
 
-    const total = await this.prisma.conversation.count({
-      // Keep in sync with the list query above: blocked accounts' don't
-      // count, nor an empty chat the other side opened
-      where: {
-        AND: [
-          ...(mine.AND as Prisma.ConversationWhereInput[]),
-          listedFor(identityId),
-        ],
-      },
-    });
+    const total = await this.prisma.conversation.count({ where });
 
     return {
       data: formattedConversations,

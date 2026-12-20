@@ -68,9 +68,19 @@ export interface ChatState {
   // read) — it never gates which messages a screen is allowed to render.
   activeConversationId: string | null;
   isLoadingConversations: boolean;
+  // The list loads 20 chats at a time; older ones as it is scrolled
+  conversationsPage: number;
+  hasMoreConversations: boolean;
+  isLoadingMoreConversations: boolean;
 
   // Actions
-  loadConversations: (page?: number, shouldRefresh?: boolean) => Promise<void>;
+  /**
+   * The newest chats. The older pages already loaded stay below them, so
+   * coming back to the list keeps its place; `reset` starts over.
+   */
+  loadConversations: (reset?: boolean) => Promise<void>;
+  /** The next 20 older chats, if there are any. */
+  loadMoreConversations: () => Promise<void>;
   loadMessages: (
     conversationId: string,
     cursor?: string,
@@ -121,4 +131,7 @@ export const EMPTY_CHAT_STATE = {
   loadErrorConversationIds: {},
   activeConversationId: null,
   isLoadingConversations: false,
+  conversationsPage: 0,
+  hasMoreConversations: false,
+  isLoadingMoreConversations: false,
 } satisfies Partial<ChatState>;
