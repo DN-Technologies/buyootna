@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import OfficeWorkingHours from '@/shared/components/office/OfficeWorkingHours';
 import ReviewCardItem from '@/shared/components/profile/ReviewCardItem';
+import ReviewsHeader from '@/shared/components/profile/ReviewsHeader';
 import ReviewsSummarySection from '@/shared/components/profile/ReviewsSummarySection';
 import { ReviewItem, ReviewSummary } from '@/shared/components/profile/types';
 import { useReviewReport } from '@/shared/hooks/useReviewReport';
@@ -45,13 +46,7 @@ export default function OfficeAboutTab({
         hours={workingHours}
       />
 
-      {/* Reviews Section Header: «الترتيب حسب» is in the summary below
-          (QA: it showed twice) */}
-      <View className="mb-4 flex-row">
-        <Text className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
-          التقييمات
-        </Text>
-      </View>
+      <ReviewsHeader onOpenSort={onOpenSort} />
 
       {/* Rating Breakdown & Share Opinion Button */}
       <ReviewsSummarySection
@@ -59,7 +54,6 @@ export default function OfficeAboutTab({
         totalRatingsCount={reviewSummary.totalRatingsCount}
         ratingBreakdown={reviewSummary.ratingBreakdown}
         onAddReview={onOpenAddReview}
-        onSortPress={onOpenSort}
       />
 
       {/* Reviews List */}

@@ -129,8 +129,11 @@ const GlobalFilterSheet = forwardRef<BottomSheetModal, GlobalFilterSheetProps>(
                     onPress={() => setActiveTab(tab.id)}
                     className="relative items-center px-4 pb-3 pt-1"
                   >
+                    {/* Negative spacing wraps the last letter on Android */}
                     <Text
-                      className={`text-[15px] leading-[22px] tracking-[-0.41px] ${isActive ? 'font-almarai-bold text-[#15304D]' : 'font-almarai text-[#6B6A6A]'}`}
+                      numberOfLines={1}
+                      textBreakStrategy="simple"
+                      className={`px-0.5 text-[15px] leading-[22px] ${isActive ? 'font-almarai-bold text-[#15304D]' : 'font-almarai text-[#6B6A6A]'}`}
                     >
                       {tab.label}
                     </Text>

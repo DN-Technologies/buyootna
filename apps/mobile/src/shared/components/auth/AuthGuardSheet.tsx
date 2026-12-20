@@ -70,7 +70,9 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
             سجل حسابك لنشر الاعلانات، وحفظ العقارات، واضافة التنبيهات، والتواصل بسهولة وحفظ المحادثات.
           </Text>
 
-          {/* Action Buttons Column */}
+          {/* Action Buttons Column. Each label spans its button on one line:
+              sized by its own width, Android could measure it too narrow and
+              drop the last word («تسجيل دخول» → «تسجيل», owner QA) */}
           <View className="w-full gap-3">
             {/* Create Account Button (Primary Navy) */}
             <TouchableOpacity
@@ -78,7 +80,10 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
               onPress={handleSignUp}
               className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
             >
-              <Text className="font-cairo-bold text-[15px] text-white">
+              <Text
+                numberOfLines={1}
+                className="w-full text-center font-cairo-bold text-[15px] text-white"
+              >
                 إنشاء حساب
               </Text>
             </TouchableOpacity>
@@ -89,7 +94,10 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
               onPress={handleLogin}
               className="h-12 w-full items-center justify-center rounded-full border border-[#15304D] bg-white"
             >
-              <Text className="font-cairo-bold text-[15px] text-[#15304D]">
+              <Text
+                numberOfLines={1}
+                className="w-full text-center font-cairo-bold text-[15px] text-[#15304D]"
+              >
                 تسجيل دخول
               </Text>
             </TouchableOpacity>
@@ -100,7 +108,10 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
               onPress={handleDismiss}
               className="w-full items-center justify-center py-2"
             >
-              <Text className="font-cairo-bold text-[14px] text-[#6B6A6A]">
+              <Text
+                numberOfLines={1}
+                className="w-full text-center font-cairo-bold text-[14px] text-[#6B6A6A]"
+              >
                 لاحقاً
               </Text>
             </TouchableOpacity>

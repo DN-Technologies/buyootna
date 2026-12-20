@@ -404,6 +404,13 @@ describe('OfficeProfileScreen', () => {
     });
   });
 
+  // Owner (2026-12-20): only the one across from «التقييمات»
+  it('shows «الترتيب حسب» once, across from «التقييمات»', async () => {
+    const screen = await render(<OfficeProfileScreen />);
+    expect(screen.getAllByText('الترتيب حسب')).toHaveLength(1);
+    expect(screen.getByTestId('reviews-sort')).toBeTruthy();
+  });
+
   // QA: a guest tapping «شارك برأيك» got no sign-in prompt
   describe('«شارك برأيك»', () => {
     beforeEach(() => {
