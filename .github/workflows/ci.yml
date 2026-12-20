@@ -86,9 +86,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The app is forced RTL: text-right on <Text> lands on the left
-      # (docs/ai/context.md rule 6)
-      - name: Check RTL text alignment
+      # In Arabic text-right on <Text> lands on the left, and a fixed
+      # writingDirection 'rtl' is wrong in English (docs/ai/context.md rule 6)
+      - name: Check text direction and alignment
         run: pnpm --filter buyootna lint:rtl
 
       - name: Run Mobile Tests
