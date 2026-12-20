@@ -86,7 +86,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in D2: weights per business, an area picker in the preferences form
 
 ### 17 · D3 Matching insights
-- ☐ Aggregates · ☐ insights screen · ☐ tests · ☐ QA
+- ☑ Aggregates (people sent a story as a match, then viewed, interested, viewing requests; suits now by criterion) · ☑ «المطابقة» screen, card on «العملاء المحتملون» · ☑ tests · ☑ QA (decisions 62–65)
+- Not in D3: deals from lead stages, a daily rollup (E2)
 
 ### 18 · F3 Scheduled stories
 - ☐ SCHEDULED status + `publishAt` · ☐ cron with row claim · ☐ failure handling + notification · ☐ schedule sheet · ☐ studio «مجدولة» (edit/cancel) · ☐ cleanup keeps scheduled media · ☐ tests · ☐ QA
