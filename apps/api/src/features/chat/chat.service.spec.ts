@@ -6,8 +6,12 @@ import { ChatParticipantDisplayService } from './services/chat-participant-displ
 import { PresenceService } from '../../core/trust-signals/presence.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ChatAttachmentsService } from './services/chat-attachments.service';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatProposalsService } from './services/chat-proposals.service';
 import { StoriesMediaService } from '../stories/stories-media.service';
+
+const CALLER = { userId: 'user-1', identityId: 'identity-1' };
+const archive = { isEnabled: jest.fn().mockResolvedValue(false) };
 
 describe('ChatParticipantDisplayService.resolve', () => {
   let displayService: ChatParticipantDisplayService;
@@ -161,6 +165,7 @@ describe('ChatService.findOrCreateConversation', () => {
           },
         },
         { provide: ChatProposalsService, useValue: {} },
+        { provide: ChatArchiveService, useValue: archive },
         { provide: StoriesMediaService, useValue: {} },
       ],
     }).compile();
@@ -353,12 +358,70 @@ describe('ChatService.findOrCreateConversation', () => {
 });
 
 describe('ChatService.getConversations', () => {
+  beforeEach(() => archive.isEnabled.mockResolvedValue(false));
+
+  describe('archived chats', () => {
+    const participantsFilter = (mock: jest.Mock, call = 0) =>
+      (
+        mock.mock.calls as [
+          { where: { AND: { participants: { some: object } }[] } },
+        ][]
+      )[call][0].where.AND[0].participants.some;
+
+    it('no `archived`: every chat, each saying whether it is archived', async () => {
+      archive.isEnabled.mockResolvedValue(true);
+      const result = await service.getConversations(CALLER);
+      expect(participantsFilter(prisma.conversation.findMany)).toEqual({
+        identityId: 'identity-1',
+      });
+      expect(result.data[0]).toMatchObject({ isArchived: false });
+      expect(result.meta).not.toHaveProperty('archived');
+    });
+
+    it('archived=false: the others, with the archive row numbers', async () => {
+      archive.isEnabled.mockResolvedValue(true);
+      prisma.$queryRaw.mockResolvedValue([{ count: 1n }]);
+      const result = await service.getConversations(
+        CALLER,
+        1,
+        20,
+        undefined,
+        false,
+      );
+      expect(participantsFilter(prisma.conversation.findMany)).toEqual({
+        identityId: 'identity-1',
+        archivedAt: null,
+      });
+      expect(participantsFilter(prisma.conversation.findMany, 1)).toEqual({
+        identityId: 'identity-1',
+        archivedAt: { not: null },
+      });
+      expect(result.meta.archived).toEqual({ total: 1, unreadChats: 1 });
+    });
+
+    it('with the flag off: as if nothing were archived', async () => {
+      const result = await service.getConversations(
+        CALLER,
+        1,
+        20,
+        undefined,
+        true,
+      );
+      expect(participantsFilter(prisma.conversation.findMany)).toEqual({
+        identityId: 'identity-1',
+      });
+      expect(result.data[0]).not.toHaveProperty('isArchived');
+      expect(result.meta).not.toHaveProperty('archived');
+    });
+  });
+
   let service: ChatService;
   let prisma: {
     conversation: { count: jest.Mock; findMany: jest.Mock };
     message: { count: jest.Mock };
     identity: { findUnique: jest.Mock };
     userBlock: { findMany: jest.Mock };
+    $queryRaw: jest.Mock;
   };
 
   beforeEach(async () => {
@@ -385,6 +448,7 @@ describe('ChatService.getConversations', () => {
         count: jest.fn().mockResolvedValue(1),
       },
       message: { count: jest.fn().mockResolvedValue(0) },
+      $queryRaw: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -402,6 +466,7 @@ describe('ChatService.getConversations', () => {
           },
         },
         { provide: ChatProposalsService, useValue: {} },
+        { provide: ChatArchiveService, useValue: archive },
         { provide: StoriesMediaService, useValue: {} },
       ],
     }).compile();
@@ -410,7 +475,7 @@ describe('ChatService.getConversations', () => {
   });
 
   it('a search counts only what it finds', async () => {
-    await service.getConversations('identity-1', 1, 20, 'محمد');
+    await service.getConversations(CALLER, 1, 20, 'محمد');
     const where = (mock: jest.Mock) =>
       (mock.mock.calls as [[{ where: { AND: unknown[] } }]])[0][0].where;
     expect(where(prisma.conversation.findMany).AND).toHaveLength(3);
@@ -420,7 +485,7 @@ describe('ChatService.getConversations', () => {
   });
 
   it('lists an empty chat to the one who opened it, and to the other side only once it has a message', async () => {
-    const result = await service.getConversations('identity-1');
+    const result = await service.getConversations(CALLER);
 
     // The earlier QA guard still holds: a chat opened by a "contact" tap
     // shows in its opener's list before any message. And (QA High) the
@@ -455,7 +520,7 @@ describe('ChatService.getConversations', () => {
 
   it('leaves out conversations with accounts this one blocked, in the list and the total', async () => {
     prisma.userBlock.findMany.mockResolvedValue([{ blockedUserId: 'user-9' }]);
-    await service.getConversations('identity-1');
+    await service.getConversations(CALLER);
     const hidden = {
       participants: { none: { identity: { userId: { in: ['user-9'] } } } },
     };

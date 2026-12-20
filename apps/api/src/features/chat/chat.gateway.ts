@@ -196,6 +196,19 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     target.emit('conversation_receipt', payload);
   }
 
+  /**
+   * A persona archived or unarchived a chat: its own devices follow. Only to
+   * its room, never the conversation's, so the other side can't tell.
+   */
+  emitArchived(
+    identityId: string,
+    update: { conversationId: string; archived: boolean },
+  ) {
+    this.server
+      .to(`identity:${identityId}`)
+      .emit('conversation_archived', update);
+  }
+
   /** Marks what was waiting for this persona as delivered and says so. */
   async deliverWaiting(identityId: string) {
     try {
@@ -259,6 +272,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
               .map((s) => (s.data as SocketIdentity)?.identityId)
               .filter((id): id is string => !!id),
           ),
+          answersOffer: !!countered,
         }),
       )
       .catch(() => undefined);

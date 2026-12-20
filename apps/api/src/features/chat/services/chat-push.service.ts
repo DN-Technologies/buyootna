@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { MessageType } from '@prisma/client';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import { PushService } from 'src/core/push/push.service';
+import { ChatArchiveService } from './chat-archive.service';
 import { ChatParticipantDisplayService } from './chat-participant-display.service';
 import { proposalSummary } from './chat-proposal-format';
 
@@ -33,6 +34,9 @@ export interface ChatPushInput {
   };
   // Personas with the conversation open right now: they see it live, so no push
   viewingIdentityIds: Set<string>;
+  // A counter-offer answers the recipient's own offer: pushed even when
+  // they archived the chat, like the other answers
+  answersOffer?: boolean;
 }
 
 /** "عمارة للبيع" for the ad a conversation started from. */
@@ -98,7 +102,7 @@ export function chatPushBody(
  * currently using the recipient persona get it (a device on another persona
  * of the same account doesn't, like the inbox), an account that turned app
  * notifications off is skipped, and so is anyone already looking at the
- * conversation. Best-effort: never throws.
+ * conversation or who archived it. Best-effort: never throws.
  */
 @Injectable()
 export class ChatPushService {
@@ -108,6 +112,7 @@ export class ChatPushService {
     private readonly prisma: PrismaService,
     private readonly push: PushService,
     private readonly display: ChatParticipantDisplayService,
+    private readonly archive: ChatArchiveService,
   ) {}
 
   // Push tokens of devices using these personas, if app notifications are on
@@ -201,14 +206,26 @@ export class ChatPushService {
     try {
       const participants = await this.prisma.conversationParticipant.findMany({
         where: { conversationId: input.conversationId },
-        select: { identityId: true },
+        select: {
+          identityId: true,
+          archivedAt: true,
+          identity: { select: { userId: true } },
+        },
       });
-      const recipientIds = participants
-        .map((p) => p.identityId)
-        .filter(
-          (id) =>
-            id !== input.senderIdentityId && !input.viewingIdentityIds.has(id),
-        );
+      const recipientIds: string[] = [];
+      for (const p of participants) {
+        if (p.identityId === input.senderIdentityId) continue;
+        if (input.viewingIdentityIds.has(p.identityId)) continue;
+        // «المؤرشفة» is silent
+        if (
+          p.archivedAt &&
+          !input.answersOffer &&
+          (await this.archive.isEnabled(p.identity.userId))
+        ) {
+          continue;
+        }
+        recipientIds.push(p.identityId);
+      }
       const tokens = await this.tokensFor(
         await this.wantingMessages(recipientIds),
       );

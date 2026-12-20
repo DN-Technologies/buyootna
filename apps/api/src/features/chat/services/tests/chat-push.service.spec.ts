@@ -1,5 +1,6 @@
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import { PushService } from 'src/core/push/push.service';
+import { ChatArchiveService } from '../chat-archive.service';
 import { ChatParticipantDisplayService } from '../chat-participant-display.service';
 import {
   CHAT_PUSH_CHANNEL,
@@ -19,6 +20,7 @@ describe('ChatPushService', () => {
   };
   let push: { sendToTokens: jest.Mock };
   let display: { resolve: jest.Mock };
+  let archive: { isEnabled: jest.Mock };
   let service: ChatPushService;
 
   const send = (
@@ -56,11 +58,69 @@ describe('ChatPushService', () => {
     display = {
       resolve: jest.fn().mockResolvedValue({ name: 'Ebrahim', avatarUrl: '' }),
     };
+    archive = { isEnabled: jest.fn().mockResolvedValue(true) };
     service = new ChatPushService(
       prisma as unknown as PrismaService,
       push as unknown as PushService,
       display as unknown as ChatParticipantDisplayService,
+      archive as unknown as ChatArchiveService,
     );
+  });
+
+  describe('a chat the recipient archived', () => {
+    beforeEach(() =>
+      prisma.conversationParticipant.findMany.mockResolvedValue([
+        { identityId: 'me', identity: { userId: 'u-me' } },
+        {
+          identityId: 'them',
+          archivedAt: new Date(),
+          identity: { userId: 'u-them' },
+        },
+      ]),
+    );
+
+    it('a new message is silent', async () => {
+      await send();
+      expect(archive.isEnabled).toHaveBeenCalledWith('u-them');
+      expect(push.sendToTokens).not.toHaveBeenCalled();
+    });
+
+    it('pushes again once the flag is off for them', async () => {
+      archive.isEnabled.mockResolvedValue(false);
+      await send();
+      expect(push.sendToTokens).toHaveBeenCalledTimes(1);
+    });
+
+    it('a counter-offer, an answer to their offer, still pushes', async () => {
+      await send({ answersOffer: true });
+      expect(push.sendToTokens).toHaveBeenCalledTimes(1);
+    });
+
+    it('so do answers and viewing reminders', async () => {
+      await service.notifyIdentities(['them'], {
+        conversationId: 'c1',
+        body: 'تم قبول عرضك',
+        title: 'Ebrahim',
+      });
+      expect(push.sendToTokens).toHaveBeenCalledTimes(1);
+    });
+
+    it("the sender's own archive silences nobody else", async () => {
+      prisma.conversationParticipant.findMany.mockResolvedValue([
+        {
+          identityId: 'me',
+          archivedAt: new Date(),
+          identity: { userId: 'u-me' },
+        },
+        {
+          identityId: 'them',
+          archivedAt: null,
+          identity: { userId: 'u-them' },
+        },
+      ]);
+      await send();
+      expect(push.sendToTokens).toHaveBeenCalledTimes(1);
+    });
   });
 
   it("pushes to the recipient persona's devices, never the sender", async () => {
