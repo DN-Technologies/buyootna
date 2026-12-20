@@ -59,12 +59,18 @@ jest.mock('@/shared/components/skeletons/ChatSkeleton', () => 'ChatSkeleton');
 // The row's slide is native: its action is shown as if slid open
 jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
   const { View } = require('react-native');
-  return ({ children, renderLeftActions, renderRightActions }: any) => (
-    <View>
-      {children}
-      {(renderLeftActions ?? renderRightActions)()}
-    </View>
-  );
+  return function Swipeable({
+    children,
+    renderLeftActions,
+    renderRightActions,
+  }: any) {
+    return (
+      <View>
+        {children}
+        {(renderLeftActions ?? renderRightActions)()}
+      </View>
+    );
+  };
 });
 jest.mock('@/shared/utils/alert', () => ({
   showAlert: (...args: unknown[]) => mockAlert(...args),
