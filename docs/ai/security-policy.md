@@ -43,6 +43,44 @@ access.
 `apps/web/admin`) is a security-sensitive change, not a routine feature
 change. Flag it explicitly and be conservative about scope.
 
+### Roles and permissions (since `feat/admin-roles-audit`)
+
+- `isAdmin` still means "may enter the admin at all"; what an admin may do
+  is the union of their roles (`AdminRole`, `AdminRoleAssignment`). The
+  permission keys are a fixed list in
+  `src/features/admin/access/admin-permissions.ts`; a key in a role that
+  isn't in that list grants nothing.
+- Every `/admin` controller uses `AdminApi()`, which runs
+  `AdminPermissionsGuard` after `AdminGuard`. Every route names its
+  permission with `@RequirePermission(...)` (or `@AdminSelf()` for the
+  admin's own data); an untagged route is refused, and
+  `admin-route-permissions.spec.ts` fails on it, wherever the controller is
+  registered. Never add an `/admin` route without a permission.
+- Only an Owner assigns roles, the last Owner can't be removed, and every
+  change is audited in the same transaction. The migration made every
+  existing admin Owner (provisional until the owner settles decision D2);
+  an account made admin later has no role until an Owner gives one.
+- Emergency switch: `ADMIN_PERMISSIONS_ENFORCED=false` in the server's
+  `apps/api/.env` lets any admin through tagged routes, as before roles.
+  For a lock-out only; turn it back off at once.
+- The portal hides what a role can't use; that's never the check.
+
+### The admin audit log (`AdminAuditEvent`)
+
+- Append-only: database triggers refuse UPDATE, DELETE and TRUNCATE, and
+  set `seq`, `at`, `prevHash` and `hash` (SHA-256 chain) on insert.
+  `admin_audit_verify()` / `GET /admin/audit/verify` check the chain. No
+  foreign keys, so deleting a user deletes nothing from it. Don't disable
+  the triggers, and don't add a code path that edits or deletes rows.
+- The database role the app uses owns the table, so it could still drop the
+  triggers; the chain makes such an edit visible, it doesn't prevent it.
+  Removing the newest rows isn't detectable by the chain alone.
+- Write sensitive actions with `AdminAuditLogService.record(params, tx)`
+  in the action's transaction (no entry, no change). `log()` is for actions
+  already done; its failures go to the error log and Sentry, never silent.
+- Keep PII out of entries about deleted accounts (the log can't be edited).
+- The testing portal's wipe keeps `AdminRole` and `AdminAuditEvent`.
+
 ### Moderation (App Store Guideline 1.2)
 
 Reports and blocks are a 24-hour commitment to Apple: every new report

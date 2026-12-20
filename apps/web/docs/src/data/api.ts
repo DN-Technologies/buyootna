@@ -9,6 +9,92 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-admin-permissions",
+      title: {
+        en: "Admin roles and permissions, checked on the server for every /admin route",
+        ar: "أدوار المشرفين وصلاحياتهم، يتحقق منها الخادم في كل مسار /admin",
+      },
+      priority: "P0",
+      story: {
+        en: "Tables AdminRole (key, name, permissions[], isSystem) and AdminRoleAssignment (userId, roleId, grantedById; onDelete Restrict on the user), migration 20261222100000_admin_roles_audit (additive). Permission keys are a fixed list in code (`area.action`, 29 keys: admin-permissions.ts; growth.analytics.view is for GET /admin/analytics/*); unknown keys in a role grant nothing; the Owner holds every key. The migration seeds nine roles (المالك، مدير عام، مشرف المحتوى، مراجع التوثيق، المالية، الدعم، محلل، مشاهدة فقط، مسؤول الفريق) and makes every isAdmin account Owner, so nothing changes until roles are assigned (provisional, decision D2). AdminApi() now runs AuthGuard('jwt') → AdminGuard (isAdmin) → AdminPermissionsGuard: each route names its permission with @RequirePermission; a route without one is refused (403), and admin-route-permissions.spec.ts fails the build on it. Missing permission: 403 { code: ADMIN_PERMISSION_REQUIRED, required: [...] }. Rights are cached 30 s per admin and cleared on a role change. New: GET /admin/me (any admin: roles, permissions, isOwner), GET /admin/team and GET /admin/roles (team.view), PUT /admin/team/:userId/roles { roleKeys } (team.manage, and the caller must be an Owner; 409 LAST_OWNER if no Owner would remain; 400 for an unknown role or a non-admin account; audited in the same transaction with before/after). Kill switch: ADMIN_PERMISSIONS_ENFORCED=false in the server's .env lets any admin through tagged routes (as before roles); untagged routes stay refused. The dev seed and the testing portal's wipe give their admin the Owner role.",
+        ar: "جدولا AdminRole وAdminRoleAssignment (الترحيل 20261222100000_admin_roles_audit، إضافي فقط). مفاتيح الصلاحيات قائمة ثابتة في الكود (29 مفتاحاً بصيغة المجال.الإجراء)، والمفتاح غير المعروف في دور لا يمنح شيئاً، والمالك يملك كل المفاتيح. الترحيل ينشئ تسعة أدوار ويجعل كل حساب مشرف مالكاً، فلا يتغير شيء حتى تُسند الأدوار (مؤقت حتى القرار D2). وصار AdminApi() يمرر كل طلب على JWT ثم isAdmin ثم AdminPermissionsGuard: كل مسار يسمي صلاحيته بـ@RequirePermission، والمسار بلا صلاحية يُرفض (403) واختبار admin-route-permissions.spec.ts يفشل بسببه. ونقص الصلاحية: 403 بالرمز ADMIN_PERMISSION_REQUIRED. والجديد: GET /admin/me لكل مشرف، وGET /admin/team وGET /admin/roles (team.view)، وPUT /admin/team/:userId/roles (team.manage والمنفذ مالك؛ 409 LAST_OWNER إن لم يبق مالك؛ 400 لدور غير معروف أو حساب غير مشرف؛ ويُسجل في المعاملة نفسها مع قبل وبعد). ومفتاح الطوارئ ADMIN_PERMISSIONS_ENFORCED=false في ملف .env للخادم يسمح لأي مشرف بالمسارات الموسومة كما كان قبل الأدوار. وبيانات التطوير ومسح بوابة الاختبار يعطيان مشرفهما دور المالك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After migrate deploy: SELECT count(*) of Owner assignments equals the number of isAdmin accounts.",
+          "An Owner gets 200 on every /admin route they got 200 on before.",
+          "A Moderator gets 403 ADMIN_PERMISSION_REQUIRED on GET /admin/subscriptions and GET /admin/users/export, and 200 on GET /admin/reports.",
+          "An account made isAdmin after the migration gets 403 on every /admin route but GET /admin/me.",
+          "PUT /admin/team/:id/roles by a non-Owner: 403; removing the last Owner: 409 LAST_OWNER, nothing changed.",
+          "A role change takes effect on the target's next request.",
+          "A non-admin still gets 403 on all of /admin.",
+        ],
+        ar: [
+          "بعد الترحيل: عدد إسنادات المالك يساوي عدد حسابات المشرفين.",
+          "المالك يحصل على 200 في كل مسار /admin كان يحصل فيه على 200 من قبل.",
+          "مشرف المحتوى يحصل على 403 ADMIN_PERMISSION_REQUIRED في GET /admin/subscriptions وGET /admin/users/export، و200 في GET /admin/reports.",
+          "الحساب الذي صار مشرفاً بعد الترحيل يحصل على 403 في كل مسارات /admin عدا GET /admin/me.",
+          "PUT /admin/team/:id/roles من غير المالك: 403؛ وإزالة آخر مالك: 409 LAST_OWNER دون أي تغيير.",
+          "تغيير الدور يسري من طلب المشرف التالي.",
+          "غير المشرف ما زال يحصل على 403 في كل /admin.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: admin-route-permissions.spec.ts (every route tagged), admin-permissions.spec.ts (seed SQL equals the code), admin-permissions.guard.spec.ts, admin-access.service.spec.ts.",
+          "Dev server, curl with two admin tokens: Owner assigns moderator, then the moderator calls /admin/subscriptions (403) and /admin/reports (200).",
+        ],
+        ar: [
+          "آلياً: admin-route-permissions.spec.ts وadmin-permissions.spec.ts وadmin-permissions.guard.spec.ts وadmin-access.service.spec.ts.",
+          "خادم التطوير بـcurl ورمزي مشرفين: المالك يسند مشرف المحتوى، ثم يستدعي المشرف /admin/subscriptions (403) و/admin/reports (200).",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
+    {
+      id: "api-admin-audit-log",
+      title: {
+        en: "An admin audit log that can be trusted: append-only, hash-chained, written with the action",
+        ar: "سجل تدقيق للإدارة يمكن الوثوق به: إضافة فقط، بسلسلة تجزئة، ويُكتب مع الإجراء",
+      },
+      priority: "P0",
+      story: {
+        en: "Table AdminAuditEvent (seq, at, actorType, actorUserId, actorRoleKeys, ip, userAgent, action, targetType, targetId, targetUserId, reason, metadata, legacyLogId, prevHash, hash), plain ids with no foreign keys, so deleting a user deletes nothing from it. Database triggers: on INSERT, under a lock, seq, the server time (UTC), prevHash (the previous row's hash) and hash (SHA-256 over the row) are set, whatever the caller sent; UPDATE, DELETE and TRUNCATE are refused. admin_audit_verify() recomputes the chain; GET /admin/audit/verify returns { ok, checked, firstBrokenSeq, problem }. GET /admin/audit (audit.view): filters actorUserId, action, targetType, targetId, targetUserId, ip, from (inclusive), to (exclusive), page, limit ≤ 100, newest first. The migration copies every AdminActionLog row in (original time, legacyLogId); AdminActionLog is still written for its actions, so GET /admin/logs and the user's السجل tab are unchanged. New entries: ADMIN_SIGNED_IN and ADMIN_SIGN_IN_FAILED (any sign-in to an admin account, with IP), USERS_EXPORTED (before the CSV is sent: filters, rowCount; no entry, no file), ADMIN_ROLES_CHANGED, USER_DELETED (no name, email or phone kept). User status changes, deletes and role changes are written in the action's transaction: if the entry fails, the action is rolled back. Other actions are logged after the fact; a failed write no longer disappears: it is an error log line and a Sentry event. The testing portal's wipe keeps AdminRole and AdminAuditEvent.",
+        ar: "جدول AdminAuditEvent بمعرفات نصية بلا مفاتيح خارجية، فحذف مستخدم لا يحذف منه شيئاً. ومحفزات قاعدة البيانات: عند الإضافة، وتحت قفل، تُضبط seq ووقت الخادم (UTC) وتجزئة الصف السابق وتجزئة الصف (SHA-256) مهما أرسل المستدعي؛ وتُرفض UPDATE وDELETE وTRUNCATE. وadmin_audit_verify() تعيد حساب السلسلة، وGET /admin/audit/verify يعيد ok وعدد المفحوص وأول صف منقطع. وGET /admin/audit (audit.view) بفلاتر المنفذ والإجراء والعنصر والحساب والـIP والتاريخ، الأحدث أولاً. والترحيل ينسخ كل صفوف AdminActionLog (بوقتها الأصلي)، ويبقى AdminActionLog يُكتب لإجراءاته، فلا تتغير GET /admin/logs ولا تبويب السجل. والإدخالات الجديدة: دخول مشرف ومحاولة دخول فاشلة (مع الـIP)، وتصدير الحسابات (قبل إرسال الملف: الفلاتر وعدد الصفوف؛ بلا إدخال لا ملف)، وتغيير الأدوار، وحذف حساب (دون اسم أو بريد أو هاتف). وتغيير حالة الحساب والحذف وتغيير الأدوار تُكتب في معاملة الإجراء نفسها: إن فشل الإدخال أُلغي الإجراء. وباقي الإجراءات تُسجل بعد حدوثها، والفشل لم يعد صامتاً: سطر خطأ وحدث في Sentry. ومسح بوابة الاختبار يُبقي AdminRole وAdminAuditEvent.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "UPDATE, DELETE or TRUNCATE on \"AdminAuditEvent\" fails with «AdminAuditEvent is append-only».",
+          "GET /admin/audit/verify: ok true; after a row is changed with the trigger disabled (throwaway DB only), ok false with that row's seq.",
+          "Every AdminActionLog row before the migration is in GET /admin/audit with its original date.",
+          "GET /admin/users/export writes USERS_EXPORTED with the filters, rowCount and the caller's IP.",
+          "An admin sign-in writes ADMIN_SIGNED_IN with the IP; a wrong password on an admin account ADMIN_SIGN_IN_FAILED.",
+          "If the audit write fails during DELETE /admin/users/:id, the API answers 500 and the user still exists.",
+          "Parallel audited requests never fork the chain (each prevHash is used once).",
+        ],
+        ar: [
+          "أي UPDATE أو DELETE أو TRUNCATE على AdminAuditEvent يفشل برسالة append-only.",
+          "GET /admin/audit/verify يعيد ok؛ وبعد تعديل صف بتعطيل المحفز (على قاعدة تجريبية فقط) يعيد false برقم ذلك الصف.",
+          "كل صفوف AdminActionLog السابقة للترحيل موجودة في GET /admin/audit بتواريخها.",
+          "GET /admin/users/export يكتب USERS_EXPORTED بالفلاتر وعدد الصفوف والـIP.",
+          "دخول المشرف يكتب ADMIN_SIGNED_IN بالـIP، وكلمة مرور خاطئة لحساب مشرف تكتب ADMIN_SIGN_IN_FAILED.",
+          "إن فشلت كتابة السجل أثناء DELETE /admin/users/:id يرد الخادم 500 ويبقى المستخدم.",
+          "الطلبات المتوازية لا تفرّع السلسلة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: admin-audit-log.service.spec.ts, admin-users.service.spec.ts (status and delete in the transaction; a failed entry deletes nothing).",
+          "Dev server, after migrate deploy: export the users CSV, then GET /admin/audit?action=USERS_EXPORTED and GET /admin/audit/verify.",
+        ],
+        ar: [
+          "آلياً: admin-audit-log.service.spec.ts وadmin-users.service.spec.ts.",
+          "خادم التطوير بعد الترحيل: صدّر CSV الحسابات ثم GET /admin/audit?action=USERS_EXPORTED وGET /admin/audit/verify.",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
+    {
       id: "api-office-ad-settings",
       title: {
         en: "GET/PATCH /offices/me/ad-settings: an office's ad switches, and the ad expiry notice",
@@ -55,6 +141,7 @@ export const api: DocSection = {
           "PERCENT 0 = only testers; 100 = every signed-in account; the same account keeps its answer between calls.",
           "ON: true signed out too.",
           "A non-admin gets 403 on /admin/feature-flags; a bad key 400; a duplicate 409.",
+          "An admin needs flags.view to list flags and flags.edit to create or change one (403 ADMIN_PERMISSION_REQUIRED otherwise).",
           "Every create/change appears in سجل العمليات as «تعديل مفتاح ميزة».",
         ],
         ar: [
@@ -63,6 +150,7 @@ export const api: DocSection = {
           "النسبة 0 للمختبرين فقط و100 لكل المسجلين، والحساب نفسه يبقى على نتيجته.",
           "«مفعّل للجميع» يشمل غير المسجلين.",
           "غير المشرف يرد 403، والمفتاح غير الصالح 400، والمكرر 409.",
+          "المشرف يحتاج flags.view للعرض وflags.edit للإنشاء والتعديل (وإلا 403).",
           "كل تغيير يظهر في سجل العمليات.",
         ],
       },
@@ -76,7 +164,7 @@ export const api: DocSection = {
           "خادم التطوير: إنشاء مفتاح من admin.dev وتجربة /config/flags مسجلاً وغير مسجل.",
         ],
       },
-      updatedIn: "feat/feature-flags",
+      updatedIn: "feat/admin-roles-audit",
     },
     {
       id: "api-environment-health-and-dev-messaging",
