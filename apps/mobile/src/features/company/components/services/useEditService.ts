@@ -2,7 +2,6 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { DESCRIPTION_MAX_LENGTH } from '@/features/company/components/add-service/useAddService';
 import { useMyCompanyServices } from '@/features/company/hooks/useMyCompanyServices';
 import type { MyCompanyService, ServicesUpdate } from '@/shared/api/company.service';
 import { showAlert } from '@/shared/utils/alert';
@@ -13,7 +12,7 @@ import { serviceVisibilityMessage, useServicesToast } from './useServicesToast';
 
 /**
  * تعديل الخدمة (Figma 4410:170024): the whole service's switch, each
- * sub-service's switch, and the description, saved together with «حفظ
+ * sub-service's switch and its own description, saved together with «حفظ
  * التغييرات». Deleting a sub-service (after its confirmation) is
  * immediate.
  */
@@ -25,7 +24,7 @@ export function useEditService() {
 
   const [isVisible, setIsVisible] = useState(true);
   const [hidden, setHidden] = useState<Record<string, boolean>>({});
-  const [description, setDescription] = useState('');
+  const [descriptions, setDescriptions] = useState<Record<string, string>>({});
   const [isExpanded, setIsExpanded] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -39,7 +38,9 @@ export function useEditService() {
       setHidden(
         Object.fromEntries(data.services.map((s) => [s.id, !!s.isHidden])),
       );
-      setDescription(data.description ?? '');
+      setDescriptions(
+        Object.fromEntries(data.services.map((s) => [s.id, s.description ?? ''])),
+      );
       setLoaded(true);
     }
   }, [data, loaded]);
@@ -52,29 +53,37 @@ export function useEditService() {
         data.services.map((s) => [s.id, current[s.id] ?? !!s.isHidden]),
       ),
     );
+    setDescriptions((current) =>
+      Object.fromEntries(
+        data.services.map((s) => [s.id, current[s.id] ?? s.description ?? '']),
+      ),
+    );
   }, [data.services, loaded]);
 
   const patch = useMemo((): ServicesUpdate => {
     const changes: ServicesUpdate = {};
     if (isVisible === data.servicesHidden) changes.servicesHidden = !isVisible;
-    if (description.trim() !== (data.description ?? '')) {
-      changes.description = description.trim();
-    }
-    const rows = data.services
-      .filter((s) => s.id in hidden && hidden[s.id] !== !!s.isHidden)
-      .map((s) => ({ id: s.id, isHidden: hidden[s.id] }));
+    const rows = data.services.flatMap((s) => {
+      const text = descriptions[s.id]?.trim();
+      const row = {
+        ...(s.id in hidden &&
+          hidden[s.id] !== !!s.isHidden && { isHidden: hidden[s.id] }),
+        ...(text !== undefined &&
+          text !== (s.description ?? '') && { description: text }),
+      };
+      return Object.keys(row).length ? [{ id: s.id, ...row }] : [];
+    });
     if (rows.length) changes.rows = rows;
     return changes;
-  }, [isVisible, description, hidden, data]);
+  }, [isVisible, descriptions, hidden, data]);
 
   const isDirty = Object.keys(patch).length > 0;
-  const isValid = description.length <= DESCRIPTION_MAX_LENGTH;
 
   const toggleRow = (id: string) =>
     setHidden((current) => ({ ...current, [id]: !current[id] }));
 
   const save = async () => {
-    if (!isDirty || !isValid || isSaving) return;
+    if (!isDirty || isSaving) return;
     setIsSaving(true);
     try {
       await updateServices(patch);
@@ -126,11 +135,12 @@ export function useEditService() {
     setIsVisible,
     hidden,
     toggleRow,
-    description,
-    setDescription,
+    descriptions,
+    setDescription: (id: string, value: string) =>
+      setDescriptions((current) => ({ ...current, [id]: value })),
     isExpanded,
     toggleExpanded: () => setIsExpanded((v) => !v),
-    canSave: isDirty && isValid && !isSaving,
+    canSave: isDirty && !isSaving,
     save,
     toDelete,
     deleteSheetRef,
