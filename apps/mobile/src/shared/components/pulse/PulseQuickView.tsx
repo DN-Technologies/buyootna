@@ -14,6 +14,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { PulseItem } from '@/shared/api/pulse.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
 import { PULSE_TONE_COLORS, pulseView } from './pulseItems';
 
@@ -156,7 +157,7 @@ export default function PulseQuickView({
                     </Text>
                   </View>
                   <View className="size-[26px] items-center justify-center rounded-full bg-[#F6F7F9]">
-                    <Feather name="chevron-left" size={15} color={NAVY} />
+                    <Feather name={FORWARD_CHEVRON} size={15} color={NAVY} />
                   </View>
                 </TouchableOpacity>
               );

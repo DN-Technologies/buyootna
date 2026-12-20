@@ -23,6 +23,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 import type { PropertyDto } from '@/types/feed';
 
 const CLOSE_ICON = require('@/assets/icons/services/close.svg');
@@ -206,7 +207,7 @@ const SuggestPropertySheet = forwardRef<
       <View className="flex-row items-center px-4 py-1.5" style={{ gap: 8 }}>
         <Text
           className="flex-1 font-cairo-semibold text-[18px] leading-[23px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           اقترح العقار لعميل
         </Text>
@@ -231,7 +232,7 @@ const SuggestPropertySheet = forwardRef<
             placeholder="ابحث عن فرد، أومكتب عقاري"
             placeholderTextColor="#989898"
             className="flex-1 font-cairo text-[13px] text-[#111111]"
-            style={{ writingDirection: 'rtl', textAlign: 'right' }}
+            style={INPUT_DIR}
           />
         </View>
       </View>
@@ -278,7 +279,7 @@ const SuggestPropertySheet = forwardRef<
                   <Text
                     numberOfLines={1}
                     className="shrink font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {person.name}
                   </Text>

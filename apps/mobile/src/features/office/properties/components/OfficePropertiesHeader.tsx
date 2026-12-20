@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
+
 interface OfficePropertiesHeaderProps {
   title: string;
   onMenuPress?: () => void;
@@ -28,7 +30,7 @@ export default function OfficePropertiesHeader({
         >
           <Image
             source={require('@/assets/icons/office-properties/header-back.svg')}
-            style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+            style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
           />
         </TouchableOpacity>
       ) : (

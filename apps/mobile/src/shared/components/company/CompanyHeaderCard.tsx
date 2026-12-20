@@ -15,6 +15,7 @@ import {
 import { normalizeServiceAreas, readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyHeaderData {
   id: string;
@@ -125,7 +126,7 @@ export default function CompanyHeaderCard({
           <Text
             testID="company-specialty"
             className="mb-1 font-cairo-semibold text-[13px] text-[#15304D]"
-            style={{ writingDirection: 'rtl', lineHeight: 20 }}
+            style={{ ...TEXT_DIR, lineHeight: 20 }}
           >
             {company.specialty.trim()}
           </Text>
@@ -159,7 +160,7 @@ export default function CompanyHeaderCard({
         {/* Bio / Description */}
         {company.bio && (
           <Text className="mb-3 font-cairo text-[14px] leading-[20px] text-[#A0A0A0]"
-            style={{writingDirection: "rtl"}}
+            style={CONTENT_TEXT}
           >
             {company.bio}
           </Text>

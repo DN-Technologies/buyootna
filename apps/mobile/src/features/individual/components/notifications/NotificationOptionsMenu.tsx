@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import { AppNotification } from '@/shared/api/notifications.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface NotificationOptionsMenuProps {
   visible: boolean;
@@ -67,7 +68,7 @@ export default function NotificationOptionsMenu({
           >
             <Text
               className="font-cairo text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {notification.isRead ? 'تعليم كغير مقروء' : 'تعليم كمقروء'}
             </Text>
@@ -84,7 +85,7 @@ export default function NotificationOptionsMenu({
           >
             <Text
               className="font-cairo text-[14px] text-[#9C1E28]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               حذف
             </Text>

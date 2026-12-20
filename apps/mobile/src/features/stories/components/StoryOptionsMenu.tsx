@@ -1,6 +1,8 @@
 import { type ReactNode,useEffect, useRef } from 'react';
 import { Animated, BackHandler, Pressable, Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface StoryMenuItem {
   key: string;
   label: string;
@@ -91,7 +93,7 @@ export default function StoryOptionsMenu({
               className="flex-1 font-cairo-medium text-[16px]"
               style={{
                 color: item.destructive ? MENU_RED : '#FFFFFF',
-                writingDirection: 'rtl',
+                ...TEXT_DIR,
                 lineHeight: 24,
                 includeFontPadding: false,
                 textAlignVertical: 'center',

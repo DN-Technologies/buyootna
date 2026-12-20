@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import {
   dateToTime,
   DAY_NAMES,
@@ -161,7 +162,7 @@ export default function WorkingHoursEditor({
               <View className="flex-row items-center justify-between">
                 <Text
                   className="font-cairo-semibold text-[15px] leading-[24px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {DAY_NAMES[day.day]}
                 </Text>

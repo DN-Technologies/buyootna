@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface RequestDetailsAttachmentsProps {
   images?: string[];
   totalAttachmentsCount?: number;
@@ -27,7 +29,7 @@ export default function RequestDetailsAttachments({
       <Text
         testID="request-details-attachments-title"
         className="mb-2.5 font-cairo-bold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         الصور المرفقة
       </Text>

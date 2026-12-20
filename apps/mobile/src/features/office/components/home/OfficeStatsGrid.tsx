@@ -2,6 +2,8 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { OfficeDashboardStats } from '../../types';
 
 interface OfficeStatsGridProps {
@@ -47,13 +49,13 @@ function StatTile({
       <View className="w-full items-start gap-0.5">
         <Text
           className="font-cairo-medium text-[16px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         <Text
           className="font-cairo text-[12px] leading-[15px] text-[#15A72B]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {subtitle}
         </Text>

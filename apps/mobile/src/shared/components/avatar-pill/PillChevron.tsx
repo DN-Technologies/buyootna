@@ -3,6 +3,8 @@ import type { ViewStyle } from 'react-native';
 import { TouchableOpacity } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
+
 interface PillChevronProps {
   open: boolean;
   // Its turn and its nudge, driven by the pill
@@ -25,7 +27,7 @@ export default function PillChevron({ open, chevronStyle, onPress }: PillChevron
       <Animated.View style={chevronStyle}>
         <Image
           source={require('@/assets/icons/home/topbar/chevron.svg')}
-          style={{ width: 14, height: 14 }}
+          style={{ width: 14, height: 14, ...MIRROR_IN_LTR }}
           contentFit="contain"
         />
       </Animated.View>

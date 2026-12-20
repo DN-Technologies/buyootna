@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   LockedDropdown,
@@ -17,8 +18,6 @@ import type { SubmitVerificationForm } from './useSubmitVerification';
 
 // The fields of «تقديم طلب توثيق» (Figma 10541:181051) and of its renewal
 // (10541:181415)
-
-const RTL = { writingDirection: 'rtl' } as const;
 
 type Props = { form: SubmitVerificationForm };
 
@@ -43,7 +42,7 @@ export function NewRequestFields({ form }: Props) {
           />
           <Text
             className="font-cairo-regular text-[12px] text-[#6B6A6A]"
-            style={{ lineHeight: 20, ...RTL }}
+            style={{ lineHeight: 20, ...TEXT_DIR }}
           >
             التخصص المسجّل في حسابك. لتغييره عدّل التخصص من تعديل الملف.
           </Text>
@@ -106,7 +105,7 @@ export function LicenseImageField({ form }: Props) {
         <LicenseFilePicker file={form.file} onPick={() => void form.pick()} />
         <Text
           className="w-full font-cairo-medium text-[12px] text-[#111111]"
-          style={RTL}
+          style={TEXT_DIR}
         >
           صورة الرخصة تؤهلك لتوثيق حسابك
         </Text>

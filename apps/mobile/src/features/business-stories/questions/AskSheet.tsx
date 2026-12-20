@@ -3,6 +3,7 @@ import { forwardRef, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { QUESTION_MAX, QUESTIONS_TEXT } from './strings';
 import TextBox from './TextBox';
@@ -33,7 +34,7 @@ const AskSheet = forwardRef<BottomSheetModal, Props>(({ sending, onSend, onDismi
       <View className="gap-3 pt-2">
         <Text
           className="text-left font-cairo text-[13px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {QUESTIONS_TEXT.askHint}
         </Text>

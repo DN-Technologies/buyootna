@@ -12,6 +12,7 @@ import NotificationDotsIcon from './icons/NotificationDotsIcon';
 import NotificationHomeIcon from './icons/NotificationHomeIcon';
 import NotificationReceiptIcon from './icons/NotificationReceiptIcon';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export function formatRelativeTime(dateString: string): string {
   const date = new Date(dateString);
@@ -110,21 +111,21 @@ export default function NotificationCard({
       <View className="px-3 flex-1 items-start">
         <Text
           className="font-cairo-semibold text-[14px] leading-[22px] tracking-[0.28px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {notification.title}
         </Text>
         {!!notification.body && (
           <Text
             className="mt-1 font-cairo text-[13px] leading-[20px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {notification.body}
           </Text>
         )}
         <Text
           className="mt-2 font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {formatRelativeTime(notification.createdAt)}
         </Text>

@@ -8,6 +8,7 @@ import {
   StatCheckIcon,
   StatOrderIcon,
 } from '@/assets/icons/company-home';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeStatsGridProps {
   // Requests sent straight to this company in the last 7 days
@@ -41,7 +42,7 @@ const StatCard = ({ testID, icon, label, value, onPress }: StatCardProps) => (
     <View className="items-start">
       <Text
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+        style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
         numberOfLines={1}
       >
         {label}
@@ -49,7 +50,7 @@ const StatCard = ({ testID, icon, label, value, onPress }: StatCardProps) => (
       <Text
         testID={`${testID}-value`}
         className="font-cairo-semibold text-[14px] leading-[21px] text-[#15A72B]"
-        style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+        style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
       >
         {value}
       </Text>

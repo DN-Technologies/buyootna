@@ -14,6 +14,7 @@ import {
 } from '@/features/individual/components/request-quote/styles';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The popup's text fields use BottomSheetTextInput, so the sheet moves
 // with the keyboard; they share the quote screen's input style
@@ -39,7 +40,7 @@ export function QuotePriceRangeFields({
       <View className="mb-2 flex-row items-center gap-1">
         <Text
           className="font-cairo-medium text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           نطاق السعر
           <RequirementMark optional />
@@ -100,7 +101,7 @@ export function QuoteDescriptionField({
     <View className="mb-6 w-full" onLayout={onLayout}>
       <Text
         className="mb-2 font-cairo-medium text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         وصف
         <RequirementMark required />

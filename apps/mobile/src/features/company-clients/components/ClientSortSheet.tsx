@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { ClientSort } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { SORT_OPTIONS } from '../constants';
 import ClientSheet from './ClientSheet';
@@ -43,7 +44,7 @@ export function RadioRow({
       }`}
     >
       <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
         className={`${on ? 'font-cairo-semibold' : 'font-cairo-medium'} text-[14px] text-[#111111]`}
       >
         {label}

@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface PhoneVerificationHintProps {
   phoneChanged: boolean;
   needsVerification: boolean;
@@ -17,7 +19,7 @@ export default function PhoneVerificationHint({
     return (
       <Text
         className="mt-1.5 font-cairo text-xs text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         سنرسل رمز تحقق إلى الرقم الجديد عند الحفظ
       </Text>

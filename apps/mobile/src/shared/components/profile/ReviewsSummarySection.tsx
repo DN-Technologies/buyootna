@@ -2,6 +2,8 @@ import { Feather, FontAwesome } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface ReviewsSummarySectionProps {
   onAddReview: () => void;
   onSortPress?: () => void;
@@ -60,7 +62,7 @@ export default function ReviewsSummarySection({
       <View className="mt-6">
         <Text
           className="font-cairo-bold text-base text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           ملخص التقييم
         </Text>

@@ -10,6 +10,7 @@ import { LISTS_TEXT } from '@/features/company-clients/lists/strings';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
 import type { ClientList } from '@/shared/api/clientLists.service';
 import { clientDisplayName, type CompanyClient } from '@/shared/api/companyClients.service';
+import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
 import { useSegments } from '../segments/useSegments';
 import type { StoryAudienceChoice } from './audience';
@@ -295,7 +296,7 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
             <Text className="font-cairo-semibold text-[13px]" style={{ color: GOLD }}>
               {AUDIENCE_TEXT.showAudience}
             </Text>
-            <Feather name="chevron-left" size={16} color={GOLD} />
+            <Feather name={FORWARD_CHEVRON} size={16} color={GOLD} />
           </TouchableOpacity>
         </View>
       )}

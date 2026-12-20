@@ -30,10 +30,11 @@ import type { BusinessHomeMode } from '@/features/stories/studio/StudioModeSwitc
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import FadeLayer from '@/shared/components/ui/FadeLayer';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 const EDIT_PROFILE = '/(office)/(more)/office-edit-profile';
 
-// A horizontal row of cards, first card on the right
+// A horizontal row of cards, the first card at the start
 function CardRow({ children }: { children: React.ReactNode }) {
   return (
     <ScrollView
@@ -42,7 +43,7 @@ function CardRow({ children }: { children: React.ReactNode }) {
       contentContainerStyle={{
         paddingHorizontal: 16,
         gap: 12,
-        flexDirection: 'row-reverse',
+        flexDirection: LAYOUT_DIR === 'rtl' ? 'row-reverse' : 'row',
       }}
     >
       {children}
@@ -117,7 +118,7 @@ export default function OfficeHomeScreen() {
               <View className="items-center gap-3 px-4 py-16">
                 <Text
                   className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {home.dashboardError ?? 'فشل في تحميل البيانات'}
                 </Text>

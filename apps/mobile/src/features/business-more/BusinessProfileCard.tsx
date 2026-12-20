@@ -7,6 +7,7 @@ import { VerifyBadgeIcon } from '@/assets/icons/more';
 import Avatar from '@/shared/components/ui/Avatar';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   CHIP_CHEVRON,
@@ -124,7 +125,7 @@ export default function BusinessProfileCard({
                   <Text
                     numberOfLines={1}
                     className="shrink font-cairo-bold text-[18px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {displayName}
                   </Text>
@@ -161,7 +162,7 @@ export default function BusinessProfileCard({
                   <Text
                     testID="profile-card-license"
                     className="flex-1 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {`الرخصة: ${licenseNumber}`}
                   </Text>
@@ -173,7 +174,7 @@ export default function BusinessProfileCard({
               <Text
                 testID="profile-card-description"
                 className="font-cairo text-[14px] leading-[21px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {description}
               </Text>
@@ -191,7 +192,7 @@ export default function BusinessProfileCard({
               <Text
                 testID="profile-card-location"
                 className="flex-1 font-cairo text-[13px] leading-[19.5px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {location}
               </Text>

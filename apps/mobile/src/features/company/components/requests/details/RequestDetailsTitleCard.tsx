@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { RequestStatus } from '../types';
 
 export interface RequestDetailsTitleCardProps {
@@ -56,14 +58,14 @@ export default function RequestDetailsTitleCard({
           <Text
             testID="request-details-item-title"
             className="font-cairo-semibold landing-[22px] text-[18px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {title}
           </Text>
           <Text
             testID="request-details-item-subtitle"
             className="font-cairo-medium text-[14px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {subtitle}
           </Text>
@@ -76,7 +78,7 @@ export default function RequestDetailsTitleCard({
         >
           <Text
             className={`font-almarai-regular text-[11px] ${statusConfig.textClass}`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {statusConfig.label}
           </Text>

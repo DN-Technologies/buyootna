@@ -2,6 +2,7 @@ import { Image as ExpoImage } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyProjectItemData {
   id: string;
@@ -90,21 +91,21 @@ export default function CompanyGalleryTab({
             {proj.category && (
               <Text
                 className="mb-1 font-cairo-medium text-xs text-[#B28648]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {proj.category}
               </Text>
             )}
             <Text
               className="font-cairo-bold text-base leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {proj.title}
             </Text>
             {proj.description ? (
               <Text
                 className="mt-1 font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
                 numberOfLines={1}
               >
                 {proj.description}

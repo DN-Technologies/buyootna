@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { BACK_CHEVRON, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 import { useStoryArchive } from '../hooks/useStoryHighlights';
 import type { StoryHighlight, ViewerStory } from '../types';
@@ -79,7 +80,7 @@ export default function HighlightForm({
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <View className="flex-row items-center justify-between border-b border-gray-50 px-4 py-3">
         <TouchableOpacity accessibilityLabel="رجوع" onPress={() => router.back()} className="w-[60px]">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-[17px] leading-[26px] text-[#111111]">
           {heading}
@@ -136,7 +137,7 @@ export default function HighlightForm({
             placeholder="اسم المميزة، مثل: مشاريعنا"
             placeholderTextColor="#94A3B8"
             maxLength={TITLE_MAX}
-            className="h-[48px] flex-1 text-right font-cairo text-[15px] text-[#111111]"
+            className={`h-[48px] flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[15px] text-[#111111]`}
           />
           <Text className="font-cairo text-[12px] text-[#94A3B8]">
             {title.length}/{TITLE_MAX}

@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { EDIT_ICONS } from './icons';
 
 export type ToastKind = 'warning' | 'success';
@@ -76,7 +78,7 @@ export default function EditProfileToast({ toast }: { toast: ToastState | null }
           ) : null}
           <Text
             className="flex-1 font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {toast.message}
           </Text>

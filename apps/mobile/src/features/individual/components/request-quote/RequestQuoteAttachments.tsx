@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 export interface RequestQuoteAttachmentsProps {
@@ -20,7 +21,7 @@ export default function RequestQuoteAttachments({
       <View className="mb-2 flex-row items-center gap-1">
         <Text
           className="font-cairo-medium text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           مرفقات
           <RequirementMark optional />
@@ -63,7 +64,7 @@ export default function RequestQuoteAttachments({
         <Text className="mb-1 font-cairo-semibold text-sm text-[#111111]">
           اضغط هنا لرفع الصور
         </Text>
-        <Text className="px-6 text-center font-cairo-medium text-[11px] leading-5 text-[#94A3B8]" style={{ writingDirection: 'rtl' }}>
+        <Text className="px-6 text-center font-cairo-medium text-[11px] leading-5 text-[#94A3B8]" style={TEXT_DIR}>
           {uploadFormatsHint()}
         </Text>
       </TouchableOpacity>

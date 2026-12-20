@@ -12,6 +12,7 @@ import IdentityContactPhone from '@/shared/components/profile/IdentityContactPho
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
+import { CONTENT_TEXT, INPUT_ALIGN, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OfficeGeneralInfoSectionProps {
   name: string;
@@ -59,7 +60,7 @@ export default function OfficeGeneralInfoSection({
     <View>
       <Text
         className="mb-5 font-cairo-bold text-[17px] leading-[25.5px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         عن المكتب
       </Text>
@@ -70,7 +71,7 @@ export default function OfficeGeneralInfoSection({
         <View>
           <Text
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             الاسم
           </Text>
@@ -80,9 +81,9 @@ export default function OfficeGeneralInfoSection({
               onChangeText={setName}
               placeholder="اسم المكتب"
               placeholderTextColor="#979797"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
               className="font-cairo-regular text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={CONTENT_TEXT}
             />
           </View>
         </View>
@@ -91,7 +92,7 @@ export default function OfficeGeneralInfoSection({
         <View>
           <Text
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             البريد الالكتروني
           </Text>
@@ -103,7 +104,7 @@ export default function OfficeGeneralInfoSection({
               placeholderTextColor="#979797"
               keyboardType="email-address"
               autoCapitalize="none"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
               className="font-cairo-regular text-[14px] text-[#111111]"
               style={{ writingDirection: 'ltr' }}
             />
@@ -114,7 +115,7 @@ export default function OfficeGeneralInfoSection({
         <View>
           <Text
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             رقم الهاتف
           </Text>
@@ -127,7 +128,7 @@ export default function OfficeGeneralInfoSection({
                 placeholder="رقم الهاتف"
                 placeholderTextColor="#979797"
                 keyboardType="phone-pad"
-                textAlign="right"
+                textAlign={INPUT_ALIGN}
                 className="font-cairo-regular text-[14px] text-[#111111]"
                 style={{ writingDirection: 'ltr' }}
               />
@@ -155,7 +156,7 @@ export default function OfficeGeneralInfoSection({
         <View>
           <Text
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             المقر الرئيسي
           </Text>
@@ -169,7 +170,7 @@ export default function OfficeGeneralInfoSection({
             <Text
               numberOfLines={1}
               className={`flex-1 font-cairo-regular text-[14px] leading-[22px] ${hqLocation ? 'text-[#111111]' : 'text-[#979797]'}`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {hqLocation || 'حدد المقر على الخريطة'}
             </Text>
@@ -193,7 +194,7 @@ export default function OfficeGeneralInfoSection({
         <View>
           <Text
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             نبذة عن المكتب
           </Text>
@@ -206,11 +207,10 @@ export default function OfficeGeneralInfoSection({
               maxLength={ABOUT_MAX_LENGTH}
               placeholder="اكتب نبذة عن المكتب..."
               placeholderTextColor="#979797"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
               className="font-cairo-regular text-[14px] leading-[22px] text-[#111111]"
               style={{
-                writingDirection: 'rtl',
-                textAlign: 'right',
+                ...INPUT_DIR,
                 minHeight: 85,
               }}
             />

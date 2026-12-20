@@ -15,6 +15,7 @@ import { handleSubscriptionRequired } from '@/features/company/utils/subscriptio
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
 import { showAlert } from '@/shared/utils/alert';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { STATUS_CONFIGS } from './CompanyRequestListItem';
 import type { CompanyRequestItem } from './types';
@@ -50,7 +51,7 @@ function Field({
     <View className="w-full gap-3">
       <Text
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+        style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
       >
         {label} <Text className="text-[#A0A0A0]">(اختياري)</Text>
       </Text>
@@ -64,7 +65,7 @@ function Field({
         multiline
         textAlignVertical="top"
         className="w-full rounded-[6px] border border-[#ECECEC] bg-white px-3 py-4 font-cairo-regular text-[14px] text-[#111111]"
-        style={{ height, writingDirection: 'rtl', textAlign: 'right' }}
+        style={{ height, ...INPUT_DIR }}
       />
     </View>
   );
@@ -182,7 +183,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                   <Text
                     testID="request-reply-title"
                     className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     numberOfLines={2}
                   >
                     {request?.title}
@@ -190,7 +191,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                   {!!subtitle && (
                     <Text
                       className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-                      style={{ writingDirection: 'rtl' }}
+                      style={TEXT_DIR}
                     >
                       {subtitle}
                     </Text>
@@ -257,7 +258,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
               <Text
                 className="w-full text-center font-cairo-medium text-[14px] leading-[21px] text-[#A0A0A0]"
                 // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 سيتم اشعار العميل فورا بقبولك للطلب
               </Text>

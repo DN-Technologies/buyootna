@@ -5,6 +5,7 @@ import { AreaIcon, LocationIcon, ShareIcon } from '@/assets/icons/home/property'
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ExchangeYears, { hasExchangeYears } from './ExchangeYears';
 
@@ -30,8 +31,6 @@ export interface PropertyListItemProps {
   onShowDetails?: () => void;
   cardWidth?: DimensionValue;
 }
-
-const rtl = { writingDirection: 'rtl' as const };
 
 export default function PropertyListItem({
   price,
@@ -97,7 +96,7 @@ export default function PropertyListItem({
           ) : (
             <Text
               className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               السعر غير معلن
             </Text>
@@ -125,7 +124,7 @@ export default function PropertyListItem({
             )}
             <Text
               className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               {displayCategory}
             </Text>
@@ -137,7 +136,7 @@ export default function PropertyListItem({
             <LocationIcon size={14} color="#111111" />
             <Text
               className="shrink font-cairo text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {location}
@@ -148,7 +147,7 @@ export default function PropertyListItem({
             <AreaIcon size={16} color="#111111" />
             <Text
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               {`${formatNumber(area ?? 200)} م²`}
             </Text>
@@ -160,7 +159,7 @@ export default function PropertyListItem({
           <View className="flex-row items-center gap-1.5 pt-[5px]">
             <Text
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               مدخول العقار
             </Text>

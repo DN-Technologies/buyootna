@@ -9,6 +9,7 @@ import {
   PROPOSAL_STATUS_LABELS,
 } from '@/shared/utils/chatProposals';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type ProposalAction = 'accept' | 'decline' | 'cancel';
 
@@ -85,14 +86,14 @@ export default function ProposalCard({
             <Text
               testID="proposal-detail"
               className="font-cairo-bold text-[17px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {isAppointment ? formatAppointment(p.scheduledAt) : formatOffer(p.amount, p.period)}
             </Text>
             {!!p.note && (
               <Text
                 className="mt-1 font-cairo text-[13px] text-[#4B5563]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {p.note}
               </Text>
@@ -103,7 +104,7 @@ export default function ProposalCard({
               <Text
                 testID="proposal-disclaimer"
                 className="mt-1.5 font-cairo text-[10px] text-[#94A3B8]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 العرض للتوثيق داخل المحادثة وليس عقداً ملزماً
               </Text>

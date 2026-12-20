@@ -6,6 +6,7 @@ import { hasExchangeYears } from '@/shared/components/property/ExchangeYears';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicTypeLabel } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { PropertyDto } from '@/types/feed';
 
 interface MarketPropertyCardProps {
@@ -19,7 +20,7 @@ function Year({ value }: { value: string }) {
       <Feather name="calendar" size={14} color="#111111" />
       <Text
         className="font-cairo-medium text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {value}
       </Text>
@@ -60,7 +61,7 @@ export default function MarketPropertyCard({
           <View className="min-h-5 flex-row items-center justify-between gap-2">
             <Text
               className="flex-1 font-cairo-semibold text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {title}
@@ -93,7 +94,7 @@ export default function MarketPropertyCard({
             ) : (
               <Text
                 className="font-cairo-semibold text-[18px] leading-[26px] text-[#15304D]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 السعر غير معلن
               </Text>
@@ -116,7 +117,7 @@ export default function MarketPropertyCard({
             <LocationIcon size={16} color="#111111" />
             <Text
               className="shrink font-cairo text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {property.location}
@@ -127,7 +128,7 @@ export default function MarketPropertyCard({
               <AreaIcon size={16} color="#111111" />
               <Text
                 className="font-cairo text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {`${formatNumber(property.area)} م2`}
               </Text>
@@ -140,7 +141,7 @@ export default function MarketPropertyCard({
             <View className="flex-row items-center justify-between">
               <Text
                 className="font-cairo text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 مدخول العقار
               </Text>
@@ -161,7 +162,7 @@ export default function MarketPropertyCard({
       <View className="h-8 w-full items-center justify-center rounded-[4px] bg-[#F5F7F9]">
         <Text
           className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           تفاصيل
         </Text>

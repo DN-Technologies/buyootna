@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
+import { INPUT_DIR, MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 import { STORY_CAPTION_MAX } from '../../storyPhoto';
 import { GlassButton, GlassIcon } from './ComposerGlass';
@@ -58,7 +59,7 @@ function PublishButton({
         <Image
           source={require('@/assets/icons/stories/send.svg')}
           // Figma turns the arrow to point the way the text reads
-          style={{ width: 24, height: 24, transform: [{ scaleX: -1 }] }}
+          style={{ width: 24, height: 24, ...MIRROR_IN_RTL }}
           contentFit="contain"
         />
       )}
@@ -136,7 +137,7 @@ export default function ComposerBottomBar({
           maxLength={STORY_CAPTION_MAX}
           multiline
           className="max-h-[96px] py-[10px] font-cairo-semibold text-[14px] text-white"
-          style={{ writingDirection: 'rtl', textAlign: 'right' }}
+          style={INPUT_DIR}
         />
       </View>
 

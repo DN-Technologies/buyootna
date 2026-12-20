@@ -45,6 +45,7 @@ import { useCompanyDetails } from '@/shared/hooks/providers/useCompanyDetails';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { openChatWith } from '@/shared/utils/openChat';
+import { BACK_CHEVRON, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 // الترتيب حسب options (design); الكل is the default newest-first order
 const COMPANY_SORT_OPTIONS: RadioOption[] = [
@@ -177,7 +178,7 @@ export default function CompaniesScreen() {
           onPress={() => router.back()}
           className="w-10"
         >
-          <Feather name="chevron-right" size={22} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           شركات
@@ -190,7 +191,7 @@ export default function CompaniesScreen() {
         <View className="h-[40px] flex-1 flex-row items-center rounded-full border border-[#ECECEC] bg-[#F9FAFE] px-4">
           <HomeSearchIcon size={18} color="#989898" />
           <TextInput
-            className="h-full flex-1 text-right px-2 font-cairo-medium text-[13px] text-[#111111]"
+            className={`h-full flex-1 ${INPUT_ALIGN_CLASS} px-2 font-cairo-medium text-[13px] text-[#111111]`}
             placeholder="ابحث باسم الشركة..."
             placeholderTextColor="#94A3B8"
             value={searchText}

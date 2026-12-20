@@ -5,6 +5,7 @@ import { SvgXml } from 'react-native-svg';
 import { TrashOutlineIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
+import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { StoryAuthor } from '../types';
 import { moreXml } from './composer/storyIconXml';
@@ -59,7 +60,7 @@ export default function StoryHeader({
         <Image
           source={require('@/assets/icons/stories/chevron.svg')}
           // Figma turns it to point back the way the text reads
-          style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+          style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
           contentFit="contain"
         />
       </TouchableOpacity>
@@ -93,7 +94,7 @@ export default function StoryHeader({
               testID="story-author-name"
               numberOfLines={1}
               className="shrink font-cairo-semibold text-[16px] leading-[24px] text-white"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {own ? 'حالتي' : author.name}
             </Text>

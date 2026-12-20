@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { providerStoriesHref } from '@/features/stories/hooks/useProviderStoryRing';
 import { StoryReplyPreview } from '@/shared/api/chat.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One-line summary of a quoted story. */
 export function storyQuoteText(story: StoryReplyPreview): string {
@@ -62,7 +63,7 @@ export default function StoryReplyQuote({
           className={`font-cairo-semibold text-[12px] leading-[16px] ${
             onDark ? 'text-white' : 'text-[#15304D]'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {isMine ? `قصة ${otherName}` : 'قصتك'}
         </Text>
@@ -71,7 +72,7 @@ export default function StoryReplyQuote({
           className={`font-cairo text-[12px] leading-[15px] ${
             onDark ? 'text-white/80' : 'text-[#15304D]'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {storyQuoteText(story)}
         </Text>

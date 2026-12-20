@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface ComposerStartProps {
   preparing: boolean;
   onPickLibrary: () => void;
@@ -74,7 +76,7 @@ export default function ComposerStart({
               </Text>
               <Text
                 className="w-[293px] text-center font-cairo-semibold text-[14px] leading-[21px] text-[#A0A0A0]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 صورة أو فيديو حتى 60 ثانية{' '}
                 <Text className="font-cairo">ستظل ظاهرة لمدة 24 ساعة.</Text>

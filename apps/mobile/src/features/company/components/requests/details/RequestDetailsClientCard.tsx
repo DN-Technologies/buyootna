@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { RequestClientInfo } from '../types';
 import {
@@ -65,14 +66,14 @@ export default function RequestDetailsClientCard({
             <Text
               testID="request-details-client-name"
               className="font-cairo-bold text-[15px] text-[#111111]"
-              style={{ writingDirection: 'rtl', textAlign: 'left' }}
+              style={{ ...TEXT_DIR, textAlign: 'left' }}
             >
               {client.name}
             </Text>
             <Text
               testID="request-details-client-meta"
               className="mt-0.5 font-cairo-medium text-[11px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl', textAlign: 'left' }}
+              style={{ ...TEXT_DIR, textAlign: 'left' }}
             >
               {client.joinedDate} • {client.previousOffers} عروض سابقة
             </Text>

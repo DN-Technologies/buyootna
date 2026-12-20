@@ -1,6 +1,8 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface RequestOptionsMenuProps {
   visible: boolean;
   onClose: () => void;
@@ -42,7 +44,7 @@ export default function RequestOptionsMenu({
     >
       <Text
         className="font-cairo-regular text-[14px] leading-[21px]"
-        style={{ color, writingDirection: 'rtl', letterSpacing: -0.408 }}
+        style={{ color, ...TEXT_DIR, letterSpacing: -0.408 }}
       >
         {label}
       </Text>

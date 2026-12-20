@@ -2,14 +2,15 @@ import type { ReactNode } from 'react';
 import { Control, Controller, FieldErrors } from 'react-hook-form';
 import { Text, TextInput, View } from 'react-native';
 
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import FieldLabel from './FieldLabel';
 import type { ProfileFormData } from './types';
 
 export const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 const DEFAULT_INPUT_CLASS =
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  'border border-gray-200 rounded-xl bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]';// Required or optional by the sign-in method (useEditProfile checks it on
+  `border border-gray-200 rounded-xl bg-white px-4 py-3.5 ${INPUT_ALIGN_CLASS} font-cairo-medium text-[#111111]`;// Required or optional by the sign-in method (useEditProfile checks it on
 // save, since the method loads after the form). A new address is proven
 // with a code (see the hint passed as children).
 export default function EmailField({
@@ -63,14 +64,14 @@ export default function EmailField({
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
-            textAlign="right"
+            textAlign={INPUT_ALIGN}
           />
         )}
       />
       {errors.email && (
         <Text
           className="mt-1 font-cairo-medium text-xs text-red-500"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {errors.email.message}
         </Text>

@@ -1,5 +1,7 @@
 import { Text, TextInput, View } from 'react-native';
 
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import type { AddressDetails } from './types';
 
 interface AddressDetailsFormProps {
@@ -31,7 +33,7 @@ function Field({
     <View className="flex-1 gap-1">
       <Text
         className="font-cairo-medium text-[11px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {label}
       </Text>
@@ -43,7 +45,7 @@ function Field({
         placeholderTextColor="#979797"
         keyboardType={numeric ? 'number-pad' : 'default'}
         className={inputClass}
-        style={{ textAlign: 'right', writingDirection: 'rtl' }}
+        style={INPUT_DIR}
       />
     </View>
   );

@@ -7,6 +7,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import SheetBackdrop from './SheetBackdrop';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface DeleteInvoiceSheetProps {
   onConfirm: () => void;
@@ -37,7 +38,7 @@ const DeleteInvoiceSheet = forwardRef<BottomSheetModal, DeleteInvoiceSheetProps>
           </Text>
           <Text
             className="mt-1.5 px-2 text-center font-cairo text-[13px] leading-5 text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             هل أنت متأكد من حذف فاتورة الخدمة هذه؟ سيتم حذف الفاتورة من سجلك، ولا
             يمكن التراجع عن هذا الإجراء.

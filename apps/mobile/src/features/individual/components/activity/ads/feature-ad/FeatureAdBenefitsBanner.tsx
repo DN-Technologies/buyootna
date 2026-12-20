@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { FeatureIcon } from '@/assets/icons/activity';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // What featuring an ad gets you
 export default function FeatureAdBenefitsBanner() {
@@ -23,13 +24,13 @@ export default function FeatureAdBenefitsBanner() {
         <View className="flex-1 justify-center py-1">
           <Text
             className="font-cairo-semibold text-[14px] leading-[1.5] tracking-[0.28px] text-[#111111] w-full"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             ميز اعلانك حتى:
           </Text>
           <Text
             className="font-cairo-medium text-[12px] leading-[18px] text-[#111111] w-full"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             <Text className="leading-[1.2]">يظهر أعلى القائمة </Text>
             <Text className="font-cairo-bold leading-[1.2]">• </Text>

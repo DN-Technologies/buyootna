@@ -8,6 +8,8 @@ import {
   View,
 } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface ProfileMenuItem {
   key: string;
   label: string;
@@ -108,7 +110,7 @@ export default function ProfileOptionsMenu({
               style={{
                 fontSize: 14,
                 color: item.destructive ? PROFILE_MENU_RED : PROFILE_MENU_TEXT,
-                writingDirection: 'rtl',
+                ...TEXT_DIR,
                 lineHeight: 24,
                 includeFontPadding: false,
                 textAlignVertical: 'center',

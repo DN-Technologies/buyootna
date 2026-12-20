@@ -5,6 +5,7 @@ import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanySuccessSheetProps {
   title: string;
@@ -86,7 +87,7 @@ const CompanySuccessSheet = forwardRef<
                     each other (QA) */}
                 <Text
                   className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {description}
                 </Text>
@@ -94,7 +95,7 @@ const CompanySuccessSheet = forwardRef<
                   <Text
                     testID="company-success-note"
                     className="text-center font-cairo-medium text-[13px] leading-[20px] text-[#B97500]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {note}
                   </Text>

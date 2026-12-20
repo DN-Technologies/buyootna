@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { pickCoverImage, type PickedImage, takeCoverPhoto } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ProfileCover from './ProfileCover';
 
@@ -76,7 +77,7 @@ export default function CoverPicker({
     <View className="mb-4 mt-2 gap-2">
       <Text
         className="font-cairo-semibold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         صورة الغلاف
       </Text>

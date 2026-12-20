@@ -4,6 +4,8 @@ import { useRouter } from 'expo-router';
 import { TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
+
 interface ProfileNavBarProps {
   onBack?: () => void;
   onMore?: () => void;
@@ -29,7 +31,7 @@ export default function ProfileNavBar({ onBack, onMore }: ProfileNavBarProps) {
       >
         <ExpoImage
           source={require('@/assets/icons/arrow-back.svg')}
-          style={{ width: 10, height: 14, tintColor: '#111111' }}
+          style={{ width: 10, height: 14, tintColor: '#111111', ...MIRROR_IN_LTR }}
           contentFit="contain"
         />
       </TouchableOpacity>

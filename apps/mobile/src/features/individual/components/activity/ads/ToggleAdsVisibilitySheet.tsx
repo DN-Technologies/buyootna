@@ -7,6 +7,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { HideEyeIcon, ShowEyeIcon } from '@/assets/icons/activity';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type AdsVisibilityMode = 'hide' | 'show';
 
@@ -82,13 +83,13 @@ const ToggleAdsVisibilitySheet = forwardRef<
           {/* Title & Description */}
           <Text
             className="mb-2 text-center font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {isHide ? 'اخفاء جميع الاعلانات مؤقتا؟' : 'اظهار الاعلانات المخفية ؟'}
           </Text>
           <Text
             className="px-2 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {isHide
               ? 'سيتم إخفاء جميع الاعلانات من السوق ولن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.'

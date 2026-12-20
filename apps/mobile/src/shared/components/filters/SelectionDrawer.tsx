@@ -11,6 +11,8 @@ import {
   View,
 } from 'react-native';
 
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface SelectionItem {
   id: string;
   label: string;
@@ -130,7 +132,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                 {/* --- 1. Header --- */}
                 <View className="flex-row items-center justify-between px-5 pb-4 pt-4">
                   <TouchableOpacity onPress={handleClose} className="-ml-2 p-2">
-                    <Feather name="chevron-right" size={24} color="#111111" />
+                    <Feather name={BACK_CHEVRON} size={24} color="#111111" />
                   </TouchableOpacity>
                   <Text className="font-cairo text-lg leading-[24px] text-[#111111]">
                     {title}
@@ -197,9 +199,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                                   ? 'font-cairo-semibold text-[#15304D]'
                                   : 'text-[#111111]'
                               }`}
-                              style={{
-                                writingDirection: 'rtl',
-                              }}
+                              style={TEXT_DIR}
                             >
                               {item.label}
                             </Text>
@@ -211,9 +211,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                                 ? 'font-cairo-semibold text-[#15304D]'
                                 : 'text-[#111111]'
                             }`}
-                            style={{
-                              writingDirection: 'rtl',
-                            }}
+                            style={TEXT_DIR}
                           >
                             {item.label}
                           </Text>

@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { LockIcon } from '@/assets/icons/home/property';
 import { ListingType } from '@/shared/store/useListingStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface LockedAdTypeSectionProps {
   listingType: ListingType;
@@ -14,7 +15,7 @@ export default function LockedAdTypeSection({
     <View>
       <Text
         className="mb-4 font-cairo-semibold text-lg text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         نوع الإعلان
       </Text>

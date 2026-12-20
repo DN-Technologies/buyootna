@@ -12,6 +12,7 @@ import Avatar from '@/shared/components/ui/Avatar';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import SharedAlertCard, { SharedBadge } from './SharedAlertCard';
 import { PREFS_TEXT } from './strings';
@@ -64,7 +65,7 @@ export default function SharedFromScreen() {
       ) : isError || !data ? (
         <Text
           testID="shared-from-gone"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
         >
           {PREFS_TEXT.gone}
@@ -81,7 +82,7 @@ export default function SharedFromScreen() {
               </View>
               <View className="flex-1 gap-1">
                 <Text
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   className="font-cairo-bold text-[15px] text-[#111111]"
                   numberOfLines={1}
                 >
@@ -91,14 +92,14 @@ export default function SharedFromScreen() {
               </View>
             </View>
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="font-cairo text-[13px] text-[#6B6A6A]"
             >
               {PREFS_TEXT.fromIntro(data.customer.name)}
             </Text>
             {data.alerts.length === 0 ? (
               <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                 className="font-cairo text-[13px] text-[#6B6A6A]"
               >
                 {PREFS_TEXT.sharedNone}

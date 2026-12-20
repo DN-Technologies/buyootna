@@ -4,6 +4,7 @@ import ActivityFilterPills, {
   FilterPill,
 } from '@/features/individual/components/activity/ActivityFilterPills';
 import type { MyRequestStatus } from '@/features/individual/components/activity/offers/requestStatus';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OffersListHeaderProps {
   pills: FilterPill<MyRequestStatus>[];
@@ -29,7 +30,7 @@ export default function OffersListHeader({
       {activeStatus === 'rejected' && (
         <Text
           className="mb-[15px] font-cairo text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+          style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
         >
           الطلبات المرفوضة تختفي بعد 30 يوم
         </Text>

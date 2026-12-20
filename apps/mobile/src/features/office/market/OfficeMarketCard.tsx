@@ -7,6 +7,7 @@ import { hasExchangeYears } from '@/shared/components/property/ExchangeYears';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { PropertyDto } from '@/types/feed';
 
 interface OfficeMarketCardProps {
@@ -22,8 +23,6 @@ const BUILDING_ICON = require('@/assets/icons/office-market/building.svg');
 const YEAR_ICON = require('@/assets/icons/office-market/year.svg');
 const SHARE_ICON = require('@/assets/icons/office-market/share.svg');
 
-const rtl = { writingDirection: 'rtl' as const };
-
 // A year of an exchange: the icon on the right of its text (Figma)
 function ExchangeYear({ label }: { label: string }) {
   return (
@@ -31,7 +30,7 @@ function ExchangeYear({ label }: { label: string }) {
       <Image source={YEAR_ICON} style={{ width: 16, height: 16 }} />
       <Text
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={rtl}
+        style={TEXT_DIR}
       >
         {label}
       </Text>
@@ -88,7 +87,7 @@ export default function OfficeMarketCard({
           ) : (
             <Text
               className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               السعر غير معلن
             </Text>
@@ -120,7 +119,7 @@ export default function OfficeMarketCard({
               </View>
               <Text
                 className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]"
-                style={rtl}
+                style={TEXT_DIR}
               >
                 {category}
               </Text>
@@ -130,7 +129,7 @@ export default function OfficeMarketCard({
             <LocationIcon size={14} color="#111111" />
             <Text
               className="shrink font-cairo text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {property.location}
@@ -141,7 +140,7 @@ export default function OfficeMarketCard({
               <AreaIcon size={16} color="#111111" />
               <Text
                 className="font-cairo text-[14px] leading-[22px] text-[#111111]"
-                style={rtl}
+                style={TEXT_DIR}
               >
                 {`${formatNumber(property.area)} م2`}
               </Text>
@@ -157,7 +156,7 @@ export default function OfficeMarketCard({
           >
             <Text
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               مدخول العقار
             </Text>
@@ -181,7 +180,7 @@ export default function OfficeMarketCard({
             <ExchangeYear label={`طلب ${property.requestYear}`} />
             <Text
               className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-              style={rtl}
+              style={TEXT_DIR}
             >
               مع
             </Text>

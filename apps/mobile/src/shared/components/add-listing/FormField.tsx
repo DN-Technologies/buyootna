@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 import { Text, TextInput, type TextInputProps, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The add-ad form's input box (Figma NewInput: 46px, 6px radius)
 export const INPUT_BOX_CLASS =
   'h-[46px] w-full flex-row items-center rounded-md border border-[#ECECEC] bg-white px-3';
-// eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-export const INPUT_TEXT_CLASS = 'flex-1 text-right font-cairo text-[14px] text-[#111111]';
+export const INPUT_TEXT_CLASS = `flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`;
 export const PLACEHOLDER_COLOR = '#979797';
 
 interface FieldLabelProps {
@@ -19,7 +19,7 @@ export function FieldLabel({ label, required }: FieldLabelProps) {
   return (
     <Text
       className="mb-3 font-cairo-medium text-sm text-[#111111]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {label}
       <RequirementMark required={required} />
@@ -69,8 +69,8 @@ export function TextAreaField({
       <View className="h-[86px] w-full rounded-lg border border-[#ECECEC] bg-white px-3 py-3">
         <TextInput
           testID={testID}
-          className="flex-1 text-right font-cairo text-[14px] leading-[21px] text-[#111111]"
-          style={{ flex: 1, textAlign: 'right' }}
+          className={`flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] leading-[21px] text-[#111111]`}
+          style={{ flex: 1, textAlign: INPUT_ALIGN }}
           placeholder={placeholder}
           placeholderTextColor={PLACEHOLDER_COLOR}
           multiline
@@ -88,7 +88,7 @@ export function BoxTextInput(props: TextInputProps) {
   return (
     <TextInput
       className={INPUT_TEXT_CLASS}
-      style={{ flex: 1, textAlign: 'right' }}
+      style={{ flex: 1, textAlign: INPUT_ALIGN }}
       placeholderTextColor={PLACEHOLDER_COLOR}
       {...props}
     />

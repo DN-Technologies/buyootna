@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import {
   LockedDropdown,
   OfficeActivitiesDropdown,
@@ -22,8 +24,6 @@ import type { CompleteVerificationForm } from './useCompleteVerification';
 // The cards of «استكمال بيانات طلب التوثيق» (Figma 10541:180969,
 // 10541:181077): one per field sent back, then the accepted ones
 
-const RTL = { writingDirection: 'rtl' } as const;
-
 export const FIELD_LABEL: Record<VerificationField, string> = {
   licenseFile: 'صورة الرخصة',
   licenseNumber: 'رقم الرخصة',
@@ -44,7 +44,7 @@ function FieldCard({ title, children }: { title: string; children: ReactNode }) 
       <View className="w-full gap-3">
         <Text
           className="font-cairo-bold text-[13px] text-[#111111]"
-          style={{ lineHeight: 16, ...RTL }}
+          style={{ lineHeight: 16, ...TEXT_DIR }}
         >
           {title}
         </Text>
@@ -89,7 +89,7 @@ export function LicenseNumberCard({ form, request, reason }: CardProps) {
       <IssueBox>
         <Text
           className="w-full font-cairo-medium text-[14px] text-[#9C1E28]"
-          style={{ lineHeight: 17, ...RTL }}
+          style={{ lineHeight: 17, ...TEXT_DIR }}
         >
           {'رقم الرخصة الذي ادخلته '}
           <Text className="font-cairo-bold">“{request.licenseNumber}”</Text>
@@ -165,13 +165,13 @@ export function AcceptedCard({ fields }: { fields: VerificationField[] }) {
       <View className="flex-1 items-start gap-2">
         <Text
           className="font-cairo-bold text-[15px] text-[#111111]"
-          style={{ lineHeight: 20, ...RTL }}
+          style={{ lineHeight: 20, ...TEXT_DIR }}
         >
           بيانات أخرى مقبولة
         </Text>
         <Text
           className="w-full font-cairo-medium text-[14px] text-[#6B6A6A]"
-          style={{ lineHeight: 17, ...RTL }}
+          style={{ lineHeight: 17, ...TEXT_DIR }}
         >
           {`${joinArabic(fields.map((field) => FIELD_LABEL[field]))} ${
             fields.length > 1

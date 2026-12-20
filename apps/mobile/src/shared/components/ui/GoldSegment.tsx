@@ -50,7 +50,7 @@ export interface GoldSegmentOption<T extends string> {
 }
 
 interface GoldSegmentProps<T extends string> {
-  // In reading order: the first one is on the right
+  // In reading order: the first one is at the start (right in Arabic)
   options: GoldSegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;

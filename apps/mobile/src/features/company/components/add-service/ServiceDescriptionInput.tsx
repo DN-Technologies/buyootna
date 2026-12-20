@@ -1,5 +1,7 @@
 import { Text, TextInput, View } from 'react-native';
 
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { DESCRIPTION_MAX_LENGTH } from './useAddService';
 
 interface ServiceDescriptionInputProps {
@@ -24,7 +26,7 @@ export default function ServiceDescriptionInput({
       {!!name && (
         <Text
           className="font-cairo-medium text-[13px] leading-[22px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {name}
         </Text>
@@ -39,8 +41,8 @@ export default function ServiceDescriptionInput({
         multiline
         textAlignVertical="top"
         maxLength={DESCRIPTION_MAX_LENGTH}
-        className="min-h-[64px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 pb-3 pt-3 text-right font-cairo text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        className={`min-h-[64px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 pb-3 pt-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
+        style={CONTENT_TEXT}
       />
     </View>
   );

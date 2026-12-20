@@ -8,6 +8,7 @@ import React, { forwardRef, useCallback, useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReportReasonSheetProps {
   onSubmit: (reason: string, description?: string) => void;
@@ -94,7 +95,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             testID="report-reason-label"
             className="mb-2 font-cairo-medium text-sm text-[#6B6A6A]"
             // Full-width labels: without it they lined up on the left (QA)
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             سبب البلاغ
           </Text>
@@ -130,7 +131,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
             testID="report-details-label"
             className="mb-2 font-cairo-medium text-sm text-[#6B6A6A]"
             // Full-width labels: without it they lined up on the left (QA)
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تفاصيل إضافية (اختياري)
           </Text>
@@ -148,8 +149,7 @@ const ReportReasonSheet = forwardRef<BottomSheetModal, ReportReasonSheetProps>(
                 fontFamily: 'Cairo_400Regular',
                 fontSize: 14,
                 color: '#111111',
-                writingDirection: 'rtl',
-                textAlign: 'right',
+                ...INPUT_DIR,
                 minHeight: 90,
               }}
             />

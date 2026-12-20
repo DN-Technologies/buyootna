@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { animateNextLayout } from '@/shared/utils/animation/animateNextLayout';
+import { LAYOUT_DIR } from '@/shared/utils/rtlText';
 
 import { FLOATING } from './floating';
 import SlidingSegment, { SEGMENT_MS } from './SlidingSegment';
@@ -14,7 +15,7 @@ export interface ModeSwitchOption<T extends string> {
 }
 
 interface ModeSwitchProps<T extends string> {
-  // In reading order: the first one is on the right
+  // In reading order: the first one is at the start (right in Arabic)
   modes: ModeSwitchOption<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -68,9 +69,9 @@ export default function ModeSwitch<T extends string>({
               onChange(m.id);
             }}
             className="h-[31px] flex-row items-center justify-center px-[10px]"
-            // Right to left inside, as the rest of the app (the segment
-            // itself is laid out left to right)
-            style={{ gap: 4, direction: 'rtl' }}
+            // The app's direction inside (the segment itself is always
+            // laid out left to right)
+            style={{ gap: 4, direction: LAYOUT_DIR }}
           >
             <View className="size-[18px] items-center justify-center">
               {m.icon}

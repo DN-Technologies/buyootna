@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CalendarClockIcon } from '@/assets/icons/more';
 import WorkingHoursEditor from '@/shared/components/profile/WorkingHoursEditor';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import {
   readWeek,
   summarizeWeek,
@@ -31,7 +32,7 @@ export default function WorkingHoursField({
 
   return (
     <View>
-      <Text className={labelClassName} style={{ writingDirection: 'rtl' }}>
+      <Text className={labelClassName} style={TEXT_DIR}>
         مواعيد العمل
       </Text>
       <TouchableOpacity
@@ -46,7 +47,7 @@ export default function WorkingHoursField({
               <Text
                 key={line.days}
                 className="font-cairo-regular text-[13px] leading-[22px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {line.days}: {line.hours}
               </Text>
@@ -54,7 +55,7 @@ export default function WorkingHoursField({
           ) : (
             <Text
               className="font-cairo-regular text-[14px] leading-[22px] text-[#979797]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               حدد أيام وساعات العمل
             </Text>

@@ -7,6 +7,7 @@ import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import Pills from '@/features/company-clients/components/Pills';
 import type { LeadStatus } from '@/shared/api/leads.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LeadRow } from './LeadParts';
 import { LEAD_STATUS_LABEL, LEAD_TABS, LEADS_TEXT } from './strings';
@@ -49,7 +50,7 @@ export default function LeadsScreen() {
   ) : (
     <View testID="leads-empty" className="items-center gap-1 py-10">
       <Text
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
         className="font-cairo-semibold text-[15px] text-[#111111]"
       >
         {tab === 'ALL' ? LEADS_TEXT.emptyTitle : LEADS_TEXT.emptyStage}

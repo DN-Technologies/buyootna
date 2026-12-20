@@ -13,11 +13,10 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { useStoryPostActions } from '../hooks/useStoryPostActions';
 import { type PendingStoryPost, useStoryUploadStore } from '../storyUploadStore';
-
-const RTL = { writingDirection: 'rtl' } as const;
 
 /** The picked video, looping, from the phone itself. */
 function PendingVideo({ uri }: { uri: string }) {
@@ -115,7 +114,7 @@ export default function PendingStoryPreview() {
             <Text
               testID="pending-story-status"
               className="font-cairo-semibold text-[13px] text-white"
-              style={{ lineHeight: 20, ...RTL }}
+              style={{ lineHeight: 20, ...TEXT_DIR }}
             >
               {status}
             </Text>
@@ -138,7 +137,7 @@ export default function PendingStoryPreview() {
           <Text
             testID="pending-story-caption"
             className="rounded-[12px] bg-black/45 px-3 py-2 text-center font-cairo-medium text-[15px] text-white"
-            style={{ lineHeight: 24, ...RTL }}
+            style={{ lineHeight: 24, ...CONTENT_TEXT, textAlign: 'center' }}
           >
             {post.caption}
           </Text>
@@ -165,7 +164,7 @@ export default function PendingStoryPreview() {
               <Text
                 testID="pending-story-error"
                 className="text-center font-cairo-medium text-[13px] text-white"
-                style={{ lineHeight: 20, ...RTL }}
+                style={{ lineHeight: 20, ...TEXT_DIR }}
               >
                 {post.error}
               </Text>

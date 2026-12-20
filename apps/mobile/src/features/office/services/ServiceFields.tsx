@@ -2,13 +2,13 @@ import { Image } from 'expo-image';
 import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   OFFICE_SERVICE_DESCRIPTION_MAX,
   OFFICE_SERVICE_TITLE_MAX,
 } from './useOfficeAddService';
 
-const RTL = { writingDirection: 'rtl' as const };
 const BOX = 'w-full rounded-[8px] border border-[#ECECEC] bg-white px-3';
 
 /** «نوع الخدمة», which never changes: greyed, with a padlock. */
@@ -17,7 +17,7 @@ export function ServiceTypeLocked({ type }: { type: string }) {
     <View className="gap-3">
       <FieldLabel text="نوع الخدمة" required={false} />
       <View className={`h-[46px] flex-row items-center justify-between ${BOX}`}>
-        <Text className="flex-1 font-cairo text-[14px] text-[#A0A0A0]" style={RTL}>
+        <Text className="flex-1 font-cairo text-[14px] text-[#A0A0A0]" style={TEXT_DIR}>
           {type}
         </Text>
         <Image
@@ -59,8 +59,8 @@ export function ServiceTextFields({
           maxLength={OFFICE_SERVICE_TITLE_MAX}
           placeholder="اكتب اسم الخدمة.."
           placeholderTextColor="#979797"
-          className={`h-[46px] text-right font-cairo text-[14px] ${color} ${BOX}`}
-          style={RTL}
+          className={`h-[46px] ${INPUT_ALIGN_CLASS} font-cairo text-[14px] ${color} ${BOX}`}
+          style={CONTENT_TEXT}
         />
       </View>
       <View className="gap-3">
@@ -75,8 +75,8 @@ export function ServiceTextFields({
           textAlignVertical="top"
           placeholder="اكتب وصف للخدمة"
           placeholderTextColor="#979797"
-          className={`min-h-[97px] py-3 text-right font-cairo text-[14px] leading-[21px] ${color} ${BOX}`}
-          style={RTL}
+          className={`min-h-[97px] py-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] leading-[21px] ${color} ${BOX}`}
+          style={CONTENT_TEXT}
         />
       </View>
     </>

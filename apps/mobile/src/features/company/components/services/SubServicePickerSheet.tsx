@@ -15,6 +15,7 @@ import { BackChevronIcon } from '@/assets/icons/activity';
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { useScrollFieldAboveKeyboard } from '@/shared/hooks/useScrollFieldAboveKeyboard';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SubServicePickerSheetProps {
   options: string[];
@@ -124,7 +125,7 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
             onPress={close}
             className="h-8 w-8 items-center justify-center"
           >
-            <View style={{ transform: [{ scaleX: -1 }] }}>
+            <View style={MIRROR_IN_RTL}>
               <BackChevronIcon color="#111111" />
             </View>
           </TouchableOpacity>
@@ -173,7 +174,7 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
                         ? 'text-[#15304D]'
                         : 'text-[#111111]'
                   }`}
-                  style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+                  style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
                   numberOfLines={1}
                 >
                   {option}
@@ -196,8 +197,8 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
                 maxLength={100}
                 placeholder="اكتب اسم الخدمة..."
                 placeholderTextColor="#979797"
-                className="h-[48px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                className={`h-[48px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
+                style={CONTENT_TEXT}
               />
             </View>
           )}

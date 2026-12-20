@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { Text, View } from 'react-native';
 
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface OfficeServiceItemData {
   id: string;
   title: string;
@@ -55,13 +57,13 @@ export default function OfficeServicesTab({
             <View className="w-full pt-0.5" style={{ gap: 8 }}>
               <Text
                 className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {svc.title}
               </Text>
               <Text
                 className="font-cairo-medium text-[12px] leading-[17px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {svc.description}
               </Text>

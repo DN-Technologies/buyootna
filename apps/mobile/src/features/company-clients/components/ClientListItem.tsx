@@ -8,6 +8,7 @@ import {
 } from '@/shared/api/companyClients.service';
 import Avatar from '@/shared/components/ui/Avatar';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { activityLine, requestsLine } from '../constants';
 import ClientStatusBadge from './ClientStatusBadge';
@@ -60,14 +61,14 @@ export default function ClientListItem({ client, onPress, onLongPress }: Props) 
         </View>
         <View className="flex-1 gap-1.5">
           <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
             className="font-cairo-semibold text-[15px] text-[#111111]"
             numberOfLines={1}
           >
             {name}
           </Text>
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[14px] text-[#6B6A6A]">
             {isOffice
               ? requestsLine(client.requestsCount)
               : activityLine(client.requestsCount, client.invoicesCount)}
@@ -76,7 +77,7 @@ export default function ClientListItem({ client, onPress, onLongPress }: Props) 
         <ClientStatusBadge status={client.status} />
         <Image
           source={require('@/assets/icons/clients/chevron.svg')}
-          style={{ width: 12, height: 12 }}
+          style={{ width: 12, height: 12, ...MIRROR_IN_LTR }}
         />
       </View>
     </TouchableOpacity>

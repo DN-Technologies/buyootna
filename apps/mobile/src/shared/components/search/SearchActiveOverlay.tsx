@@ -1,6 +1,8 @@
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface SearchActiveOverlayProps {
   recentSearches: string[];
   popularSearches: string[];
@@ -40,7 +42,7 @@ export default function SearchActiveOverlay({
           <View className="mb-8">
             <Text
               className="mb-4 w-full font-cairo-semibold text-sm text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الأكثر بحثاً
             </Text>
@@ -66,7 +68,7 @@ export default function SearchActiveOverlay({
           <View>
             <Text
               className="mb-2 w-full font-cairo-semibold text-sm text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               عمليات البحث الأخيرة
             </Text>

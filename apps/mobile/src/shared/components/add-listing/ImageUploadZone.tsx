@@ -9,6 +9,7 @@ import { useAdImageLimit } from '@/shared/hooks/properties/useAdImageLimit';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
 import { shrinkPhotos } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 export default function ImageUploadZone() {
@@ -65,7 +66,7 @@ export default function ImageUploadZone() {
       <Text
         testID="image-limit"
         className={`font-cairo-medium text-[13px] ${overBy > 0 ? 'text-[#DC2626]' : 'text-[#6B6A6A]'}`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {overBy > 0
           ? `${limitMessage} احذف ${overBy} ${overBy === 1 ? 'صورة' : 'صور'} للمتابعة.`
@@ -125,7 +126,7 @@ export default function ImageUploadZone() {
             <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text> لرفع
             صورة
           </Text>
-          <Text className="text-center font-cairo-medium text-xs text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+          <Text className="text-center font-cairo-medium text-xs text-[#6B6A6A]" style={TEXT_DIR}>
             {uploadFormatsHint()}
           </Text>
         </TouchableOpacity>

@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { LicenseIcon } from '@/assets/icons/home/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { readWeek, summarizeWeek } from '@/shared/utils/workingHours';
 
 interface OfficeWorkingHoursProps {
@@ -36,7 +37,7 @@ export default function OfficeWorkingHours({
       <View>
         <Text
           className="mb-3 font-cairo-semibold text-[14px] leading-[22px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           مواعيد العمل
         </Text>

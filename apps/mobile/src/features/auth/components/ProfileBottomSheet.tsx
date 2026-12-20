@@ -18,6 +18,7 @@ import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { Identity, useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const CLOSE_ICON = require('@/assets/icons/edit-profile/close.svg');
 const PLUS_ICON = require('@/assets/icons/switch-accounts/plus.svg');
@@ -114,13 +115,13 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
             <View className="flex-1 gap-2">
               <Text
                 className="font-cairo-semibold text-[18px] leading-[23.4px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 اختر الملف الشخصي
               </Text>
               <Text
                 className="font-cairo-medium text-[13px] leading-[16.9px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 يمكنك التبديل بين الملفات الشخصية في أي وقت
               </Text>
@@ -174,7 +175,7 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                         className={`font-cairo-medium text-[16px] leading-[20.8px] ${
                           isSelected ? 'text-white' : 'text-[#111111]'
                         }`}
-                        style={{ writingDirection: 'rtl' }}
+                        style={TEXT_DIR}
                         numberOfLines={1}
                       >
                         {displayName}
@@ -183,7 +184,7 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                         className={`font-cairo text-[12px] leading-[15.6px] ${
                           isSelected ? 'text-white' : 'text-[#6B6A6A]'
                         }`}
-                        style={{ writingDirection: 'rtl' }}
+                        style={TEXT_DIR}
                         numberOfLines={1}
                       >
                         {email || (isSelected ? 'الهوية النشطة' : 'انقر للتبديل')}

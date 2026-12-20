@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 const ICONS: Record<string, number> = {
   بيع: require('@/assets/icons/map/empty-sale.svg'),
   ايجار: require('@/assets/icons/map/empty-rent.svg'),
@@ -60,7 +62,7 @@ export function EmptySearchSheet({
         />
         <Text
           className="flex-1 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {emptyMessage(activeCategory, specialty)}
         </Text>

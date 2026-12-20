@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ChevronLeftSmallIcon } from '@/assets/icons/more';
+import { CONTENT_TEXT, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyServiceItemData {
   id: string;
@@ -40,13 +41,13 @@ export default function CompanyServicesTab({
             <>
               <Text
                 className="mb-1 font-cairo-bold text-[14px] leading-[22px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {svc.title}
               </Text>
               <Text
                 className="font-cairo text-[12px] leading-[20px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {svc.description}
               </Text>
@@ -75,11 +76,13 @@ export default function CompanyServicesTab({
               <View className="mt-2 flex-row items-center" style={{ gap: 2 }}>
                 <Text
                   className="font-cairo-semibold text-[12px] text-[#15304D]"
-                  style={{ lineHeight: 20, writingDirection: 'rtl' }}
+                  style={{ lineHeight: 20, ...TEXT_DIR }}
                 >
                   اطلب عرض سعر
                 </Text>
-                <ChevronLeftSmallIcon size={12} color="#15304D" />
+                <View style={MIRROR_IN_LTR}>
+                  <ChevronLeftSmallIcon size={12} color="#15304D" />
+                </View>
               </View>
             </TouchableOpacity>
           );

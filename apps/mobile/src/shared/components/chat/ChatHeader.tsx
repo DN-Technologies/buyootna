@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { BackChevronIcon } from '@/assets/icons/activity';
 import { ChatMoreIcon, ChatSearchIcon } from '@/assets/icons/chat';
 import Avatar from '@/shared/components/ui/Avatar';
+import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ChatHeaderProps {
   userName: string;
@@ -51,7 +52,7 @@ export default function ChatHeader({
           className="h-8 w-8 items-center justify-center rounded-full"
         >
           {/* The asset points left; the back arrow points right under RTL */}
-          <View style={{ transform: [{ scaleX: -1 }] }}>
+          <View style={MIRROR_IN_RTL}>
             <BackChevronIcon color="#111111" />
           </View>
         </TouchableOpacity>
@@ -83,7 +84,7 @@ export default function ChatHeader({
                   testID="chat-header-name"
                   className="font-cairo-medium text-[16px] leading-[21px] text-[#0F1828]"
                   // A long name wraps; its lines start at the avatar side (RTL)
-                  style={{ writingDirection: 'rtl', textAlign: 'auto' }}
+                  style={{ ...TEXT_DIR, textAlign: 'auto' }}
                   numberOfLines={1}
                 >
                   {userName}
@@ -92,7 +93,7 @@ export default function ChatHeader({
                   <Text
                     testID="chat-header-typing"
                     className="font-cairo-medium text-[12px] leading-[15px] text-[#15A72B]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     يكتب الان...
                   </Text>
@@ -142,7 +143,7 @@ export default function ChatHeader({
               >
                 <Text
                   className="font-cairo text-sm leading-[22px] text-[#9C1E28]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   الإبلاغ عن المستخدم
                 </Text>
@@ -158,7 +159,7 @@ export default function ChatHeader({
                 >
                   <Text
                     className="font-cairo text-sm leading-[22px] text-[#9C1E28]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     حظر المستخدم
                   </Text>

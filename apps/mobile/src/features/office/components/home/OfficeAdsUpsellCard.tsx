@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { AdFreeIcon } from '@/assets/icons/office-home';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OfficeAdsUpsellCardProps {
   // buy: no package and no free ad left (Figma 4494:141157);
@@ -46,13 +47,13 @@ export default function OfficeAdsUpsellCard({
         <View className="flex-1 items-start">
           <Text
             className="font-cairo-bold text-[16px] text-white"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             ابدأ بنشر إعلاناتك العقارية
           </Text>
           <Text
             className="w-full font-cairo-medium text-[12px] leading-[17px] text-white"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {copy.body}
           </Text>
@@ -68,7 +69,7 @@ export default function OfficeAdsUpsellCard({
                 <Feather name="check" size={16} color="#FFB400" />
                 <Text
                   className="flex-1 font-cairo text-[14px] leading-[21px] text-white"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {perk}
                 </Text>
@@ -87,7 +88,7 @@ export default function OfficeAdsUpsellCard({
       >
         <Text
           className="font-cairo-semibold text-[14px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {copy.cta}
         </Text>

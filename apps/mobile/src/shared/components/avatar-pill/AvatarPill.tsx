@@ -9,6 +9,7 @@ import { usePulse } from '@/shared/components/pulse/usePulse';
 import { FLOATING } from '@/shared/components/ui/floating';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { LAYOUT_DIR } from '@/shared/utils/rtlText';
 
 import { GOLD } from './constants';
 import PillActions from './PillActions';
@@ -77,12 +78,13 @@ export default function AvatarPill({
     () => (token ? onSwitchProfile() : authSheetRef?.current?.present()),
   );
 
-  // RTL: the pill grows to the left, so a swipe left opens it
+  // The pill grows away from the photo, so a swipe that way opens it: left
+  // in Arabic, right in English
   const swipe = Gesture.Pan()
     .activeOffsetX([-12, 12])
     .onEnd((e) => {
       if (Math.abs(e.translationX) < 24) return;
-      runOnJS(toggle)(e.translationX < 0);
+      runOnJS(toggle)(LAYOUT_DIR === 'rtl' ? e.translationX < 0 : e.translationX > 0);
     });
 
   return (

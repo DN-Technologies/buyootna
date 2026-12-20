@@ -1,6 +1,7 @@
 import { Text,TextInput, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon } from '@/assets/icons/activity';
+import { INPUT_DIR, MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { FilterSlidersIcon, SearchIcon } from './icons';
 
@@ -36,7 +37,7 @@ export default function CompanyRequestsHeader({
             className="h-8 w-8 items-center justify-center rounded-full"
           >
             {/* The asset points left; the back arrow points right under RTL */}
-            <View style={{ transform: [{ scaleX: -1 }] }}>
+            <View style={MIRROR_IN_RTL}>
               <BackChevronIcon color="#111111" />
             </View>
           </TouchableOpacity>
@@ -44,7 +45,7 @@ export default function CompanyRequestsHeader({
         <Text
           testID="company-requests-title"
           className={`font-cairo-semibold text-[18px] text-[#111111] text-center ${onBack ? 'flex-1' : ''}`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
@@ -62,7 +63,7 @@ export default function CompanyRequestsHeader({
             placeholder="ابحث عن طلب عرض سعر..."
             placeholderTextColor="#989898"
             className="flex-1 font-cairo-regular text-[13px] text-[#111111]"
-            style={{ writingDirection: 'rtl', textAlign: 'right' }}
+            style={INPUT_DIR}
           />
           <View className="ms-2">
             <SearchIcon size={20} color="#989898" />

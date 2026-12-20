@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ReplyPreview } from '@/shared/api/chat.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One-line summary of a quoted message. */
 export function quoteText(reply: ReplyPreview): string {
@@ -58,7 +59,7 @@ export default function ReplyQuote({
           className={`font-cairo-semibold text-[12px] leading-[16px] ${
             onDark ? 'text-white' : 'text-[#15304D]'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {name}
         </Text>
@@ -75,7 +76,7 @@ export default function ReplyQuote({
             className={`flex-1 font-cairo text-[12px] leading-[15px] ${
               onDark ? 'text-white/80' : 'text-[#15304D]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {quoteText(reply)}
           </Text>

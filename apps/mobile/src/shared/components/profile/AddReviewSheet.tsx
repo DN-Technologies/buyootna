@@ -9,6 +9,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { useKeyboardHeight } from '@/shared/hooks/device/useKeyboardHeight';
+import { INPUT_DIR } from '@/shared/utils/rtlText';
 
 interface AddReviewSheetProps {
   onSubmit: (comment: string, rating: number) => void;
@@ -133,8 +134,7 @@ const AddReviewSheet = forwardRef<BottomSheetModal, AddReviewSheetProps>(
                 fontFamily: 'Cairo_400Regular',
                 fontSize: 14,
                 color: '#111111',
-                writingDirection: 'rtl',
-                textAlign: 'right',
+                ...INPUT_DIR,
                 minHeight: 110,
               }}
             />

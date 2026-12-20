@@ -2,6 +2,7 @@ import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { View } from 'react-native';
 
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, INPUT_DIR } from '@/shared/utils/rtlText';
 
 /**
  * A short multiline box inside a sheet (SheetField's look, 110pt instead
@@ -31,15 +32,14 @@ export default function TextBox({
         placeholderTextColor="#979797"
         multiline
         maxLength={maxLength}
-        textAlign="right"
+        textAlign={INPUT_ALIGN}
         textAlignVertical="top"
         style={{
           flex: 1,
           fontFamily: 'Cairo_400Regular',
           fontSize: 14,
           color: '#111111',
-          writingDirection: 'rtl',
-          textAlign: 'right',
+          ...INPUT_DIR,
         }}
       />
     </View>

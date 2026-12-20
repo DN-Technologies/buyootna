@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AppLogo from '@/shared/components/ui/AppLogo';
 import SelectionCard from '@/shared/components/ui/SelectionCard';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 import { AccountType } from '@/types';
 
 export default function AccountTypeSelectionScreen() {
@@ -54,7 +55,7 @@ export default function AccountTypeSelectionScreen() {
         >
           <Image
             source={require('@/assets/icons/arrow-back.svg')}
-            style={{ width: 12, height: 16 }}
+            style={{ width: 12, height: 16, ...MIRROR_IN_LTR }}
           />
         </TouchableOpacity>
       </View>

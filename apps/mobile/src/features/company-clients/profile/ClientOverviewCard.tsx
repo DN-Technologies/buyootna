@@ -4,6 +4,7 @@ import { Linking, Text, TouchableOpacity, View } from 'react-native';
 import { formatDay, formatMoney } from '@/features/service-invoices/format';
 import type { CompanyClientDetails } from '@/shared/api/companyClients.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { FORWARD_MARK, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientStatusBadge from '../components/ClientStatusBadge';
 import StatCard from '../components/StatCard';
@@ -67,13 +68,13 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
           </View>
           <View className="flex-1 gap-1.5">
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="font-cairo-bold text-[15px] text-[#111111]"
               numberOfLines={1}
             >
               {client.name}
             </Text>
-            <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#6B6A6A]">
+            <Text style={TEXT_DIR} className="font-cairo text-[14px] text-[#6B6A6A]">
               {isOffice
                 ? requestsLine(client.requestsCount)
                 : activityLine(client.requestsCount, client.invoicesCount)}
@@ -128,10 +129,10 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
             <InfoBox>
               <InfoRow label={LISTS_TEXT.clientLists}>
                 <Text
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   className="font-cairo-semibold text-[14px] text-[#15304D]"
                 >
-                  {`${LISTS_TEXT.manageLists} ‹`}
+                  {`${LISTS_TEXT.manageLists} ${FORWARD_MARK}`}
                 </Text>
               </InfoRow>
             </InfoBox>
@@ -141,7 +142,7 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
           <InfoBox>
             <InfoRow label="إجمالي قيمة الفواتير">
               <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                 className="font-cairo-bold text-[14px] text-[#15A72B]"
               >
                 {formatMoney(client.invoicesTotal)}

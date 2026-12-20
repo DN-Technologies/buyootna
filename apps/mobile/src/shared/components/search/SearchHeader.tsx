@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { HomeSearchIcon } from '@/assets/icons/home/header';
+import { INPUT_ALIGN_CLASS, MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 export interface SearchHeaderProps {
   searchText: string;
@@ -52,7 +53,7 @@ export default function SearchHeader({
       <TouchableOpacity activeOpacity={0.7} onPress={onBack} className="p-1">
         <Image
           source={require('@/assets/icons/arrow-back.svg')}
-          style={{ width: 12, height: 16 }}
+          style={{ width: 12, height: 16, ...MIRROR_IN_LTR }}
           contentFit="contain"
         />
       </TouchableOpacity>
@@ -67,7 +68,7 @@ export default function SearchHeader({
 
         {/* Input Field */}
         <TextInput
-          className="h-full flex-1 px-2 text-right font-cairo-medium text-[#111111]"
+          className={`h-full flex-1 px-2 ${INPUT_ALIGN_CLASS} font-cairo-medium text-[#111111]`}
           placeholder="ابحث عن عقار أو خدمة..."
           placeholderTextColor="#94A3B8"
           value={searchText}

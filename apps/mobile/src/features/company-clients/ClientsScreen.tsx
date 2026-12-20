@@ -18,6 +18,7 @@ import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import AddClientSheet from './components/AddClientSheet';
 import BottomBar from './components/BottomBar';
@@ -88,9 +89,9 @@ export default function ClientsScreen() {
             placeholder="ابحث بالاسم، رقم الهاتف أو البريد..."
             placeholderTextColor="#989898"
             autoCapitalize="none"
-            textAlign="right"
+            textAlign={INPUT_ALIGN}
             className="h-full flex-1 font-cairo text-[13px] text-[#111111]"
-            style={{ textAlign: 'right', writingDirection: 'rtl' }}
+            style={INPUT_DIR}
           />
         </View>
         {listsOn && (
@@ -193,7 +194,7 @@ export default function ClientsScreen() {
           ) : list.clients.length === 0 ? (
             <View testID="clients-empty" className="items-center gap-1 py-10">
               <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[15px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-semibold text-[15px] text-[#111111]">
                 {list.isSearching ? 'لا توجد نتائج' : 'لا يوجد عملاء بعد'}
               </Text>
               <Text className="text-center font-cairo text-[13px] text-[#6B6A6A]">

@@ -6,6 +6,7 @@ import ClientSheet, { SheetButton } from '@/features/company-clients/components/
 import { RadioRow } from '@/features/company-clients/components/ClientSortSheet';
 import SheetField from '@/features/company-clients/components/SheetField';
 import type { LeadStatus, ManualLeadStatus } from '@/shared/api/leads.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LeadStatusChip } from './LeadParts';
 import { LEADS_TEXT, MANUAL_STATUS_LABEL, MANUAL_STATUSES } from './strings';
@@ -40,7 +41,7 @@ const LeadStatusSheet = forwardRef<BottomSheetModal, Props>(
         <View className="gap-4 pt-4">
           <View className="h-[50px] flex-row items-center justify-between rounded-lg bg-[#F5F7F9] px-3">
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="font-cairo-medium text-[14px] text-[#111111]"
             >
               {LEADS_TEXT.current}
@@ -48,7 +49,7 @@ const LeadStatusSheet = forwardRef<BottomSheetModal, Props>(
             <LeadStatusChip status={current} />
           </View>
           <Text
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             className="font-cairo-medium text-[14px] text-[#111111]"
           >
             {LEADS_TEXT.pick}

@@ -16,6 +16,7 @@ import SharedPropertyInfo from '@/app/(individual)/add-listing/SharedPropertyInf
 import ImageUploadZone from '@/shared/components/add-listing/ImageUploadZone';
 import ListingTypeRadios from '@/shared/components/add-listing/ListingTypeRadios';
 import { useListingStore } from '@/shared/store/useListingStore';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 import OfficePriceDetailsSection from './OfficePriceDetailsSection';
 import { useOfficeAddListing } from './useOfficeAddListing';
@@ -46,7 +47,7 @@ export default function OfficeAddListingScreen() {
             className="h-8 w-8 items-center justify-center rounded-full"
             activeOpacity={0.7}
           >
-            <Feather name="chevron-right" size={22} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
             إضافة إعلان

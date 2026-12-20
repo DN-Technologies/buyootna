@@ -12,6 +12,7 @@ import {
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { useClientMutations } from '../hooks/useClientMutations';
 import { useInvoiceActions } from '../hooks/useInvoiceActions';
@@ -47,7 +48,7 @@ export function ClientRequestTabs({
             className="h-11 flex-1 items-center justify-end"
           >
             <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               className={`pb-2 text-[15px] ${on ? 'font-almarai-bold text-[#C5A36D]' : 'font-almarai text-[#6B6A6A]'}`}
             >
               {t.label}
@@ -137,7 +138,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
   ) =>
     items.length === 0 ? (
       <Text
-                style={{ writingDirection: 'rtl' }} className="px-4 font-cairo text-[13px] text-[#6B6A6A]">{empty}</Text>
+                style={TEXT_DIR} className="px-4 font-cairo text-[13px] text-[#6B6A6A]">{empty}</Text>
     ) : horizontal ? (
       <ScrollView
         horizontal
@@ -199,7 +200,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
                 className="h-11 items-center justify-center rounded-full border border-[#15304D]"
               >
                 <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#15304D]">
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#15304D]">
                   + اضافة ملاحظة
                 </Text>
               </TouchableOpacity>

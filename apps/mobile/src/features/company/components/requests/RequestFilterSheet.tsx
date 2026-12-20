@@ -20,6 +20,7 @@ import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 import type { RequestListFilters } from './types';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // What the sheet edits; turned into the API's filters on عرض النتائج
 export interface RequestFilterDraft {
@@ -192,7 +193,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
         placeholderTextColor="#979797"
         keyboardType="numeric"
         className="h-[46px] flex-1 rounded-[6px] border border-[#ECECEC] bg-white px-3 font-cairo-regular text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl', textAlign: 'right' }}
+        style={INPUT_DIR}
       />
     );
 
@@ -252,7 +253,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
             <View className="w-full gap-3">
               <Text
                 className="font-cairo-medium text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 نطاق السعر
               </Text>

@@ -10,6 +10,8 @@ import { forwardRef, useCallback, useRef, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
+
 import HighlightAdded from './HighlightAdded';
 import HighlightPicker from './HighlightPicker';
 import SheetOptionRow, { SHEET_RED } from './SheetOptionRow';
@@ -120,7 +122,7 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
             <View className="pt-1">
               <View className="mb-1 flex-row items-center px-5" style={{ gap: 8 }}>
                 <TouchableOpacity accessibilityLabel="رجوع" hitSlop={10} onPress={() => setStep('menu')}>
-                  <Feather name="chevron-right" size={22} color="#111111" />
+                  <Feather name={BACK_CHEVRON} size={22} color="#111111" />
                 </TouchableOpacity>
                 <Text className="font-cairo-bold text-[16px] leading-[24px] text-[#111111]">
                   إضافة إلى المميزة

@@ -11,6 +11,7 @@ import SectionTitle from '@/shared/components/add-listing/SectionTitle';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OfficePlanQuotaSelector } from './OfficePlanQuotaSelector';
 import type { OfficeAddListing } from './useOfficeAddListing';
@@ -141,7 +142,7 @@ export default function OfficePriceDetailsSection({
       {!office.isWalletLoading && office.totalQuota === 0 && (
         <Text
           className="text-left font-cairo-medium text-xs text-[#D12121]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           لا توجد إعلانات متبقية في باقتك، يرجى شراء باقة إعلانية لنشر عقار جديد.
         </Text>

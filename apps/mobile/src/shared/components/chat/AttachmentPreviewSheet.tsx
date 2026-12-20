@@ -20,7 +20,7 @@ import {
   formatDuration,
   formatFileSize,
 } from '@/shared/utils/chatAttachments';
-import { RTL_TEXT } from '@/shared/utils/rtlText';
+import { INPUT_ALIGN_CLASS, RTL_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface AttachmentPreviewSheetProps {
   files: LocalAttachment[] | null;
@@ -128,7 +128,7 @@ export default function AttachmentPreviewSheet({
             <Text
               testID="attachment-preview-problem"
               className="font-cairo-medium text-sm text-[#DC2626]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {problem}
             </Text>
@@ -146,7 +146,7 @@ export default function AttachmentPreviewSheet({
             placeholder="أضف تعليقاً (اختياري)..."
             placeholderTextColor="#979797"
             multiline
-            className="max-h-28 flex-1 rounded-2xl bg-[#F9FAFE] px-4 py-2 text-right font-cairo text-[14px] text-[#111111]"
+            className={`max-h-28 flex-1 rounded-2xl bg-[#F9FAFE] px-4 py-2 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
           />
           <TouchableOpacity
             testID="attachment-preview-send"

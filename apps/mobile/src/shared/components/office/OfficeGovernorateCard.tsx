@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 import type { OfficeGovernorateGroup } from '@/shared/utils/office/officeListings';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The design shows five categories, then "+N" for the rest
 const MAX_CHIPS = 5;
@@ -62,7 +63,7 @@ export default function OfficeGovernorateCard({
         </View>
         <Text
           className="font-cairo-medium text-[16px] leading-[24px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {group.title}
         </Text>

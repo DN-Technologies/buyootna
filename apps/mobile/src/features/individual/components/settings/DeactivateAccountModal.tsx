@@ -6,6 +6,8 @@ import {
   View,
 } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface DeactivateAccountModalProps {
   visible: boolean;
   onClose: () => void;
@@ -46,7 +48,7 @@ export default function DeactivateAccountModal({
               {/* Subtitle / Description */}
               <Text
                 className="mb-6 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 هل تريد تعطيل حسابك مؤقتاً؟ يمكنك تسجيل الدخول مرة أخرى في أي
                 وقت لتنشيطه.

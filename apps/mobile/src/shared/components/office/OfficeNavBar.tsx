@@ -4,6 +4,7 @@ import { TouchableOpacity, View } from 'react-native';
 import ProfileOptionsButton, {
   type ProfileOption,
 } from '@/shared/components/profile/ProfileOptionsButton';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface OfficeNavBarProps {
   onBack: () => void;
@@ -67,7 +68,7 @@ export default function OfficeNavBar({
         onPress={onBack}
         className="h-9 w-9 items-center justify-center rounded-full"
       >
-        <Feather name="chevron-right" size={22} color="#111111" />
+        <Feather name={BACK_CHEVRON} size={22} color="#111111" />
       </TouchableOpacity>
 
       <ProfileOptionsButton options={options} />

@@ -9,6 +9,7 @@ import {
 
 import { HeartIcon } from '@/assets/icons/home/cards';
 import Avatar from '@/shared/components/ui/Avatar';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface SuggestionCardProps {
   id: string;
@@ -78,7 +79,7 @@ export default function SuggestionCard({
           <View className="flex-1 items-end pr-1">
             <Text
               className="w-full font-cairo-semibold text-base leading-[28px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {name}{' '}
@@ -88,9 +89,7 @@ export default function SuggestionCard({
             </Text>
             <Text
               className="w-full font-cairo-semibold text-[11px] text-[#6B6A6A]"
-              style={{
-                writingDirection: 'rtl',
-              }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {category}

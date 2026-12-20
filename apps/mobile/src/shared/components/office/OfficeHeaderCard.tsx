@@ -15,6 +15,7 @@ import {
 import { readableLocation } from '@/shared/utils/location';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 interface OfficeHeaderCardProps {
   office: OfficeHeaderData;
@@ -120,7 +121,7 @@ export default function OfficeHeaderCard({
         {office.bio && (
           <Text
             className="mb-3 font-cairo text-[14px] leading-[20px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {office.bio}
           </Text>

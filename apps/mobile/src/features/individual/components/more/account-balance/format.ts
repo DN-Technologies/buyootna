@@ -1,5 +1,6 @@
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
+import { FORWARD_ARROW } from '@/shared/utils/rtlText';
 
 // The dates under a bundle in «سجل الاعلانات» (Figma 10634:93463):
 // active «تاريخ الانتهاء: 12 يوليو 2027», ended «12 مارس ← 12 أكتوبر 2027»
@@ -43,5 +44,5 @@ export function formatPackageDates(
     starts.getFullYear() === ends.getFullYear()
       ? dayMonth(starts)
       : fullDate(starts);
-  return `${from} ← ${fullDate(ends)}`;
+  return `${from} ${FORWARD_ARROW} ${fullDate(ends)}`;
 }

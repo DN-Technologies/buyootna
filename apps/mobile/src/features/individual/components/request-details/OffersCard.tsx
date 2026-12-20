@@ -6,6 +6,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OffersCardProps {
   offers: RequestOffer[];
@@ -26,7 +27,7 @@ export default function OffersCard({
       <View className="flex-row items-center justify-between">
         <Text
           className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           العروض
         </Text>

@@ -17,6 +17,7 @@ import { useOtpVerification } from '@/shared/hooks/verification/useOtpVerificati
 import { localPhone } from '@/shared/hooks/verification/usePhoneVerification';
 import { showAlert } from '@/shared/utils/alert';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
  * رقم التواصل for the active persona: by default people reach it on the
@@ -118,7 +119,7 @@ export default function IdentityContactPhone() {
         </View>
         <Text
           className="flex-1 font-cairo-medium leading-[22px] text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           استخدم رقم هاتف الحساب للتواصل مع هذه الهوية
         </Text>
@@ -128,7 +129,7 @@ export default function IdentityContactPhone() {
       {useAccount ? (
         <Text
           className="mt-1.5 font-cairo text-xs text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {state.accountPhone
             ? `يتواصل معك الناس على ${localPhone(state.accountPhone)}`
@@ -138,18 +139,18 @@ export default function IdentityContactPhone() {
         <View className="mt-3">
           <Text
             className="mb-1.5 font-cairo-medium text-sm text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             رقم التواصل لهذه الهوية
           </Text>
           <View className="flex-row gap-2">
             <TextInput
               testID="identity-contact-phone-input"
-              className="flex-1 rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]"
+              className={`flex-1 rounded-xl border border-gray-200 bg-white px-4 py-3.5 ${INPUT_ALIGN_CLASS} font-cairo-medium text-[#111111]`}
               value={ownNumber}
               onChangeText={(text) => (setOwnNumber)(latinDigits(text))}
               keyboardType="phone-pad"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
               maxLength={8}
             />
             <View className="w-24 items-center justify-center rounded-xl border border-gray-200 bg-white px-3">
@@ -161,7 +162,7 @@ export default function IdentityContactPhone() {
           {ownActive ? (
             <Text
               className="mt-1.5 font-cairo text-xs text-[#15803D]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               ✓ رقم موثّق، يتواصل الناس مع هذه الهوية عليه
             </Text>

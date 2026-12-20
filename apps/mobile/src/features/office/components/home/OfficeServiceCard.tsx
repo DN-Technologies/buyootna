@@ -1,6 +1,8 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { OfficeDashboardService } from '../../types';
 
 interface OfficeServiceCardProps {
@@ -62,7 +64,7 @@ export default function OfficeServiceCard({
         <View className="w-full items-start gap-2 pt-0.5">
           <Text
             className="font-cairo-bold text-[14px] text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {service.title}
@@ -70,7 +72,7 @@ export default function OfficeServiceCard({
           {kind !== 'other' && (
             <Text
               className="w-full font-cairo-medium text-[12px] leading-[17px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={3}
             >
               {BLURBS[kind]}
@@ -85,7 +87,7 @@ export default function OfficeServiceCard({
           <View className="h-5 items-center justify-center rounded-bl-[10px] rounded-tl-[10px] rounded-tr-[8px] bg-[#F9FAFE] px-2.5">
             <Text
               className="font-almarai text-[12px] text-[#15304D]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {`${service.openRequests} طلب نشط`}
             </Text>
@@ -95,7 +97,7 @@ export default function OfficeServiceCard({
         )}
         <Text
           className="font-cairo-semibold text-[14px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           إدارة الخدمة
         </Text>

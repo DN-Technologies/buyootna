@@ -2,6 +2,7 @@ import { Text, TextInput, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface LabeledNumberInputProps {
   label: string;
@@ -27,14 +28,14 @@ export default function LabeledNumberInput({
     <View className="flex-1">
       <Text
         className="mb-1 font-cairo text-sm text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {label}
         <RequirementMark required={required} optional={optional} />
       </Text>
       <View className="h-[40px] justify-center rounded-md border border-[#ECECEC] bg-white px-4">
         <TextInput
-          className="h-10 text-right font-cairo text-[13px] text-[#111111]"
+          className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
           placeholder={placeholder}
           placeholderTextColor="#D1D5DB"
           keyboardType="numeric"
@@ -46,7 +47,7 @@ export default function LabeledNumberInput({
           maxLength={maxLength}
           value={value}
           onChangeText={(text) => (onChangeText)(latinDigits(text))}
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         />
       </View>
     </View>

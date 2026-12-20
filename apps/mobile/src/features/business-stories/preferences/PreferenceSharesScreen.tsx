@@ -10,6 +10,7 @@ import Avatar from '@/shared/components/ui/Avatar';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { PREFS_TEXT } from './strings';
 import { SHARES_KEY } from './useSharePreferences';
@@ -43,7 +44,7 @@ export default function PreferenceSharesScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
         <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel="رجوع">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
           {PREFS_TEXT.settingsRow}
@@ -65,7 +66,7 @@ export default function PreferenceSharesScreen() {
           ListHeaderComponent={
             data.length ? (
               <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                 className="pb-2 font-cairo text-[13px] text-[#6B6A6A]"
               >
                 {PREFS_TEXT.settingsIntro}
@@ -90,7 +91,7 @@ export default function PreferenceSharesScreen() {
               <Text
                 numberOfLines={1}
                 className="flex-1 font-cairo-semibold text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {item.business.name}
               </Text>
@@ -101,7 +102,7 @@ export default function PreferenceSharesScreen() {
                 className="h-8 items-center justify-center rounded-full border border-[#D12121] px-3"
               >
                 <Text
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   className="font-cairo-semibold text-[13px] text-[#D12121]"
                 >
                   {PREFS_TEXT.stopButton}

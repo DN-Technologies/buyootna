@@ -1,5 +1,7 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface AlertsOptionsMenuProps {
   visible: boolean;
   onClose: () => void;
@@ -54,7 +56,7 @@ export default function AlertsOptionsMenu({
           >
             <Text
               className="font-cairo-medium text-[14px] leading-[21px] text-[#9C1E28]"
-              style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+              style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
             >
               {deleteAllLabel}
             </Text>
