@@ -23,6 +23,10 @@ export interface ChatItemProps {
   // The other person is writing: shown in place of the preview
   isTyping?: boolean;
   onPress: () => void;
+  // «أرشفة» / «إلغاء الأرشفة» on long-press, and for screen readers
+  action?: { label: string; run: () => void };
+  // Found by search in «المؤرشفة»
+  isArchived?: boolean;
 }
 
 // The API's stand-in for "no photo" is not a loadable image
@@ -50,6 +54,8 @@ export default function ChatListItem({
   status,
   isTyping = false,
   onPress,
+  action,
+  isArchived = false,
 }: ChatItemProps) {
   const unread = unreadCount > 0;
   // A photo that can't load (deleted, blocked) shows the initial too, as on
@@ -61,6 +67,11 @@ export default function ChatListItem({
       testID={`chat-list-item-${id}`}
       activeOpacity={0.7}
       onPress={onPress}
+      onLongPress={action?.run}
+      accessibilityActions={
+        action && [{ name: 'archive', label: action.label }]
+      }
+      onAccessibilityAction={action?.run}
     >
       <View
         testID={`chat-list-card-${id}`}
@@ -114,9 +125,19 @@ export default function ChatListItem({
           >
             {user.name}
           </Text>
-          <Text className="font-cairo text-[12px] leading-[15px] text-[#A4A4A4]">
-            {timestamp}
-          </Text>
+          <View className="flex-row items-center gap-2">
+            {isArchived && (
+              <Text
+                testID="chat-archived-tag"
+                className="rounded-[4px] bg-[#F3F5FB] px-[6px] font-cairo text-[11px] leading-[18px] text-[#6B6A6A]"
+              >
+                مؤرشفة
+              </Text>
+            )}
+            <Text className="font-cairo text-[12px] leading-[15px] text-[#A4A4A4]">
+              {timestamp}
+            </Text>
+          </View>
         </View>
         {propertyContext ? (
           <View className="flex-row items-center pt-1" style={{ gap: 2 }}>

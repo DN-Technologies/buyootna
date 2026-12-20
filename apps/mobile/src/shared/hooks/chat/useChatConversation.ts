@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 
 import { ChatMessage, StoryReplyTarget } from '@/shared/api/chat.service';
 import { socketService } from '@/shared/services/socket.service';
+import { findChat } from '@/shared/store/chat/chatLists';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { showAlert } from '@/shared/utils/alert';
 import { DisplayMessage, withDateSeparators } from '@/shared/utils/chatDate';
@@ -69,8 +70,16 @@ export function useChatConversation({
     (state) => state.loadErrorConversationIds[conversationId] ?? false,
   );
 
-  const conversation = useChatStore((state) =>
-    state.conversations.find((c) => c.id === conversationId),
+  // In «محادثاتي» or «المؤرشفة». A reload of either can drop an old chat;
+  // the open one keeps its header
+  const listed = useChatStore((state) => findChat(state, conversationId));
+  const [lastListed, setLastListed] = useState(listed);
+  if (listed && listed !== lastListed) setLastListed(listed);
+  const conversation =
+    listed ?? (lastListed?.id === conversationId ? lastListed : undefined);
+  // Undefined while the server has the archive off
+  const isArchived = useChatStore(
+    (state) => state.archivedByConversation[conversationId],
   );
 
   const displayMessages: DisplayMessage[] = useMemo(
@@ -248,6 +257,7 @@ export function useChatConversation({
     propertyContext,
     requestContext,
     conversation,
+    isArchived,
     isLoadingMessages: isLoading,
     replyTarget,
     setReplyTarget,

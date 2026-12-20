@@ -1558,8 +1558,8 @@ export const api: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Behind the `chat-archive` flag (migration 20261220120000_chat_archive adds it OFF, with the nullable ConversationParticipant.archivedAt). POST /chat/conversations/:id/archive and /unarchive (no body, safe to repeat) move a chat in and out of the current persona's archive, and emit conversation_archived { conversationId, archived } to that persona's own devices only. GET /chat/conversations takes archived=true|false; without it every chat is returned, as before, so older apps and search are unchanged. With the flag on, rows carry isArchived, meta.archived = { total, unreadChats } comes with archived=false, and the messages meta has isArchived. A new message, or writing in it, doesn't unarchive. Message pushes skip whoever archived the chat, and its messages leave the icon number; answers to an offer or appointment (a counter-offer too) and viewing reminders still push. Flag off for an account: everything behaves as if nothing were archived, and unarchive still works. The app screens come in the next step.",
-        ar: "خلف مفتاح `chat-archive` (تضيفه الهجرة 20261220120000_chat_archive مغلقاً، مع ConversationParticipant.archivedAt القابل للفراغ). ينقل POST /chat/conversations/:id/archive و/unarchive (بلا محتوى، ويمكن تكرارهما) المحادثة إلى أرشيف الهوية الحالية ومنه، ويبثان conversation_archived { conversationId, archived } لأجهزة تلك الهوية فقط. ويقبل GET /chat/conversations القيمة archived=true|false؛ وبدونها تعود كل المحادثات كما كانت، فلا يتغير شيء في النسخ الأقدم ولا في البحث. ومع تشغيل المفتاح تحمل الصفوف isArchived، ويأتي meta.archived = { total, unreadChats } مع archived=false، وفي meta الرسائل isArchived. ولا تُلغي رسالة جديدة أو الكتابة فيها الأرشفة. وتتخطى إشعارات الرسائل من أرشف المحادثة، وتخرج رسائلها من رقم الأيقونة؛ ويبقى إشعار الرد على عرض أو موعد (ومنه العرض المقابل) وتذكير المعاينة. والمفتاح مغلق لحساب: كل شيء كأن لا أرشفة، ويبقى إلغاء الأرشفة يعمل. وشاشات التطبيق في الخطوة التالية.",
+        en: "Behind the `chat-archive` flag (migration 20261220120000_chat_archive adds it OFF, with the nullable ConversationParticipant.archivedAt). POST /chat/conversations/:id/archive and /unarchive (safe to repeat) move a chat in and out of the current persona's archive, and emit conversation_archived { conversationId, archived } to that persona's own devices only. GET /chat/conversations takes archived=true|false; without it every chat is returned, as before, so older apps and search are unchanged. With the flag on, rows carry isArchived, meta.archived = { total, unreadChats } comes with archived=false, and the messages meta has isArchived. A new message, or writing in it, doesn't unarchive. Message pushes skip whoever archived the chat, and its messages leave the icon number; answers to an offer or appointment (a counter-offer too) and viewing reminders still push. Flag off for an account: everything behaves as if nothing were archived, and unarchive still works. POST …/archive { onlyThisAd: true } archives it only for the ad or request it is about (ConversationParticipant.archivedTopic, migration 20261220180000_chat_archive_topic; 400 without one): the other side's next message about anything else (another ad or request, none, or a shared card of another ad) brings it back, with its push and conversation_archived { archived: false }. Only opening the chat from another ad doesn't. /unarchive answers { onlyThisAd } with how it had been archived.",
+        ar: "خلف مفتاح `chat-archive` (تضيفه الهجرة 20261220120000_chat_archive مغلقاً، مع ConversationParticipant.archivedAt القابل للفراغ). ينقل POST /chat/conversations/:id/archive و/unarchive (ويمكن تكرارهما) المحادثة إلى أرشيف الهوية الحالية ومنه، ويبثان conversation_archived { conversationId, archived } لأجهزة تلك الهوية فقط. ويقبل GET /chat/conversations القيمة archived=true|false؛ وبدونها تعود كل المحادثات كما كانت، فلا يتغير شيء في النسخ الأقدم ولا في البحث. ومع تشغيل المفتاح تحمل الصفوف isArchived، ويأتي meta.archived = { total, unreadChats } مع archived=false، وفي meta الرسائل isArchived. ولا تُلغي رسالة جديدة أو الكتابة فيها الأرشفة. وتتخطى إشعارات الرسائل من أرشف المحادثة، وتخرج رسائلها من رقم الأيقونة؛ ويبقى إشعار الرد على عرض أو موعد (ومنه العرض المقابل) وتذكير المعاينة. والمفتاح مغلق لحساب: كل شيء كأن لا أرشفة، ويبقى إلغاء الأرشفة يعمل. ويؤرشفها POST …/archive { onlyThisAd: true } للإعلان أو الطلب الذي تدور حوله فقط (ConversationParticipant.archivedTopic، الهجرة 20261220180000_chat_archive_topic؛ و400 إن لم يوجد): فأول رسالة من الطرف الآخر عن أي شيء آخر (إعلان أو طلب مختلف، أو بلا إعلان، أو بطاقة إعلان آخر) تعيدها مع إشعارها وconversation_archived { archived: false }. ومجرد فتح المحادثة من إعلان آخر لا يعيدها. ويرد /unarchive بـ { onlyThisAd } ليوضح كيف كانت مؤرشفة.",
       },
       acceptanceCriteria: {
         en: [
@@ -1568,6 +1568,7 @@ export const api: DocSection = {
           "A message to an archived chat: no push, not in GET /notifications/badge, still archived, its unreadCount up.",
           "An accepted offer, a counter-offer and a viewing reminder still push.",
           "Blocking the other account takes the chat out of meta.archived; unblocking returns it to the archive.",
+          "Archived with onlyThisAd: a message about the same ad is silent; one about another ad brings the chat back with a push.",
           "Turning the flag off brings the chat back to the list, with its pushes and unread count.",
         ],
         ar: [
@@ -1576,6 +1577,7 @@ export const api: DocSection = {
           "رسالة إلى محادثة مؤرشفة: لا إشعار، ولا تُحسب في GET /notifications/badge، وتبقى مؤرشفة ويزيد unreadCount.",
           "قبول العرض والعرض المقابل وتذكير المعاينة ما زالت ترسل إشعاراً.",
           "حظر الحساب الآخر يُخرج المحادثة من meta.archived؛ وإلغاء الحظر يعيدها إلى الأرشيف.",
+          "مع onlyThisAd: رسالة عن الإعلان نفسه صامتة؛ ورسالة عن إعلان آخر تعيد المحادثة مع إشعار.",
           "إغلاق المفتاح يعيد المحادثة إلى القائمة مع إشعاراتها وعدد غير المقروء.",
         ],
       },
@@ -1591,7 +1593,7 @@ export const api: DocSection = {
           "آلياً: chat-archive.service.spec.ts وchat.service.spec.ts وchat-push.service.spec.ts وbadge.service.spec.ts وchat.gateway.presence.spec.ts.",
         ],
       },
-      updatedIn: "feat/chat-archive-api",
+      updatedIn: "feat/chat-archive-app",
     },
     {
       id: "api-chat-other-available",

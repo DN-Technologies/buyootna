@@ -6,6 +6,7 @@ import type { ConversationSummary } from '@/shared/api/chat.service';
 
 import ChatListItem from '../ChatListItem';
 import { rowProps } from './inboxRow';
+import SwipeableChatRow from './SwipeableChatRow';
 
 // 12 between the chat cards
 const RowGap = () => <View className="h-3" />;
@@ -24,6 +25,12 @@ interface InboxChatListProps {
   // Older chats, as the list nears its end
   onEndReached?: () => void;
   isLoadingMore?: boolean;
+  // «المؤرشفة», above the chats
+  header?: ReactElement | null;
+  // «أرشفة» or «إلغاء الأرشفة»: by swipe or long-press
+  action?: { label: string; run: (chat: ConversationSummary) => void };
+  // Search covers archived chats too: those are tagged
+  tagArchived?: boolean;
 }
 
 /** The chat cards, 12 apart, as the list or the search results. */
@@ -39,12 +46,15 @@ export default function InboxChatList({
   onRefresh,
   onEndReached,
   isLoadingMore = false,
+  header = null,
+  action,
+  tagArchived = false,
 }: InboxChatListProps) {
   return (
     <FlashList
       data={chats}
       // Rows read live maps the list data doesn't hold
-      extraData={[onlineByIdentity, typingByConversation]}
+      extraData={[onlineByIdentity, typingByConversation, action, tagArchived]}
       keyExtractor={(item) => item.id}
       keyboardShouldPersistTaps={persistTaps ? 'handled' : undefined}
       showsVerticalScrollIndicator={false}
@@ -53,6 +63,7 @@ export default function InboxChatList({
         paddingBottom: bottomPadding,
       }}
       ItemSeparatorComponent={RowGap}
+      ListHeaderComponent={header}
       ListEmptyComponent={empty}
       refreshing={refreshing}
       onRefresh={onRefresh}
@@ -67,15 +78,32 @@ export default function InboxChatList({
           />
         ) : null
       }
-      renderItem={({ item }) => (
-        <ChatListItem
-          {...rowProps(item, {
-            isOnline: !!onlineByIdentity[item.otherUser?.id],
-            isTyping: !!typingByConversation[item.id],
-          })}
-          onPress={() => onOpen(item.id)}
-        />
-      )}
+      renderItem={({ item }) => {
+        const row = (
+          <ChatListItem
+            {...rowProps(item, {
+              isOnline: !!onlineByIdentity[item.otherUser?.id],
+              isTyping: !!typingByConversation[item.id],
+            })}
+            isArchived={tagArchived && item.isArchived}
+            onPress={() => onOpen(item.id)}
+            action={
+              action && { label: action.label, run: () => action.run(item) }
+            }
+          />
+        );
+        return action ? (
+          <SwipeableChatRow
+            id={item.id}
+            label={action.label}
+            onAction={() => action.run(item)}
+          >
+            {row}
+          </SwipeableChatRow>
+        ) : (
+          row
+        );
+      }}
     />
   );
 }

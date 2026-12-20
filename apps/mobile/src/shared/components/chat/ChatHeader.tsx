@@ -17,6 +17,9 @@ interface ChatHeaderProps {
   onReportUser: () => void;
   // Blocking the other account (Guideline 1.2); absent hides the item
   onBlockUser?: () => void;
+  // Absent: the archive is off
+  isArchived?: boolean;
+  onToggleArchive?: () => void;
   showMoreMenu: boolean;
   setShowMoreMenu: (show: boolean) => void;
   // Opens the in-chat search bar
@@ -35,6 +38,8 @@ export default function ChatHeader({
   isLoading = false,
   onReportUser,
   onBlockUser,
+  isArchived = false,
+  onToggleArchive,
   showMoreMenu,
   setShowMoreMenu,
   onPressSearch,
@@ -133,6 +138,23 @@ export default function ChatHeader({
 
           {showMoreMenu && (
             <View className="absolute right-[-8px] top-8 mt-4 w-48 rounded-xl bg-white shadow-md shadow-gray-200">
+              {onToggleArchive && (
+                <TouchableOpacity
+                  testID="chat-toggle-archive"
+                  className="border-b border-gray-100 px-4 py-3"
+                  onPress={() => {
+                    onToggleArchive();
+                    setShowMoreMenu(false);
+                  }}
+                >
+                  <Text
+                    className="font-cairo text-sm leading-[22px] text-[#111111]"
+                    style={{ writingDirection: 'rtl' }}
+                  >
+                    {isArchived ? 'إلغاء الأرشفة' : 'أرشفة المحادثة'}
+                  </Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity
                 className="px-4 py-3"
                 onPress={() => {

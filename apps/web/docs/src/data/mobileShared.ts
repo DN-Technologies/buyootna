@@ -3106,6 +3106,51 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/chat-list-paging",
     },
     {
+      id: "mobile-chat-archive",
+      title: {
+        en: "Archive a chat: «المؤرشفة»",
+        ar: "أرشفة محادثة: «المؤرشفة»",
+      },
+      priority: "P1",
+      story: {
+        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», long-press it, or use ⋮ inside the chat («أرشفة المحادثة»). It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
+        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو اضغط عليها مطولاً، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the flag off there is no row, slide, long-press or ⋮ item.",
+          "Archive, then «تراجع»: the chat is back in its place by date.",
+          "A message in an archived chat: no notification; the chat goes first in «المؤرشفة» and the grey count follows.",
+          "As an office, «لهذا الإعلان فقط»: a message about the same ad stays silent; one sent from another ad brings the chat back with a notification.",
+          "Archiving on one phone moves the chat on the persona's other phone.",
+          "An archived chat opened from a notification or an ad doesn't appear on the main list.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا الضغط المطول ولا خيار ⋮.",
+          "أرشف ثم «تراجع»: تعود المحادثة إلى مكانها حسب التاريخ.",
+          "رسالة في محادثة مؤرشفة: لا إشعار؛ وتصبح الأولى في «المؤرشفة» ويتبعها العدد الرمادي.",
+          "كمكتب مع «لهذا الإعلان فقط»: رسالة عن الإعلان نفسه صامتة؛ ورسالة من إعلان آخر تعيد المحادثة مع إشعار.",
+          "الأرشفة على هاتف تنقل المحادثة على هاتف الهوية الآخر.",
+          "المحادثة المؤرشفة المفتوحة من إشعار أو إعلان لا تظهر في القائمة الرئيسية.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On iPhone and Android: slide, long-press and ⋮; undo each. Check that sliding doesn't clash with scrolling or swipe-back.",
+          "As an office, archive a customer's chat «لهذا الإعلان فقط»; as the customer, write in it, then open another of the office's ads and write from there.",
+          "With more than 20 chats, scroll down, archive one and keep scrolling: no chat is missing.",
+          "Automated: useChatStore.archive.spec.ts, ChatInboxScreen.spec.tsx, chat-archive.service.spec.ts.",
+        ],
+        ar: [
+          "على آيفون وأندرويد: السحب والضغط المطول و⋮، مع التراجع عن كل منها. تأكد أن السحب لا يتعارض مع التمرير أو سحب الرجوع.",
+          "كمكتب أرشف محادثة عميل «لهذا الإعلان فقط»؛ وكعميل اكتب فيها ثم افتح إعلاناً آخر للمكتب واكتب منه.",
+          "مع أكثر من 20 محادثة مرر للأسفل وأرشف واحدة وتابع التمرير: لا تنقص أي محادثة.",
+          "آلياً: useChatStore.archive.spec.ts وChatInboxScreen.spec.tsx وchat-archive.service.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/chat-archive-app",
+    },
+    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",

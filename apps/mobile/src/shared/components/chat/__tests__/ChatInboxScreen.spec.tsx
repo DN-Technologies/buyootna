@@ -8,6 +8,9 @@ const mockPush = jest.fn();
 let mockToken: string | null = 'token';
 const mockLoadConversations = jest.fn();
 const mockLoadMore = jest.fn();
+let mockPersona = 'INDIVIDUAL';
+const mockSetArchived = jest.fn();
+const mockAlert = jest.fn();
 let mockChat: Record<string, unknown> = {};
 
 jest.mock('expo-router', () => ({
@@ -18,7 +21,10 @@ jest.mock('@react-navigation/native', () => ({ useFocusEffect: jest.fn() }));
 
 jest.mock('react-native-safe-area-context', () => {
   const { View } = require('react-native');
-  return { SafeAreaView: View };
+  return {
+    SafeAreaView: View,
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
 });
 
 jest.mock('expo-image', () => {
@@ -29,9 +35,10 @@ jest.mock('expo-image', () => {
 jest.mock('@shopify/flash-list', () => {
   const { View } = require('react-native');
   return {
-    FlashList: ({ data, renderItem, ListEmptyComponent, ListFooterComponent, onEndReached }: any) =>
+    FlashList: ({ data, renderItem, ListHeaderComponent, ListEmptyComponent, ListFooterComponent, onEndReached }: any) =>
       data?.length ? (
         <View testID="inbox-list" onEndReached={onEndReached}>
+          {ListHeaderComponent}
           {data.map((item: { id: string }) => (
             <View key={item.id}>{renderItem({ item })}</View>
           ))}
@@ -48,6 +55,23 @@ jest.mock('@shopify/flash-list', () => {
 jest.mock('@/shared/components/auth/GuestEmptyState', () => 'GuestEmptyState');
 jest.mock('@/shared/components/chat/EmptyChatState', () => () => null);
 jest.mock('@/shared/components/skeletons/ChatSkeleton', () => 'ChatSkeleton');
+
+// The row's slide is native: its action is shown as if slid open
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
+  const { View } = require('react-native');
+  return ({ children, renderLeftActions, renderRightActions }: any) => (
+    <View>
+      {children}
+      {(renderLeftActions ?? renderRightActions)()}
+    </View>
+  );
+});
+jest.mock('@/shared/utils/alert', () => ({
+  showAlert: (...args: unknown[]) => mockAlert(...args),
+}));
+jest.mock('@/shared/hooks/notifications/useAppBadge', () => ({
+  scheduleAppBadgeSync: jest.fn(),
+}));
 
 jest.mock('@/shared/hooks/chat/useConversationSearch', () => ({
   useConversationSearch: () => ({ results: [], isSearching: false }),
@@ -66,12 +90,15 @@ jest.mock('@/shared/services/socket.service', () => ({
     onNewMessage: jest.fn(() => jest.fn()),
     onTyping: jest.fn(() => jest.fn()),
     onPresenceChanged: jest.fn(() => jest.fn()),
+    onConversationArchived: jest.fn(() => jest.fn()),
   },
 }));
 
 jest.mock('@/shared/store/useAuthStore', () => ({
-  useAuthStore: (selector: (state: unknown) => unknown) =>
-    selector({ token: mockToken }),
+  useAuthStore: Object.assign(
+    (selector: (state: unknown) => unknown) => selector({ token: mockToken }),
+    { getState: () => ({ activeIdentity: { type: mockPersona } }) },
+  ),
 }));
 
 const conversation = (over: object) => ({
@@ -109,6 +136,8 @@ jest.mock('@/shared/store/useChatStore', () => ({
     (selector: (state: unknown) => unknown) =>
       selector({
         conversations: mockConversations,
+        archivedConversations: [],
+        archivedSummary: null,
         loadConversations: mockLoadConversations,
         loadMoreConversations: mockLoadMore,
         receiveMessage: jest.fn(),
@@ -122,6 +151,8 @@ jest.mock('@/shared/store/useChatStore', () => ({
       getState: () => ({
         applyReceipt: jest.fn(),
         conversations: mockConversations,
+        archivedConversations: [],
+        setArchived: mockSetArchived,
       }),
     },
   ),
@@ -132,6 +163,8 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
     jest.clearAllMocks();
     mockToken = 'token';
     mockChat = {};
+    mockPersona = 'INDIVIDUAL';
+    mockSetArchived.mockResolvedValue(false);
     useChatLiveStore.getState().reset();
   });
 
@@ -258,5 +291,80 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
     // Neither the search nor the tabs: only the sign-in prompt
     expect(queryByTestId('chat-inbox-search')).toBeNull();
     expect(queryByTestId('chat-inbox-tab-ALL')).toBeNull();
+  });
+
+  describe('archive', () => {
+    const on = (total = 2, unreadChats = 1) => {
+      mockChat = { archivedSummary: { total, unreadChats } };
+    };
+
+    it('shows nothing about it while the server has it off', async () => {
+      const { queryByTestId } = await render(<ChatInboxScreen />);
+      expect(queryByTestId('chat-archived-row')).toBeNull();
+      expect(queryByTestId('chat-swipe-action-c-property')).toBeNull();
+    });
+
+    it('«المؤرشفة» opens the archive, with how many have unread', async () => {
+      on();
+      const { getByTestId, queryByTestId } = await render(<ChatInboxScreen />);
+      expect(getByTestId('chat-archived-unread').props.children).toBe(1);
+      await fireEvent.press(getByTestId('chat-archived-row'));
+      expect(mockPush).toHaveBeenCalledWith('/chat/archived');
+
+      await fireEvent.press(getByTestId('chat-inbox-tab-UNREAD'));
+      expect(queryByTestId('chat-archived-row')).toBeNull();
+    });
+
+    it('hides the row with nothing archived', async () => {
+      on(0, 0);
+      const { queryByTestId, getByTestId } = await render(<ChatInboxScreen />);
+      expect(queryByTestId('chat-archived-row')).toBeNull();
+      expect(getByTestId('chat-swipe-action-c-property')).toBeTruthy();
+    });
+
+    it('an individual archives straight away, and can undo', async () => {
+      on();
+      const { getByTestId, getByText, queryByTestId } = await render(
+        <ChatInboxScreen />,
+      );
+      await fireEvent.press(getByTestId('chat-swipe-action-c-property'));
+      expect(mockSetArchived).toHaveBeenCalledWith('c-property', true, false);
+      expect(queryByTestId('archive-choice-sheet')).toBeNull();
+      expect(getByText('تمت أرشفة المحادثة')).toBeTruthy();
+
+      await fireEvent.press(getByTestId('archive-toast-undo'));
+      expect(mockSetArchived).toHaveBeenLastCalledWith(
+        'c-property',
+        false,
+        false,
+      );
+      expect(queryByTestId('archive-toast')).toBeNull();
+    });
+
+    it.each([
+      ['this-ad', true],
+      ['whole', false],
+    ])('an office chooses: %s', async (choice, onlyThisAd) => {
+      on();
+      mockPersona = 'OFFICE';
+      const { getByTestId } = await render(<ChatInboxScreen />);
+      await fireEvent(getByTestId('chat-list-item-c-request'), 'longPress');
+      expect(mockSetArchived).not.toHaveBeenCalled();
+      await fireEvent.press(getByTestId(`archive-choice-${choice}`));
+      expect(mockSetArchived).toHaveBeenCalledWith(
+        'c-request',
+        true,
+        onlyThisAd,
+      );
+    });
+
+    it('says so when the server refuses', async () => {
+      on();
+      mockSetArchived.mockRejectedValue(new Error('offline'));
+      const { getByTestId, queryByTestId } = await render(<ChatInboxScreen />);
+      await fireEvent.press(getByTestId('chat-swipe-action-c-property'));
+      expect(mockAlert).toHaveBeenCalled();
+      expect(queryByTestId('archive-toast')).toBeNull();
+    });
   });
 });

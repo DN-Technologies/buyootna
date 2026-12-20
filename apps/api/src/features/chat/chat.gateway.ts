@@ -12,6 +12,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SendMessageDto } from './dto/send-message.dto';
 import { JwtPayload } from '../auth/strategies/jwt.strategy';
 import { PresenceService } from '../../core/trust-signals/presence.service';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatPushService } from './services/chat-push.service';
 import {
   ChatReceiptsService,
@@ -46,6 +47,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly presence: PresenceService,
     private readonly chatPush: ChatPushService,
     private readonly receipts: ChatReceiptsService,
+    private readonly archive: ChatArchiveService,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -250,6 +252,22 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     this.server.to(room).emit('new_message', message);
     // A counter-offer: the offer it answers is now COUNTERED
     if (countered) this.emitMessageUpdated(conversationId, countered);
+
+    // Archived for one ad only, and this is about another: back in the list
+    // before the push below decides who to notify
+    try {
+      const back = await this.archive.bringBack(
+        conversationId,
+        identityId,
+        message.propertyId,
+      );
+      back.forEach((id) =>
+        this.emitArchived(id, { conversationId, archived: false }),
+      );
+    } catch (error) {
+      // The message is sent either way
+      console.error('Failed to bring an archived chat back:', error);
+    }
 
     // Push to recipients who aren't looking at this conversation right now
     // (fire-and-forget: a push problem never fails the send)

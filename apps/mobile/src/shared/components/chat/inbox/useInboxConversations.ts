@@ -12,20 +12,35 @@ import { useChatStore } from '@/shared/store/useChatStore';
 /**
  * The inbox's chats, kept current: loaded on every focus and on coming back
  * to the app, updated live from the socket (new messages, read ticks), with
- * pull-to-refresh and who is online or typing.
+ * pull-to-refresh and who is online or typing. `archived`: those of
+ * «المؤرشفة» instead.
  */
-export function useInboxConversations() {
+export function useInboxConversations(list: 'main' | 'archived' = 'main') {
+  const archived = list === 'archived';
   const token = useAuthStore((state) => state.token);
-  const conversations = useChatStore((state) => state.conversations);
-  const loadConversations = useChatStore((state) => state.loadConversations);
-  const loadMore = useChatStore((state) => state.loadMoreConversations);
-  const isLoadingMore = useChatStore(
-    (state) => state.isLoadingMoreConversations,
+  const conversations = useChatStore((state) =>
+    archived ? state.archivedConversations : state.conversations,
   );
-  const hasMore = useChatStore((state) => state.hasMoreConversations);
-  const page = useChatStore((state) => state.conversationsPage);
+  const loadConversations = useChatStore((state) =>
+    archived ? state.loadArchived : state.loadConversations,
+  );
+  const loadMore = useChatStore((state) =>
+    archived ? state.loadMoreArchived : state.loadMoreConversations,
+  );
+  const isLoadingMore = useChatStore(
+    (state) =>
+      archived ? state.isLoadingMoreArchived : state.isLoadingMoreConversations,
+  );
+  const hasMore = useChatStore((state) =>
+    archived ? state.hasMoreArchived : state.hasMoreConversations,
+  );
+  const page = useChatStore((state) =>
+    archived ? state.archivedPage : state.conversationsPage,
+  );
   const receiveMessage = useChatStore((state) => state.receiveMessage);
-  const isLoading = useChatStore((state) => state.isLoadingConversations);
+  const isLoading = useChatStore((state) =>
+    archived ? state.isLoadingArchived : state.isLoadingConversations,
+  );
 
   // Back from another app: pick up chats that changed meanwhile
   useReloadOnResume(() => loadConversations());
@@ -58,9 +73,16 @@ export function useInboxConversations() {
     // Listen for socket events to update unread count / last message dynamically
     const unsubscribe = socketService.onConversationUpdated((data) => {
       receiveMessage(data.conversationId, data.lastMessage);
-      // A chat not loaded (an old one, or new): it belongs at the top now
-      const { conversations: loaded } = useChatStore.getState();
-      if (!loaded.some((c) => c.id === data.conversationId)) {
+      // A chat not loaded (an old one, or new): it belongs at the top now.
+      // An archived one isn't on the main list: that load brings the
+      // «المؤرشفة» row's new number
+      const state = useChatStore.getState();
+      const has = (chats: typeof state.conversations) =>
+        chats.some((c) => c.id === data.conversationId);
+      if (
+        !has(state.conversations) &&
+        !(archived && has(state.archivedConversations))
+      ) {
         loadConversations();
       }
     });
@@ -73,7 +95,7 @@ export function useInboxConversations() {
       unsubscribe();
       unsubscribeReceipt();
     };
-  }, [token, receiveMessage, loadConversations]);
+  }, [token, receiveMessage, loadConversations, archived]);
 
   return {
     token,

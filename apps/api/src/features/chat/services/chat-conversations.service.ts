@@ -100,7 +100,9 @@ export const listedFor = (
 
 // Both sides' rows go back to whoever opened the chat: without the archive
 // date, which is each side's own business
-const PARTICIPANTS = { omit: { archivedAt: true } } as const;
+const PARTICIPANTS = {
+  omit: { archivedAt: true, archivedTopic: true },
+} as const;
 
 export interface ConversationListOptions {
   // The archive is on for this account: rows say whether they're archived

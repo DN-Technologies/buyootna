@@ -7,8 +7,13 @@ import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import EmptyChatState from '@/shared/components/chat/EmptyChatState';
 import ChatListSkeleton from '@/shared/components/skeletons/ChatSkeleton';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import UndoToast from '@/shared/components/ui/UndoToast';
+import { useArchiveChat } from '@/shared/hooks/chat/useArchiveChat';
 import { useConversationSearch } from '@/shared/hooks/chat/useConversationSearch';
+import { useChatStore } from '@/shared/store/useChatStore';
 
+import ArchiveChoiceSheet from './ArchiveChoiceSheet';
+import ArchivedRow from './inbox/ArchivedRow';
 import InboxChatList from './inbox/InboxChatList';
 import InboxHeader from './inbox/InboxHeader';
 import { chatsForTab, type InboxTab } from './inbox/inboxRow';
@@ -40,6 +45,10 @@ export default function ChatInboxScreen({
   // Searched on the server (name, ad title, message text)
   const { results: searchResults, isSearching } =
     useConversationSearch(searchQuery);
+
+  // Null while the server has the archive off: nothing about it shows
+  const archived = useChatStore((state) => state.archivedSummary);
+  const { start: startArchive, sheet, toast } = useArchiveChat();
 
   const { hasMore, isLoading, loadMore, page } = inbox;
   const chats = chatsForTab(inbox.conversations, activeTab);
@@ -103,6 +112,7 @@ export default function ChatInboxScreen({
               {...listProps}
               chats={searchResults}
               persistTaps
+              tagArchived={!!archived}
               empty={
                 searchQuery.trim() && !isSearching ? (
                   <Text
@@ -121,6 +131,17 @@ export default function ChatInboxScreen({
             <InboxChatList
               {...listProps}
               chats={chats}
+              header={
+                activeTab === 'ALL' && archived && archived.total > 0 ? (
+                  <ArchivedRow
+                    unreadChats={archived.unreadChats}
+                    onPress={() => router.push('/chat/archived')}
+                  />
+                ) : null
+              }
+              action={
+                archived ? { label: 'أرشفة', run: startArchive } : undefined
+              }
               empty={EmptyChatState}
               refreshing={inbox.pullToRefresh.refreshing}
               onRefresh={inbox.pullToRefresh.onRefresh}
@@ -130,6 +151,8 @@ export default function ChatInboxScreen({
           )}
         </ContentContainer>
       </KeyboardAvoidingView>
+      <ArchiveChoiceSheet {...sheet} />
+      <UndoToast {...toast} testID="archive-toast" />
     </SafeAreaView>
   );
 }
