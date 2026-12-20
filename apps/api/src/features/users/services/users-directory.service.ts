@@ -313,10 +313,23 @@ export class UsersDirectoryService {
       hasActiveCompanySubscription(this.prisma, identity.id),
     ]);
 
+    // «الوصف» the company wrote for a service, in place of the made-up line
+    const serviceRows = await this.prisma.companyService.findMany({
+      where: { identityId: identity.id, isHidden: false },
+      select: { type: true, title: true, description: true },
+    });
+    const described = new Map(
+      serviceRows
+        .filter((row) => row.description)
+        .map((row) => [row.title || row.type, row.description!]),
+    );
     const formattedServices = formatServiceList(
       visibleServices(companyData),
       companyData.name,
-    );
+    ).map((service) => ({
+      ...service,
+      description: described.get(service.title) ?? service.description,
+    }));
 
     // Real portfolio projects created via "اضافة مشروع لمعرض الأعمال" come
     // first; property-derived items (the legacy gallery source) follow.

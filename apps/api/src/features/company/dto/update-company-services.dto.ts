@@ -13,12 +13,22 @@ import {
 
 import { trim } from '../../../core/validators/trim.transform';
 
-export class ServiceVisibilityDto {
+export class ServiceRowUpdateDto {
   @IsUUID()
   id: string;
 
+  @IsOptional()
   @IsBoolean({ message: 'حالة الظهور يجب أن تكون قيمة منطقية' })
-  isHidden: boolean;
+  isHidden?: boolean;
+
+  @ApiPropertyOptional({
+    description: "This sub-service's own الوصف (empty clears it)",
+  })
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100, { message: 'الوصف يجب ألا يتجاوز 100 حرف' })
+  description?: string;
 }
 
 export class SetServiceHiddenDto {
@@ -39,7 +49,8 @@ export class UpdateCompanyServicesDto {
   servicesHidden?: boolean;
 
   @ApiPropertyOptional({
-    description: 'الوصف, up to 100 characters (empty clears it)',
+    description:
+      'One الوصف for every sub-service (older builds; empty clears it)',
   })
   @IsOptional()
   @Transform(trim)
@@ -48,13 +59,13 @@ export class UpdateCompanyServicesDto {
   description?: string;
 
   @ApiPropertyOptional({
-    type: [ServiceVisibilityDto],
-    description: 'Sub-services to hide or show',
+    type: [ServiceRowUpdateDto],
+    description: 'Sub-services to hide, show or describe',
   })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(60)
   @ValidateNested({ each: true })
-  @Type(() => ServiceVisibilityDto)
-  rows?: ServiceVisibilityDto[];
+  @Type(() => ServiceRowUpdateDto)
+  rows?: ServiceRowUpdateDto[];
 }

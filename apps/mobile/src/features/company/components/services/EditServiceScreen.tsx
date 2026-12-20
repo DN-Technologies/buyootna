@@ -4,13 +4,12 @@ import {
   Platform,
   ScrollView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { DESCRIPTION_MAX_LENGTH } from '@/features/company/components/add-service/useAddService';
+import ServiceDescriptionInput from '@/features/company/components/add-service/ServiceDescriptionInput';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 
@@ -125,33 +124,44 @@ export default function EditServiceScreen() {
                       <View
                         key={service.id}
                         testID={`edit-service-row-${service.id}`}
-                        className="flex-row items-center gap-3 rounded-[8px] bg-[#F5F7F9] p-3"
+                        className="gap-3 rounded-[8px] bg-[#F5F7F9] p-3"
                       >
-                        <Text
-                          className={`flex-1 font-cairo-medium text-[14px] ${
-                            visible ? 'text-[#111111]' : 'text-[#A0A0A0]'
-                          }`}
-                          style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
-                        >
-                          {serviceName(service)}
-                        </Text>
-                        <ServiceSwitch
-                          testID={`edit-service-switch-${service.id}`}
-                          value={visible}
-                          onValueChange={() => edit.toggleRow(service.id)}
-                        />
-                        <TouchableOpacity
-                          testID={`edit-service-delete-${service.id}`}
-                          accessibilityLabel={`حذف ${serviceName(service)}`}
-                          onPress={() => edit.askToDelete(service)}
-                          className="h-6 w-6 items-center justify-center rounded-full bg-[#FFEBEB]"
-                        >
-                          <Image
-                            source={require('@/assets/icons/services/row-trash.svg')}
-                            style={{ width: 16, height: 16 }}
-                            contentFit="contain"
+                        <View className="flex-row items-center gap-3">
+                          <Text
+                            className={`flex-1 font-cairo-medium text-[14px] ${
+                              visible ? 'text-[#111111]' : 'text-[#A0A0A0]'
+                            }`}
+                            style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+                          >
+                            {serviceName(service)}
+                          </Text>
+                          <ServiceSwitch
+                            testID={`edit-service-switch-${service.id}`}
+                            value={visible}
+                            onValueChange={() => edit.toggleRow(service.id)}
                           />
-                        </TouchableOpacity>
+                          <TouchableOpacity
+                            testID={`edit-service-delete-${service.id}`}
+                            accessibilityLabel={`حذف ${serviceName(service)}`}
+                            onPress={() => edit.askToDelete(service)}
+                            className="h-6 w-6 items-center justify-center rounded-full bg-[#FFEBEB]"
+                          >
+                            <Image
+                              source={require('@/assets/icons/services/row-trash.svg')}
+                              style={{ width: 16, height: 16 }}
+                              contentFit="contain"
+                            />
+                          </TouchableOpacity>
+                        </View>
+                        {/* Its own «الوصف», not one for them all (owner) */}
+                        <ServiceDescriptionInput
+                          testID={`edit-service-description-${service.id}`}
+                          accessibilityLabel={`وصف ${serviceName(service)}`}
+                          value={edit.descriptions[service.id] ?? ''}
+                          onChangeText={(value) =>
+                            edit.setDescription(service.id, value)
+                          }
+                        />
                       </View>
                     );
                   })}
@@ -172,27 +182,6 @@ export default function EditServiceScreen() {
                   </TouchableOpacity>
                 </View>
               )}
-            </View>
-
-            <View className="gap-3">
-              <Text
-                className="font-cairo-bold text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
-              >
-                الوصف
-              </Text>
-              <TextInput
-                testID="edit-service-description"
-                value={edit.description}
-                onChangeText={edit.setDescription}
-                multiline
-                textAlignVertical="top"
-                maxLength={DESCRIPTION_MAX_LENGTH}
-                placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
-                placeholderTextColor="#979797"
-                className="min-h-[88px] w-full rounded-[6px] border border-[#ECECEC] bg-white px-3 pb-4 pt-4 text-right font-cairo text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
-              />
             </View>
 
             {!!edit.createdAt && (

@@ -1,7 +1,9 @@
 import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { OTHER_TYPE } from '@/shared/data/serviceCatalog';
 
+import ServiceDescriptionInput from './ServiceDescriptionInput';
 import ServiceTypeField from './ServiceTypeField';
 import SpecialtyField from './SpecialtyField';
 import type { useAddService } from './useAddService';
@@ -49,27 +51,29 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
         </View>
       )}
 
-      <View className="gap-1.5">
-        <FieldLabel text="الوصف" required={false} />
-        <TextInput
-          testID="service-description"
-          value={service.description}
-          onChangeText={service.setDescription}
-          placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
-          placeholderTextColor="#979797"
-          multiline
-          textAlignVertical="top"
-          maxLength={DESCRIPTION_MAX_LENGTH}
-          className="h-[95px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 pt-4 text-right font-cairo text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
-        />
-        <Text
-          className="font-cairo-medium text-[10px] leading-[16px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
-        >
-          يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
-        </Text>
-      </View>
+      {/* One «الوصف» per chosen service, under the service's name */}
+      {service.types.length > 0 && (
+        <View className="gap-3">
+          <FieldLabel text="الوصف" required={false} />
+          {service.types.map((type) => (
+            <ServiceDescriptionInput
+              key={type}
+              testID={`service-description-${type}`}
+              name={
+                type === OTHER_TYPE ? service.serviceTitle.trim() || type : type
+              }
+              value={service.descriptions[type] ?? ''}
+              onChangeText={(value) => service.setDescription(type, value)}
+            />
+          ))}
+          <Text
+            className="font-cairo-medium text-[10px] leading-[16px] text-[#111111]"
+            style={{ writingDirection: 'rtl' }}
+          >
+            يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
+          </Text>
+        </View>
+      )}
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -9,11 +9,27 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  ValidateNested,
 } from 'class-validator';
 import { trim } from '../../../core/validators/trim.transform';
 
 // The type that stands for "none of the listed ones": it needs a title
 export const OTHER_SERVICE_TYPE = 'اخرى';
+
+/** One service's own «الوصف». */
+export class ServiceDescriptionDto {
+  @ApiProperty({ example: 'تصميم الواجهات', description: 'One of `types`' })
+  @IsString()
+  @IsNotEmpty({ message: 'نوع الخدمة غير صالح' })
+  @MaxLength(60, { message: 'نوع الخدمة يجب ألا يتجاوز 60 حرفاً' })
+  type: string;
+
+  @ApiProperty({ description: 'الوصف, up to 100 characters' })
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100, { message: 'الوصف يجب ألا يتجاوز 100 حرف' })
+  description: string;
+}
 
 export class CreateCompanyServiceDto {
   @ApiProperty({ example: 'مكتب هندسي', description: 'التخصص' })
@@ -46,7 +62,21 @@ export class CreateCompanyServiceDto {
   @MaxLength(100, { message: 'عنوان الخدمة يجب ألا يتجاوز 100 حرف' })
   title?: string;
 
-  @ApiPropertyOptional({ description: 'الوصف, up to 100 characters' })
+  @ApiPropertyOptional({
+    type: [ServiceDescriptionDto],
+    description: "Each service's own الوصف; a type left out has none",
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(40, { message: 'عدد أنواع الخدمة كبير جداً' })
+  @ValidateNested({ each: true })
+  @Type(() => ServiceDescriptionDto)
+  descriptions?: ServiceDescriptionDto[];
+
+  @ApiPropertyOptional({
+    description:
+      'One الوصف for every type (older builds); ignored with `descriptions`',
+  })
   @IsOptional()
   @Transform(trim)
   @IsString()

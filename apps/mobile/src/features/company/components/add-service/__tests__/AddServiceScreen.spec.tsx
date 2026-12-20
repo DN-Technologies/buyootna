@@ -94,8 +94,8 @@ describe('AddServiceScreen', () => {
     createService.mockResolvedValue({ success: true, created: 1 });
   });
 
-  it('starts with التخصص, نوع الخدمة and الوصف, and a disabled button', async () => {
-    const { getByText, getByTestId, queryByTestId } = await render(
+  it('starts with التخصص and نوع الخدمة, no الوصف yet, and a disabled button', async () => {
+    const { getByText, getByTestId, queryByTestId, queryByText } = await render(
       <AddServiceScreen />,
     );
 
@@ -106,7 +106,7 @@ describe('AddServiceScreen', () => {
     expect(getByTestId('service-types-value').props.children).toBe(
       'اختر نوع الخدمة',
     );
-    expect(getByText('يجب أن لا يتخطى الوصف 100 حرف.')).toBeTruthy();
+    expect(queryByText('الوصف')).toBeNull();
     // عنوان الخدمة only comes with "اخرى"
     expect(queryByTestId('service-title')).toBeNull();
     expect(isDisabled(getByTestId('company-submit'))).toBe(true);
@@ -186,7 +186,34 @@ describe('AddServiceScreen', () => {
         specialty: 'التكييف',
         types: ['اخرى'],
         title: 'صيانة سبليت',
-        description: undefined,
+        descriptions: undefined,
+      }),
+    );
+  });
+
+  // Owner QA: one «الوصف» was copied onto every service picked together
+  it('each chosen service has its own الوصف', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(<AddServiceScreen />);
+    const [a, b, c] = listedTypes('المسابح');
+    await fireEvent.press(getByTestId('service-specialty'));
+    await fireEvent.press(getByTestId('service-specialty-المسابح'));
+    await fireEvent.press(getByTestId('service-types'));
+    for (const type of [a, b, c]) {
+      await fireEvent.press(getByTestId(`service-type-${type}`));
+    }
+    await fireEvent.changeText(getByTestId(`service-description-${a}`), ' مسابح خاصة ');
+    await fireEvent.changeText(getByTestId(`service-description-${c}`), 'صيانة شهرية');
+    // Unticked: its field goes, and its text isn't sent
+    await fireEvent.press(getByTestId(`service-type-${c}`));
+    expect(queryByTestId(`service-description-${c}`)).toBeNull();
+
+    await fireEvent.press(getByText('إضافة الخدمة'));
+    await waitFor(() =>
+      expect(createService).toHaveBeenCalledWith({
+        specialty: 'المسابح',
+        types: [a, b],
+        title: undefined,
+        descriptions: [{ type: a, description: 'مسابح خاصة' }],
       }),
     );
   });
