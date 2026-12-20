@@ -49,7 +49,7 @@ export class UpdateCompanyServicesDto {
   servicesHidden?: boolean;
 
   @ApiPropertyOptional({
-    description: 
+    description:
       'One الوصف for every sub-service (older builds; empty clears it)',
   })
   @IsOptional()
