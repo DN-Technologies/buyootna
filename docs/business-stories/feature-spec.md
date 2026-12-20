@@ -453,7 +453,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. No editor story becomes visible without an approval record.
 16. L · 17. Storage of unpublished media (cleanup rules).
 
-### F3 · Scheduled stories
+### F3 · Scheduled stories · ✅ Done (decisions 66–75)
 1. F3 · 2. Scheduling (جدولة)
 3. Publish at the right time without being online.
 4. As a biz I choose «غداً ٧:٠٠ م» and the story goes live then.
