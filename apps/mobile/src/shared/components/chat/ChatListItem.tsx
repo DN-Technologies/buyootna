@@ -26,6 +26,8 @@ export interface ChatItemProps {
   onPress: () => void;
   // «أرشفة» / «إلغاء الأرشفة» on long-press, and for screen readers
   action?: { label: string; run: () => void };
+  // Long-press: the chat's options menu (the action alone without one)
+  onLongPress?: () => void;
   // Found by search in «المؤرشفة»
   isArchived?: boolean;
 }
@@ -47,6 +49,7 @@ export default function ChatListItem({
   isTyping = false,
   onPress,
   action,
+  onLongPress,
   isArchived = false,
 }: ChatItemProps) {
   const unread = unreadCount > 0;
@@ -59,7 +62,7 @@ export default function ChatListItem({
       testID={`chat-list-item-${id}`}
       activeOpacity={0.7}
       onPress={onPress}
-      onLongPress={action?.run}
+      onLongPress={onLongPress ?? action?.run}
       accessibilityActions={
         action && [{ name: 'archive', label: action.label }]
       }

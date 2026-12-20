@@ -1,10 +1,14 @@
 import { FlashList } from '@shopify/flash-list';
-import type { ReactElement } from 'react';
+import { useRouter } from 'expo-router';
+import { type ReactElement, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { useChatStore } from '@/shared/store/useChatStore';
 
 import ChatListItem from '../ChatListItem';
+import ChatOptionsSheet, { type ChatOption } from './ChatOptionsSheet';
 import { rowProps } from './inboxRow';
 import SwipeableChatRow from './SwipeableChatRow';
 
@@ -27,7 +31,7 @@ interface InboxChatListProps {
   isLoadingMore?: boolean;
   // «المؤرشفة», above the chats
   header?: ReactElement | null;
-  // «أرشفة» or «إلغاء الأرشفة»: by swipe or long-press
+  // «أرشفة» or «إلغاء الأرشفة»: by swipe, or first in the long-press menu
   action?: { label: string; run: (chat: ConversationSummary) => void };
   // Search covers archived chats too: those are tagged
   tagArchived?: boolean;
@@ -50,7 +54,52 @@ export default function InboxChatList({
   action,
   tagArchived = false,
 }: InboxChatListProps) {
+  const router = useRouter();
+  const markRead = useChatStore((s) => s.markConversationAsRead);
+  // The chat whose long-press menu is open
+  const [menuFor, setMenuFor] = useState<ConversationSummary | null>(null);
+
+  const optionsFor = (chat: ConversationSummary): ChatOption[] => {
+    const profile =
+      chat.otherUser?.id && chat.otherUser.type && chat.otherUser.isAvailable !== false
+        ? hostProfileRoute({ id: chat.otherUser.id, role: chat.otherUser.type })
+        : null;
+    const options: ChatOption[] = [];
+    if (action) {
+      options.push({
+        key: 'archive',
+        label: action.label,
+        icon: 'archive',
+        onPress: () => action.run(chat),
+      });
+    }
+    if ((chat.unreadCount ?? 0) > 0) {
+      options.push({
+        key: 'read',
+        label: 'تحديد كمقروءة',
+        icon: 'check-circle',
+        onPress: () => void markRead(chat.id),
+      });
+    }
+    if (profile) {
+      options.push({
+        key: 'profile',
+        label: 'عرض الملف',
+        icon: 'user',
+        onPress: () => router.push(profile as never),
+      });
+    }
+    options.push({
+      key: 'open',
+      label: 'فتح المحادثة',
+      icon: 'message-circle',
+      onPress: () => onOpen(chat.id),
+    });
+    return options;
+  };
+
   return (
+    <>
     <FlashList
       data={chats}
       // Rows read live maps the list data doesn't hold
@@ -90,6 +139,7 @@ export default function InboxChatList({
             action={
               action && { label: action.label, run: () => action.run(item) }
             }
+            onLongPress={action ? () => setMenuFor(item) : undefined}
           />
         );
         return action ? (
@@ -105,5 +155,11 @@ export default function InboxChatList({
         );
       }}
     />
+    <ChatOptionsSheet
+      chat={menuFor}
+      options={menuFor ? optionsFor(menuFor) : []}
+      onClose={() => setMenuFor(null)}
+    />
+    </>
   );
 }
