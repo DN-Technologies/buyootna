@@ -15,6 +15,7 @@ import {
 } from '@/features/business-stories/audience/audience';
 import AudienceSheet from '@/features/business-stories/audience/AudienceSheet';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import MatchesSheet from '@/features/business-stories/matching/MatchesSheet';
 import PollEditorSheet from '@/features/business-stories/polls/PollEditorSheet';
 import { POLL_TEXT } from '@/features/business-stories/polls/strings';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
@@ -36,6 +37,7 @@ export default function StoryComposer() {
   const c = useStoryComposer();
   const listingSheet = useRef<BottomSheetModal>(null);
   const audienceSheet = useRef<BottomSheetModal>(null);
+  const matchesSheet = useRef<BottomSheetModal>(null);
   const pollSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
@@ -81,6 +83,12 @@ export default function StoryComposer() {
             ? {
                 onAudience: () => audienceSheet.current?.present(),
                 priceDrop: c.priceDrop,
+                matches: c.matches.found?.total
+                  ? {
+                      count: c.matches.found.total,
+                      onPress: () => matchesSheet.current?.present(),
+                    }
+                  : null,
                 // Its own chip says who, when it's the interested ones
                 audienceLabel: isPrivateChoice(c.audience) && !c.priceDrop.interested?.on
                   ? AUDIENCE_TEXT.chip(audienceLabel(c.audience))
@@ -118,6 +126,14 @@ export default function StoryComposer() {
       />
       {c.audienceOn && (
         <AudienceSheet ref={audienceSheet} value={c.audience} onChange={c.setAudience} />
+      )}
+      {c.audienceOn && (
+        <MatchesSheet
+          ref={matchesSheet}
+          found={c.matches.found}
+          picked={c.matches.picked}
+          onDone={c.matches.pick}
+        />
       )}
       {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}
     </KeyboardAvoidingView>

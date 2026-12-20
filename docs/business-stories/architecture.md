@@ -51,7 +51,7 @@ Highlights: a non-public story can't be added to a highlight (highlights are pub
 ## 4. Audience resolution
 
 ```
-composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[], exclude{clientIds[], listIds[]}, publicAt? }
+composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[], match?, exclude{clientIds[], listIds[]}, publicAt? }
                        │
      preview ◄─────────┤ resolveAudience(businessId, spec)  (pure SQL, read only)
                        │
@@ -60,6 +60,7 @@ composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[
 
 - Only clients with an app persona (`CompanyClient.clientIdentityId`) can be members; external clients are listed in the preview as «خارج التطبيق، لن يرى القصة».
 - Blocked users, disabled accounts and blocked-either-way pairs are dropped (reuse `notBlockedSql`).
+- Matches (D2): `matchingClients` scores the book against one of the business's live listings, for the «عملاء مطابقون» list and, limited to the picked clients, for the audience; so one who stopped sharing since is left out (decision 58). Customers' alerts are read only in `preferences/shared-searches.ts`, through an active share.
 - Snapshot at publish (decision 7). Scheduled stories resolve at their publish time, not when scheduled.
 
 ## 5. Events, stats and leads
