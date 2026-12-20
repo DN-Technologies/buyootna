@@ -12,6 +12,7 @@
     "test": "jest",
     "lint": "expo lint",
     "lint:rtl": "eslint -c eslint.rtl.config.js --max-warnings 0 --no-warn-ignored --report-unused-disable-directives-severity off src",
+    "lint:i18n": "node scripts/lint-i18n.js",
     "release:analyze": "node scripts/release-analysis.js",
     "release:ota": "node scripts/release-ota.js"
   },
