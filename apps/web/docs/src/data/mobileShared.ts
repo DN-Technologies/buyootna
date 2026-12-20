@@ -5710,5 +5710,34 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "feat/profile-photo-zoom",
     },
+    {
+      id: "mobile-reserved-names",
+      title: {
+        en: "A name reserved for Buyootna is refused at sign-up and in edit profile",
+        ar: "رفض الاسم المحجوز لبيوتنا عند التسجيل وفي تعديل الملف",
+      },
+      priority: "P2",
+      story: {
+        en: "No app change: the API now refuses names that pose as Buyootna (api-reserved-names), and the app shows its message as for any refused save. Applies to individual, company, office and individual-provider sign-up, adding a profile, and edit profile.",
+        ar: "لا تغيير في التطبيق: يرفض الـ API الآن الأسماء التي تنتحل بيوتنا (api-reserved-names)، ويعرض التطبيق رسالته كأي حفظ مرفوض. ينطبق على تسجيل الفرد والشركة والمكتب ومقدم الخدمة الفرد، وإضافة ملف، وتعديل الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up as «بيوتنا», «دعم بيوتنا» or «شركة بيوتنا»: «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» shows, and no code is sent.",
+          "Edit profile › name «Buyootna» › حفظ: the same message; the old name stays.",
+          "«مستخدم بيوتنا» and «عقارات بيوتنا الكويت» save normally.",
+        ],
+        ar: [
+          "التسجيل باسم «بيوتنا» أو «دعم بيوتنا» أو «شركة بيوتنا»: تظهر «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» ولا يُرسل رمز.",
+          "تعديل الملف › الاسم «Buyootna» › حفظ: الرسالة نفسها، ويبقى الاسم القديم.",
+          "«مستخدم بيوتنا» و«عقارات بيوتنا الكويت» تُحفظ عادياً.",
+        ],
+      },
+      testScenarios: {
+        en: ["On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA»."],
+        ar: ["على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA»."],
+      },
+      updatedIn: "feat/official-reserved-names",
+    },
   ],
 };
