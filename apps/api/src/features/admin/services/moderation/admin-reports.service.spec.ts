@@ -368,5 +368,21 @@ describe('AdminReportsService', () => {
       const result = await service.getDashboardReportStats();
       expect(result).toEqual({ newReportsCount: 4 });
     });
+
+    it('"today" starts at midnight Kuwait time, not on the server clock', async () => {
+      jest.useFakeTimers({ now: new Date('2026-12-19T22:30:00Z') }); // 01:30 Kuwait
+      try {
+        prisma.report.count.mockResolvedValue(0);
+        await service.getDashboardReportStats();
+        expect(prisma.report.count).toHaveBeenCalledWith({
+          where: {
+            status: 'PENDING',
+            createdAt: { gte: new Date('2026-12-19T21:00:00Z') },
+          },
+        });
+      } finally {
+        jest.useRealTimers();
+      }
+    });
   });
 });

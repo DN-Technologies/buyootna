@@ -1,35 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import {
   ApprovalStatus,
+  IdentityType,
   InvoiceStatus,
+  Prisma,
   Role,
   VerificationStatus,
 } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import {
+  KUWAIT_TIME_ZONE,
+  WEEK_START_NAME,
+  kuwaitMonthStart,
+  kuwaitYearMonth,
+} from '../../../../core/utils/kuwait-calendar';
 import { hasAccountType } from '../users/account-type.util';
-
-// Free/default tier -- matches AdminUsersService.getUsers's exact
-// "regular" plan filter (no paid activePlan means a user is effectively on
-// the free tier too).
-const REGULAR_PLAN_WHERE = {
-  OR: [
-    { activePlanId: null },
-    { activePlan: { slug: 'regular' } },
-    { activePlan: { name: 'العادية' } },
-  ],
-};
-
-function percentChange(current: number, previous: number): number {
-  if (previous === 0) return 0;
-  return Math.round(((current - previous) / previous) * 1000) / 10;
-}
-
-function monthBounds(monthsAgo: number) {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1);
-  const end = new Date(now.getFullYear(), now.getMonth() - monthsAgo + 1, 1);
-  return { start, end };
-}
+import {
+  internalAccountsWhere,
+  percentChange,
+  roundKwd,
+} from './dashboard-metrics.rules';
 
 const ARABIC_MONTHS = [
   'يناير',
@@ -46,71 +36,95 @@ const ARABIC_MONTHS = [
   'ديسمبر',
 ];
 
+const REVENUE_MONTHS = 12;
+
+interface RevenueMonthRow {
+  year: number;
+  month: number;
+  amount: number;
+}
+
 @Injectable()
 export class AdminDashboardService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getDashboard() {
-    const thisMonth = monthBounds(0);
-    const lastMonth = monthBounds(1);
+  async getDashboard(now = new Date()) {
+    // Kuwait months, not the server's clock
+    const monthStart = kuwaitMonthStart(now);
+    const previousMonthStart = kuwaitMonthStart(now, 1);
+    // Month to date against the same stretch of last month (capped at its
+    // end), not the whole of last month: on the 3rd, a full month always
+    // looks like a fall
+    const previousMonthSameSpanEnd = new Date(
+      Math.min(
+        previousMonthStart.getTime() + (now.getTime() - monthStart.getTime()),
+        monthStart.getTime(),
+      ),
+    );
+
+    const internal = await this.prisma.user.findMany({
+      where: internalAccountsWhere(),
+      select: { id: true },
+    });
+    const internalIds = internal.map((u) => u.id);
+    const realUser: Prisma.UserWhereInput = { id: { notIn: internalIds } };
+    const realIdentity = { userId: { notIn: internalIds } };
 
     const [
       totalUsersNow,
-      totalUsersLastMonth,
-      trialAccountsNow,
-      trialAccountsLastMonth,
+      totalUsersAtMonthStart,
+      companyTrialsNow,
+      companyTrialsAtMonthStart,
       revenueThisMonthAgg,
-      revenueLastMonthAgg,
+      revenuePreviousAgg,
       countIndividual,
       countCompany,
       countOffice,
       recentUsers,
       pendingCompanies,
       pendingOffices,
-      revenueByMonthRaw,
+      revenueByMonthRows,
     ] = await Promise.all([
-      this.prisma.user.count({ where: { isAdmin: false } }),
+      this.prisma.user.count({ where: realUser }),
       this.prisma.user.count({
-        where: { isAdmin: false, createdAt: { lt: thisMonth.start } },
+        where: { ...realUser, createdAt: { lt: monthStart } },
       }),
-      this.prisma.user.count({
-        where: { isAdmin: false, ...REGULAR_PLAN_WHERE },
+      this.prisma.identity.count({
+        where: { ...realIdentity, ...companyOnTrialAt(now) },
       }),
-      this.prisma.user.count({
-        where: {
-          isAdmin: false,
-          createdAt: { lt: thisMonth.start },
-          ...REGULAR_PLAN_WHERE,
-        },
+      this.prisma.identity.count({
+        where: { ...realIdentity, ...companyOnTrialAt(monthStart) },
       }),
       this.prisma.invoice.aggregate({
         where: {
           status: InvoiceStatus.PAID,
-          paidAt: { gte: thisMonth.start, lt: thisMonth.end },
+          paidAt: { gte: monthStart, lt: now },
+          identity: realIdentity,
         },
         _sum: { amount: true },
       }),
       this.prisma.invoice.aggregate({
         where: {
           status: InvoiceStatus.PAID,
-          paidAt: { gte: lastMonth.start, lt: lastMonth.end },
+          paidAt: { gte: previousMonthStart, lt: previousMonthSameSpanEnd },
+          identity: realIdentity,
         },
         _sum: { amount: true },
       }),
       this.prisma.user.count({
-        where: { ...hasAccountType(Role.INDIVIDUAL), isAdmin: false },
+        where: { AND: [realUser, hasAccountType(Role.INDIVIDUAL)] },
       }),
       this.prisma.user.count({
-        where: { ...hasAccountType(Role.COMPANY), isAdmin: false },
+        where: { AND: [realUser, hasAccountType(Role.COMPANY)] },
       }),
       this.prisma.user.count({
-        where: { ...hasAccountType(Role.OFFICE), isAdmin: false },
+        where: { AND: [realUser, hasAccountType(Role.OFFICE)] },
       }),
       // The newest profiles, not the newest accounts: a company or office
       // added to an existing account is a registration too, and by account
       // it never showed here (QA: "missing from the admin dashboard")
       this.prisma.identity.findMany({
-        where: { user: { isAdmin: false } },
+        where: realIdentity,
         orderBy: { createdAt: 'desc' },
         take: 6,
         include: {
@@ -120,7 +134,8 @@ export class AdminDashboardService {
           user: { include: { activePlan: true } },
         },
       }),
-      // A company is live from sign-up: what waits is its «طلب التوثيق»
+      // A company is live from sign-up: what waits is its «طلب التوثيق».
+      // A work queue, so test accounts' requests stay in it.
       this.prisma.companyVerificationRequest.findMany({
         where: { status: VerificationStatus.PENDING },
         take: 7,
@@ -153,39 +168,31 @@ export class AdminDashboardService {
           createdAt: true,
         },
       }),
-      this.prisma.invoice.findMany({
-        where: {
-          status: InvoiceStatus.PAID,
-          paidAt: { gte: monthBounds(11).start },
-        },
-        select: { amount: true, paidAt: true },
-      }),
+      this.revenueByKuwaitMonth(
+        kuwaitMonthStart(now, REVENUE_MONTHS - 1),
+        kuwaitMonthStart(now, -1),
+        internalIds,
+      ),
     ]);
 
-    const revenueTotal = revenueThisMonthAgg._sum.amount ?? 0;
-    const revenuePrevious = revenueLastMonthAgg._sum.amount ?? 0;
+    const revenueTotal = roundKwd(revenueThisMonthAgg._sum.amount ?? 0);
+    const revenuePrevious = roundKwd(revenuePreviousAgg._sum.amount ?? 0);
 
-    // Bucket the trailing-12-months invoices into calendar months -- done in
-    // JS rather than a Prisma groupBy-by-month (Postgres date_trunc isn't
-    // directly expressible through Prisma's query builder).
-    const monthBuckets = new Map<string, number>();
-    for (let i = 11; i >= 0; i--) {
-      const { start } = monthBounds(i);
-      monthBuckets.set(`${start.getFullYear()}-${start.getMonth()}`, 0);
-    }
-    for (const inv of revenueByMonthRaw) {
-      if (!inv.paidAt) continue;
-      const key = `${inv.paidAt.getFullYear()}-${inv.paidAt.getMonth()}`;
-      if (monthBuckets.has(key)) {
-        monthBuckets.set(key, (monthBuckets.get(key) ?? 0) + inv.amount);
-      }
-    }
-    const revenueByMonth = Array.from(monthBuckets.entries()).map(
-      ([key, amount]) => {
-        const [year, month] = key.split('-').map(Number);
-        return { month: ARABIC_MONTHS[month], year, amount };
-      },
+    // Every month of the window, empty ones as 0 (a month with no paid
+    // invoice did earn 0)
+    const byKey = new Map(
+      revenueByMonthRows.map((row) => [`${row.year}-${row.month}`, row.amount]),
     );
+    const revenueByMonth = Array.from({ length: REVENUE_MONTHS }, (_, i) => {
+      const { year, month } = kuwaitYearMonth(
+        kuwaitMonthStart(now, REVENUE_MONTHS - 1 - i),
+      );
+      return {
+        month: ARABIC_MONTHS[month],
+        year,
+        amount: roundKwd(byKey.get(`${year}-${month}`) ?? 0),
+      };
+    });
 
     const recentRegistrations = recentUsers.map((profile) => {
       const { user } = profile;
@@ -240,13 +247,19 @@ export class AdminDashboardService {
     return {
       metrics: {
         totalUsers: totalUsersNow,
-        totalUsersChangePct: percentChange(totalUsersNow, totalUsersLastMonth),
-        trialAccounts: trialAccountsNow,
-        trialAccountsChangePct: percentChange(
-          trialAccountsNow,
-          trialAccountsLastMonth,
+        totalUsersPrevious: totalUsersAtMonthStart,
+        totalUsersChangePct: percentChange(
+          totalUsersNow,
+          totalUsersAtMonthStart,
+        ),
+        companyTrials: companyTrialsNow,
+        companyTrialsPrevious: companyTrialsAtMonthStart,
+        companyTrialsChangePct: percentChange(
+          companyTrialsNow,
+          companyTrialsAtMonthStart,
         ),
         revenueTotal,
+        revenuePrevious,
         revenueChangePct: percentChange(revenueTotal, revenuePrevious),
       },
       usersByType: {
@@ -257,6 +270,72 @@ export class AdminDashboardService {
       revenueByMonth,
       recentRegistrations,
       pendingVerifications,
+      period: {
+        timeZone: KUWAIT_TIME_ZONE,
+        weekStartsOn: WEEK_START_NAME,
+        monthStart,
+        previousMonthStart,
+        previousMonthSameSpanEnd,
+      },
+      excludedAccounts: internalIds.length,
+      generatedAt: now,
     };
   }
+
+  /**
+   * Paid revenue per Kuwait calendar month, summed in the database
+   * (`date_trunc` on the Kuwait wall clock) rather than by loading every
+   * invoice. `paidAt` is stored as UTC without a zone; the bounds are
+   * passed as UTC text so the session's time zone can't shift them.
+   */
+  private async revenueByKuwaitMonth(
+    from: Date,
+    to: Date,
+    internalIds: string[],
+  ): Promise<RevenueMonthRow[]> {
+    const rows = await this.prisma.$queryRaw<
+      { year: number; month: number; amount: number }[]
+    >(Prisma.sql`
+      SELECT
+        EXTRACT(YEAR FROM m.kuwait_month)::int AS "year",
+        (EXTRACT(MONTH FROM m.kuwait_month)::int - 1) AS "month",
+        SUM(m.amount)::float8 AS "amount"
+      FROM (
+        SELECT
+          date_trunc(
+            'month',
+            (i."paidAt" AT TIME ZONE 'UTC') AT TIME ZONE ${KUWAIT_TIME_ZONE}
+          ) AS kuwait_month,
+          i."amount" AS amount
+        FROM "Invoice" i
+        JOIN "Identity" p ON p."id" = i."identityId"
+        WHERE i."status" = 'PAID'
+          AND i."paidAt" >= (${from.toISOString()}::timestamptz AT TIME ZONE 'UTC')
+          AND i."paidAt" < (${to.toISOString()}::timestamptz AT TIME ZONE 'UTC')
+          AND p."userId" <> ALL(${internalIds}::text[])
+      ) m
+      GROUP BY m.kuwait_month
+      ORDER BY m.kuwait_month
+    `);
+    return rows.map((row) => ({
+      year: Number(row.year),
+      month: Number(row.month),
+      amount: Number(row.amount),
+    }));
+  }
+}
+
+/**
+ * A company on its free trial at `at`: a TRIAL period covers that moment
+ * and no paid period bought by then is still running (the app calls that
+ * ACTIVE, even while the trial's days remain; company-subscription.rules).
+ */
+function companyOnTrialAt(at: Date): Prisma.IdentityWhereInput {
+  return {
+    type: IdentityType.COMPANY,
+    companySubscriptions: {
+      some: { kind: 'TRIAL', startsAt: { lte: at }, endsAt: { gt: at } },
+      none: { kind: 'PAID', createdAt: { lte: at }, endsAt: { gt: at } },
+    },
+  };
 }
