@@ -5,6 +5,8 @@ import { TouchableOpacity, View } from 'react-native';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
+import { PHOTO_SIZE } from './constants';
+
 interface PillPhotoProps {
   avatarUrl: string | null | undefined;
   // No photo: this account's default picture (signed out: an individual's).
@@ -23,9 +25,13 @@ export default function PillPhoto({ avatarUrl, type, open, onPress }: PillPhotoP
       accessibilityLabel={open ? 'إغلاق' : 'الإشعارات والمحادثات'}
       accessibilityHint="انقر مرتين لتبديل الحساب"
       activeOpacity={0.8}
+      hitSlop={4}
       onPress={onPress}
     >
-      <View className="size-[42px] items-center justify-center overflow-hidden rounded-full bg-[#F1F5F9]">
+      <View
+        className="items-center justify-center overflow-hidden rounded-full bg-[#F1F5F9]"
+        style={{ width: PHOTO_SIZE, height: PHOTO_SIZE }}
+      >
         {avatarUrl || type ? (
           <Image
             testID="avatar-pill-image"

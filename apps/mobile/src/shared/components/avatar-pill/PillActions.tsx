@@ -7,24 +7,24 @@ import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import ChatIcon from './ChatIcon';
-import { ACTIONS_WIDTH, GOLD } from './constants';
+import { ACTION_SIZE, ACTIONS_WIDTH, GOLD } from './constants';
 
 interface PillActionsProps {
   open: boolean;
-  // The slot's width and fade, driven by the pill's spring
-  slotStyle: AnimatedStyle<ViewStyle>;
+  // Fades in as the pill opens
+  fadeStyle: AnimatedStyle<ViewStyle>;
   chatsUnread: boolean;
   notificationsUnread: boolean;
 }
 
 /**
  * The open pill's icons: chats and the bell, each with a red dot while it
- * has unread items. The slot clips the row while it grows, so the chat
- * (nearest the photo) shows first, then the bell.
+ * has unread items. The middle clips the row while the pill grows, so the
+ * chat (nearest the photo) shows first, then the bell.
  */
 export default function PillActions({
   open,
-  slotStyle,
+  fadeStyle,
   chatsUnread,
   notificationsUnread,
 }: PillActionsProps) {
@@ -44,15 +44,17 @@ export default function PillActions({
       pointerEvents={open ? 'auto' : 'none'}
       accessibilityElementsHidden={!open}
       importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
-      className="h-[34px] items-start overflow-hidden"
-      style={slotStyle}
+      className="absolute inset-0 items-start justify-center overflow-hidden"
+      style={fadeStyle}
     >
-      <View className="flex-row items-center" style={{ gap: 8, width: ACTIONS_WIDTH }}>
+      <View className="flex-row items-center" style={{ width: ACTIONS_WIDTH }}>
         <TouchableOpacity
           testID="avatar-pill-chats"
           accessibilityRole="button"
           accessibilityLabel="المحادثات"
           onPress={() => router.push(chatsHref)}
+          className="items-center justify-center"
+          style={{ width: ACTION_SIZE, height: ACTION_SIZE }}
         >
           <ChatIcon dot={chatsUnread} />
         </TouchableOpacity>
@@ -71,7 +73,8 @@ export default function PillActions({
           accessibilityRole="button"
           accessibilityLabel="الإشعارات"
           onPress={() => router.push('/notification-list')}
-          className="size-[34px] items-center justify-center"
+          className="items-center justify-center"
+          style={{ width: ACTION_SIZE, height: ACTION_SIZE }}
         >
           <Image
             source={require('@/assets/icons/home/topbar/bell.svg')}
@@ -82,11 +85,12 @@ export default function PillActions({
             <Image
               testID="avatar-pill-notifications-dot"
               source={require('@/assets/icons/home/topbar/red-dot.svg')}
-              // The app's RTL swaps left and right: this is Figma's left 19.88
+              // The app's RTL swaps left and right: this is Figma's
+              // left 19.88 and top 11 in a 34pt box, 5 further in here
               style={{
                 position: 'absolute',
-                right: 19.88,
-                top: 11,
+                right: 24.88,
+                top: 16,
                 width: 6,
                 height: 6,
               }}

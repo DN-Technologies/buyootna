@@ -1,16 +1,19 @@
 import { Feather } from '@expo/vector-icons';
 import type { ViewStyle } from 'react-native';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
 import type { PulseItem } from '@/shared/api/pulse.service';
 import PulseNotch from '@/shared/components/pulse/PulseNotch';
 
-import { GOLD, PULSE_SLOT, SLOT_OFFSET } from './constants';
+import { GOLD } from './constants';
 import { timeOfDayGlyph } from './timeOfDay';
 
 // What the gap between the photo and ‹ shows, most pressing first
 export type PillGapState = 'unread' | 'pulse' | 'time' | null;
+
+// Centred between the photo and ‹
+const MIDDLE = 'absolute inset-0 items-center justify-center';
 
 export function pillGapState(
   signedIn: boolean,
@@ -48,37 +51,30 @@ export default function PillGap({
 }: PillGapProps) {
   if (state === 'unread') {
     return (
-      // The count sits over the photo's edge, beside the chevron: 20pt, on
-      // the same line as Figma's 14pt one (left 24)
-      <Animated.View
-        testID="avatar-pill-count"
-        pointerEvents="none"
-        className="absolute size-[20px] items-center justify-center rounded-full bg-[#BA0003]"
-        // The app's RTL swaps left and right: this is from the photo side
-        style={[{ right: 21, top: 13 }, fadeStyle]}
-      >
-        {/* Line height = the circle, so the digit sits in its middle */}
-        <Text
-          className="font-cairo-bold text-[11px] leading-[20px] text-white"
-          style={{ textAlign: 'center', includeFontPadding: false }}
+      <Animated.View pointerEvents="none" className={MIDDLE} style={fadeStyle}>
+        <View
+          testID="avatar-pill-count"
+          className="size-[22px] items-center justify-center rounded-full bg-[#BA0003]"
         >
-          {unread > 9 ? '9+' : unread}
-        </Text>
+          {/* Line height = the circle, so the digit sits in its middle */}
+          <Text
+            className="font-cairo-bold text-[12px] leading-[22px] text-white"
+            style={{ textAlign: 'center', includeFontPadding: false }}
+            maxFontSizeMultiplier={1.1}
+          >
+            {unread > 9 ? '9+' : unread}
+          </Text>
+        </View>
       </Animated.View>
     );
   }
 
   if (state === 'pulse') {
     return (
-      // In the widened slot between the photo and ‹. The app's RTL swaps
-      // left and right: this is from the ‹ side
       <Animated.View
         pointerEvents={open ? 'none' : 'auto'}
-        className="absolute items-center justify-center"
-        style={[
-          { right: SLOT_OFFSET, top: 4, bottom: 4, width: PULSE_SLOT },
-          fadeStyle,
-        ]}
+        className={MIDDLE}
+        style={fadeStyle}
       >
         <PulseNotch
           items={pulse}
@@ -97,13 +93,13 @@ export default function PillGap({
         testID="avatar-pill-time"
         pointerEvents="none"
         accessibilityLabel={glyph.label}
-        className="absolute size-[14px] items-center justify-center"
-        style={[{ right: 24, top: 16 }, fadeStyle]}
+        className={MIDDLE}
+        style={fadeStyle}
       >
         <Feather
           testID={`avatar-pill-time-${glyph.icon}`}
           name={glyph.icon}
-          size={12}
+          size={16}
           color={GOLD}
         />
       </Animated.View>

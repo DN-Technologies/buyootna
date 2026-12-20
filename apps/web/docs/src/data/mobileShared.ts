@@ -1576,6 +1576,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/avatar-pill-idle-state",
     },
     {
+      id: "mobile-home-bar",
+      title: {
+        en: "One symmetrical top bar for the individual, company and office homes",
+        ar: "شريط علوي واحد متناظر لرئيسية الفرد والشركة والمكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: make the home's top bar symmetrical. The avatar pill (right) and the mode switch (left) now have the same width, every piece is 44pt tall with the same border and shadow, and the map button sits exactly in the middle of the individual home's bar. Company and office homes use the same bar, with its middle empty until «مركز العمل». The closed pill keeps its width whatever it shows, with the red count, the notch or the time-of-day glyph centred between the photo and ‹. Opening the pill fades the map out on phones (both fit on a tablet) and the switch doesn't move. Chats and the bell are 44pt to touch. With large system fonts the switch's name grows only as far as its side allows, and on a 320pt phone it shows without its icon. What each part does is unchanged (mobile-home-top-bar-and-stories, mobile-business-home-pill).",
+        ar: "المالك: اجعل الشريط العلوي للرئيسية متناظراً. لكبسولة الصورة (يمين) والمبدّل (يسار) الآن العرض نفسه، وكل قطعة بارتفاع 44 نقطة وبالإطار والظل نفسيهما، وزر الخريطة في منتصف شريط رئيسية الأفراد تماماً. وتستخدم رئيسية الشركة والمكتب الشريط نفسه، ووسطه فارغ إلى حين «مركز العمل». وتحافظ الكبسولة المغلقة على عرضها أياً كان ما تعرضه، والرقم الأحمر أو النبض أو رمز وقت اليوم في المنتصف بين الصورة و‹. وفتح الكبسولة يخفي الخريطة على الهواتف (ويتسع الجهاز اللوحي لهما) ولا يتحرك المبدّل. ومساحة لمس المحادثات والجرس 44 نقطة. ومع خطوط النظام الكبيرة يكبر اسم المبدّل بقدر ما يتسع له جانبه فقط، ويظهر بلا أيقونته على هاتف بعرض 320 نقطة. ووظيفة كل جزء كما هي (mobile-home-top-bar-and-stories وmobile-business-home-pill).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The pill and the switch are equally wide, and the map is centred on the screen, on 360, 375, 393 and 430pt phones.",
+          "Nothing in the bar moves when an unread count or the notch appears or goes.",
+          "Opening the pill shows chats and the bell in full, fades the map out on a phone, and leaves the switch in place; closing brings the map back.",
+          "Switching the mode keeps both sides' widths.",
+        ],
+        ar: [
+          "الكبسولة والمبدّل بالعرض نفسه، والخريطة في منتصف الشاشة، على هواتف بعرض 360 و375 و393 و430 نقطة.",
+          "لا يتحرك شيء في الشريط عند ظهور الرقم الأحمر أو النبض أو اختفائهما.",
+          "فتح الكبسولة يعرض المحادثات والجرس كاملين ويخفي الخريطة على الهاتف ويبقي المبدّل مكانه؛ وإغلاقها يعيد الخريطة.",
+          "تبديل الوضع يحافظ على عرض الجانبين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone and an Android phone, open the individual, company and office homes; open and close the pill with a tap and with a swipe, and switch modes.",
+          "Set the largest system font: the switch's name stays readable and inside its side.",
+          "Run the home-bar, avatar-pill and HomeTopBar specs.",
+        ],
+        ar: [
+          "على iPhone وهاتف Android افتح رئيسية الفرد والشركة والمكتب؛ وافتح الكبسولة وأغلقها بالضغط وبالسحب، وبدّل الوضع.",
+          "اختر أكبر خط للنظام: يبقى اسم المبدّل مقروءاً وداخل جانبه.",
+          "شغّل اختبارات home-bar وavatar-pill وHomeTopBar.",
+        ],
+      },
+      updatedIn: "feat/home-bar-symmetry",
+    },
+    {
       id: "mobile-business-home-pill",
       title: {
         en: "Company and office homes: the avatar pill with its notch, and «الرئيسية / الاستوديو»",
