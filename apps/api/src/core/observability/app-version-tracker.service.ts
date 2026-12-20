@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import type { IncomingHttpHeaders } from 'node:http';
 import { PrismaService } from '../prisma/prisma.service';
+import type { ClientBuild } from './request-context';
 
 const FLUSH_MS = 60_000;
 // Header values are client-controlled: keep them short and plain
@@ -9,6 +10,19 @@ const clean = (value: string | string[] | undefined) =>
   (Array.isArray(value) ? value[0] : value)
     ?.replace(/[^\w.\-+]/g, '')
     .slice(0, 40) || null;
+
+/**
+ * The platform and app version the mobile app sends on every request
+ * (X-Device-Platform / X-App-Version); null for clients that don't, such as
+ * the web portals.
+ */
+export function clientBuildOf(headers: IncomingHttpHeaders): ClientBuild {
+  return {
+    platform:
+      clean(headers['x-device-platform']) ?? clean(headers['x-platform']),
+    appVersion: clean(headers['x-app-version']),
+  };
+}
 
 /**
  * Counts requests per app build (X-Device-Platform / X-App-Version /

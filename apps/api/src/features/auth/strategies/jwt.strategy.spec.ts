@@ -145,3 +145,54 @@ describe('JwtStrategy', () => {
     expect(identityFindFirst).not.toHaveBeenCalled();
   });
 });
+
+describe('JwtStrategy daily activity («النشاط اليومي»)', () => {
+  const prisma = {
+    user: {
+      findUnique: jest.fn().mockResolvedValue({
+        id: 'user-1',
+        password: 'hashed',
+        isDisabled: false,
+        isBlocked: false,
+        isAdmin: false,
+      }),
+    },
+    identity: {
+      findFirst: jest.fn().mockResolvedValue({
+        id: 'identity-1',
+        userId: 'user-1',
+        type: 'COMPANY',
+      }),
+    },
+    session: { findUnique: jest.fn() },
+  };
+  const payload = {
+    sub: 'user-1',
+    ident: 'identity-1',
+    type: 'COMPANY' as const,
+  };
+
+  it('records the persona of every authenticated request', async () => {
+    const record = jest.fn();
+    const strategy = new JwtStrategy(prisma as never, undefined, {
+      record,
+    } as never);
+    await strategy.validate(payload);
+    expect(record).toHaveBeenCalledWith({
+      userId: 'user-1',
+      identityId: 'identity-1',
+      identityType: 'COMPANY',
+    });
+  });
+
+  it('does not record a rejected token', async () => {
+    const record = jest.fn();
+    const strategy = new JwtStrategy(prisma as never, undefined, {
+      record,
+    } as never);
+    await expect(
+      strategy.validate({ ...payload, kind: 'reactivation' }),
+    ).rejects.toThrow(UnauthorizedException);
+    expect(record).not.toHaveBeenCalled();
+  });
+});

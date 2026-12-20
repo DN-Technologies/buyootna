@@ -2,7 +2,10 @@ import { Injectable, NestMiddleware } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import type { NextFunction, Request, Response } from 'express';
-import { AppVersionTracker } from './app-version-tracker.service';
+import {
+  AppVersionTracker,
+  clientBuildOf,
+} from './app-version-tracker.service';
 import { runWithRequestId } from './request-context';
 import { requestMetrics } from './request-metrics';
 
@@ -38,6 +41,7 @@ export class ObservabilityMiddleware implements NestMiddleware {
       this.versions.note(req.headers);
     }
 
-    runWithRequestId(requestId, next);
+    // The app build, for the daily activity row (features/analytics)
+    runWithRequestId(requestId, next, clientBuildOf(req.headers));
   }
 }
