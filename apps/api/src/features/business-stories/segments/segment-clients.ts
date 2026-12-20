@@ -5,6 +5,7 @@ import {
   PropertyCategory,
 } from '@prisma/client';
 
+import { sharedSearches } from '../preferences/shared-searches';
 import {
   clientMatches,
   liveConditions,
@@ -31,7 +32,7 @@ export async function loadSegmentClients(
   db: Db,
   businessId: string,
 ): Promise<{ clients: SegmentClient[]; listIds: Set<string> }> {
-  const [rows, lists, shares, leads, events] = await Promise.all([
+  const [rows, lists, searches, leads, events] = await Promise.all([
     db.companyClient.findMany({
       where: { companyIdentityId: businessId },
       select: {
@@ -46,10 +47,7 @@ export async function loadSegmentClients(
       where: { businessIdentityId: businessId },
       select: { id: true },
     }),
-    db.preferenceShare.findMany({
-      where: { businessIdentityId: businessId, revokedAt: null },
-      select: { customerIdentityId: true },
-    }),
+    sharedSearches(db, businessId),
     db.lead.findMany({
       where: { businessIdentityId: businessId },
       select: { customerIdentityId: true, status: true },
@@ -61,39 +59,20 @@ export async function loadSegmentClients(
     }),
   ]);
 
-  const sharing = shares.map((s) => s.customerIdentityId);
-  const alerts = sharing.length
-    ? await db.alert.findMany({
-        where: {
-          identityId: { in: sharing },
-          type: 'PROPERTIES',
-          isActive: true,
-        },
-        select: {
-          identityId: true,
-          operationType: true,
-          categoryId: true,
-          governorateId: true,
-          price: true,
-          rentValue: true,
-          rooms: true,
-        },
-      })
-    : [];
-
   const sharedOf = new Map<string, PreferenceSource[]>();
-  for (const a of alerts) {
-    const list = sharedOf.get(a.identityId) ?? [];
-    // A saved search's price is the most they'd pay
-    list.push({
-      intent: a.operationType,
-      categories: alertCategory(a.categoryId),
-      governorateIds: [a.governorateId],
-      budgetMin: null,
-      budgetMax: a.rentValue || a.price || null,
-      rooms: a.rooms || null,
-    });
-    sharedOf.set(a.identityId, list);
+  for (const [customerId, alerts] of searches) {
+    sharedOf.set(
+      customerId,
+      // A saved search's price is the most they'd pay
+      alerts.map((a) => ({
+        intent: a.operationType,
+        categories: alertCategory(a.categoryId),
+        governorateIds: [a.governorateId],
+        budgetMin: null,
+        budgetMax: a.rentValue || a.price || null,
+        rooms: a.rooms || null,
+      })),
+    );
   }
   const leadsOf = new Map<string, Set<LeadStatus>>();
   for (const l of leads) {

@@ -1,3 +1,5 @@
+import { matchedClients } from '../matching/strings';
+
 /**
  * Business Stories A1: who sees a story. Arabic only for now; kept here so
  * a later app-wide translation can pick them up (docs/business-stories).
@@ -42,10 +44,16 @@ export const AUDIENCE_TEXT = {
   emptyHint: 'لا يوجد في هذا الجمهور عملاء لديهم التطبيق',
   privateBadge: (count: number) => `خاصة · ${count}`,
   privateLocked: 'القصص الخاصة لا تضاف إلى المميزة',
-  chosen: (lists: number, clients: number, segments = 0) =>
+  // D2
+  matches: 'العملاء المطابقون للإعلان',
+  fromMatch: 'عملاء مطابقون',
+  nobodyChosen:
+    'لم تختر من يرى القصة. افتح «الجمهور» واختر عملاء أو «الجميع».',
+  chosen: (lists: number, clients: number, segments = 0, matches = 0) =>
     [
       segments === 1 ? 'شريحة واحدة' : segments > 1 ? `${segments} شرائح` : null,
       lists === 1 ? 'قائمة واحدة' : lists > 1 ? `${lists} قوائم` : null,
+      matches > 0 ? matchedClients(matches) : null,
       clients === 1 ? 'عميل واحد' : clients > 1 ? `${clients} عملاء` : null,
     ]
       .filter(Boolean)

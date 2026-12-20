@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
 import ProfileNameRow from '@/shared/components/profile/ProfileNameRow';
+import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import {
   formatPresence,
@@ -88,6 +89,8 @@ export default function CompanyHeaderCard({
         {/* Company Logo Badge */}
         <TouchableOpacity
           testID="profile-logo"
+          // Without stories the photo inside is the button, not this badge
+          accessible={!!logoRing}
           disabled={!logoRing}
           onPress={logoRing?.onPress}
           activeOpacity={0.8}
@@ -96,19 +99,21 @@ export default function CompanyHeaderCard({
           accessibilityLabel={logoRing ? `قصص ${company.name}` : undefined}
           className={`absolute -bottom-8 left-5 h-16 w-16 items-center justify-center rounded-2xl ${ring} bg-[#111111] overflow-hidden shadow-sm`}
         >
-          {company.logoUrl ? (
-            <ExpoImage
-              source={{ uri: company.logoUrl }}
-              className="h-full w-full"
-              contentFit="cover"
-            />
-          ) : (
-            <ExpoImage
-              source={DEFAULT_AVATARS.COMPANY}
-              className="h-full w-full"
-              contentFit="cover"
-            />
-          )}
+          <ProfilePhotoZoom uri={company.logoUrl} disabled={!!logoRing}>
+            {company.logoUrl ? (
+              <ExpoImage
+                source={{ uri: company.logoUrl }}
+                className="h-full w-full"
+                contentFit="cover"
+              />
+            ) : (
+              <ExpoImage
+                source={DEFAULT_AVATARS.COMPANY}
+                className="h-full w-full"
+                contentFit="cover"
+              />
+            )}
+          </ProfilePhotoZoom>
         </TouchableOpacity>
       </ProfileCover>
 

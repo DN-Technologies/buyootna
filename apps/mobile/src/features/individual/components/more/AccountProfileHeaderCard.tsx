@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import ProfileCover from '@/shared/components/profile/ProfileCover';
+import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
 
 interface AccountProfileHeaderCardProps {
@@ -31,7 +32,9 @@ export default function AccountProfileHeaderCard({
         <View className="-mt-10 mb-2 flex-row items-start justify-between">
           {/* Overlapping Avatar */}
           <View className="h-20 w-20 overflow-hidden rounded-xl border-4 border-white shadow-sm">
-            <Avatar uri={avatarUrl} type="INDIVIDUAL" name={displayName} />
+            <ProfilePhotoZoom uri={avatarUrl}>
+              <Avatar uri={avatarUrl} type="INDIVIDUAL" name={displayName} />
+            </ProfilePhotoZoom>
           </View>
 
           {/* Account Type Selector */}

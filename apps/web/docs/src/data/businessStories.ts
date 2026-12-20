@@ -811,5 +811,56 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-a2-segments",
     },
+    {
+      id: "business-stories-matches",
+      title: {
+        en: "D2 «عملاء مطابقون»: the clients a story's ad suits, with why",
+        ar: "D2 «عملاء مطابقون»: العملاء الذين يناسبهم إعلان القصة، مع السبب",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. With one of its live ads linked in the story composer, a chip says how many of the business's own clients it suits («12 عميلاً مطابقاً»). It opens «عملاء مطابقون»: best first, each with the score («2 من 3 شروط»), whether it comes from the preferences the business recorded or a search the client shares, and every criterion met (✓) or not (✗). Picking some and «إضافة إلى الجمهور» makes the story private for them; «عرض الجمهور» says «عملاء مطابقون». Nothing reaches anyone until the story is published.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. عند ربط أحد إعلانات النشاط الفعالة في شاشة نشر القصة تظهر رقاقة بعدد عملائه الذين يناسبهم («12 عميلاً مطابقاً»). تفتح «عملاء مطابقون»: الأنسب أولاً، ولكل عميل النتيجة («2 من 3 شروط»)، وهل هي من تفضيلات سجلها النشاط أم من بحث يشاركه العميل، وكل شرط متوفر (✓) أو غير متوفر (✗). اختيار بعضهم ثم «إضافة إلى الجمهور» يجعل القصة خاصة بهم؛ و«عرض الجمهور» يذكر «عملاء مطابقون». ولا يصل شيء لأحد قبل نشر القصة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no chip and no request; GET /business-stories/listings/:id/matches answers 404; publishing with `audience.match` is refused; everything else unchanged.",
+          "Only the business's own clients, from what it recorded or what they share with it now. A client with no preferences, who stopped sharing, or blocked either way isn't listed.",
+          "A client who wants another deal (rent for a sale ad) is never listed; others need more than half of what they asked for. Conditions from two sources never add up.",
+          "Equal scores: the client who acted on the business's stories last comes first. At most 200 are listed («أفضل 200 من …»); clients outside the app are only counted.",
+          "The picked clients are exactly who gets the story, with «عملاء مطابقون» as why. One who stops sharing, or whom the ad no longer suits, before publishing is left out.",
+          "Another business's ad: 404; its ad or client in an audience: 400. Matches of an ad other than the story's: «العملاء المطابقون لإعلان آخر غير إعلان القصة».",
+          "Changing or removing the ad takes the matches off; a story left with nobody stays private and asks «لم تختر من يرى القصة» instead of publishing to everyone.",
+          "A closed or expired ad matches nobody.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا رقاقة ولا طلب؛ و GET /business-stories/listings/:id/matches يجيب 404؛ والنشر مع `audience.match` يُرفض؛ وكل ما عدا ذلك كما كان.",
+          "عملاء النشاط فقط، مما سجله عنهم أو مما يشاركونه معه الآن. ولا يظهر عميل بلا تفضيلات أو أوقف المشاركة أو بينهما حظر من أي طرف.",
+          "العميل الذي يريد عرضاً آخر (إيجاراً لإعلان بيع) لا يظهر أبداً؛ وغيره يلزم أن يتوفر له أكثر من نصف ما طلبه. ولا تُجمع الشروط من مصدرين.",
+          "عند تساوي النتيجة يتقدم من تفاعل مع قصص النشاط أخيراً. ويُعرض 200 على الأكثر («أفضل 200 من …»)؛ والعملاء خارج التطبيق يُذكر عددهم فقط.",
+          "من تختارهم هم بالضبط من تصلهم القصة، والسبب «عملاء مطابقون». ومن يوقف المشاركة أو لم يعد الإعلان يناسبه قبل النشر لا تصله.",
+          "إعلان نشاط آخر: 404؛ وإعلانه أو عميله في جمهور: 400. ومطابقو إعلان غير إعلان القصة: «العملاء المطابقون لإعلان آخر غير إعلان القصة».",
+          "تغيير الإعلان أو إزالته يزيل المطابقين؛ والقصة التي لا يبقى لها أحد تبقى خاصة وتطلب «لم تختر من يرى القصة» بدل النشر للجميع.",
+          "الإعلان المغلق أو المنتهي لا يطابق أحداً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: match-rules.spec.ts, matching-clients.spec.ts, matching.service.spec.ts, match-audience.spec.ts, alert-matching.util.spec.ts (API); matches.spec.tsx, audience.spec.tsx, StoryComposer.spec.tsx (app).",
+          "Beta, flag on: as an office with a live sale ad, record on one client «شراء» with the ad's governorate and a budget above its price, on another «إيجار», and have a third share a matching search. Post a story, link the ad: the chip counts two; open it and check the scores, sources and ✓ / ✗.",
+          "Pick one, add, check «عرض الجمهور», publish: only that client sees the story.",
+          "Pick the sharing client, have them stop sharing, then publish with another client picked too: only the other one gets it.",
+          "Pick matches, then remove the ad and publish: the app asks who should see it.",
+        ],
+        ar: [
+          "آلياً: match-rules.spec.ts وmatching-clients.spec.ts وmatching.service.spec.ts وmatch-audience.spec.ts وalert-matching.util.spec.ts في الخادم؛ وmatches.spec.tsx وaudience.spec.tsx وStoryComposer.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب لديه إعلان بيع فعال، سجّل لعميل «شراء» مع محافظة الإعلان وميزانية أعلى من سعره، ولآخر «إيجار»، واجعل ثالثاً يشارك بحثاً مطابقاً. أنشئ قصة واربط الإعلان: الرقاقة تعد اثنين؛ افتحها وافحص النتائج والمصادر و✓ / ✗.",
+          "اختر واحداً وأضفه وافحص «عرض الجمهور» ثم انشر: يرى القصة هذا العميل وحده.",
+          "اختر العميل المشارك مع عميل آخر، واجعل المشارك يوقف المشاركة، ثم انشر: تصل القصة للآخر فقط.",
+          "اختر مطابقين ثم أزل الإعلان وانشر: يسأل التطبيق عمّن يرى القصة.",
+        ],
+      },
+      updatedIn: "feat/bstories-d2-matching",
+    },
   ],
 };

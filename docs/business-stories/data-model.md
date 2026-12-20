@@ -59,7 +59,7 @@ createdByUserId   String?        // F1 groundwork (the owner's userId until team
 
 model StoryAudienceMember {          // resolved at publish
   storyId String; viewerIdentityId String
-  reason  String                     // "list:VIP", "client", "segment:<id>", "match"
+  reason  String                     // "list:VIP", "client", "segment:<id>", "match" (D2)
   @@id([storyId, viewerIdentityId]) @@index([viewerIdentityId, storyId])
 }
 ```
@@ -171,6 +171,9 @@ model AudienceSegment {
   @@index([businessIdentityId])
 }
 ```
+
+### D2 Matching
+No new table. A match is worked out when asked for from `ClientPreference` and the active `PreferenceShare`s. The picked ones are kept in `Story.audienceSpec.match` (`{ propertyId, clientIds }`) and as `StoryAudienceMember.reason = "match"`.
 
 ### B8 / B4 / F4
 ```prisma

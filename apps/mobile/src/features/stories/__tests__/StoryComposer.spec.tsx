@@ -4,6 +4,7 @@ import { getInfoAsync } from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 
+import { listingMatchesService } from '@/shared/api/listingMatches.service';
 import { storiesService } from '@/shared/api/stories.service';
 import { storyListingsService } from '@/shared/api/storyListings.service';
 import { userService } from '@/shared/api/user.service';
@@ -85,6 +86,9 @@ let mockStoriesOn = false;
 jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
   useFeatureFlag: (key: string) => key === 'business-stories' && mockStoriesOn,
 }));
+jest.mock('@/shared/api/listingMatches.service', () => ({
+  listingMatchesService: { get: jest.fn() },
+}));
 jest.mock('@/shared/api/storyListings.service', () => ({
   storyListingsService: { priceDrop: jest.fn() },
 }));
@@ -120,6 +124,11 @@ describe('StoryComposer', () => {
     mockCameraModule = null;
     mockCameraProps = {};
     useAuthStore.setState({ token: 't', activeIdentity: { id: 'co-1' } as never });
+    (listingMatchesService.get as jest.Mock).mockResolvedValue({
+      total: 0,
+      outsideApp: 0,
+      matches: [],
+    });
     (userService.getUserProperties as jest.Mock).mockResolvedValue([
       { id: 'p1', location: 'السالمية', categoryLabel: 'شقة', type: 'سكني', images: [], price: 350 },
     ]);
@@ -351,6 +360,90 @@ describe('StoryComposer', () => {
       expect(screen.queryByTestId('composer-price-drop')).toBeNull();
       await press(screen, 'composer-publish');
       expect(storiesService.publish).toHaveBeenCalledWith('s1', {});
+    });
+  });
+
+  // Business Stories D2
+  describe('«عملاء مطابقون»', () => {
+    const match = (clientId: string) => ({
+      clientId,
+      name: clientId,
+      avatarUrl: null,
+      source: 'recorded',
+      criteria: [{ key: 'price', met: true }],
+      matched: 1,
+      stated: 1,
+    });
+    beforeEach(() => {
+      mockStoriesOn = true;
+      mockParams = { propertyId: 'p1', propertyLabel: 'شقة · السالمية' };
+      (listingMatchesService.get as jest.Mock).mockResolvedValue({
+        total: 2,
+        outsideApp: 0,
+        matches: [match('c1'), match('c2')],
+      });
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      mockParams = {};
+    });
+    const open = async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      return screen;
+    };
+    const press = (screen: Awaited<ReturnType<typeof open>>, id: string) =>
+      act(async () => {
+        await fireEvent.press(screen.getByTestId(id));
+      });
+
+    it('flag off: nothing asked, nothing shown', async () => {
+      mockStoriesOn = false;
+      const screen = await open();
+      expect(screen.queryByTestId('composer-matches-chip')).toBeNull();
+      expect(listingMatchesService.get).not.toHaveBeenCalled();
+    });
+
+    it('no ad, or an ad that suits nobody: no chip', async () => {
+      mockParams = {};
+      const none = await open();
+      expect(listingMatchesService.get).not.toHaveBeenCalled();
+      expect(none.queryByTestId('composer-matches-chip')).toBeNull();
+    });
+
+    it('seeing them changes nothing; the picked ones get the story', async () => {
+      const screen = await open();
+      await waitFor(() => expect(screen.getByTestId('composer-matches-chip')).toBeTruthy());
+      expect(screen.getByText('عميلان مطابقان')).toBeTruthy();
+      expect(screen.queryByTestId('composer-audience-chip')).toBeNull();
+      await press(screen, 'match-c2');
+      await press(screen, 'matches-done');
+      expect(screen.getByTestId('composer-audience-chip')).toHaveTextContent(/عميل مطابق/);
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', {
+        propertyId: 'p1',
+        audience: {
+          mode: 'SELECTED',
+          clientIds: [],
+          listIds: [],
+          match: { propertyId: 'p1', clientIds: ['c2'] },
+        },
+      });
+    });
+
+    it('unlinking the ad drops them, and asks who before publishing', async () => {
+      const screen = await open();
+      await waitFor(() => expect(screen.getByTestId('composer-matches-chip')).toBeTruthy());
+      await press(screen, 'match-c1');
+      await press(screen, 'matches-done');
+      await press(screen, 'composer-unlink');
+      expect(screen.queryByTestId('composer-matches-chip')).toBeNull();
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).not.toHaveBeenCalled();
+      expect(showAlert).toHaveBeenCalledWith(
+        'تنبيه',
+        expect.stringContaining('لم تختر من يرى القصة'),
+      );
     });
   });
 

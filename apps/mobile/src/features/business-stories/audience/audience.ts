@@ -7,6 +7,8 @@ export interface StoryAudienceChoice {
   listIds?: string[];
   // A2: «شرائح ذكية», worked out by the server at publish
   segmentIds?: string[];
+  // D2: picked from the clients the story's ad suits
+  match?: { propertyId: string; clientIds: string[] };
   // A4: left out, whatever brought them in
   exclude?: { clientIds?: string[]; listIds?: string[] };
 }
@@ -27,6 +29,33 @@ function excludeBody(choice: StoryAudienceChoice) {
 
 export const EVERYONE: StoryAudienceChoice = { mode: 'EVERYONE' };
 
+/** «عملاء محددون» with nobody picked: not a story to publish yet. */
+export const nothingChosen = (choice: StoryAudienceChoice) =>
+  choice.mode === 'SELECTED' &&
+  !choice.clientIds?.length &&
+  !choice.listIds?.length &&
+  !choice.segmentIds?.length &&
+  !choice.match?.clientIds.length;
+
+/**
+ * D2: the choice with these matches added to it, or (null) without any.
+ * Picking matches makes the story private. Taking them off never makes it
+ * public: left with nobody, the author chooses again before publishing.
+ */
+export function withMatch(
+  choice: StoryAudienceChoice,
+  match: StoryAudienceChoice['match'] | null,
+): StoryAudienceChoice {
+  if (match) return { ...choice, mode: 'SELECTED', match };
+  if (!choice.match) return choice;
+  const { match: _removed, ...rest } = choice;
+  return rest;
+}
+
+/** Another ad linked (or none): its matches aren't this story's any more. */
+export const forListing = (choice: StoryAudienceChoice, propertyId: string) =>
+  choice.match && choice.match.propertyId !== propertyId ? withMatch(choice, null) : choice;
+
 export const isPrivateChoice = (choice: StoryAudienceChoice | undefined) =>
   !!choice && choice.mode !== 'EVERYONE';
 
@@ -40,6 +69,7 @@ export function audienceLabel(choice: StoryAudienceChoice): string {
           choice.listIds?.length ?? 0,
           choice.clientIds?.length ?? 0,
           choice.segmentIds?.length ?? 0,
+          choice.match?.clientIds.length ?? 0,
         ) || AUDIENCE_TEXT.selected;
   const out = excludedItems(choice);
   // «كل العملاء · مستثنى 2»
@@ -59,6 +89,7 @@ export function audienceBody(choice: StoryAudienceChoice | undefined) {
       listIds: choice.listIds ?? [],
       // Only when chosen: a body without segments is as before A2
       ...(choice.segmentIds?.length ? { segmentIds: choice.segmentIds } : {}),
+      ...(choice.match?.clientIds.length ? { match: choice.match } : {}),
       ...excludeBody(choice),
     },
   };
