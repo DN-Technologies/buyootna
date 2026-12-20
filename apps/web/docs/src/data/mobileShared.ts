@@ -3209,18 +3209,20 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Regression check for a fixed bug: on Android, short labels in the Cairo font lost their last word — 'تسجيل الخروج' showed as 'تسجيل' in the logout sheet, and the same happened in other buttons. Android's default line breaking mis-measured the font and pushed the last word onto a hidden second line. A patch to React Native's Text (patches/react-native@0.81.5.patch) makes Android use the 'simple' strategy by default; iOS is unchanged. Owner QA (2026-12-20): the tabs and chips in the home's تصفية البحث still lost their last letter ('بيع' showed as 'بيـ', 'أرض' as 'أر'): their negative letter spacing is measured narrower than it is drawn. Those labels, the other filter sheet's tabs, the نشاطي status pills, the request status badge and 'استعرض الباقات' now have no negative spacing and stay on one line.",
-        ar: "فحص تراجع لخطأ تم إصلاحه: على أندرويد كانت العناوين القصيرة بخط Cairo تفقد كلمتها الأخيرة — 'تسجيل الخروج' تظهر 'تسجيل' في نافذة تسجيل الخروج، ويحدث نفس الشيء في أزرار أخرى. كان تقسيم الأسطر الافتراضي في أندرويد يخطئ في قياس الخط فيدفع الكلمة الأخيرة إلى سطر ثانٍ مخفي. تعديل على مكوّن Text في React Native (patches/react-native@0.81.5.patch) يجعل أندرويد يستخدم الطريقة 'simple' افتراضياً؛ ولا يتغير شيء على iOS. ملاحظة المالك (2026-12-20): تبويبات وشرائح «تصفية البحث» في الرئيسية كانت لا تزال تفقد حرفها الأخير («بيع» تظهر «بيـ» و«أرض» تظهر «أر») لأن المسافة السالبة بين الحروف تُقاس أضيق مما تُرسم. هذه العناوين وتبويبات نافذة التصفية الأخرى وشرائح الحالة في نشاطي وشارة حالة الطلب و«استعرض الباقات» أصبحت بلا مسافة سالبة وعلى سطر واحد.",
+        en: "Regression check for a fixed bug: on Android, short labels in the Cairo font lost their last word — 'تسجيل الخروج' showed as 'تسجيل' in the logout sheet, and the same happened in other buttons. Android's default line breaking mis-measured the font and pushed the last word onto a hidden second line. A patch to React Native's Text (patches/react-native@0.81.5.patch) makes Android use the 'simple' strategy by default; iOS is unchanged. Owner QA (2026-12-20): the tabs and chips in the home's تصفية البحث still lost their last letter ('بيع' showed as 'بيـ', 'أرض' as 'أر'): their negative letter spacing is measured narrower than it is drawn. Those labels, the other filter sheet's tabs, the نشاطي status pills, the request status badge and 'استعرض الباقات' now have no negative spacing and stay on one line. The guest's sign-in sheet («سجل حسابك للمتابعة») showed 'تسجيل دخول' as 'تسجيل': its labels now span the whole button.",
+        ar: "فحص تراجع لخطأ تم إصلاحه: على أندرويد كانت العناوين القصيرة بخط Cairo تفقد كلمتها الأخيرة — 'تسجيل الخروج' تظهر 'تسجيل' في نافذة تسجيل الخروج، ويحدث نفس الشيء في أزرار أخرى. كان تقسيم الأسطر الافتراضي في أندرويد يخطئ في قياس الخط فيدفع الكلمة الأخيرة إلى سطر ثانٍ مخفي. تعديل على مكوّن Text في React Native (patches/react-native@0.81.5.patch) يجعل أندرويد يستخدم الطريقة 'simple' افتراضياً؛ ولا يتغير شيء على iOS. ملاحظة المالك (2026-12-20): تبويبات وشرائح «تصفية البحث» في الرئيسية كانت لا تزال تفقد حرفها الأخير («بيع» تظهر «بيـ» و«أرض» تظهر «أر») لأن المسافة السالبة بين الحروف تُقاس أضيق مما تُرسم. هذه العناوين وتبويبات نافذة التصفية الأخرى وشرائح الحالة في نشاطي وشارة حالة الطلب و«استعرض الباقات» أصبحت بلا مسافة سالبة وعلى سطر واحد. ونافذة الزائر «سجل حسابك للمتابعة» كانت تعرض «تسجيل دخول» كـ«تسجيل»: نصوص أزرارها أصبحت بعرض الزر كاملاً.",
       },
       acceptanceCriteria: {
         en: [
           "On Android, the logout sheet's red button reads 'تسجيل الخروج' in full.",
+          "On Android, a guest tapping المحادثات in المزيد sees إنشاء حساب, تسجيل دخول and لاحقاً in full.",
           "On Android, الرئيسية → تصفية البحث shows بيع, ايجار, بدل and مكاتب in full, and on بدل the الحالة chips أرض and مبنى.",
           "No button or label anywhere in the app shows a cut word or a hidden second line.",
           "iOS looks exactly as before.",
         ],
         ar: [
           "على أندرويد يظهر زر نافذة تسجيل الخروج الأحمر 'تسجيل الخروج' كاملاً.",
+          "على أندرويد، الزائر الذي يضغط المحادثات في المزيد يرى «إنشاء حساب» و«تسجيل دخول» و«لاحقاً» كاملة.",
           "على أندرويد تعرض الرئيسية ← تصفية البحث «بيع» و«ايجار» و«بدل» و«مكاتب» كاملة، وفي «بدل» شريحتي الحالة «أرض» و«مبنى».",
           "لا يظهر في أي مكان بالتطبيق زر أو عنوان بكلمة مقصوصة أو سطر ثانٍ مخفي.",
           "يبقى iOS كما هو تماماً.",
