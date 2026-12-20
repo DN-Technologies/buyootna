@@ -12,6 +12,7 @@ import {
   HomeRequestsSection,
   HomeStatsGrid,
 } from '@/features/company/components/home';
+import { companyHub } from '@/features/company/hooks/companyHub';
 import { useCompanyHome } from '@/features/company/hooks/useCompanyHome';
 import { useCompanyRequests } from '@/features/company/hooks/useCompanyRequests';
 import { useMyCompanyServices } from '@/features/company/hooks/useMyCompanyServices';
@@ -42,16 +43,10 @@ export default function CompanyHomeScreen() {
   const conversations = useChatStore((state) => state.conversations);
   const loadConversations = useChatStore((state) => state.loadConversations);
   const { data: dashboard, refetch: refetchDashboard } = useCompanyHome();
-  const { data: privateRequests, refetch: refetchPrivate } = useCompanyRequests(
-    'company',
-    'all',
-    '',
-  );
-  const { data: publicRequests, refetch: refetchPublic } = useCompanyRequests(
-    'public',
-    'all',
-    '',
-  );
+  const privateQuery = useCompanyRequests('company', 'all', '');
+  const publicQuery = useCompanyRequests('public', 'all', '');
+  const { data: privateRequests, refetch: refetchPrivate } = privateQuery;
+  const { data: publicRequests, refetch: refetchPublic } = publicQuery;
 
   const { services, refetch: refetchServices } = useMyCompanyServices();
 
@@ -123,6 +118,7 @@ export default function CompanyHomeScreen() {
         <HomeHeader
           mode={mode}
           onModeChange={setMode}
+          hub={companyHub(privateQuery, publicQuery)}
           onSwitchProfile={() => profileSheetRef.current?.present()}
         />
       </ContentContainer>

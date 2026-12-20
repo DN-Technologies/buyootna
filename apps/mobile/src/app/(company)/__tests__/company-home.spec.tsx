@@ -40,6 +40,12 @@ jest.mock('react-native-safe-area-context', () => {
   return { SafeAreaView: View };
 });
 
+// «مركز العمل» (business-hub) is off unless a test turns it on
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => mockFlags[key] === true,
+}));
+
 jest.mock('@/features/company/hooks/useCompanyHome', () => ({
   useCompanyHome: jest.fn(),
 }));
@@ -148,7 +154,24 @@ const setup = async ({
 };
 
 describe('CompanyHomeScreen', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockFlags = {};
+  });
+
+  it('business-hub off: the bar has nothing in its middle', async () => {
+    const { queryByTestId, getByTestId } = await setup();
+    expect(queryByTestId('business-hub-button')).toBeNull();
+    expect(getByTestId('home-bar-centre').props.children).toBeUndefined();
+  });
+
+  it('business-hub on: «مركز العمل», with the requests that arrived today', async () => {
+    mockFlags = { 'business-hub': true };
+    const { getByTestId } = await setup();
+    await fireEvent.press(getByTestId('business-hub-button'));
+    // p-1 and g-1 are from today, p-2 from 2020
+    expect(getByTestId('business-hub-number-requestsToday-value')).toHaveTextContent('2');
+  });
 
   it('shows the header, the four figures and both request lists', async () => {
     const { getByText, getByTestId, queryByText } = await setup();
