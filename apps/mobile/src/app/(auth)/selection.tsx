@@ -1,16 +1,20 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PROVIDERS_FLAG } from '@/features/providers/api';
 import AppLogo from '@/shared/components/ui/AppLogo';
 import SelectionCard from '@/shared/components/ui/SelectionCard';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { AccountType } from '@/types';
 
 export default function AccountTypeSelectionScreen() {
   const [selectedType, setSelectedType] = useState<AccountType>(null);
+  // «مقدم خدمة فردي»: only while the individual-providers flag is on
+  const providersOn = useFeatureFlag(PROVIDERS_FLAG);
 
   const handleStartRegistration = () => {
     if (selectedType === 'individual') {
@@ -23,6 +27,12 @@ export default function AccountTypeSelectionScreen() {
         pathname: '/(auth)/business-auth',
         // A new company or office: the sign-up, not تسجيل الدخول (QA)
         params: { type: selectedType, mode: 'signup' },
+      } as any);
+    } else if (selectedType === 'provider' && providersOn) {
+      // The phone and its code make the account, then the provider's steps
+      router.push({
+        pathname: '/(auth)/individual-auth',
+        params: { mode: 'signup', as: 'provider' },
       } as any);
     }
   };
@@ -73,8 +83,8 @@ export default function AccountTypeSelectionScreen() {
           </Text>
         </View>
 
-        {/* Selection Cards */}
-        <View className="flex-1">
+        {/* Selection Cards: they scroll when a fourth one shows */}
+        <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
           <SelectionCard
             title="فرد"
             description="للأشخاص الراغبين في إضافة إعلان بيع أو إيجار أو بدل لعقاراتهم الخاص."
@@ -99,7 +109,18 @@ export default function AccountTypeSelectionScreen() {
             isSelected={selectedType === 'office'}
             onPress={() => setSelectedType('office')}
           />
-        </View>
+
+          {providersOn && (
+            <SelectionCard
+              testID="selection-provider"
+              title="مقدم خدمة فردي"
+              description="للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)"
+              type="provider"
+              isSelected={selectedType === 'provider'}
+              onPress={() => setSelectedType('provider')}
+            />
+          )}
+        </ScrollView>
 
         {/* Action Button */}
         <TouchableOpacity
