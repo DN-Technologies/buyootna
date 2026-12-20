@@ -44,10 +44,16 @@ jest.mock('@shopify/flash-list', () => {
           ))}
           {ListFooterComponent}
         </View>
-      ) : typeof ListEmptyComponent === 'function' ? (
-        <ListEmptyComponent />
       ) : (
-        (ListEmptyComponent ?? null)
+        // As FlashList: the header shows above the empty state too
+        <View testID="inbox-list-empty">
+          {ListHeaderComponent}
+          {typeof ListEmptyComponent === 'function' ? (
+            <ListEmptyComponent />
+          ) : (
+            (ListEmptyComponent ?? null)
+          )}
+        </View>
       ),
   };
 });
@@ -355,6 +361,7 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
       mockPersona = 'OFFICE';
       const { getByTestId } = await render(<ChatInboxScreen />);
       await fireEvent(getByTestId('chat-list-item-c-request'), 'longPress');
+      await fireEvent.press(getByTestId('chat-option-archive'));
       expect(mockSetArchived).not.toHaveBeenCalled();
       await fireEvent.press(getByTestId(`archive-choice-${choice}`));
       expect(mockSetArchived).toHaveBeenCalledWith(
@@ -362,6 +369,35 @@ describe('ChatInboxScreen (Figma 9191:26630)', () => {
         true,
         onlyThisAd,
       );
+    });
+
+    it('a long-press opens the chat\'s options, as in WhatsApp', async () => {
+      on();
+      const { getByTestId, queryByTestId, getByText } = await render(
+        <ChatInboxScreen />,
+      );
+      await fireEvent(getByTestId('chat-list-item-c-property'), 'longPress');
+      expect(getByTestId('chat-options-sheet')).toBeTruthy();
+      expect(getByTestId('chat-option-archive')).toBeTruthy();
+      expect(getByText('فتح المحادثة')).toBeTruthy();
+      // Nothing happens before an option is picked
+      expect(mockSetArchived).not.toHaveBeenCalled();
+
+      await fireEvent.press(getByTestId('chat-option-open'));
+      expect(queryByTestId('chat-options-sheet')).toBeNull();
+      expect(mockPush).toHaveBeenCalledWith('/chat/c-property');
+
+      await fireEvent(getByTestId('chat-list-item-c-property'), 'longPress');
+      await fireEvent.press(getByTestId('chat-option-archive'));
+      expect(mockSetArchived).toHaveBeenCalledWith('c-property', true, false);
+    });
+
+    it('with every chat archived: the row, and no «لا توجد محادثات»', async () => {
+      mockChat = { archivedSummary: { total: 3, unreadChats: 0 }, conversations: [] };
+      const { getByTestId, queryByText } = await render(<ChatInboxScreen />);
+      expect(getByTestId('chat-archived-row')).toBeTruthy();
+      expect(getByTestId('chat-all-archived')).toBeTruthy();
+      expect(queryByText('لا توجد محادثات حالياً')).toBeNull();
     });
 
     it('says so when the server refuses', async () => {

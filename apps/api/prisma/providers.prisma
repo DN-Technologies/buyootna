@@ -1,0 +1,92 @@
+// «مزود خدمة فردي»: one person offering home services on their own
+// (electrician, plumber, AC…). Not listed until an admin has approved the
+// profile and their civil ID check. Plan: individual-providers.
+
+// Where the provider's application stands
+enum ProviderStatus {
+  // Still filling in the sign-up; nothing is reviewed yet
+  DRAFT
+  // Sent («إرسال الطلب»), waiting for an admin
+  PENDING
+  // The admin asked to fix something (reviewIssues says what)
+  CHANGES_REQUESTED
+  // Listed and can receive requests
+  APPROVED
+  // Refused; the account can't be listed as a provider
+  REJECTED
+}
+
+model ProviderIdentityData {
+  id                String         @id @default(uuid())
+  identityId        String         @unique
+  // الاسم الكامل as on the civil ID
+  name              String
+  avatarUrl         String?
+  dateOfBirth       DateTime?
+  // The main trade and any extra ones: ids from the API's trades catalog
+  // (providers/trades.ts), e.g. "electrical"
+  mainTrade         String
+  trades            String[]       @default([])
+  // Service ids within those trades
+  services          String[]       @default([])
+  // Governorate names as the app's locations list has them; empty = none
+  // chosen yet. "جميع المحافظات" is the whole of Kuwait
+  serviceAreas      String[]       @default([])
+  experienceYears   Int?
+  bio               String?
+  // مواعيد العمل, as CompanyIdentityData.workingHours
+  workingHours      Json?
+  // «استقبال طلبات»: off hides them from new requests, not from the list
+  acceptingRequests Boolean        @default(true)
+  // معرض الأعمال: public photo URLs, up to 10
+  portfolio         String[]       @default([])
+  // Optional certificates (public URLs)
+  certificates      String[]       @default([])
+  status            ProviderStatus @default(DRAFT)
+  // What the admin asked to fix: { field -> reason }
+  reviewIssues      Json?
+  submittedAt       DateTime?
+  reviewedAt        DateTime?
+  reviewedById      String?
+  approvedAt        DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  identity Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([mainTrade])
+}
+
+// One civil ID check: front, back and a selfie, PRIVATE storage keys
+// (never public URLs), seen only by admins allowed to. The images are
+// deleted 90 days after the decision (owner, 2026-12-20); the row stays as
+// the record of what was decided.
+model ProviderIdentityCheck {
+  id              String         @id @default(uuid())
+  identityId      String
+  // Normalised: Western digits, no spaces
+  civilIdNumber   String
+  civilIdExpiry   DateTime?
+  // Storage keys (StorageService.uploadPrivate); null once deleted
+  frontKey        String?
+  backKey         String?
+  selfieKey       String?
+  // «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل»: ticked at sending
+  declarationAt   DateTime
+  status          ProviderStatus @default(PENDING)
+  issues          Json?
+  submittedAt     DateTime       @default(now())
+  reviewedAt      DateTime?
+  reviewedById    String?
+  // When the images were removed (90 days after reviewedAt)
+  imagesDeletedAt DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  identity Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+
+  @@index([identityId, createdAt])
+  @@index([status])
+  @@index([civilIdNumber])
+}

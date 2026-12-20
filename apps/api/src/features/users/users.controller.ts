@@ -10,6 +10,7 @@ import {
   Param,
   NotFoundException,
   Delete,
+  BadRequestException,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -105,6 +106,10 @@ export class UsersController {
     @Body() dto: UpdateProfileDto,
     @UploadedFile() logo?: Express.Multer.File,
   ) {
+    // A provider's profile is edited through /providers/me
+    if (reqUser.identityType === 'PROVIDER') {
+      throw new BadRequestException('عدّل ملف مزود الخدمة من صفحة ملفك');
+    }
     const role = reqUser.identityType || Role.INDIVIDUAL;
     return this.profileService.updateProfile(reqUser.userId, role, dto, logo);
   }

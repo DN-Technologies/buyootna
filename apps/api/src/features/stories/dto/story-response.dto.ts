@@ -225,8 +225,8 @@ export class StoryViewerDto {
   @ApiProperty()
   identityId: string;
 
-  @ApiProperty({ enum: ['INDIVIDUAL', 'COMPANY', 'OFFICE'] })
-  type: 'INDIVIDUAL' | 'COMPANY' | 'OFFICE';
+  @ApiProperty({ enum: ['INDIVIDUAL', 'COMPANY', 'OFFICE', 'PROVIDER'] })
+  type: 'INDIVIDUAL' | 'COMPANY' | 'OFFICE' | 'PROVIDER';
 
   @ApiProperty()
   name: string;
