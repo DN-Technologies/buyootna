@@ -8,6 +8,7 @@ import Pills from '@/features/company-clients/components/Pills';
 import type { LeadStatus } from '@/shared/api/leads.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 
+import MatchingInsightsEntry from '../insights/MatchingInsightsEntry';
 import { LeadRow } from './LeadParts';
 import { LEAD_STATUS_LABEL, LEAD_TABS, LEADS_TEXT } from './strings';
 import { useLeads } from './useLeads';
@@ -76,6 +77,8 @@ export default function LeadsScreen() {
         renderItem={({ item }) => (
           <LeadRow lead={item} onPress={() => router.push(`/lead/${item.id}` as never)} />
         )}
+        // D3: the «المطابقة» card above all leads
+        ListHeaderComponent={tab === 'ALL' ? <MatchingInsightsEntry /> : null}
         ListEmptyComponent={empty}
         onEndReached={data.loadMore}
         onEndReachedThreshold={0.4}

@@ -67,6 +67,7 @@ composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[
 
 - `StoryEvent` records what people actually did (INTERESTED, DETAILS_REQUESTED, POLL_VOTE, QUESTION, VIEWING_REQUESTED, PROPERTY_OPENED, CARD_TAPPED). Views stay in `StoryView` (already one per viewer) and are joined, not copied.
 - One-per-person events have a unique key; repeats are idempotent.
+- Matching insights (D3, `matching/matching-insights.service.ts`) are counted live, for now, from the members with reason `match`, their views and events on those stories (people, not taps; reachable accounts only, `audience/reachable-user.ts`), and «suits now» from `loadMatchBook` / `matchBook`, the same code as the «عملاء مطابقون» list.
 - `StoryStatsDaily` is rolled up by a nightly cron (Kuwait midnight) from `StoryView` + `StoryEvent`; campaign and matching insights read the rollup plus today's live counts. No metric is computed from estimates.
 - `Lead` is the business's view of one customer's interest: unique per (business, customer, property or none). Events move it forward automatically (INTERESTED → CONVERSATION when the customer writes → VIEWING_REQUESTED), never backwards; QUALIFIED / CONVERTED / LOST are set by a person. Each change writes a `LeadActivity` row (who, when, from, to, source event) for attribution.
 

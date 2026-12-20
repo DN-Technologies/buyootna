@@ -862,5 +862,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-d2-matching",
     },
+    {
+      id: "business-stories-matching-insights",
+      title: {
+        en: "D3 «المطابقة»: which ads suit the business's clients, and what stories sent to them brought",
+        ar: "D3 «المطابقة»: أي الإعلانات يناسب عملاء النشاط، وما حققته القصص المرسلة لهم",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. «العملاء المحتملون» starts with a «المطابقة» card. It opens one card per ad: how many of the business's clients it suits now («يناسب الآن 3 عملاء»), a bar per criterion («الغرف 1 من 2»: of those who asked for it, how many the ad meets), and for the stories sent to its matches in the last 30 days: «أُرسلت إلى», «شاهدوها», «مهتمون», «طلبوا معاينة». Counts of people only, never names.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. تبدأ «العملاء المحتملون» ببطاقة «المطابقة». تفتح بطاقة لكل إعلان: كم عميلاً من عملاء النشاط يناسبه الآن («يناسب الآن 3 عملاء»)، وشريطاً لكل شرط («الغرف 1 من 2»: ممن طلبه، كم يحققه الإعلان)، ولقصص أُرسلت لمطابقيه في آخر 30 يوماً: «أُرسلت إلى» و«شاهدوها» و«مهتمون» و«طلبوا معاينة». أعداد أشخاص فقط، بلا أسماء.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no card, no request; GET /business-stories/matching-insights answers 404; nothing else changes.",
+          "A customer asking: 404. Only the business's own ads, stories and clients; another business never sees any of it.",
+          "«يناسب الآن» equals the total of «عملاء مطابقون» for that ad; the bars count only clients who asked for that criterion.",
+          "The four numbers are people, each counted once per ad, and only people sent that story as a match: someone picked by hand, or anyone who wasn't sent it, isn't counted. They equal the views, «مهتم» taps and viewing requests behind them.",
+          "Someone blocked either way or with a disabled account isn't in any number. A client who stops sharing drops out of «يناسب الآن», while what was sent stays counted.",
+          "Stories older than 30 days, or deleted, don't count. A closed ad keeps its results with «الإعلان غير متاح الآن»; ads since deleted show together as «إعلانات محذوفة».",
+          "Nothing yet: «لا توجد مطابقات بعد» with how to start and «قائمة العملاء». Ads that suit someone but got no story yet: a how-to line on top.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا بطاقة ولا طلب؛ و GET /business-stories/matching-insights يجيب 404؛ ولا يتغير شيء آخر.",
+          "العميل الفرد: 404. إعلانات النشاط وقصصه وعملاؤه فقط؛ ولا يرى نشاط آخر شيئاً منها.",
+          "«يناسب الآن» يساوي مجموع «عملاء مطابقون» لذلك الإعلان؛ والأشرطة تعد فقط من طلب ذلك الشرط.",
+          "الأرقام الأربعة أشخاص، كل منهم مرة واحدة للإعلان، وممن أُرسلت لهم القصة كمطابقين فقط: من اختير يدوياً أو لم تُرسل له لا يُحسب. وهي تساوي المشاهدات وضغطات «مهتم» وطلبات المعاينة الفعلية.",
+          "من بينه وبين النشاط حظر من أي طرف أو حسابه معطل لا يدخل في أي رقم. والعميل الذي يوقف المشاركة يخرج من «يناسب الآن» ويبقى ما أُرسل محسوباً.",
+          "القصص الأقدم من 30 يوماً أو المحذوفة لا تُحسب. والإعلان المغلق يحتفظ بنتائجه مع «الإعلان غير متاح الآن»؛ والإعلانات المحذوفة تظهر معاً «إعلانات محذوفة».",
+          "لا شيء بعد: «لا توجد مطابقات بعد» مع طريقة البدء و«قائمة العملاء». وإعلانات تناسب أحداً ولم تُرسل لها قصة بعد: سطر إرشاد في الأعلى.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: insight-rules.spec.ts, matching-insights.service.spec.ts (API); insights.spec.tsx, leads.spec.tsx (app).",
+          "Beta, flag on: as an office with a live sale ad and two clients it suits (one recorded, one sharing), open «العملاء المحتملون» › «المطابقة»: the ad says «يناسب الآن عميلان» with bars, and the how-to line.",
+          "Publish a story on the ad to both matches plus one client picked by hand. As the matched client, watch it, tap «مهتم» and book a viewing; as the hand-picked one, watch it. Back as the office: «أُرسلت إلى 2 · شاهدوها 1 · مهتمون 1 · طلبوا معاينة 1».",
+          "Have the sharing client stop sharing: «يناسب الآن» drops by one, «أُرسلت إلى» stays 2. Close the ad: its card stays, marked «الإعلان غير متاح الآن».",
+          "Sign in as another office: none of this shows.",
+        ],
+        ar: [
+          "آلياً: insight-rules.spec.ts وmatching-insights.service.spec.ts في الخادم؛ وinsights.spec.tsx وleads.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: كمكتب لديه إعلان بيع فعال وعميلان يناسبهما (أحدهما بتفضيلات مسجلة والآخر يشارك بحثه)، افتح «العملاء المحتملون» › «المطابقة»: يظهر للإعلان «يناسب الآن عميلان» مع الأشرطة وسطر الإرشاد.",
+          "انشر قصة على الإعلان للمطابقَين ولعميل ثالث تختاره يدوياً. كالعميل المطابق: شاهدها واضغط «مهتم» واحجز معاينة؛ وكالعميل المختار يدوياً: شاهدها. ثم كالمكتب: «أُرسلت إلى 2 · شاهدوها 1 · مهتمون 1 · طلبوا معاينة 1».",
+          "اجعل العميل المشارك يوقف المشاركة: ينقص «يناسب الآن» واحداً ويبقى «أُرسلت إلى» 2. أغلق الإعلان: تبقى بطاقته مع «الإعلان غير متاح الآن».",
+          "ادخل كمكتب آخر: لا يظهر شيء من ذلك.",
+        ],
+      },
+      updatedIn: "feat/bstories-d3-insights",
+    },
   ],
 };

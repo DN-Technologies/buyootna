@@ -4,6 +4,7 @@ import type { Prisma, PrismaClient } from '@prisma/client';
 import { matchingClients } from '../matching/matching-clients';
 import { segmentClientIds } from '../segments/segment-clients';
 import { storedRules } from '../segments/segment-rules';
+import { reachableUserWhere } from './reachable-user';
 import type { StoryAudienceDto } from './story-audience.dto';
 
 type Db = PrismaClient | Prisma.TransactionClient;
@@ -177,13 +178,7 @@ export async function computeStoryAudience(
       where: {
         companyIdentityId: businessIdentityId,
         clientIdentity: {
-          user: {
-            id: { not: author.userId },
-            isDisabled: false,
-            isBlocked: false,
-            blocksMade: { none: { blockedUserId: author.userId } },
-            blocksReceived: { none: { blockerUserId: author.userId } },
-          },
+          user: reachableUserWhere(author.userId),
         },
         ...chosenWhere,
       },

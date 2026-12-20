@@ -343,7 +343,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Every suggested client shows why; selecting them yields those exact audience members.
 16. L · 17. Perceived accuracy — keep rules transparent.
 
-### D3 · Matching insights
+### D3 · Matching insights · ✅ Done (decisions 62–65)
 1. D3 · 2. Matching insights
 3. Show whether matching works.
 4. As a biz I see how many clients match my listings, on which criteria, and how matched audiences engaged.

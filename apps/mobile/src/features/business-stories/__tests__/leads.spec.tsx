@@ -42,6 +42,8 @@ jest.mock('expo-router', () => ({
   useRouter: () => mockRouter,
   useLocalSearchParams: () => ({ id: 'lead-1' }),
 }));
+let mockFlag = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({ useFeatureFlag: () => mockFlag }));
 const mockAlert = jest.fn();
 jest.mock('@/shared/utils/alert', () => ({ showAlert: (...a: unknown[]) => mockAlert(...a) }));
 const mockCreateConversation = jest.fn();
@@ -136,6 +138,18 @@ describe('LeadsScreen', () => {
     await render(<LeadsScreen />);
     expect(screen.getByTestId('leads-empty')).toBeTruthy();
     expect(screen.getByText('يظهر هنا من يضغط «مهتم» أو يطلب تفاصيل من قصصك')).toBeTruthy();
+  });
+
+  it('«المطابقة» card on «الكل» with the flag on only (D3)', async () => {
+    await render(<LeadsScreen />);
+    expect(screen.queryByTestId('leads-matching-insights')).toBeNull();
+    mockFlag = true;
+    await render(<LeadsScreen />);
+    await fireEvent.press(screen.getByTestId('leads-matching-insights'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/matching-insights');
+    await fireEvent.press(screen.getByTestId('leads-tab-CONVERSATION'));
+    expect(screen.queryByTestId('leads-matching-insights')).toBeNull();
+    mockFlag = false;
   });
 
   it('error: retry', async () => {
