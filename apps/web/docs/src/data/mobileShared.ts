@@ -3190,6 +3190,49 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/chat-archive-app",
     },
     {
+      id: "mobile-chat-new-intro",
+      title: {
+        en: "A new chat: who it's with and first messages, instead of a blank screen",
+        ar: "محادثة جديدة: مع من، ورسائل أولى بدل الشاشة البيضاء",
+      },
+      priority: "P2",
+      story: {
+        en: "A chat with no messages yet shows, in the middle, the other party's photo and name with «عرض الملف», the line «لا توجد رسائل بعد. ابدأ المحادثة برسالة من عندك أو اختر واحدة:», two to four suggested first messages and the note «لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.». The suggestions depend on what the chat is about (an ad, a request, or nothing) and on who is writing: a person asks («هل العقار ما زال متاحاً؟»), a company or office answers («مرحباً، شكراً لاهتمامك بالعقار»). A tap puts the text in the message box and opens the keyboard; nothing is sent until «إرسال». Nothing of this shows while the messages load or when loading failed, and there are no suggestions in a chat with an account that is gone. The photo and name in the chat's header also open the other party's profile: an office's, a company's or a person's. They do nothing for a deleted, suspended or blocked account.",
+        ar: "المحادثة التي ليس فيها رسائل بعد تعرض في المنتصف صورة الطرف الآخر واسمه مع «عرض الملف»، وسطر «لا توجد رسائل بعد. ابدأ المحادثة برسالة من عندك أو اختر واحدة:»، ومن رسالتين إلى أربع رسائل أولى مقترحة، وتنبيه «لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.». تختلف الاقتراحات حسب موضوع المحادثة (إعلان أو طلب أو بلا موضوع) وحسب الكاتب: الفرد يسأل («هل العقار ما زال متاحاً؟») والشركة أو المكتب يجيب («مرحباً، شكراً لاهتمامك بالعقار»). الضغط يضع النص في خانة الرسالة ويفتح لوحة المفاتيح، ولا يُرسل شيء قبل «إرسال». لا يظهر شيء من هذا أثناء تحميل الرسائل أو عند فشله، ولا اقتراحات في محادثة مع حساب لم يعد متاحاً. وصورة الطرف الآخر واسمه في رأس المحادثة تفتح ملفه أيضاً: ملف المكتب أو الشركة أو الفرد، ولا تفعل شيئاً لحساب محذوف أو موقوف أو محظور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new chat from an ad: the intro, ad questions, and the ad stays pinned above.",
+          "A tap on a suggestion fills the box and opens the keyboard; the chat still has no messages until «إرسال».",
+          "Once the first message is sent, the intro is gone.",
+          "No intro flashes while an existing chat loads, nor with «تعذّر تحميل الرسائل».",
+          "The header photo or name opens the right profile for an office, a company and a person.",
+        ],
+        ar: [
+          "محادثة جديدة من إعلان: تظهر المقدمة بأسئلة عن الإعلان، ويبقى الإعلان مثبتاً في الأعلى.",
+          "الضغط على اقتراح يملأ الخانة ويفتح لوحة المفاتيح، ولا رسائل في المحادثة قبل «إرسال».",
+          "بعد إرسال أول رسالة تختفي المقدمة.",
+          "لا تظهر المقدمة لحظياً أثناء تحميل محادثة قديمة، ولا مع «تعذّر تحميل الرسائل».",
+          "صورة الرأس أو الاسم تفتح الملف الصحيح للمكتب والشركة والفرد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a person, open a chat from an ad you never wrote about; as an office, open a chat with a customer from «العملاء المحتملون».",
+          "On a small phone with the keyboard open, the suggestions stay reachable and a tap on one doesn't close the keyboard.",
+          "Open a chat with a deleted account: no suggestions, and the header doesn't open anything.",
+          "Automated: NewChatIntro.spec.tsx, ChatMessageList.spec.tsx, ChatFigma.spec.tsx (ChatHeader profile).",
+        ],
+        ar: [
+          "كفرد افتح محادثة من إعلان لم تراسل عنه، وكمكتب افتح محادثة مع عميل من «العملاء المحتملون».",
+          "على هاتف صغير ولوحة المفاتيح مفتوحة تبقى الاقتراحات متاحة، والضغط على أحدها لا يغلق اللوحة.",
+          "افتح محادثة مع حساب محذوف: لا اقتراحات، ورأس المحادثة لا يفتح شيئاً.",
+          "آلياً: NewChatIntro.spec.tsx وChatMessageList.spec.tsx وChatFigma.spec.tsx (ChatHeader profile).",
+        ],
+      },
+      updatedIn: "feat/chat-empty-state",
+    },
+    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",

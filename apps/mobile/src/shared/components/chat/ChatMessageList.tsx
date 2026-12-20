@@ -1,5 +1,5 @@
 import { FlashList, FlashListRef } from '@shopify/flash-list';
-import { useCallback } from 'react';
+import { type ReactNode, useCallback } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -48,6 +48,8 @@ export interface ChatMessageListProps {
   otherReceipt?: ChatReceipt | null;
   onRespondToProposal?: (message: ChatMessage, action: ProposalAction) => void;
   onCounterProposal?: (message: ChatMessage) => void;
+  // Shown once the chat has loaded and has no messages
+  emptyState?: ReactNode;
 }
 
 export default function ChatMessageList({
@@ -70,6 +72,7 @@ export default function ChatMessageList({
   otherReceipt,
   onRespondToProposal,
   onCounterProposal,
+  emptyState,
 }: ChatMessageListProps) {
   // Tapping a quote scrolls to the original and tints it for a moment
   const { highlightedId, jumpTo } = useMessageJump(
@@ -166,6 +169,11 @@ export default function ChatMessageList({
         >
           <ChatMessagesSkeleton />
         </View>
+      )}
+
+      {/* Only once it's known to be empty: not while loading or failed */}
+      {emptyState && !isLoading && !loadFailed && messages.length === 0 && (
+        <View className="absolute inset-0">{emptyState}</View>
       )}
 
       {loadFailed && !isLoading && <LoadFailedBanner onRetry={onRetry} />}

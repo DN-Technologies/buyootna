@@ -1,6 +1,7 @@
 import 'react-native-gesture-handler/jestSetup';
 
 import { fireEvent, render } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import ChatMessageList from '@/shared/components/chat/ChatMessageList';
 import { DisplayMessage } from '@/shared/utils/chatDate';
@@ -47,6 +48,19 @@ describe('ChatMessageList', () => {
   });
 
   afterEach(() => jest.restoreAllMocks());
+
+  it('shows the empty state only once the chat is known to be empty', async () => {
+    const empty = <Text>لا توجد رسائل بعد</Text>;
+    const { rerender, queryByText, listRef } = await setup({ isLoading: true, emptyState: empty });
+    expect(queryByText('لا توجد رسائل بعد')).toBeNull();
+    const props = { listRef, onLoadMore: jest.fn(), onPressProperty: jest.fn(), onPressImage: jest.fn(), emptyState: empty };
+    await rerender(<ChatMessageList {...props} messages={[]} loadFailed />);
+    expect(queryByText('لا توجد رسائل بعد')).toBeNull();
+    await rerender(<ChatMessageList {...props} messages={[]} />);
+    expect(queryByText('لا توجد رسائل بعد')).toBeTruthy();
+    await rerender(<ChatMessageList {...props} messages={[message()]} />);
+    expect(queryByText('لا توجد رسائل بعد')).toBeNull();
+  });
 
   it('shows messages that arrive after the loading state', async () => {
     const { rerender, getByTestId, queryByTestId, getByText, listRef } = await setup({
