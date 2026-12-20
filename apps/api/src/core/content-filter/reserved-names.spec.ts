@@ -74,6 +74,18 @@ describe('reserved names («رسائل بيوتنا الرسمية»)', () => {
       'حساب بيوتنا الرسمي',
       'إدارة ودعم بيوتنا',
       'بيوتنا Buyootna',
+      // Generic business types (owner decision)
+      'شركة بيوتنا',
+      'مكتب بيوتنا',
+      'مكتب بيوتنا العقاري',
+      'بيوتنا للعقارات',
+      'عقارات بيوتنا',
+      'مؤسسة بيوتنا العقارية',
+      'Buyootna Realty',
+      'Buyootna Real Estate',
+      'Buyootna Properties',
+      'Buyootna Group',
+      'Buyootna Company',
     ])('%s', (name) => {
       expect(isReservedName(name)).toBe(true);
       expect(() => assertNameNotReserved(name)).toThrow(
@@ -88,13 +100,11 @@ describe('reserved names («رسائل بيوتنا الرسمية»)', () => {
       'مستخدم بيوتنا',
       'مستخدم  بيوتنا',
       'Buyootna User',
-      // A business name with words of its own (owner decision recorded in
-      // the docs: only the brand with official words is reserved)
+      // A distinctive word of its own, such as a place
       'عقارات بيوتنا الكويت',
-      'بيوتنا للعقارات',
-      'شركة بيوتنا',
-      'مكتب بيوتنا العقاري',
-      'Buyootna Realty',
+      'بيوتنا الخالدية',
+      'مكتب بيوتنا السالمية العقاري',
+      'Buyootna Kuwait Realty',
       // Ordinary names, and words near the brand
       'أحمد محمد',
       'بيتنا',

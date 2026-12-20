@@ -9,16 +9,17 @@ import { BadRequestException } from '@nestjs/common';
  *
  * A name is reserved when, once folded (see foldName), it contains the
  * brand and everything else in it is only words from OFFICIAL_WORDS.
- * So «دعم بيوتنا», «Buyootna Support» and «فريق-بيوتنا» are refused, while
- * a longer business name with words of its own («عقارات بيوتنا الكويت»)
- * and the app's own default «مستخدم بيوتنا» stay allowed.
+ * So «دعم بيوتنا», «Buyootna Support», «شركة بيوتنا» and «فريق-بيوتنا»
+ * are refused, while a name with a distinctive word of its own («عقارات
+ * بيوتنا الكويت») and the app's own default «مستخدم بيوتنا» stay allowed.
  */
 
 /**
  * Words that, next to the brand and nothing else, make a name read as
- * Buyootna's own account. Folded the same way as the name. Kept to
- * staff/official terms: a business word (عقارات، شركة) is not here, so a
- * real business that has the word in its name keeps it.
+ * Buyootna's own account. Folded the same way as the name: staff and
+ * official terms, and generic business types (شركة، مكتب، عقارات...). A
+ * name with a distinctive word of its own, such as a place («عقارات بيوتنا
+ * الكويت», «بيوتنا الخالدية»), stays allowed.
  */
 const OFFICIAL_WORDS: readonly string[] = [
   // Arabic, with and without «ال»
@@ -63,6 +64,21 @@ const OFFICIAL_WORDS: readonly string[] = [
   'من',
   'و',
   'ل',
+  // Generic business types (owner, 2026-12-21): «شركة بيوتنا» and
+  // «بيوتنا للعقارات» read as Buyootna's own too
+  'شركة',
+  'الشركة',
+  'مكتب',
+  'المكتب',
+  'مؤسسة',
+  'المؤسسة',
+  'عقارات',
+  'العقارات',
+  'للعقارات',
+  'عقاري',
+  'العقاري',
+  'عقارية',
+  'العقارية',
   // English
   'support',
   'team',
@@ -86,6 +102,14 @@ const OFFICIAL_WORDS: readonly string[] = [
   'the',
   'and',
   'of',
+  'company',
+  'office',
+  'realty',
+  'real',
+  'estate',
+  'properties',
+  'property',
+  'group',
 ];
 
 /** Always allowed: the app's own default name for a person without one. */
