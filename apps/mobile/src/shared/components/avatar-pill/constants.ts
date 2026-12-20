@@ -1,15 +1,15 @@
 export const GOLD = '#C5A36D';
 
-// The icons' row: chat 34 + 8 + divider + 8 + bell 34
-export const ACTIONS_WIDTH = 84.5;
-// Closed, the icons' slot keeps Figma's 96pt pill: 4 + 42 + 8 + 10 + 8 + 20 + 4
-export const CLOSED_SLOT = 10;
-// With something going on, the closed slot widens to hold the notch
-export const PULSE_SLOT = 54;
-// Where the slot starts, from the ‹ side: 4 + the chevron's 20 + 8
-export const SLOT_OFFSET = 32;
-// Open: 4 + 42 + 8 + the icons + 8 + 20 + 4, and the 0.5pt border each side
-export const AVATAR_PILL_OPEN_WIDTH = 86 + ACTIONS_WIDTH + 1;
+// Chats and the bell: a finger's 44pt each
+export const ACTION_SIZE = 44;
+export const ACTIONS_WIDTH = 2 * ACTION_SIZE + 1;
+// Inside the pill: 3 all round, the photo, and ‹'s touch area
+export const PILL_PADDING = 3;
+export const PHOTO_SIZE = 37;
+export const CHEVRON_WIDTH = 30;
+// Open: the photo, the icons and ‹, with the 0.5pt border each side
+export const AVATAR_PILL_OPEN_WIDTH =
+  2 * PILL_PADDING + PHOTO_SIZE + 4 + ACTIONS_WIDTH + CHEVRON_WIDTH + 1;
 // Two taps on the photo this close together switch profile (as Facebook)
 export const DOUBLE_TAP_MS = 280;
 // While something is unread, the closed ‹ nudges sideways every few seconds,

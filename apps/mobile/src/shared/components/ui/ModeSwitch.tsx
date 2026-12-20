@@ -1,10 +1,19 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { animateNextLayout } from '@/shared/utils/animation/animateNextLayout';
 
 import { FLOATING } from './floating';
 import SlidingSegment, { SEGMENT_MS } from './SlidingSegment';
+
+// The side that isn't selected: its icon only
+const ICON_SIDE = 38;
+// A switch narrower than this (a 320pt phone) has no room for the name
+// beside its icon: the name alone
+const NAME_AND_ICON_FROM = 125;
+// From here (a 375pt phone) the name also has room to grow with the system
+// font; below, it fits at its own size only
+const ROOMY_FROM = 140;
 
 export interface ModeSwitchOption<T extends string> {
   id: T;
@@ -20,8 +29,6 @@ interface ModeSwitchProps<T extends string> {
   onChange: (value: T) => void;
   // Each side is `${testID}-${id}`
   testID: string;
-  // White with a shadow, over content
-  floating?: boolean;
 }
 
 /**
@@ -29,60 +36,73 @@ interface ModeSwitchProps<T extends string> {
  * name on cream, the other only its icon. The cream slides over on a spring
  * and the sides trade widths smoothly, iOS-style. «الرئيسية / القصص» on the
  * individual home, «الرئيسية / الاستوديو» on the company and office homes.
+ * It fills the width it's given (HomeBar's side) and the name takes what the
+ * icons leave, so it never pushes the bar out of balance.
  */
 export default function ModeSwitch<T extends string>({
   modes,
   value,
   onChange,
   testID,
-  floating = false,
 }: ModeSwitchProps<T>) {
+  // Unknown until it's laid out
+  const [width, setWidth] = useState(ROOMY_FROM);
+  const narrow = width < NAME_AND_ICON_FROM;
   const byId = new Map(modes.map((m) => [m.id, m]));
   return (
-    <SlidingSegment
-      testID={testID}
-      options={modes.map((m) => m.id)}
-      value={value}
-      // The cream sits centred inside the gold border, with an even 4pt gap
-      // all round (as «عقارات / مكاتب عقارية»), not over the border
-      className="h-[40px] items-center rounded-[20px] bg-white p-[4px]"
-      style={[
-        { borderWidth: 0.5, borderColor: '#C5A36D', gap: 2 },
-        floating && FLOATING,
-      ]}
-      thumbStyle={{ backgroundColor: '#FBEFCD', borderRadius: 16 }}
-      renderOption={(id, active) => {
-        const m = byId.get(id)!;
-        return (
-          <TouchableOpacity
-            testID={`${testID.replace(/-switch$/, '')}-${m.id}`}
-            accessibilityRole="tab"
-            accessibilityLabel={m.label}
-            accessibilityState={{ selected: active }}
-            activeOpacity={0.7}
-            onPress={() => {
-              if (active) return;
-              // The sides trade widths on a spring as the name moves over
-              // in step with the selection's glide
-              animateNextLayout(SEGMENT_MS);
-              onChange(m.id);
-            }}
-            className="h-[31px] flex-row items-center justify-center px-[10px]"
-            // Right to left inside, as the rest of the app (the segment
-            // itself is laid out left to right)
-            style={{ gap: 4, direction: 'rtl' }}
-          >
-            <View className="size-[18px] items-center justify-center">
-              {m.icon}
-            </View>
-            {active && (
-              <Text className="font-cairo text-[14px] leading-[26px] text-[#111111]">
-                {m.label}
-              </Text>
-            )}
-          </TouchableOpacity>
-        );
-      }}
-    />
+    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      <SlidingSegment
+        testID={testID}
+        options={modes.map((m) => m.id)}
+        value={value}
+        // The cream sits centred inside the gold border, with an even 4pt gap
+        // all round (as «عقارات / مكاتب عقارية»), not over the border
+        className="h-[44px] items-center rounded-full bg-white p-[4px]"
+        style={[{ borderWidth: 0.5, borderColor: '#C5A36D', gap: 2 }, FLOATING]}
+        thumbStyle={{ backgroundColor: '#FBEFCD', borderRadius: 18 }}
+        optionStyle={(active) => (active ? { flex: 1 } : { width: ICON_SIDE })}
+        renderOption={(id, active) => {
+          const m = byId.get(id)!;
+          return (
+            <TouchableOpacity
+              testID={`${testID.replace(/-switch$/, '')}-${m.id}`}
+              accessibilityRole="tab"
+              accessibilityLabel={m.label}
+              accessibilityState={{ selected: active }}
+              activeOpacity={0.7}
+              onPress={() => {
+                if (active) return;
+                // The sides trade widths on a spring as the name moves over
+                // in step with the selection's glide
+                animateNextLayout(SEGMENT_MS);
+                onChange(m.id);
+              }}
+              hitSlop={{ top: 5, bottom: 5 }}
+              className="h-[35px] flex-row items-center justify-center px-[2px]"
+              // Right to left inside, as the rest of the app (the segment
+              // itself is laid out left to right)
+              style={{ gap: 4, direction: 'rtl' }}
+            >
+              {!(active && narrow) && (
+                <View className="size-[18px] items-center justify-center">
+                  {m.icon}
+                </View>
+              )}
+              {active && (
+                <Text
+                  className="shrink font-cairo text-[14px] leading-[26px] text-[#111111]"
+                  numberOfLines={1}
+                  // Not adjustsFontSizeToFit: iOS keeps the first, smallest
+                  // size even after the name gets more room
+                  maxFontSizeMultiplier={width < ROOMY_FROM ? 1.05 : 1.2}
+                >
+                  {m.label}
+                </Text>
+              )}
+            </TouchableOpacity>
+          );
+        }}
+      />
+    </View>
   );
 }

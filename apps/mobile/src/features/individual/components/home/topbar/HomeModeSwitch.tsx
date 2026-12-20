@@ -42,7 +42,6 @@ export default function HomeModeSwitch({ mode, onChange }: HomeModeSwitchProps) 
       ]}
       value={mode}
       onChange={onChange}
-      floating
     />
   );
 }
