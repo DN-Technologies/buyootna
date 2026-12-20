@@ -2831,5 +2831,46 @@ export const api: DocSection = {
       },
       updatedIn: "fix/office-manage-services",
     },
+    {
+      id: "api-reserved-names",
+      title: {
+        en: "Names reserved for Buyootna («بيوتنا», \"Buyootna\", «دعم بيوتنا», «إدارة بيوتنا»)",
+        ar: "أسماء محجوزة لبيوتنا («بيوتنا» و\"Buyootna\" و«دعم بيوتنا» و«إدارة بيوتنا»)",
+      },
+      priority: "P1",
+      story: {
+        en: "Step 1 of «رسائل بيوتنا الرسمية»: no profile may pose as Buyootna's official account. A name is reserved when, after folding (Arabic presentation forms and full-width letters, case, diacritics, tatweel, invisible marks, alef/hamza/alef-maqsura/ta-marbuta forms, Persian and dotless Arabic look-alikes, Cyrillic/Greek look-alikes, leetspeak digits, letters repeated within a word, then spaces and punctuation removed), it is the brand (بيوتنا, or Latin b + up to two vowels + y + one or two vowels + tna/tnah: Buyootna, Buyutna, Beyootna, Bayootna, Buyoutna...) together with only official words (دعم، الدعم، فني، إدارة، فريق، خدمة، عملاء، رسمي/رسمية، حساب، تطبيق، منصة، مساعدة، مسؤول، مشرف، موظف، تواصل، اتصال، مركز، إشعارات، أخبار، إعلانات، رسائل، من، و، ل; support, team, admin, administration, management, manager, official, help, helpdesk, care, customer(s), service(s), app, staff, news, info, contact, the, and, of) and generic business types (شركة، مكتب، مؤسسة، عقارات، عقاري/عقارية، للعقارات; company, office, realty, real estate, properties, property, group), in any order. So «شركة بيوتنا», «مكتب بيوتنا العقاري», «بيوتنا للعقارات» and \"Buyootna Realty\" are refused. A name with a distinctive word of its own, such as a place (عقارات بيوتنا الكويت، بيوتنا الخالدية), stays allowed, as does the app's default «مستخدم بيوتنا». Refused with 400 RESERVED_NAME «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» on: individual sign-up (POST /users/register/individual, before any code is sent), company and office sign-up (before any upload or code), adding an individual, company or office profile, the shared company/office create (direct sign-up step 2), PATCH /users/profile, PATCH /identities/:id, POST and PATCH /providers (individual providers), and the admin's «إضافة فرد». Keeping the name already on file is never refused, so an existing profile with such a name still saves the rest; nobody is renamed. `pnpm --filter api reserved-names:report` (or `node dist/src/scripts/reserved-names-report.js` in the API container) lists existing matches from User, IndividualIdentityData, CompanyIdentityData, OfficeIdentityData and ProviderIdentityData over a read-only connection.",
+        ar: "الخطوة 1 من «رسائل بيوتنا الرسمية»: لا يجوز لأي ملف أن ينتحل حساب بيوتنا الرسمي. يُعد الاسم محجوزاً إذا كان، بعد التوحيد (أشكال العرض العربية والحروف العريضة، وحالة الأحرف، والتشكيل، والتطويل، والعلامات الخفية، وأشكال الألف والهمزة والألف المقصورة والتاء المربوطة، والحروف الفارسية والعربية غير المنقوطة الشبيهة، والحروف الكيريلية واليونانية الشبيهة، والأرقام البديلة، والحرف المكرر داخل الكلمة، ثم حذف المسافات وعلامات الترقيم)، هو العلامة (بيوتنا، أو بالحروف اللاتينية b ثم حتى حرفي علة ثم y ثم حرف علة أو اثنان ثم tna/tnah: Buyootna وBuyutna وBeyootna وBayootna وBuyoutna...) مع كلمات رسمية فقط (دعم، الدعم، فني، إدارة، فريق، خدمة، عملاء، رسمي/رسمية، حساب، تطبيق، منصة، مساعدة، مسؤول، مشرف، موظف، تواصل، اتصال، مركز، إشعارات، أخبار، إعلانات، رسائل، من، و، ل؛ وsupport وteam وadmin وadministration وmanagement وmanager وofficial وhelp وhelpdesk وcare وcustomer(s) وservice(s) وapp وstaff وnews وinfo وcontact وthe وand وof) وأنواع الأنشطة العامة (شركة، مكتب، مؤسسة، عقارات، عقاري/عقارية، للعقارات؛ وcompany وoffice وrealty وreal estate وproperties وproperty وgroup) بأي ترتيب. فتُرفض «شركة بيوتنا» و«مكتب بيوتنا العقاري» و«بيوتنا للعقارات» و\"Buyootna Realty\". ويبقى مسموحاً الاسم الذي فيه كلمة مميزة خاصة به، كاسم مكان (عقارات بيوتنا الكويت، بيوتنا الخالدية)، وكذلك الاسم الافتراضي «مستخدم بيوتنا». الرفض 400 RESERVED_NAME «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» في: تسجيل الفرد (POST /users/register/individual، قبل إرسال أي رمز)، وتسجيل الشركة والمكتب (قبل أي رفع أو رمز)، وإضافة ملف فرد أو شركة أو مكتب، والإنشاء المشترك للشركة والمكتب (الخطوة 2 من التسجيل المباشر)، وPATCH /users/profile، وPATCH /identities/:id، وPOST وPATCH /providers (مقدمو الخدمة الأفراد)، و«إضافة فرد» في لوحة الإدارة. إبقاء الاسم المحفوظ لا يُرفض أبداً، فالملف الحالي الذي يحمل اسماً كهذا يحفظ بقية بياناته؛ ولا يُعاد تسمية أحد. ويعرض `pnpm --filter api reserved-names:report` (أو `node dist/src/scripts/reserved-names-report.js` في حاوية الـ API) المطابقات الحالية من User وIndividualIdentityData وCompanyIdentityData وOfficeIdentityData وProviderIdentityData عبر اتصال للقراءة فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Sign-up, add-profile and edit-profile with «بيوتنا», \"BUYOOTNA\", «دعم بيوتنا», «إدارة بيوتنا», «بيـوتنا», «بَيُوتَنَا», «Buyootna Support» or «بيوتنا الرسمية»: 400 RESERVED_NAME, and nothing is saved, uploaded or sent.",
+          "«شركة بيوتنا», «مكتب بيوتنا» and \"Buyootna Realty\" are refused the same way.",
+          "«مستخدم بيوتنا», «عقارات بيوتنا الكويت» and «بيوتنا الخالدية» are accepted.",
+          "A profile already named «بيوتنا» saves its bio with the same name; changing it to «دعم بيوتنا» is refused.",
+          "The report lists matching names and changes nothing.",
+        ],
+        ar: [
+          "التسجيل وإضافة ملف وتعديل الملف باسم «بيوتنا» أو \"BUYOOTNA\" أو «دعم بيوتنا» أو «إدارة بيوتنا» أو «بيـوتنا» أو «بَيُوتَنَا» أو «Buyootna Support» أو «بيوتنا الرسمية»: 400 RESERVED_NAME، ولا يُحفظ أو يُرفع أو يُرسل شيء.",
+          "تُرفض بالطريقة نفسها «شركة بيوتنا» و«مكتب بيوتنا» و\"Buyootna Realty\".",
+          "تُقبل الأسماء «مستخدم بيوتنا» و«عقارات بيوتنا الكويت» و«بيوتنا الخالدية».",
+          "الملف المسمى «بيوتنا» مسبقاً يحفظ نبذته بالاسم نفسه؛ وتغييره إلى «دعم بيوتنا» يُرفض.",
+          "التقرير يعرض الأسماء المطابقة ولا يغيّر شيئاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server: POST /users/register/individual { name: \"دعم بيوتنا\" } — 400 RESERVED_NAME and no OTP arrives; repeat with «مستخدم بيوتنا» — the OTP is sent.",
+          "PATCH /users/profile and PATCH /identities/:id with { name: \"Buyootna\" } — 400; with the current name — 200.",
+          "On the dev server's API container: node dist/src/scripts/reserved-names-report.js — the list (or «none»). Automated: reserved-names.spec.ts, reserved-names-report.spec.ts and the service specs.",
+        ],
+        ar: [
+          "على خادم التطوير: POST /users/register/individual { name: \"دعم بيوتنا\" } ← 400 RESERVED_NAME ولا يصل رمز؛ وكرر بـ«مستخدم بيوتنا» ← يُرسل الرمز.",
+          "PATCH /users/profile وPATCH /identities/:id بـ { name: \"Buyootna\" } ← 400؛ وبالاسم الحالي ← 200.",
+          "في حاوية الـ API على خادم التطوير: node dist/src/scripts/reserved-names-report.js ← القائمة (أو «none»). آلياً: reserved-names.spec.ts وreserved-names-report.spec.ts ومواصفات الخدمات.",
+        ],
+      },
+      updatedIn: "feat/official-reserved-names",
+    },
   ],
 };

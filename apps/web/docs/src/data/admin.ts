@@ -1697,32 +1697,36 @@ export const admin: DocSection = {
       },
       priority: "P0",
       story: {
-        en: "QA bug: the dialog only waited and closed with a success toast; nothing reached the user, and «ارسال اشعار جماعي» opened it for the first selected user only. It now sends through POST /admin/users/notify, to one user (a row's ⋮ or the user's page) or every selected user: the message goes into their notifications in the app, as a push to each phone they're signed in on, and by email when they have one. A failed send keeps the dialog open with the reason. Each user sent to is recorded in سجل العمليات (USER_NOTIFIED). The admin's text is escaped in the email.",
-        ar: "بلاغ QA: كانت النافذة تنتظر ثم تُغلق برسالة نجاح دون أن يصل شيء للمستخدم، و«ارسال اشعار جماعي» يفتحها لأول مستخدم محدد فقط. الآن ترسل عبر POST /admin/users/notify لمستخدم واحد (⋮ في الصف أو صفحة المستخدم) أو لكل المحددين: تصل الرسالة إلى إشعاراتهم في التطبيق، وكإشعار على كل جوال مسجّل الدخول، وبالبريد إن وُجد. عند الفشل تبقى النافذة مفتوحة مع السبب. كل مستخدم أُرسل له يُسجَّل في سجل العمليات (USER_NOTIFIED). نص المشرف يُهرَّب في البريد.",
+        en: "QA bug: the dialog only waited and closed with a success toast; nothing reached the user, and «ارسال اشعار جماعي» opened it for the first selected user only. It now sends through POST /admin/users/notify, to one user (a row's ⋮ or the user's page) or every selected user: the message goes into their notifications in the app, as a push to each phone they're signed in on, and by email when they have one. A failed send keeps the dialog open with the reason. Each user sent to is recorded in سجل العمليات (USER_NOTIFIED). The admin's text is escaped in the email. One send reaches at most 50 users (the portal selects at most one page, 10): more is refused before anything is sent, with 400 NOTIFY_TOO_MANY_RECIPIENTS «يمكن إرسال الإشعار إلى 50 مستخدماً كحد أقصى في المرة الواحدة (المحدد: N).», and a user listed twice gets it once. Messages to everyone belong to «رسائل بيوتنا الرسمية».",
+        ar: "بلاغ QA: كانت النافذة تنتظر ثم تُغلق برسالة نجاح دون أن يصل شيء للمستخدم، و«ارسال اشعار جماعي» يفتحها لأول مستخدم محدد فقط. الآن ترسل عبر POST /admin/users/notify لمستخدم واحد (⋮ في الصف أو صفحة المستخدم) أو لكل المحددين: تصل الرسالة إلى إشعاراتهم في التطبيق، وكإشعار على كل جوال مسجّل الدخول، وبالبريد إن وُجد. عند الفشل تبقى النافذة مفتوحة مع السبب. كل مستخدم أُرسل له يُسجَّل في سجل العمليات (USER_NOTIFIED). نص المشرف يُهرَّب في البريد. الإرسال الواحد يصل إلى 50 مستخدماً كحد أقصى (اللوحة تحدد صفحة واحدة على الأكثر، 10): وما زاد يُرفض قبل إرسال أي شيء بـ 400 NOTIFY_TOO_MANY_RECIPIENTS «يمكن إرسال الإشعار إلى 50 مستخدماً كحد أقصى في المرة الواحدة (المحدد: N).»، والمستخدم المكرر في القائمة يصله مرة واحدة. والرسائل للجميع مكانها «رسائل بيوتنا الرسمية».",
       },
       acceptanceCriteria: {
         en: [
           "Sending to a user signed in on Buyootna Beta: the push arrives and the message is in الإشعارات.",
           "Selecting 3 users and «ارسال اشعار جماعي»: the dialog says «إلى: 3 مستخدمين», and all 3 get it; the toast gives the count.",
           "With the API unreachable, the dialog stays open with «تعذر إرسال الإشعار»; nothing says it was sent.",
+          "POST /admin/users/notify with 51 different userIds: 400 NOTIFY_TOO_MANY_RECIPIENTS, and nobody gets anything (no notification, push, email or USER_NOTIFIED row); 50 are sent.",
         ],
         ar: [
           "الإرسال لمستخدم مسجّل في Buyootna Beta: يصل الإشعار على الجوال والرسالة في الإشعارات.",
           "تحديد 3 مستخدمين ثم «ارسال اشعار جماعي»: النافذة تقول «إلى: 3 مستخدمين» ويصل للثلاثة؛ ورسالة النجاح تذكر العدد.",
           "إذا تعذّر الوصول للـ API تبقى النافذة مفتوحة مع «تعذر إرسال الإشعار»؛ ولا شيء يقول إنه أُرسل.",
+          "POST /admin/users/notify بـ 51 معرّفاً مختلفاً: 400 NOTIFY_TOO_MANY_RECIPIENTS ولا يصل شيء لأحد (لا إشعار ولا دفع ولا بريد ولا صف USER_NOTIFIED)؛ و50 تُرسل.",
         ],
       },
       testScenarios: {
         en: [
           "On admin.dev, الأفراد › a Beta tester's ⋮ › إرسال إشعار; check the phone and الإشعارات.",
           "Select two users, «ارسال اشعار جماعي», then check سجل العمليات for two USER_NOTIFIED rows.",
+          "With an admin token on the dev server, POST /admin/users/notify with 51 made-up userIds — 400 with the 50 limit. Automated: admin-users.service.spec.ts.",
         ],
         ar: [
           "في admin.dev: الأفراد › ⋮ لمختبر Beta › إرسال إشعار؛ تحقق من الجوال والإشعارات.",
           "حدد مستخدمين، «ارسال اشعار جماعي»، ثم تحقق من صفّي USER_NOTIFIED في سجل العمليات.",
+          "برمز مشرف على خادم التطوير: POST /admin/users/notify بـ 51 معرّفاً وهمياً ← 400 مع حد الـ 50. آلياً: admin-users.service.spec.ts.",
         ],
       },
-      updatedIn: "fix/admin-send-notification",
+      updatedIn: "feat/official-reserved-names",
     },
   ],
 };

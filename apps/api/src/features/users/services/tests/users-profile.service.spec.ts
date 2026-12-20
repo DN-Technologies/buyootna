@@ -105,6 +105,54 @@ describe('UsersProfileService', () => {
   });
 
   // Owner: a verified company keeps its name and «التخصص»
+  // «رسائل بيوتنا الرسمية»: no profile may pose as Buyootna
+  describe('reserved names', () => {
+    const reserved = {
+      response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+    };
+
+    it.each([
+      [Role.INDIVIDUAL, 'بيوتنا'],
+      [Role.COMPANY, 'دعم بيوتنا'],
+      [Role.OFFICE, 'Buyootna'],
+    ])(
+      'refuses renaming a %s profile to %s, writing nothing',
+      async (role, name) => {
+        await expect(
+          service.updateProfile('user-1', role, { name } as any),
+        ).rejects.toMatchObject(reserved);
+        expect(prisma.user.update).not.toHaveBeenCalled();
+        expect(prisma.companyIdentityData.update).not.toHaveBeenCalled();
+        expect(prisma.officeIdentityData.update).not.toHaveBeenCalled();
+      },
+    );
+
+    it('keeps «مستخدم بيوتنا», the app default, allowed', async () => {
+      prisma.individualIdentityData = {
+        update: jest.fn().mockResolvedValue({}),
+      };
+      prisma.identity.findFirst.mockResolvedValue({
+        id: 'identity-1',
+        individualData: { name: null },
+      });
+      await service.updateProfile('user-1', Role.INDIVIDUAL, {
+        name: 'مستخدم بيوتنا',
+      });
+      expect(prisma.user.update).toHaveBeenCalled();
+    });
+
+    it('lets a profile already named so save with its name unchanged', async () => {
+      prisma.user.findUnique.mockResolvedValue({
+        phone: '+96599998888',
+        name: 'إدارة بيوتنا',
+      });
+      await service.updateProfile('user-1', Role.OFFICE, {
+        name: 'إدارة بيوتنا',
+      });
+      expect(prisma.officeIdentityData.update).toHaveBeenCalled();
+    });
+  });
+
   describe('a verified company', () => {
     beforeEach(() => {
       prisma.identity.findFirst.mockResolvedValue({

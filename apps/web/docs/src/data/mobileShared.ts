@@ -3205,12 +3205,14 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», long-press it, or use ⋮ inside the chat («أرشفة المحادثة»). It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
-        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو اضغط عليها مطولاً، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
+        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», or use ⋮ inside the chat («أرشفة المحادثة»). A long-press opens the chat's options, as in WhatsApp: its name, then «أرشفة» (or «إلغاء الأرشفة» in the archive), «تحديد كمقروءة» when it has unread messages, «عرض الملف» and «فتح المحادثة»; nothing happens until one is picked. With every chat archived, «الكل» shows only «المؤرشفة» and «كل محادثاتك في «المؤرشفة»», never «لا توجد محادثات حالياً». It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
+        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). والضغط المطول يفتح خيارات المحادثة كما في واتساب: اسمها ثم «أرشفة» (أو «إلغاء الأرشفة» في الأرشيف) و«تحديد كمقروءة» إن كان فيها غير مقروء و«عرض الملف» و«فتح المحادثة»، ولا يحدث شيء قبل اختيار أحدها. وإذا كانت كل المحادثات مؤرشفة تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»» فقط، لا «لا توجد محادثات حالياً». تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
       },
       acceptanceCriteria: {
         en: [
-          "With the flag off there is no row, slide, long-press or ⋮ item.",
+          "With the flag off there is no row, slide, long-press menu or ⋮ item.",
+          "Archive every chat: «الكل» shows the «المؤرشفة» row and «كل محادثاتك في «المؤرشفة»», not «لا توجد محادثات حالياً».",
+          "A long-press shows the options menu; archiving happens only after «أرشفة» is picked.",
           "Archive, then «تراجع»: the chat is back in its place by date.",
           "A message in an archived chat: no notification; the chat goes first in «المؤرشفة» and the grey count follows.",
           "As an office, «لهذا الإعلان فقط»: a message about the same ad stays silent; one sent from another ad brings the chat back with a notification.",
@@ -3218,7 +3220,9 @@ export const mobileShared: DocSection = {
           "An archived chat opened from a notification or an ad doesn't appear on the main list.",
         ],
         ar: [
-          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا الضغط المطول ولا خيار ⋮.",
+          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا قائمة الضغط المطول ولا خيار ⋮.",
+          "أرشف كل المحادثات: تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»»، لا «لا توجد محادثات حالياً».",
+          "الضغط المطول يعرض قائمة الخيارات، والأرشفة لا تتم إلا بعد اختيار «أرشفة».",
           "أرشف ثم «تراجع»: تعود المحادثة إلى مكانها حسب التاريخ.",
           "رسالة في محادثة مؤرشفة: لا إشعار؛ وتصبح الأولى في «المؤرشفة» ويتبعها العدد الرمادي.",
           "كمكتب مع «لهذا الإعلان فقط»: رسالة عن الإعلان نفسه صامتة؛ ورسالة من إعلان آخر تعيد المحادثة مع إشعار.",
@@ -3240,7 +3244,7 @@ export const mobileShared: DocSection = {
           "آلياً: useChatStore.archive.spec.ts وChatInboxScreen.spec.tsx وchat-archive.service.spec.ts.",
         ],
       },
-      updatedIn: "feat/chat-archive-app",
+      updatedIn: "fix/chat-archive-inbox",
     },
     {
       id: "mobile-chat-new-intro",
@@ -5705,6 +5709,35 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "feat/profile-photo-zoom",
+    },
+    {
+      id: "mobile-reserved-names",
+      title: {
+        en: "A name reserved for Buyootna is refused at sign-up and in edit profile",
+        ar: "رفض الاسم المحجوز لبيوتنا عند التسجيل وفي تعديل الملف",
+      },
+      priority: "P2",
+      story: {
+        en: "No app change: the API now refuses names that pose as Buyootna (api-reserved-names), and the app shows its message as for any refused save. Applies to individual, company, office and individual-provider sign-up, adding a profile, and edit profile.",
+        ar: "لا تغيير في التطبيق: يرفض الـ API الآن الأسماء التي تنتحل بيوتنا (api-reserved-names)، ويعرض التطبيق رسالته كأي حفظ مرفوض. ينطبق على تسجيل الفرد والشركة والمكتب ومقدم الخدمة الفرد، وإضافة ملف، وتعديل الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up as «بيوتنا», «دعم بيوتنا» or «شركة بيوتنا»: «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» shows, and no code is sent.",
+          "Edit profile › name «Buyootna» › حفظ: the same message; the old name stays.",
+          "«مستخدم بيوتنا» and «عقارات بيوتنا الكويت» save normally.",
+        ],
+        ar: [
+          "التسجيل باسم «بيوتنا» أو «دعم بيوتنا» أو «شركة بيوتنا»: تظهر «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» ولا يُرسل رمز.",
+          "تعديل الملف › الاسم «Buyootna» › حفظ: الرسالة نفسها، ويبقى الاسم القديم.",
+          "«مستخدم بيوتنا» و«عقارات بيوتنا الكويت» تُحفظ عادياً.",
+        ],
+      },
+      testScenarios: {
+        en: ["On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA»."],
+        ar: ["على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA»."],
+      },
+      updatedIn: "feat/official-reserved-names",
     },
   ],
 };

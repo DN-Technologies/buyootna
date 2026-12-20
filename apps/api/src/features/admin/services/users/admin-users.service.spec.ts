@@ -545,6 +545,20 @@ describe('AdminUsersService', () => {
 
       expect(res.user.name).toBe('alisalem');
     });
+
+    it('refuses a name reserved for Buyootna before creating anything', async () => {
+      await expect(
+        service.createIndividual({
+          name: 'دعم بيوتنا',
+          email: 'fake@example.com',
+          password: 'Password123!',
+        }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+      });
+      expect(prisma.$transaction).not.toHaveBeenCalled();
+      expect(prisma.user.create).not.toHaveBeenCalled();
+    });
   });
 
   describe('updateUserStatus', () => {
@@ -739,6 +753,45 @@ describe('AdminUsersService', () => {
           targetUserId: 'u-1',
         }),
       );
+    });
+
+    it('refuses more than 50 users in one send, before sending anything', async () => {
+      const userIds = Array.from({ length: 51 }, (_, i) => `u-${i}`);
+
+      await expect(
+        service.notifyUsers({ userIds, title: 'تنبيه', message: 'رسالة' }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({
+          code: 'NOTIFY_TOO_MANY_RECIPIENTS',
+          message: expect.stringContaining('50') as unknown,
+        }) as unknown,
+      });
+      expect(prisma.user.findMany).not.toHaveBeenCalled();
+      expect(notifications.create).not.toHaveBeenCalled();
+      expect(push.sendToTokens).not.toHaveBeenCalled();
+      expect(mail.sendMail).not.toHaveBeenCalled();
+      expect(auditLog.log).not.toHaveBeenCalled();
+    });
+
+    it('sends to exactly 50 users, and a user listed twice once', async () => {
+      const unique = Array.from({ length: 50 }, (_, i) => `u-${i}`);
+      prisma.user.findMany.mockResolvedValue(
+        unique.map((id) => ({ id, email: null, name: id })),
+      );
+
+      const res = await service.notifyUsers({
+        // 50 people, the first listed twice: 51 ids, still 50 users
+        userIds: [...unique, 'u-0'],
+        title: 'تنبيه',
+        message: 'رسالة',
+      });
+
+      expect(res.notifiedCount).toBe(50);
+      expect(res.notifiedUserIds).toEqual(unique);
+      expect(notifications.create).toHaveBeenCalledTimes(50);
+      expect(prisma.user.findMany).toHaveBeenCalledWith({
+        where: { id: { in: unique } },
+      });
     });
 
     it('reports missing users as failed without failing the whole batch', async () => {

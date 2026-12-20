@@ -6,6 +6,7 @@ import {
 import * as bcrypt from 'bcrypt';
 import { IdentityType, Prisma, Role } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { assertNameNotReserved } from '../../../../core/content-filter/reserved-names';
 import {
   checkUserExists,
   defaultLoginMethod,
@@ -136,6 +137,9 @@ export class AdminUserAccountService {
     const phone = dto.phone ? dto.phone.trim() : undefined;
 
     await checkUserExists(this.prisma, email, phone);
+
+    // «بيوتنا»'s own names are reserved, for admins too
+    assertNameNotReserved(dto.name);
 
     // Password generation or hashing
     const plainPassword =
