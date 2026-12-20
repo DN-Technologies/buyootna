@@ -93,6 +93,28 @@ describe('StoriesService: publishing with Business Stories', () => {
       resolve.mockRestore();
     });
 
+    it('matches picked for another ad are refused before anything else (D2)', async () => {
+      const resolve = jest.spyOn(audienceResolver, 'resolveStoryAudience');
+      await expect(
+        service.publish(
+          STORY,
+          AUTHOR,
+          {
+            audience: {
+              mode: 'SELECTED',
+              match: { propertyId: 'other-ad', clientIds: ['c1'] },
+            },
+          },
+          NOW,
+        ),
+      ).rejects.toThrow(
+        new BadRequestException(audienceResolver.AUDIENCE_TEXT.otherListing),
+      );
+      expect(resolve).not.toHaveBeenCalled();
+      expect(prisma.story.updateMany).not.toHaveBeenCalled();
+      resolve.mockRestore();
+    });
+
     it('a poll is written with the publish, results shown unless the author said no (B2)', async () => {
       await service.publish(
         STORY,

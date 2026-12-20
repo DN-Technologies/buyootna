@@ -5,7 +5,10 @@ import type { StorageService } from '../../core/storage/storage.service';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
 import { lockKeys } from '../identities/persona-rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
-import { resolveStoryAudience } from '../business-stories/audience/story-audience.resolver';
+import {
+  assertMatchForListing,
+  resolveStoryAudience,
+} from '../business-stories/audience/story-audience.resolver';
 import { CreateStoryUploadDto } from './dto/create-story-upload.dto';
 import { PublishStoryDto } from './dto/publish-story.dto';
 import type {
@@ -196,6 +199,7 @@ export class StoriesPublishing {
     const drop = dto.priceDrop
       ? await requirePriceDrop(this.prisma, dto.propertyId, identityId, now)
       : null;
+    assertMatchForListing(dto.audience, dto.propertyId);
     // A private story's people, checked before reading S3 (an empty
     // audience is refused); written with the publish below
     const audience = dto.audience

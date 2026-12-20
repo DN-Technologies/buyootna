@@ -51,7 +51,7 @@ model StoryAudienceMember {
   story            Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
   viewerIdentityId String
   viewer           Identity @relation("StoryAudienceMemberships", fields: [viewerIdentityId], references: [id], onDelete: Cascade)
-  // Why they're in it: "all", "client" or "list:<listId>"
+  // Why they're in it: "all", "client", "match", "list:<id>" or "segment:<id>"
   reason           String   @db.VarChar(64)
   createdAt        DateTime @default(now())
 
