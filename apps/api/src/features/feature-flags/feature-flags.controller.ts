@@ -12,6 +12,7 @@ import { ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import { OptionalJwtGuard } from '../../core/guards/optional-jwt.guard';
 import { AdminApi } from '../admin/controllers/admin-api.decorator';
+import { RequirePermission } from '../admin/access/require-permission.decorator';
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
 import {
   CreateFeatureFlagDto,
@@ -41,12 +42,14 @@ export class AdminFeatureFlagsController {
   constructor(private readonly flags: FeatureFlagsService) {}
 
   @Get('feature-flags')
+  @RequirePermission('flags.view')
   @ApiOperation({ summary: 'Every feature flag in this environment' })
   list() {
     return this.flags.list();
   }
 
   @Post('feature-flags')
+  @RequirePermission('flags.edit')
   @ApiOperation({
     summary: 'Create a feature flag (OFF by default); audit-logged',
   })
@@ -55,6 +58,7 @@ export class AdminFeatureFlagsController {
   }
 
   @Patch('feature-flags/:key')
+  @RequirePermission('flags.edit')
   @ApiParam({ name: 'key' })
   @ApiOperation({
     summary:

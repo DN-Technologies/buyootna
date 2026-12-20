@@ -38,6 +38,11 @@ export class ObservabilityMiddleware implements NestMiddleware {
       this.versions.note(req.headers);
     }
 
-    runWithRequestId(requestId, next);
+    const userAgent = req.headers['user-agent'];
+    runWithRequestId(requestId, next, {
+      ip: req.ip,
+      userAgent:
+        typeof userAgent === 'string' ? userAgent.slice(0, 300) : undefined,
+    });
   }
 }

@@ -57,11 +57,15 @@ function setup({ dangerOk = true, users = 0 } = {}) {
         { tablename: '_prisma_migrations' },
         { tablename: 'TestingCredential' },
         { tablename: 'TestingAuditLog' },
+        { tablename: 'AdminRole' },
+        { tablename: 'AdminAuditEvent' },
       ]),
     $executeRawUnsafe: jest.fn(),
     user: { count: jest.fn().mockResolvedValue(users), create: jest.fn() },
     individualProfile: { create: jest.fn() },
     identity: { create: jest.fn() },
+    adminRole: { findUnique: jest.fn().mockResolvedValue({ id: 'role-owner' }) },
+    adminRoleAssignment: { create: jest.fn() },
   };
   const storage = {
     uploadPrivateFile: jest.fn(),
@@ -153,7 +157,8 @@ describe('TestingDatabaseService', () => {
     const job = await service.wipe(WIPE_CONFIRM, 'danger', actor);
     await settle(job);
     const sql = prisma.$executeRawUnsafe.mock.calls[0][0] as string;
-    for (const kept of ['Plan', 'CompanyPlan', 'Governorate', 'FeatureFlag']) {
+    // The admin roles and the append-only audit log survive a wipe
+    for (const kept of ['Plan', 'CompanyPlan', 'Governorate', 'FeatureFlag', 'AdminRole', 'AdminAuditEvent']) {
       expect(sql).not.toContain(`"${kept}"`);
     }
     expect(prisma.user.create).not.toHaveBeenCalled();
@@ -175,6 +180,10 @@ describe('TestingDatabaseService', () => {
     expect(created.data).toMatchObject({ email: 'admin@buyootna.com', isAdmin: true });
     expect(created.data.password).not.toBe('a-very-long-secret');
     expect(prisma.identity.create).toHaveBeenCalled();
+    // An Owner, or the admin panel would refuse every page
+    expect(prisma.adminRoleAssignment.create).toHaveBeenCalledWith({
+      data: { userId: expect.any(String), roleId: 'role-owner' },
+    });
     expect(JSON.stringify(job)).not.toContain('a-very-long-secret');
     expect(job.lines.join('\n')).toContain('Admin account created: admin@buyootna.com');
     expect(JSON.stringify(audit.record.mock.calls)).not.toContain('a-very-long-secret');
