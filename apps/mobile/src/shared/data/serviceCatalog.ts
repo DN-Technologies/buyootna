@@ -8,6 +8,8 @@
 // requests match the companies' services. Keep the spelling exact:
 // specialties and types are stored as these strings.
 
+import { t } from '@/shared/i18n';
+
 export interface CatalogSpecialty {
   specialty: string;
   types: string[];
@@ -483,6 +485,13 @@ export const SPECIALTIES = SERVICE_CATALOG.map((item) => item.specialty);
 export const ALL_TYPES = 'الكل';
 export const OTHER_TYPE = 'اخرى';
 
+/**
+ * A specialty or request type as the user reads it: the Arabic itself, or
+ * its English in English (i18n/en/serviceCatalog.json). Display only: what
+ * is stored, sent and matched is always the Arabic.
+ */
+export const serviceName = (value: string): string => t(value);
+
 /** The listed types of a specialty, without الكل / اخرى. */
 export const listedTypes = (specialty: string): string[] =>
   SERVICE_CATALOG.find((item) => item.specialty === specialty)?.types ?? [];
@@ -491,7 +500,7 @@ export const listedTypes = (specialty: string): string[] =>
 // direct request to a company with no services yet)
 export const SPECIALTY_OPTIONS = SPECIALTIES.map((specialty) => ({
   id: specialty,
-  label: specialty,
+  label: serviceName(specialty),
 }));
 
 /** نوع الطلب for a specialty: its listed types, then «اخرى». */
@@ -499,7 +508,7 @@ export const requestTypeOptions = (specialty: string) =>
   specialty
     ? [...listedTypes(specialty), OTHER_TYPE].map((type) => ({
         id: type,
-        label: type,
+        label: serviceName(type),
       }))
     : [];
 

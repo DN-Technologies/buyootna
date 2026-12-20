@@ -5,6 +5,9 @@ import { createInstance, type Resource } from 'i18next';
 
 import arPlurals from './ar/plurals.json';
 import common from './en/common.json';
+import locations from './en/locations.json';
+import propertyCategories from './en/propertyCategories.json';
+import serviceCatalog from './en/serviceCatalog.json';
 import { type Language, language } from './language';
 
 export { type Language, language } from './language';
@@ -45,7 +48,9 @@ export function createTranslator(lng: Language, resources: Resource) {
 
 export const t = createTranslator(language, {
   ar: { translation: arPlurals },
-  en: { translation: { ...common } },
+  en: {
+    translation: { ...common, ...serviceCatalog, ...locations, ...propertyCategories },
+  },
 });
 
 export const isEnglish = language === 'en';

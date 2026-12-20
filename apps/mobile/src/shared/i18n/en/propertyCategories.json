@@ -1,0 +1,21 @@
+{
+  "بيت_category": "House",
+  "شقة_category": "Apartment",
+  "عمارة_category": "Building",
+  "أرض_category": "Land",
+  "تجاري_category": "Commercial",
+  "استثماري_category": "Investment",
+  "شاليه_category": "Chalet",
+  "مزرعة_category": "Farm",
+  "صناعي_category": "Industrial",
+  "جاخور_category": "Jakhour",
+  "مكتب_category": "Office",
+  "فيلا_category": "Villa",
+  "سكني_category": "Residential",
+  "ساحلي_category": "Coastal",
+  "خاص_category": "Private",
+  "حرفي_category": "Craft",
+  "مؤجرة بالكامل": "Fully rented",
+  "مؤجرة جزئياً": "Partly rented",
+  "غير مؤجرة": "Not rented"
+}

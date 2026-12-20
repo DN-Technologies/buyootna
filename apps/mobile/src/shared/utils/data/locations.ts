@@ -1,3 +1,5 @@
+import { t } from '@/shared/i18n';
+
 export interface LocationItem {
   id: string;
   label: string;
@@ -576,3 +578,11 @@ export const AREAS: Record<string, LocationItem[]> = {
     }
   ]
 };
+
+/**
+ * A governorate or area as the user reads it: the Arabic itself, or its
+ * English in English (i18n/en/locations.json). Display only: requests,
+ * search and saved places keep the Arabic label or the id.
+ */
+export const placeName = (item: LocationItem | string): string =>
+  t(typeof item === 'string' ? item : item.label);
