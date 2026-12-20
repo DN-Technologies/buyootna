@@ -542,6 +542,20 @@ describe('AdminUsersService', () => {
 
       expect(res.user.name).toBe('alisalem');
     });
+
+    it('refuses a name reserved for Buyootna before creating anything', async () => {
+      await expect(
+        service.createIndividual({
+          name: 'دعم بيوتنا',
+          email: 'fake@example.com',
+          password: 'Password123!',
+        }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+      });
+      expect(prisma.$transaction).not.toHaveBeenCalled();
+      expect(prisma.user.create).not.toHaveBeenCalled();
+    });
   });
 
   describe('updateUserStatus', () => {
