@@ -278,3 +278,26 @@ model AudienceSegment {
   @@unique([businessIdentityId, name])
   @@index([businessIdentityId])
 }
+
+// F3 «جدولة»: what a SCHEDULED story is published with, kept until the
+// scheduler publishes it (or it fails). The options are re-checked and the
+// audience resolved at publish, never at scheduling. `revision` goes up on
+// every change of time, so a run started before the change publishes
+// nothing; `claimedUntil` is the lease of the API instance publishing it
+model StorySchedule {
+  storyId         String    @id
+  story           Story     @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  // { propertyId, listingActive, audience, poll, questionsEnabled,
+  // priceDrop }: the publish body, checked when it was scheduled
+  options         Json
+  // The account that scheduled it (F1 will add team members)
+  createdByUserId String
+  revision        Int       @default(0)
+  claimedUntil    DateTime?
+  // Runs that ended without publishing or failing it (a crash, the
+  // database away); after a few it fails
+  attempts        Int       @default(0)
+  failedAt        DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}

@@ -19,7 +19,14 @@ export default function StudioUploadCard() {
   const { post, preparing, uploading, failed, percent } = useStoryPostActions();
   if (!post) return null;
 
-  const label = preparing ? 'جاري التجهيز…' : uploading ? 'جاري النشر…' : 'تعذر النشر';
+  // F3: a story for later is uploaded now and only scheduled
+  const label = preparing
+    ? 'جاري التجهيز…'
+    : uploading
+      ? post.publishAt
+        ? 'جاري الجدولة…'
+        : 'جاري النشر…'
+      : 'تعذر النشر';
 
   return (
     <TouchableOpacity

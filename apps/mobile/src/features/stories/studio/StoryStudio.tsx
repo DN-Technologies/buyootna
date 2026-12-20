@@ -11,7 +11,14 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import ScheduledStorySheet from '@/features/business-stories/scheduling/ScheduledStorySheet';
+import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
+import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
+import StudioScheduledRow from '@/features/business-stories/scheduling/StudioScheduledRow';
+import { useScheduledStories } from '@/features/business-stories/scheduling/useScheduledStories';
 import ReelsStudioSection from '@/features/reels/components/ReelsStudioSection';
+import type { ScheduledStory } from '@/shared/api/storySchedule.service';
+import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { useMyStories } from '../hooks/useStoriesQueries';
@@ -29,7 +36,8 @@ import StudioSection from './StudioSection';
 
 /**
  * «الاستوديو» (companies and offices): where the profile makes and keeps its
- * stories. Live ones with their views, its highlights (المميزة) shown on
+ * stories. Live ones with their views, those scheduled for later (F3,
+ * flag on), its highlights (المميزة) shown on
  * its profile, and the 30-day archive to fill them from.
  */
 export default function StoryStudio() {
@@ -39,6 +47,12 @@ export default function StoryStudio() {
   const highlights = useMyHighlights();
   const archive = useStoryArchive();
   const pickerSheet = useRef<BottomSheetModal>(null);
+  // Business Stories F3 «مجدولة» (flag on only)
+  const scheduleOn = useFeatureFlag('business-stories');
+  const scheduled = useScheduledStories(scheduleOn);
+  const [openScheduled, setOpenScheduled] = useState<ScheduledStory | null>(null);
+  const scheduledSheet = useRef<BottomSheetModal>(null);
+  const timeSheet = useRef<BottomSheetModal>(null);
   const { reorder } = useHighlightMutations();
   // «ترتيب»: the highlights' ids in their new order, until «تم»
   const [order, setOrder] = useState<string[] | null>(null);
@@ -68,11 +82,13 @@ export default function StoryStudio() {
   const refetchLive = live.refetch;
   const refetchHighlights = highlights.refetch;
   const refetchArchive = archive.refetch;
+  const refetchScheduled = scheduled.query.refetch;
   const refresh = useCallback(() => {
     void refetchLive();
     void refetchHighlights();
     void refetchArchive();
-  }, [refetchLive, refetchHighlights, refetchArchive]);
+    if (scheduleOn) void refetchScheduled();
+  }, [refetchLive, refetchHighlights, refetchArchive, refetchScheduled, scheduleOn]);
   // Fresh after posting a story or editing a highlight
   useFocusEffect(refresh);
 
@@ -109,6 +125,18 @@ export default function StoryStudio() {
             }}
           />
         </StudioSection>
+
+        {scheduleOn && scheduled.items.length > 0 && (
+          <StudioSection title={SCHEDULE_TEXT.section} hint={SCHEDULE_TEXT.sectionHint}>
+            <StudioScheduledRow
+              items={scheduled.items}
+              onOpen={(story) => {
+                setOpenScheduled(story);
+                scheduledSheet.current?.present();
+              }}
+            />
+          </StudioSection>
+        )}
 
         <ReelsStudioSection identityId={identityId} />
 
@@ -194,6 +222,33 @@ export default function StoryStudio() {
       )}
 
       <HighlightPickerSheet ref={pickerSheet} storyIds={selected} onDone={stopSelecting} />
+      {scheduleOn && (
+        <>
+          <ScheduledStorySheet
+            ref={scheduledSheet}
+            story={openScheduled}
+            busy={scheduled.reschedule.isPending || scheduled.cancel.isPending}
+            onChangeTime={() => {
+              scheduledSheet.current?.dismiss();
+              timeSheet.current?.present();
+            }}
+            onCancel={(id) => scheduled.cancel.mutate(id)}
+          />
+          <ScheduleSheet
+            ref={timeSheet}
+            testID="reschedule-sheet"
+            // Opens on its time; a new one each story (key)
+            key={openScheduled?.id ?? 'none'}
+            value={openScheduled?.publishAt ?? null}
+            confirmLabel={(when) => `${SCHEDULE_TEXT.changeTime}: ${when}`}
+            onChange={(publishAt) => {
+              if (openScheduled) {
+                scheduled.reschedule.mutate({ id: openScheduled.id, publishAt });
+              }
+            }}
+          />
+        </>
+      )}
     </View>
   );
 }

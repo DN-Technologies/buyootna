@@ -64,8 +64,66 @@ jest.mock('../hooks/useStoryHighlights', () => ({
   useHighlightMutations: () => ({ reorder: { mutate: mockReorder } }),
 }));
 
+// Business Stories F3 «مجدولة»: the flag, the list and its sheets
+let mockFlagOn = false;
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: () => mockFlagOn,
+}));
+let mockScheduledItems: unknown[] = [];
+const mockCancel = jest.fn();
+jest.mock('@/features/business-stories/scheduling/useScheduledStories', () => ({
+  useScheduledStories: (enabled: boolean) => ({
+    query: { refetch: jest.fn() },
+    items: enabled ? mockScheduledItems : [],
+    reschedule: { mutate: jest.fn(), isPending: false },
+    cancel: { mutate: mockCancel, isPending: false },
+  }),
+}));
+let mockSheetStory: { id: string } | null = null;
+jest.mock('@/features/business-stories/scheduling/ScheduledStorySheet', () => {
+  const { forwardRef } = jest.requireActual('react');
+  const Sheet = forwardRef((props: { story: { id: string } | null }, _ref: unknown) => {
+    mockSheetStory = props.story;
+    return null;
+  });
+  return { __esModule: true, default: Sheet };
+});
+jest.mock('@/features/business-stories/scheduling/ScheduleSheet', () => {
+  const { forwardRef } = jest.requireActual('react');
+  return { __esModule: true, default: forwardRef((_p: unknown, _r: unknown) => null) };
+});
+
 describe('StoryStudio', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockFlagOn = false;
+    mockScheduledItems = [];
+    mockSheetStory = null;
+  });
+
+  it('«مجدولة» (F3): hidden with the flag off or nothing waiting; listed with it on', async () => {
+    mockScheduledItems = [
+      {
+        id: 'sch1',
+        status: 'SCHEDULED',
+        publishAt: new Date(Date.now() + 3 * 3600_000).toISOString(),
+        mediaType: 'IMAGE',
+        previewUrl: 'p.jpg',
+        caption: null,
+        failure: null,
+      },
+    ];
+    const off = await render(<StoryStudio />);
+    expect(off.queryByText('مجدولة')).toBeNull();
+    await off.unmount();
+
+    mockFlagOn = true;
+    const screen = await render(<StoryStudio />);
+    expect(screen.getByText('مجدولة')).toBeTruthy();
+    expect(screen.getByText('بعد 3 س')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('studio-scheduled-sch1'));
+    expect(mockSheetStory).toMatchObject({ id: 'sch1' });
+  });
 
   // Owner: delete a live story from the studio, without opening it
   it('a live story is deleted from its card after «حذف القصة؟»', async () => {
