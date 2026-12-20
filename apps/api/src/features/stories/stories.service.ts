@@ -23,7 +23,12 @@ import type {
 import { StoryViewersQueryDto } from './dto/story-viewers-query.dto';
 import { StoriesHighlights } from './stories-highlights';
 import { StoriesMediaService } from './stories-media.service';
-import { StoriesPublishing } from './stories-publishing';
+import {
+  type MediaCheck,
+  StoriesPublishing,
+  type UploadedStory,
+} from './stories-publishing';
+import type { StoryLocation } from './stories-media.service';
 import { StoriesReads } from './stories-reads';
 import { StoriesViews } from './stories-views';
 
@@ -80,6 +85,27 @@ export class StoriesService {
 
   remove(id: string, identityId: string, now = new Date()): Promise<void> {
     return this.publishing.remove(id, identityId, now);
+  }
+
+  /**
+   * Business Stories F3: the file check publish runs, for a story being
+   * scheduled (its media is checked when scheduled, not at publishAt).
+   */
+  verifyUploadedMedia(
+    story: UploadedStory,
+    now = new Date(),
+  ): Promise<MediaCheck> {
+    return this.publishing.verifyUploadedMedia(story, now);
+  }
+
+  /** F3: a cancelled or failed scheduled story's files, now if possible. */
+  deleteMediaNow(
+    id: string,
+    keys: string[],
+    location: StoryLocation | null,
+    now = new Date(),
+  ): Promise<void> {
+    return this.publishing.deleteMediaNow(id, keys, now, location);
   }
 
   findMine(identityId: string, now = new Date()): Promise<MyStoriesDto> {
