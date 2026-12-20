@@ -11,6 +11,7 @@ import {
 } from '@/shared/utils/helpers/activity';
 
 import ProfileCover from './ProfileCover';
+import ProfilePhotoZoom from './ProfilePhotoZoom';
 import { UserProfile } from './types';
 
 interface ProfileHeaderCardProps {
@@ -52,12 +53,14 @@ export default function ProfileHeaderCard({
       >
         {/* Overlapping Avatar */}
         <View className="absolute -top-10 left-5 z-10 h-20 w-20 overflow-hidden rounded-2xl border-4 border-white bg-slate-100 shadow-sm">
-          <Avatar
-            uri={userProfile.avatarUrl}
-            type={type}
-            name={userProfile.name}
-            testID="profile-header-avatar"
-          />
+          <ProfilePhotoZoom uri={userProfile.avatarUrl}>
+            <Avatar
+              uri={userProfile.avatarUrl}
+              type={type}
+              name={userProfile.name}
+              testID="profile-header-avatar"
+            />
+          </ProfilePhotoZoom>
         </View>
 
         {/* Spacer */}
