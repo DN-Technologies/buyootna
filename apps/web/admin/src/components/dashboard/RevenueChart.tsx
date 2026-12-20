@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { type ReactNode, useMemo, useState } from 'react'
 import { Card } from '@buyootna/ui'
 
 export interface RevenueChartMonth {
@@ -11,6 +11,8 @@ export interface RevenueChartMonth {
 
 interface RevenueChartProps {
   data: RevenueChartMonth[]
+  // Shown after the title (the dashboard's ⓘ)
+  info?: ReactNode
 }
 
 const CHART_LEFT = 60
@@ -22,7 +24,7 @@ function formatAmount(amount: number): string {
   return `${amount.toLocaleString('en-US')} د.ك`
 }
 
-export default function RevenueChart({ data }: RevenueChartProps) {
+export default function RevenueChart({ data, info }: RevenueChartProps) {
   const points = useMemo(() => {
     const maxVal = Math.max(...data.map((d) => d.amount), 1)
     const step = data.length > 1 ? (CHART_RIGHT - CHART_LEFT) / (data.length - 1) : 0
@@ -92,11 +94,14 @@ export default function RevenueChart({ data }: RevenueChartProps) {
     >
       <div className="flex items-start justify-between w-full pb-6">
         <div className="space-y-1 text-right">
-          <h3 className="font-['Cairo'] font-bold text-[16px] text-[#111111] leading-none">
-            الإيرادات
-          </h3>
+          <div className="flex items-center gap-1">
+            <h3 className="font-['Cairo'] font-bold text-[16px] text-[#111111] leading-none">
+              الإيرادات
+            </h3>
+            {info}
+          </div>
           <p className="font-['Cairo'] font-medium text-[13px] text-[#6b6a6a] leading-none">
-            تحليل مالي شهري لآخر 12 شهر
+            الفواتير المدفوعة لكل شهر، بتوقيت الكويت
           </p>
         </div>
       </div>

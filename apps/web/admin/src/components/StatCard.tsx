@@ -1,16 +1,19 @@
 'use client'
 
-import React from 'react'
+import React, { type ReactNode } from 'react'
 import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
 
 export interface StatCardProps {
   title: string
   count: number | string
   change?: string
-  trend?: 'up' | 'down'
+  // 'none': the badge without an arrow (e.g. «جديد»)
+  trend?: 'up' | 'down' | 'none'
   variant?: 'green' | 'red' | 'orange'
   // 'filled': grey, no border (the users list, Figma 5634:68354)
   surface?: 'outlined' | 'filled'
+  // Shown after the title, e.g. the dashboard's ⓘ definition
+  info?: ReactNode
 }
 
 export default function StatCard({
@@ -20,6 +23,7 @@ export default function StatCard({
   trend = 'up',
   variant = 'green',
   surface = 'outlined',
+  info,
 }: StatCardProps) {
   const variantStyles = {
     green: {
@@ -50,18 +54,22 @@ export default function StatCard({
       {/* Header Row matching Figma 5634:69058 */}
       <div className="flex items-center justify-between w-full">
         {/* Title (Right side in RTL) */}
-        <p className="font-['Cairo'] font-medium text-[14px] leading-[1.2] text-[#6B6A6A]">
-          {title}
-        </p>
+        <div className="flex items-center gap-1">
+          <p className="font-['Cairo'] font-medium text-[14px] leading-[1.2] text-[#6B6A6A]">
+            {title}
+          </p>
+          {info}
+        </div>
 
         {/* Badge (Left side in RTL) matching Figma 5634:69059 */}
         {change && (
           <div
             className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md ${currentVariant.bg}`}
           >
-            {trend === 'up' ? (
+            {trend === 'up' && (
               <ArrowUpRight className={`w-3 h-3 ${currentVariant.text}`} />
-            ) : (
+            )}
+            {trend === 'down' && (
               <ArrowDownRight className={`w-3 h-3 ${currentVariant.text}`} />
             )}
             <span

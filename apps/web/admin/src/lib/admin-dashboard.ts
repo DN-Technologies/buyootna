@@ -1,13 +1,32 @@
 import { api } from './api'
 
+// A change in % against the comparison period; null when that period's
+// value was 0 (shown as «جديد», or no change when both are 0)
+export type ChangePct = number | null
+
 export interface AdminDashboardMetrics {
   totalUsers: number
-  totalUsersChangePct: number
-  trialAccounts: number
-  trialAccountsChangePct: number
+  // Accounts created before the start of this Kuwait month
+  totalUsersPrevious: number
+  totalUsersChangePct: ChangePct
+  // Companies on their free trial now (not free-plan users)
+  companyTrials: number
+  companyTrialsPrevious: number
+  companyTrialsChangePct: ChangePct
+  // KWD paid this Kuwait month so far, and over the same stretch of last month
   revenueTotal: number
-  revenueChangePct: number
+  revenuePrevious: number
+  revenueChangePct: ChangePct
+  // PENDING reports since midnight Kuwait time
   newReportsCount: number
+}
+
+export interface AdminDashboardPeriod {
+  timeZone: string
+  weekStartsOn: string
+  monthStart: string
+  previousMonthStart: string
+  previousMonthSameSpanEnd: string
 }
 
 export interface AdminDashboardUsersByType {
@@ -57,6 +76,10 @@ export interface AdminDashboardResponse {
   revenueByMonth: AdminDashboardRevenueMonth[]
   recentRegistrations: AdminDashboardRecentRegistration[]
   pendingVerifications: AdminDashboardPendingVerification[]
+  period: AdminDashboardPeriod
+  // Internal accounts (admins, App Store review, QA numbers) left out
+  excludedAccounts: number
+  generatedAt: string
 }
 
 export async function fetchAdminDashboard(): Promise<AdminDashboardResponse> {
