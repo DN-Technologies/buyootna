@@ -60,7 +60,7 @@ describe('useBlocks', () => {
     expect(blocksService.block).toHaveBeenCalledWith({ identityId: 'co-1' });
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['blocks', 'me'] });
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['stories'] });
-    expect(loadConversations).toHaveBeenCalledWith(1);
+    expect(loadConversations).toHaveBeenCalledWith(true);
   });
 
   it("a block takes the account's ads and requests out of every list at once (Guideline 1.2)", async () => {

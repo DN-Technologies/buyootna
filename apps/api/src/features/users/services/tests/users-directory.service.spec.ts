@@ -358,6 +358,32 @@ describe('UsersDirectoryService', () => {
   });
 
   // The website's shared profile page shows only what the directory lists
+  // Owner QA: each service has its own «الوصف», and clients read it
+  it("findCompanyDetails shows a service's own description", async () => {
+    prisma.identity.findFirst.mockResolvedValue({
+      id: 'c1',
+      userId: 'u1',
+      type: 'COMPANY',
+      user: { phone: null },
+      companyData: { name: 'شركة', services: 'تشطيب شقة، إشراف، تجديد غرفة' },
+      projects: [],
+      properties: [],
+    });
+    prisma.companyService.findMany.mockResolvedValueOnce([
+      { type: 'تشطيب شقة', title: null, description: 'خلال شهرين' },
+      { type: 'اخرى', title: 'إشراف', description: 'زيارة أسبوعية' },
+      { type: 'تجديد غرفة', title: null, description: null },
+    ]);
+
+    const res = await service.findCompanyDetails('c1');
+
+    expect(res.services.map((s) => s.description)).toEqual([
+      'خلال شهرين',
+      'زيارة أسبوعية',
+      'خدمات تجديد غرفة المقدمة من شركة',
+    ]);
+  });
+
   describe('isListed', () => {
     const active = { phone: null, isDisabled: false, isBlocked: false };
     const data = { name: 'اسم', services: null, about: null };

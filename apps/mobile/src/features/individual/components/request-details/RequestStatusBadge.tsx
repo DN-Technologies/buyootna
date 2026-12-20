@@ -34,9 +34,12 @@ export default function RequestStatusBadge({
         borderBottomRightRadius: badge.squareCorner === 'br' ? 0 : 8,
       }}
     >
+      {/* Negative spacing wraps the last letter on Android */}
       <Text
-        className="font-almarai-regular text-[13px] leading-[16px]"
-        style={{ color: badge.fg, letterSpacing: -0.408 }}
+        numberOfLines={1}
+        textBreakStrategy="simple"
+        className="px-0.5 font-almarai-regular text-[13px] leading-[16px]"
+        style={{ color: badge.fg }}
       >
         {label ?? badge.label}
       </Text>

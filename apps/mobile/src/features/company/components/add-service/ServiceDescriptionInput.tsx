@@ -1,0 +1,47 @@
+import { Text, TextInput, View } from 'react-native';
+
+import { DESCRIPTION_MAX_LENGTH } from './useAddService';
+
+interface ServiceDescriptionInputProps {
+  // The service it describes; left out where the name is already shown
+  name?: string;
+  accessibilityLabel?: string;
+  value: string;
+  onChangeText: (value: string) => void;
+  testID: string;
+}
+
+/** One service's own «الوصف» (إضافة خدمة and تعديل الخدمة). */
+export default function ServiceDescriptionInput({
+  name,
+  accessibilityLabel,
+  value,
+  onChangeText,
+  testID,
+}: ServiceDescriptionInputProps) {
+  return (
+    <View className="gap-1.5">
+      {!!name && (
+        <Text
+          className="font-cairo-medium text-[13px] leading-[22px] text-[#15304D]"
+          style={{ writingDirection: 'rtl' }}
+        >
+          {name}
+        </Text>
+      )}
+      <TextInput
+        testID={testID}
+        accessibilityLabel={accessibilityLabel ?? `وصف ${name}`}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+        placeholderTextColor="#979797"
+        multiline
+        textAlignVertical="top"
+        maxLength={DESCRIPTION_MAX_LENGTH}
+        className="min-h-[64px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 pb-3 pt-3 text-right font-cairo text-[14px] text-[#111111]"
+        style={{ writingDirection: 'rtl' }}
+      />
+    </View>
+  );
+}

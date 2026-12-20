@@ -62,7 +62,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
     useCallback(() => {
       if (token) {
         refreshProfile();
-        loadConversations(1);
+        loadConversations();
       }
     }, [refreshProfile, token, loadConversations]),
   );

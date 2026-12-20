@@ -3108,6 +3108,47 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/profile-share-links",
     },
     {
+      id: "mobile-chat-list-older-chats",
+      title: {
+        en: "Chats list: older chats load as you scroll",
+        ar: "قائمة المحادثات: المحادثات الأقدم تظهر عند التمرير",
+      },
+      priority: "P1",
+      story: {
+        en: "«محادثاتي» showed only the 20 most recent chats; older ones could be reached only by search. The list now loads 20 more near its end, with a spinner. Coming back to it, or a new message, refreshes the newest chats and keeps the older ones already loaded and the place in the list; pull-to-refresh starts over. «غير المقروء» looks in the older chats when none of the loaded ones is unread. A message in a chat that wasn't loaded brings it to the top. First step of archiving chats.",
+        ar: "كانت «محادثاتي» تعرض أحدث 20 محادثة فقط، ولا يُوصل إلى الأقدم إلا بالبحث. أصبحت القائمة تحمّل 20 محادثة أخرى قرب نهايتها مع مؤشر تحميل. والعودة إليها أو وصول رسالة يحدّث أحدث المحادثات ويُبقي الأقدم المحمّلة وموضعك في القائمة؛ والسحب للتحديث يبدأ من جديد. و«غير المقروء» يبحث في المحادثات الأقدم إن لم يكن بين المحمّلة غير مقروءة. ورسالة في محادثة غير محمّلة ترفعها إلى الأعلى. وهذه أول خطوة في أرشفة المحادثات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With more than 20 chats, scrolling down shows them all, each once.",
+          "Opening an old chat and going back keeps the place in the list.",
+          "A message in an old chat puts it first, with its unread count.",
+          "«غير المقروء» shows an unread chat however old it is.",
+          "After switching profile, only that profile's chats show.",
+        ],
+        ar: [
+          "مع أكثر من 20 محادثة، يُظهر التمرير للأسفل جميعها، كل واحدة مرة.",
+          "فتح محادثة قديمة والرجوع يُبقي موضعك في القائمة.",
+          "رسالة في محادثة قديمة تضعها أولاً مع عدد غير المقروء.",
+          "«غير المقروء» يعرض المحادثة غير المقروءة مهما كانت قديمة.",
+          "بعد تبديل الهوية تظهر محادثاتها فقط.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an account with 45 chats, scroll to the end: 45 chats. Open the last one, go back: still at the end.",
+          "From another phone, write in the oldest chat: it jumps to the top.",
+          "Automated: useChatStore.paging.spec.ts, ChatInboxScreen.spec.tsx, chat.service.spec.ts.",
+        ],
+        ar: [
+          "في حساب به 45 محادثة، مرر إلى النهاية: 45 محادثة. افتح الأخيرة وارجع: ما زلت في النهاية.",
+          "من هاتف آخر اكتب في أقدم محادثة: تنتقل إلى الأعلى.",
+          "آلياً: useChatStore.paging.spec.ts وChatInboxScreen.spec.tsx وchat.service.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/chat-list-paging",
+    },
+    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",
@@ -3252,17 +3293,21 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Regression check for a fixed bug: on Android, short labels in the Cairo font lost their last word — 'تسجيل الخروج' showed as 'تسجيل' in the logout sheet, and the same happened in other buttons. Android's default line breaking mis-measured the font and pushed the last word onto a hidden second line. A patch to React Native's Text (patches/react-native@0.81.5.patch) makes Android use the 'simple' strategy by default; iOS is unchanged.",
-        ar: "فحص تراجع لخطأ تم إصلاحه: على أندرويد كانت العناوين القصيرة بخط Cairo تفقد كلمتها الأخيرة — 'تسجيل الخروج' تظهر 'تسجيل' في نافذة تسجيل الخروج، ويحدث نفس الشيء في أزرار أخرى. كان تقسيم الأسطر الافتراضي في أندرويد يخطئ في قياس الخط فيدفع الكلمة الأخيرة إلى سطر ثانٍ مخفي. تعديل على مكوّن Text في React Native (patches/react-native@0.81.5.patch) يجعل أندرويد يستخدم الطريقة 'simple' افتراضياً؛ ولا يتغير شيء على iOS.",
+        en: "Regression check for a fixed bug: on Android, short labels in the Cairo font lost their last word — 'تسجيل الخروج' showed as 'تسجيل' in the logout sheet, and the same happened in other buttons. Android's default line breaking mis-measured the font and pushed the last word onto a hidden second line. A patch to React Native's Text (patches/react-native@0.81.5.patch) makes Android use the 'simple' strategy by default; iOS is unchanged. Owner QA (2026-12-20): the tabs and chips in the home's تصفية البحث still lost their last letter ('بيع' showed as 'بيـ', 'أرض' as 'أر'): their negative letter spacing is measured narrower than it is drawn. Those labels, the other filter sheet's tabs, the نشاطي status pills, the request status badge and 'استعرض الباقات' now have no negative spacing and stay on one line. The guest's sign-in sheet («سجل حسابك للمتابعة») showed 'تسجيل دخول' as 'تسجيل': its labels now span the whole button.",
+        ar: "فحص تراجع لخطأ تم إصلاحه: على أندرويد كانت العناوين القصيرة بخط Cairo تفقد كلمتها الأخيرة — 'تسجيل الخروج' تظهر 'تسجيل' في نافذة تسجيل الخروج، ويحدث نفس الشيء في أزرار أخرى. كان تقسيم الأسطر الافتراضي في أندرويد يخطئ في قياس الخط فيدفع الكلمة الأخيرة إلى سطر ثانٍ مخفي. تعديل على مكوّن Text في React Native (patches/react-native@0.81.5.patch) يجعل أندرويد يستخدم الطريقة 'simple' افتراضياً؛ ولا يتغير شيء على iOS. ملاحظة المالك (2026-12-20): تبويبات وشرائح «تصفية البحث» في الرئيسية كانت لا تزال تفقد حرفها الأخير («بيع» تظهر «بيـ» و«أرض» تظهر «أر») لأن المسافة السالبة بين الحروف تُقاس أضيق مما تُرسم. هذه العناوين وتبويبات نافذة التصفية الأخرى وشرائح الحالة في نشاطي وشارة حالة الطلب و«استعرض الباقات» أصبحت بلا مسافة سالبة وعلى سطر واحد. ونافذة الزائر «سجل حسابك للمتابعة» كانت تعرض «تسجيل دخول» كـ«تسجيل»: نصوص أزرارها أصبحت بعرض الزر كاملاً.",
       },
       acceptanceCriteria: {
         en: [
           "On Android, the logout sheet's red button reads 'تسجيل الخروج' in full.",
+          "On Android, a guest tapping المحادثات in المزيد sees إنشاء حساب, تسجيل دخول and لاحقاً in full.",
+          "On Android, الرئيسية → تصفية البحث shows بيع, ايجار, بدل and مكاتب in full, and on بدل the الحالة chips أرض and مبنى.",
           "No button or label anywhere in the app shows a cut word or a hidden second line.",
           "iOS looks exactly as before.",
         ],
         ar: [
           "على أندرويد يظهر زر نافذة تسجيل الخروج الأحمر 'تسجيل الخروج' كاملاً.",
+          "على أندرويد، الزائر الذي يضغط المحادثات في المزيد يرى «إنشاء حساب» و«تسجيل دخول» و«لاحقاً» كاملة.",
+          "على أندرويد تعرض الرئيسية ← تصفية البحث «بيع» و«ايجار» و«بدل» و«مكاتب» كاملة، وفي «بدل» شريحتي الحالة «أرض» و«مبنى».",
           "لا يظهر في أي مكان بالتطبيق زر أو عنوان بكلمة مقصوصة أو سطر ثانٍ مخفي.",
           "يبقى iOS كما هو تماماً.",
         ],
@@ -3270,14 +3315,16 @@ export const mobileShared: DocSection = {
       testScenarios: {
         en: [
           "On an Android phone open المزيد → تسجيل الخروج — both buttons show their full text.",
+          "On Android open تصفية البحث on the home, switch between its four tabs, and check the property and الحالة chips.",
           "Walk the main flows on Android (add ad, filters, sheets, settings) and look for cut labels.",
         ],
         ar: [
           "على هاتف أندرويد افتح المزيد ← تسجيل الخروج — يظهر نص الزرين كاملاً.",
+          "على أندرويد افتح تصفية البحث من الرئيسية وبدّل بين تبويباتها الأربعة وتحقق من شرائح العقار والحالة.",
           "تصفّح المسارات الرئيسية على أندرويد (إضافة إعلان، الفلاتر، النوافذ، الإعدادات) وابحث عن عناوين مقصوصة.",
         ],
       },
-      updatedIn: "feat/map-picker",
+      updatedIn: "hotfix/android-filter-tabs",
     },
     {
       id: "mobile-android-keyboard-sheets",

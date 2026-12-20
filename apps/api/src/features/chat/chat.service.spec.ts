@@ -409,6 +409,16 @@ describe('ChatService.getConversations', () => {
     service = module.get<ChatService>(ChatService);
   });
 
+  it('a search counts only what it finds', async () => {
+    await service.getConversations('identity-1', 1, 20, 'محمد');
+    const where = (mock: jest.Mock) =>
+      (mock.mock.calls as [[{ where: { AND: unknown[] } }]])[0][0].where;
+    expect(where(prisma.conversation.findMany).AND).toHaveLength(3);
+    expect(where(prisma.conversation.count)).toEqual(
+      where(prisma.conversation.findMany),
+    );
+  });
+
   it('lists an empty chat to the one who opened it, and to the other side only once it has a message', async () => {
     const result = await service.getConversations('identity-1');
 
@@ -434,7 +444,8 @@ describe('ChatService.getConversations', () => {
         [{ where: { AND: unknown[] } }],
       ]
     )[0];
-    expect(countArgs.where.AND).toContainEqual(listed);
+    // The same filter, so the pages add up to the total
+    expect(countArgs.where).toEqual(listArgs.where);
 
     expect(result.data).toHaveLength(1);
     expect(result.data[0].id).toBe('conv-empty');

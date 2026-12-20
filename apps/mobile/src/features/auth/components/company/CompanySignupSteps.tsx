@@ -115,6 +115,8 @@ interface Step2Props extends StepProps {
   logoFile: PickedImage | null;
   pickLogo: () => void;
   onOpenSpecialtySheet?: () => void;
+  // A company ticks its services from the specialty's list; an office types
+  onOpenServicesSheet?: () => void;
   onOpenServiceAreasSheet?: () => void;
   onOpenLocationSheet?: () => void;
   hqAddressLabel?: string;
@@ -130,6 +132,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
   logoFile,
   pickLogo,
   onOpenSpecialtySheet,
+  onOpenServicesSheet,
   onOpenServiceAreasSheet,
   onOpenLocationSheet,
   hqAddressLabel,
@@ -137,6 +140,20 @@ export const SignupStep2: React.FC<Step2Props> = ({
 }) => {
   const isCompany = type === 'company';
   const aboutLabel = isCompany ? 'نبذة عن الشركة' : 'نبذة عن المكتب';
+  const servicesProps = {
+    variant: 'new' as const,
+    control,
+    name: 'services' as const,
+    label: 'الخدمات',
+    isRequired: false,
+    ...(addingIdentity
+      ? {
+          labelColor: '#6B6A6A',
+          placeholder: 'اختر من تصميم داخلي،تنفيذ،صيانة،إشراف',
+          placeholderColor: '#A0A0A0',
+        }
+      : { placeholder: 'تصميم داخلي،تنفيذ،صيانة،إشراف' }),
+  };
   const logoLabel = isCompany ? 'لوجو الشركة' : 'لوجو المكتب';
 
   return (
@@ -145,20 +162,23 @@ export const SignupStep2: React.FC<Step2Props> = ({
         <SpecialtyField control={control} onPress={onOpenSpecialtySheet} />
       )}
 
-      <FormInput
-        variant="new"
-        control={control}
-        name="services"
-        label="الخدمات"
-        isRequired={false}
-        {...(addingIdentity
-          ? {
-              labelColor: '#6B6A6A',
-              placeholder: 'اختر من تصميم داخلي،تنفيذ،صيانة،إشراف',
-              placeholderColor: '#A0A0A0',
-            }
-          : { placeholder: 'تصميم داخلي،تنفيذ،صيانة،إشراف' })}
-      />
+      {isCompany && onOpenServicesSheet ? (
+        <TouchableOpacity
+          testID="signup-services"
+          accessibilityRole="button"
+          activeOpacity={1}
+          onPress={onOpenServicesSheet}
+        >
+          <FormInput
+            {...servicesProps}
+            editable={false}
+            pointerEvents="none"
+            rightIcon={<ChevronDown />}
+          />
+        </TouchableOpacity>
+      ) : (
+        <FormInput {...servicesProps} />
+      )}
 
       <Controller
         control={control}

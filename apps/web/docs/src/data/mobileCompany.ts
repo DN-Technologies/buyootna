@@ -1246,6 +1246,47 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/company-signup-two-steps",
     },
     {
+      id: "mobile-company-signup-services-list",
+      title: {
+        en: "Company sign-up: «الخدمات» is ticked from the specialty's list, not typed",
+        ar: "تسجيل الشركة: «الخدمات» تُختار من قائمة التخصص ولا تُكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner QA (2026-12-20): on company sign-up and on «إضافة هوية شركة», «الخدمات» was a free text box, so a company typed its services by hand. It now opens the services of the chosen «التخصص» (the same picker as «اضافة خدمة فرعية»): الكل, the listed services and اخرى, which asks for a name. The choice is sent as the same text as before, so the API is unchanged. An office's «الخدمات» is still typed: offices have no «التخصص».",
+        ar: "ملاحظة المالك (2026-12-20): في تسجيل الشركة وفي «إضافة هوية شركة» كانت «الخدمات» خانة كتابة حرة، فتكتب الشركة خدماتها بيدها. أصبحت تفتح خدمات «التخصص» المختار (نفس نافذة «اضافة خدمة فرعية»): الكل، والخدمات المدرجة، و«اخرى» التي تطلب اسماً. ويُرسل الاختيار بنفس النص السابق، فلا تغيير في الخادم. وتبقى «الخدمات» في المكتب كتابة لأن المكاتب بلا «تخصص».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Tapping «الخدمات» before «التخصص» opens the «التخصص» list.",
+          "With a specialty chosen it lists that specialty's services; «اضافة» puts the ticked ones in the field.",
+          "«الكل» ticks every listed service; «اخرى» needs a name before «اضافة».",
+          "Choosing another specialty clears the services; choosing the same one keeps them.",
+          "Going back without «اضافة» leaves the field as it was. «الخدمات» stays optional.",
+        ],
+        ar: [
+          "الضغط على «الخدمات» قبل «التخصص» يفتح قائمة «التخصص».",
+          "بعد اختيار التخصص تظهر خدماته؛ و«اضافة» تضع المحدد منها في الخانة.",
+          "«الكل» تحدد كل الخدمات المدرجة؛ و«اخرى» تتطلب اسماً قبل «اضافة».",
+          "اختيار تخصص آخر يمسح الخدمات؛ واختيار نفسه يبقيها.",
+          "الرجوع دون «اضافة» يترك الخانة كما كانت. و«الخدمات» تبقى اختيارية.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Android and iPhone: المزيد → add a company, choose a specialty, tick two services, finish; the company's profile shows both.",
+          "Repeat on a new company sign-up (step 2).",
+          "Automated: CompanySignupForm.services.spec.tsx.",
+        ],
+        ar: [
+          "على أندرويد وآيفون: المزيد ← إضافة شركة، اختر تخصصاً، وحدد خدمتين، وأكمل؛ يعرض ملف الشركة الخدمتين.",
+          "كرر ذلك في تسجيل شركة جديدة (الخطوة 2).",
+          "آلياً: CompanySignupForm.services.spec.tsx.",
+        ],
+      },
+      updatedIn: "hotfix/android-filter-tabs",
+    },
+    {
       id: "mobile-company-signup-specialty",
       title: {
         en: "Company sign-up asks «التخصص», not the licence; the quote sheet shows it fixed",
@@ -1285,6 +1326,45 @@ export const mobileCompany: DocSection = {
         ],
       },
       updatedIn: "feat/company-signup-specialty-app",
+    },
+    {
+      id: "mobile-company-service-own-description",
+      title: {
+        en: "Each company service has its own «الوصف»",
+        ar: "لكل خدمة في الشركة «وصف» خاص بها",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner QA (2026-12-20): إضافة خدمة lets several services be ticked at once, but had one «الوصف» that was copied onto all of them. Each ticked service now has its own optional «الوصف» under its name, and «تعديل الخدمة» has one per sub-service instead of one for all. Clients see it on the company's «الخدمات» tab, where a made-up line («خدمات … المقدمة من …») was always shown; a service with none keeps that line. API: POST /users/profile/services takes descriptions [{ type, description }], PATCH /users/profile/services takes rows[].description. Older app builds keep sending one description for all. The API must be deployed before the app update.",
+        ar: "ملاحظة المالك (2026-12-20): تسمح إضافة خدمة بتحديد عدة خدمات معاً، لكن فيها «وصف» واحد يُنسخ عليها كلها. أصبح لكل خدمة محددة «وصف» اختياري تحت اسمها، وفي «تعديل الخدمة» وصف لكل خدمة فرعية بدل وصف واحد للكل. ويراه العملاء في تبويب «الخدمات» في ملف الشركة، حيث كان يظهر دائماً نص جاهز («خدمات … المقدمة من …»)؛ والخدمة بلا وصف تبقى بهذا النص. الخادم: يقبل POST /users/profile/services الحقل descriptions [{ type, description }]، ويقبل PATCH /users/profile/services الحقل rows[].description. وتبقى نسخ التطبيق الأقدم ترسل وصفاً واحداً للكل. ويجب نشر الخادم قبل تحديث التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "إضافة خدمة shows no «الوصف» until a service is ticked, then one per ticked service; unticking removes it.",
+          "Each description is saved on its own service only, up to 100 characters; leaving one empty is fine.",
+          "«تعديل الخدمة» shows each sub-service's description under it, and saves only the ones changed.",
+          "The company's profile shows each service's own description to clients.",
+        ],
+        ar: [
+          "لا تعرض إضافة خدمة «الوصف» حتى تُحدد خدمة، ثم وصفاً لكل خدمة محددة؛ وإلغاء التحديد يزيله.",
+          "يُحفظ كل وصف على خدمته فقط، حتى 100 حرف؛ ويمكن ترك أي منها فارغاً.",
+          "تعرض «تعديل الخدمة» وصف كل خدمة فرعية تحتها، وتحفظ ما تغيّر فقط.",
+          "يعرض ملف الشركة للعملاء وصف كل خدمة الخاص بها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company, add three services at once with two different descriptions and one empty; open the company as an individual: each shows its own text, the third the default line.",
+          "In «تعديل الخدمة» change one description: the others stay as they were.",
+          "Automated: AddServiceScreen.spec.tsx, EditServiceScreen.spec.tsx, company-services.service.spec.ts, users-directory.service.spec.ts.",
+        ],
+        ar: [
+          "كشركة، أضف ثلاث خدمات معاً بوصفين مختلفين وثالثة بلا وصف؛ وافتح الشركة كفرد: تعرض كل خدمة نصها، والثالثة النص الجاهز.",
+          "في «تعديل الخدمة» غيّر وصفاً واحداً: تبقى الأوصاف الأخرى كما هي.",
+          "آلياً: AddServiceScreen.spec.tsx وEditServiceScreen.spec.tsx وcompany-services.service.spec.ts وusers-directory.service.spec.ts.",
+        ],
+      },
+      updatedIn: "hotfix/company-service-descriptions",
     },
     {
       id: "mobile-company-services",

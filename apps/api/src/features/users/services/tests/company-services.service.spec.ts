@@ -126,6 +126,21 @@ describe('CompanyServicesService', () => {
       });
     });
 
+    it("gives each type its own description, over the older builds' one", async () => {
+      await service.create('user-1', {
+        specialty: 'مكتب هندسي',
+        types: ['تصميم الواجهات', 'مخطط إنشائي'],
+        description: 'للكل',
+        descriptions: [{ type: 'تصميم الواجهات', description: 'واجهات حديثة' }],
+      });
+      expect(prisma.companyService.createMany).toHaveBeenCalledWith({
+        data: [
+          expect.objectContaining({ description: 'واجهات حديثة' }),
+          expect.objectContaining({ description: null }),
+        ],
+      });
+    });
+
     it('stores "اخرى" under its own title', async () => {
       await service.create('user-1', {
         specialty: 'مكتب هندسي',
@@ -315,6 +330,25 @@ describe('CompanyServicesService', () => {
       await expect(
         service.setHidden('user-1', 's-9', true),
       ).rejects.toBeInstanceOf(NotFoundException);
+    });
+
+    it("saves a sub-service's own description without touching the rest", async () => {
+      prisma.companyService.count.mockResolvedValue(2);
+      await service.updateMine('user-1', {
+        rows: [
+          { id: 's-1', description: 'واجهات' },
+          { id: 's-2', description: '' },
+        ],
+      });
+      expect(prisma.companyService.update).toHaveBeenCalledWith({
+        where: { id: 's-1' },
+        data: { description: 'واجهات' },
+      });
+      expect(prisma.companyService.update).toHaveBeenCalledWith({
+        where: { id: 's-2' },
+        data: { description: null },
+      });
+      expect(prisma.companyService.updateMany).not.toHaveBeenCalled();
     });
 
     it('the edit save changes only what was sent', async () => {

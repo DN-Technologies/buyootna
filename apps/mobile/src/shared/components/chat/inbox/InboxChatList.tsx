@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import type { ReactElement } from 'react';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
 
@@ -21,6 +21,9 @@ interface InboxChatListProps {
   persistTaps?: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;
+  // Older chats, as the list nears its end
+  onEndReached?: () => void;
+  isLoadingMore?: boolean;
 }
 
 /** The chat cards, 12 apart, as the list or the search results. */
@@ -34,6 +37,8 @@ export default function InboxChatList({
   persistTaps = false,
   refreshing,
   onRefresh,
+  onEndReached,
+  isLoadingMore = false,
 }: InboxChatListProps) {
   return (
     <FlashList
@@ -51,6 +56,17 @@ export default function InboxChatList({
       ListEmptyComponent={empty}
       refreshing={refreshing}
       onRefresh={onRefresh}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.5}
+      ListFooterComponent={
+        isLoadingMore ? (
+          <ActivityIndicator
+            testID="inbox-loading-more"
+            color="#15304D"
+            style={{ paddingVertical: 16 }}
+          />
+        ) : null
+      }
       renderItem={({ item }) => (
         <ChatListItem
           {...rowProps(item, {
