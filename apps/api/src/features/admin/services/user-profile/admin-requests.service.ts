@@ -40,6 +40,8 @@ export class AdminRequestsService {
   async getRequestsForUser(userId: string, identityId?: string) {
     if (identityId) {
       const owned = await findOwnedIdentity(this.prisma, userId, identityId);
+      // A provider has no requests yet (they come in a later step)
+      if (owned.type === 'PROVIDER') return [];
       return this.withAdminExtras(
         await this.companyRequestsService.findForIdentityAsAdmin(
           owned.id,
@@ -55,7 +57,7 @@ export class AdminRequestsService {
     if (!user) throw new NotFoundException('المستخدم غير موجود');
 
     const identity = user.identities[0];
-    if (!identity) return [];
+    if (!identity || identity.type === 'PROVIDER') return [];
 
     return this.withAdminExtras(
       await this.companyRequestsService.findForIdentityAsAdmin(

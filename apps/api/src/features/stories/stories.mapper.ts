@@ -177,6 +177,7 @@ export const VIEWER_SELECT = {
   individualData: { select: { name: true, avatarUrl: true } },
   companyData: { select: { name: true, logoUrl: true, isVerified: true } },
   officeData: { select: { name: true, logoUrl: true, isVerified: true } },
+  providerData: { select: { name: true, avatarUrl: true } },
 } satisfies Prisma.IdentitySelect;
 
 export type ViewerRow = Prisma.IdentityGetPayload<{
@@ -188,8 +189,16 @@ export function toViewerDto(viewer: ViewerRow, viewedAt: Date): StoryViewerDto {
   return {
     identityId: viewer.id,
     type: viewer.type,
-    name: provider?.name ?? viewer.individualData?.name ?? 'مستخدم',
-    avatarUrl: provider?.logoUrl ?? viewer.individualData?.avatarUrl ?? null,
+    name:
+      provider?.name ??
+      viewer.providerData?.name ??
+      viewer.individualData?.name ??
+      'مستخدم',
+    avatarUrl:
+      provider?.logoUrl ??
+      viewer.providerData?.avatarUrl ??
+      viewer.individualData?.avatarUrl ??
+      null,
     isVerified: provider?.isVerified ?? false,
     viewedAt: viewedAt.toISOString(),
   };

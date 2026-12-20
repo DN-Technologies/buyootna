@@ -26,6 +26,7 @@ const TYPE_LABEL: Record<IdentityType, string> = {
   INDIVIDUAL: 'فرد',
   COMPANY: 'شركة',
   OFFICE: 'مكتب',
+  PROVIDER: 'مزود خدمة',
 };
 
 /** One individual, one company and one office per account. */
