@@ -20,8 +20,8 @@ export default function EmptyChatState() {
       </Text>
 
       <Text className="mb-8 text-center font-cairo-medium text-sm leading-6 text-[#64748B]">
-        ابدأ بإضافة العقارات أو الشركات التي تهمك للرجابداً بالتواصل مع المعلنين
-        أو الشركات هنا لاحقاً.
+        ابدأ بتصفح العقارات أو الشركات التي تهمك، وستظهر محادثاتك مع المعلنين
+        والشركات هنا.
       </Text>
 
       <TouchableOpacity
