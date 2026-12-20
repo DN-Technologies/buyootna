@@ -4,6 +4,9 @@ export interface ChatParticipant {
   id: string;
   name: string;
   avatarUrl: string;
+  // Which profile they have: INDIVIDUAL, OFFICE or COMPANY. Null when the
+  // account is gone, absent from older servers
+  type?: 'INDIVIDUAL' | 'OFFICE' | 'COMPANY' | null;
   // Whether their app is open right now ("متصل"), as of this response;
   // live changes arrive on the socket (see useChatLiveStore)
   isOnline?: boolean;

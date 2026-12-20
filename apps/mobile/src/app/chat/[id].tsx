@@ -15,6 +15,8 @@ import ChatPinnedPropertyBar from '@/shared/components/chat/ChatPinnedPropertyBa
 import ChatSearchBar from '@/shared/components/chat/ChatSearchBar';
 import ChatUnavailableNotice from '@/shared/components/chat/ChatUnavailableNotice';
 import MessageOptionsSheet from '@/shared/components/chat/MessageOptionsSheet';
+import { chatStarters } from '@/shared/components/chat/new-chat/chatStarters';
+import NewChatIntro from '@/shared/components/chat/new-chat/NewChatIntro';
 import ReplyComposeBar from '@/shared/components/chat/ReplyComposeBar';
 import VideoPlayerModal from '@/shared/components/chat/VideoPlayerModal';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
@@ -35,6 +37,8 @@ import { useChatReport } from '@/shared/hooks/chat/useChatReport';
 import { useChatSearch } from '@/shared/hooks/chat/useChatSearch';
 import { useStartConversation } from '@/shared/hooks/chat/useStartConversation';
 import { useTypingSignal } from '@/shared/hooks/chat/useTypingSignal';
+import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 import { quoteOf } from '@/shared/store/useChatStore';
 import { NEW_CHAT_ID } from '@/shared/utils/openChat';
 import { openChatFile } from '@/shared/utils/openChatFile';
@@ -141,6 +145,35 @@ export default function ChatDetailsScreen() {
       () => router.back(),
     );
 
+  // Their profile, from their photo and name. Not for an account that's
+  // gone, nor from a server that doesn't say which kind it is
+  const otherType = conversation?.otherUser.type;
+  const profileRoute =
+    otherType && chat.otherUserId && !chat.otherUnavailable
+      ? hostProfileRoute({ id: chat.otherUserId, role: otherType })
+      : null;
+  const openProfile = profileRoute
+    ? () => router.push(profileRoute as never)
+    : undefined;
+
+  // No messages yet: first messages to pick, for what the chat is about
+  // Read as the rest of the chat does; switching profile leaves the chat
+  const myType = useAuthStore.getState().activeIdentity?.type;
+  const starters = chat.otherUnavailable
+    ? []
+    : chatStarters({
+        me: myType,
+        about: chat.propertyContext
+          ? 'property'
+          : chat.requestContext
+            ? 'request'
+            : null,
+      });
+  const pickStarter = (text: string) => {
+    chat.setInputText(text);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
   // Replying (swipe right or رد): show what's quoted and open the keyboard
   const startReply = (message: ChatMessage) => {
     chat.setReplyTarget(message);
@@ -175,6 +208,7 @@ export default function ChatDetailsScreen() {
             showMoreMenu={chat.showMoreMenu}
             setShowMoreMenu={chat.setShowMoreMenu}
             onPressSearch={search.open}
+            onPressProfile={openProfile}
           />
 
           {search.isOpen && (
@@ -219,6 +253,18 @@ export default function ChatDetailsScreen() {
             onRespondToProposal={composer.respondToProposal}
             onCounterProposal={composer.startCounter}
             onRetryAttachments={composer.retryAttachments}
+            emptyState={
+              // Not before the conversation (and who it's with) has loaded
+              conversation && (
+                <NewChatIntro
+                  name={chat.otherUserName}
+                  avatarUrl={chat.otherUserAvatar}
+                  onOpenProfile={openProfile}
+                  starters={starters}
+                  onPickStarter={pickStarter}
+                />
+              )
+            }
           />
 
           {chat.replyTarget && !chat.otherUnavailable && (

@@ -24,6 +24,8 @@ interface ChatHeaderProps {
   setShowMoreMenu: (show: boolean) => void;
   // Opens the in-chat search bar
   onPressSearch?: () => void;
+  // Their photo and name open their profile; absent when there's none
+  onPressProfile?: () => void;
 }
 
 /**
@@ -43,6 +45,7 @@ export default function ChatHeader({
   showMoreMenu,
   setShowMoreMenu,
   onPressSearch,
+  onPressProfile,
 }: ChatHeaderProps) {
   const router = useRouter();
 
@@ -61,7 +64,15 @@ export default function ChatHeader({
           </View>
         </TouchableOpacity>
 
-        <View className="flex-1 flex-row items-center gap-2">
+        <TouchableOpacity
+          testID="chat-header-profile"
+          disabled={!onPressProfile || isLoading}
+          onPress={onPressProfile}
+          accessibilityRole={onPressProfile ? 'button' : undefined}
+          accessibilityLabel={onPressProfile ? `عرض ملف ${userName}` : undefined}
+          activeOpacity={0.7}
+          className="flex-1 flex-row items-center gap-2"
+        >
           <View>
             {isLoading ? (
               <View className="h-11 w-11 rounded-full bg-slate-200" />
@@ -113,7 +124,7 @@ export default function ChatHeader({
               </>
             )}
           </View>
-        </View>
+        </TouchableOpacity>
       </View>
 
       {/* Left: search, then ⋮ at the edge */}

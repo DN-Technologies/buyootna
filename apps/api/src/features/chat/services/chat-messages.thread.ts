@@ -195,6 +195,8 @@ export class MessageThread {
                 id: ident?.id || otherPart?.userId || '',
                 name: otherUserName,
                 avatarUrl: otherUserAvatar,
+                // Which profile a tap on them opens
+                type: ident?.type ?? null,
                 // For "متصل" (ChatService adds isOnline from it)
                 lastSeenAt: ident?.lastSeenAt ?? null,
                 isAvailable: isOtherAvailable(otherPart),
@@ -204,6 +206,7 @@ export class MessageThread {
                 id: '',
                 name: otherUserName,
                 avatarUrl: otherUserAvatar,
+                type: null,
                 lastSeenAt: null,
                 isAvailable: false,
               },
