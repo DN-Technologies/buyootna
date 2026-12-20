@@ -110,4 +110,15 @@ describe('ChatGateway presence and typing', () => {
     expect(emit).not.toHaveBeenCalled();
     expect(presence.isConnected('me')).toBe(true);
   });
+
+  // The other side must never learn it was archived
+  it("tells only the archiving persona's own devices", () => {
+    rooms.length = 0;
+    emit.mockClear();
+    const { gateway } = build([]);
+    const update = { conversationId: 'c1', archived: true };
+    gateway.emitArchived('i1', update);
+    expect(rooms).toEqual(['identity:i1']);
+    expect(emit).toHaveBeenCalledWith('conversation_archived', update);
+  });
 });

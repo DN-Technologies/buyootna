@@ -173,6 +173,8 @@ export class MessageThread {
       meta: {
         nextCursor,
         hasNextPage,
+        // ChatService drops it while the archive is off for the account
+        isArchived: !!isParticipant.archivedAt,
         // How far the other person has received / read (my ticks)
         otherReceipt: receiptOf(otherPart),
         requestContext: presentRequestContext(conversation?.request),
