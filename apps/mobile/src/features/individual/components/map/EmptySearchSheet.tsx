@@ -1,23 +1,24 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import type { MapPinType } from '@/features/individual/services/map.service';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-const ICONS: Record<string, number> = {
-  بيع: require('@/assets/icons/map/empty-sale.svg'),
-  ايجار: require('@/assets/icons/map/empty-rent.svg'),
-  بدل: require('@/assets/icons/map/empty-exchange.svg'),
-  شركات: require('@/assets/icons/map/empty-company.svg'),
+const ICONS: Record<MapPinType, number> = {
+  sell: require('@/assets/icons/map/empty-sale.svg'),
+  rent: require('@/assets/icons/map/empty-rent.svg'),
+  exchange: require('@/assets/icons/map/empty-exchange.svg'),
+  company: require('@/assets/icons/map/empty-company.svg'),
 };
 
 /** The line on each tab's empty card (Figma 211:50254, 50270, 50285, 50262). */
-export function emptyMessage(category: string, specialty?: string): string {
+export function emptyMessage(category: MapPinType, specialty?: string): string {
   switch (category) {
-    case 'ايجار':
+    case 'rent':
       return 'لا توجد بيوت للايجار في هذه المنطقة حالياً.';
-    case 'بدل':
+    case 'exchange':
       return 'لا توجد عقارات للبدل في هذه المنطقة حالياً.';
-    case 'شركات':
+    case 'company':
       return `لا توجد شركات${specialty ? ` ${specialty}` : ''} في هذه المنطقة حالياً.`;
     default:
       return 'لا توجد عقارات للبيع في هذه المنطقة حالياً.';
@@ -25,7 +26,7 @@ export function emptyMessage(category: string, specialty?: string): string {
 }
 
 interface EmptySearchSheetProps {
-  activeCategory: string;
+  activeCategory: MapPinType;
   // شركات: the specialty searched for («تصميم هندسي»)
   specialty?: string;
   onModifyFilters: () => void;
@@ -57,7 +58,7 @@ export function EmptySearchSheet({
     >
       <View className="flex-row items-center" style={{ gap: 8 }}>
         <Image
-          source={ICONS[activeCategory] ?? ICONS['بيع']}
+          source={ICONS[activeCategory] ?? ICONS.sell}
           style={{ width: 16, height: 16 }}
         />
         <Text

@@ -30,9 +30,11 @@ export function formatPresence(
   if (Date.now() - seenAt > LAST_SEEN_MAX_DAYS * 24 * 60 * 60 * 1000) {
     return null;
   }
-  // formatTimeAgo -> "منذ 3 ساعة"; under a minute it says "الآن"
-  const ago = formatTimeAgo(presence.lastSeenAt);
-  return { label: ago === 'الآن' ? 'نشط الآن' : `نشط ${ago}`, isOnline: false };
+  // Under a minute (formatTimeAgo's «الآن») reads «نشط الآن»; by the time,
+  // not the words, which change with the language
+  if (Date.now() - seenAt < 60 * 1000) return { label: 'نشط الآن', isOnline: false };
+  // formatTimeAgo -> "منذ 3 ساعة"
+  return { label: `نشط ${formatTimeAgo(presence.lastSeenAt)}`, isOnline: false };
 }
 
 /** Median reply time as a stable bucket, or null when there's too little data. */

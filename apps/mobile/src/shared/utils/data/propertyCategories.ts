@@ -1,6 +1,8 @@
 // Property categories and the fields each one has. Mirrors the API's
 // apps/api/src/features/properties/property-category-fields.ts -- change both.
 
+import { t } from '@/shared/i18n';
+
 export type CategoryListingType = 'sell' | 'rent' | 'exchange';
 
 export interface PropertyCategoryOption {
@@ -160,3 +162,29 @@ export const landUseLabel = (value?: string | null) =>
 /** حالة التأجير choices for a building. */
 export const RENTAL_STATUSES = ['مؤجرة بالكامل', 'مؤجرة جزئياً', 'غير مؤجرة'];
 
+/**
+ * A category's or land use's label as the user reads it: the Arabic itself,
+ * or its English in English (i18n/en/propertyCategories.json, under the
+ * «category» context: «مكتب» here is office space, not a real estate
+ * office).
+ * Display only: the API gets the id or apiValue.
+ */
+export const categoryName = (label: string): string =>
+  t(label, { context: 'category' });
+
+/** A حالة التأجير choice as shown; the Arabic is what is saved. */
+export const rentalStatusName = (status: string): string => t(status);
+
+/**
+ * Whether an ad gets the house icon (بيت or فيلا): by the API's category
+ * when the card has it, else by the API's Arabic label (older API versions
+ * and cards built without the category).
+ */
+export function isHouseOrVilla(
+  category?: string | null,
+  label?: string | null,
+): boolean {
+  const known = findCategoryByApiValue(category?.toUpperCase());
+  if (known) return known.id === 'house' || known.id === 'villa';
+  return !!label && (label.includes('بيت') || label.includes('فيلا'));
+}

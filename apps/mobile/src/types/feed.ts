@@ -7,6 +7,8 @@ export interface PropertyDto {
   isFeatured: boolean;
   type: string; // e.g., 'سكني', 'تجاري', 'استثماري'
   categoryLabel?: string; // e.g., 'عمارة', 'شقة', 'فيلا'
+  // The API's category (HOUSE, VILLA…): logic goes by this, not the label
+  category?: string;
   area: number;
   beds: number;
   baths: number;

@@ -24,7 +24,7 @@ jest.mock('@/shared/utils/data/locations', () => ({
 }));
 
 const props = () => ({
-  activeCategory: 'بيع',
+  activeCategory: 'sell' as const,
   onCategoryChange: jest.fn(),
   governorateId: '',
   areaId: '',
@@ -66,7 +66,7 @@ describe('MapOverlayUI header', () => {
       expect(screen.getByTestId(`map-tab-${tab}`)).toBeTruthy();
     }
     await fireEvent.press(screen.getByTestId('map-tab-شركات'));
-    expect(p.onCategoryChange).toHaveBeenCalledWith('شركات');
+    expect(p.onCategoryChange).toHaveBeenCalledWith('company');
   });
 
   it('shows how many filters are on (211:51307), and none when there are none', async () => {
@@ -108,7 +108,7 @@ describe('MapOverlayUI المحافظة / المنطقة', () => {
 
   it('on شركات (no filter sheet) the filter button opens المحافظة', async () => {
     const screen = await render(
-      <MapOverlayUI {...props()} activeCategory="شركات" onOpenFilters={undefined} />,
+      <MapOverlayUI {...props()} activeCategory="company" onOpenFilters={undefined} />,
     );
     await fireEvent.press(screen.getByTestId('map-filters'));
     expect(screen.getByTestId('map-menu-governorate')).toBeTruthy();

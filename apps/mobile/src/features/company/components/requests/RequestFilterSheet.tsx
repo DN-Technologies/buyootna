@@ -59,8 +59,9 @@ export function toRequestListFilters(
   draft: RequestFilterDraft,
 ): RequestListFilters {
   const filters: RequestListFilters = {};
-  if (draft.specialty) filters.specialty = draft.specialty.label;
-  if (draft.type) filters.type = draft.type.label;
+  // The catalogue's Arabic (the id), never the label shown
+  if (draft.specialty) filters.specialty = draft.specialty.id;
+  if (draft.type) filters.type = draft.type.id;
   const from = toNumber(draft.priceFrom);
   const to = toNumber(draft.priceTo);
   if (from !== undefined) filters.priceFrom = from;

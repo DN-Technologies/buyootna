@@ -4,6 +4,7 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import { AreaIcon, LocationIcon, ShareIcon } from '@/assets/icons/home/property';
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -52,8 +53,7 @@ export default function PropertyListItem({
   cardWidth,
 }: PropertyListItemProps) {
   const displayCategory = categoryLabel || category || type || 'عمارة';
-  const isHouseOrVilla =
-    displayCategory.includes('بيت') || displayCategory.includes('فيلا');
+  const isHouseOrVilla = isHouseCategory(category, displayCategory);
 
   const formattedPrice =
     typeof price === 'number' && price > 0

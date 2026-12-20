@@ -73,13 +73,15 @@ export default function NotificationCard({
   onPress,
   onMenuPress,
 }: NotificationCardProps) {
-  // Alert matches are always about a listing; other types have no invoice
-  // type yet, so fall back to spotting invoice/payment wording
+  // Invoices by their type, so the icon stays in any language. Other types
+  // keep the check on their stored Arabic wording (admins' messages are
+  // never translated); alert matches are always about a listing.
   const isInvoice =
-    notification.type !== 'ALERT_MATCH' &&
-    (notification.title?.includes('فاتورة') ||
-    notification.body?.includes('فاتورة') ||
-      notification.title?.includes('دفع'));
+    notification.type === 'SERVICE_INVOICE' ||
+    (notification.type !== 'ALERT_MATCH' &&
+      (notification.title?.includes('فاتورة') ||
+        notification.body?.includes('فاتورة') ||
+        notification.title?.includes('دفع')));
 
   return (
     <TouchableOpacity

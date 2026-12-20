@@ -74,8 +74,9 @@ export default function CompaniesScreen() {
   const categoryParam = filters.categories.length
     ? filters.categories.map((c) => c.id).join(',')
     : undefined;
+  // The catalogue's Arabic (the id), never the label shown
   const specialtyParam = filters.specialties.length
-    ? filters.specialties.map((s) => s.label).join(',')
+    ? filters.specialties.map((s) => s.id).join(',')
     : undefined;
   // Areas narrow further than their governorates, so they win when picked
   const locationItems = filters.areas.length ? filters.areas : filters.govs;
