@@ -3065,39 +3065,6 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/profile-share-links",
     },
     {
-      id: "mobile-profile-long-address",
-      title: {
-        en: "Company and office profile: a long address wraps inside the card",
-        ar: "ملف الشركة والمكتب: العنوان الطويل يلتف داخل البطاقة",
-      },
-      priority: "P2",
-      story: {
-        en: "On a company's or office's profile card, an address longer than one line ran past the card's edge and its second line sat on the left. It now wraps inside the card, every line starting on the right beside the pin, which stays on the first line. Tapping it still opens the map.",
-        ar: "في بطاقة ملف الشركة أو المكتب كان العنوان الأطول من سطر يتجاوز حافة البطاقة ويظهر سطره الثاني على اليسار. أصبح يلتف داخل البطاقة، وتبدأ كل أسطره من اليمين بجانب علامة الموقع التي تبقى على السطر الأول. ويبقى الضغط عليه يفتح الخريطة.",
-      },
-      acceptanceCriteria: {
-        en: [
-          "A two-line address stays inside the card, both lines starting on the right.",
-          "A short address looks as before, the pin level with it.",
-        ],
-        ar: [
-          "العنوان ذو السطرين يبقى داخل البطاقة ويبدأ سطراه من اليمين.",
-          "العنوان القصير كما كان، وعلامة الموقع بمحاذاته.",
-        ],
-      },
-      testScenarios: {
-        en: [
-          "On iPhone and Android, open a company with a long address, then an office, then one with a short address.",
-          "Automated: CompanyHeaderCard.spec.tsx, OfficeHeaderCard.spec.tsx.",
-        ],
-        ar: [
-          "على آيفون وأندرويد افتح شركة عنوانها طويل، ثم مكتباً، ثم ملفاً عنوانه قصير.",
-          "آلياً: CompanyHeaderCard.spec.tsx وOfficeHeaderCard.spec.tsx.",
-        ],
-      },
-      updatedIn: "hotfix/profile-address-wrap",
-    },
-    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",
