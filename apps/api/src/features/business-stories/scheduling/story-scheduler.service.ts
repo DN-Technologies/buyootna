@@ -353,12 +353,19 @@ export class StorySchedulerService {
         where: { storyId: story.id },
         data: { failedAt: now, claimedUntil: null },
       });
-      await this.stories.deleteMediaNow(
-        story.id,
-        this.media.keysOf(story),
-        story,
-        now,
-      );
+      // Best effort: the hourly cleanup retries a failed story's files
+      try {
+        await this.stories.deleteMediaNow(
+          story.id,
+          this.media.keysOf(story),
+          story,
+          now,
+        );
+      } catch (error) {
+        this.logger.warn(
+          `Scheduled story ${story.id}: files left for the cleanup (${String(error)})`,
+        );
+      }
       // A suspended account isn't told (it can't open the app)
       if (reason !== 'account') await this.tell(story, reason);
     } catch (error) {
