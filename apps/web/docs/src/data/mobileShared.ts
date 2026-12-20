@@ -1583,8 +1583,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Owner: make the home's top bar symmetrical. The avatar pill (right) and the mode switch (left) now have the same width, every piece is 44pt tall with the same border and shadow, and the map button sits exactly in the middle of the individual home's bar. Company and office homes use the same bar, with its middle empty until «مركز العمل». The closed pill keeps its width whatever it shows, with the red count, the notch or the time-of-day glyph centred between the photo and ‹. Opening the pill fades the map out on phones (both fit on a tablet) and the switch doesn't move. Chats and the bell are 44pt to touch. With large system fonts the switch's name grows only as far as its side allows, and on a 320pt phone it shows without its icon. What each part does is unchanged (mobile-home-top-bar-and-stories, mobile-business-home-pill).",
-        ar: "المالك: اجعل الشريط العلوي للرئيسية متناظراً. لكبسولة الصورة (يمين) والمبدّل (يسار) الآن العرض نفسه، وكل قطعة بارتفاع 44 نقطة وبالإطار والظل نفسيهما، وزر الخريطة في منتصف شريط رئيسية الأفراد تماماً. وتستخدم رئيسية الشركة والمكتب الشريط نفسه، ووسطه فارغ إلى حين «مركز العمل». وتحافظ الكبسولة المغلقة على عرضها أياً كان ما تعرضه، والرقم الأحمر أو النبض أو رمز وقت اليوم في المنتصف بين الصورة و‹. وفتح الكبسولة يخفي الخريطة على الهواتف (ويتسع الجهاز اللوحي لهما) ولا يتحرك المبدّل. ومساحة لمس المحادثات والجرس 44 نقطة. ومع خطوط النظام الكبيرة يكبر اسم المبدّل بقدر ما يتسع له جانبه فقط، ويظهر بلا أيقونته على هاتف بعرض 320 نقطة. ووظيفة كل جزء كما هي (mobile-home-top-bar-and-stories وmobile-business-home-pill).",
+        en: "Owner: make the home's top bar symmetrical. The avatar pill (right) and the mode switch (left) now have the same width, every piece is 44pt tall with the same border and shadow, and the map button sits exactly in the middle of the individual home's bar. Company and office homes use the same bar; its middle stays empty unless the `business-hub` flag is on, which puts «مركز العمل» there (mobile-business-hub). There the open pill hides «مركز العمل» on a tablet too, so the two are never open together. The closed pill keeps its width whatever it shows, with the red count, the notch or the time-of-day glyph centred between the photo and ‹. Opening the pill fades the map out on phones (both fit on a tablet) and the switch doesn't move. Chats and the bell are 44pt to touch. With large system fonts the switch's name grows only as far as its side allows, and on a 320pt phone it shows without its icon. What each part does is unchanged (mobile-home-top-bar-and-stories, mobile-business-home-pill).",
+        ar: "المالك: اجعل الشريط العلوي للرئيسية متناظراً. لكبسولة الصورة (يمين) والمبدّل (يسار) الآن العرض نفسه، وكل قطعة بارتفاع 44 نقطة وبالإطار والظل نفسيهما، وزر الخريطة في منتصف شريط رئيسية الأفراد تماماً. وتستخدم رئيسية الشركة والمكتب الشريط نفسه؛ ويبقى وسطه فارغاً ما لم يكن مفتاح `business-hub` مفعّلاً، فيظهر فيه «مركز العمل» (mobile-business-hub). وهناك تخفي الكبسولة المفتوحة «مركز العمل» على الجهاز اللوحي أيضاً، فلا يُفتحان معاً. وتحافظ الكبسولة المغلقة على عرضها أياً كان ما تعرضه، والرقم الأحمر أو النبض أو رمز وقت اليوم في المنتصف بين الصورة و‹. وفتح الكبسولة يخفي الخريطة على الهواتف (ويتسع الجهاز اللوحي لهما) ولا يتحرك المبدّل. ومساحة لمس المحادثات والجرس 44 نقطة. ومع خطوط النظام الكبيرة يكبر اسم المبدّل بقدر ما يتسع له جانبه فقط، ويظهر بلا أيقونته على هاتف بعرض 320 نقطة. ووظيفة كل جزء كما هي (mobile-home-top-bar-and-stories وmobile-business-home-pill).",
       },
       acceptanceCriteria: {
         en: [
@@ -1612,7 +1612,7 @@ export const mobileShared: DocSection = {
           "شغّل اختبارات home-bar وavatar-pill وHomeTopBar.",
         ],
       },
-      updatedIn: "feat/home-bar-symmetry",
+      updatedIn: "feat/business-hub",
     },
     {
       id: "mobile-business-home-pill",
@@ -1622,19 +1622,21 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "The company and office homes' header is now the individual home's avatar pill, with the «الرئيسية / الاستوديو» switch on the left (see mobile-business-studio): the logo, the red unread count with the shaking ‹, or the notch («النبض») and its quick view, or the time-of-day glyph; a tap or a swipe opens it to chats (company-chats / office-chats) and the bell; a double tap on the logo opens the profile switcher. The greeting, name, bell and the story row are gone. A company's notch: billing (red: an overdue invoice or an expired plan, → company-plans; amber: the trial or plan ends within 5 days), private requests waiting for its reply, its offers accepted in the last 3 days, new public requests of its specialty from the last day (each → the request, or the requests list when several), and its live story (views, hours left → its stories). An office's notch: ad credits running out (0 red, 1 amber → plans), its ads expiring within 3 days (→ its listings), and its live story.",
-        ar: "أصبح رأس رئيسية الشركة والمكتب هو كبسولة الصورة التي في رئيسية الأفراد، ومبدّل «الرئيسية / الاستوديو» على اليسار (راجع mobile-business-studio): الشعار، والرقم الأحمر لغير المقروء مع اهتزاز ‹، أو النبض وعرضه السريع، أو رمز وقت اليوم؛ الضغط أو السحب يفتحها على المحادثات (company-chats / office-chats) والجرس؛ والضغط مرتين على الشعار يفتح تبديل الحساب. وأزيلت التحية والاسم والجرس وشريط القصص. نبض الشركة: الفوترة (أحمر: فاتورة متأخرة أو باقة منتهية ← company-plans؛ كهرماني: تنتهي التجربة أو الباقة خلال 5 أيام)، والطلبات الخاصة التي تنتظر ردها، وعروضها المقبولة خلال آخر 3 أيام، والطلبات العامة الجديدة في تخصصها خلال آخر يوم (كل منها ← الطلب، أو قائمة الطلبات إن تعددت)، وقصتها الحية (المشاهدات والساعات المتبقية ← قصصها). نبض المكتب: رصيد الإعلانات ينفد (0 أحمر، 1 كهرماني ← الباقات)، وإعلاناته التي تنتهي خلال 3 أيام (← إعلاناته)، وقصته الحية.",
+        en: "The company and office homes' header is now the individual home's avatar pill, with the «الرئيسية / الاستوديو» switch on the left (see mobile-business-studio): the logo, the red unread count with the shaking ‹, or the notch («النبض») and its quick view, or the time-of-day glyph; a tap or a swipe opens it to chats (company-chats / office-chats) and the bell; a double tap on the logo opens the profile switcher. The greeting, name, bell and the story row are gone. A company's notch: billing (red: an overdue invoice or an expired plan, → company-plans; amber: the trial or plan ends within 5 days), private requests waiting for its reply, its offers accepted in the last 3 days, new public requests of its specialty from the last day (each → the request, or the requests list when several), and its live story (views, hours left → its stories). An office's notch: ad credits running out (0 red, 1 amber → plans), its ads expiring within 3 days (→ its listings), and its live story. With the `business-hub` flag on (mobile-business-hub), the notch keeps only good news: the live story's views, and for a company its new public requests (open to every company of the specialty, not addressed to it); what needs an answer moves to «مركز العمل». With the flag off the notch is unchanged.",
+        ar: "أصبح رأس رئيسية الشركة والمكتب هو كبسولة الصورة التي في رئيسية الأفراد، ومبدّل «الرئيسية / الاستوديو» على اليسار (راجع mobile-business-studio): الشعار، والرقم الأحمر لغير المقروء مع اهتزاز ‹، أو النبض وعرضه السريع، أو رمز وقت اليوم؛ الضغط أو السحب يفتحها على المحادثات (company-chats / office-chats) والجرس؛ والضغط مرتين على الشعار يفتح تبديل الحساب. وأزيلت التحية والاسم والجرس وشريط القصص. نبض الشركة: الفوترة (أحمر: فاتورة متأخرة أو باقة منتهية ← company-plans؛ كهرماني: تنتهي التجربة أو الباقة خلال 5 أيام)، والطلبات الخاصة التي تنتظر ردها، وعروضها المقبولة خلال آخر 3 أيام، والطلبات العامة الجديدة في تخصصها خلال آخر يوم (كل منها ← الطلب، أو قائمة الطلبات إن تعددت)، وقصتها الحية (المشاهدات والساعات المتبقية ← قصصها). نبض المكتب: رصيد الإعلانات ينفد (0 أحمر، 1 كهرماني ← الباقات)، وإعلاناته التي تنتهي خلال 3 أيام (← إعلاناته)، وقصته الحية. ومع تفعيل مفتاح `business-hub` (mobile-business-hub) لا يبقى في النبض إلا الأخبار الجيدة: مشاهدات القصة الحية، وللشركة الطلبات العامة الجديدة (المتاحة لكل شركات التخصص وغير الموجهة إليها)؛ وينتقل ما يحتاج رداً إلى «مركز العمل». ومع إيقاف المفتاح يبقى النبض كما هو.",
       },
       acceptanceCriteria: {
         en: [
           "The header shows the pill (its photo is the logo, with no +) and «الرئيسية / الاستوديو»; stories are added from the studio.",
           "The pill opens to the profile's own chats list and the notifications.",
           "Each notch item appears as listed, most pressing first, and its row opens the right screen.",
+          "With business-hub on, the notch shows only the live story and (company) new public requests; billing, private requests, accepted offers, expiring ads and ad credits are only in «مركز العمل».",
         ],
         ar: [
           "يعرض الرأس الكبسولة (صورتها الشعار، بلا +) و«الرئيسية / الاستوديو»؛ وتُضاف القصص من الاستوديو.",
           "تفتح الكبسولة على قائمة محادثات الحساب نفسه والإشعارات.",
           "يظهر كل عنصر في النبض كما هو موصوف، الأهم أولاً، ويفتح صفه الشاشة الصحيحة.",
+          "مع تفعيل business-hub لا يعرض النبض إلا القصة الحية و(للشركة) الطلبات العامة الجديدة؛ والفوترة والطلبات الخاصة والعروض المقبولة والإعلانات المنتهية ورصيد الإعلانات في «مركز العمل» فقط.",
         ],
       },
       testScenarios: {
@@ -1647,7 +1649,58 @@ export const mobileShared: DocSection = {
           "كشركة افتح «الاستوديو» › «قصة جديدة» وانشر قصة: يظهر «قصتك: 0 مشاهدة» في النبض.",
         ],
       },
-      updatedIn: "feat/avatar-pill-idle-state",
+      updatedIn: "feat/business-hub",
+    },
+    {
+      id: "mobile-business-hub",
+      title: {
+        en: "«مركز العمل» on the company and office homes (business-hub flag)",
+        ar: "«مركز العمل» في رئيسية الشركة والمكتب (مفتاح business-hub)",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-hub` flag (migration 20261220200000_business_hub_flag adds it OFF). Off, unknown or loading, the company and office homes are unchanged: the bar's middle is empty and the notch is as in mobile-business-home-pill. On, the middle of the bar has «مركز العمل»: a round button the size, border and shadow of the individual's map button, with a red number of the things that need an answer (9+ above 9, none at zero, none while loading or after an error); a screen reader hears «مركز العمل، 3 أمور تحتاج ردك». A tap opens a card under the bar (a tap outside closes it). «يحتاج ردك»: up to four rows, most urgent first (red, then amber, then the rest), each opening its screen. Company: billing (overdue invoice or expired plan red, trial or plan ending within 5 days amber → company-plans), private requests waiting for its reply (→ the request, or «الطلبات» on the private list), its offers accepted in the last 3 days (→ the request or the list). Office: its ads expiring within 3 days (→ عقارات المكتب) and ad credits running out (→ الباقات), counting its free ads as «عقارات المكتب» does, so «نفد رصيد إعلاناتك» never shows while a free ad is left. Each request, offer and expiring ad counts as one; a bill or the balance as one thing. Nothing waiting: «لا شيء بانتظارك». «اليوم»: a company sees «طلبات وصلت اليوم» (private and public requests created since midnight Kuwait time) and «مشاهدات قصتك»; an office sees «إعلانات متبقية في رصيدك» (packages plus free ads) and «مشاهدات قصتك». The unread messages, today's messages and the views are left out: the four figures right below already show them (and the office's «4 اليوم» counts archived chats). With no live story it says «لا قصة منشورة», not 0. While loading a figure shows a spinner; after an error it says «تعذّر التحميل» and a tap tries again. «اختصارات»: «قائمة العملاء» (a company's always; an office's only with business-stories, as in «المزيد») and «مشاركة ملفي» (the share sheet with its profile link). Nothing new is asked of the API: the rows come from the pill's own GET /pulse/me (now shared, not fetched twice), and the figures from the home's own lists and dashboard. With the hub on, the pill's notch keeps only good news (see mobile-business-home-pill). The open pill hides the button, on a tablet too, and opening the pill closes the card.",
+        ar: "خلف مفتاح `business-hub` (تضيفه الهجرة 20261220200000_business_hub_flag مغلقاً). عند إيقافه أو عدم معرفته أو أثناء التحميل تبقى رئيسية الشركة والمكتب كما هي: وسط الشريط فارغ والنبض كما في mobile-business-home-pill. وعند تفعيله يظهر في وسط الشريط «مركز العمل»: زر دائري بحجم زر الخريطة لدى الأفراد وإطاره وظله، عليه رقم أحمر بعدد ما يحتاج رداً (9+ فوق التسعة، ولا رقم عند الصفر ولا أثناء التحميل ولا بعد خطأ)؛ ويسمع قارئ الشاشة «مركز العمل، 3 أمور تحتاج ردك». الضغط يفتح بطاقة تحت الشريط (والضغط خارجها يغلقها). «يحتاج ردك»: حتى أربعة صفوف، الأكثر إلحاحاً أولاً (الأحمر ثم الكهرماني ثم الباقي)، وكل صف يفتح شاشته. الشركة: الفوترة (فاتورة متأخرة أو باقة منتهية بالأحمر، وتجربة أو باقة تنتهي خلال 5 أيام بالكهرماني ← company-plans)، والطلبات الخاصة التي تنتظر ردها (← الطلب، أو «الطلبات» على القائمة الخاصة)، وعروضها المقبولة خلال آخر 3 أيام (← الطلب أو القائمة). المكتب: إعلاناته التي تنتهي خلال 3 أيام (← عقارات المكتب) ورصيد الإعلانات الذي ينفد (← الباقات)، محتسباً إعلاناته المجانية كما في «عقارات المكتب»، فلا تظهر «نفد رصيد إعلاناتك» ما دام لديه إعلان مجاني. كل طلب وعرض وإعلان منتهٍ يُعد واحداً؛ والفاتورة أو الرصيد أمر واحد. لا شيء ينتظر: «لا شيء بانتظارك». «اليوم»: الشركة ترى «طلبات وصلت اليوم» (الطلبات الخاصة والعامة منذ منتصف الليل بتوقيت الكويت) و«مشاهدات قصتك»؛ والمكتب يرى «إعلانات متبقية في رصيدك» (الباقات والإعلانات المجانية) و«مشاهدات قصتك». ولم تُعرض الرسائل غير المقروءة ورسائل اليوم والمشاهدات لأن الأرقام الأربعة تحت الشريط تعرضها (و«4 اليوم» لدى المكتب تحتسب المحادثات المؤرشفة). وبلا قصة حية يقول «لا قصة منشورة» لا 0. وأثناء التحميل يظهر مؤشر تحميل؛ وبعد خطأ يقول «تعذّر التحميل» والضغط يعيد المحاولة. «اختصارات»: «قائمة العملاء» (للشركة دائماً؛ وللمكتب مع business-stories فقط كما في «المزيد») و«مشاركة ملفي» (نافذة المشاركة مع رابط ملفه). لا يُطلب من الخادم شيء جديد: الصفوف من طلب GET /pulse/me الذي تجلبه الكبسولة (صار مشتركاً لا يُجلب مرتين)، والأرقام من قوائم الرئيسية ولوحتها. ومع تفعيل المركز لا يبقى في النبض إلا الأخبار الجيدة (راجع mobile-business-home-pill). والكبسولة المفتوحة تخفي الزر، على الجهاز اللوحي أيضاً، وفتح الكبسولة يغلق البطاقة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: the company and office homes look and behave as before; no «مركز العمل», the notch unchanged.",
+          "Flag on: the number on the button equals what «يحتاج ردك» lists; none at zero; 9+ above 9; the screen reader label says the count.",
+          "Rows appear in order (red, amber, then the rest) and each opens its screen; the card closes.",
+          "«اليوم» never shows a 0 it doesn't know: a spinner while loading, «تعذّر التحميل» with a retry after an error, «لا قصة منشورة» without a live story.",
+          "«قائمة العملاء» opens the client list (an office sees it only with business-stories); «مشاركة ملفي» opens the share sheet with the profile's link.",
+          "The card and the open pill are never on screen together, on a phone or a tablet.",
+          "Archived chats count in no number of «مركز العمل».",
+        ],
+        ar: [
+          "المفتاح مغلق: رئيسية الشركة والمكتب كما كانت؛ لا «مركز العمل»، والنبض كما هو.",
+          "المفتاح مفعّل: الرقم على الزر يساوي ما تسرده «يحتاج ردك»؛ ولا رقم عند الصفر؛ و9+ فوق التسعة؛ ويذكر قارئ الشاشة العدد.",
+          "تظهر الصفوف بالترتيب (الأحمر ثم الكهرماني ثم الباقي) وكل منها يفتح شاشته وتُغلق البطاقة.",
+          "لا تعرض «اليوم» صفراً لا تعرفه: مؤشر تحميل أثناء التحميل، و«تعذّر التحميل» مع إعادة المحاولة بعد خطأ، و«لا قصة منشورة» بلا قصة حية.",
+          "«قائمة العملاء» تفتح قائمة العملاء (ويراها المكتب مع business-stories فقط)؛ و«مشاركة ملفي» تفتح نافذة المشاركة برابط الملف.",
+          "لا تظهر البطاقة والكبسولة المفتوحة معاً، على الهاتف أو الجهاز اللوحي.",
+          "لا تُحتسب المحادثات المؤرشفة في أي رقم في «مركز العمل».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Dev server admin › «مفاتيح الميزات» › business-hub › TESTERS with your user id. Locally: `pnpm --filter api pulse:demo company` (and `office`), open that home: the button's number, the card's rows and their screens, «اليوم», both shortcuts. `pnpm --filter api pulse:demo clear`: «لا شيء بانتظارك», no number.",
+          "An office with no package and one free ad: no «نفد رصيد إعلاناتك» row; «إعلانات متبقية في رصيدك» says 1.",
+          "Airplane mode, then open the home: the card says «تعذّر تحميل ما ينتظرك»; back online, «إعادة المحاولة» loads it.",
+          "On an iPad: open the pill, the button fades; open the card, then the pill: the card closes.",
+          "Set business-hub OFF: the homes are as before.",
+          "Automated: business-hub/__tests__ (hubItems, BusinessHomeBar), pulseStore.spec.ts, companyHub.spec.ts, officeHub.spec.ts, company-home.spec.tsx, office-home.spec.tsx.",
+        ],
+        ar: [
+          "في إدارة خادم التطوير › «مفاتيح الميزات» › business-hub › TESTERS بمعرّف حسابك. محلياً: `pnpm --filter api pulse:demo company` (و`office`)، وافتح تلك الرئيسية: رقم الزر وصفوف البطاقة وشاشاتها و«اليوم» والاختصاران. و`pnpm --filter api pulse:demo clear`: «لا شيء بانتظارك» بلا رقم.",
+          "مكتب بلا باقة ولديه إعلان مجاني واحد: لا صف «نفد رصيد إعلاناتك»؛ و«إعلانات متبقية في رصيدك» تقول 1.",
+          "وضع الطيران ثم افتح الرئيسية: تقول البطاقة «تعذّر تحميل ما ينتظرك»؛ وبعد عودة الاتصال يحمّلها «إعادة المحاولة».",
+          "على iPad: افتح الكبسولة فيختفي الزر؛ افتح البطاقة ثم الكبسولة: تُغلق البطاقة.",
+          "أوقف business-hub: الرئيسيتان كما كانتا.",
+          "آلياً: business-hub/__tests__ (hubItems وBusinessHomeBar) وpulseStore.spec.ts وcompanyHub.spec.ts وofficeHub.spec.ts وcompany-home.spec.tsx وoffice-home.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/business-hub",
     },
     {
       id: "mobile-ugc-terms-report",
