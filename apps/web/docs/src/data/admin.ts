@@ -1083,14 +1083,14 @@ export const admin: DocSection = {
       },
       acceptanceCriteria: {
         en: [
-          "MetricsGrid totals (e.g. user counts) match what's independently visible in the /users table for the same period.",
+          "MetricsGrid totals (e.g. user counts) match what's independently visible in the /users table for the same period, less the internal accounts the dashboard leaves out (see admin-dashboard-honest-numbers).",
           "RevenueChart and UsersDonutChart update when the underlying data changes (new registration, new payment) within an expected refresh window.",
           "RecentRegistrationsTable shows the most recent signups in correct order, matching /users sorted by creation date.",
           "VerificationRequestsCard counts match the actual number of pending verification requests.",
           "أحدث التسجيلات lists the newest profiles, not only new accounts: a company or office added from the app to an existing individual account appears there at once, named as the company or office and typed شركة / مكتب عقاري, with the time it was added.",
         ],
         ar: [
-          "مجاميع MetricsGrid (مثل عدد المستخدمين) تطابق ما يظهر بشكل مستقل في جدول /users لنفس الفترة.",
+          "مجاميع MetricsGrid (مثل عدد المستخدمين) تطابق ما يظهر بشكل مستقل في جدول /users لنفس الفترة، بعد طرح الحسابات الداخلية التي تستبعدها لوحة التحكم (انظر admin-dashboard-honest-numbers).",
           "RevenueChart وUsersDonutChart يتحدثان عند تغيّر البيانات الأساسية (تسجيل جديد، دفعة جديدة) ضمن نافذة تحديث معقولة.",
           "RecentRegistrationsTable يعرض أحدث التسجيلات بالترتيب الصحيح، مطابقاً لـ /users مرتبة حسب تاريخ الإنشاء.",
           "أعداد VerificationRequestsCard تطابق العدد الفعلي لطلبات التوثيق المعلَّقة.",
@@ -1111,7 +1111,56 @@ export const admin: DocSection = {
           "من حساب فرد أُنشئ سابقاً أضف شركة من التطبيق ثم افتح رئيسية الإدارة — الشركة هي أول صف في أحدث التسجيلات.",
         ],
       },
-      updatedIn: "fix/added-company-admin-and-switch",
+      updatedIn: "feat/admin-dashboard-honest",
+    },
+    {
+      id: "admin-dashboard-honest-numbers",
+      title: {
+        en: "Dashboard numbers are honest: Kuwait time, real trials, «جديد» and an ⓘ on each",
+        ar: "أرقام لوحة التحكم صادقة: بتوقيت الكويت، وتجارب حقيقية، و«جديد»، وⓘ لكل رقم",
+      },
+      priority: "P0",
+      story: {
+        en: "Super Admin plan P0-4. GET /admin/dashboard counts days and months in Asia/Kuwait, whatever the server's clock: «البلاغات الجديدة» starts at midnight Kuwait time, «إيرادات هذا الشهر» (was «إجمالي الإيرادات», though it was always this month only) runs from the 1st at 00:00 Kuwait until now and is compared with the same stretch of last month, not the whole of it, and the 12-month revenue chart sums each Kuwait month in the database. When the comparison value is 0 the response gives null (no % instead of 0%) and the card shows «جديد», or no badge when both are 0; a fall shows a down arrow. «الحسابات التجريبية» counted users on the free «العادية» plan; it is now «شركات في الفترة التجريبية»: companies with a running TRIAL period and no paid period (provisional owner decision D12). Every number leaves out internal accounts by the marks the code already has: admins, the App Store review accounts (reviewer@buyootna.com, office.reviewer@buyootna.com) and phones under TESTING_SMS_TEST_NUMBERS; the pending verification and report queues keep them, as they are work to do. Each card and chart has an ⓘ: what it is, the source, how it is calculated, the period, the comparison and the last refresh; under the cards: «آخر تحديث … بتوقيت الكويت» and how many internal accounts were left out. Before the numbers load, or on an error, the cards show «—», not 0. The reports page's date filter («اليوم», «آخر 7 أيام»…) counts Kuwait days too. Weeks start on Saturday (one constant, WEEK_START_DAY; provisional owner decision D9); no dashboard number is weekly yet.",
+        ar: "خطة المشرف العام P0-4. يحسب GET /admin/dashboard الأيام والأشهر بتوقيت الكويت مهما كانت ساعة الخادم: «البلاغات الجديدة» تبدأ من منتصف الليل بتوقيت الكويت، و«إيرادات هذا الشهر» (كانت «إجمالي الإيرادات» مع أنها كانت لهذا الشهر فقط) من يوم 1 الساعة 00:00 بتوقيت الكويت حتى الآن، وتُقارن بالمدة نفسها من الشهر الماضي لا بالشهر كاملاً، ورسم إيرادات 12 شهراً يجمع كل شهر كويتي في قاعدة البيانات. حين تكون قيمة المقارنة صفراً يعيد الرد null (لا نسبة بدل 0%) وتعرض البطاقة «جديد»، أو بلا شارة إن كان الرقمان صفراً؛ والانخفاض يظهر بسهم نازل. «الحسابات التجريبية» كانت تعدّ مستخدمي الباقة المجانية «العادية»؛ صارت «شركات في الفترة التجريبية»: شركات لديها فترة TRIAL سارية ولا فترة مدفوعة (قرار المالك D12، مؤقت). كل رقم يستبعد الحسابات الداخلية بالعلامات الموجودة في الكود: المشرفون، وحسابات مراجعة متجر Apple (reviewer@buyootna.com وoffice.reviewer@buyootna.com)، والأرقام تحت TESTING_SMS_TEST_NUMBERS؛ أما قائمتا طلبات التوثيق والبلاغات فتبقيانها لأنها عمل يجب إنجازه. لكل بطاقة ورسم ⓘ: ما هو، والمصدر، وطريقة الحساب، والفترة، والمقارنة، وآخر تحديث؛ وتحت البطاقات: «آخر تحديث … بتوقيت الكويت» وعدد الحسابات الداخلية المستبعدة. قبل تحميل الأرقام أو عند الخطأ تعرض البطاقات «—» لا 0. وفلتر التاريخ في صفحة البلاغات («اليوم»، «آخر 7 أيام»…) يحسب أيام الكويت أيضاً. يبدأ الأسبوع يوم السبت (ثابت واحد WEEK_START_DAY؛ قرار المالك D9، مؤقت)؛ ولا رقم أسبوعياً في اللوحة بعد.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An invoice paid at 00:10 Kuwait time on the 1st counts in the new month, on the card and in the chart, even though the server's UTC date is still the last day of the old month.",
+          "A report sent at 01:00 Kuwait time counts in «البلاغات الجديدة» for that Kuwait day.",
+          "With 0 in the comparison period and something now, the badge reads «جديد»; with 0 both sides there is no badge; never 0% or ∞.",
+          "«شركات في الفترة التجريبية» equals the companies on «الفترة التجريبية» in الاشتراكات والفواتير that haven't bought a plan; a company that bought a plan during its trial is not counted.",
+          "Admin, App Store review and QA-test-number accounts are in none of the cards or charts; their pending verifications and reports still show in the queues.",
+          "Every card and both charts have an ⓘ that opens the definition (what, source, calculation, period, comparison) and the last refresh time in Kuwait time; Escape or a click outside closes it.",
+          "While loading, or with the API down, the cards show «—» and no badge.",
+        ],
+        ar: [
+          "فاتورة مدفوعة الساعة 00:10 بتوقيت الكويت يوم 1 تُحسب في الشهر الجديد، في البطاقة والرسم، مع أن تاريخ الخادم بتوقيت UTC ما زال آخر يوم في الشهر السابق.",
+          "بلاغ أُرسل الساعة 01:00 بتوقيت الكويت يُحسب في «البلاغات الجديدة» لذلك اليوم الكويتي.",
+          "إذا كانت فترة المقارنة صفراً وفي الحالية شيء، تعرض الشارة «جديد»؛ وإذا كان الطرفان صفراً فلا شارة؛ ولا 0% ولا ∞ أبداً.",
+          "«شركات في الفترة التجريبية» يساوي الشركات على «الفترة التجريبية» في الاشتراكات والفواتير التي لم تشترِ باقة؛ والشركة التي اشترت باقة أثناء تجربتها لا تُحسب.",
+          "حسابات المشرفين ومراجعة متجر Apple وأرقام اختبار الجودة لا تدخل في أي بطاقة أو رسم؛ وتبقى طلبات توثيقها وبلاغاتها في القوائم.",
+          "لكل بطاقة وللرسمين ⓘ يفتح التعريف (ما هو، المصدر، طريقة الحساب، الفترة، المقارنة) ووقت آخر تحديث بتوقيت الكويت؛ ويُغلق بزر Escape أو بالنقر خارجه.",
+          "أثناء التحميل أو عند توقف الخادم تعرض البطاقات «—» بلا شارة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, compare each card with SQL: paid invoices since the 1st at 00:00 Kuwait (21:00 UTC the day before), accounts without isAdmin / review emails / QA numbers, companies with a running TRIAL row and no running PAID row.",
+          "Sign in as an admin between 00:00 and 03:00 Kuwait time on the 1st of a month: the revenue card and the chart's last month are the new month.",
+          "On a fresh database, create the first paid invoice of the month after a month with none: the revenue badge reads «جديد».",
+          "Grant a test company its trial, then buy it a plan: «شركات في الفترة التجريبية» goes up, then back down.",
+          "Open each ⓘ, read it, close it with Escape; stop the API and reload: «—» on every card.",
+        ],
+        ar: [
+          "على خادم التطوير قارن كل بطاقة باستعلام SQL: الفواتير المدفوعة منذ يوم 1 الساعة 00:00 بتوقيت الكويت (21:00 UTC في اليوم السابق)، والحسابات دون isAdmin وبريد المراجعة وأرقام الاختبار، والشركات ذات فترة TRIAL سارية بلا فترة PAID سارية.",
+          "ادخل مشرفاً بين 00:00 و03:00 بتوقيت الكويت يوم 1 من الشهر: بطاقة الإيرادات وآخر شهر في الرسم هما الشهر الجديد.",
+          "على قاعدة بيانات جديدة أنشئ أول فاتورة مدفوعة في الشهر بعد شهر بلا فواتير: شارة الإيرادات «جديد».",
+          "امنح شركة اختبار فترتها التجريبية ثم اشترِ لها باقة: يزيد «شركات في الفترة التجريبية» ثم ينقص.",
+          "افتح كل ⓘ واقرأه وأغلقه بـ Escape؛ أوقف الخادم وأعد التحميل: «—» في كل بطاقة.",
+        ],
+      },
+      updatedIn: "feat/admin-dashboard-honest",
     },
     {
       id: "admin-users-table",
