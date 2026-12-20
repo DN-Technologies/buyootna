@@ -23,6 +23,8 @@ import { ListingsController } from './listings/listings.controller';
 import { ListingsService } from './listings/listings.service';
 import { PriceDropsService } from './listings/price-drops.service';
 import { MatchingController } from './matching/matching.controller';
+import { MatchingInsightsController } from './matching/matching-insights.controller';
+import { MatchingInsightsService } from './matching/matching-insights.service';
 import { MatchingService } from './matching/matching.service';
 import { PollsController } from './polls/polls.controller';
 import {
@@ -74,6 +76,7 @@ import { ViewingsService } from './viewings/viewings.service';
     SharedPreferencesController,
     SegmentsController,
     MatchingController,
+    MatchingInsightsController,
   ],
   providers: [
     ClientListsService,
@@ -94,6 +97,7 @@ import { ViewingsService } from './viewings/viewings.service';
     PreferencesNotifier,
     SegmentsService,
     MatchingService,
+    MatchingInsightsService,
     BusinessStoriesGuard,
   ],
 })

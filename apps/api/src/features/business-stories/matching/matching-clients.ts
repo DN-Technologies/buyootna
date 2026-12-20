@@ -1,6 +1,10 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
 
-import { sharedSearches } from '../preferences/shared-searches';
+import type { MatchableProperty } from '../../alerts/alert-matching.util';
+import {
+  type SharedSearch,
+  sharedSearches,
+} from '../preferences/shared-searches';
 import { bestMatch, compareMatches, type SourceMatch } from './match-rules';
 
 type Db = PrismaClient | Prisma.TransactionClient;
@@ -9,7 +13,8 @@ export interface ClientMatch extends SourceMatch {
   clientId: string;
 }
 
-const LISTING_SELECT = {
+/** What matching reads of a listing, and whether it's live. */
+export const MATCH_LISTING_SELECT = {
   status: true,
   type: true,
   category: true,
@@ -24,6 +29,58 @@ const LISTING_SELECT = {
   requiredYear: true,
   startDate: true,
 } satisfies Prisma.PropertySelect;
+
+const ENTRY_SELECT = {
+  id: true,
+  clientIdentityId: true,
+  createdAt: true,
+  preference: true,
+} satisfies Prisma.CompanyClientSelect;
+type MatchEntry = Prisma.CompanyClientGetPayload<{
+  select: typeof ENTRY_SELECT;
+}>;
+
+/** What the business may match with: its notes and the shares on now. */
+export interface MatchBook {
+  entries: MatchEntry[];
+  // By customer persona
+  searches: Map<string, SharedSearch[]>;
+}
+
+/** `clientIds` reads those entries of the business's book only. */
+export async function loadMatchBook(
+  db: Db,
+  businessId: string,
+  clientIds?: string[],
+): Promise<MatchBook> {
+  const [entries, searches] = await Promise.all([
+    db.companyClient.findMany({
+      where: {
+        companyIdentityId: businessId,
+        ...(clientIds ? { id: { in: clientIds } } : {}),
+      },
+      select: ENTRY_SELECT,
+    }),
+    sharedSearches(db, businessId),
+  ]);
+  return { entries, searches };
+}
+
+/** The book's entries a live listing suits, unordered, each with why. */
+export function matchBook(
+  listing: MatchableProperty,
+  { entries, searches }: MatchBook,
+): { entry: MatchEntry; match: SourceMatch }[] {
+  return entries.flatMap((entry) => {
+    const persona = entry.clientIdentityId;
+    const match = bestMatch(
+      listing,
+      entry.preference,
+      (persona && searches.get(persona)) || [],
+    );
+    return match ? [{ entry, match }] : [];
+  });
+}
 
 /**
  * The clients of the business's book one of its listings suits now, best
@@ -41,25 +98,13 @@ export async function matchingClients(
 ): Promise<ClientMatch[] | null> {
   const listing = await db.property.findFirst({
     where: { id: propertyId, identityId: businessId },
-    select: LISTING_SELECT,
+    select: MATCH_LISTING_SELECT,
   });
   if (!listing) return null;
   if (listing.status !== 'ACTIVE') return [];
 
-  const [rows, searches, events] = await Promise.all([
-    db.companyClient.findMany({
-      where: {
-        companyIdentityId: businessId,
-        ...(clientIds ? { id: { in: clientIds } } : {}),
-      },
-      select: {
-        id: true,
-        clientIdentityId: true,
-        createdAt: true,
-        preference: true,
-      },
-    }),
-    sharedSearches(db, businessId),
+  const [book, events] = await Promise.all([
+    loadMatchBook(db, businessId, clientIds),
     db.storyEvent.groupBy({
       by: ['actorIdentityId'],
       where: { businessIdentityId: businessId },
@@ -70,18 +115,15 @@ export async function matchingClients(
     events.map((e) => [e.actorIdentityId, e._max.createdAt?.getTime() ?? 0]),
   );
 
-  return rows
-    .flatMap((r) => {
-      const persona = r.clientIdentityId;
-      const match = bestMatch(
-        listing,
-        r.preference,
-        (persona && searches.get(persona)) || [],
-      );
-      if (!match) return [];
-      const lastEventAt = (persona && lastEventOf.get(persona)) || 0;
-      return [{ ...match, clientId: r.id, lastEventAt, addedAt: r.createdAt }];
-    })
+  return matchBook(listing, book)
+    .map(({ entry, match }) => ({
+      ...match,
+      clientId: entry.id,
+      lastEventAt:
+        (entry.clientIdentityId && lastEventOf.get(entry.clientIdentityId)) ||
+        0,
+      addedAt: entry.createdAt,
+    }))
     .sort(
       (a, b) =>
         compareMatches(a, b) ||
