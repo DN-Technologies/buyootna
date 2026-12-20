@@ -37,4 +37,4 @@ export function qualifiesPrice(text?: string | null): boolean {
 }
 
 export const PRICE_QUALIFIER_MESSAGE =
-  t('وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر واضحاً ومحدداً، ولا يجوز إضافة كلمات مثل «حد» أو «سوم» أو «مراجعة» إليه. احذفها من تفاصيل الإعلان.');
+  t('property.priceMustBeClear');

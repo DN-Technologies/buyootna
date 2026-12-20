@@ -1,7 +1,9 @@
-import common from '../en/common.json';
-import locations from '../en/locations.json';
-import propertyCategories from '../en/propertyCategories.json';
-import serviceCatalog from '../en/serviceCatalog.json';
+import arLocations from '../ar/locations.json';
+import arPropertyCategories from '../ar/propertyCategories.json';
+import arServiceCatalog from '../ar/serviceCatalog.json';
+import enLocations from '../en/locations.json';
+import enPropertyCategories from '../en/propertyCategories.json';
+import enServiceCatalog from '../en/serviceCatalog.json';
 
 type Lang = 'ar' | 'en';
 
@@ -56,7 +58,8 @@ describe('English names of the services catalogue', () => {
       const name = en.catalog.serviceName(value);
       expect([value, name]).toEqual([value, expect.not.stringMatching(ARABIC)]);
     }
-    expect(Object.keys(serviceCatalog).sort()).toEqual([...catalogValues].sort());
+    // ar/serviceCatalog.json holds each stored value once, under an English key
+    expect(Object.values(arServiceCatalog).sort()).toEqual([...catalogValues].sort());
   });
 
   it('shows English in the pickers but keeps the Arabic as the value', () => {
@@ -99,7 +102,7 @@ describe('English names of the governorates and areas', () => {
       expect([item.id, name]).toEqual([item.id, expect.not.stringMatching(ARABIC)]);
       expect(en.places.placeName(item.label)).toBe(name);
     }
-    expect(Object.keys(locations).sort()).toEqual(
+    expect(Object.values(arLocations).sort()).toEqual(
       [...new Set(places.map((p) => p.label))].sort(),
     );
   });
@@ -129,6 +132,7 @@ describe('English names of the property categories', () => {
     expect(en.categories.PROPERTY_CATEGORIES).toEqual(ar.categories.PROPERTY_CATEGORIES);
     expect(en.categories.RENTAL_STATUSES).toEqual(['مؤجرة بالكامل', 'مؤجرة جزئياً', 'غير مؤجرة']);
     expect(en.categories.categoryName('مكتب')).toBe('Office');
+    expect(en.categories.categoryName('غير معروف')).toBe('غير معروف');
     for (const label of categoryLabels) expect(ar.categories.categoryName(label)).toBe(label);
     for (const status of ar.categories.RENTAL_STATUSES) {
       expect(ar.categories.rentalStatusName(status)).toBe(status);
@@ -136,14 +140,20 @@ describe('English names of the property categories', () => {
   });
 });
 
-describe('the English files together', () => {
-  it('never give one Arabic key two English meanings', () => {
-    const seen = new Map<string, string>();
-    for (const file of [common, serviceCatalog, locations, propertyCategories]) {
-      for (const [key, value] of Object.entries(file as Record<string, string>)) {
-        if (seen.has(key)) expect([key, value]).toEqual([key, seen.get(key)]);
-        seen.set(key, value);
-      }
-    }
+describe('the data files', () => {
+  it('have the same English keys in Arabic and English', () => {
+    const keys = (o: object): string[] =>
+      Object.entries(o).flatMap(([k, v]) =>
+        typeof v === 'string' ? [k] : keys(v).map((sub) => `${k}.${sub}`),
+      );
+    expect(keys(enServiceCatalog)).toEqual(keys(arServiceCatalog));
+    expect(keys(enLocations)).toEqual(keys(arLocations));
+    expect(keys(enPropertyCategories)).toEqual(keys(arPropertyCategories));
+    for (const key of keys(arServiceCatalog)) expect(key).toMatch(/^[a-z][a-zA-Z0-9]*$/);
+  });
+
+  it('show a value outside the lists as it is', () => {
+    expect(en.catalog.serviceName('خدمة جديدة')).toBe('خدمة جديدة');
+    expect(en.places.placeName('منطقة جديدة')).toBe('منطقة جديدة');
   });
 });

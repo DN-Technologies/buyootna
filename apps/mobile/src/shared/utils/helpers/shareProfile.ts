@@ -19,7 +19,7 @@ export async function shareProfile({ id, type, name }: SharedProfile): Promise<v
   try {
     await Share.share({
       title: name,
-      message: t('تابع {{name}} على بيوتنا\n{{link}}', { name, link: providerLink(type, id) }),
+      message: t('profile.shareMessage', { name, link: providerLink(type, id) }),
     });
   } catch (error) {
     console.warn('Sharing the profile failed:', error);

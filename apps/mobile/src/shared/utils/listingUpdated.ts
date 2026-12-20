@@ -10,7 +10,7 @@ import { t } from '@/shared/i18n';
 type Listener = () => void;
 const listeners = new Set<Listener>();
 
-export const LISTING_UPDATED_MESSAGE = t('تم تحديث بيانات الإعلان بنجاح.');
+export const LISTING_UPDATED_MESSAGE = t('property.adUpdated');
 
 /** Called once the edit is saved. */
 export function notifyListingUpdated() {

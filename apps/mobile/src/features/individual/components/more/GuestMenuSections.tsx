@@ -80,7 +80,7 @@ export default function GuestMenuSections({
       )}
 
       {languageChoice.visible && (
-        <MenuSection title={t('اللغة')}>
+        <MenuSection title={t('settings.language.title')}>
           <LanguageMenuItem
             label={languageChoice.label}
             onPress={languageChoice.choose}

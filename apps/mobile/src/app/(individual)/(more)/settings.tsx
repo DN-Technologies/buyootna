@@ -65,7 +65,7 @@ export default function SettingsScreen() {
               onNotifications={() => router.push('/notifications')}
             />
             {languageChoice.visible && (
-              <SettingsSection title={t('اللغة')}>
+              <SettingsSection title={t('settings.language.title')}>
                 <LanguageMenuItem
                   label={languageChoice.label}
                   onPress={languageChoice.choose}

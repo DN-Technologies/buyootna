@@ -1,0 +1,11 @@
+{
+  "network": "Please check your internet connection and try again.",
+  "serverUnavailable": "The service is temporarily unavailable. Please try again shortly.",
+  "paymentFailed": "Something went wrong while processing the payment.",
+  "permission": {
+    "camera": "Allow the app to use the camera to take a photo. You can turn this on in Settings.",
+    "microphone": "Allow the app to use the microphone to record a voice message. You can turn this on in Settings.",
+    "title": "Permission needed",
+    "openSettings": "Open Settings"
+  }
+}

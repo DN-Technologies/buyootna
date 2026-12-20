@@ -4,13 +4,13 @@ import { formatMessageTime } from '@/shared/utils/chatDate';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 const WEEKDAYS = [
-  t('الأحد'),
-  t('الإثنين'),
-  t('الثلاثاء'),
-  t('الأربعاء'),
-  t('الخميس'),
-  t('الجمعة'),
-  t('السبت'),
+  t('time.weekday.sunday'),
+  t('time.weekday.monday'),
+  t('time.weekday.tuesday'),
+  t('time.weekday.wednesday'),
+  t('time.weekday.thursday'),
+  t('time.weekday.friday'),
+  t('time.weekday.saturday'),
 ];
 
 /** "الخميس 15/10" on this device. */
@@ -27,17 +27,17 @@ export function formatAppointment(iso?: string | null): string {
 }
 
 export const OFFER_PERIOD_LABELS: Record<OfferPeriod, string> = {
-  TOTAL: t('إجمالي'),
-  MONTHLY: t('شهري'),
-  YEARLY: t('سنوي'),
+  TOTAL: t('chat.offerPeriod.total'),
+  MONTHLY: t('chat.offerPeriod.monthly'),
+  YEARLY: t('chat.offerPeriod.yearly'),
 };
 
 /** "250,000 د.ك / شهرياً". */
 export function formatOffer(amount?: number | null, period?: OfferPeriod | null) {
   if (amount == null) return '';
   const suffix =
-    period === 'MONTHLY' ? t(' / شهرياً') : period === 'YEARLY' ? t(' / سنوياً') : '';
-  return t('{{amount}} د.ك', { amount: formatNumber(amount) }) + suffix;
+    period === 'MONTHLY' ? t('chat.offerPeriod.perMonth') : period === 'YEARLY' ? t('chat.offerPeriod.perYear') : '';
+  return t('common.amountKwd', { amount: formatNumber(amount) }) + suffix;
 }
 
 /** "📅 موعد معاينة: الخميس 15/10 · 4:30 م" / "💰 عرض سعر: 250,000 د.ك". */
@@ -45,18 +45,18 @@ export function proposalPreview(p?: ChatProposal | null, type?: string): string 
   const kind = p?.kind ?? type;
   if (kind === 'APPOINTMENT') {
     const when = formatAppointment(p?.scheduledAt);
-    return when ? t('📅 موعد معاينة: {{when}}', { when }) : t('📅 موعد معاينة');
+    return when ? t('chat.preview.appointmentAt', { when }) : t('chat.preview.appointment');
   }
   const amount = formatOffer(p?.amount, p?.period);
-  return amount ? t('💰 عرض سعر: {{amount}}', { amount }) : t('💰 عرض سعر');
+  return amount ? t('chat.preview.offerOf', { amount }) : t('chat.preview.offer');
 }
 
 export const PROPOSAL_STATUS_LABELS: Record<ChatProposal['status'], string> = {
-  PENDING: t('بانتظار الرد'),
-  ACCEPTED: t('مقبول'),
-  DECLINED: t('مرفوض'),
-  COUNTERED: t('تم الرد بعرض مقابل'),
-  CANCELLED: t('ملغي'),
+  PENDING: t('chat.proposalStatus.pending'),
+  ACCEPTED: t('chat.proposalStatus.accepted'),
+  DECLINED: t('chat.proposalStatus.declined'),
+  COUNTERED: t('chat.proposalStatus.countered'),
+  CANCELLED: t('chat.proposalStatus.cancelled'),
 };
 
 /** Maps app links for a pin. */

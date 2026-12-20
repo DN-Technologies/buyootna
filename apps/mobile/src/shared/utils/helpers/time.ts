@@ -8,20 +8,20 @@ export function formatTimeAgo(isoDate: string): string {
 
   const seconds = Math.max(0, (Date.now() - date.getTime()) / 1000);
 
-  if (seconds < 60) return t('الآن');
+  if (seconds < 60) return t('time.justNow');
 
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return t('منذ {{count}} دقيقة', { count: minutes });
+  if (minutes < 60) return t('time.minutesAgo', { count: minutes });
 
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return t('منذ {{count}} ساعة', { count: hours });
+  if (hours < 24) return t('time.hoursAgo', { count: hours });
 
   const days = Math.floor(hours / 24);
-  if (days < 30) return t('منذ {{count}} يوم', { count: days });
+  if (days < 30) return t('time.daysAgo', { count: days });
 
   const months = Math.floor(days / 30);
-  if (months < 12) return t('منذ {{count}} شهر', { count: months });
+  if (months < 12) return t('time.monthsAgo', { count: months });
 
   const years = Math.floor(months / 12);
-  return t('منذ {{count}} سنة', { count: years });
+  return t('time.yearsAgo', { count: years });
 }

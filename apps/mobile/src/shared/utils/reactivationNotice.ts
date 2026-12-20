@@ -8,8 +8,8 @@ import { showAlert } from '@/shared/utils/alert';
 export function notifyIfReactivated(loginResponse: { reactivated?: boolean }) {
   if (loginResponse?.reactivated) {
     showAlert(
-      t('مرحباً بعودتك'),
-      t('تم إعادة تفعيل حسابك، وعادت إعلاناتك وخدماتك للظهور.'),
+      t('account.welcomeBack'),
+      t('account.reactivated'),
     );
   }
 }

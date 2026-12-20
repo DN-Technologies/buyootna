@@ -8,5 +8,5 @@ import { t } from '@/shared/i18n';
  * The formats, then the size, each on its own line, and no brackets.
  */
 export function uploadFormatsHint(formats = 'SVG, JPG, PNG'): string {
-  return t('الصيغ المدعومة: {{formats}}\nبحد أقصى 10 ميجا لكل ملف', { formats });
+  return t('media.uploadHint', { formats });
 }

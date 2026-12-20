@@ -21,9 +21,9 @@ export function isReactivationDeclined(error: unknown): boolean {
 
 function askToReactivate(message: string): Promise<boolean> {
   return new Promise((resolve) => {
-    showAlert(t('الحساب معطل مؤقتاً'), message, [
-      { text: t('لا'), style: 'cancel', onPress: () => resolve(false) },
-      { text: t('نعم، إعادة التفعيل'), onPress: () => resolve(true) },
+    showAlert(t('account.deactivatedTitle'), message, [
+      { text: t('common.no'), style: 'cancel', onPress: () => resolve(false) },
+      { text: t('account.yesReactivate'), onPress: () => resolve(true) },
     ]);
   });
 }

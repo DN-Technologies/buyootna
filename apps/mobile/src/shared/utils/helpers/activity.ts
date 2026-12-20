@@ -23,7 +23,7 @@ export function formatPresence(
   presence?: IdentityPresence | null,
 ): { label: string; isOnline: boolean } | null {
   if (!presence) return null;
-  if (presence.isOnline) return { label: t('نشط الآن'), isOnline: true };
+  if (presence.isOnline) return { label: t('profile.presence.activeNow'), isOnline: true };
   if (!presence.lastSeenAt) return null;
 
   const seenAt = new Date(presence.lastSeenAt).getTime();
@@ -33,18 +33,18 @@ export function formatPresence(
   }
   // Under a minute (formatTimeAgo's «الآن») reads «نشط الآن»; by the time,
   // not the words, which change with the language
-  if (Date.now() - seenAt < 60 * 1000) return { label: t('نشط الآن'), isOnline: false };
+  if (Date.now() - seenAt < 60 * 1000) return { label: t('profile.presence.activeNow'), isOnline: false };
   // formatTimeAgo -> "منذ 3 ساعة"
-  return { label: t('نشط {{ago}}', { ago: formatTimeAgo(presence.lastSeenAt) }), isOnline: false };
+  return { label: t('profile.presence.activeAgo', { ago: formatTimeAgo(presence.lastSeenAt) }), isOnline: false };
 }
 
 /** Median reply time as a stable bucket, or null when there's too little data. */
 export function formatResponseTime(rt?: ResponseTime | null): string | null {
   if (!rt) return null;
   const minutes = rt.medianSeconds / 60;
-  if (minutes < 15) return t('خلال دقائق');
-  if (minutes < 60) return t('خلال ساعة');
-  if (minutes < 6 * 60) return t('خلال ساعات');
-  if (minutes < 24 * 60) return t('خلال يوم');
-  return t('أكثر من يوم');
+  if (minutes < 15) return t('profile.responseTime.withinMinutes');
+  if (minutes < 60) return t('profile.responseTime.withinHour');
+  if (minutes < 6 * 60) return t('profile.responseTime.withinHours');
+  if (minutes < 24 * 60) return t('profile.responseTime.withinDay');
+  return t('profile.responseTime.moreThanDay');
 }

@@ -2,6 +2,8 @@
 // apps/api/src/features/properties/property-category-fields.ts -- change both.
 
 import { t } from '@/shared/i18n';
+import arPropertyCategories from '@/shared/i18n/ar/propertyCategories.json';
+import { keysOfValues } from '@/shared/i18n/resources';
 
 export type CategoryListingType = 'sell' | 'rent' | 'exchange';
 
@@ -164,16 +166,22 @@ export const RENTAL_STATUSES = ['مؤجرة بالكامل', 'مؤجرة جزئ�
 
 /**
  * A category's or land use's label as the user reads it: the Arabic itself,
- * or its English in English (i18n/en/propertyCategories.json, under the
- * «category» context: «مكتب» here is office space, not a real estate
- * office).
+ * or its English in English (i18n/en/propertyCategories.json, under
+ * «category»: «مكتب» here is office space, not a real estate office).
  * Display only: the API gets the id or apiValue.
  */
-export const categoryName = (label: string): string =>
-  t(label, { context: 'category' });
+const CATEGORY_KEYS = keysOfValues(arPropertyCategories.category);
+export const categoryName = (label: string): string => {
+  const key = CATEGORY_KEYS.get(label);
+  return key ? t(`propertyCategories.category.${key}`) : label;
+};
 
 /** A حالة التأجير choice as shown; the Arabic is what is saved. */
-export const rentalStatusName = (status: string): string => t(status);
+const RENTAL_STATUS_KEYS = keysOfValues(arPropertyCategories.rentalStatus);
+export const rentalStatusName = (status: string): string => {
+  const key = RENTAL_STATUS_KEYS.get(status);
+  return key ? t(`propertyCategories.rentalStatus.${key}`) : status;
+};
 
 /**
  * Whether an ad gets the house icon (بيت or فيلا): by the API's category

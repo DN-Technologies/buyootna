@@ -1,0 +1,42 @@
+{
+  "attachments": {
+    "uploadTooLarge": "حجم الملف أكبر من الحد المسموح به ({{max}} ميجابايت للفيديو)",
+    "tooMany": "يمكن إرسال {{max}} ملفات كحد أقصى في المرة الواحدة",
+    "videoTooLong": "مدة الفيديو أطول من الحد المسموح به ({{minutes}} دقيقة)",
+    "videoTooLarge": "حجم الفيديو يتجاوز الحد المسموح به (الحد الأقصى {{max}} ميجابايت)",
+    "fileTooLarge": "حجم {{name}} أكبر من {{max}} ميجابايت",
+    "unsupportedType": "نوع الملف غير مدعوم. المسموح: PDF و Word و Excel"
+  },
+  "preview": {
+    "start": "بدء المحادثة",
+    "location": "📍 موقع",
+    "video": "🎥 فيديو",
+    "voiceWithDuration": "🎤 رسالة صوتية ({{duration}})",
+    "voice": "🎤 رسالة صوتية",
+    "photos_other": "📷 {{count}} صور",
+    "photo": "📷 صورة",
+    "property": "🏠 مشاركة عقار",
+    "appointmentAt": "📅 موعد معاينة: {{when}}",
+    "appointment": "📅 موعد معاينة",
+    "offerOf": "💰 عرض سعر: {{amount}}",
+    "offer": "💰 عرض سعر"
+  },
+  "offerPeriod": {
+    "total": "إجمالي",
+    "monthly": "شهري",
+    "yearly": "سنوي",
+    "perMonth": " / شهرياً",
+    "perYear": " / سنوياً"
+  },
+  "proposalStatus": {
+    "pending": "بانتظار الرد",
+    "accepted": "مقبول",
+    "declined": "مرفوض",
+    "countered": "تم الرد بعرض مقابل",
+    "cancelled": "ملغي"
+  },
+  "file": {
+    "cantOpenHere": "لا يمكن فتح الملف على هذا الجهاز",
+    "openFailed": "تعذر فتح الملف، حاول مرة أخرى"
+  }
+}

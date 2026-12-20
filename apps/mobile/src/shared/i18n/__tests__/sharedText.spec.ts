@@ -14,12 +14,14 @@ function helpers(lng: 'ar' | 'en') {
       ...jest.requireActual('@/shared/i18n/language'),
       language: lng,
     }));
+    /* eslint-disable @typescript-eslint/no-require-imports -- loaded after the mock */
     mods = {
       time: require('@/shared/utils/helpers/time'),
       activity: require('@/shared/utils/helpers/activity'),
       chatDate: require('@/shared/utils/chatDate'),
       property: require('@/shared/utils/helpers/property'),
     };
+    /* eslint-enable @typescript-eslint/no-require-imports */
   });
   return mods;
 }
@@ -58,7 +60,7 @@ describe('shared text', () => {
     const seen = { isOnline: false, lastSeenAt: ago(3 * 60 * MINUTE) };
     expect(ar.activity.formatPresence(seen)?.label).toBe('نشط منذ 3 ساعة');
     expect(en.activity.formatPresence(seen)?.label).toBe('Active 3 hours ago');
-    expect(en.activity.formatResponseTime({ medianSeconds: 60 })).toBe('Within minutes');
+    expect(en.activity.formatResponseTime({ medianSeconds: 60, sampleSize: 5 })).toBe('Within minutes');
   });
 
   it('writes chat times and days in the language', () => {

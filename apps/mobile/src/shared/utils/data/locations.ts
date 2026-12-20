@@ -1,4 +1,6 @@
 import { t } from '@/shared/i18n';
+import arLocations from '@/shared/i18n/ar/locations.json';
+import { keysOfValues } from '@/shared/i18n/resources';
 
 export interface LocationItem {
   id: string;
@@ -581,8 +583,13 @@ export const AREAS: Record<string, LocationItem[]> = {
 
 /**
  * A governorate or area as the user reads it: the Arabic itself, or its
- * English in English (i18n/en/locations.json). Display only: requests,
- * search and saved places keep the Arabic label or the id.
+ * English in English (i18n/en/locations.json, by the key of the Arabic in
+ * ar/locations.json). Display only: requests, search and saved places keep
+ * the Arabic label or the id. A name not in the list shows as it is.
  */
-export const placeName = (item: LocationItem | string): string =>
-  t(typeof item === 'string' ? item : item.label);
+const PLACE_KEYS = keysOfValues(arLocations);
+export const placeName = (item: LocationItem | string): string => {
+  const label = typeof item === 'string' ? item : item.label;
+  const key = PLACE_KEYS.get(label);
+  return key ? t(`locations.${key}`) : label;
+};

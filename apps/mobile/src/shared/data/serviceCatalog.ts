@@ -9,6 +9,8 @@
 // specialties and types are stored as these strings.
 
 import { t } from '@/shared/i18n';
+import arServiceCatalog from '@/shared/i18n/ar/serviceCatalog.json';
+import { keysOfValues } from '@/shared/i18n/resources';
 
 export interface CatalogSpecialty {
   specialty: string;
@@ -487,10 +489,15 @@ export const OTHER_TYPE = 'اخرى';
 
 /**
  * A specialty or request type as the user reads it: the Arabic itself, or
- * its English in English (i18n/en/serviceCatalog.json). Display only: what
- * is stored, sent and matched is always the Arabic.
+ * its English in English (i18n/en/serviceCatalog.json, by the key of the
+ * Arabic in ar/serviceCatalog.json). Display only: what is stored, sent and
+ * matched is always the Arabic. A value not in the catalogue shows as it is.
  */
-export const serviceName = (value: string): string => t(value);
+const SERVICE_KEYS = keysOfValues(arServiceCatalog);
+export const serviceName = (value: string): string => {
+  const key = SERVICE_KEYS.get(value);
+  return key ? t(`serviceCatalog.${key}`) : value;
+};
 
 /** The listed types of a specialty, without الكل / اخرى. */
 export const listedTypes = (specialty: string): string[] =>

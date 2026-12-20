@@ -170,7 +170,7 @@ export function uploadRefusal(error: unknown): string | null {
     ?.response;
   if (!response) return null;
   if (response.status === 413) {
-    return t('حجم الملف أكبر من الحد المسموح به ({{max}} ميجابايت للفيديو)', {
+    return t('chat.attachments.uploadTooLarge', {
       max: VIDEO_MAX_BYTES / MB,
     });
   }
@@ -182,24 +182,24 @@ export function uploadRefusal(error: unknown): string | null {
 /** Why these files can't be sent, or null when they're fine. */
 export function attachmentsProblem(files: LocalAttachment[]): string | null {
   if (files.length > MAX_CHAT_ATTACHMENTS) {
-    return t('يمكن إرسال {{max}} ملفات كحد أقصى في المرة الواحدة', {
+    return t('chat.attachments.tooMany', {
       max: MAX_CHAT_ATTACHMENTS,
     });
   }
   for (const f of files) {
     const max = MAX_BYTES[f.kind];
     if (f.kind === 'VIDEO' && (f.durationMs ?? 0) > (VIDEO_MAX_SECONDS + 1) * 1000) {
-      return t('مدة الفيديو أطول من الحد المسموح به ({{minutes}} دقيقة)', {
+      return t('chat.attachments.videoTooLong', {
         minutes: VIDEO_MAX_SECONDS / 60,
       });
     }
     if (f.size && f.size > max) {
       return f.kind === 'VIDEO'
-        ? t('حجم الفيديو يتجاوز الحد المسموح به (الحد الأقصى {{max}} ميجابايت)', { max: max / MB })
-        : t('حجم {{name}} أكبر من {{max}} ميجابايت', { name: f.name, max: max / MB });
+        ? t('chat.attachments.videoTooLarge', { max: max / MB })
+        : t('chat.attachments.fileTooLarge', { name: f.name, max: max / MB });
     }
     if (f.kind === 'FILE' && !DOCUMENT_TYPES.includes(f.mimeType)) {
-      return t('نوع الملف غير مدعوم. المسموح: PDF و Word و Excel');
+      return t('chat.attachments.unsupportedType');
     }
   }
   return null;
@@ -256,25 +256,25 @@ export function lastMessagePreview(
     proposal?: ChatProposal | null;
   } | null,
 ): string {
-  if (!last) return t('بدء المحادثة');
+  if (!last) return t('chat.preview.start');
   if (last.type === 'LOCATION') {
     const label = last.locationLabel ?? last.location?.label;
-    return label ? `📍 ${label}` : t('📍 موقع');
+    return label ? `📍 ${label}` : t('chat.preview.location');
   }
   if (last.type === 'APPOINTMENT' || last.type === 'OFFER') {
     return proposalPreview(last.proposal, last.type);
   }
-  if (last.type === 'VIDEO') return t('🎥 فيديو');
+  if (last.type === 'VIDEO') return t('chat.preview.video');
   if (last.type === 'VOICE') {
     return last.attachmentDurationMs
-      ? t('🎤 رسالة صوتية ({{duration}})', { duration: formatDuration(last.attachmentDurationMs) })
-      : t('🎤 رسالة صوتية');
+      ? t('chat.preview.voiceWithDuration', { duration: formatDuration(last.attachmentDurationMs) })
+      : t('chat.preview.voice');
   }
   const count = last.attachmentsCount ?? 0;
   if (last.type === 'FILE') {
-    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : t('ملف')}`;
+    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : t('common.file')}`;
   }
-  if (last.type === 'IMAGE') return count > 1 ? t('📷 {{count}} صور', { count }) : t('📷 صورة');
-  if (last.type === 'PROPERTY') return t('🏠 مشاركة عقار');
+  if (last.type === 'IMAGE') return count > 1 ? t('chat.preview.photos', { count }) : t('chat.preview.photo');
+  if (last.type === 'PROPERTY') return t('chat.preview.property');
   return last.content || '';
 }

@@ -23,10 +23,10 @@ export interface CategoryDetailEntry {
   value: string;
 }
 
-const yesNo = (value?: boolean | null) => (value ? t('نعم') : t('لا'));
+const yesNo = (value?: boolean | null) => (value ? t('common.yes') : t('common.no'));
 const amount = (value?: number | string | null) => {
   const n = typeof value === 'string' ? parseFloat(value) : value;
-  return n ? t('{{amount}} د.ك', { amount: formatNumber(n) }) : null;
+  return n ? t('common.amountKwd', { amount: formatNumber(n) }) : null;
 };
 
 /**
@@ -48,25 +48,25 @@ export function categoryDetailEntries(
 
   if (fields.floorNumber) {
     add(
-      t('رقم الدور'),
-      values.floorNumber === 0 ? t('الأرضي') : values.floorNumber,
+      t('property.floor'),
+      values.floorNumber === 0 ? t('property.ground') : values.floorNumber,
     );
   }
   if (fields.apartments) {
-    add(t('عدد الشقق'), values.apartmentsCount || null);
-    add(t('حالة التأجير'), values.rentalStatus);
+    add(t('property.apartmentsCount'), values.apartmentsCount || null);
+    add(t('property.rentalStatus'), values.rentalStatus);
   }
   if (fields.landUse) {
-    add(t('نوع التخصيص'), landUseLabel(values.landUse));
-    add(t('حالة التخصيص'), values.allocationStatus);
+    add(t('property.landUse'), landUseLabel(values.landUse));
+    add(t('property.allocationStatus'), values.allocationStatus);
   }
   if (fields.units) {
-    add(t('عدد الوحدات أو المحلات'), values.unitsCount || null);
-    add(t('الدخل الشهري'), amount(values.monthlyIncome));
+    add(t('property.unitsCount'), values.unitsCount || null);
+    add(t('property.monthlyIncome'), amount(values.monthlyIncome));
   }
   if (fields.farm) {
-    add(t('مزروعة'), yesNo(values.isCultivated));
-    add(t('مبنية'), yesNo(values.isBuilt));
+    add(t('property.cultivated'), yesNo(values.isCultivated));
+    add(t('property.built'), yesNo(values.isBuilt));
   }
   return entries;
 }

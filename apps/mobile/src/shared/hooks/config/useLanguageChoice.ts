@@ -17,25 +17,25 @@ export function useLanguageChoice() {
   const change = async () => {
     if (storyPostBusy(useStoryUploadStore.getState().post)) {
       showAlert(
-        t('تعذر تغيير اللغة'),
-        t('انتظر حتى ينتهي نشر القصة، ثم غيّر اللغة.'),
+        t('settings.language.failed'),
+        t('settings.language.waitForStory'),
       );
       return;
     }
     try {
       await switchLanguage(isEnglish ? 'ar' : 'en');
     } catch {
-      showAlert(t('تعذر تغيير اللغة'), t('يرجى المحاولة مرة أخرى.'));
+      showAlert(t('settings.language.failed'), t('common.pleaseTryAgain'));
     }
   };
 
   const choose = () =>
     showAlert(
-      t('تغيير اللغة'),
-      t('سيُعاد تشغيل التطبيق لتغيير اللغة.'),
+      t('settings.language.change'),
+      t('settings.language.restartNotice'),
       [
-        { text: t('إلغاء'), style: 'cancel' },
-        { text: t('تغيير'), onPress: () => void change() },
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('settings.language.confirm'), onPress: () => void change() },
       ],
     );
 

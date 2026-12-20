@@ -8,7 +8,8 @@ import { useLanguageChoice } from '../useLanguageChoice';
 
 const mockState = { isEnglish: false, busy: false };
 jest.mock('@/shared/i18n', () => ({
-  t: (text: string) => text,
+  // The real text, in Arabic
+  t: jest.requireActual('@/shared/i18n').t,
   get isEnglish() {
     return mockState.isEnglish;
   },

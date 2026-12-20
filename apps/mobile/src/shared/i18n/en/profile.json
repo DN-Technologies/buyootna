@@ -1,0 +1,14 @@
+{
+  "presence": {
+    "activeNow": "Active now",
+    "activeAgo": "Active {{ago}}"
+  },
+  "responseTime": {
+    "withinMinutes": "Within minutes",
+    "withinHour": "Within an hour",
+    "withinHours": "Within hours",
+    "withinDay": "Within a day",
+    "moreThanDay": "More than a day"
+  },
+  "shareMessage": "Follow {{name}} on Buyootna\n{{link}}"
+}

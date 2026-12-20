@@ -2,14 +2,21 @@
 // Checks the app's text against src/shared/i18n (docs/ai/architecture.md,
 // "Languages"). CI: pnpm --filter buyootna lint:i18n
 //
-// 1. In a finished folder, Arabic outside t('…') fails: a string, a template
-//    string or JSX text. A stored or sent value (a specialty, a request type)
-//    stays Arabic with `// i18n-ok: <why>` on its line or the line above.
-// 2. Every t('…') in the app has its English in en/*.json: «…_context» for
-//    a context, «…_one» and «…_other» for a count.
-// 3. Every English entry is used, and has the same {{values}} as its Arabic.
+// 1. In a finished folder, Arabic outside the ar/*.json files fails: a
+//    string, a template string or JSX text. A stored or sent value (a
+//    specialty, a request type) stays Arabic with `// i18n-ok: <why>` on its
+//    line or the line above.
+// 2. t() takes a written-out English key, «feature.group.name», whose first
+//    part is the file: ar/<feature>.json and en/<feature>.json. A context
+//    reads «…_<context>», a count «…_one» / «…_other».
+// 3. Every key has its Arabic: missing, the screen would show the key.
+// 4. Every key has its English: missing, English shows the Arabic.
+// 5. Every Arabic entry is used; every English entry has an Arabic one, with
+//    the same {{values}}.
+// 6. ar/ and en/ have the same files, all loaded in i18n/resources.ts.
 //
-// --missing prints the texts without English as JSON, to draft them.
+// --missing prints the keys without English as JSON, with their Arabic, to
+// draft them.
 //
 // A folder is added to FINISHED when its feature has been through phase 4.
 
@@ -39,12 +46,13 @@ const NOT_FINISHED = [
   'src/shared/utils/placeAddress.ts',
 ];
 
-// Looked up with a value, t(value), rather than written out: not "unused"
-const LOOKED_UP = ['serviceCatalog.json', 'locations.json', 'propertyCategories.json'];
+// Looked up by the stored value, t(`serviceCatalog.${key}`): not "unused"
+const LOOKED_UP = ['serviceCatalog', 'locations', 'propertyCategories'];
 
 // Arabic letters; Arabic-Indic digits alone are not text
 const ARABIC = /[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
-const PLURAL_SUFFIXES = ['zero', 'one', 'two', 'few', 'many', 'other'];
+const KEY = /^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*)+$/;
+const PLURAL = /_(zero|one|two|few|many|other)$/;
 
 const rel = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 const under = (file, dirs) => dirs.some((d) => file === d || file.startsWith(`${d}/`));
@@ -62,7 +70,7 @@ function sourceFiles(dir, out = []) {
 }
 
 const errors = [];
-const used = new Map(); // key (with its context) -> { where, arabic }
+const used = new Map(); // key (with its context) -> where
 const usedPlural = new Set(); // keys used with a count
 
 function report(sf, node, message) {
@@ -70,15 +78,11 @@ function report(sf, node, message) {
   errors.push(`${rel(sf.fileName)}:${line + 1}:${character + 1}  ${message}`);
 }
 
-function isT(node) {
-  return ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't';
-}
+const isT = (node) =>
+  ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't';
 
-function literalText(node) {
-  return node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
-    ? node.text
-    : null;
-}
+const literalText = (node) =>
+  node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) ? node.text : null;
 
 function prop(obj, name) {
   if (!obj || !ts.isObjectLiteralExpression(obj)) return undefined;
@@ -92,11 +96,18 @@ function prop(obj, name) {
 }
 
 function recordT(sf, call) {
-  const key = literalText(call.arguments[0]);
+  const arg = call.arguments[0];
+  const key = literalText(arg);
   if (key === null) {
-    if (call.arguments[0] && ARABIC.test(call.arguments[0].getText(sf))) {
-      report(sf, call, 't() takes the Arabic as a plain string, with {{values}} as its second argument');
+    // A data name looked up by its stored value
+    const head = arg && ts.isTemplateExpression(arg) ? arg.head.text : '';
+    if (!LOOKED_UP.some((ns) => head.startsWith(`${ns}.`))) {
+      report(sf, call, 't() takes a written-out key, so it can be checked');
     }
+    return;
+  }
+  if (!KEY.test(key)) {
+    report(sf, call, `not a key: «${key.slice(0, 50)}» (feature.group.name, in English)`);
     return;
   }
   const options = call.arguments[1];
@@ -105,13 +116,13 @@ function recordT(sf, call) {
   if (context) {
     const value = ts.isPropertyAssignment(context) ? literalText(context.initializer) : null;
     if (value === null) {
-      report(sf, call, 'a context is a plain string, so its English can be checked');
+      report(sf, call, 'a context is a plain string, so its key can be checked');
       return;
     }
     full = `${key}_${value}`;
   }
   const where = `${rel(sf.fileName)}:${sf.getLineAndCharacterOfPosition(call.getStart(sf)).line + 1}`;
-  if (!used.has(full)) used.set(full, { where, arabic: key });
+  if (!used.has(full)) used.set(full, where);
   if (prop(options, 'count')) usedPlural.add(full);
 }
 
@@ -132,16 +143,11 @@ function checkFile(file) {
   const name = rel(file);
   const finished = under(name, FINISHED) && !under(name, NOT_FINISHED);
 
-  const visit = (node, inT) => {
-    if (isT(node)) {
-      recordT(sf, node);
-      // Only the text itself is the key; its values are checked like any code
-      node.arguments.slice(1).forEach((arg) => visit(arg, false));
-      return;
-    }
+  const visit = (node) => {
+    if (isT(node)) recordT(sf, node);
     // A type ('الفاتورة' | 'كشف الفواتير') is never shown
     if (ts.isLiteralTypeNode(node)) return;
-    if (finished && !inT) {
+    if (finished) {
       const text =
         ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isJsxText(node)
           ? node.text
@@ -149,72 +155,89 @@ function checkFile(file) {
             ? [node.head, ...node.templateSpans.map((span) => span.literal)].map((l) => l.text).join('')
             : null;
       if (text !== null && ARABIC.test(text) && !allowed(sf, node)) {
-        report(sf, node, `Arabic outside t(): ${text.trim().slice(0, 60)}`);
+        report(sf, node, `Arabic outside ar/*.json: ${text.trim().slice(0, 60)}`);
         return;
       }
     }
-    ts.forEachChild(node, (child) => visit(child, inT));
+    ts.forEachChild(node, visit);
   };
-  visit(sf, false);
+  visit(sf);
 }
 
 sourceFiles(SRC).forEach(checkFile);
 
-// English entries
-const enDir = path.join(I18N, 'en');
-const english = new Map(); // key -> { value, file }
-for (const file of fs.readdirSync(enDir).filter((f) => f.endsWith('.json'))) {
-  const entries = JSON.parse(fs.readFileSync(path.join(enDir, file), 'utf8'));
-  for (const [key, value] of Object.entries(entries)) {
-    const other = english.get(key);
-    if (other && other.value !== value) {
-      errors.push(`en/${file}: «${key}» is also in en/${other.file} with another English`);
+// The text files, as { "feature.group.name": value } per language
+function flatten(obj, prefix, out) {
+  for (const [k, v] of Object.entries(obj)) {
+    if (v && typeof v === 'object') flatten(v, `${prefix}${k}.`, out);
+    else out.set(`${prefix}${k}`, v);
+  }
+  return out;
+}
+const texts = {};
+const files = {};
+const resources = fs.readFileSync(path.join(I18N, 'resources.ts'), 'utf8');
+for (const lng of ['ar', 'en']) {
+  texts[lng] = new Map();
+  files[lng] = fs.readdirSync(path.join(I18N, lng)).filter((f) => f.endsWith('.json')).sort();
+  for (const file of files[lng]) {
+    const feature = file.replace(/\.json$/, '');
+    flatten(JSON.parse(fs.readFileSync(path.join(I18N, lng, file), 'utf8')), `${feature}.`, texts[lng]);
+    if (!resources.includes(`'./${lng}/${file}'`)) {
+      errors.push(`${lng}/${file} is not loaded in i18n/resources.ts`);
     }
-    english.set(key, { value, file });
   }
-  const index = fs.readFileSync(path.join(I18N, 'index.ts'), 'utf8');
-  if (!index.includes(`./en/${file}`)) errors.push(`en/${file} is not loaded in i18n/index.ts`);
 }
-const arPlurals = JSON.parse(fs.readFileSync(path.join(I18N, 'ar/plurals.json'), 'utf8'));
+for (const file of files.ar.filter((f) => !files.en.includes(f))) errors.push(`en/${file} is missing`);
+for (const file of files.en.filter((f) => !files.ar.includes(f))) errors.push(`en/${file} has no ar/${file}`);
 
-const values = (s) => [...String(s).matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]).sort().join(',');
-
+const { ar, en } = texts;
 const missing = {};
-for (const [key, { where }] of used) {
+for (const [key, where] of used) {
   const forms = usedPlural.has(key) ? [`${key}_one`, `${key}_other`] : [key];
-  for (const form of forms.filter((f) => !english.has(f))) {
+  const arabicKey = usedPlural.has(key) ? `${key}_other` : key;
+  if (!ar.has(arabicKey)) errors.push(`${where}  no Arabic for «${arabicKey}»`);
+  for (const form of forms.filter((f) => !en.has(f))) {
     errors.push(`${where}  no English for «${form}»`);
-    missing[form] = '';
+    missing[form] = ar.get(form) ?? ar.get(arabicKey) ?? '';
   }
 }
 
-// --missing: the texts without English, as JSON to draft them in en/*.json
 if (process.argv.includes('--missing')) {
   console.log(JSON.stringify(missing, null, 2));
   process.exit(0);
 }
 
+// A plural form's key without its suffix, when it is used with a count
 const base = (key) => {
-  const m = key.match(new RegExp(`^(.*)_(${PLURAL_SUFFIXES.join('|')})$`));
-  return m && usedPlural.has(m[1]) ? m[1] : key;
+  const stripped = key.replace(PLURAL, '');
+  return stripped !== key && usedPlural.has(stripped) ? stripped : key;
 };
+const lookedUp = (key) => LOOKED_UP.includes(key.split('.')[0]);
+const values = (s) =>
+  [...String(s).matchAll(/{{\s*(\w+)\s*}}/g)]
+    .map((m) => m[1])
+    .filter((v) => v !== 'count')
+    .sort()
+    .join(', ');
 
-for (const [key, { value, file }] of english) {
-  if (!LOOKED_UP.includes(file) && !used.has(base(key))) {
-    errors.push(`en/${file}: «${key}» is not used by any t()`);
+for (const key of ar.keys()) {
+  if (!lookedUp(key) && !used.has(base(key))) errors.push(`ar: «${key}» is not used by any t()`);
+}
+for (const [key, value] of en) {
+  const arabic = ar.has(key)
+    ? ar.get(key)
+    : base(key) !== key
+      ? ar.get(`${base(key)}_other`)
+      : undefined;
+  if (arabic === undefined) {
+    errors.push(`en: «${key}» has no Arabic`);
     continue;
   }
-  // The English has the Arabic's {{values}}; a count may be left out ("an ad")
-  const arabic = used.has(base(key)) ? used.get(base(key)).arabic : key;
-  const want = values(arabic).split(',').filter((v) => v && v !== 'count');
-  const have = values(value).split(',').filter((v) => v && v !== 'count');
-  if (want.join(',') !== have.join(',')) {
-    errors.push(`en/${file}: «${key}» has {{${have.join(', ')}}}, its Arabic {{${want.join(', ')}}}`);
+  // A count may be left out of the words ("an hour ago")
+  if (values(arabic) !== values(value)) {
+    errors.push(`en: «${key}» has {{${values(value)}}}, its Arabic {{${values(arabic)}}}`);
   }
-}
-
-for (const key of Object.keys(arPlurals)) {
-  if (!used.has(base(key))) errors.push(`ar/plurals.json: «${key}» is not used by any t()`);
 }
 
 if (errors.length) {
@@ -222,4 +245,6 @@ if (errors.length) {
   console.error(`\nlint:i18n: ${errors.length} problem(s)`);
   process.exit(1);
 }
-console.log(`lint:i18n: ${used.size} texts, ${english.size} English entries, all good`);
+console.log(
+  `lint:i18n: ${used.size} keys used, ${ar.size} Arabic and ${en.size} English entries, all good`,
+);

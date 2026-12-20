@@ -12,7 +12,7 @@ const LETTER = 'A-Za-z\\u0621-\\u063A\\u0641-\\u064A\\u064B-\\u065F\\u0670\\u067
 export const BUSINESS_NAME_PATTERN = new RegExp(`^[${LETTER} ]+$`);
 
 export const BUSINESS_NAME_MESSAGE =
-  t('الاسم يجب أن يحتوي على حروف عربية أو إنجليزية ومسافات فقط');
+  t('account.businessNameLettersOnly');
 
 const NOT_ALLOWED = new RegExp(`[^${LETTER} ]`, 'g');
 

@@ -122,10 +122,10 @@ export async function sharePdf(
 /** Tells the user where it went (QA expected a "download complete" message). */
 export function confirmPdfSaved(what: 'الفاتورة' | 'كشف الفواتير') {
   showAlert(
-    t('تم التحميل'),
+    t('invoices.saved.title'),
     what === 'الفاتورة' // i18n-ok: which file, not shown
-      ? t('تم حفظ الفاتورة في المجلد الذي اخترته.')
-      : t('تم حفظ كشف الفواتير في المجلد الذي اخترته.'),
+      ? t('invoices.saved.invoice')
+      : t('invoices.saved.statement'),
   );
 }
 

@@ -6,9 +6,9 @@ export type OfficeDeal = 'SALE' | 'RENT' | 'EXCHANGE';
 
 // بيع / ايجار / بدل, in the order the governorate screen's tabs show them
 export const OFFICE_DEAL_TABS: { id: OfficeDeal; label: string }[] = [
-  { id: 'SALE', label: t('بيع') },
-  { id: 'RENT', label: t('ايجار') },
-  { id: 'EXCHANGE', label: t('بدل') },
+  { id: 'SALE', label: t('property.dealTab.sale') },
+  { id: 'RENT', label: t('property.dealTab.rent') },
+  { id: 'EXCHANGE', label: t('property.dealTab.exchange') },
 ];
 
 export interface OfficeGovernorateGroup {
@@ -23,7 +23,7 @@ export interface OfficeGovernorateGroup {
 
 export const governorateTitle = (governorateId: string) => {
   const label = GOVERNORATES.find((g) => g.id === governorateId)?.label;
-  return label ? t('محافظة {{label}}', { label: placeName(label) }) : t('مناطق أخرى');
+  return label ? t('property.governorateTitle', { label: placeName(label) }) : t('property.otherAreas');
 };
 
 const latestOf = (item: PropertyDto) => item.publishedAt || item.createdAt;

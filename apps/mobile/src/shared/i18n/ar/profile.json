@@ -1,0 +1,14 @@
+{
+  "presence": {
+    "activeNow": "نشط الآن",
+    "activeAgo": "نشط {{ago}}"
+  },
+  "responseTime": {
+    "withinMinutes": "خلال دقائق",
+    "withinHour": "خلال ساعة",
+    "withinHours": "خلال ساعات",
+    "withinDay": "خلال يوم",
+    "moreThanDay": "أكثر من يوم"
+  },
+  "shareMessage": "تابع {{name}} على بيوتنا\n{{link}}"
+}
