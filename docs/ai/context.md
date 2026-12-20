@@ -90,9 +90,18 @@ Read extra docs only when relevant — don't load all of them for every task:
    `BottomSheetTextInput`…) are **not** swapped: `text-right` is right
    there. Write `text-left` / `textAlign: 'left'` on text for
    "start from the beginning of the line": the right in Arabic, the left in
-   English. `pnpm --filter buyootna lint:rtl` (also in CI) fails on
-   a `right` alignment outside an input; when it is truly meant (an input
-   style kept in a constant, an LTR row), keep it with
+   English. Anything else that depends on the direction comes from
+   `src/shared/utils/rtlText.ts`, never a fixed value: `TEXT_DIR` (the app's
+   own text), `CONTENT_TEXT` (typed by people or sent by the server),
+   `INPUT_DIR` / `INPUT_ALIGN` / `INPUT_ALIGN_CLASS` (inputs),
+   `BACK_CHEVRON` / `FORWARD_CHEVRON` / `BACK_ARROW` (Feather icons),
+   `MIRROR_IN_RTL` / `MIRROR_IN_LTR` (drawn icons, which React Native never
+   flips) and `LAYOUT_DIR` for a choice in code. Prices, phone numbers,
+   emails and code boxes stay `'ltr'` in both languages.
+   `pnpm --filter buyootna lint:rtl` (also in CI) fails on
+   a `right` alignment outside an input and on a fixed
+   `writingDirection: 'rtl'` (reels is exempt from the second until it takes
+   these styles); when one is truly meant, keep it with
    `// eslint-disable-next-line no-restricted-syntax -- rtl-ok: <why>`.
    Verified on the iOS simulator and in React Native's Android
    `TextLayoutManager` / `ReactTextInputManager` (owner QA, Dec 2026).

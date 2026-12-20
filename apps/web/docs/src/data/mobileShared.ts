@@ -86,8 +86,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Phase 1 of Arabic + English: the switch, the layout direction and the language sent to the API. Most screens are still Arabic after switching; their text and left-to-right details come in the next phases. The row shows in اعدادات الحساب (every persona) and the guest's المزيد while the `english-language` flag is on, and only on app version 1.9 or later: older iPhone builds force right-to-left on every launch. Changing the language restarts the app.",
-        ar: "المرحلة 1 من العربية + الإنجليزية: تبديل اللغة واتجاه الواجهة وإرسال اللغة إلى الخادم. ما زالت معظم الشاشات بالعربية بعد التبديل، ونصوصها وتفاصيل اتجاهها في المراحل التالية. يظهر الخيار في اعدادات الحساب (لكل الهويات) وفي «المزيد» للزائر ما دام مفتاح `english-language` مفعلاً، وفي الإصدار 1.9 وما بعده فقط: نسخ iPhone الأقدم تفرض الاتجاه من اليمين في كل تشغيل. تغيير اللغة يعيد تشغيل التطبيق.",
+        en: "Phase 1 of Arabic + English: the switch, the layout direction and the language sent to the API. Most screens are still Arabic after switching; their text comes in the next phases (the left-to-right layout is phase 2, its own story). The row shows in اعدادات الحساب (every persona) and the guest's المزيد while the `english-language` flag is on, and only on app version 1.9 or later: older iPhone builds force right-to-left on every launch. Changing the language restarts the app.",
+        ar: "المرحلة 1 من العربية + الإنجليزية: تبديل اللغة واتجاه الواجهة وإرسال اللغة إلى الخادم. ما زالت معظم الشاشات بالعربية بعد التبديل، ونصوصها في المراحل التالية (الاتجاه من اليسار لليمين هو المرحلة 2 وله قصته). يظهر الخيار في اعدادات الحساب (لكل الهويات) وفي «المزيد» للزائر ما دام مفتاح `english-language` مفعلاً، وفي الإصدار 1.9 وما بعده فقط: نسخ iPhone الأقدم تفرض الاتجاه من اليمين في كل تشغيل. تغيير اللغة يعيد تشغيل التطبيق.",
       },
       acceptanceCriteria: {
         en: [
@@ -119,7 +119,54 @@ export const mobileShared: DocSection = {
           "آلياً: i18n.spec.ts وrtl.spec.ts وuseLanguageChoice.spec.tsx.",
         ],
       },
-      updatedIn: "feat/i18n-foundation",
+      updatedIn: "feat/i18n-layout",
+    },
+    {
+      id: "mobile-layout-both-directions",
+      title: {
+        en: "Layout in both directions: English lays out left-to-right, Arabic exactly as before",
+        ar: "الواجهة في الاتجاهين: الإنجليزية من اليسار لليمين، والعربية كما كانت تماماً",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 2 of Arabic + English. Text direction, the side text fields start from, back and forward arrows, the send arrow, segmented switches, the home's avatar pill and the map cards now follow the app's language instead of being fixed to Arabic. The text itself is still mostly Arabic in English until the translation phase, so a full stop at the end of an untranslated Arabic sentence can sit on the wrong side there. Text people typed (descriptions, messages, reviews) reads in its own language's direction. Prices, phone numbers, emails, code boxes, the video trimmer and full-screen photos run left-to-right in both languages. Reels follow later. A check in CI refuses a new fixed right-to-left text direction.",
+        ar: "المرحلة 2 من العربية + الإنجليزية. اتجاه النص، والجهة التي تبدأ منها حقول الإدخال، وأسهم الرجوع والمتابعة، وسهم الإرسال، وأزرار التبديل المنزلقة، وكبسولة الصورة في الرئيسية، وبطاقات الخريطة صارت تتبع لغة التطبيق بدل أن تكون ثابتة على العربية. النصوص نفسها ما زالت عربية في معظمها داخل الإنجليزية حتى مرحلة الترجمة، فقد تظهر النقطة في آخر جملة عربية غير مترجمة في الجهة الخطأ. النص الذي يكتبه الناس (الأوصاف والرسائل والتقييمات) يُقرأ باتجاه لغته. الأسعار وأرقام الهواتف والبريد وخانات الرمز وشريط قص الفيديو والصور بملء الشاشة من اليسار لليمين في اللغتين. الريلز لاحقاً. وفحص في CI يرفض أي اتجاه نص ثابت جديد من اليمين لليسار.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen looks exactly as before this change.",
+          "In English the back arrow sits on the left and points left; a row's arrow sits on its right and points right.",
+          "In English typing and placeholders start from the left; in Arabic from the right.",
+          "In English the first option of a switch (الرئيسية / القصص, list / photos) is on the left, and the selection slides to the option tapped.",
+          "In English the home's avatar pill opens to the right, also with a swipe right, and its quick view opens under it.",
+          "In English a map card has its price or name on the left and the heart on the right.",
+          "Prices, phone numbers and verification codes read left to right in both languages.",
+        ],
+        ar: [
+          "في العربية كل الشاشات كما كانت تماماً قبل هذا التغيير.",
+          "في الإنجليزية سهم الرجوع على اليسار ويشير لليسار، وسهم الصف على يمينه ويشير لليمين.",
+          "في الإنجليزية تبدأ الكتابة والنص التوضيحي من اليسار، وفي العربية من اليمين.",
+          "في الإنجليزية أول خيار في أزرار التبديل (الرئيسية / القصص، القائمة / الصور) على اليسار، وينزلق التحديد إلى الخيار المضغوط.",
+          "في الإنجليزية تفتح كبسولة الصورة في الرئيسية نحو اليمين، وبالسحب لليمين أيضاً، وتفتح النظرة السريعة تحتها.",
+          "في الإنجليزية السعر أو الاسم في بطاقة الخريطة على اليسار والقلب على اليمين.",
+          "الأسعار وأرقام الهواتف ورموز التحقق تُقرأ من اليسار لليمين في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: home, an ad, a chat, المزيد, a form with fields, checkout, the company and office homes.",
+          "Switch to English and open the same screens on an iPhone and an Android phone; swipe the photos of an ad, the ads' rows on the office home, and a story.",
+          "Type Arabic, then English, in a chat, an ad's description and a search field, in both app languages.",
+          "Automated: rtlText.spec.ts, rtlRule.spec.ts, SlidingSegment.spec.tsx, pnpm --filter buyootna lint:rtl.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: الرئيسية، وإعلان، ومحادثة، والمزيد، ونموذج فيه حقول، والدفع، ورئيسية الشركة والمكتب.",
+          "بدّل إلى الإنجليزية وافتح الشاشات نفسها على iPhone وAndroid، واسحب صور إعلان، وصفوف الإعلانات في رئيسية المكتب، وقصة.",
+          "اكتب بالعربية ثم بالإنجليزية في محادثة ووصف إعلان وحقل بحث، في لغتي التطبيق.",
+          "آلياً: rtlText.spec.ts وrtlRule.spec.ts وSlidingSegment.spec.tsx وpnpm --filter buyootna lint:rtl.",
+        ],
+      },
+      updatedIn: "feat/i18n-layout",
     },
     {
       id: "mobile-rtl-text-alignment",

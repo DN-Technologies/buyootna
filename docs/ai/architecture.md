@@ -86,6 +86,8 @@ most screens are still Arabic only and the choice is behind the
   `ar/plurals.json` and `en/*.json`.
 - **A change restarts the app** (the layout direction needs it), so `t()` is
   a plain function, fine in module-level constants and Zod schemas.
+- **Direction-dependent styles** are constants in
+  `src/shared/utils/rtlText.ts` (`context.md` rule 6).
 - **The choice** is a file read synchronously at start (`language.ts`). The
   phone's language is not followed.
 - **English needs a 1.9+ binary** (`ENGLISH_MIN_RUNTIME`): older iOS builds
