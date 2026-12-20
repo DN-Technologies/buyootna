@@ -8,6 +8,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import type { Type } from '@nestjs/common';
 
 import { AdminService } from '../admin.service';
+import { AdminAccessService } from '../access/admin-access.service';
 import { ADMIN_CONTROLLERS } from './index';
 
 const MOCKED = [
@@ -15,6 +16,7 @@ const MOCKED = [
   'getUserById',
   'createIndividual',
   'exportUsersCsv',
+  'exportUsersCsvAudited',
   'updateUserStatus',
   'deleteUser',
   'updateIdentityStatus',
@@ -76,7 +78,11 @@ export function setupAdminControllers() {
     ) as MockAdminService;
     module = await Test.createTestingModule({
       controllers: ADMIN_CONTROLLERS,
-      providers: [{ provide: AdminService, useValue: harness.adminService }],
+      providers: [
+        { provide: AdminService, useValue: harness.adminService },
+        // The permissions guard's dependency (AdminApi()); not called here
+        { provide: AdminAccessService, useValue: { grantsFor: jest.fn() } },
+      ],
     }).compile();
   });
 

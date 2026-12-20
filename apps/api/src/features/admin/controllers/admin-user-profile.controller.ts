@@ -10,6 +10,7 @@ import {
 import { AdminCreateNoteDto, AdminUpdateNoteDto } from '../dto/admin-note.dto';
 import { ApiCommonErrors } from '../../../core/swagger/api-common-errors.decorator';
 import { AdminApi } from './admin-api.decorator';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 /** The tabs of a user's detail page: requests, portfolio, reviews, audit log and internal notes. */
 @AdminApi()
@@ -17,6 +18,7 @@ export class AdminUserProfileController {
   constructor(private readonly adminService: AdminService) {}
 
   @Get('users/:id/requests')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary:
       "List a user's company-requests -- as the submitter (individual) or as the target/accepter (company/office)",
@@ -31,6 +33,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/service-invoices')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary:
       "List the service invoices companies sent to a user's persona (فواتير الخدمات), as the client sees them",
@@ -45,6 +48,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/projects')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary: "List a company user's portfolio (exhibition) projects",
   })
@@ -58,6 +62,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/services')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary:
       "A company's services (CompanyService rows) or an office's listed services, for the user page's الخدمات tab",
@@ -72,6 +77,7 @@ export class AdminUserProfileController {
   }
 
   @Delete('projects/:id')
+  @RequirePermission('content.moderate')
   @ApiOperation({ summary: 'Permanently delete a portfolio project' })
   @ApiParam({ name: 'id', description: 'Project ID' })
   @ApiCommonErrors()
@@ -83,6 +89,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/reviews')
+  @RequirePermission('users.view')
   @ApiOperation({ summary: "List a user's received reviews" })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -94,6 +101,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/reviews/summary')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary: "Get a user's review summary (average, total, breakdown)",
   })
@@ -107,6 +115,7 @@ export class AdminUserProfileController {
   }
 
   @Delete('reviews/:id')
+  @RequirePermission('content.moderate')
   @ApiOperation({ summary: 'Permanently delete a review' })
   @ApiParam({ name: 'id', description: 'Review ID' })
   @ApiCommonErrors()
@@ -115,6 +124,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/logs')
+  @RequirePermission('audit.view')
   @ApiOperation({
     summary: "Paginated audit-log entries for a user's detail page",
   })
@@ -133,6 +143,7 @@ export class AdminUserProfileController {
   }
 
   @Get('users/:id/notes')
+  @RequirePermission('users.notes')
   @ApiOperation({ summary: 'List internal admin notes for a user' })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -141,6 +152,7 @@ export class AdminUserProfileController {
   }
 
   @Post('users/:id/notes')
+  @RequirePermission('users.notes')
   @ApiOperation({ summary: 'Create an internal admin note for a user' })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -153,6 +165,7 @@ export class AdminUserProfileController {
   }
 
   @Patch('notes/:id')
+  @RequirePermission('users.notes')
   @ApiOperation({ summary: 'Update an internal admin note' })
   @ApiParam({ name: 'id', description: 'Note ID' })
   @ApiCommonErrors()
@@ -165,6 +178,7 @@ export class AdminUserProfileController {
   }
 
   @Delete('notes/:id')
+  @RequirePermission('users.notes')
   @ApiOperation({ summary: 'Delete an internal admin note' })
   @ApiParam({ name: 'id', description: 'Note ID' })
   @ApiCommonErrors()

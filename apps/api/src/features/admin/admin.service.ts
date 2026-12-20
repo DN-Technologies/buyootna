@@ -282,8 +282,8 @@ export class AdminService {
     );
   }
 
-  async deleteUser(userId: string) {
-    return this.adminUsersService.deleteUser(userId);
+  async deleteUser(userId: string, adminUserId?: string) {
+    return this.adminUsersService.deleteUser(userId, adminUserId);
   }
 
   async createIndividual(dto: AdminCreateIndividualDto) {
@@ -294,6 +294,31 @@ export class AdminService {
     return this.adminExportService.exportUsersCsv(filters, (f) =>
       this.getUsers(f),
     );
+  }
+
+  /**
+   * The users CSV, written to the audit log (who, filters, row count, IP)
+   * before it is sent: if the entry can't be written, nothing leaves.
+   */
+  async exportUsersCsvAudited(
+    filters: AdminUsersFilterDto,
+    adminUserId: string,
+  ): Promise<string> {
+    const { csv, rowCount } = await this.adminExportService.buildUsersCsv(
+      filters,
+      (f) => this.getUsers(f),
+    );
+    // The filters as applied, without the paging the export ignores
+    const applied: Record<string, unknown> = { ...filters };
+    delete applied.page;
+    delete applied.limit;
+    await this.adminAuditLogService.record({
+      actorAdminId: adminUserId,
+      action: 'USERS_EXPORTED',
+      targetType: 'USER_LIST',
+      metadata: { filters: applied, rowCount, format: 'csv' },
+    });
+    return csv;
   }
 
   async sendUserPasswordResetLink(userId: string) {

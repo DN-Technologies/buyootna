@@ -37,8 +37,8 @@ export class AdminUsersService {
     return this.detail.getUserById(id);
   }
 
-  deleteUser(id: string) {
-    return this.account.deleteUser(id);
+  deleteUser(id: string, adminUserId?: string) {
+    return this.account.deleteUser(id, adminUserId);
   }
 
   updateUserStatus(id: string, dto: AdminUpdateStatusDto, adminUserId?: string) {
