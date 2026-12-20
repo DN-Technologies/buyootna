@@ -176,14 +176,22 @@ export default function CompanyHeaderCard({
             onPress={() =>
               openInMaps(address, company.latitude, company.longitude)
             }
-            className="mb-4 flex-row items-center gap-1 self-start"
+            className="mb-4 max-w-full flex-row items-start gap-1 self-start"
           >
             {/* Raised to the text's middle: Cairo's tall line box sits the
                 words above a centred icon (QA) */}
-            <View style={{ transform: [{ translateY: -2 }] }}>
+            <View
+              className="h-5 justify-center"
+              style={{ transform: [{ translateY: -2 }] }}
+            >
               <LocationIcon color="#15304D" size={16} />
             </View>
-            <Text className="font-cairo-medium text-xs text-[#A0A0A0] underline">
+            {/* A long address wraps inside the card, its lines starting under
+                each other on the right (QA: it ran past the edge) */}
+            <Text
+              className="shrink font-cairo-medium text-xs leading-5 text-[#A0A0A0] underline"
+              style={{ writingDirection: 'rtl' }}
+            >
               {address}
             </Text>
           </TouchableOpacity>
