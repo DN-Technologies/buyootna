@@ -41,7 +41,9 @@ export default function ProfileListingsTab({
       data={properties}
       keyExtractor={(item) => item.id}
       extraData={`${viewMode}|${favoritedIds.join(',')}`}
-      ListHeaderComponent={renderHeader}
+      // An element, not the function: a new function on each render would
+      // rebuild the header and close the photo opened from it
+      ListHeaderComponent={renderHeader()}
       ListEmptyComponent={
         <ProfileEmptyState tab="listings" isLoading={isLoading} />
       }

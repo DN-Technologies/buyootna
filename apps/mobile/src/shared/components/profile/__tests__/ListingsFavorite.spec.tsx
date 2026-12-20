@@ -19,7 +19,8 @@ jest.mock('@shopify/flash-list', () => {
   return {
     FlashList: ({ data, renderItem, ListHeaderComponent }: any) => (
       <View>
-        {ListHeaderComponent?.()}
+        {/* An element or a function, as FlashList takes either */}
+        {typeof ListHeaderComponent === 'function' ? ListHeaderComponent() : ListHeaderComponent}
         {data.map((item: any, index: number) => (
           <View key={item.id}>{renderItem({ item, index })}</View>
         ))}
