@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /**
@@ -24,8 +25,8 @@ export const useTermsAgreement = create<TermsAgreementState>((set) => ({
 export function requireTermsAccepted(): boolean {
   if (useTermsAgreement.getState().accepted) return true;
   showAlert(
-    'الموافقة على الشروط',
-    'يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة',
+    t('auth.terms.agreeTitle'),
+    t('auth.terms.agreeBody'),
   );
   return false;
 }

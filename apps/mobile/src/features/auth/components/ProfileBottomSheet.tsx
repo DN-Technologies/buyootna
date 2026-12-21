@@ -14,6 +14,7 @@ import {
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { SafeImage as Image } from '@/shared/components/ui/SafeImage';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { Identity, useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -90,7 +91,7 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
         console.error('Failed to switch identity:', error);
         // The previous profile is back: so is its home
         resetToIdentityHome(previousType);
-        showAlert('تعذر تبديل الهوية', 'تحقق من الاتصال وحاول مرة أخرى');
+        showAlert(t('auth.profileSheet.switchFailed'), t('auth.checkConnection'));
       } finally {
         setSwitchingId(null);
       }
@@ -117,18 +118,18 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                 className="font-cairo-semibold text-[18px] leading-[23.4px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                اختر الملف الشخصي
+                {t('auth.profileSheet.title')}
               </Text>
               <Text
                 className="font-cairo-medium text-[13px] leading-[16.9px] text-[#6B6A6A]"
                 style={TEXT_DIR}
               >
-                يمكنك التبديل بين الملفات الشخصية في أي وقت
+                {t('auth.profileSheet.hint')}
               </Text>
             </View>
             <TouchableOpacity
               testID="profile-sheet-close"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               activeOpacity={0.7}
               onPress={handleClose}
               className="h-8 w-8 items-center justify-center rounded-full p-1"
@@ -187,7 +188,7 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
                         style={TEXT_DIR}
                         numberOfLines={1}
                       >
-                        {email || (isSelected ? 'الهوية النشطة' : 'انقر للتبديل')}
+                        {email || (isSelected ? t('auth.profileSheet.active') : t('auth.profileSheet.tapToSwitch'))}
                       </Text>
                     </View>
 
@@ -221,7 +222,7 @@ const ProfileBottomSheet = forwardRef<BottomSheetModal, ProfileBottomSheetProps>
               >
                 <Image source={PLUS_ICON} style={{ width: 16, height: 16 }} />
                 <Text className="font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#15304D]">
-                  اضافة حساب جديد
+                  {t('auth.profileSheet.addAccount')}
                 </Text>
               </TouchableOpacity>
             </View>

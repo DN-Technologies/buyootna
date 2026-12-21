@@ -8,6 +8,7 @@ import { PROVIDERS_FLAG } from '@/features/providers/api';
 import AppLogo from '@/shared/components/ui/AppLogo';
 import SelectionCard from '@/shared/components/ui/SelectionCard';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 import { AccountType } from '@/types';
@@ -76,27 +77,26 @@ export default function AccountTypeSelectionScreen() {
           <AppLogo width={80} height={80} />
 
           <Text className="mb-2 mt-3 text-center font-cairo-bold text-2xl text-[#111]">
-            اختر نوع حسابك للبدء
+            {t('auth.accountType.title')}
           </Text>
           <Text className="leading-2 text-center font-cairo-medium text-base text-[#6B6A6A]">
-            حدد الطريقة التي تناسبك لاستخدام التطبيق، سواء كنت فرد تبحث أو تنشر
-            إعلان.
+            {t('auth.accountType.subtitle')}
           </Text>
         </View>
 
         {/* Selection Cards: they scroll when a fourth one shows */}
         <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
           <SelectionCard
-            title="فرد"
-            description="للأشخاص الراغبين في إضافة إعلان بيع أو إيجار أو بدل لعقاراتهم الخاص."
+            title={t('auth.accountType.individual')}
+            description={t('auth.accountType.individualHint')}
             type="individual"
             isSelected={selectedType === 'individual'}
             onPress={() => setSelectedType('individual')}
           />
 
           <SelectionCard
-            title="شركة"
-            description="للمكاتب الهندسية ومحلات المقاولات التي تقدم خدمات تصميم وتنفيذ وتسويق."
+            title={t('auth.accountType.company')}
+            description={t('auth.accountType.companyHint')}
             type="company"
             isSelected={selectedType === 'company'}
             onPress={() => setSelectedType('company')}
@@ -104,8 +104,8 @@ export default function AccountTypeSelectionScreen() {
 
           {/* Offices sign up again (owner), verified like a company */}
           <SelectionCard
-            title="مكتب عقاري"
-            description="للمكاتب العقارية والوسطاء الذين ينشرون إعلانات بيع أو إيجار أو بدل لعقارات عملائهم."
+            title={t('auth.accountType.office')}
+            description={t('auth.accountType.officeHint')}
             type="office"
             isSelected={selectedType === 'office'}
             onPress={() => setSelectedType('office')}
@@ -114,8 +114,8 @@ export default function AccountTypeSelectionScreen() {
           {providersOn && (
             <SelectionCard
               testID="selection-provider"
-              title="مقدم خدمة فردي"
-              description="للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)"
+              title={t('auth.accountType.provider')}
+              description={t('auth.accountType.providerHint')}
               type="provider"
               isSelected={selectedType === 'provider'}
               onPress={() => setSelectedType('provider')}
@@ -137,7 +137,7 @@ export default function AccountTypeSelectionScreen() {
               selectedType ? 'text-white' : 'text-gray-500'
             }`}
           >
-            بدء التسجيل
+            {t('auth.accountType.start')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -146,7 +146,7 @@ export default function AccountTypeSelectionScreen() {
           className="mt-2 w-full items-center justify-center py-4"
         >
           <Text className="font-cairo-bold text-base text-[#6B6A6A] underline">
-            تخطي والمتابعة كزائر
+            {t('auth.accountType.skipAsGuest')}
           </Text>
         </TouchableOpacity>
       </View>

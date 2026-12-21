@@ -3,6 +3,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import ProfileBottomSheet from '@/features/auth/components/ProfileBottomSheet';
 import AccountTypeBottomSheet from '@/shared/components/auth/AccountTypeBottomSheet';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
+import { t } from '@/shared/i18n';
 import { AccountType } from '@/types';
 
 interface IndividualAuthBottomSheetsProps {
@@ -39,9 +40,9 @@ export const IndividualAuthBottomSheets: React.FC<
 
       <SuccessBottomSheet
         ref={successSheetRef}
-        title="تم بنجاح"
-        description="تم تفعيل حسابك وتسجيل الدخول بنجاح"
-        buttonText="ابدأ الآن"
+        title={t('common.success')}
+        description={t('auth.signup.activated')}
+        buttonText={t('auth.signup.startNow')}
         onPress={onSuccessClose}
         // Signed up: only «ابدأ الآن» closes it, and any close still leaves
         // the sign-up (a tap outside left the user stuck on it)

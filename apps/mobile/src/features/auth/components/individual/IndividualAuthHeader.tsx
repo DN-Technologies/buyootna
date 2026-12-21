@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import AppLogo from '@/shared/components/ui/AppLogo';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface IndividualAuthHeaderProps {
@@ -15,7 +16,7 @@ interface IndividualAuthHeaderProps {
 export const IndividualAuthHeader: React.FC<IndividualAuthHeaderProps> = ({
   onSelectAccountType,
   onBack,
-  label = 'فرد',
+  label = t('auth.accountType.individual'),
 }) => {
   return (
     <View>

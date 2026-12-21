@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'r
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface LogoutBottomSheetProps {
@@ -92,12 +93,12 @@ const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
 
           {/* Title */}
           <Text className="font-cairo-bold text-lg text-[#111111] text-center mb-2">
-            هل ترغب في تسجيل الخروج؟
+            {t('auth.logout.title')}
           </Text>
 
           {/* Description */}
           <Text className="font-cairo-semibold text-[13px] leading-[20px] text-[#6B6A6A] text-center mb-6">
-            ستحتاج إلى تسجيل الدخول مجدداً للوصول إلى إعلاناتك، ورسائلك، وتنبيهاتك.
+            {t('auth.logout.body')}
           </Text>
 
           {/* Action Buttons Column */}
@@ -109,7 +110,7 @@ const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
               className="h-12 w-full items-center justify-center rounded-full bg-[#9C1E28]"
             >
               <Text className="font-cairo-bold text-[15px] text-white">
-                تسجيل الخروج
+                {t('auth.logout.confirm')}
               </Text>
             </TouchableOpacity>
 
@@ -120,7 +121,7 @@ const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
               className="h-12 w-full items-center justify-center rounded-full border border-gray-200 bg-white"
             >
               <Text className="font-cairo-bold text-[15px] text-[#111111]">
-                تراجع
+                {t('auth.logout.undo')}
               </Text>
             </TouchableOpacity>
           </View>

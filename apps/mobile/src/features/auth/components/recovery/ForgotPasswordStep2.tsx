@@ -12,6 +12,7 @@ import {
   ResendOtpResult,
   useOtpResendTimer,
 } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface ForgotPasswordStep2Props {
@@ -74,10 +75,10 @@ export const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
       <View>
         <View className="mb-10 mt-6 items-center">
           <Text className="mb-2 font-cairo-bold text-2xl text-charcoal">
-            تحقق من الرمز
+            {t('auth.otp.checkCode')}
           </Text>
           <Text className="px-4 text-center font-cairo-semibold text-sm text-gray-medium">
-            أرسلنا رمز التحقق المكون من 6 أرقام إلى {identifier}
+            {t('auth.otp.sentTo', { maskedPhone: identifier })}
           </Text>
         </View>
 
@@ -150,12 +151,12 @@ export const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
           ) : isReady ? (
             <TouchableOpacity activeOpacity={0.7} onPress={handleResend}>
               <Text className="font-cairo-bold text-sm text-secondary underline">
-                إعادة إرسال الرمز
+                {t('auth.otp.resend')}
               </Text>
             </TouchableOpacity>
           ) : (
             <Text className="font-cairo-semibold text-sm text-gray-medium">
-              إعادة إرسال الرمز خلال{' '}
+              {t('auth.otp.resendIn')}{' '}
               {Math.floor(secondsLeft / 60)
                 .toString()
                 .padStart(2, '0')}
@@ -175,20 +176,20 @@ export const ForgotPasswordStep2: React.FC<ForgotPasswordStep2Props> = ({
           }`}
         >
           <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-            التحقق من الرمز
+            {t('auth.otp.verify')}
           </Text>
         </TouchableOpacity>
 
         {/* Back to Login Prompt */}
         <View className="mt-8 flex-row items-center justify-center gap-1.5 pb-2">
           <Text className="font-cairo text-[12px] text-[#6B6A6A]">
-            هل تذكرت كلمة المرور ؟
+            {t('auth.recovery.remembered')}
           </Text>
           <TouchableOpacity
             onPress={() => router.push('/(auth)/individual-auth')}
           >
             <Text className="font-cairo-bold text-[12px] text-[#15304D]">
-              تسجيل الدخول
+              {t('auth.logInAction')}
             </Text>
           </TouchableOpacity>
         </View>

@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanySignupProgressProps {
@@ -23,7 +24,7 @@ export const CompanySignupProgress: React.FC<CompanySignupProgressProps> = ({
         className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
         style={TEXT_DIR}
       >
-        {`خطوة ${totalSteps}/${step}`}
+        {t('auth.signup.step', { step, totalSteps })}
       </Text>
       {/* Right to left in this RTL app: the bar fills from the start */}
       <View className="h-1 w-full flex-row overflow-hidden rounded bg-[#D7D7D7]">

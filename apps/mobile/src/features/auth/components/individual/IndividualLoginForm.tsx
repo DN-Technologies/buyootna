@@ -6,6 +6,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { LoginFormValues, loginSchema } from '@/features/auth/authSchemas';
 import { SocialAuthButtons } from '@/features/auth/components/SocialAuthButtons';
 import FormInput from '@/shared/components/ui/FormInput';
+import { t } from '@/shared/i18n';
 
 interface IndividualLoginFormProps {
   onSubmit: (data: LoginFormValues) => void;
@@ -44,7 +45,7 @@ export const IndividualLoginForm: React.FC<IndividualLoginFormProps> = ({
       <FormInput
         control={control}
         name="identifier"
-        label="رقم الهاتف أو البريد الالكتروني"
+        label={t('auth.field.emailOrPhone')}
         placeholder="alisalem@gmail.com"
         autoCapitalize="none"
         testID="individual-login-identifier-input"
@@ -53,7 +54,7 @@ export const IndividualLoginForm: React.FC<IndividualLoginFormProps> = ({
       <FormInput
         control={control}
         name="password"
-        label="كلمة المرور"
+        label={t('auth.field.password')}
         placeholder="**************"
         isPassword={true}
         testID="individual-login-password-input"
@@ -66,7 +67,7 @@ export const IndividualLoginForm: React.FC<IndividualLoginFormProps> = ({
           onPress={() => router.push('/(auth)/forgot-password')}
         >
           <Text className="font-cairo-medium text-sm text-primary">
-            هل نسيت كلمة المرور؟
+            {t('auth.login.forgotPassword')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -81,7 +82,7 @@ export const IndividualLoginForm: React.FC<IndividualLoginFormProps> = ({
           <ActivityIndicator color="white" size="small" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-            تسجيل الدخول
+            {t('auth.logInAction')}
           </Text>
         )}
       </TouchableOpacity>
@@ -100,7 +101,7 @@ export const IndividualLoginForm: React.FC<IndividualLoginFormProps> = ({
         className="mt-1 items-center pb-4"
       >
         <Text className="font-cairo-semibold text-base text-charcoal">
-          المتابعة بحساب محفوظ
+          {t('auth.login.continueSaved')}
         </Text>
       </TouchableOpacity>
     </View>

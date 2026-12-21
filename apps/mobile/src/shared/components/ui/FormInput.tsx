@@ -51,6 +51,9 @@ interface FormInputProps<T extends FieldValues> extends TextInputProps {
   labelColor?: string;
   // The placeholder's colour, when the design gives one
   placeholderColor?: string;
+  // A read-only field (picked from a sheet) showing its stored value as it
+  // reads: an Arabic value saved as it is, shown in English
+  displayValue?: (value: string) => string;
 }
 
 // Figma NewInput (company sign-up, adding a company)
@@ -74,6 +77,7 @@ export default function FormInput<T extends FieldValues>({
   variant = 'default',
   labelColor,
   placeholderColor,
+  displayValue,
   ...textInputProps
 }: FormInputProps<T>) {
   const [isFocused, setIsFocused] = useState(false);
@@ -125,7 +129,7 @@ export default function FormInput<T extends FieldValues>({
                   }}
                   onFocus={() => setIsFocused(true)}
                   onChangeText={(text) => onChange(clean(text))}
-                  value={value}
+                  value={displayValue && value ? displayValue(value) : value}
                   secureTextEntry={isSecureText}
                   placeholderTextColor={placeholderColor ?? NEW.placeholder}
                 />
@@ -242,7 +246,7 @@ export default function FormInput<T extends FieldValues>({
                 }}
                 onFocus={() => setIsFocused(true)}
                 onChangeText={(text) => onChange(clean(text))}
-                value={value}
+                value={displayValue && value ? displayValue(value) : value}
                 secureTextEntry={isSecureText}
                 placeholderTextColor="#9CA3AF"
                 multiline={textInputProps.multiline}

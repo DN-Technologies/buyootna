@@ -1,5 +1,7 @@
 import { Platform,Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface CompanyAuthTabsProps {
   mode: 'login' | 'signup';
   onChangeMode: (mode: 'login' | 'signup') => void;
@@ -24,7 +26,7 @@ export const CompanyAuthTabs: React.FC<CompanyAuthTabsProps> = ({
           }`}
           style={{ paddingTop: Platform.OS === 'ios' ? 4 : 0 }}
         >
-          تسجيل جديد
+          {t('auth.signUp')}
         </Text>
       </TouchableOpacity>
 
@@ -41,7 +43,7 @@ export const CompanyAuthTabs: React.FC<CompanyAuthTabsProps> = ({
           }`}
           style={{ paddingTop: Platform.OS === 'ios' ? 4 : 0 }}
         >
-          تسجيل دخول
+          {t('auth.logIn')}
         </Text>
       </TouchableOpacity>
     </View>

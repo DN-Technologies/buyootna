@@ -3,12 +3,8 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { useState } from 'react';
 
 import { useTermsAgreement } from '@/features/auth/terms';
-
-// Sent when ticked on the sign-up tab (Apple or Google may create the
-// account there); the login tab has no box, so nothing is sent from it
-const termsAccepted = () =>
-  useTermsAgreement.getState().accepted ? { acceptTerms: true } : {};
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -18,6 +14,11 @@ import {
   isReactivationDeclined,
   withReactivationPrompt,
 } from '@/shared/utils/scheduledDeactivation';
+
+// Sent when ticked on the sign-up tab (Apple or Google may create the
+// account there); the login tab has no box, so nothing is sent from it
+const termsAccepted = () =>
+  useTermsAgreement.getState().accepted ? { acceptTerms: true } : {};
 
 // Google Sign-In requires either a GoogleService-Info.plist or an iosClientId —
 // calling configure() without one throws synchronously and crashes the screen,
@@ -66,16 +67,16 @@ export function useSocialAuth(afterSignIn?: () => void) {
     // Google/Apple SDK itself (no .isAxiosError, no .response) has nothing to
     // do with our backend and showing that message there is misleading.
     if (error?.isAxiosError) {
-      showAlert(title, getApiErrorMessage(error, 'حدث خطأ في الاتصال'));
+      showAlert(title, getApiErrorMessage(error, t('auth.connectionError')));
       return;
     }
 
-    showAlert(title, error?.message || 'حدث خطأ غير متوقع');
+    showAlert(title, error?.message || t('auth.unexpectedError'));
   };
 
   const onGoogleSignIn = async () => {
     if (!GOOGLE_SIGNIN_CONFIGURED) {
-      showAlert('تسجيل الدخول عبر Google غير مُفعّل حالياً');
+      showAlert(t('auth.social.googleDisabled'));
       return;
     }
 
@@ -99,7 +100,7 @@ export function useSocialAuth(afterSignIn?: () => void) {
       if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
         return;
       }
-      handleSocialAuthError(error, 'فشل تسجيل الدخول عبر Google');
+      handleSocialAuthError(error, t('auth.social.googleFailed'));
     } finally {
       setIsGoogleLoading(false);
     }
@@ -130,7 +131,7 @@ export function useSocialAuth(afterSignIn?: () => void) {
       if (error?.code === 'ERR_REQUEST_CANCELED') {
         return;
       }
-      handleSocialAuthError(error, 'فشل تسجيل الدخول عبر Apple');
+      handleSocialAuthError(error, t('auth.social.appleFailed'));
     } finally {
       setIsAppleLoading(false);
     }

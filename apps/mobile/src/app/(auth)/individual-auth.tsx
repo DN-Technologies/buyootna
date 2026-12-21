@@ -10,6 +10,7 @@ import {
   IndividualSignupOtpStep,
 } from '@/features/auth/components/individual';
 import { useIndividualAuth } from '@/features/auth/hooks';
+import { t } from '@/shared/i18n';
 
 export default function IndividualAuthScreen() {
   const {
@@ -53,7 +54,7 @@ export default function IndividualAuthScreen() {
           <IndividualAuthHeader
             onSelectAccountType={() => accountTypeSheetRef.current?.present()}
             onBack={handleBack}
-            label={asProvider ? 'مقدم خدمة فردي' : undefined}
+            label={asProvider ? t('auth.accountType.provider') : undefined}
           />
 
           {/* Auth Tabs (Login/Signup) */}

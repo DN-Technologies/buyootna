@@ -1,4 +1,5 @@
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import type { AuthState, IdentityType } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -9,11 +10,12 @@ import {
   withReactivationPrompt,
 } from '@/shared/utils/scheduledDeactivation';
 
-export const IDENTITY_TYPE_LABELS: Record<IdentityType, string> = {
-  INDIVIDUAL: 'فرد',
-  COMPANY: 'شركة',
-  OFFICE: 'مكتب',
-  PROVIDER: 'مقدم خدمة',
+// «الدخول كـفرد»…: the alert's button for each persona the account has
+export const LOGIN_AS_LABELS: Record<IdentityType, string> = {
+  INDIVIDUAL: t('auth.loginAs.individual'),
+  COMPANY: t('auth.loginAs.company'),
+  OFFICE: t('auth.loginAs.office'),
+  PROVIDER: t('auth.loginAs.provider'),
 };
 
 interface Credentials {
@@ -52,23 +54,23 @@ export async function loginAs(
     const data = error?.response?.data;
     if (data?.code === 'IDENTITY_TYPE_NOT_FOUND') {
       const available: IdentityType[] = (data.availableTypes ?? []).filter(
-        (type: IdentityType) => type in IDENTITY_TYPE_LABELS,
+        (type: IdentityType) => type in LOGIN_AS_LABELS,
       );
-      showAlert('لا يوجد هذا الحساب', data.message, [
+      showAlert(t('auth.loginAs.notFound'), data.message, [
         ...available.map((type) => ({
-          text: `الدخول كـ${IDENTITY_TYPE_LABELS[type]}`,
+          text: LOGIN_AS_LABELS[type],
           onPress: () => {
             void loginAs(credentials, type, setAuth);
           },
         })),
-        { text: 'إلغاء', style: 'cancel' as const },
+        { text: t('common.cancel'), style: 'cancel' as const },
       ]);
       return;
     }
 
     showAlert(
-      'فشل تسجيل الدخول',
-      getApiErrorMessage(error, 'حدث خطأ في الاتصال'),
+      t('auth.loginAs.failed'),
+      getApiErrorMessage(error, t('auth.connectionError')),
     );
   }
 }
