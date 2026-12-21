@@ -2,6 +2,7 @@ import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { OTHER_TYPE } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ServiceDescriptionInput from './ServiceDescriptionInput';
@@ -38,12 +39,12 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
       {/* Only an "اخرى" service has a title of its own (Figma 8455:25047) */}
       {service.hasOther && (
         <View className="gap-1.5">
-          <FieldLabel text="عنوان الخدمة" required={false} />
+          <FieldLabel text={t('companyApp.services.titleField')} required={false} />
           <TextInput
             testID="service-title"
             value={service.serviceTitle}
             onChangeText={service.setServiceTitle}
-            placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+            placeholder={t('companyApp.describeForClients')}
             placeholderTextColor="#979797"
             maxLength={100}
             className={`h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
@@ -55,7 +56,7 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
       {/* One «الوصف» per chosen service, under the service's name */}
       {service.types.length > 0 && (
         <View className="gap-3">
-          <FieldLabel text="الوصف" required={false} />
+          <FieldLabel text={t('activity.ads.description')} required={false} />
           {service.types.map((type) => (
             <ServiceDescriptionInput
               key={type}
@@ -71,7 +72,7 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
             className="font-cairo-medium text-[10px] leading-[16px] text-[#111111]"
             style={TEXT_DIR}
           >
-            يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
+            {t('companyApp.maxLength', { n: DESCRIPTION_MAX_LENGTH })}
           </Text>
         </View>
       )}

@@ -17,6 +17,7 @@ import {
   type InvoiceableClient,
   serviceInvoicesService,
 } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 
 // A type, not an interface: expo-router's typed params need one
 export type InvoiceClientParams = {
@@ -151,7 +152,7 @@ export function useInvoiceClient(
     setAddingId(null);
     if (!entry) return;
     setToast({
-      message: `تم اضافة "${c.name}" الى قائمة عملائك بنجاح.`,
+      message: t('companyApp.invoice.clientAdded', { name: c.name }),
       undo: () => void clients.remove(entry.id),
     });
   };

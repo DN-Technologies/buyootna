@@ -3,6 +3,7 @@ import { Pressable, Text, TouchableOpacity, useWindowDimensions, View } from 're
 
 import type { MyCompanyProject } from '@/shared/api/company.service';
 import ProjectPhotoCarousel from '@/shared/components/company/ProjectPhotoCarousel';
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -31,7 +32,7 @@ export default function PortfolioProjectCard({
       <Pressable
         testID={`portfolio-open-${project.id}`}
         accessibilityRole="button"
-        accessibilityLabel={`تفاصيل ${project.title}`}
+        accessibilityLabel={t('companyApp.portfolio.detailsOf', { name: project.title })}
         disabled={!onOpen}
         onPress={() => onOpen?.(project)}
         className="gap-2"
@@ -49,7 +50,7 @@ export default function PortfolioProjectCard({
             className="absolute right-3 top-3 h-5 items-center justify-center rounded-br-[10px] rounded-tl-[8px] rounded-tr-[10px] bg-white/80 px-2"
           >
             <Text className="font-almarai-regular text-[12px] text-[#111111]">
-              مخفي
+              {t('companyApp.hidden')}
             </Text>
           </View>
         )}
@@ -84,7 +85,7 @@ export default function PortfolioProjectCard({
         onPress={() => onEdit(project)}
         className="h-9 flex-row items-center justify-center gap-[6px] rounded-[24px] bg-[#F5F7F9] px-2"
       >
-        <Text className="font-cairo-bold text-[14px] text-[#15304D]">تعديل</Text>
+        <Text className="font-cairo-bold text-[14px] text-[#15304D]">{t('officeApp.edit')}</Text>
         <Image
           source={require('@/assets/icons/portfolio/edit.svg')}
           style={{ width: 16, height: 16 }}

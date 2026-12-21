@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { t } from '@/shared/i18n';
+
 /**
  * «تم اخفاء الخدمة بنجاح.» / «أصبحت الخدمة ظاهرة للعملاء.» with its
  * «تراجع», set by the list's switches, the ⋮ or the edit screen's save, and
@@ -18,4 +20,4 @@ export const useServicesToast = create<ServicesToastState>((set) => ({
 }));
 
 export const serviceVisibilityMessage = (hidden: boolean) =>
-  hidden ? 'تم اخفاء الخدمة بنجاح.' : 'أصبحت الخدمة ظاهرة للعملاء.';
+  hidden ? t('companyApp.services.hidden') : t('companyApp.services.shown');

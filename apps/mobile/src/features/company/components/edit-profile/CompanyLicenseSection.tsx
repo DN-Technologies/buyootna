@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanyLicenseSectionProps {
@@ -27,7 +29,7 @@ export default function CompanyLicenseSection({
         className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
         style={TEXT_DIR}
       >
-        التخصص
+        {t('companyApp.specialty')}
       </Text>
       {locked ? (
         <View
@@ -40,7 +42,7 @@ export default function CompanyLicenseSection({
             className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
             style={TEXT_DIR}
           >
-            {specialty}
+            {serviceName(specialty)}
           </Text>
           <Feather name="lock" size={16} color="#6B6A6A" />
         </View>
@@ -56,7 +58,7 @@ export default function CompanyLicenseSection({
           className={`flex-1 font-cairo-regular text-[14px] ${specialty ? 'text-[#111111]' : 'text-[#979797]'}`}
           style={TEXT_DIR}
         >
-          {specialty || 'اختر التخصص'}
+          {specialty ? serviceName(specialty) : t('companyApp.filter.chooseSpecialty')}
         </Text>
         <Feather name="chevron-down" size={16} color="#111111" />
       </TouchableOpacity>

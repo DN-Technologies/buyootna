@@ -10,6 +10,8 @@ import { useMyCompanyServices } from '@/features/company/hooks/useMyCompanyServi
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
+import { serviceName as catalogName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -26,11 +28,11 @@ import { serviceVisibilityMessage, useServicesToast } from './useServicesToast';
 
 // Figma 4410:169834's card text
 const SERVICES_CARD_TEXT =
-  'سيتم إخفاء جميع الخدمات من صفحتك ولن يتمكن العملاء من رؤيتها وطلبها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.';
+  t('officeApp.services.hideAllBody');
 
 const failed = (title: string) => (error: unknown) =>
-  showAlert(title, getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'), [
-    { text: 'حسناً' },
+  showAlert(title, getApiErrorMessage(error, t('companyApp.errorTryAgain')), [
+    { text: t('common.ok') },
   ]);
 
 /**
@@ -62,7 +64,7 @@ export default function ServicesScreen() {
         setServiceHidden(id, !visible),
       );
     } catch (error) {
-      failed('تعذر تحديث الخدمة')(error);
+      failed(t('companyApp.services.updateFailed'))(error);
     } finally {
       setPendingId(null);
     }
@@ -76,14 +78,14 @@ export default function ServicesScreen() {
         updateServices({ servicesHidden: !hide }),
       );
     } catch (error) {
-      failed('تعذر تحديث الخدمة')(error);
+      failed(t('companyApp.services.updateFailed'))(error);
     }
   };
 
   const undoToast = () => {
     const undo = toast?.undo;
     clearToast();
-    undo?.().catch(failed('تعذر التراجع'));
+    undo?.().catch(failed(t('companyApp.undoFailed')));
   };
 
   const refresh = async () => {
@@ -98,12 +100,12 @@ export default function ServicesScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white">
       <CompanyFormHeader
-        title="الخدمات"
+        title={t('office.services')}
         onBack={() => router.back()}
         trailing={
           <TouchableOpacity
             testID="services-options"
-            accessibilityLabel="خيارات"
+            accessibilityLabel={t('common.options')}
             activeOpacity={0.7}
             onPress={() => setMenuOpen(true)}
             disabled={isEmpty || isLoading}
@@ -146,7 +148,7 @@ export default function ServicesScreen() {
               </Text>
               {servicesHidden && (
                 <View testID="services-hidden-badge" className="rounded-[8px] bg-[#F5F7F9] px-2 py-[2px]">
-                  <Text className="font-almarai-regular text-[12px] text-[#6B6A6A]">مخفية</Text>
+                  <Text className="font-almarai-regular text-[12px] text-[#6B6A6A]">{t('companyApp.hiddenF')}</Text>
                 </View>
               )}
             </View>
@@ -165,7 +167,7 @@ export default function ServicesScreen() {
               className="font-cairo-bold text-[13px] text-[#111111]"
               style={TEXT_DIR}
             >
-              الخدمات الفرعية
+              {t('companyApp.services.subs')}
             </Text>
             {services.map((service) => {
               const visible = !service.isHidden;
@@ -214,7 +216,7 @@ export default function ServicesScreen() {
             onPress={() => router.push('/edit-service')}
             className="h-12 flex-1 items-center justify-center rounded-[24px] bg-[#15304D]"
           >
-            <Text className="font-cairo-bold text-[16px] text-white">تعديل</Text>
+            <Text className="font-cairo-bold text-[16px] text-white">{t('officeApp.edit')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             testID="services-add-sub"
@@ -223,7 +225,7 @@ export default function ServicesScreen() {
             className="h-12 flex-1 items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white"
           >
             <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-              اضافة خدمة فرعية
+              {t('companyApp.services.addSub')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -243,12 +245,12 @@ export default function ServicesScreen() {
         onClose={() => setMenuOpen(false)}
         options={[
           {
-            label: servicesHidden ? 'اظهار الخدمة' : 'اخفاء الخدمة',
+            label: servicesHidden ? t('companyApp.services.show') : t('companyApp.services.hide'),
             onPress: () => void toggleWhole(),
             testID: 'services-menu-toggle-hidden',
           },
           {
-            label: 'حذف الخدمة نهائيا',
+            label: t('companyApp.services.deleteForGood'),
             onPress: () => deleteAllRef.current?.present(),
             testID: 'services-menu-delete',
             danger: true,
@@ -259,9 +261,9 @@ export default function ServicesScreen() {
       <ConfirmActionSheet
         ref={deleteAllRef}
         variant="danger"
-        title="حذف الخدمة نهائياً؟"
-        description={`هل أنت متأكد من حذف خدمة ${specialty ?? ''} ؟ سيتم إزالتها تماماً من حسابك ولن تظهر للعملاء مجدداً.`}
-        confirmLabel="حذف الخدمة"
+        title={t('companyApp.services.deleteForGoodTitle')}
+        description={t('companyApp.services.deleteBody', { name: specialty ? catalogName(specialty) : '' })}
+        confirmLabel={t('officeApp.services.deleteOne')}
         iconBackground="#FFEBEB"
         icon={
           <Image
@@ -270,7 +272,7 @@ export default function ServicesScreen() {
             contentFit="contain"
           />
         }
-        onConfirm={() => void deleteAll().catch(failed('فشل حذف الخدمة'))}
+        onConfirm={() => void deleteAll().catch(failed(t('companyApp.services.deleteFailed')))}
       />
 
       {!!specialty && <AddSubServiceSheet add={add} />}

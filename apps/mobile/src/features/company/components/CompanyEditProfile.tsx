@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { serviceAreaName } from '@/features/auth/utils/signupOptions';
 import EditProfileHero from '@/features/business-edit-profile/EditProfileHero';
 import EditProfileSaveBar from '@/features/business-edit-profile/EditProfileSaveBar';
 import EditProfileToast from '@/features/business-edit-profile/EditProfileToast';
@@ -9,8 +10,9 @@ import LicenseReadOnlySection from '@/features/business-edit-profile/LicenseRead
 import PhoneCodeSheet from '@/features/business-edit-profile/PhoneCodeSheet';
 import { verificationRoutes } from '@/features/company/verification/verificationRoutes';
 import { ChangePasswordOtpSheet } from '@/shared/components/auth/ChangePasswordOtpSheet';
-import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { serviceName,SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 import { pickSquareImage } from '@/shared/utils/pickImage';
 
 import CompanyFormHeader from './CompanyFormHeader';
@@ -56,7 +58,7 @@ export default function CompanyEditProfile() {
         className="flex-1"
       >
         <CompanyFormHeader
-          title="تعديل الملف الشخصي"
+          title={t('officeApp.profile.edit')}
           onBack={() => router.back()}
         />
 
@@ -127,10 +129,11 @@ export default function CompanyEditProfile() {
         {/* Modals */}
         <SelectionModal
           visible={profile.activityModalVisible}
-          title="اختر التخصص"
+          title={t('companyApp.filter.chooseSpecialty')}
           // The services catalogue's specialties, as إضافة خدمة and طلب
           // عرض سعر
           options={SPECIALTIES}
+          optionLabel={serviceName}
           selectedValue={identity.specialty}
           onSelect={(val) => setIdentityField('specialty', val)}
           onClose={() => profile.setActivityModalVisible(false)}
@@ -138,8 +141,9 @@ export default function CompanyEditProfile() {
 
         <SelectionModal
           visible={profile.serviceAreasModalVisible}
-          title="اختر مناطق تقديم الخدمة"
+          title={t('companyApp.profile.pickAreas')}
           options={KUWAIT_AREAS}
+          optionLabel={serviceAreaName}
           selectedValue={identity.serviceAreas}
           onSelect={(val) => setIdentityField('serviceAreas', val)}
           onClose={() => profile.setServiceAreasModalVisible(false)}
@@ -166,7 +170,7 @@ export default function CompanyEditProfile() {
       <ChangePasswordOtpSheet
         ref={profile.emailCheck.sheetRef}
         testID="email-otp-sheet"
-        title="تحقق من البريد الإلكتروني"
+        title={t('companyApp.profile.verifyEmail')}
         otpInputRef={profile.emailCheck.otpInputRef}
         otp={profile.emailCheck.otp}
         onOtpChange={profile.emailCheck.setOtp}

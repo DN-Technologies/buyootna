@@ -10,6 +10,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { presentSheet } from '@/shared/utils/presentSheet';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -44,11 +45,11 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
           {/* Title on the right, close on the left */}
           <View className="flex-row items-center justify-between py-[6px] pl-[10px] pr-4">
             <Text className="flex-1 font-cairo-semibold text-[18px] text-[#111111]" style={TEXT_DIR}>
-              اضافة خدمة فرعية
+              {t('companyApp.services.addSub')}
             </Text>
             <TouchableOpacity
               testID="add-sub-service-close"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               onPress={() => add.sheetRef.current?.dismiss()}
               className="h-8 w-8 items-center justify-center"
             >
@@ -62,7 +63,7 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
 
           <View className="gap-4 px-4 pt-4">
             <View className="gap-1.5">
-              <FieldLabel text="نوع الخدمة" />
+              <FieldLabel text={t('officeApp.services.type')} />
               <TouchableOpacity
                 testID="add-sub-service-types"
                 activeOpacity={0.7}
@@ -76,7 +77,7 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
                   }`}
                   style={TEXT_DIR}
                 >
-                  {add.typesLabel || 'اختر نوع الخدمة'}
+                  {add.typesLabel || t('companyApp.filter.chooseType')}
                 </Text>
                 <Image
                   source={require('@/assets/icons/services/dropdown.svg')}
@@ -88,13 +89,13 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
 
             {add.hasOther && (
               <View className="gap-1.5">
-                <FieldLabel text="عنوان الخدمة" required={false} />
+                <FieldLabel text={t('companyApp.services.titleField')} required={false} />
                 <BottomSheetTextInput
                   testID="add-sub-service-title"
                   value={add.serviceTitle}
                   onChangeText={add.setServiceTitle}
                   maxLength={100}
-                  placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+                  placeholder={t('companyApp.describeForClients')}
                   placeholderTextColor="#979797"
                   className={`h-[56px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
                   style={CONTENT_TEXT}
@@ -117,7 +118,7 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
                 <Text className="font-cairo-semibold text-[14px] text-white">
-                  اضافة
+                  {t('companyApp.add')}
                 </Text>
               )}
             </TouchableOpacity>

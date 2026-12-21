@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DropdownField from './DropdownField';
@@ -31,8 +32,8 @@ export default function ServiceTypeField({
   return (
     <DropdownField
       testID="service-types"
-      label="نوع الخدمة"
-      placeholder="اختر نوع الخدمة"
+      label={t('officeApp.services.type')}
+      placeholder={t('companyApp.filter.chooseType')}
       value={label}
       isOpen={isOpen}
       onToggle={onToggleOpen}

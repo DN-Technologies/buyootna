@@ -15,7 +15,7 @@ import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import SelectionDrawer, {
   type SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
-import { listedTypes, SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { listedTypes, serviceName,SPECIALTIES } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -44,7 +44,7 @@ export const EMPTY_REQUEST_FILTERS: RequestFilterDraft = {
 
 const SPECIALTY_ITEMS: SelectionItem[] = SPECIALTIES.map((label) => ({
   id: label,
-  label,
+  label: serviceName(label),
 }));
 
 const toNumber = (text: string) => {
