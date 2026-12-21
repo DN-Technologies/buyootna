@@ -10,6 +10,7 @@ import FormInput from '@/shared/components/ui/FormInput';
 import { keepBusinessNameChars } from '@/shared/utils/businessName';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
 import type { PickedImage } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 interface StepProps {
@@ -187,7 +188,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
           <View className="mb-5 w-full">
             <Text
               className="mb-3 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               المقر الرئيسي
               {isCompany && <Text style={{ color: '#D12121' }}>*</Text>}
@@ -205,7 +206,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
                 style={{
                   color: hqAddressLabel ? '#111111' : '#979797',
                   textAlign: 'left',
-                  writingDirection: 'rtl',
+                  ...TEXT_DIR,
                 }}
               >
                 {hqAddressLabel ||
@@ -218,7 +219,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
             {error && (
               <Text
                 className="mt-1.5 font-cairo-medium text-xs text-red-500"
-                style={{ textAlign: 'left', writingDirection: 'rtl' }}
+                style={{ textAlign: 'left', ...TEXT_DIR }}
               >
                 {error.message}
               </Text>
@@ -261,7 +262,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
       <View className="mb-5 w-full">
         <Text
           className="mb-3 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {logoLabel}
         </Text>
@@ -294,7 +295,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
                 </Text>
                 <Text
                   className="w-full text-center font-cairo-medium text-[12px] leading-[14px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
                 </Text>
@@ -411,7 +412,7 @@ export const SignupStep3: React.FC<Step3Props> = ({
               <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
               لرفع صورة أو فيديو
             </Text>
-            <Text className="font-cairo-medium text-xs text-slate-400" style={{ writingDirection: 'rtl' }}>
+            <Text className="font-cairo-medium text-xs text-slate-400" style={TEXT_DIR}>
               {uploadFormatsHint()}
             </Text>
           </>

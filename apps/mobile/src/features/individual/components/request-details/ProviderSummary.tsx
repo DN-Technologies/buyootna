@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { RequestChatIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
 import type { RequestProviderInfo } from '@/features/company/components/requests/types';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ProviderSummaryProps {
   provider: RequestProviderInfo;
@@ -45,7 +46,7 @@ export default function ProviderSummary({
         {!!provider.specialty && (
           <Text
             className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {provider.specialty}

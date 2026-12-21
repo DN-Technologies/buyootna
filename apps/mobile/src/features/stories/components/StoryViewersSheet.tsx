@@ -14,6 +14,7 @@ import { useInterestedPeople } from '@/features/business-stories/interest/useSto
 import type { InterestedPerson } from '@/shared/api/storyInterest.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { useStoryViewers } from '../hooks/useStoriesQueries';
 import type { StoryViewerEntry } from '../types';
@@ -43,7 +44,7 @@ function ViewerRow({ viewer }: { viewer: Pick<StoryViewerEntry, 'name' | 'avatar
         <Text
           numberOfLines={1}
           className="shrink font-cairo-semibold text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {viewer.name}
         </Text>

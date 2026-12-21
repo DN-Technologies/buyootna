@@ -6,6 +6,7 @@ import type {
   ClientStatus,
   CompanyClient,
 } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { STATUS_BADGE, STATUS_ORDER } from '../constants';
 import ClientSheet, { SheetButton } from './ClientSheet';
@@ -31,13 +32,13 @@ const ClientStatusSheet = forwardRef<BottomSheetModal, Props>(
         <View className="gap-4 pt-4">
           <View className="h-[50px] flex-row items-center justify-between rounded-lg bg-[#F5F7F9] px-3">
             <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[14px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-medium text-[14px] text-[#111111]">
               الحالة الحالية
             </Text>
             <ClientStatusBadge status={current} size={14} />
           </View>
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[14px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-medium text-[14px] text-[#111111]">
             اختر الحالة الجديدة
           </Text>
           <View className="gap-2.5">

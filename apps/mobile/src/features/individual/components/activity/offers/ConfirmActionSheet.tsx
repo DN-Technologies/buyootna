@@ -7,6 +7,8 @@ import { forwardRef, ReactNode, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface ConfirmActionSheetProps {
   title: string;
   description: string;
@@ -89,7 +91,7 @@ const ConfirmActionSheet = forwardRef<BottomSheetModal, ConfirmActionSheetProps>
                   testID="confirm-sheet-description"
                   className="w-full text-center font-cairo-medium text-[14px] leading-[21px] text-[#6B6A6A]"
                   // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {description}
                 </Text>

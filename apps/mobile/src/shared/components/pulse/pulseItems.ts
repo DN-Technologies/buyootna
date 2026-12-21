@@ -2,6 +2,7 @@ import type { Feather } from '@expo/vector-icons';
 import type { Href } from 'expo-router';
 
 import type { PulseItem, PulseTone } from '@/shared/api/pulse.service';
+import { t } from '@/shared/i18n';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 
 type FeatherName = React.ComponentProps<typeof Feather>['name'];
@@ -35,17 +36,17 @@ const companyRequest = (id: string | null): Href =>
   id ? (`/(company)/(requests)/${id}` as Href) : '/(company)/company-requests';
 
 function inDays(days: number) {
-  if (days <= 1) return 'غداً';
-  if (days === 2) return 'خلال يومين';
-  return `خلال ${days} أيام`;
+  if (days <= 1) return t('pulse.when.tomorrow');
+  if (days === 2) return t('pulse.when.in2Days');
+  return t('pulse.when.inDays', { days });
 }
 
 function expiryTitle(count: number, daysLeft: number) {
-  if (count > 1) return `${count} إعلانات تنتهي خلال أيام`;
-  if (daysLeft === 0) return 'إعلانك ينتهي اليوم';
-  if (daysLeft === 1) return 'إعلانك ينتهي غداً';
-  if (daysLeft === 2) return 'إعلانك ينتهي خلال يومين';
-  return `إعلانك ينتهي خلال ${daysLeft} أيام`;
+  if (count > 1) return t('pulse.adEnds.many', { count });
+  if (daysLeft === 0) return t('pulse.adEnds.today');
+  if (daysLeft === 1) return t('pulse.adEnds.tomorrow');
+  if (daysLeft === 2) return t('pulse.adEnds.in2Days');
+  return t('pulse.adEnds.inDays', { daysLeft });
 }
 
 const plus = (n: number) => (n > 9 ? '+9' : `+${n}`);
@@ -64,9 +65,9 @@ export function pulseView(
       return {
         icon: 'tag',
         short: plus(count),
-        title: count === 1 ? 'عرض جديد على طلبك' : `${count} عروض على طلباتك`,
+        title: count === 1 ? t('pulse.newOfferOnYour') : t('pulse.offersOnYourRequests', { count }),
         subtitle:
-          count === 1 ? 'راجعه وردّ على الشركة' : 'راجعها واختر الأنسب لك',
+          count === 1 ? t('pulse.reviewItAndReply') : t('pulse.reviewThemAndPick'),
         href: refId
           ? { pathname: '/request-details/[id]', params: { id: refId } }
           : activityTab('offers'),
@@ -77,7 +78,7 @@ export function pulseView(
         icon: 'clock',
         short: daysLeft === 0 ? '!' : String(daysLeft),
         title: expiryTitle(count, daysLeft),
-        subtitle: 'جدّده ليبقى ظاهراً للباحثين',
+        subtitle: t('pulse.renewAd'),
         href: myAdsHref(identity),
       };
     }
@@ -87,9 +88,9 @@ export function pulseView(
         short: plus(count),
         title:
           count === 1
-            ? 'عقار جديد يطابق تنبيهك'
-            : `${count} عقارات جديدة تطابق تنبيهاتك`,
-        subtitle: count === 1 ? 'شاهده قبل غيرك' : 'شاهدها قبل غيرك',
+            ? t('pulse.newPropertyMatchesYour')
+            : t('pulse.newPropertiesMatchYour', { count }),
+        subtitle: count === 1 ? t('pulse.seeItBeforeOthers') : t('pulse.seeThemBeforeOthers'),
         href: refId
           ? (`/alert-matches/${refId}` as Href)
           : activityTab('alerts'),
@@ -100,9 +101,9 @@ export function pulseView(
         short: count > 1 ? plus(count) : '',
         title:
           count === 1
-            ? 'قصة جديدة من مفضلتك'
-            : `${count} قصص جديدة من مفضلتك`,
-        subtitle: 'شاهدها قبل أن تختفي',
+            ? t('pulse.newStoryFromYour')
+            : t('pulse.newStoriesFromYour', { count }),
+        subtitle: t('pulse.watchBeforeItGone'),
         href: {
           pathname: '/stories/[authorId]',
           params: { authorId: refId ?? '', source: 'feed' },
@@ -113,8 +114,8 @@ export function pulseView(
         icon: 'briefcase',
         short: plus(count),
         title:
-          count === 1 ? 'طلب خاص بانتظار ردك' : `${count} طلبات خاصة بانتظار ردك`,
-        subtitle: 'ردّ قبل أن يختار العميل غيرك',
+          count === 1 ? t('pulse.privateRequestIsWaiting') : t('pulse.privateRequestsAreWaiting', { count }),
+        subtitle: t('pulse.replyBeforeClientPicks'),
         href: companyRequest(refId),
       };
     case 'billing': {
@@ -123,11 +124,11 @@ export function pulseView(
         icon: overdue ? 'alert-circle' : 'calendar',
         short: overdue ? '!' : String(item.daysLeft),
         title: overdue
-          ? 'اشتراكك يحتاج إلى تجديد'
-          : `ينتهي اشتراكك ${inDays(item.daysLeft ?? 0)}`,
+          ? t('pulse.yourSubscriptionNeedsRenewing')
+          : t('pulse.yourSubscriptionEnds', { when: inDays(item.daysLeft ?? 0) }),
         subtitle: overdue
-          ? 'جدّده لتبقى خدماتك ظاهرة للعملاء'
-          : 'جدّده لتستمر دون انقطاع',
+          ? t('pulse.renewServices')
+          : t('pulse.renewItToContinue'),
         href: '/company-plans' as Href,
       };
     }
@@ -135,8 +136,8 @@ export function pulseView(
       return {
         icon: 'check-circle',
         short: plus(count),
-        title: count === 1 ? 'قبل العميل عرضك' : `قُبل ${count} من عروضك`,
-        subtitle: 'تواصل مع العميل وابدأ العمل',
+        title: count === 1 ? t('pulse.clientAcceptedYourOffer') : t('pulse.offersAccepted', { count }),
+        subtitle: t('pulse.contactClientAndGet'),
         href: companyRequest(refId),
       };
     case 'publicRequests':
@@ -145,17 +146,17 @@ export function pulseView(
         short: plus(count),
         title:
           count === 1
-            ? 'طلب عام جديد في تخصصك'
-            : `${count} طلبات عامة جديدة في تخصصك`,
-        subtitle: 'كن أول من يرد',
+            ? t('pulse.newPublicRequestIn')
+            : t('pulse.newPublicRequestsIn', { count }),
+        subtitle: t('pulse.beFirstToReply'),
         href: companyRequest(refId),
       };
     case 'adCredits':
       return {
         icon: 'layers',
         short: String(count),
-        title: count === 0 ? 'نفد رصيد إعلاناتك' : 'بقي إعلان واحد في رصيدك',
-        subtitle: 'اشترِ باقة لتواصل النشر',
+        title: count === 0 ? t('pulse.noAdCredits') : t('pulse.oneAdCreditLeft'),
+        subtitle: t('pulse.buyPlanToKeep'),
         href: '/plans',
       };
     case 'myStory': {
@@ -163,9 +164,9 @@ export function pulseView(
       return {
         icon: 'eye',
         short: count > 99 ? '99+' : String(count),
-        title: `قصتك: ${count} مشاهدة`,
+        title: t('pulse.storyViews', { count }),
         subtitle:
-          hours < 1 ? 'تنتهي خلال أقل من ساعة' : `تنتهي خلال ${hours} ساعة`,
+          hours < 1 ? t('pulse.storyEndsSoon') : t('pulse.storyEndsInHours', { hours }),
         href: {
           pathname: '/stories/[authorId]',
           params: { authorId: refId ?? '', source: 'mine' },

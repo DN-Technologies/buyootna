@@ -17,6 +17,8 @@ export type NotificationType =
   | 'REPORT_RESOLVED'
   | 'REPORT_DISMISSED'
   | 'NEW_DEVICE_LOGIN'
+  // A company issued, confirmed or cancelled the user's service invoice
+  | 'SERVICE_INVOICE'
   // A company answered the user's quote request
   | 'REQUEST_REPLY'
   // A client sent the company/office (identityId) a quote request

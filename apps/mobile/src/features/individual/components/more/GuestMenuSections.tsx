@@ -10,8 +10,11 @@ import {
   ShowIcon,
   TermsIcon,
 } from '@/assets/icons/settings';
+import LanguageMenuItem from '@/shared/components/ui/LanguageMenuItem';
 import MenuItem from '@/shared/components/ui/MenuItem';
 import { FEATURES } from '@/shared/config/features';
+import { useLanguageChoice } from '@/shared/hooks/config/useLanguageChoice';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 import MenuSection from './MenuSection';
@@ -28,6 +31,7 @@ export default function GuestMenuSections({
   guardAction,
 }: GuestMenuSectionsProps) {
   const router = useRouter();
+  const languageChoice = useLanguageChoice();
 
   return (
     <View className="gap-6 px-5">
@@ -72,6 +76,15 @@ export default function GuestMenuSections({
               }
             />
           )}
+        </MenuSection>
+      )}
+
+      {languageChoice.visible && (
+        <MenuSection title={t('settings.language.title')}>
+          <LanguageMenuItem
+            label={languageChoice.label}
+            onPress={languageChoice.choose}
+          />
         </MenuSection>
       )}
 

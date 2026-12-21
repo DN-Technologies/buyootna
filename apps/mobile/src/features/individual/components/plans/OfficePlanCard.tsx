@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { isBundlePlan, officeOptions } from '@/features/individual/utils/officePlans';
 import type { PlanItem } from '@/shared/api/plans.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import PlanOptionItem from './PlanOptionItem';
 
@@ -37,13 +38,13 @@ export default function OfficePlanCard({
         <View>
           <Text
             className="font-cairo-semibold text-base leading-[22px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {plan.name}
           </Text>
           <Text
             className="font-cairo-bold text-xl text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {`${plan.packages?.[0]?.price ?? plan.price} دينار كويتي`}
           </Text>
@@ -51,7 +52,7 @@ export default function OfficePlanCard({
       ) : (
         <Text
           className="font-cairo-bold text-[17px] leading-[22px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {`الباقة ${plan.name}`}
         </Text>

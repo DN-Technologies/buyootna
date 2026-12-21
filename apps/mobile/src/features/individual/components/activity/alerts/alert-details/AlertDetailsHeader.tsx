@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import AlertToggle from '@/features/individual/components/activity/alerts/alert-card/AlertToggle';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AlertDetailsHeaderProps {
   title: string;
@@ -21,7 +22,7 @@ export default function AlertDetailsHeader({
     <View className="flex-row items-center justify-between border-b border-[#F5F7F9] pb-3">
       <Text
         className="text-left font-cairo-semibold text-[17px] leading-[24px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
         numberOfLines={1}
       >
         {title}

@@ -6,6 +6,7 @@ import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import CompanyPlanCard from '@/features/company/components/plans/CompanyPlanCard';
 import { useCompanyPlans } from '@/features/company/hooks/useCompanyPlans';
 import PlanCardSkeleton from '@/shared/components/skeletons/PlanCardSkeleton';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const formatDate = (iso: string) => {
   const date = new Date(iso);
@@ -28,7 +29,7 @@ function InAppPurchaseNotice({ endsAt }: { endsAt: string | null }) {
     >
       <Text
         className="font-cairo-medium leading-[22px] text-sm text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         لا يمكن الاشتراك أو تجديد الباقة من داخل التطبيق.
       </Text>
@@ -36,7 +37,7 @@ function InAppPurchaseNotice({ endsAt }: { endsAt: string | null }) {
         <Text
           testID="subscription-ends"
           className="font-cairo text-xs text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           اشتراكك الحالي سارٍ حتى {formatDate(endsAt)}.
         </Text>

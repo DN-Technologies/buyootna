@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { CompanyClient } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientSheet from './ClientSheet';
 
@@ -47,7 +48,7 @@ const ClientActionsSheet = forwardRef<BottomSheetModal, Props>(
             >
               <Text
                 className="font-cairo-medium text-[18px]"
-                style={{ writingDirection: 'rtl', color: item.danger ? '#D12121' : '#111111' }}
+                style={{ ...TEXT_DIR, color: item.danger ? '#D12121' : '#111111' }}
               >
                 {item.label}
               </Text>

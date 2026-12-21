@@ -14,6 +14,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const CARD_WIDTH = 247;
 const IMAGE_HEIGHT = 163;
@@ -96,7 +97,7 @@ export default function CompanyAdCard({ ad }: CompanyAdCardProps) {
         {/* Title */}
         <Text
           className="font-cairo text-[14px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {title}

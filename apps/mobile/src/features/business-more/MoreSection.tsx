@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import type { ComponentType, ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { MORE_ICON_SIZE, MORE_ICONS, ROW_CHEVRON } from './icons';
 
 /**
@@ -19,7 +21,7 @@ export function MoreSection({
     <View className="gap-3">
       <Text
         className="px-1 font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
@@ -84,7 +86,7 @@ export function MoreRow({
         ) : null}
         <Image
           source={ROW_CHEVRON}
-          style={{ width: 12, height: 12 }}
+          style={{ width: 12, height: 12, ...MIRROR_IN_LTR }}
           contentFit="contain"
         />
       </View>

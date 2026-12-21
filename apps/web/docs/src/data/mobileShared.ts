@@ -81,6 +81,188 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/beta-look",
     },
     {
+      id: "mobile-app-language",
+      title: {
+        en: "App language: Arabic by default, English chosen in settings (hidden behind a flag while being translated)",
+        ar: "لغة التطبيق: العربية افتراضياً، والإنجليزية تُختار من الإعدادات (مخفية بمفتاح أثناء الترجمة)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 1 of Arabic + English: the switch, the layout direction and the language sent to the API. Most screens are still Arabic after switching; their text comes in the next phases (the left-to-right layout is phase 2, its own story). The row shows in اعدادات الحساب (every persona) and the guest's المزيد while the `english-language` flag is on, and only on app version 1.9 or later: older iPhone builds force right-to-left on every launch. Changing the language restarts the app.",
+        ar: "المرحلة 1 من العربية + الإنجليزية: تبديل اللغة واتجاه الواجهة وإرسال اللغة إلى الخادم. ما زالت معظم الشاشات بالعربية بعد التبديل، ونصوصها في المراحل التالية (الاتجاه من اليسار لليمين هو المرحلة 2 وله قصته). يظهر الخيار في اعدادات الحساب (لكل الهويات) وفي «المزيد» للزائر ما دام مفتاح `english-language` مفعلاً، وفي الإصدار 1.9 وما بعده فقط: نسخ iPhone الأقدم تفرض الاتجاه من اليمين في كل تشغيل. تغيير اللغة يعيد تشغيل التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new install, and an update from an older version, open in Arabic, right-to-left, whatever the phone's language.",
+          "With the flag off and the app in Arabic, no language row shows.",
+          "«English» asks to confirm, then restarts the app left-to-right; it stays so after the app is closed and opened again.",
+          "In English the row reads «العربية» and is there even with the flag off.",
+          "While a story is being posted the language can't be changed; a message says to wait.",
+          "Every API request carries X-App-Language: ar or en.",
+        ],
+        ar: [
+          "التثبيت الجديد والتحديث من إصدار أقدم يفتحان بالعربية من اليمين لليسار مهما كانت لغة الهاتف.",
+          "والمفتاح متوقف والتطبيق بالعربية، لا يظهر خيار اللغة.",
+          "«English» يطلب التأكيد ثم يعيد تشغيل التطبيق من اليسار لليمين، ويبقى كذلك بعد إغلاقه وفتحه.",
+          "في الإنجليزية يظهر الخيار باسم «العربية» حتى لو كان المفتاح متوقفاً.",
+          "أثناء نشر قصة لا يمكن تغيير اللغة، وتظهر رسالة بالانتظار.",
+          "كل طلب إلى الخادم يحمل X-App-Language بقيمة ar أو en.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On a new native build (iPhone and Android): install, switch to English, force-quit, reopen, switch back.",
+          "Repeat the first launch on a phone set to English and on one set to Arabic.",
+          "Automated: i18n.spec.ts, rtl.spec.ts, useLanguageChoice.spec.tsx.",
+        ],
+        ar: [
+          "على نسخة جديدة (iPhone وAndroid): ثبّت، وبدّل إلى الإنجليزية، وأغلق التطبيق تماماً، وافتحه، ثم ارجع للعربية.",
+          "كرر التشغيل الأول على هاتف لغته الإنجليزية وآخر لغته العربية.",
+          "آلياً: i18n.spec.ts وrtl.spec.ts وuseLanguageChoice.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/i18n-layout",
+    },
+    {
+      id: "mobile-layout-both-directions",
+      title: {
+        en: "Layout in both directions: English lays out left-to-right, Arabic exactly as before",
+        ar: "الواجهة في الاتجاهين: الإنجليزية من اليسار لليمين، والعربية كما كانت تماماً",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 2 of Arabic + English. Text direction, the side text fields start from, back and forward arrows, the send arrow, segmented switches, the home's avatar pill and the map cards now follow the app's language instead of being fixed to Arabic. The text itself is still mostly Arabic in English until the translation phase, so a full stop at the end of an untranslated Arabic sentence can sit on the wrong side there. Text people typed (descriptions, messages, reviews) reads in its own language's direction. Prices, phone numbers, emails, code boxes, the video trimmer and full-screen photos run left-to-right in both languages. Reels follow later. A check in CI refuses a new fixed right-to-left text direction.",
+        ar: "المرحلة 2 من العربية + الإنجليزية. اتجاه النص، والجهة التي تبدأ منها حقول الإدخال، وأسهم الرجوع والمتابعة، وسهم الإرسال، وأزرار التبديل المنزلقة، وكبسولة الصورة في الرئيسية، وبطاقات الخريطة صارت تتبع لغة التطبيق بدل أن تكون ثابتة على العربية. النصوص نفسها ما زالت عربية في معظمها داخل الإنجليزية حتى مرحلة الترجمة، فقد تظهر النقطة في آخر جملة عربية غير مترجمة في الجهة الخطأ. النص الذي يكتبه الناس (الأوصاف والرسائل والتقييمات) يُقرأ باتجاه لغته. الأسعار وأرقام الهواتف والبريد وخانات الرمز وشريط قص الفيديو والصور بملء الشاشة من اليسار لليمين في اللغتين. الريلز لاحقاً. وفحص في CI يرفض أي اتجاه نص ثابت جديد من اليمين لليسار.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen looks exactly as before this change.",
+          "In English the back arrow sits on the left and points left; a row's arrow sits on its right and points right.",
+          "In English typing and placeholders start from the left; in Arabic from the right.",
+          "In English the first option of a switch (الرئيسية / القصص, list / photos) is on the left, and the selection slides to the option tapped.",
+          "In English the home's avatar pill opens to the right, also with a swipe right, and its quick view opens under it.",
+          "In English a map card has its price or name on the left and the heart on the right.",
+          "Prices, phone numbers and verification codes read left to right in both languages.",
+        ],
+        ar: [
+          "في العربية كل الشاشات كما كانت تماماً قبل هذا التغيير.",
+          "في الإنجليزية سهم الرجوع على اليسار ويشير لليسار، وسهم الصف على يمينه ويشير لليمين.",
+          "في الإنجليزية تبدأ الكتابة والنص التوضيحي من اليسار، وفي العربية من اليمين.",
+          "في الإنجليزية أول خيار في أزرار التبديل (الرئيسية / القصص، القائمة / الصور) على اليسار، وينزلق التحديد إلى الخيار المضغوط.",
+          "في الإنجليزية تفتح كبسولة الصورة في الرئيسية نحو اليمين، وبالسحب لليمين أيضاً، وتفتح النظرة السريعة تحتها.",
+          "في الإنجليزية السعر أو الاسم في بطاقة الخريطة على اليسار والقلب على اليمين.",
+          "الأسعار وأرقام الهواتف ورموز التحقق تُقرأ من اليسار لليمين في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: home, an ad, a chat, المزيد, a form with fields, checkout, the company and office homes.",
+          "Switch to English and open the same screens on an iPhone and an Android phone; swipe the photos of an ad, the ads' rows on the office home, and a story.",
+          "Type Arabic, then English, in a chat, an ad's description and a search field, in both app languages.",
+          "Automated: rtlText.spec.ts, rtlRule.spec.ts, SlidingSegment.spec.tsx, pnpm --filter buyootna lint:rtl.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: الرئيسية، وإعلان، ومحادثة، والمزيد، ونموذج فيه حقول، والدفع، ورئيسية الشركة والمكتب.",
+          "بدّل إلى الإنجليزية وافتح الشاشات نفسها على iPhone وAndroid، واسحب صور إعلان، وصفوف الإعلانات في رئيسية المكتب، وقصة.",
+          "اكتب بالعربية ثم بالإنجليزية في محادثة ووصف إعلان وحقل بحث، في لغتي التطبيق.",
+          "آلياً: rtlText.spec.ts وrtlRule.spec.ts وSlidingSegment.spec.tsx وpnpm --filter buyootna lint:rtl.",
+        ],
+      },
+      updatedIn: "feat/i18n-layout",
+    },
+    {
+      id: "mobile-labels-used-as-data",
+      title: {
+        en: "Labels used as data: what the app decides and sends no longer depends on the words shown",
+        ar: "النصوص كبيانات: ما يقرره التطبيق وما يرسله لم يعد يعتمد على الكلمات المعروضة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 3 of Arabic + English. Some logic read Arabic words to decide things, and would have broken once the words are English: the receipt icon of an invoice notification, the map's بيع / ايجار / بدل / شركات tabs, the house icon on ad cards, «نشط الآن» on profiles, and the specialty and request type sent by the companies list's and the requests list's filters. These now go by the notification's type, the tab's id, the ad's category (the API now also returns it on ad cards) and the catalogue's own value. Specialties and request types, governorates and areas, and property categories also have English names, shown in English only: the request-a-quote pickers already show them. What is stored, sent and matched stays the exact Arabic, so a request made in English reaches the same companies.",
+        ar: "المرحلة 3 من العربية + الإنجليزية. بعض المنطق كان يقرأ كلمات عربية ليقرر، وكان سيتعطل حين تصير الكلمات إنجليزية: أيقونة الفاتورة في الإشعارات، وتبويبات الخريطة بيع / ايجار / بدل / شركات، وأيقونة البيت في بطاقات الإعلانات، و«نشط الآن» في الملفات، والتخصص ونوع الطلب المرسلان من فلاتر قائمة الشركات وقائمة الطلبات. صارت تعتمد على نوع الإشعار، ومعرّف التبويب، وفئة الإعلان (يرسلها الخادم الآن أيضاً مع بطاقات الإعلانات)، وقيمة الدليل نفسها. وللتخصصات وأنواع الطلبات والمحافظات والمناطق وفئات العقار أسماء إنجليزية تظهر في الإنجليزية فقط، وتظهر الآن في قوائم طلب عرض السعر. ما يُحفظ ويُرسل ويُطابق يبقى بالعربية نفسها، فالطلب المرسل بالإنجليزية يصل إلى الشركات نفسها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic everything looks and works exactly as before this change.",
+          "An invoice notification (issued, paid or cancelled) shows the receipt icon; other notifications keep their icons.",
+          "Each map tab shows its own pins and its own empty card; شركات shows companies and its filter button opens المحافظة.",
+          "Ad cards show the house icon for بيت and فيلا only.",
+          "In English the specialty and request type pickers of a quote request show English names; the request is saved with the Arabic and reaches the companies that offer it.",
+          "Filtering the companies list or the requests list by specialty or type gives the same results in both languages.",
+        ],
+        ar: [
+          "في العربية كل شيء يظهر ويعمل كما كان تماماً قبل هذا التغيير.",
+          "إشعار الفاتورة (إصدار أو تأكيد دفع أو إلغاء) يظهر بأيقونة الفاتورة، وبقية الإشعارات بأيقوناتها.",
+          "كل تبويب في الخريطة يعرض دبابيسه وبطاقة «لا توجد نتائج» الخاصة به، وشركات يعرض الشركات وزر الفلتر فيه يفتح المحافظة.",
+          "بطاقات الإعلانات تظهر بأيقونة البيت لبيت وفيلا فقط.",
+          "في الإنجليزية تظهر قائمتا التخصص ونوع الطلب في طلب عرض السعر بأسماء إنجليزية، ويُحفظ الطلب بالعربية ويصل إلى الشركات التي تقدم الخدمة.",
+          "فلترة قائمة الشركات أو قائمة الطلبات حسب التخصص أو النوع تعطي النتائج نفسها في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the notifications list with an invoice notice, the four map tabs with and without results, home ad cards, a profile's activity badge, and the companies and requests filters.",
+          "Switch to English and send a quote request with an English-named specialty and type; check in the company's requests that it arrived with the Arabic names.",
+          "In English, filter the companies list by a specialty and the company requests list by a specialty and type; compare with the same filters in Arabic.",
+          "Automated: dataNames.spec.ts, NotificationCardIcon.spec.tsx, MapOverlayUI.spec.tsx, MapBottom.spec.tsx, isHouseOrVilla.spec.ts, activityLanguage.spec.ts, requestFiltersLanguage.spec.ts.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: قائمة الإشعارات وفيها إشعار فاتورة، وتبويبات الخريطة الأربعة مع نتائج ومن دونها، وبطاقات الإعلانات في الرئيسية، وشارة النشاط في ملف، وفلاتر الشركات والطلبات.",
+          "بدّل إلى الإنجليزية وأرسل طلب عرض سعر بتخصص ونوع بالإنجليزية، وتأكد في طلبات الشركة أنه وصل بالأسماء العربية.",
+          "في الإنجليزية فلتر قائمة الشركات حسب تخصص، وقائمة طلبات الشركة حسب تخصص ونوع، وقارن مع الفلاتر نفسها بالعربية.",
+          "آلياً: dataNames.spec.ts وNotificationCardIcon.spec.tsx وMapOverlayUI.spec.tsx وMapBottom.spec.tsx وisHouseOrVilla.spec.ts وactivityLanguage.spec.ts وrequestFiltersLanguage.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/i18n-data-labels",
+    },
+    {
+      id: "mobile-app-text-shared",
+      title: {
+        en: "App text in English: the shared parts (relative times, dates, messages, profile and company cards, forms, search, report, the Pulse notch)",
+        ar: "نصوص التطبيق بالإنجليزية: الأجزاء المشتركة (الأوقات النسبية، والتواريخ، والرسائل، وبطاقات الملفات والشركات، والنماذج، والبحث، والإبلاغ، ونافذة النبض)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, first slice. The text of the shared components and helpers now comes from named English keys, t('time.minutesAgo'), with the Arabic in ar/<feature>.json and the English in en/<feature>.json (owner, 2026-12-20: keys in English, not the Arabic text). Arabic stays exactly as it was. In English: «5 minutes ago» / «A minute ago», «Active 3 hours ago», chat times «2:05 PM» and days «5 December 2026», the tab bar, the sign-in sheets, company and office profiles, the quote request sheet, the report sheet, search, forms and the Pulse notch. What is sent stays Arabic: the report reason, the quote request's offer type and price range, the whole-of-Kuwait service area. A check, lint:i18n (also in CI), fails on Arabic left outside the text files in a finished folder, on a key without Arabic or English, and on an unused entry. Still Arabic in English: chat, stories, reels, filters, add-alert, add-listing, the map and property cards, and the feature screens, which come in later slices; the switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء الأول. نصوص المكونات والأدوات المشتركة صارت تأتي من مفاتيح إنجليزية بأسماء، t('time.minutesAgo')، والعربية في ar/<feature>.json والإنجليزية في en/<feature>.json (المالك، 2026-12-20: المفاتيح بالإنجليزية لا بالنص العربي). العربية كما كانت تماماً. وفي الإنجليزية: «5 minutes ago» و«A minute ago»، و«Active 3 hours ago»، وأوقات المحادثة «2:05 PM» وأيامها «5 December 2026»، وشريط التبويبات، ونوافذ تسجيل الدخول، وملفات الشركات والمكاتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، والبحث، والنماذج، ونافذة النبض. ما يُرسل يبقى بالعربية: سبب البلاغ، ونوع العرض ونطاق السعر في طلب عرض السعر، ومنطقة الخدمة «كل المحافظات». وفحص lint:i18n (وفي CI) يرفض نصاً عربياً خارج ملفات النصوص في مجلد منتهٍ، ومفتاحاً بلا عربي أو إنجليزي، ومدخلاً غير مستخدم. ما زال بالعربية في الإنجليزية: المحادثة، والقصص، والريلز، والفلاتر، وإضافة التنبيه، وإضافة الإعلان، والخريطة وبطاقات العقار، وشاشات الميزات، وتأتي في أجزاء لاحقة؛ والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen reads exactly as before.",
+          "In English, a notification or ad from a minute ago reads «A minute ago», from 5 minutes «5 minutes ago», from 2 hours «2 hours ago».",
+          "In English the tab bar reads Home / Companies / My activity / Requests / Properties / Chats / More, as the account type allows.",
+          "In English a company's and an office's profile header, tabs, working hours and «Request a quote» are English; the company's own names and descriptions stay as typed.",
+          "Reporting in English shows English reasons, and the admin panel receives the reason in Arabic.",
+          "A quote request sent in English reaches the company with «عرض مخصص» and the price range in «د.ك».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر كل شاشة كما كانت تماماً.",
+          "في الإنجليزية يظهر إشعار أو إعلان من دقيقة «A minute ago»، ومن 5 دقائق «5 minutes ago»، ومن ساعتين «2 hours ago».",
+          "في الإنجليزية يظهر شريط التبويبات Home / Companies / My activity / Requests / Properties / Chats / More حسب نوع الحساب.",
+          "في الإنجليزية رأس ملف الشركة والمكتب وتبويباته ومواعيد العمل و«Request a quote» بالإنجليزية، وأسماء الشركة وأوصافها كما كُتبت.",
+          "الإبلاغ بالإنجليزية يعرض أسباباً بالإنجليزية، ولوحة الإدارة تستلم السبب بالعربية.",
+          "طلب عرض السعر المرسل بالإنجليزية يصل إلى الشركة بـ«عرض مخصص» ونطاق السعر بـ«د.ك».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the tab bar, a company and an office profile, the quote request sheet, the report sheet, search with no results, a chat list's last-message previews and times.",
+          "Turn on english-language (TESTERS), switch to English, and walk the same screens; note any Arabic left in these parts.",
+          "In English, report a review and send a quote request; check in admin and in the company's requests that both arrived in Arabic.",
+          "Automated: i18n.spec.ts, sharedText.spec.ts, dataNames.spec.ts, useLanguageChoice.spec.tsx and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: شريط التبويبات، وملف شركة ومكتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، وبحث بلا نتائج، ومعاينات وأوقات آخر رسالة في قائمة المحادثات.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية، ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ في هذه الأجزاء.",
+          "في الإنجليزية أبلغ عن تقييم وأرسل طلب عرض سعر، وتأكد في الإدارة وفي طلبات الشركة أن كليهما وصل بالعربية.",
+          "آلياً: i18n.spec.ts وsharedText.spec.ts وdataNames.spec.ts وuseLanguageChoice.spec.tsx وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-shared",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

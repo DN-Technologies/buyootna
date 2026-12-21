@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { InvoicesEmptyIcon } from '@/assets/icons/more';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { InvoicesMode } from '../types';
 
@@ -33,7 +34,7 @@ export default function ServiceInvoicesEmpty({
       </Text>
       <Text
         className="mt-1.5 text-center font-cairo text-[13px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {body}
       </Text>

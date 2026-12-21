@@ -11,6 +11,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
+import { LAYOUT_DIR } from '@/shared/utils/rtlText';
+
 // UIKit's segmented-control feel: a quick, barely-bouncing spring
 export const IOS_SPRING = { duration: 380, dampingRatio: 0.86 } as const;
 // The selection's glide: a little longer and without any bounce, so it
@@ -26,7 +28,7 @@ interface Frame {
 }
 
 interface SlidingSegmentProps<T extends string> {
-  // In reading order: the first one is on the right
+  // In reading order: the first one is at the start (right in Arabic)
   options: T[];
   value: T;
   renderOption: (id: T, active: boolean) => ReactNode;
@@ -44,9 +46,9 @@ interface SlidingSegmentProps<T extends string> {
  * A segmented control whose selected background slides to the new choice on
  * a spring, as on iOS, resizing as it goes when the options differ in width.
  *
- * Laid out left to right internally (options reversed), so the measured
- * frames and the thumb's `left` mean the same thing under the app's forced
- * RTL, where `left` and `right` are otherwise swapped.
+ * Laid out left to right internally (options reversed in Arabic), so the
+ * measured frames and the thumb's `left` mean the same thing in an RTL
+ * layout, where `left` and `right` are otherwise swapped.
  */
 export default function SlidingSegment<T extends string>({
   options,
@@ -106,7 +108,7 @@ export default function SlidingSegment<T extends string>({
         pointerEvents="none"
         style={[{ position: 'absolute', left: 0 }, thumbStyle, thumb]}
       />
-      {[...options].reverse().map((id) => (
+      {(LAYOUT_DIR === 'rtl' ? [...options].reverse() : options).map((id) => (
         <View
           key={id}
           style={

@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import FilterPill from './FilterPill';
 
 export interface PillOption {
@@ -48,9 +50,7 @@ export default function PillGroup({
       {/* Group Title */}
       <Text
         className="mb-1 font-cairo-medium text-sm leading-[22px] text-[#111111]"
-        style={{
-          writingDirection: 'rtl',
-        }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>

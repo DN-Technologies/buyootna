@@ -6,6 +6,7 @@ import BottomBar from '@/features/company-clients/components/BottomBar';
 import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { describeCondition } from './describe';
 import { SEGMENTS_TEXT } from './strings';
@@ -32,13 +33,13 @@ export default function SegmentsScreen() {
           contentContainerStyle={{ padding: 16, paddingBottom: 130, gap: 10 }}
           refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
         >
-          <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
+          <Text style={TEXT_DIR} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
             {SEGMENTS_TEXT.intro}
           </Text>
           {data.length === 0 ? (
             <Text
               testID="segments-empty"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="mt-6 text-center font-cairo-semibold text-[15px] text-[#111111]"
             >
               {SEGMENTS_TEXT.empty}
@@ -54,18 +55,18 @@ export default function SegmentsScreen() {
               >
                 <View className="flex-row items-center justify-between gap-2">
                   <Text
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     className="flex-1 font-cairo-bold text-[15px] text-[#111111]"
                     numberOfLines={1}
                   >
                     {s.name}
                   </Text>
-                  <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[13px] text-[#C5A36D]">
+                  <Text style={TEXT_DIR} className="font-cairo-semibold text-[13px] text-[#C5A36D]">
                     {SEGMENTS_TEXT.members(s.count)}
                   </Text>
                 </View>
                 <Text
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   className="font-cairo text-[13px] text-[#6B6A6A]"
                   numberOfLines={2}
                 >

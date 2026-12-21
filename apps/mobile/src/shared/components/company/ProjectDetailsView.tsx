@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
+import { t } from '@/shared/i18n';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ProjectPhotoCarousel from './ProjectPhotoCarousel';
 
@@ -56,23 +58,23 @@ export default function ProjectDetailsView({
         <Text
           testID="project-details-title"
           className="font-cairo-bold text-[18px] leading-[27px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         {dateLabel ? (
           <Text
             className="font-cairo-medium text-[12px] leading-[18px] text-[#A0A0A0]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
-            {`أضيف في ${dateLabel}`}
+            {t('company.addedOn', { dateLabel })}
           </Text>
         ) : null}
         {description ? (
           <Text
             testID="project-details-description"
             className="mt-2 font-cairo-medium text-[14px] leading-[24px] text-[#3F3F3F]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {description}
           </Text>

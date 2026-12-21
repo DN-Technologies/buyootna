@@ -14,6 +14,7 @@ import { PROVIDERS_FLAG } from '@/features/providers/api';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { IdentityType } from '@/shared/store/useAuthStore';
+import { FORWARD_CHEVRON, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface IdentityOption {
   type: IdentityType;
@@ -74,7 +75,9 @@ export default function AddIdentityScreen() {
           onPress={() => router.back()}
           className="h-10 w-10 items-center justify-center rounded-full"
         >
-          <ArrowBackIcon size={15} color="#111111" />
+          <View style={MIRROR_IN_LTR}>
+            <ArrowBackIcon size={15} color="#111111" />
+          </View>
         </TouchableOpacity>
         <Text className="font-cairo-semibold leading-[22px] text-lg text-charcoal">
           إضافة هوية جديدة
@@ -86,13 +89,13 @@ export default function AddIdentityScreen() {
       <View className="flex-1 px-6 pt-4">
         <Text
           className="mb-2 font-cairo-semibold text-xl text-charcoal"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           اختر نوع الهوية
         </Text>
         <Text
           className="mb-8 font-cairo-medium text-sm text-gray-medium"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           يمكنك إضافة هويات متعددة للتبديل بينها بسهولة
         </Text>
@@ -131,7 +134,7 @@ export default function AddIdentityScreen() {
                 <View className="flex-row items-center">
                   <Text
                     className="font-cairo-bold text-base text-charcoal"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {option.title}
                   </Text>
@@ -148,7 +151,7 @@ export default function AddIdentityScreen() {
                 </View>
                 <Text
                   className="font-cairo-medium text-sm text-gray-medium"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   numberOfLines={2}
                 >
                   {option.description}
@@ -157,7 +160,7 @@ export default function AddIdentityScreen() {
 
               {/* Arrow */}
               {!isDisabled && (
-                <Feather name="chevron-left" size={20} color="#9CA3AF" />
+                <Feather name={FORWARD_CHEVRON} size={20} color="#9CA3AF" />
               )}
             </TouchableOpacity>
           );

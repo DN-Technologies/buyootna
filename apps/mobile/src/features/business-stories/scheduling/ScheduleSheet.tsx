@@ -14,6 +14,7 @@ import {
   whenLabel,
 } from './schedule';
 import { SCHEDULE_TEXT } from './strings';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const NAVY = '#15304D';
 const GOLD = '#C5A36D';
@@ -63,7 +64,7 @@ function Label({ children }: { children: string }) {
   return (
     <Text
       className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {children}
     </Text>
@@ -171,7 +172,7 @@ const ScheduleSheet = forwardRef<BottomSheetModal, Props>(
 
           <Text
             className="text-left font-cairo text-[12px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {SCHEDULE_TEXT.hint}
           </Text>

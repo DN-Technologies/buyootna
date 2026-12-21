@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ReplyPreview, StoryReplyPreview } from '@/shared/api/chat.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { quoteText } from './ReplyQuote';
 import { storyQuoteText } from './StoryReplyQuote';
@@ -31,7 +32,7 @@ export default function ReplyComposeBar({
       <View className="flex-1">
         <Text
           className="font-cairo-semibold text-[12px] text-[#B28648]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {story
             ? `الرد على قصة ${otherName}`
@@ -40,7 +41,7 @@ export default function ReplyComposeBar({
         <Text
           numberOfLines={1}
           className="font-cairo text-[12px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {story ? storyQuoteText(story) : reply ? quoteText(reply) : ''}
         </Text>

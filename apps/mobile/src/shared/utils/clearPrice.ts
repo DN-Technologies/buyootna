@@ -1,3 +1,6 @@
+import { t } from '@/shared/i18n';
+
+
 // The price must be clear and fixed (Ministry of Commerce, December 2024).
 // Mirrors the API's qualifiesPrice (apps/api/src/features/properties/
 // property-category-fields.ts) -- change both. The app checks first so the
@@ -16,7 +19,7 @@ const normalize = (text: string) =>
   text
     .replace(/ـ/g, '')
     .replace(/[ً-ْ]/g, '')
-    .replace(/[أإآ]/g, 'ا');
+    .replace(/[أإآ]/g, 'ا'); // i18n-ok: a letter matched in the price
 
 /** Whether the ad's text qualifies its price with a forbidden word. */
 export function qualifiesPrice(text?: string | null): boolean {
@@ -34,4 +37,4 @@ export function qualifiesPrice(text?: string | null): boolean {
 }
 
 export const PRICE_QUALIFIER_MESSAGE =
-  'وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر واضحاً ومحدداً، ولا يجوز إضافة كلمات مثل «حد» أو «سوم» أو «مراجعة» إليه. احذفها من تفاصيل الإعلان.';
+  t('property.priceMustBeClear');

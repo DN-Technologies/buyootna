@@ -2,23 +2,28 @@ const { withDangerousMod } = require('@expo/config-plugins');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// The app is Arabic-only and unconditionally RTL. RN's I18nManager flags
-// aren't persisted on a fresh install, so the very first launch lays out
-// LTR (mirrored, broken-looking) and the JS-side forceRTL call only takes
+// The app opens in Arabic, right-to-left. RN's I18nManager flags aren't
+// persisted on a fresh install, so the very first launch lays out LTR
+// (mirrored, broken-looking) and the JS-side forceRTL call only takes
 // effect after a restart. This plugin injects the flag writes into
 // AppDelegate's didFinishLaunching, BEFORE the root view is created, so
 // the app is RTL from the very first frame of the very first launch.
 //
+// Only while nothing is saved: English (src/shared/utils/rtl.ts) saves
+// forceRTL = false, and forcing RTL on every launch would undo it.
+//
 // Anchor: unique first statement of didFinishLaunchingWithOptions in the
 // Expo SDK 54 AppDelegate template.
 const ANCHOR = 'let delegate = ReactNativeDelegate()';
-const INJECTION = `// The app is Arabic-only and unconditionally RTL. Persist RN's RTL
+const INJECTION = `// Arabic (RTL) until a language is chosen in the app. Persist RN's RTL
     // flags BEFORE the root view is created so a fresh install lays out
     // RTL from the very first frame -- the JS-side I18nManager.forceRTL
-    // call only takes effect after a restart, which shipped a mirrored
-    // LTR layout to first-time users.
-    RCTI18nUtil.sharedInstance().allowRTL(true)
-    RCTI18nUtil.sharedInstance().forceRTL(true)
+    // call only takes effect after a restart. A saved choice (English
+    // saves false) is left alone.
+    if UserDefaults.standard.object(forKey: "RCTI18nUtil_forceRTL") == nil {
+      RCTI18nUtil.sharedInstance().allowRTL(true)
+      RCTI18nUtil.sharedInstance().forceRTL(true)
+    }
 
 `;
 

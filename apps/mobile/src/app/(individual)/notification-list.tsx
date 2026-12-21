@@ -26,6 +26,7 @@ import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { openAsPersona } from '@/shared/navigation/openAsPersona';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function NotificationListScreen() {
   const router = useRouter();
@@ -93,11 +94,11 @@ export default function NotificationListScreen() {
             className="w-8"
             accessibilityLabel="رجوع"
           >
-            <Feather name="chevron-right" size={24} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
           <Text
             className="font-cairo-semibold text-lg leading-[24px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             الإشعارات
           </Text>
@@ -121,11 +122,11 @@ export default function NotificationListScreen() {
           className="w-8"
           accessibilityLabel="رجوع"
         >
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text
           className="font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           الإشعارات
         </Text>
@@ -153,7 +154,7 @@ export default function NotificationListScreen() {
         <View className="flex-1 items-center justify-center px-6">
           <Text
             className="font-cairo-semibold text-[14px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             لا توجد إشعارات غير مقروءة حالياً
           </Text>

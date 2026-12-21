@@ -5,6 +5,7 @@ import { SmallBadge } from '@/features/company-clients/components/ClientCandidat
 import { formatDay } from '@/features/service-invoices/format';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { type InvoiceClient, isOutsideClient } from './invoiceClient';
 
@@ -40,19 +41,19 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
     <View testID="invoice-to-card" className="gap-5 rounded-lg bg-[#E0E7EF] p-3">
       <View className="gap-3.5">
         <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">الفاتورة إلى</Text>
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">الفاتورة إلى</Text>
         <View className="flex-row items-center gap-3">
           <View className="h-[42px] w-[42px] overflow-hidden rounded-full">
             <Avatar uri={avatar} name={client.name} />
           </View>
           <View className="flex-1 gap-1.5">
             <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[15px] text-[#111111]" numberOfLines={1}>
+                style={TEXT_DIR} className="font-cairo-bold text-[15px] text-[#111111]" numberOfLines={1}>
               {client.name}
             </Text>
             {subtitle ? (
               <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[14px] text-[#313131]" numberOfLines={1}>
+                style={TEXT_DIR} className="font-cairo-medium text-[14px] text-[#313131]" numberOfLines={1}>
                 {subtitle}
               </Text>
             ) : null}
@@ -64,7 +65,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
       {linkable && (
         <View className="gap-3.5">
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
             طلب الخدمة المرتبط
           </Text>
           <View className="flex-row items-center gap-2">
@@ -76,13 +77,13 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
             </View>
             <View className="flex-1 gap-1.5">
               <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#111111]" numberOfLines={1}>
+                style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#111111]" numberOfLines={1}>
                 {request ? request.title : 'بدون ربط بطلب خدمة'}
               </Text>
               {request ? (
                 <View className="flex-row items-center gap-2">
                   <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
                     {formatDay(request.completedAt ?? request.acceptedAt)}
                   </Text>
                   <SmallBadge
@@ -93,7 +94,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
                 </View>
               ) : (
                 <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
                   شغل اضافي أو أي حاجة
                 </Text>
               )}
@@ -106,7 +107,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
               hitSlop={8}
             >
               <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[13px] text-[#15304D]">تغيير</Text>
+                style={TEXT_DIR} className="font-cairo-bold text-[13px] text-[#15304D]">تغيير</Text>
             </TouchableOpacity>
           </View>
         </View>

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 /**
  * The mark over the page and the line under it. No letter spacing: on iOS
  * any spacing breaks Arabic letters apart, and a centred paragraph wraps
@@ -24,7 +26,7 @@ export default function PageIntro({
       <Text
         testID="verification-intro"
         className={`w-full text-center text-[14px] ${semibold ? 'font-cairo-semibold' : 'font-cairo-medium'}`}
-        style={{ color, lineHeight: 22, writingDirection: 'rtl' }}
+        style={{ color, lineHeight: 22, ...TEXT_DIR }}
       >
         {text}
       </Text>

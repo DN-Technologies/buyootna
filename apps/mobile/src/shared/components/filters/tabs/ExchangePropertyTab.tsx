@@ -8,6 +8,7 @@ import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { useFilterStore } from '@/shared/store/useFilterStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Configuration Constants ---
 const STATUS_OPTIONS = [
@@ -98,20 +99,20 @@ export default function ExchangePropertyTab() {
           <View className="flex-1">
             <Text
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               سنة الطلب
             </Text>
             <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
               <BottomSheetTextInput
-                className="h-10 text-right font-cairo text-[13px] leading-[22px] text-[#111111]"
+                className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] leading-[22px] text-[#111111]`}
                 placeholder="2019"
                 placeholderTextColor="#D1D5DB"
                 keyboardType="numeric"
                 maxLength={4}
                 value={tabState.requestYear}
                 onChangeText={(text) => ((value) => setField('requestYear', value))(latinDigits(text))}
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               />
             </View>
           </View>
@@ -119,20 +120,20 @@ export default function ExchangePropertyTab() {
           <View className="flex-1">
             <Text
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               السنة المطلوبة
             </Text>
             <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
               <BottomSheetTextInput
-                className="h-10 text-right font-cairo text-[13px] leading-[22px] text-[#111111]"
+                className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] leading-[22px] text-[#111111]`}
                 placeholder="2023"
                 placeholderTextColor="#D1D5DB"
                 keyboardType="numeric"
                 maxLength={4}
                 value={tabState.requiredYear}
                 onChangeText={(text) => ((value) => setField('requiredYear', value))(latinDigits(text))}
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               />
             </View>
           </View>
@@ -151,19 +152,19 @@ export default function ExchangePropertyTab() {
         <View className="mb-6 w-full">
           <Text
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
           >
             المساحة
           </Text>
           <View className="h-[40px] flex-row items-center justify-between rounded-md border border-gray-200 bg-white px-4">
             <BottomSheetTextInput
-              className="mr-2 h-10 flex-1 text-right font-cairo text-[13px] leading-[22px] text-[#111111]"
+              className={`mr-2 h-10 flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] leading-[22px] text-[#111111]`}
               placeholder="300"
               placeholderTextColor="#D1D5DB"
               keyboardType="numeric"
               value={tabState.areaSize}
               onChangeText={(text) => ((value) => setField('areaSize', value))(latinDigits(text))}
-              style={{ writingDirection: 'rtl' }}
+              style={CONTENT_TEXT}
             />
             <Text className="font-cairo text-xs leading-[22px] text-[#989898]">
               م²

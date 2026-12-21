@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
+
 interface ChatSearchBarProps {
   query: string;
   onChangeQuery: (q: string) => void;
@@ -39,7 +41,7 @@ export default function ChatSearchBar({
           placeholder="ابحث في المحادثة..."
           placeholderTextColor="#94A3B8"
           returnKeyType="search"
-          className="flex-1 px-2 py-2 text-right font-cairo text-[14px] text-[#111111]"
+          className={`flex-1 px-2 py-2 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
         />
         {isSearching ? (
           <ActivityIndicator size="small" color="#94A3B8" />

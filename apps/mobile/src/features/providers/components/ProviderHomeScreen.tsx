@@ -20,8 +20,9 @@ import { presentSheet } from '@/shared/utils/presentSheet';
 import { providersApi } from '../api';
 import { reviewIssuesOf } from '../steps';
 import { GOLD, NAVY } from './parts';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-const RTL = { writingDirection: 'rtl' as const };
+const RTL = TEXT_DIR;
 
 export const providerMineKey = (identityId: string | null) =>
   ['providers', 'me', identityId] as const;

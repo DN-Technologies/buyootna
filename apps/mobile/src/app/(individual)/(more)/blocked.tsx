@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import Avatar from '@/shared/components/ui/Avatar';
 import { useBlockedAccounts, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** Settings › «المحظورون»: the accounts you blocked, each with unblock. */
 export default function BlockedAccountsScreen() {
@@ -26,7 +27,7 @@ export default function BlockedAccountsScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
         <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel="رجوع">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
           المحظورون
@@ -81,7 +82,7 @@ export default function BlockedAccountsScreen() {
                 className="flex-1 font-cairo-semibold text-[14px] text-[#111111]"
                 // A name starting with Latin letters (most company names)
                 // otherwise lines up on the left (QA)
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {item.name}
               </Text>

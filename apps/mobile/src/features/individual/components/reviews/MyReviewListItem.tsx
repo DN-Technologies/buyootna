@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { ReviewItem } from '@/shared/components/profile/types';
 import Avatar from '@/shared/components/ui/Avatar';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 interface MyReviewListItemProps {
   item: ReviewItem;
@@ -52,7 +53,7 @@ export default function MyReviewListItem({
       {!!item.comment && (
         <Text
           className="mt-3 font-cairo text-[14px] leading-6 text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {item.comment}
         </Text>

@@ -8,6 +8,7 @@ import FormField, {
 import SelectionDrawer, {
   type SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyFeaturesFieldProps {
   // What this listing type can pick from
@@ -36,7 +37,7 @@ export default function PropertyFeaturesField({
       >
         <Text
           className={`flex-1 font-cairo text-[14px] ${selected.length ? 'text-[#111111]' : 'text-[#979797]'}`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {selected.length ? selected.join('، ') : 'ما يميز عقارك'}

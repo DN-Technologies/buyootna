@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { showAlert } from '@/shared/utils/alert';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { BackChevronIcon } from '../details/icons';
 import type { CompletedVia } from '../types';
@@ -45,7 +46,7 @@ function RadioCard({
         className={`flex-1 font-cairo-medium text-[14px] ${
           selected ? 'text-[#15304D]' : 'text-[#111111]'
         }`}
-        style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+        style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
       >
         {label}
       </Text>
@@ -57,7 +58,7 @@ function Question({ children }: { children: string }) {
   return (
     <Text
       className="font-cairo-semibold text-[16px] text-[#111111]"
-      style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+      style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
     >
       {children}
     </Text>
@@ -119,11 +120,13 @@ export default function EndRequestScreen({ id }: { id?: string }) {
           accessibilityLabel="الرجوع"
           className="size-8 items-center justify-center rounded-full"
         >
-          <BackChevronIcon size={20} color="#111111" />
+          <View style={MIRROR_IN_LTR}>
+            <BackChevronIcon size={20} color="#111111" />
+          </View>
         </TouchableOpacity>
         <Text
           className="flex-1 text-center font-cairo-semibold text-[18px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           انهاء الطلب
         </Text>
@@ -134,7 +137,7 @@ export default function EndRequestScreen({ id }: { id?: string }) {
         <Text
           className="self-center text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
           // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
-          style={{ maxWidth: 287, writingDirection: 'rtl' }}
+          style={{ maxWidth: 287, ...TEXT_DIR }}
         >
           ساعدنا في تحسين تجربة الاستخدام من خلال اختيار الحالة المناسبة.
         </Text>

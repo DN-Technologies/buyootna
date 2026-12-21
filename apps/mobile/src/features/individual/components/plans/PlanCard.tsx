@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import type { PlanOption } from './constants';
 import PlanOptionItem from './PlanOptionItem';
 import RecommendedBadge from './RecommendedBadge';
@@ -38,7 +40,7 @@ export default function PlanCard({
 
       <Text
         className="font-cairo-bold text-[17px] leading-[22px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>

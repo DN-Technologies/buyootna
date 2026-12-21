@@ -8,6 +8,7 @@ import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { useFilterStore } from '@/shared/store/useFilterStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Category options matching Figma design ---
 const CATEGORY_OPTIONS = [
@@ -114,19 +115,19 @@ export default function StandardPropertyTab({
             <View className="mb-6 w-full">
               <Text
                 className="mb-1 font-cairo text-sm text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 السعر
               </Text>
               <View className="h-[40px] justify-center rounded-md border border-[#ECECEC] bg-white px-4">
                 <BottomSheetTextInput
-                  className="h-10 text-right font-cairo text-[13px] text-[#111111]"
+                  className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
                   placeholder="200,000 د.ك"
                   placeholderTextColor="#D1D5DB"
                   keyboardType="numeric"
                   value={tabState.maxPrice}
                   onChangeText={(text) => ((value) => setField('maxPrice', value))(latinDigits(text))}
-                  style={{ writingDirection: 'rtl' }}
+                  style={CONTENT_TEXT}
                 />
               </View>
             </View>

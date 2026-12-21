@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import type { OwnerGovernorateSummary } from '../officeProperties';
 
 // Figma shows five categories, then "+N" for the rest
@@ -57,7 +59,7 @@ export default function OwnerGovernorateCard({
       >
         <Text
           className="font-cairo-medium text-[16px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {summary.title}
         </Text>

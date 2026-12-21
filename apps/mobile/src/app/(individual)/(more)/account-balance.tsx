@@ -14,6 +14,7 @@ import {
   FreeAdsPromoBanner,
   useAccountBalance,
 } from '@/features/individual/components/more/account-balance';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
  * «رصيد الحساب» of a person or an office (owner's frames, 2026-12-09): a
@@ -65,7 +66,7 @@ export default function AccountBalanceScreen() {
             style={{
               lineHeight: 21,
               letterSpacing: -0.408,
-              writingDirection: 'rtl',
+              ...TEXT_DIR,
             }}
           >
             تابع رصيد إعلاناتك واستخدام الباقات الحالية.

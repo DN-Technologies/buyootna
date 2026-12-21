@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import type { ClientNote } from '@/shared/api/companyClients.service';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import ClientSheet, { SheetButton } from './ClientSheet';
 import SheetField from './SheetField';
@@ -75,7 +76,7 @@ const ClientNoteSheet = forwardRef<BottomSheetModal, Props>(
               <View className="min-h-[200px] rounded-lg border border-[#ECECEC] bg-white p-3">
                 <View>
                   <Text
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
                     testID="client-note-text"
                     className="font-cairo text-[14px] leading-[22px] text-[#6B6A6A]"
                   >

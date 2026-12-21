@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface StatCardProps {
   label: string;
   value: string;
@@ -40,7 +42,7 @@ export default function StatCard({
       {/* Under RTL the label sits on the right, the number on the left */}
       <View className="flex-row items-center gap-[14px]">
         <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
           className="flex-1 font-cairo-medium text-[13px] text-[#6B6A6A]"
           numberOfLines={1}
         >
@@ -48,7 +50,7 @@ export default function StatCard({
         </Text>
         <Text
           className="font-cairo-semibold text-[15px]"
-          style={{ writingDirection: 'rtl', color: valueColor }}
+          style={{ ...TEXT_DIR, color: valueColor }}
         >
           {value}
         </Text>

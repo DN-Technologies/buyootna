@@ -4,6 +4,7 @@ import * as Device from 'expo-device';
 import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 
+import { language } from '@/shared/i18n/language';
 import { getOrCreateDeviceId } from '@/shared/utils/deviceId';
 
 export function validateApiUrl(): string {
@@ -109,6 +110,8 @@ apiClient.interceptors.request.use(
     }
     if (config.headers) {
       config.headers['X-Device-Platform'] = Platform.OS;
+      // Not Accept-Language: the phone fills that in with its own language
+      config.headers['X-App-Language'] = language;
       for (const [name, value] of Object.entries(BUILD_HEADERS)) {
         config.headers[name] = value;
       }

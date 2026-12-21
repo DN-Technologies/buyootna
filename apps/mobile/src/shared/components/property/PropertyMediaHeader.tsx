@@ -14,6 +14,7 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import { ArrowBackIcon, ShareIcon } from '@/assets/icons/home/property';
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const HEADER_HEIGHT = 350;
@@ -132,7 +133,9 @@ export default function PropertyMediaHeader({
               alignItems: 'center',
             }}
           >
-            <ArrowBackIcon color="#15304D" size={14} />
+            <View style={MIRROR_IN_LTR}>
+              <ArrowBackIcon color="#15304D" size={14} />
+            </View>
           </View>
         </TouchableOpacity>
         {/* Left Actions: Share & Heart */}

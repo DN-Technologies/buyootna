@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { PackageHistoryRow } from './PackageHistoryRow';
 
@@ -19,7 +20,7 @@ export function AdHistorySection({ items }: AdHistorySectionProps) {
       <View className="w-full flex-row items-center gap-2">
         <Text
           className="flex-1 font-almarai-bold text-[16px] text-[#111111]"
-          style={{ lineHeight: 22.4, writingDirection: 'rtl' }}
+          style={{ lineHeight: 22.4, ...TEXT_DIR }}
         >
           سجل الاعلانات
         </Text>

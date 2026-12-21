@@ -5,6 +5,7 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyListCardProps {
   id: string;
@@ -70,7 +71,7 @@ export default function CompanyListCard({
           <View className="flex-row items-center gap-1">
             <Text
               className="shrink font-cairo-semibold text-base leading-[24px] text-[#111111]"
-              style={{ writingDirection: 'rtl', includeFontPadding: false }}
+              style={{ ...TEXT_DIR, includeFontPadding: false }}
               numberOfLines={1}
             >
               {name}
@@ -98,7 +99,7 @@ export default function CompanyListCard({
           </View>
           <Text
             className="mt-0.5 font-cairo-medium text-[11px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {category}

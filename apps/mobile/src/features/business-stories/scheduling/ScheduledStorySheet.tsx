@@ -10,6 +10,7 @@ import { showAlert } from '@/shared/utils/alert';
 
 import { whenLabel } from './schedule';
 import { SCHEDULE_TEXT } from './strings';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface Props {
   story: ScheduledStory | null;
@@ -51,7 +52,7 @@ const ScheduledStorySheet = forwardRef<BottomSheetModal, Props>(
       <Text
         testID={testID}
         className={`text-left font-cairo text-[14px] ${muted ? 'text-[#6B6A6A]' : 'text-[#111111]'}`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {text}
       </Text>

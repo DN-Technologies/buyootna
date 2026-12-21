@@ -1,0 +1,31 @@
+{
+  "showMore": "عرض المزيد",
+  "quoteRequest": "طلب عرض سعر",
+  "photosOf": "صور {{title}}",
+  "photos_other": "{{count}} صور",
+  "noReviewsYet": "لا توجد تقييمات بعد",
+  "openOnMap": "افتح {{address}} على الخريطة",
+  "services": "الخدمات",
+  "projects": "الأعمال",
+  "responseTime": "سرعة الرد",
+  "shareProfile": "مشاركة الملف الشخصي",
+  "reportCompany": "إبلاغ عن الشركة",
+  "unblockCompany": "إلغاء حظر الشركة",
+  "blockCompany": "حظر الشركة",
+  "about": "عن الشركة",
+  "portfolio": "المعرض",
+  "workingHours": "مواعيد العمل",
+  "addedOn": "أضيف في {{dateLabel}}",
+  "sample": {
+    "furniture": "الأثاث",
+    "furnitureDescription": "أثاث منزلي ومكتبي بجودة عالية.",
+    "networks": "شبكات نت",
+    "networksDescription": "تركيب وصيانة شبكات الإنترنت والاتصالات."
+  },
+  "requestQuoteFor": "اطلب عرض سعر: {{title}}",
+  "requestQuote": "اطلب عرض سعر",
+  "portfolioEmpty": "لا توجد أعمال في المعرض بعد",
+  "photoNumber": "الصورة {{number}}",
+  "storiesOf": "قصص {{name}}",
+  "reviewsInBrackets_other": "({{count}} تقييم)"
+}

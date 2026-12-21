@@ -1,6 +1,8 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface HeaderOption {
   label: string;
   onPress: () => void;
@@ -59,7 +61,7 @@ export default function HeaderOptionsMenu({
                 className="font-cairo-regular text-[14px] leading-[21px]"
                 style={{
                   color: option.danger ? '#9C1E28' : '#111111',
-                  writingDirection: 'rtl',
+                  ...TEXT_DIR,
                   letterSpacing: -0.408,
                 }}
               >

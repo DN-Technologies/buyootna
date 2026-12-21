@@ -10,6 +10,7 @@ import {
   getArabicTypeLabel,
   publishedDate,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ActiveAdCardProps {
   property: ActivityItem;
@@ -94,7 +95,7 @@ export default function ActiveAdCard({
           <Text
             testID={`active-ad-title-${property.id}`}
             className="font-cairo-bold text-[16px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {displayLabel}
           </Text>

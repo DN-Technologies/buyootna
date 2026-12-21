@@ -1,6 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface ProfileTabNavigationProps {
   activeTab: 'listings' | 'reviews';
   onTabChange: (tab: 'listings' | 'reviews') => void;
@@ -26,7 +28,7 @@ export default function ProfileTabNavigation({
               : 'font-cairo-medium text-[#6B6A6A]'
           }`}
         >
-          الإعلانات
+          {t('profile.ads')}
         </Text>
       </TouchableOpacity>
 
@@ -44,7 +46,7 @@ export default function ProfileTabNavigation({
               : 'font-cairo-medium text-[#6B6A6A]'
           }`}
         >
-          التقييمات
+          {t('profile.reviewsTab')}
         </Text>
       </TouchableOpacity>
     </View>

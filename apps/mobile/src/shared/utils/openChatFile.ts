@@ -5,6 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
 
 import { ChatAttachment, chatService } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 const safeName = (name: string) => name.replace(/[\\/:*?"<>|]/g, '_');
@@ -55,7 +56,7 @@ export async function openLocalChatFile(file: {
       return;
     }
     if (!(await Sharing.isAvailableAsync())) {
-      showAlert('تنبيه', 'لا يمكن فتح الملف على هذا الجهاز');
+      showAlert(t('common.notice'), t('chat.file.cantOpenHere'));
       return;
     }
     await Sharing.shareAsync(file.uri, {
@@ -65,7 +66,7 @@ export async function openLocalChatFile(file: {
     });
   } catch (error) {
     console.error('Failed to open local chat file:', error);
-    showAlert('خطأ', 'تعذر فتح الملف، حاول مرة أخرى');
+    showAlert(t('common.error'), t('chat.file.openFailed'));
   }
 }
 
@@ -140,7 +141,7 @@ export async function openChatFile(attachment: ChatAttachment) {
     }
 
     if (!(await Sharing.isAvailableAsync())) {
-      showAlert('تنبيه', 'لا يمكن فتح الملف على هذا الجهاز');
+      showAlert(t('common.notice'), t('chat.file.cantOpenHere'));
       return;
     }
     await Sharing.shareAsync(result.uri, {
@@ -150,6 +151,6 @@ export async function openChatFile(attachment: ChatAttachment) {
     });
   } catch (error) {
     console.error('Failed to open chat file:', error);
-    showAlert('خطأ', 'تعذر فتح الملف، حاول مرة أخرى');
+    showAlert(t('common.error'), t('chat.file.openFailed'));
   }
 }

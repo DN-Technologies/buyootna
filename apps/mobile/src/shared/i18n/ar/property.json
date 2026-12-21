@@ -1,0 +1,41 @@
+{
+  "floor": "رقم الدور",
+  "ground": "الأرضي",
+  "rentalStatus": "حالة التأجير",
+  "landUse": "نوع التخصيص",
+  "allocationStatus": "حالة التخصيص",
+  "monthlyIncome": "الدخل الشهري",
+  "cultivated": "مزروعة",
+  "built": "مبنية",
+  "forSale": "للبيع",
+  "forRent": "للإيجار",
+  "forExchange": "للبدل",
+  "duplex": "دوبلكس",
+  "restHouse": "استراحة",
+  "residentialProperty": "عقار سكني",
+  "commercialProperty": "عقار تجاري",
+  "investmentProperty": "عقار استثماري",
+  "industrialProperty": "عقار صناعي",
+  "coastalProperty": "عقار ساحلي",
+  "privateHousing": "سكن خاص",
+  "otherAreas": "مناطق أخرى",
+  "apartmentsCount": "عدد الشقق",
+  "unitsCount": "عدد الوحدات أو المحلات",
+  "priceMustBeClear": "وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر واضحاً ومحدداً، ولا يجوز إضافة كلمات مثل «حد» أو «سوم» أو «مراجعة» إليه. احذفها من تفاصيل الإعلان.",
+  "posted": {
+    "justNow": "الآن",
+    "minutes": "منذ {{diffMins}} دقيقة",
+    "hours": "منذ {{diffHours}} ساعة",
+    "days": "منذ {{diffDays}} يوم",
+    "aWhileAgo": "منذ فترة"
+  },
+  "fallbackName": "عقار",
+  "shareMessage": "شاهد هذا العقار على بيوتنا:\n{{title}}\nالسعر: {{price}} د.ك\nالموقع: {{location}}\nالرابط: {{link}}",
+  "adUpdated": "تم تحديث بيانات الإعلان بنجاح.",
+  "dealTab": {
+    "sale": "بيع",
+    "rent": "ايجار",
+    "exchange": "بدل"
+  },
+  "governorateTitle": "محافظة {{label}}"
+}

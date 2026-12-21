@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
+
 interface ChangePasswordHeaderProps {
   onBack: () => void;
   title?: string;
@@ -14,7 +16,7 @@ export const ChangePasswordHeader: React.FC<ChangePasswordHeaderProps> = ({
   return (
     <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
       <TouchableOpacity onPress={onBack} className="w-8">
-        <Feather name="chevron-right" size={24} color="#111111" />
+        <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
       <Text
         numberOfLines={1}

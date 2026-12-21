@@ -1,7 +1,9 @@
 import { Text, View } from 'react-native';
 
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import type { formatPresence } from '@/shared/utils/helpers/activity';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
  * A company's or an office's name with its «موثق» seal, and «نشط منذ …»
@@ -24,13 +26,13 @@ export default function ProfileNameRow({
       <View testID="profile-name" className="flex-1 flex-row items-start gap-1.5">
         <Text
           className="shrink font-cairo-bold text-lg leading-[24px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {name}
         </Text>
         {isVerified && (
           // The app's «موثق» seal (owner: the blue tick was wrong)
-          <View testID="verified-badge" accessibilityLabel="موثق" className="mt-1 shrink-0">
+          <View testID="verified-badge" accessibilityLabel={t('profile.verified')} className="mt-1 shrink-0">
             <VerifiedBadgeIcon size={16} />
           </View>
         )}

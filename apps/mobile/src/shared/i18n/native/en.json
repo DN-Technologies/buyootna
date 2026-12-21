@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Buyootna uses the camera to take photos and videos for your stories, send photos in chat and add them to your ads.",
+    "NSMicrophoneUsageDescription": "Buyootna uses the microphone to record sound for your story videos and voice messages in chat.",
+    "NSPhotoLibraryUsageDescription": "Buyootna needs access to your photos so you can add them to your ads.",
+    "NSLocationWhenInUseUsageDescription": "Buyootna uses your location to show where you are and the properties and services near you on the map."
+  }
+}

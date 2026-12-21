@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { ChatIcon, HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface FavoriteCompanyCardProps {
   id: string;
@@ -74,7 +75,7 @@ export default function FavoriteCompanyCard({
             <Text
               className="font-cairo text-xs text-[#6B6A6A]"
               numberOfLines={1}
-              style={{ writingDirection: "rtl" }}
+              style={TEXT_DIR}
             >
               {category}
             </Text>

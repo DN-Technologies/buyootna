@@ -1,5 +1,7 @@
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { RequestListTab } from './types';
 
 export interface CompanyRequestsFilterPillsProps {
@@ -54,7 +56,7 @@ export default function CompanyRequestsFilterPills({
             >
               <Text
                 className="font-cairo-regular text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {filter.label}
               </Text>

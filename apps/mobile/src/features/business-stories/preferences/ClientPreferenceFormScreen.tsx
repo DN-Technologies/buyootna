@@ -22,6 +22,7 @@ import { showAlert } from '@/shared/utils/alert';
 import { GOVERNORATES } from '@/shared/utils/data/locations';
 import { categoryOptionsFor, PROPERTY_CATEGORIES } from '@/shared/utils/data/propertyCategories';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ChoiceChips from './ChoiceChips';
 import { PREFS_TEXT } from './strings';
@@ -48,7 +49,7 @@ const toggle = (list: string[], id: string) =>
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <View className="gap-2">
-      <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">
+      <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
         {label}
       </Text>
       {children}
@@ -148,7 +149,7 @@ export default function ClientPreferenceFormScreen() {
       {isError ? (
         <Text
           testID="prefs-load-failed"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
         >
           {PREFS_TEXT.loadFailedClient}
@@ -194,7 +195,7 @@ export default function ClientPreferenceFormScreen() {
                 <TextInput
                   testID="prefs-budget-min"
                   className={`flex-1 ${INPUT}`}
-                  style={{ textAlign: 'right' }}
+                  style={{ textAlign: INPUT_ALIGN }}
                   placeholder={PREFS_TEXT.budgetMin}
                   placeholderTextColor="#9A9A9A"
                   keyboardType="numeric"
@@ -204,7 +205,7 @@ export default function ClientPreferenceFormScreen() {
                 <TextInput
                   testID="prefs-budget-max"
                   className={`flex-1 ${INPUT}`}
-                  style={{ textAlign: 'right' }}
+                  style={{ textAlign: INPUT_ALIGN }}
                   placeholder={PREFS_TEXT.budgetMax}
                   placeholderTextColor="#9A9A9A"
                   keyboardType="numeric"
@@ -217,7 +218,7 @@ export default function ClientPreferenceFormScreen() {
               <TextInput
                 testID="prefs-beds"
                 className={INPUT}
-                style={{ textAlign: 'right' }}
+                style={{ textAlign: INPUT_ALIGN }}
                 keyboardType="number-pad"
                 maxLength={2}
                 value={bedsMin}
@@ -228,7 +229,7 @@ export default function ClientPreferenceFormScreen() {
               <TextInput
                 testID="prefs-notes"
                 className="min-h-[88px] rounded-md border border-[#ECECEC] bg-white p-3 font-cairo text-[14px] text-[#111111]"
-                style={{ textAlign: 'right', textAlignVertical: 'top' }}
+                style={{ textAlign: INPUT_ALIGN, textAlignVertical: 'top' }}
                 placeholder={PREFS_TEXT.notesHint}
                 placeholderTextColor="#9A9A9A"
                 multiline

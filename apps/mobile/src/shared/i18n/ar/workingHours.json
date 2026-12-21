@@ -1,0 +1,17 @@
+{
+  "closed": "مغلق",
+  "day": {
+    "sunday": "الأحد",
+    "monday": "الاثنين",
+    "tuesday": "الثلاثاء",
+    "wednesday": "الأربعاء",
+    "thursday": "الخميس",
+    "friday": "الجمعة",
+    "saturday": "السبت"
+  },
+  "errors": {
+    "addHours": "أضف ساعات العمل ليوم {{name}}",
+    "startBeforeEnd": "وقت البداية يجب أن يسبق النهاية ({{name}})",
+    "overlap": "الفترات متداخلة ({{name}})"
+  }
+}

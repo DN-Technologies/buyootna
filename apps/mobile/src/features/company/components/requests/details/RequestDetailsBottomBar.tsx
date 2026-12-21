@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface RequestDetailsBottomBarProps {
   // pending: قبول / رفض; accepted: اصدار فاتورة / انهاء الطلب (Figma 4410:165036)
   variant?: 'pending' | 'accepted';
@@ -34,7 +36,7 @@ function BarButton({
     >
       <Text
         className={`font-cairo-semibold text-[14px] ${primary ? 'text-white' : 'text-[#9C1E28]'}`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {label}
       </Text>

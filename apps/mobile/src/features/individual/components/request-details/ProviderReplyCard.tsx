@@ -5,20 +5,21 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 function ReplyBlock({ label, text }: { label: string; text: string }) {
   return (
     <View className="gap-3 rounded-[6px] bg-[#F9FAFE] p-[14px]">
       <Text
         className="font-cairo-semibold text-[13px] leading-[20px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl', letterSpacing: 0.26 }}
+        style={{ ...TEXT_DIR, letterSpacing: 0.26 }}
       >
         {label}
       </Text>
       <Text
         className="font-cairo text-[14px] leading-[21px] text-[#111111]"
         // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
-        style={{ writingDirection: 'rtl' }}
+        style={CONTENT_TEXT}
       >
         {text}
       </Text>
@@ -46,7 +47,7 @@ export default function ProviderReplyCard({ reply }: { reply: RequestReply }) {
     <RequestCard>
       <Text
         className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         تفاصيل رد الشركة
       </Text>

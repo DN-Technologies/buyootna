@@ -1,5 +1,7 @@
 import { TextStyle } from 'react-native';
 
+import { INPUT_ALIGN } from '@/shared/utils/rtlText';
+
 export const requestQuoteInputStyle: TextStyle = {
   height: 44,
   borderRadius: 12,
@@ -10,8 +12,7 @@ export const requestQuoteInputStyle: TextStyle = {
   fontFamily: 'Cairo_400Regular',
   fontSize: 13,
   color: '#111111',
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  textAlign: 'right',
+  textAlign: INPUT_ALIGN,
 };
 
 // The app's placeholder grey (same as the dropdowns' and other forms')

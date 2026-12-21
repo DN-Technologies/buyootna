@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CompanyIcon, IndividualIcon, OwnerIcon } from '@/assets/icons/account';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SelectionCardProps {
   title: string;
@@ -54,17 +55,13 @@ export default function SelectionCard({
           className={`mb-1 w-full font-cairo-semibold text-lg ${
             isSelected ? 'text-white' : 'text-charcoal'
           }`}
-          style={{
-            writingDirection: 'rtl',
-          }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         <Text
           className={`w-full font-cairo-medium text-sm leading-5 ${descColor}`}
-          style={{
-            writingDirection: 'rtl',
-          }}
+          style={TEXT_DIR}
         >
           {description}
         </Text>

@@ -1,0 +1,17 @@
+{
+  "closed": "Closed",
+  "day": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "errors": {
+    "addHours": "Add the working hours for {{name}}",
+    "startBeforeEnd": "The start time must be before the end ({{name}})",
+    "overlap": "The periods overlap ({{name}})"
+  }
+}

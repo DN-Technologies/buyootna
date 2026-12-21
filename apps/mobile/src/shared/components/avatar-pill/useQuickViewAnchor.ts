@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { useWindowDimensions, type View } from 'react-native';
 
+import { LAYOUT_DIR } from '@/shared/utils/rtlText';
+
 /**
  * Where the quick view opens: under the pill, on its side of the screen.
  * Measured as the pill is laid out, and again on opening.
@@ -14,7 +16,8 @@ export function useQuickViewAnchor() {
     pillRef.current?.measureInWindow?.((x, y, width, height) =>
       setAnchor({
         top: y + height + 8,
-        inset: Math.max(0, screenWidth - x - width),
+        // From the screen's start edge: the right in Arabic
+        inset: Math.max(0, LAYOUT_DIR === 'rtl' ? screenWidth - x - width : x),
       }),
     );
 

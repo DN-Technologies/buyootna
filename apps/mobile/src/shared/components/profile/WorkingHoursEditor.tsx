@@ -14,7 +14,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import {
   dateToTime,
   DAY_NAMES,
@@ -110,7 +112,7 @@ export default function WorkingHoursEditor({
   const save = () => {
     const problem = weekProblem(week);
     if (problem) {
-      showAlert('تنبيه', problem);
+      showAlert(t('common.notice'), problem);
       return;
     }
     onSave(week);
@@ -135,14 +137,14 @@ export default function WorkingHoursEditor({
           <TouchableOpacity
             testID="working-hours-close"
             accessibilityRole="button"
-            accessibilityLabel="إغلاق"
+            accessibilityLabel={t('common.close')}
             onPress={onClose}
             hitSlop={10}
           >
             <Feather name="x" size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-[16px] leading-[26px] text-[#111111]">
-            مواعيد العمل
+            {t('profile.workingHours')}
           </Text>
           <View className="w-[22px]" />
         </View>
@@ -161,13 +163,13 @@ export default function WorkingHoursEditor({
               <View className="flex-row items-center justify-between">
                 <Text
                   className="font-cairo-semibold text-[15px] leading-[24px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {DAY_NAMES[day.day]}
                 </Text>
                 <View className="flex-row items-center gap-2">
                   <Text className="font-cairo text-[13px] leading-[22px] text-[#6B6A6A]">
-                    {day.open ? 'مفتوح' : 'مغلق'}
+                    {day.open ? t('profile.open') : t('profile.closed')}
                   </Text>
                   <Switch
                     testID={`working-day-${day.day}-open`}
@@ -203,7 +205,7 @@ export default function WorkingHoursEditor({
                         }`}
                       >
                         <Text className="font-cairo text-[12px] leading-[20px] text-[#6B6A6A]">
-                          {field === 'from' ? 'من' : 'إلى'}
+                          {field === 'from' ? t('common.from') : t('common.to')}
                         </Text>
                         <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]">
                           {formatTime(range[field])}
@@ -214,7 +216,7 @@ export default function WorkingHoursEditor({
                       <TouchableOpacity
                         testID={`working-day-${day.day}-${index}-remove`}
                         accessibilityRole="button"
-                        accessibilityLabel="حذف الفترة"
+                        accessibilityLabel={t('profile.deletePeriod')}
                         onPress={() => removeRange(day.day, index)}
                         hitSlop={8}
                       >
@@ -232,7 +234,7 @@ export default function WorkingHoursEditor({
                 >
                   <Feather name="plus" size={14} color="#15304D" />
                   <Text className="font-cairo-semibold text-[13px] leading-[22px] text-[#15304D]">
-                    إضافة فترة
+                    {t('profile.addPeriod')}
                   </Text>
                 </TouchableOpacity>
               )}
@@ -255,7 +257,7 @@ export default function WorkingHoursEditor({
                   onPress={() => setPicking(null)}
                 >
                   <Text className="font-cairo-bold text-[15px] leading-[24px] text-[#15304D]">
-                    تم
+                    {t('common.done')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -279,7 +281,7 @@ export default function WorkingHoursEditor({
             className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-bold text-[15px] leading-[24px] text-white">
-              حفظ
+              {t('common.save')}
             </Text>
           </TouchableOpacity>
         </View>

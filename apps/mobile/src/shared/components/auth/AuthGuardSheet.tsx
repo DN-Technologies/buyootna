@@ -6,7 +6,9 @@ import {
 import { useRouter } from 'expo-router';
 import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 
 interface AuthGuardSheetProps {
   onClose?: () => void;
@@ -62,12 +64,12 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
 
           {/* Title */}
           <Text className="font-cairo-bold text-lg text-[#111111] text-center mb-2">
-            سجل حسابك للمتابعة
+            {t('auth.guard.title')}
           </Text>
 
           {/* Description */}
           <Text className="font-cairo-semibold text-[13px] leading-[20px] text-[#6B6A6A] text-center mb-6">
-            سجل حسابك لنشر الاعلانات، وحفظ العقارات، واضافة التنبيهات، والتواصل بسهولة وحفظ المحادثات.
+            {t('auth.guard.body')}
           </Text>
 
           {/* Action Buttons Column. Each label spans its button on one line:
@@ -84,7 +86,7 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
                 numberOfLines={1}
                 className="w-full text-center font-cairo-bold text-[15px] text-white"
               >
-                إنشاء حساب
+                {t('auth.createAccount')}
               </Text>
             </TouchableOpacity>
 
@@ -98,7 +100,7 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
                 numberOfLines={1}
                 className="w-full text-center font-cairo-bold text-[15px] text-[#15304D]"
               >
-                تسجيل دخول
+                {t('auth.logIn')}
               </Text>
             </TouchableOpacity>
 
@@ -112,7 +114,7 @@ const AuthGuardSheet = forwardRef<BottomSheetModal, AuthGuardSheetProps>(
                 numberOfLines={1}
                 className="w-full text-center font-cairo-bold text-[14px] text-[#6B6A6A]"
               >
-                لاحقاً
+                {t('auth.later')}
               </Text>
             </TouchableOpacity>
           </View>

@@ -18,6 +18,7 @@ import CompanySuccessSheet from '@/features/company/components/CompanySuccessShe
 import { OFFICE_SERVICE_TYPES } from '@/shared/api/office.service';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ServiceTextFields } from './ServiceFields';
 import { useOfficeAddService } from './useOfficeAddService';
@@ -64,7 +65,7 @@ export default function OfficeAddServiceScreen() {
                 >
                   <Text
                     className="font-cairo text-[14px] leading-[21px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {type}
                   </Text>

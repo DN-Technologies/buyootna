@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ServiceDescriptionInput from '@/features/company/components/add-service/ServiceDescriptionInput';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -56,13 +57,13 @@ export default function EditServiceScreen() {
               <View className="flex-1 gap-3 py-[6px]">
                 <Text
                   className="font-cairo-semibold text-[15px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {edit.specialty}
                 </Text>
                 <Text
                   className="font-cairo-medium text-[13px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   إطفاء الزر يخفي الخدمة مؤقتاً دون حذفها
                 </Text>
@@ -85,7 +86,7 @@ export default function EditServiceScreen() {
                 <View className="flex-1 gap-3">
                   <Text
                     className="font-cairo-bold text-[14px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     الخدمات الفرعية
                   </Text>
@@ -93,7 +94,7 @@ export default function EditServiceScreen() {
                     <Text
                       testID="edit-service-summary"
                       className="font-cairo text-[13px] text-[#6B6A6A]"
-                      style={{ writingDirection: 'rtl' }}
+                      style={TEXT_DIR}
                     >
                       {servicesSummary(rowsForSummary)}
                     </Text>
@@ -131,7 +132,7 @@ export default function EditServiceScreen() {
                             className={`flex-1 font-cairo-medium text-[14px] ${
                               visible ? 'text-[#111111]' : 'text-[#A0A0A0]'
                             }`}
-                            style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+                            style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
                           >
                             {serviceName(service)}
                           </Text>
@@ -187,7 +188,7 @@ export default function EditServiceScreen() {
             {!!edit.createdAt && (
               <Text
                 className="font-cairo-medium text-[13px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 تاريخ الانشاء: {formatCreatedDate(edit.createdAt)}
               </Text>

@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { RepublishPlanType } from './republishCredits';
 
@@ -51,13 +52,13 @@ export default function RepublishPlanOption({
       <View className="flex-1 mx-2">
         <Text
           className="font-cairo-semibold text-[14px] leading-[20px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         <Text
           className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {balanceLabel}
         </Text>

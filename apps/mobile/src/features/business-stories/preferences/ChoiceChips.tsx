@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface ChoiceChipsProps {
   options: { id: string; label: string }[];
   selected: string[];
@@ -25,7 +27,7 @@ export default function ChoiceChips({ options, selected, onToggle, testID }: Cho
               on ? 'border border-[#C5A36D] bg-[#FBF6EC]' : 'bg-[#F5F7F9]'
             }`}
           >
-            <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#111111]">
+            <Text style={TEXT_DIR} className="font-cairo text-[14px] text-[#111111]">
               {o.label}
             </Text>
           </TouchableOpacity>

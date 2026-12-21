@@ -6,6 +6,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import type { SubscribedPlan } from '@/shared/api/companySubscriptions.service';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CurrentPlanCardProps {
   plan: SubscribedPlan;
@@ -68,14 +69,14 @@ export default function CurrentPlanCard({
           )}
           <Text
             className="font-cairo-bold text-base text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {plan.name}
           </Text>
           {endsAt && (
             <Text
               className="font-cairo-medium text-xs leading-[17px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               تاريخ الانتهاء: {formatArabicDate(endsAt)}
             </Text>
@@ -150,7 +151,7 @@ export default function CurrentPlanCard({
                     />
                     <Text
                       className="flex-1 font-cairo text-sm leading-[21px] text-[#111111]"
-                      style={{ writingDirection: 'rtl' }}
+                      style={TEXT_DIR}
                     >
                       {feature.trim()}
                     </Text>

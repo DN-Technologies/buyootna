@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import type { StoryPoll } from '@/shared/api/storyPolls.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { percentages } from './poll';
 import { POLL_TEXT } from './strings';
@@ -35,7 +36,7 @@ export default function StoryPollSticker({ poll, onVote, onVoters }: Props) {
     >
       <Text
         className="text-center font-cairo-bold text-[16px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={{ ...CONTENT_TEXT, textAlign: 'center' }}
       >
         {poll.question}
       </Text>
@@ -70,7 +71,7 @@ export default function StoryPollSticker({ poll, onVote, onVoters }: Props) {
               <Text
                 numberOfLines={1}
                 className="shrink font-cairo-semibold text-[14px]"
-                style={{ writingDirection: 'rtl', color: NAVY }}
+                style={{ ...TEXT_DIR, color: NAVY }}
               >
                 {chosen ? `✓ ${option}` : option}
               </Text>

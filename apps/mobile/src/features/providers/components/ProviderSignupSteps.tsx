@@ -30,8 +30,9 @@ import {
   NAVY,
   PhotoSlot,
 } from './parts';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-const RTL = { writingDirection: 'rtl' as const };
+const RTL = TEXT_DIR;
 
 export const DECLARATION =
   'أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل';

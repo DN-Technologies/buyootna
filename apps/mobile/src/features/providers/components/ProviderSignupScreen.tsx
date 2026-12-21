@@ -29,8 +29,9 @@ import {
   TradesStep,
   WorkStep,
 } from './ProviderSignupSteps';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-const RTL = { writingDirection: 'rtl' as const };
+const RTL = TEXT_DIR;
 
 /** Leaves the sign-up for the active persona's home (nothing to go back to). */
 function leave() {

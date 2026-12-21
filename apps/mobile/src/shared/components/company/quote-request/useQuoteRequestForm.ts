@@ -9,6 +9,7 @@ import {
   SPECIALTY_OPTIONS,
   specialtyOfType,
 } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export interface ServiceItem {
@@ -153,8 +154,8 @@ export function useQuoteRequestForm({
       }
     } catch (error) {
       console.error('Attachment picker error:', error);
-      showAlert('خطأ', 'حدث خطأ أثناء اختيار الصور. حاول مرة أخرى.', [
-        { text: 'حسناً' },
+      showAlert(t('common.error'), t('quoteRequest.photosFailed'), [
+        { text: t('common.ok') },
       ]);
     }
   };
@@ -167,17 +168,17 @@ export function useQuoteRequestForm({
     if (submittingRef.current) return;
     if (usesCatalog ? !specialtyId : !serviceId) {
       showAlert(
-        'تنبيه',
-        usesCatalog ? 'يرجى اختيار مجال التخصص' : 'يرجى اختيار نوع الطلب',
+        t('common.notice'),
+        usesCatalog ? t('quoteRequest.errors.specialty') : t('quoteRequest.errors.requestType'),
       );
       return;
     }
     if (!govArea.isComplete) {
-      showAlert('تنبيه', 'يرجى اختيار المحافظة والمنطقة');
+      showAlert(t('common.notice'), t('quoteRequest.errors.place'));
       return;
     }
     if (!description.trim()) {
-      showAlert('تنبيه', 'يرجى كتابة وصف الطلب');
+      showAlert(t('common.notice'), t('quoteRequest.errors.description'));
       return;
     }
 
@@ -200,23 +201,23 @@ export function useQuoteRequestForm({
         category,
         priceRange:
           priceFrom || priceTo
-            ? `${priceFrom || 0} - ${priceTo || 0} د.ك`
+            ? `${priceFrom || 0} - ${priceTo || 0} د.ك` // i18n-ok: sent and stored as it is
             : undefined,
-        offerType: 'عرض مخصص',
+        offerType: 'عرض مخصص', // i18n-ok: sent and stored as it is
         location: govArea.locationLabel,
         description,
         images: attachments,
         targetIdentityId,
       });
-      showAlert('تم بنجاح', `تم إرسال طلب عرض السعر إلى ${companyName} بنجاح!`);
+      showAlert(t('common.success'), t('quoteRequest.sent', { companyName }));
       reset();
       onSent();
     } catch (error: any) {
       const backendMessage = error?.response?.data?.message;
       const message = Array.isArray(backendMessage)
         ? backendMessage.join('\n')
-        : backendMessage || 'حدث خطأ أثناء إرسال الطلب. يرجى المحاولة لاحقاً';
-      showAlert('خطأ', message);
+        : backendMessage || t('quoteRequest.sendFailed');
+      showAlert(t('common.error'), message);
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);

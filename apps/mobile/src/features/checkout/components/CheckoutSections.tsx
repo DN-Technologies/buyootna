@@ -12,10 +12,9 @@ import type {
   CheckoutQuote,
   PaymentMethod,
 } from '@/shared/api/payments.service';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatKwd, priceLabel } from '../checkoutText';
-
-const RTL = { writingDirection: 'rtl' as const };
 
 // Amounts read left to right as in the design: «5 د.ك», «-2 د.ك» (under
 // the app's RTL they came out «د.ك 5» and «د.ك 2-»)
@@ -25,7 +24,7 @@ export function SectionTitle({ children }: { children: string }) {
   return (
     <Text
       className="font-cairo-semibold text-[16px] leading-[24px] tracking-[-0.408px] text-[#111111]"
-      style={RTL}
+      style={TEXT_DIR}
     >
       {children}
     </Text>
@@ -41,10 +40,10 @@ export function PurchaseCard({ quote }: { quote: CheckoutQuote }) {
       style={{ borderWidth: 0.5, borderColor: '#ECECEC' }}
     >
       <View className="flex-1" style={{ gap: 4 }}>
-        <Text className="font-cairo-semibold text-[15px] leading-[22px] text-[#111111]" style={RTL}>
+        <Text className="font-cairo-semibold text-[15px] leading-[22px] text-[#111111]" style={TEXT_DIR}>
           {quote.title}
         </Text>
-        <Text className="font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={RTL}>
+        <Text className="font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={TEXT_DIR}>
           {quote.subtitle}
         </Text>
       </View>
@@ -101,7 +100,7 @@ export function DiscountCodeField({
             onSubmitEditing={onApply}
             returnKeyType="done"
             className="flex-1 font-cairo text-[14px] text-[#111111]"
-            style={{ textAlign: 'right', writingDirection: 'rtl', paddingVertical: 0 }}
+            style={{ ...INPUT_DIR, paddingVertical: 0 }}
           />
           {applied ? (
             <TouchableOpacity testID="checkout-code-remove" onPress={onRemove} className="h-[40px] justify-center px-[8px]">
@@ -129,11 +128,11 @@ export function DiscountCodeField({
           )}
         </View>
         {applied ? (
-          <Text testID="checkout-code-applied" className="font-cairo text-[12px] text-[#15A72B]" style={RTL}>
+          <Text testID="checkout-code-applied" className="font-cairo text-[12px] text-[#15A72B]" style={TEXT_DIR}>
             تم تطبيق كود الخصم
           </Text>
         ) : error ? (
-          <Text testID="checkout-code-error" className="font-cairo text-[12px] text-[#9C1E28]" style={RTL}>
+          <Text testID="checkout-code-error" className="font-cairo text-[12px] text-[#9C1E28]" style={TEXT_DIR}>
             {error}
           </Text>
         ) : null}
@@ -215,7 +214,7 @@ export function PaymentMethodList({ methods, selected, onSelect }: PaymentMethod
             >
               <Text
                 className="flex-1 text-[14px]"
-                style={{ fontWeight: '600', color: '#111111', textAlign: 'left', writingDirection: 'rtl' }}
+                style={{ fontWeight: '600', color: '#111111', textAlign: 'left', ...TEXT_DIR }}
               >
                 {METHOD_LABELS[method]}
               </Text>
@@ -231,7 +230,7 @@ export function PaymentMethodList({ methods, selected, onSelect }: PaymentMethod
 function SummaryRow({ label, value, testID }: { label: string; value: string; testID: string }) {
   return (
     <View className="flex-row items-center py-[8px]" style={{ gap: 8 }}>
-      <Text className="flex-1 font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={RTL}>
+      <Text className="flex-1 font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={TEXT_DIR}>
         {label}
       </Text>
       <Text testID={testID} className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]" style={AMOUNT}>

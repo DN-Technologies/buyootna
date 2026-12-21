@@ -8,11 +8,12 @@ import { showAlert } from '@/shared/utils/alert';
 import { type PickedImage, pickPhoto, takePhoto } from '@/shared/utils/pickImage';
 
 import { formatDate } from '../steps';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The app's colours: navy buttons, gold accents
 export const NAVY = '#15304D';
 export const GOLD = '#C5A36D';
-const RTL = { writingDirection: 'rtl' as const };
+const RTL = TEXT_DIR;
 
 export function Label({ text, required = false }: { text: string; required?: boolean }) {
   return (

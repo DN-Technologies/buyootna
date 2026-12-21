@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { PinnedChevronIcon } from '@/assets/icons/chat';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ChatPinnedContextProps {
   testID?: string;
@@ -31,7 +32,7 @@ export default function ChatPinnedContext({
       <View className="flex-1 items-start justify-center gap-1">
         <Text
           className="font-cairo-semibold text-[14px] leading-[20px] text-[#111111]"
-          style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+          style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
           numberOfLines={1}
         >
           {title}
@@ -39,7 +40,7 @@ export default function ChatPinnedContext({
         {!!subtitle && (
           <Text
             className="font-cairo-medium text-[13px] leading-[17px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {subtitle}
@@ -48,7 +49,9 @@ export default function ChatPinnedContext({
       </View>
 
       <View className="h-8 w-8 items-center justify-center">
-        <PinnedChevronIcon />
+        <View style={MIRROR_IN_LTR}>
+          <PinnedChevronIcon />
+        </View>
       </View>
     </TouchableOpacity>
   );

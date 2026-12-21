@@ -3,6 +3,7 @@ import { type ReactNode,useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { ChevronDownIcon } from '@/assets/icons/company-add';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface DropdownFieldProps {
   testID: string;
@@ -65,7 +66,7 @@ export default function DropdownField({
     <View style={[{ gap: labelGap }, overlay]}>
       <Text
         className={`font-cairo-medium text-[14px] ${locked ? 'text-[#A0A0A0]' : 'text-[#111111]'}`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {label}
         {required && <Text className="text-[#D12121]"> *</Text>}
@@ -85,7 +86,7 @@ export default function DropdownField({
           className={`flex-1 font-cairo text-[14px] ${
             value && !locked ? 'text-[#111111]' : 'text-[#979797]'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {value || placeholder}
         </Text>

@@ -8,6 +8,9 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface ProfileMenuItem {
   key: string;
   label: string;
@@ -63,7 +66,7 @@ export default function ProfileOptionsMenu({
     <View className="absolute inset-0" testID="profile-menu-layer">
       <Pressable
         testID="profile-menu-backdrop"
-        accessibilityLabel="إغلاق القائمة"
+        accessibilityLabel={t('profile.closeMenu')}
         onPress={onClose}
         className="absolute inset-0 bg-black/20"
       />
@@ -108,7 +111,7 @@ export default function ProfileOptionsMenu({
               style={{
                 fontSize: 14,
                 color: item.destructive ? PROFILE_MENU_RED : PROFILE_MENU_TEXT,
-                writingDirection: 'rtl',
+                ...TEXT_DIR,
                 lineHeight: 24,
                 includeFontPadding: false,
                 textAlignVertical: 'center',

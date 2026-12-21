@@ -5,6 +5,7 @@ import { Platform, Text, TouchableOpacity, View } from 'react-native';
 import { HeadsetIcon, PartyPopperIcon } from '@/assets/icons/company-home';
 import type { CompanyDashboardData } from '@/features/company/hooks/useCompanyHome';
 import { COMPANY_PLANS_ROUTE } from '@/features/company/utils/subscriptionRequired';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeBannerProps {
   billing?: CompanyDashboardData['billing'];
@@ -27,13 +28,13 @@ const Notice = ({ testID, icon, title, subtitle, onPressPlans }: NoticeProps) =>
       <View className="flex-1 items-start gap-1 py-[6px]">
         <Text
           className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
-          style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+          style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
         >
           {title}
         </Text>
         <Text
           className="font-cairo-medium text-[13px] leading-[18px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {subtitle}
         </Text>
@@ -75,13 +76,13 @@ const Promo = ({ testID, subtitle, actionLabel, onPress }: PromoProps) => (
       <View className="flex-1 items-start">
         <Text
           className="font-cairo-bold text-[16px] leading-[30px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           ابدأ بنشر خدماتك وتلقي العروض
         </Text>
         <Text
           className="font-cairo-medium text-[12px] leading-[17px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {subtitle}
         </Text>

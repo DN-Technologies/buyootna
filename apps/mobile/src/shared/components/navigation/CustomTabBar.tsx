@@ -13,6 +13,7 @@ import {
   OrdersIcon,
 } from '@/assets/icons/tab/index';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { t } from '@/shared/i18n';
 import { useChatStore } from '@/shared/store/useChatStore';
 
 interface CustomTabBarProps extends BottomTabBarProps {
@@ -169,36 +170,36 @@ export default function CustomTabBar({
             case 'company-home':
             case 'office-home':
               IconComponent = HomeIcon;
-              label = 'الرئيسية';
+              label = t('tabs.home');
               break;
             case 'companies':
               IconComponent = CompaniesTabIcon;
-              label = 'شركات';
+              label = t('tabs.companies');
               break;
             case 'activity':
               IconComponent = ActivityIcon;
-              label = 'نشاطي';
+              label = t('tabs.myActivity');
               break;
             case 'company-requests':
               IconComponent = OrdersIcon;
-              label = 'الطلبات';
+              label = t('tabs.requests');
               badgeCount = badges?.['company-requests'] ?? 0;
               break;
             case 'office-properties':
               IconComponent = BuildingTabIcon;
-              label = 'العقارات';
+              label = t('tabs.properties');
               break;
             case 'company-chats':
             case 'office-chats':
               IconComponent = ChatTabIcon;
-              label = 'المحادثات';
+              label = t('tabs.chats');
               badgeCount = chatUnread;
               break;
             case 'more':
             case 'company-more':
             case 'office-more':
               IconComponent = MenuIcon;
-              label = 'المزيد';
+              label = t('common.more');
               break;
           }
 

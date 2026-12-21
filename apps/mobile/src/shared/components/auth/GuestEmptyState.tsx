@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface GuestEmptyStateProps {
   icon: keyof typeof Feather.glyphMap;
   title: string;
@@ -44,7 +46,7 @@ export default function GuestEmptyState({
             className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-bold text-[15px] text-white">
-              إنشاء حساب
+              {t('auth.createAccount')}
             </Text>
           </TouchableOpacity>
 
@@ -55,7 +57,7 @@ export default function GuestEmptyState({
             className="h-12 w-full items-center justify-center rounded-full border border-[#15304D] bg-white"
           >
             <Text className="font-cairo-bold text-[15px] text-[#15304D]">
-              تسجيل دخول
+              {t('auth.logIn')}
             </Text>
           </TouchableOpacity>
         </View>

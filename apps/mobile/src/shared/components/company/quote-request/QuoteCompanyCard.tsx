@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { Image as ExpoImage } from 'expo-image';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface QuoteCompanyCardProps {
   name: string;
   subtitle?: string;
@@ -30,7 +32,7 @@ export default function QuoteCompanyCard({
       <View className="flex-1">
         <Text
           className="font-cairo-bold text-[14px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {name}
         </Text>
@@ -38,7 +40,7 @@ export default function QuoteCompanyCard({
           <Text
             numberOfLines={1}
             className="font-cairo text-[14px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {subtitle}
           </Text>

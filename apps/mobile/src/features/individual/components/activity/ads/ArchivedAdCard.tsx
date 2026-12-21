@@ -9,6 +9,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ArchivedAdCardProps {
   property: ActivityItem;
@@ -61,7 +62,7 @@ export default function ArchivedAdCard({
         {/* Title */}
         <Text
           className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {displayLabel || 'عقار سكني'}

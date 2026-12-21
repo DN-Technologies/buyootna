@@ -12,6 +12,7 @@ import {
   getAuctionDateRange,
 } from '@/features/individual/utils/alertCard';
 import { AlertItem } from '@/shared/api/alerts.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AlertListItemProps {
   alert: AlertItem;
@@ -76,7 +77,7 @@ export default function AlertListItem({
             className={`font-cairo-semibold text-sm ${
               isAuction ? 'text-[#111111]' : 'text-[#15304D]'
             }`}
-            style={{ writingDirection: "rtl" }}
+            style={TEXT_DIR}
           >
             {title}
           </Text>
@@ -84,7 +85,7 @@ export default function AlertListItem({
           {isAuction && subtitle ? (
             <Text
               className="mt-1 font-cairo text-xs text-[#111111]"
-              style={{ writingDirection: "rtl" }}
+              style={TEXT_DIR}
             >
               {subtitle}
             </Text>

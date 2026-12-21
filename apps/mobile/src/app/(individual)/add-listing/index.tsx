@@ -30,6 +30,7 @@ import {
   isListingFormValid,
   useListingStore,
 } from '@/shared/store/useListingStore';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function CreateListingScreen() {
   const router = useRouter();
@@ -87,7 +88,7 @@ export default function CreateListingScreen() {
             className="h-8 w-8 items-center justify-center rounded-full"
             activeOpacity={0.7}
           >
-            <Feather name="chevron-right" size={22} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
             إضافة إعلان
@@ -118,7 +119,7 @@ export default function CreateListingScreen() {
                 <View className="flex-1 py-1.5" style={{ gap: 6 }}>
                   <Text
                     className="font-cairo-semibold text-sm text-[#15304D]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {freeAdsRemaining === 1
                       ? 'لديك إعلان مجاني واحد'
@@ -126,7 +127,7 @@ export default function CreateListingScreen() {
                   </Text>
                   <Text
                     className="font-cairo-medium text-xs text-[#6B6A6A]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     يمكنك نشر هذا الإعلان مجاناً، وبعده يمكنك شراء باقات إعلانية إضافية.
                   </Text>

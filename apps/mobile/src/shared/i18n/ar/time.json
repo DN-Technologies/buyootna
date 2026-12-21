@@ -1,0 +1,40 @@
+{
+  "am": "ص",
+  "pm": "م",
+  "today": "اليوم",
+  "yesterday": "أمس",
+  "justNow": "الآن",
+  "minutesAgo_one": "منذ دقيقة",
+  "minutesAgo_other": "منذ {{count}} دقيقة",
+  "hoursAgo_one": "منذ ساعة",
+  "hoursAgo_other": "منذ {{count}} ساعة",
+  "daysAgo_one": "منذ يوم",
+  "daysAgo_other": "منذ {{count}} يوم",
+  "monthsAgo_one": "منذ شهر",
+  "monthsAgo_other": "منذ {{count}} شهر",
+  "yearsAgo_one": "منذ سنة",
+  "yearsAgo_other": "منذ {{count}} سنة",
+  "month": {
+    "january": "يناير",
+    "february": "فبراير",
+    "march": "مارس",
+    "april": "أبريل",
+    "may": "مايو",
+    "june": "يونيو",
+    "july": "يوليو",
+    "august": "أغسطس",
+    "september": "سبتمبر",
+    "october": "أكتوبر",
+    "november": "نوفمبر",
+    "december": "ديسمبر"
+  },
+  "weekday": {
+    "sunday": "الأحد",
+    "monday": "الإثنين",
+    "tuesday": "الثلاثاء",
+    "wednesday": "الأربعاء",
+    "thursday": "الخميس",
+    "friday": "الجمعة",
+    "saturday": "السبت"
+  }
+}

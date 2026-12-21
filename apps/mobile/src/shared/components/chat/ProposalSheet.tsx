@@ -17,6 +17,7 @@ import { formatMessageTime } from '@/shared/utils/chatDate';
 import { formatDayShort, OFFER_PERIOD_LABELS } from '@/shared/utils/chatProposals';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ProposalSheetProps {
   kind: 'APPOINTMENT' | 'OFFER';
@@ -130,7 +131,7 @@ export default function ProposalSheet({
         <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} keyboardShouldPersistTaps="handled">
           {isAppointment ? (
             <>
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={{ writingDirection: "rtl" }}>اليوم</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>اليوم</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                 {days.map((d, i) => {
                   const active = d.getTime() === day.getTime();
@@ -152,7 +153,7 @@ export default function ProposalSheet({
                 })}
               </ScrollView>
 
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={{ writingDirection: "rtl" }}>الوقت</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>الوقت</Text>
               <View className="flex-row flex-wrap gap-2">
                 {slots.map((s) => {
                   const active = s.minutes === slot;
@@ -180,7 +181,7 @@ export default function ProposalSheet({
             </>
           ) : (
             <>
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={{ writingDirection: "rtl" }}>المبلغ (د.ك)</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>المبلغ (د.ك)</Text>
               <TextInput
                 testID="proposal-amount"
                 value={amount ? formatNumber(amount) : amountText}
@@ -188,7 +189,7 @@ export default function ProposalSheet({
                 keyboardType="numeric"
                 placeholder="مثال: 250,000"
                 placeholderTextColor="#979797"
-                className="rounded-xl border border-gray-200 px-4 py-3 text-right font-cairo-bold text-[18px] text-[#111111]"
+                className={`rounded-xl border border-gray-200 px-4 py-3 ${INPUT_ALIGN_CLASS} font-cairo-bold text-[18px] text-[#111111]`}
               />
               <View className="flex-row gap-2">
                 {(Object.keys(OFFER_PERIOD_LABELS) as OfferPeriod[]).map((p) => (
@@ -217,7 +218,7 @@ export default function ProposalSheet({
             placeholderTextColor="#979797"
             multiline
             maxLength={500}
-            className="min-h-[70px] rounded-xl border border-gray-200 px-4 py-3 text-right font-cairo text-[14px] text-[#111111]"
+            className={`min-h-[70px] rounded-xl border border-gray-200 px-4 py-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
           />
         </ScrollView>
 

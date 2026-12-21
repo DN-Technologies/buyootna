@@ -40,6 +40,7 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { shareProperty } from '@/shared/utils/helpers/property';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 import type { PropertyDto } from '@/types/feed';
 
 const TABS: { id: MarketTab; label: string }[] = [
@@ -89,7 +90,7 @@ function PlaceChip({
         className={`shrink font-cairo-medium text-[13px] leading-[20px] ${
           disabled ? 'text-[#A0A0A0]' : 'text-[#111111]'
         }`}
-        style={{ writingDirection: 'rtl', includeFontPadding: false, textAlignVertical: 'center' }}
+        style={{ ...TEXT_DIR, includeFontPadding: false, textAlignVertical: 'center' }}
       >
         {value || label}
       </Text>
@@ -196,7 +197,7 @@ export default function OfficeMarketScreen() {
         >
           <Image
             source={ICONS.back}
-            style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+            style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
           />
         </TouchableOpacity>
         <Text

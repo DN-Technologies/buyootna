@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { SectionHeader } from '../components/ClientCards';
 
 interface ClientSectionProps<T> {
@@ -50,7 +52,7 @@ export default function ClientSection<T>({
       </View>
       {items.length === 0 ? (
         <Text
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           className="px-4 font-cairo text-[13px] text-[#6B6A6A]"
         >
           {emptyText}

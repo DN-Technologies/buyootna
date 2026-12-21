@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DropdownField from './DropdownField';
 
@@ -67,7 +68,7 @@ export default function ServiceTypeField({
                       ? 'text-[#15304D]'
                       : 'text-[#111111]'
                 }`}
-                style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+                style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
                 numberOfLines={1}
               >
                 {option}

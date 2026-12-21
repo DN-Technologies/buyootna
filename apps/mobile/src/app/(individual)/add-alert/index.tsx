@@ -38,6 +38,7 @@ import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 type AlertTab = 'properties' | 'auctions';
 
@@ -151,7 +152,7 @@ export default function AddAlertScreen() {
             onPress={() => router.back()}
             className="w-8 items-end"
           >
-            <Feather name="chevron-right" size={24} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
             {isEdit ? 'تعديل التنبيه' : 'إضافة تنبيه'}
@@ -217,7 +218,7 @@ export default function AddAlertScreen() {
           {/* --- Description --- */}
           <Text
             className="mb-6 text-center font-cairo-medium text-xs leading-5 text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {FEATURES.auctions
               ? 'تابع العقارات والخدمات والمزادات التي تهمك ليصلك اشعار في حاله توافر الطلب.'

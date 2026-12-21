@@ -9,6 +9,8 @@ import {
 
 import { HeartIcon } from '@/assets/icons/home/cards';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface SuggestionCardProps {
   id: string;
@@ -78,7 +80,7 @@ export default function SuggestionCard({
           <View className="flex-1 items-end pr-1">
             <Text
               className="w-full font-cairo-semibold text-base leading-[28px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {name}{' '}
@@ -88,9 +90,7 @@ export default function SuggestionCard({
             </Text>
             <Text
               className="w-full font-cairo-semibold text-[11px] text-[#6B6A6A]"
-              style={{
-                writingDirection: 'rtl',
-              }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {category}
@@ -123,7 +123,7 @@ export default function SuggestionCard({
                 {serviceArea}
               </Text>
               <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-                النطاق
+                {t('search.range')}
               </Text>
             </View>
 
@@ -140,7 +140,7 @@ export default function SuggestionCard({
                   {projectsCount}
                 </Text>
                 <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-                  مشاريع مكتملة
+                  {t('search.completedProjects')}
                 </Text>
               </View>
             </View>

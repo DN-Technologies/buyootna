@@ -6,6 +6,7 @@ import ProfileTabNavigation from '@/shared/components/profile/ProfileTabNavigati
 import ReviewsSummarySection from '@/shared/components/profile/ReviewsSummarySection';
 import { ReviewSummary, UserProfile } from '@/shared/components/profile/types';
 import PublicProfileHeaderSkeleton from '@/shared/components/skeletons/PublicProfileHeaderSkeleton';
+import { t } from '@/shared/i18n';
 
 interface ProfileHeaderProps {
   isLoadingProfile: boolean;
@@ -92,7 +93,7 @@ export default function ProfileHeader({
           >
             <Feather name="sliders" size={16} color="#6B6A6A" />
             <Text className="font-cairo-semibold text-sm text-[#6B6A6A]">
-              تصفية
+              {t('common.filter')}
             </Text>
           </TouchableOpacity>
         </View>

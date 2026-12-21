@@ -1,5 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 /** Loading, or a retry when the services couldn't be loaded. */
 export default function ServiceLoadState({
   failed,
@@ -19,7 +21,7 @@ export default function ServiceLoadState({
     <View className="flex-1 items-center justify-center gap-4 px-5 pb-24">
       <Text
         className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         تعذر تحميل الخدمات. تحقق من الاتصال وحاول مرة أخرى.
       </Text>

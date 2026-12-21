@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export type CompanyTab = 'about' | 'services' | 'gallery';
 
 interface CompanyTabsSwitcherProps {
@@ -8,9 +10,9 @@ interface CompanyTabsSwitcherProps {
 }
 
 const TABS: { id: CompanyTab; label: string }[] = [
-  { id: 'about', label: 'عن الشركة' },
-  { id: 'services', label: 'الخدمات' },
-  { id: 'gallery', label: 'المعرض' },
+  { id: 'about', label: t('company.about') },
+  { id: 'services', label: t('company.services') },
+  { id: 'gallery', label: t('company.portfolio') },
 ];
 
 export default function CompanyTabsSwitcher({

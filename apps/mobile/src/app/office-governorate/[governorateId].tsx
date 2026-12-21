@@ -47,6 +47,7 @@ import {
   OFFICE_DEAL_TABS,
   type OfficeDeal,
 } from '@/shared/utils/office/officeListings';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One governorate of the office's own ads (Figma 4494:145820). */
 export default function OfficeGovernorateAdsScreen() {
@@ -195,7 +196,7 @@ export default function OfficeGovernorateAdsScreen() {
             <Text
               numberOfLines={1}
               className="flex-1 font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
-              style={{ writingDirection: 'rtl', includeFontPadding: false, textAlignVertical: 'center' }}
+              style={{ ...TEXT_DIR, includeFontPadding: false, textAlignVertical: 'center' }}
             >
               {area?.label ?? 'المنطقة'}
             </Text>

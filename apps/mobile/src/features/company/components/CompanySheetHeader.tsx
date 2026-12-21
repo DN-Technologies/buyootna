@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { RequestCloseIcon } from '@/assets/icons/activity';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanySheetHeaderProps {
   title: string;
@@ -17,7 +18,7 @@ export default function CompanySheetHeader({
     <View className="flex-row items-center justify-between py-[6px] pe-[10px] ps-4">
       <Text
         className="flex-1 font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>

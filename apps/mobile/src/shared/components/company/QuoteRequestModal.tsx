@@ -19,6 +19,7 @@ import RequestQuoteAttachments from '@/features/individual/components/request-qu
 import InlineDropdown from '@/shared/components/filters/InlineDropdown';
 import GovAreaFields from '@/shared/components/forms/GovAreaFields';
 import { useScrollFieldAboveKeyboard } from '@/shared/hooks/useScrollFieldAboveKeyboard';
+import { t } from '@/shared/i18n';
 
 import KeyboardDoneBar from './quote-request/KeyboardDoneBar';
 import QuoteCompanyCard from './quote-request/QuoteCompanyCard';
@@ -67,7 +68,7 @@ interface QuoteRequestModalProps {
 const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
   (
     {
-      companyName = 'الشركة',
+      companyName = t('quoteRequest.defaultCompanyName'),
       companySubtitle,
       companyLogoUrl,
       services = NO_SERVICES,
@@ -171,9 +172,9 @@ const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
             // A company: its specialty (or one of its specialties; the whole
             // catalogue when it has none yet), then that specialty's types
             <InlineDropdown
-              title="مجال التخصص"
+              title={t('quoteRequest.specialty')}
               required={!form.specialtyLocked}
-              placeholder="اختر مجال التخصص"
+              placeholder={t('quoteRequest.specialtyPlaceholder')}
               options={form.specialtyOptions}
               value={form.specialtyId}
               onChange={form.setSpecialtyId}
@@ -183,15 +184,15 @@ const QuoteRequestModal = forwardRef<BottomSheetModal, QuoteRequestModalProps>(
           )}
 
           <InlineDropdown
-            title="نوع الطلب"
+            title={t('quoteRequest.requestType')}
             required={!form.usesCatalog}
             optional={form.usesCatalog}
             placeholder={
               servicesLoading
-                ? 'جاري تحميل خدمات الشركة...'
+                ? t('quoteRequest.loadingCompanyServices')
                 : form.usesCatalog && !form.specialtyId
-                  ? 'اختر مجال التخصص أولاً'
-                  : 'حدد الخدمة التي ترغب بها'
+                  ? t('quoteRequest.chooseSpecialtyFirst')
+                  : t('quoteRequest.requestTypePlaceholder')
             }
             options={form.serviceOptions}
             value={form.serviceId}
