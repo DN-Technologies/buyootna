@@ -24,8 +24,10 @@ import { useDeleteAccount } from '@/features/individual/hooks/useDeleteAccount';
 import { useUserSettings } from '@/features/individual/hooks/useUserSettings';
 import LanguageMenuItem from '@/shared/components/ui/LanguageMenuItem';
 import MenuItem from '@/shared/components/ui/MenuItem';
+import PdfLanguageMenuItem from '@/shared/components/ui/PdfLanguageMenuItem';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useLanguageChoice } from '@/shared/hooks/config/useLanguageChoice';
+import { usePdfLanguageChoice } from '@/shared/hooks/config/usePdfLanguageChoice';
 import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
@@ -48,6 +50,7 @@ export default function SettingsScreen() {
   const isCustomer = useAuthStore((state) => state.activeIdentity?.type === 'INDIVIDUAL');
   const handleDeleteAccount = useDeleteAccount();
   const languageChoice = useLanguageChoice();
+  const pdfLanguageChoice = usePdfLanguageChoice();
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -69,6 +72,10 @@ export default function SettingsScreen() {
                 <LanguageMenuItem
                   label={languageChoice.label}
                   onPress={languageChoice.choose}
+                />
+                <PdfLanguageMenuItem
+                  label={pdfLanguageChoice.label}
+                  onPress={pdfLanguageChoice.choose}
                 />
               </SettingsSection>
             )}

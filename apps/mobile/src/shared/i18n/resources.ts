@@ -23,6 +23,7 @@ import arMedia from './ar/media.json';
 import arMore from './ar/more.json';
 import arOffice from './ar/office.json';
 import arOfficeApp from './ar/officeApp.json';
+import arPdf from './ar/pdf.json';
 import arPlans from './ar/plans.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
@@ -63,6 +64,7 @@ import enMedia from './en/media.json';
 import enMore from './en/more.json';
 import enOffice from './en/office.json';
 import enOfficeApp from './en/officeApp.json';
+import enPdf from './en/pdf.json';
 import enPlans from './en/plans.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
@@ -92,6 +94,7 @@ export const ar = {
   clients: arClients,
   serviceInvoices: arServiceInvoices,
   providers: arProviders,
+  pdf: arPdf,
   chat: arChat,
   checkout: arCheckout,
   common: arCommon,
@@ -135,6 +138,7 @@ export const en = {
   clients: enClients,
   serviceInvoices: enServiceInvoices,
   providers: enProviders,
+  pdf: enPdf,
   chat: enChat,
   checkout: enCheckout,
   common: enCommon,

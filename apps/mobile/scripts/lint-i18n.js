@@ -107,9 +107,6 @@ const FINISHED = [
 const NOT_FINISHED = [
   // Later slices of phase 4
   'src/shared/components/reels',
-  'src/shared/utils/invoicePdf',
-  'src/shared/utils/serviceInvoicePdf.ts',
-  'src/shared/utils/invoiceExportHelper.ts',
   // Data: Arabic names stored and sent as they are, shown through
   // placeName() / categoryName() (phase 3)
   'src/shared/utils/data',

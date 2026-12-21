@@ -745,6 +745,43 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-data",
     },
     {
+      id: "mobile-pdf-language",
+      title: {
+        en: "Settings › Invoice language: PDF invoices and statements in Arabic or English",
+        ar: "الإعدادات › لغة الفواتير: الفواتير وكشوف الحساب PDF بالعربية أو الإنجليزية",
+      },
+      priority: "P2",
+      story: {
+        en: "Anyone can choose the language their PDF invoices and statements are made in (owner, 2026-12-21): Settings › «لغة الفواتير» offers the app's language (the default), Arabic or English. It covers a company's invoice to its client (save and share, and sharing right after issuing), the service-invoices statement and the subscription invoices and statement under More › Invoices. An English PDF is the same design mirrored left to right, with English labels, months, «KWD» after amounts, the warranty in months and the specialty or request type from the catalogue in English; the file name is English too. What people typed (names, items, project, location) is printed as typed. The choice takes effect on the next PDF, without a restart. The row sits under Language, behind the english-language flag.",
+        ar: "يمكن لأي مستخدم أن يختار لغة فواتيره وكشوف حسابه بصيغة PDF (المالك، 2026-12-21): الإعدادات › «لغة الفواتير» تعرض لغة التطبيق (الافتراضي) أو العربية أو الإنجليزية. ويشمل ذلك فاتورة الشركة لعميلها (الحفظ والمشاركة، والمشاركة بعد الإصدار مباشرة)، وكشف فواتير الخدمات، وفواتير الاشتراكات وكشفها في المزيد › الفواتير. والـPDF الإنجليزي هو التصميم نفسه معكوساً من اليسار إلى اليمين، بعناوين وأشهر إنجليزية و«KWD» بعد المبالغ، ومدة الكفالة بالأشهر، والتخصص أو نوع الطلب من الدليل بالإنجليزية؛ واسم الملف بالإنجليزية كذلك. وما كتبه المستخدمون (الأسماء والبنود والمشروع والموقع) يُطبع كما كُتب. ويسري الاختيار على الـPDF التالي دون إعادة تشغيل. والصف تحت اللغة، خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the default (app language), an Arabic app makes exactly the PDFs it made before.",
+          "With English chosen, every PDF is English and left to right; with Arabic chosen, Arabic even when the app is in English.",
+          "The choice is kept after closing the app.",
+        ],
+        ar: [
+          "مع الافتراضي (لغة التطبيق) يُنشئ التطبيق العربي ملفات PDF نفسها التي كان يُنشئها تماماً.",
+          "باختيار الإنجليزية يكون كل PDF بالإنجليزية ومن اليسار إلى اليمين؛ وباختيار العربية يكون بالعربية حتى لو كان التطبيق بالإنجليزية.",
+          "يبقى الاختيار بعد إغلاق التطبيق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Turn on english-language (TESTERS). Settings › لغة الفواتير › English; as a company, issue an invoice and share it, then save it from Clients › Invoices; as anyone, save an invoice and the statement from More › Invoices.",
+          "Choose العربية and repeat in the English app; then choose لغة التطبيق and check the PDFs follow the app.",
+          "Automated: invoicePdf.spec, pdfLanguage.spec and usePdfLanguageChoice.spec.",
+        ],
+        ar: [
+          "فعّل english-language (TESTERS). الإعدادات › لغة الفواتير › English؛ بحساب شركة أصدر فاتورة وشاركها، ثم احفظها من العملاء › الفواتير؛ وبأي حساب احفظ فاتورة والكشف من المزيد › الفواتير.",
+          "اختر العربية وكرر ذلك والتطبيق بالإنجليزية؛ ثم اختر لغة التطبيق وتأكد أن الملفات تتبع التطبيق.",
+          "آلياً: invoicePdf.spec وpdfLanguage.spec وusePdfLanguageChoice.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-pdf-language",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

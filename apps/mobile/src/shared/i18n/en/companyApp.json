@@ -276,7 +276,6 @@
     "canShare": "You can share the {{title}} invoice with “{{name}}”",
     "sentTo": "The {{title}} invoice was sent to “{{name}}”",
     "viaAnd": " and ",
-    "fileName": "invoice-{{n}}.pdf",
     "clientAdded": "\"{{name}}\" was added to your clients.",
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
