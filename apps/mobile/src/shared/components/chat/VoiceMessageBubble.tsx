@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import MessageMeta from '@/shared/components/chat/MessageMeta';
+import { t } from '@/shared/i18n';
 import { formatDuration } from '@/shared/utils/chatAttachments';
 import { cachedVoiceFile, keepVoiceFile } from '@/shared/utils/chatMediaCache';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
@@ -134,7 +135,7 @@ export default function VoiceMessageBubble({
           <View className="flex-row items-center gap-3">
             <TouchableOpacity
               testID="voice-play"
-              accessibilityLabel={status.playing ? 'إيقاف مؤقت' : 'تشغيل'}
+              accessibilityLabel={status.playing ? t('chat.voice.pause') : t('chat.voice.play')}
               disabled={sending}
               onPress={toggle}
               className={`h-10 w-10 items-center justify-center rounded-full ${
@@ -179,7 +180,7 @@ export default function VoiceMessageBubble({
             >
               <Feather name="rotate-cw" size={14} color="#DC2626" />
               <Text className="font-cairo-semibold text-[12px] text-[#DC2626]">
-                تعذر الإرسال · إعادة المحاولة
+                {t('chat.sendFailedRetry')}
               </Text>
             </TouchableOpacity>
           )}

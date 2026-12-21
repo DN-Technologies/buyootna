@@ -6,6 +6,7 @@ import { Alert, Linking, Platform, Text, TouchableOpacity, View } from 'react-na
 import { ChatLocation } from '@/shared/api/chat.service';
 import MessageMeta from '@/shared/components/chat/MessageMeta';
 import { MAPBOX_ACCESS_TOKEN } from '@/shared/components/map/picker/config';
+import { t } from '@/shared/i18n';
 import { mapLinks } from '@/shared/utils/chatProposals';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -35,10 +36,10 @@ export function openInMaps(location: ChatLocation) {
     open(links.google);
     return;
   }
-  Alert.alert('فتح الموقع', location.label ?? undefined, [
-    { text: 'خرائط Apple', onPress: () => open(links.apple) },
-    { text: 'خرائط Google', onPress: () => open(links.google) },
-    { text: 'إلغاء', style: 'cancel' },
+  Alert.alert(t('chat.location.open'), location.label ?? undefined, [
+    { text: t('chat.location.apple'), onPress: () => open(links.apple) },
+    { text: t('chat.location.google'), onPress: () => open(links.google) },
+    { text: t('common.cancel'), style: 'cancel' },
   ]);
 }
 
@@ -74,7 +75,7 @@ export default function LocationMessageBubble({
               className="flex-1 font-cairo-semibold text-[13px] text-[#111111]"
               style={TEXT_DIR}
             >
-              {location.label || 'موقع'}
+              {location.label || t('chat.location.label')}
             </Text>
           </View>
         </TouchableOpacity>

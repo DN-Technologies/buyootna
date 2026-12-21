@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CENTRE_SIZE } from '@/shared/components/home-bar/layout';
 import { FLOATING } from '@/shared/components/ui/floating';
+import { t } from '@/shared/i18n';
 
 import { badgeText, hubButtonLabel } from './hubItems';
 
@@ -27,7 +28,7 @@ const BusinessHubButton = forwardRef<View, BusinessHubButtonProps>(
           testID="business-hub-button"
           accessibilityRole="button"
           accessibilityLabel={hubButtonLabel(count)}
-          accessibilityHint="يعرض ما ينتظر ردك واختصاراتك"
+          accessibilityHint={t('chat.hub.hint')}
           activeOpacity={0.7}
           onPress={onPress}
           className="items-center justify-center rounded-full"

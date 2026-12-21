@@ -56,48 +56,60 @@ export const DEFAULT_REVIEW_SUMMARY: ReviewSummary = {
 export const SEEDED_REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
+    // i18n-ok: sample review
     userName: 'أسامة الكندري',
     avatarUrl:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    // i18n-ok: sample review
     timeAgo: 'منذ أسبوعين',
     rating: 5,
     comment:
+      // i18n-ok: sample review
       'تعاملت مع أركان لتصميم واجهة قسيمتي في خيران، والنتيجة كانت مدهشة جداً. الالتزام بالمواعيد وسعة صدر المهندسين كانت أفضل ميزة.',
     likes: 4,
     dislikes: 0,
   },
   {
     id: 'rev-2',
+    // i18n-ok: sample review
     userName: 'عبدالله المطيري',
     avatarUrl:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    // i18n-ok: sample review
     timeAgo: 'منذ شهر',
     rating: 5,
     comment:
+      // i18n-ok: sample review
       'خدمة احترافية وتواصل مميز جداً. تم إنهاء كافة المعاملات والاشتراطات في وقت قياسي وبمصداقية عالية.',
     likes: 6,
     dislikes: 0,
   },
   {
     id: 'rev-3',
+    // i18n-ok: sample review
     userName: 'محمد العتيبي',
     avatarUrl:
       'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+    // i18n-ok: sample review
     timeAgo: 'منذ شهرين',
     rating: 4,
     comment:
+      // i18n-ok: sample review
       'تعامل راقي ومصداقية عالية في المواعيد والمواصفات المعروضة. أنصح بالتعامل معهم.',
     likes: 2,
     dislikes: 0,
   },
   {
     id: 'rev-4',
+    // i18n-ok: sample review
     userName: 'سارة الهاجري',
     avatarUrl:
       'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    // i18n-ok: sample review
     timeAgo: 'منذ 3 أشهر',
     rating: 5,
     comment:
+      // i18n-ok: sample review
       'تجربة ممتازة من البداية حتى النهاية، سرعة في الرد واستجابة لجميع الاستفسارات بدقة.',
     likes: 5,
     dislikes: 1,

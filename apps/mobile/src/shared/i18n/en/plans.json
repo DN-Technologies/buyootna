@@ -10,7 +10,8 @@
     "oneFreeLeft": "One free ad left",
     "featuredAds": "Featured ads",
     "freeLeft_one": "{{count}} free ad left",
-    "remainingOf": "{{left}} of {{total}} ads left"
+    "remainingOf": "{{left}} of {{total}} ads left",
+    "leftInPlan": "{{n}} ads left in this plan"
   },
   "tierNamed": "{{name}} plan",
   "featuredAdsCount_other": "{{count}} featured ads",

@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 import {
@@ -48,7 +49,7 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
           <TouchableOpacity
             testID="checkout-back"
             accessibilityRole="button"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             onPress={leave}
             className="size-[32px] items-center justify-center"
           >
@@ -59,7 +60,7 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
             />
           </TouchableOpacity>
           <Text className="flex-1 text-center font-cairo-semibold text-[18px] leading-[23px] text-[#111111]">
-            الدفع
+            {t('checkout.title')}
           </Text>
           <View className="size-[32px]" />
         </View>
@@ -74,7 +75,7 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
               {checkout.loadError}
             </Text>
             <TouchableOpacity onPress={() => void checkout.reload()}>
-              <Text className="font-cairo-bold text-[14px] text-[#15304D]">إعادة المحاولة</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#15304D]">{t('common.retry')}</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -127,7 +128,7 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
               <ActivityIndicator color="#FFFFFF" />
             ) : (
               <Text className="font-cairo-bold text-[16px] tracking-[0.32px] text-white">
-                اتمام الدفع
+                {t('checkout.pay')}
               </Text>
             )}
           </TouchableOpacity>

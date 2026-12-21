@@ -1,4 +1,5 @@
 import { ChatMessage, chatService } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { socketService } from '@/shared/services/socket.service';
 import { showAlert } from '@/shared/utils/alert';
 import { uploadRefusal } from '@/shared/utils/chatAttachments';
@@ -50,6 +51,6 @@ export async function uploadAndSend(
     // retrying the same file can't succeed
     const refusal = uploadRefusal(error);
     // (after the preview sheet has finished closing)
-    if (refusal) setTimeout(() => showAlert('تعذر إرسال المرفق', refusal), 500);
+    if (refusal) setTimeout(() => showAlert(t('chat.attach.sendFailed'), refusal), 500);
   }
 }

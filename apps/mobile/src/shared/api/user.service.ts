@@ -6,6 +6,7 @@ import {
   ReviewSummary,
   UserProfile,
 } from '@/shared/components/profile/types';
+import { t } from '@/shared/i18n';
 import { PropertyDto } from '@/types/feed';
 
 export const userService = {
@@ -16,7 +17,7 @@ export const userService = {
     const response = await apiClient.get(`/users/${id}`);
     const user = response.data;
 
-    let name = 'مستخدم بيوتنا';
+    let name = t('chat.buyootnaUser');
     // No photo: null, and Avatar draws the person icon
     let avatarUrl: string | null = null;
 
@@ -30,7 +31,7 @@ export const userService = {
       name = user.name;
       avatarUrl = user.avatarUrl || avatarUrl;
     } else {
-      name = user.email ? user.email.split('@')[0] : 'مستخدم';
+      name = user.email ? user.email.split('@')[0] : t('discover.property.user');
     }
 
     const date = new Date(user.createdAt);

@@ -9,7 +9,8 @@
     "welcomeFree": "الإعلان المجاني الترحيبي",
     "oneFreeLeft": "متبقي إعلان مجاني واحد",
     "featuredAds": "إعلانات مميزة",
-    "remainingOf": "متبقي {{left}} من {{total}} إعلانات"
+    "remainingOf": "متبقي {{left}} من {{total}} إعلانات",
+    "leftInPlan": "متبقي لديك {{n}} إعلان في هذه الباقة"
   },
   "tierNamed": "باقة {{name}}",
   "featuredAdsCount_other": "{{count}} اعلان مميز",

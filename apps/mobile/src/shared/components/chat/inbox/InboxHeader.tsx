@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface InboxHeaderProps {
@@ -10,7 +11,7 @@ interface InboxHeaderProps {
 
 /** The title, with back on the right when it's a pushed screen. */
 export default function InboxHeader({
-  title = 'محادثاتي',
+  title = t('chat.inbox.title'),
   onBack,
 }: InboxHeaderProps) {
   return (
@@ -18,7 +19,7 @@ export default function InboxHeader({
       {onBack ? (
         <TouchableOpacity
           testID="chat-inbox-back"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
           onPress={onBack}
           className="h-8 w-8 items-center justify-center rounded-full"
         >

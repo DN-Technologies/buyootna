@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
@@ -16,12 +17,11 @@ export default function EmptyChatState() {
       </View>
 
       <Text className="mb-2 text-center font-cairo-bold text-lg text-[#111111]">
-        لا توجد محادثات حالياً
+        {t('chat.emptyTitle')}
       </Text>
 
       <Text className="mb-8 text-center font-cairo-medium text-sm leading-6 text-[#64748B]">
-        ابدأ بتصفح العقارات أو الشركات التي تهمك، وستظهر محادثاتك مع المعلنين
-        والشركات هنا.
+        {t('chat.emptyBody')}
       </Text>
 
       <TouchableOpacity
@@ -30,7 +30,7 @@ export default function EmptyChatState() {
         className="w-full items-center justify-center rounded-xl bg-[#15304D] py-4"
       >
         <Text className="font-cairo-bold text-[15px] text-white">
-          استكشف الآن
+          {t('activity.explore')}
         </Text>
       </TouchableOpacity>
     </View>

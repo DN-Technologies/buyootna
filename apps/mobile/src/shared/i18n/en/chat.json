@@ -44,5 +44,221 @@
     "title": "Camera",
     "photo": "Take a photo",
     "video": "Record a video"
-  }
+  },
+  "app": {
+    "downloading": "Downloading the update... {{n}}%",
+    "crashed": "Something unexpected went wrong. Please restart the app.",
+    "applying": "Applying the update…"
+  },
+  "hub": {
+    "needsReply_one": "1 thing needs your reply",
+    "needsReply_other": "{{count}} things need your reply",
+    "title": "Work hub",
+    "nothingLabel": "Work hub, nothing waiting",
+    "withThings": "Work hub, {{things}}",
+    "hint": "Shows what needs your reply and your shortcuts",
+    "needs": "Needs your reply",
+    "shortcuts": "Shortcuts",
+    "nothing": "Nothing waiting for you",
+    "failed": "Couldn't load what's waiting",
+    "numberFailed": "Couldn't load",
+    "loading": "Loading",
+    "storyViews": "Views of your story",
+    "noStory": "No story published",
+    "requestsToday": "Requests today",
+    "adBalance": "Ads left in your balance",
+    "share": "Share my profile"
+  },
+  "archive": {
+    "forRequest": "Archive for this request only",
+    "forAd": "Archive for this ad only",
+    "forThisHint": "The chat comes back with a notification if the client writes about something else",
+    "whole": "Archive the whole chat",
+    "wholeHint": "It stays archived with no notifications until you unarchive it",
+    "undo": "Unarchive",
+    "none": "No archived chats",
+    "chat": "Archive the chat",
+    "short": "Archive"
+  },
+  "sending": "Sending {{n}}%",
+  "sendAttachments_one": "Send 1 attachment",
+  "sendAttachments_other": "Send {{count}} attachments",
+  "viewProfileOf": "View {{name}}'s profile",
+  "property": {
+    "forExchange": "For exchange",
+    "area": "{{n}} m²",
+    "unavailable": "The ad is not available",
+    "share": "Share a property",
+    "mine": "My ads",
+    "search": "Search by type or area...",
+    "noActive": "No active ads",
+    "noFavorites": "No properties in favourites"
+  },
+  "reply": {
+    "toStory": "Replying to {{name}}'s story",
+    "to": "Replying to {{name}}",
+    "toSelf": "Replying to yourself",
+    "cancel": "Cancel the reply"
+  },
+  "story": {
+    "of": "{{name}}'s story",
+    "yours": "Your story",
+    "gone": "A story that is no longer available"
+  },
+  "thisUser": "This user",
+  "ad": {
+    "loading": "Loading the ad...",
+    "republished": "The ad was republished",
+    "republishFailed": "Couldn't republish the ad",
+    "deleted": "The ad was deleted",
+    "deleteFailed": "Couldn't delete the ad",
+    "deleteTitle": "Are you sure you want to delete this ad?",
+    "deleteBody": "This ad will be deleted for good and you won't be able to get it back",
+    "delete": "Delete the ad"
+  },
+  "profile": {
+    "report": "Report the user",
+    "unblock": "Unblock the user",
+    "block": "Block the user"
+  },
+  "search": {
+    "loadFailed": "Couldn't load the results",
+    "failed": "Something went wrong searching. Please try again.",
+    "resultsCount_one": "{{count}} result for your search",
+    "resultsCount_other": "{{count}} results for your search"
+  },
+  "highlight": {
+    "edit": "Edit the highlight",
+    "deleteTitle": "Delete the highlight?",
+    "deleteBody": "Its stories stay in the archive while they are within the last 30 days.",
+    "new": "New highlight",
+    "checkAndRetry": "Check the name and the stories and try again"
+  },
+  "tryAgain": "Try again",
+  "buyootnaUser": "Buyootna user",
+  "sendFailedRetry": "Couldn't send · Try again",
+  "attach": {
+    "video": "Video",
+    "document": "Document",
+    "viewing": "Viewing time",
+    "quote": "Price offer",
+    "filesFailed": "Couldn't open the files, check the permissions and try again",
+    "caption": "Add a caption (optional)...",
+    "sendFailed": "Couldn't send the attachment"
+  },
+  "send": "Send",
+  "typing": "Typing...",
+  "online": "Online",
+  "searchChat": "Search the chat",
+  "inbox": {
+    "guestTitle": "Start chatting now",
+    "guestBody": "Sign up to talk to real estate offices and clients easily and keep up with your messages.",
+    "noUnread": "No unread chats",
+    "allArchived": "All your chats are in «Archived»",
+    "markRead": "Mark as read",
+    "viewProfile": "View profile",
+    "open": "Open the chat",
+    "title": "My chats",
+    "unread": "Unread",
+    "search": "Search",
+    "searchPlaceholder": "Search by user name...",
+    "cancelSearch": "Cancel the search"
+  },
+  "archivedTag": "Archived",
+  "otherParty": "The other person",
+  "searchPlaceholder": "Search the chat...",
+  "noResults": "No results",
+  "older": "Older",
+  "newer": "Newer",
+  "closeSearch": "Close the search",
+  "unavailable": "This user is no longer available",
+  "unavailableBody": "New messages can't be sent in this chat.",
+  "emptyTitle": "No chats yet",
+  "emptyBody": "Browse the properties or companies you care about, and your chats with advertisers and companies will show here.",
+  "location": {
+    "open": "Open the location",
+    "apple": "Apple Maps",
+    "google": "Google Maps",
+    "label": "Location",
+    "current": "My current location",
+    "send": "Send a location",
+    "pick": "Pick on the map",
+    "denied": "Location access is off. Turn it on in Settings or pick the location on the map.",
+    "failed": "Couldn't find your location, try again or pick it on the map.",
+    "settings": "Open Settings"
+  },
+  "msg": {
+    "reply": "Reply",
+    "copy": "Copy",
+    "deleteForMe": "Delete for me",
+    "read": "Read",
+    "delivered": "Delivered"
+  },
+  "proposal": {
+    "expired": "The time has passed",
+    "viewingTitle": "📅 Viewing time",
+    "priceTitle": "💰 Price offer",
+    "disclaimer": "The offer is a record in the chat, not a binding contract",
+    "otherTime": "Another time",
+    "counter": "Counter-offer",
+    "suggestTime": "Suggest another time",
+    "tomorrow": "Tomorrow",
+    "time": "Time",
+    "amount": "Amount (KWD)",
+    "amountPlaceholder": "e.g. 250,000",
+    "note": "Note (optional)"
+  },
+  "quote": {
+    "deleted": "Deleted message",
+    "photo": "📷 Photo",
+    "file": "📎 File",
+    "video": "🎥 Video",
+    "voice": "🎤 Voice message",
+    "location": "📍 Location",
+    "property": "🏠 Property",
+    "you": "You"
+  },
+  "voice": {
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "input": {
+    "keyboard": "Keyboard",
+    "attach": "Attach",
+    "placeholder": "Write your message..",
+    "sendVoice": "Send the voice message",
+    "recordVoice": "Record a voice message",
+    "deleteRecording": "Delete the recording",
+    "releaseToCancel": "Lift your finger to cancel",
+    "slideToCancel": "Slide to cancel"
+  },
+  "loadFailedRetry": "Couldn't load the messages · Try again",
+  "starters": {
+    "intro": "No messages yet. Start with your own message or pick one:",
+    "hint": "Puts it in the message box so you can edit it before sending",
+    "safety": "Don't transfer any money before viewing the property and checking the advertiser.",
+    "ownerThanks": "Hello, thanks for your interest in the property",
+    "ownerAvailable": "The property is still available, how can I help?",
+    "ownerWhen": "When would suit you for a viewing?",
+    "stillAvailable": "Is the property still available?",
+    "negotiable": "Is the price negotiable?",
+    "whenView": "When can I view the property?",
+    "moreLocation": "I would like more details about the location",
+    "companySaw": "Hello, we've seen your request and are happy to help",
+    "companyWhen": "When would suit you for us to talk?",
+    "companyDetails": "I need a few details to send you an offer",
+    "clientSeen": "Hello, have you seen my request?",
+    "clientStart": "When can you start?",
+    "clientCost": "What is the rough cost?",
+    "howHelp": "Hello, how can I help?",
+    "thanks": "Thanks for getting in touch",
+    "askProperty": "Hello, I'd like to ask about a property",
+    "services": "What services do you offer?",
+    "visit": "When can I visit you?"
+  },
+  "persona": {
+    "failed": "Couldn't switch the profile"
+  },
+  "checkConnection": "Check your connection and try again",
+  "provider": "Service provider"
 }
