@@ -41,7 +41,10 @@ describe('StoriesService: deleting', () => {
       );
       await service.remove(STORY, AUTHOR, NOW);
       expect(prisma.story.updateMany).toHaveBeenNthCalledWith(1, {
-        where: { id: STORY, status: { in: ['PENDING', 'ACTIVE'] } },
+        where: {
+          id: STORY,
+          status: { in: ['PENDING', 'ACTIVE', 'SCHEDULED'] },
+        },
         data: {
           status: 'DELETED',
           deletedAt: NOW,
@@ -74,9 +77,27 @@ describe('StoriesService: deleting', () => {
       prisma.story.findUnique.mockResolvedValue(pending({ publishedAt: null }));
       await service.remove(STORY, AUTHOR, NOW);
       expect(prisma.story.updateMany).toHaveBeenNthCalledWith(1, {
-        where: { id: STORY, status: { in: ['PENDING', 'ACTIVE'] } },
+        where: {
+          id: STORY,
+          status: { in: ['PENDING', 'ACTIVE', 'SCHEDULED'] },
+        },
         data: { status: 'DELETED', deletedAt: NOW, expiresAt: NOW },
       });
+    });
+
+    it('a scheduled story (Business Stories F3) is deleted with its files, never left waiting without them', async () => {
+      prisma.story.findUnique.mockResolvedValue(
+        pending({ status: 'SCHEDULED', publishedAt: null }),
+      );
+      await service.remove(STORY, AUTHOR, NOW);
+      expect(prisma.story.updateMany).toHaveBeenNthCalledWith(1, {
+        where: {
+          id: STORY,
+          status: { in: ['PENDING', 'ACTIVE', 'SCHEDULED'] },
+        },
+        data: { status: 'DELETED', deletedAt: NOW, expiresAt: NOW },
+      });
+      expect(storage.deleteKeysReporting).toHaveBeenCalled();
     });
 
     it('deleting then posting again still meets the 24-hour publish limit', async () => {

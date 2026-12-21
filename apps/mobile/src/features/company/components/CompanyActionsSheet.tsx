@@ -7,6 +7,7 @@ import { CollectionsIcon, ReceiptIcon } from '@/assets/icons/company-add';
 import { HeadsetIcon } from '@/assets/icons/company-home';
 import CompanySheetHeader from '@/features/company/components/CompanySheetHeader';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyActionsSheetProps {
   onClose?: () => void;
@@ -111,7 +112,7 @@ const CompanyActionsSheet = forwardRef<
                   className={`font-cairo-medium text-[16px] leading-[21px] ${
                     action.primary ? 'text-white' : 'text-[#111111]'
                   }`}
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {action.label}
                 </Text>

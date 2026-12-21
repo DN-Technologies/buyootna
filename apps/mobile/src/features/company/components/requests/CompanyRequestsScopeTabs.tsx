@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { RequestScope } from './types';
 
 export interface CompanyRequestsScopeTabsProps {
@@ -31,7 +33,7 @@ export default function CompanyRequestsScopeTabs({
                 ? 'font-almarai-bold text-[#15304D]'
                 : 'font-almarai-regular text-[#6B6A6A]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             خاصة بالشركة
           </Text>
@@ -55,7 +57,7 @@ export default function CompanyRequestsScopeTabs({
                 ? 'font-almarai-bold text-[#15304D]'
                 : 'font-almarai-regular text-[#6B6A6A]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             عامة
           </Text>

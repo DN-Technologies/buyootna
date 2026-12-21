@@ -2,9 +2,10 @@ import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LICENSE_NUMBER_MAX, licenseNumberInput } from '../format';
-import { INPUT, RTL } from './styles';
+import { INPUT } from './styles';
 
 /** «رقم الرخصة»: 5 to 10 digits, the error under it once left or sent. */
 export default function LicenseNumberField({
@@ -38,15 +39,15 @@ export default function LicenseNumberField({
           placeholderTextColor="#979797"
           keyboardType="number-pad"
           className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
-          // Inputs aren't mirrored: right is the start (rtl.ts)
-          style={{ textAlign: 'right', ...RTL }}
+          // Inputs aren't mirrored by React Native (rtlText.ts)
+          style={INPUT_DIR}
         />
       </View>
       {error ? (
         <Text
           testID={`${testID}-error`}
           className="w-full font-cairo-medium text-[12px] text-[#D12121]"
-          style={RTL}
+          style={TEXT_DIR}
         >
           {error}
         </Text>

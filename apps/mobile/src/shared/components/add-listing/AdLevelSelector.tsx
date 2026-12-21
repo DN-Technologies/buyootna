@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { AdLevel } from '@/shared/store/useListingStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface AdLevelSelectorProps {
   // null: not chosen yet
@@ -73,7 +74,7 @@ export default function AdLevelSelector({
     <View className="w-full">
       <Text
         className="mb-3 font-cairo-medium text-sm text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         اختر نوع اعلانك
       </Text>

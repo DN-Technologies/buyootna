@@ -911,5 +911,56 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-d3-insights",
     },
+    {
+      id: "business-stories-scheduled",
+      title: {
+        en: "F3 «جدولة»: schedule a story for later; it publishes itself on time",
+        ar: "F3 «جدولة»: جدولة قصة لوقت لاحق، فتُنشر وحدها في وقتها",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. In the story composer a clock button «جدولة» (top, opposite ✕) opens a sheet: a day (today to 30 days ahead), an hour and a minute, in Kuwait time, at least 5 minutes from now. The chip «تُنشر غداً 19:30» shows it and send reads «جدولة القصة». The photo or video uploads now and is checked now; at the time, the server publishes it by itself (the app can be closed), checking everything again and working out a private audience then. The studio has a «مجدولة» row with when, a countdown, «تغيير الوقت» and «إلغاء الجدولة». If it can't go out, it shows «تعذر النشر» with why, and the business gets a notice.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. في محرر القصة زر ساعة «جدولة» (في الأعلى مقابل ✕) يفتح نافذة: اليوم (من اليوم حتى 30 يوماً) والساعة والدقيقة بتوقيت الكويت، بعد 5 دقائق على الأقل. تظهر شريحة «تُنشر غداً 19:30» ويصبح زر الإرسال «جدولة القصة». تُرفع الصورة أو الفيديو الآن وتُفحص الآن؛ وفي الوقت المحدد ينشرها الخادم وحده (ولو كان التطبيق مغلقاً)، ويعيد كل الفحوص ويحدد الجمهور الخاص حينها. وفي الاستوديو صف «مجدولة» فيه الوقت والعد التنازلي و«تغيير الوقت» و«إلغاء الجدولة». وإن تعذر نشرها تظهر «تعذر النشر» مع السبب ويصل النشاط إشعار.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no clock button, no «مجدولة» row; GET /business-stories/stories/scheduled and POST/PATCH/DELETE /business-stories/stories/:id/schedule answer 404; publishing now is unchanged.",
+          "POST …/:id/schedule takes the publish body plus publishAt (ISO, stored UTC). Less than 5 minutes ahead or in the past: 400 «اختر وقتاً بعد 5 دقائق على الأقل»; more than 30 days: 400 «يمكن الجدولة حتى 30 يوماً مقدماً»; a 31st waiting story: 409 «لديك 30 قصة مجدولة، وهو الحد الأقصى».",
+          "At scheduling the file, caption, ad, price drop and audience are checked exactly as publish checks them (same errors). A scheduled story appears nowhere (feed, rings, profile, archive) until it is published; only its author sees it, in «مجدولة».",
+          "At its time (within about a minute) it goes live for 24 hours as a story published then: its 24 hours, limits (20 live, 30 a day) and private audience are worked out at that moment, so a client added to a list since is in it. Nobody is notified, as with a story published now.",
+          "It fails (FAILED with why, files deleted, notice «تعذر نشر قصتك المجدولة» with the reason, opening a new story) when: the ad was deleted, closed or expired; the price drop is gone; the private audience is now empty; the subscription ended; the account is no longer approved; the limits are reached; the flag was turned off for the business; or it would go out more than 6 hours late. A suspended or blocked account's story fails without a notice.",
+          "«تغيير الوقت» (PATCH) moves it, with the same limits; «إلغاء الجدولة» (DELETE) deletes it with its files. Both are refused (409 «القصة تُنشر الآن») while it is being published, and a story already published can't be cancelled here (409).",
+          "Two API instances never publish one story twice: each claims due stories with a lease, and the final change only happens while it is still scheduled at the claimed version.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا زر ساعة ولا صف «مجدولة»؛ و GET /business-stories/stories/scheduled و POST/PATCH/DELETE /business-stories/stories/:id/schedule تجيب 404؛ والنشر الفوري كما هو.",
+          "POST …/:id/schedule يأخذ جسم النشر مع publishAt (ISO ويُحفظ UTC). أقل من 5 دقائق أو وقت مضى: 400 «اختر وقتاً بعد 5 دقائق على الأقل»؛ وأكثر من 30 يوماً: 400 «يمكن الجدولة حتى 30 يوماً مقدماً»؛ والقصة المجدولة رقم 31: 409 «لديك 30 قصة مجدولة، وهو الحد الأقصى».",
+          "عند الجدولة تُفحص الملفات والوصف والإعلان والتخفيض والجمهور كما يفحصها النشر تماماً (بنفس الأخطاء). ولا تظهر القصة المجدولة في أي مكان (الصفحة الرئيسية والحلقات والملف والأرشيف) حتى تُنشر؛ يراها صاحبها فقط في «مجدولة».",
+          "في وقتها (خلال دقيقة تقريباً) تُنشر لمدة 24 ساعة كقصة نُشرت حينها: تُحسب ساعاتها الـ24 والحدود (20 فعالة و30 في اليوم) والجمهور الخاص في تلك اللحظة، فمن أُضيف إلى قائمة بعد الجدولة يراها. ولا يُرسل إشعار لأحد، كالقصة المنشورة فوراً.",
+          "تفشل (FAILED مع السبب، وتُحذف ملفاتها، ويصل إشعار «تعذر نشر قصتك المجدولة» بالسبب ويفتح قصة جديدة) إذا: حُذف الإعلان أو أُغلق أو انتهى؛ أو لم يعد هناك تخفيض؛ أو أصبح الجمهور الخاص فارغاً؛ أو انتهى الاشتراك؛ أو لم يعد الحساب معتمداً؛ أو بلغت الحدود؛ أو أُطفئ المفتاح للنشاط؛ أو كانت ستُنشر متأخرة أكثر من 6 ساعات. والحساب الموقوف أو المحظور تفشل قصته بلا إشعار.",
+          "«تغيير الوقت» (PATCH) ينقلها بنفس الحدود؛ و«إلغاء الجدولة» (DELETE) يحذفها مع ملفاتها. ويُرفض كلاهما (409 «القصة تُنشر الآن») أثناء نشرها، ولا تُلغى من هنا قصة نُشرت بالفعل (409).",
+          "لا ينشر خادمان القصة نفسها مرتين: كل منهما يحجز القصص المستحقة بمهلة، والتغيير الأخير لا يحدث إلا وهي ما زالت مجدولة بالنسخة المحجوزة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: scheduled-stories.service.spec.ts, story-scheduler.service.spec.ts, stories.remove.spec.ts (API); scheduling.spec.tsx, StoryComposer.spec.tsx, StoryStudio.spec.tsx, notificationRoute.spec.ts (app).",
+          "Beta, flag on, as an office: new story › clock › pick today, 10 minutes from now › «جدولة» › send. The studio shows it under «مجدولة» with «بعد 10 د»; the story isn't in your ring or anyone's feed. Wait: within a minute of the time it is live in «الآن» and in a second account's feed.",
+          "Schedule another for tomorrow 19:00 linked to a live ad. «تغيير الوقت» to 19:30: the row says «غداً 19:30». «إلغاء الجدولة» › confirm: it is gone and never published.",
+          "Schedule one linked to an ad for 10 minutes ahead, then close the ad: at the time the row shows «تعذر النشر» and a notice says «الإعلان المرتبط بها لم يعد متاحاً». The same with a private story whose only client was removed from the book: «لم يعد في الجمهور المختار أحد يمكنه مشاهدتها».",
+          "Private story to a list: schedule it, then add a client to the list before the time. After it publishes, that client sees it.",
+          "Try a time in the past or 31 days ahead with curl: 400; as a customer or with the flag off: 404.",
+        ],
+        ar: [
+          "آلياً: scheduled-stories.service.spec.ts وstory-scheduler.service.spec.ts وstories.remove.spec.ts في الخادم؛ وscheduling.spec.tsx وStoryComposer.spec.tsx وStoryStudio.spec.tsx وnotificationRoute.spec.ts في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب: قصة جديدة › الساعة › اختر اليوم بعد 10 دقائق › «جدولة» › أرسل. يظهر في الاستوديو تحت «مجدولة» مع «بعد 10 د»؛ ولا تظهر في حلقتك ولا في صفحة أحد. انتظر: خلال دقيقة من الوقت تصبح فعالة في «الآن» وفي صفحة حساب آخر.",
+          "جدول قصة أخرى لغداً 19:00 مرتبطة بإعلان فعال. «تغيير الوقت» إلى 19:30: يظهر «غداً 19:30». «إلغاء الجدولة» › تأكيد: تختفي ولا تُنشر أبداً.",
+          "جدول قصة مرتبطة بإعلان بعد 10 دقائق ثم أغلق الإعلان: في الوقت يظهر «تعذر النشر» ويصل إشعار «الإعلان المرتبط بها لم يعد متاحاً». وكذلك قصة خاصة حُذف عميلها الوحيد من القائمة: «لم يعد في الجمهور المختار أحد يمكنه مشاهدتها».",
+          "قصة خاصة لقائمة: جدولها ثم أضف عميلاً إلى القائمة قبل الوقت. بعد النشر يراها ذلك العميل.",
+          "جرّب بـ curl وقتاً مضى أو بعد 31 يوماً: 400؛ وكعميل فرد أو والمفتاح مُطفأ: 404.",
+        ],
+      },
+      updatedIn: "feat/bstories-f3-scheduled",
+    },
   ],
 };

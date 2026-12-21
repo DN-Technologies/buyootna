@@ -11,7 +11,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface ChangePasswordOtpSheetProps {
@@ -45,7 +47,7 @@ export const ChangePasswordOtpSheet = forwardRef<
       onOtpChange,
       otpError,
       maskedPhone,
-      title = 'تحقق من الرقم',
+      title = t('auth.otp.title'),
       testID,
       secondsLeft,
       isReady,
@@ -117,7 +119,7 @@ export const ChangePasswordOtpSheet = forwardRef<
 
           {/* Description and Masked Phone */}
           <Text className="mb-8 px-4 text-center font-cairo-medium text-sm text-[#6B6A6A]">
-            أرسلنا رمز التحقق المكون من 6 أرقام إلى {maskedPhone}
+            {t('auth.otp.sentTo', { maskedPhone })}
           </Text>
 
           {/* OTP boxes container */}
@@ -182,12 +184,12 @@ export const ChangePasswordOtpSheet = forwardRef<
             ) : isReady ? (
               <TouchableOpacity activeOpacity={0.7} onPress={onResendOtp}>
                 <Text className="font-cairo-bold text-sm text-[#15304D] underline">
-                  إعادة إرسال الرمز
+                  {t('auth.otp.resend')}
                 </Text>
               </TouchableOpacity>
             ) : (
               <Text className="font-cairo-semibold text-sm text-[#6B6A6A]">
-                إعادة إرسال الرمز خلال{' '}
+                {t('auth.otp.resendIn')}{' '}
                 {Math.floor(secondsLeft / 60)
                   .toString()
                   .padStart(2, '0')}
@@ -209,7 +211,7 @@ export const ChangePasswordOtpSheet = forwardRef<
               <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
               <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-                التحقق من الرمز
+                {t('auth.otp.verify')}
               </Text>
             )}
           </TouchableOpacity>

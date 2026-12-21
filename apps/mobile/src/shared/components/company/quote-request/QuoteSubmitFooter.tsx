@@ -4,6 +4,8 @@ import {
 } from '@gorhom/bottom-sheet';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface QuoteSubmitFooterProps extends BottomSheetFooterProps {
   bottomInset: number;
   isSubmitting: boolean;
@@ -34,7 +36,7 @@ export default function QuoteSubmitFooter({
             <ActivityIndicator size="small" color="#FFFFFF" />
           ) : (
             <Text className="font-cairo-bold text-base leading-[24px] text-white">
-              إرسال الطلب
+              {t('quoteRequest.sendRequest')}
             </Text>
           )}
         </TouchableOpacity>

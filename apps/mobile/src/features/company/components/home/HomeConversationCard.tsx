@@ -7,6 +7,7 @@ import {
   formatTimeAgo,
   getArabicCategoryLabel,
 } from '@/shared/utils/helpers/property';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 const CARD_WIDTH = 309;
 
@@ -39,7 +40,7 @@ export default function HomeConversationCard({
             <View className="h-5 items-center justify-center rounded-tl-[10px] rounded-tr-lg rounded-bl-[10px] bg-[#F9FAFE] px-2">
               <Text
                 className="font-cairo text-[12px] text-[#15304D]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {categoryLabel}
               </Text>
@@ -48,7 +49,7 @@ export default function HomeConversationCard({
 
           <Text
             className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {conversation.otherUser?.name || 'محادثة'}
@@ -57,7 +58,7 @@ export default function HomeConversationCard({
           <View className="h-[22px] w-full flex-row items-center justify-between">
             <Text
               className="flex-1 text-left font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={CONTENT_TEXT}
               numberOfLines={1}
               ellipsizeMode="tail"
             >
@@ -74,7 +75,7 @@ export default function HomeConversationCard({
 
           <Text
             className="font-cairo-medium text-[10px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {formatTimeAgo(conversation.lastMessage?.createdAt ?? conversation.updatedAt)}
           </Text>

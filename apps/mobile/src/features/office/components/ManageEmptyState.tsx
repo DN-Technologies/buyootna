@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 /**
  * «ابدأ بنشر أول عقار» / «ابدأ بإضافة خدماتك العقارية» (Figma 11120:178533,
  * 11120:180050): what «ادارة الاعلانات» and «ادارة الخدمات» show before
@@ -36,13 +38,13 @@ export default function ManageEmptyState({
         <View className="w-full items-center gap-2">
           <Text
             className="text-center font-cairo-bold text-[16px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {title}
           </Text>
           <Text
             className="text-center font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {text}
           </Text>
@@ -62,7 +64,7 @@ export default function ManageEmptyState({
         </TouchableOpacity>
         <Text
           className="text-center font-cairo-medium text-[12px] leading-[18px] text-[#A0A0A0]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {hint}
         </Text>

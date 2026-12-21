@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { faqService } from '@/shared/api/faq.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { BACK_CHEVRON, CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 export default function FAQScreen() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function FAQScreen() {
           onPress={() => router.back()}
           className="h-8 w-8 items-center justify-center"
         >
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-bold text-lg text-[#111111]">
           الأسئلة الشائعة
@@ -67,7 +68,7 @@ export default function FAQScreen() {
                 >
                   <Text
                     className="ml-3 flex-1 font-cairo-bold text-[14px] text-[#15304D]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={CONTENT_TEXT}
                   >
                     {item.question}
                   </Text>
@@ -82,7 +83,7 @@ export default function FAQScreen() {
                   <View className="mt-3 border-t border-gray-100 pt-3">
                     <Text
                       className="font-cairo-medium text-[13px] leading-6 text-[#6B6A6A]"
-                      style={{ writingDirection: 'rtl' }}
+                      style={CONTENT_TEXT}
                     >
                       {item.answer}
                     </Text>

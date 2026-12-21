@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface RequestDetailsDescriptionProps {
   description: string;
 }
@@ -13,7 +15,7 @@ export default function RequestDetailsDescription({
       <Text
         testID="request-details-description-title"
         className="mb-2 font-cairo-bold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         الوصف
       </Text>
@@ -22,7 +24,7 @@ export default function RequestDetailsDescription({
       <Text
         testID="request-details-description-body"
         className="font-cairo-regular text-[13px] leading-[22px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={CONTENT_TEXT}
       >
         {description}
       </Text>

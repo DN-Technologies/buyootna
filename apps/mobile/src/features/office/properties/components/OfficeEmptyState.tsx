@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import ActivityCardSkeleton from '@/shared/components/skeletons/ActivityCardSkeleton';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** Loading cards, an error, or a line saying there's nothing (no Figma frame). */
 export default function OfficeEmptyState({
@@ -25,7 +26,7 @@ export default function OfficeEmptyState({
     <View className="items-center py-10">
       <Text
         className={`font-cairo-medium ${error ? 'text-red-500' : 'text-gray-400'}`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {error || message}
       </Text>

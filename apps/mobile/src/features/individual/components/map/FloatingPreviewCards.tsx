@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View, type ViewStyle } from 'react-native';
 
 import { companyService } from '@/shared/api/company.service';
 import { propertiesService } from '@/shared/api/properties.service';
@@ -11,6 +11,7 @@ import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavori
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicCategoryLabel, getArabicTypeLabel } from '@/shared/utils/helpers/property';
+import { INPUT_ALIGN_CLASS, LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 const HEART = require('@/assets/icons/map/heart.svg');
 const BATH = require('@/assets/icons/map/bath.svg');
@@ -56,6 +57,14 @@ function Loading({ testID }: { testID: string }) {
   );
 }
 
+// The heart at the row's end, the price or name at its start. The row itself
+// is always left to right, so nothing in it is swapped by React Native
+const TOP_ROW: ViewStyle = {
+  direction: 'ltr',
+  flexDirection: LAYOUT_DIR === 'rtl' ? 'row' : 'row-reverse',
+};
+const TOP_ROW_START = INPUT_ALIGN_CLASS;
+
 /** «د.ك» small, then the amount (Figma: 12 / 22 semibold navy). */
 function Price({ value }: { value: number }) {
   return (
@@ -99,11 +108,11 @@ export function PropertyPreviewCard({ propertyId }: { propertyId: string }) {
         ) : null}
       </View>
       <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
-        <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>
+        <View className="items-center justify-between" style={TOP_ROW}>
           <Heart testID="map-card-heart" on={isFavorited(p.id)} onPress={() => toggleFavorite(p.id)} />
           {p.price != null ? <Price value={p.price} /> : null}
         </View>
-        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#111111]" style={{ writingDirection: 'rtl' }}>
+        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#111111]" style={TEXT_DIR}>
           {p.host?.name}
         </Text>
         <View className="flex-row items-center" style={{ gap: 10 }}>
@@ -142,7 +151,7 @@ export function PropertyPreviewCard({ propertyId }: { propertyId: string }) {
         </View>
         <View className="flex-row items-center" style={{ gap: 2 }}>
           <Image source={LOCATION} style={{ width: 16, height: 16 }} />
-          <Text numberOfLines={1} className="flex-1 font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+          <Text numberOfLines={1} className="flex-1 font-cairo text-[14px] leading-[21px] text-[#6B6A6A]" style={TEXT_DIR}>
             {p.location}
           </Text>
         </View>
@@ -176,14 +185,13 @@ export function CompanyPreviewCard({ companyId }: { companyId: string }) {
         <SafeImage source={c.logoUrl ? { uri: c.logoUrl } : DEFAULT_AVATARS.COMPANY} style={{ width: 117, height: '100%' }} contentFit="cover" />
       </View>
       <View className="flex-1 justify-center p-3" style={{ gap: 6 }}>
-        <View className="flex-row items-center justify-between" style={{ direction: 'ltr' }}>
+        <View className="items-center justify-between" style={TOP_ROW}>
           <Heart testID="map-card-heart" on={isFavorited(c.id)} onPress={() => toggleFavorite(c.id)} />
-          {/* eslint-disable-next-line no-restricted-syntax -- rtl-ok: this row is direction ltr, so nothing is swapped */}
-          <Text numberOfLines={1} className="flex-1 text-right font-cairo-semibold text-[16px] leading-[24px] text-[#111111]">
+          <Text numberOfLines={1} className={`flex-1 ${TOP_ROW_START} font-cairo-semibold text-[16px] leading-[24px] text-[#111111]`}>
             {c.name}
           </Text>
         </View>
-        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+        <Text numberOfLines={1} className="font-cairo text-[12px] leading-[14px] text-[#6B6A6A]" style={TEXT_DIR}>
           {services || c.specialty || ''}
         </Text>
         <View className="mt-1 flex-row items-center justify-between border-t border-[#ECECEC] pt-2">

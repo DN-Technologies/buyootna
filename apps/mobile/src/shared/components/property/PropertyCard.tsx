@@ -127,6 +127,7 @@ export default function PropertyCard({
         />
         <PropertyCardInfoRow
           categoryLabel={categoryLabel || category || type || 'عقار'}
+          category={category}
           location={location}
           area={area}
         />

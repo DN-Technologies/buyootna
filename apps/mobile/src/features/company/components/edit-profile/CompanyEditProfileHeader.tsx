@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
+
 interface CompanyEditProfileHeaderProps {
   onBack: () => void;
   title?: string;
@@ -18,7 +20,7 @@ export default function CompanyEditProfileHeader({
         onPress={onBack}
         className="h-9 w-9 items-center justify-center rounded-full"
       >
-        <Feather name="chevron-right" size={22} color="#111111" />
+        <Feather name={BACK_CHEVRON} size={22} color="#111111" />
       </TouchableOpacity>
 
       {/* Center (Child 1): Screen Title */}

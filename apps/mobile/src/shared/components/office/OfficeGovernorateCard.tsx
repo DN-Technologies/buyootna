@@ -1,8 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 import type { OfficeGovernorateGroup } from '@/shared/utils/office/officeListings';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The design shows five categories, then "+N" for the rest
 const MAX_CHIPS = 5;
@@ -62,7 +64,7 @@ export default function OfficeGovernorateCard({
         </View>
         <Text
           className="font-cairo-medium text-[16px] leading-[24px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {group.title}
         </Text>
@@ -78,13 +80,13 @@ export default function OfficeGovernorateCard({
 
       <View className="w-full flex-row items-center justify-between rounded-b-[8px] border-[0.5px] border-[#D7D7D7] bg-white px-4 py-3">
         <Text className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]">
-          {group.count} عقارات
+          {t('office.properties', { count: group.count })}
         </Text>
         {!!latest && (
           <View className="flex-row items-center" style={{ gap: 4 }}>
             <View className="h-2 w-2 rounded-full bg-[#15A72B]" />
             <Text className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]">
-              اخر الاعلانات {latest}
+              {t('office.latestAd', { latest })}
             </Text>
           </View>
         )}

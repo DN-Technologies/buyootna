@@ -1,5 +1,7 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface OptionsMenuItem {
   key: string;
   label: string;
@@ -41,7 +43,7 @@ export default function OptionsMenu({
                 className={`font-cairo-medium text-[14px] leading-[22px] ${
                   item.danger ? 'text-[#9C1E28]' : 'text-[#111111]'
                 }`}
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {item.label}
               </Text>

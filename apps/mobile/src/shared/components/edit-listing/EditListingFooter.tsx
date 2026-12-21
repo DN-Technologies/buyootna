@@ -2,6 +2,8 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface EditListingFooterProps {
   isButtonActive: boolean;
   onSave: () => void;
@@ -24,7 +26,7 @@ export default function EditListingFooter({
         className={`h-[48px] w-full items-center justify-center rounded-[24px] py-4 ${isButtonActive ? 'bg-[#15304D]' : 'bg-[#A6A6A6]'}`}
       >
         <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
-          تعديل الاعلان
+          {t('editListing.editAd')}
         </Text>
       </TouchableOpacity>
     </View>

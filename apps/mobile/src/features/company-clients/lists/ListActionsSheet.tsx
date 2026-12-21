@@ -2,6 +2,8 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import ClientSheet from '../components/ClientSheet';
 import { LISTS_TEXT } from './strings';
 
@@ -33,7 +35,7 @@ const ListActionsSheet = forwardRef<
             <Text
               className="font-cairo-medium text-[18px]"
               style={{
-                writingDirection: 'rtl',
+                ...TEXT_DIR,
                 color: item.danger ? '#D12121' : '#111111',
               }}
             >

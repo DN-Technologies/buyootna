@@ -14,6 +14,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 import { cachedImageSource } from '@/shared/utils/chatMediaCache';
 
 import ZoomableImage from './ZoomableImage';
@@ -157,7 +158,7 @@ export default function ImageViewer({
               testID="image-viewer-close"
               onPress={close}
               accessibilityRole="button"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               className="h-10 w-10 items-center justify-center rounded-full bg-black/50"
             >
               <Feather name="x" size={22} color="#FFFFFF" />

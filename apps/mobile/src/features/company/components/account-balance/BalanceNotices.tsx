@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 
 import { PartyPopperIcon } from '@/assets/icons/company-home';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface IconNoticeProps {
   testID: string;
@@ -27,7 +28,7 @@ function IconNotice({ testID, icon, title, lines, danger }: IconNoticeProps) {
       <View className="flex-1 items-start py-1.5" style={{ gap: 6 }}>
         <Text
           className="font-cairo-semibold text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+          style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
         >
           {title}
         </Text>
@@ -35,7 +36,7 @@ function IconNotice({ testID, icon, title, lines, danger }: IconNoticeProps) {
           <Text
             key={line}
             className="font-cairo-medium text-xs leading-[17px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {line}
           </Text>
@@ -108,7 +109,7 @@ export function StatusLine({ testID, tone, children }: StatusLineProps) {
       <Text
         className="font-cairo-semibold text-[13px]"
         style={{
-          writingDirection: 'rtl',
+          ...TEXT_DIR,
           letterSpacing: 0.26,
           color: success ? '#018B1B' : '#B97500',
         }}

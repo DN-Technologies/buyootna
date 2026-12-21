@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export type NotificationTabKey = 'ALL' | 'UNREAD';
 
 interface NotificationTabsProps {
@@ -32,7 +34,7 @@ export default function NotificationTabs({
                 ? 'font-almarai-bold text-[#15304D]'
                 : 'font-almarai-regular text-[#6B6A6A]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             الكل
           </Text>
@@ -50,7 +52,7 @@ export default function NotificationTabs({
                 ? 'font-almarai-bold text-[#15304D]'
                 : 'font-almarai-regular text-[#6B6A6A]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             غير مقروء
           </Text>
@@ -68,7 +70,7 @@ export default function NotificationTabs({
           className={`font-cairo-medium text-[12px] tracking-[0.24px] text-[#111111] ${
             hasUnread ? 'opacity-100' : 'opacity-40'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           تحديد الكل كمقروء
         </Text>

@@ -16,6 +16,7 @@ import MapPickerModal from '@/shared/components/map/MapPickerModal';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { CompanyIdentityFields } from './useCompanyEditProfile';
 
@@ -24,8 +25,7 @@ import type { CompanyIdentityFields } from './useCompanyEditProfile';
 // Figma 11312:199268: the label 12 above its input
 const LABEL_CLASS = 'mb-3 font-cairo-medium text-[14px] text-[#111111]';
 const INPUT_CLASS =
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  'h-[46px] rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo-regular text-[14px] text-[#111111]';
+  `h-[46px] rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo-regular text-[14px] text-[#111111]`;
 const PILL_CLASS =
   'h-[46px] flex-row items-center justify-center gap-1.5 rounded-[8px] border border-[#ECECEC] bg-white px-3';
 const PILL_TEXT_CLASS = 'font-cairo-regular text-[14px] text-[#979797]';
@@ -70,7 +70,7 @@ export default function CompanyGeneralInfoSection({
     <View>
       <Text
         className="mb-5 font-cairo-bold text-[17px] leading-[25.5px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         عن الشركة
       </Text>
@@ -93,7 +93,7 @@ export default function CompanyGeneralInfoSection({
                   <Text
                     numberOfLines={1}
                     className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {value}
                   </Text>
@@ -105,7 +105,7 @@ export default function CompanyGeneralInfoSection({
                   onChangeText={onChange}
                   placeholder="أدخل اسم الشركة"
                   placeholderTextColor="#979797"
-                  textAlign="right"
+                  textAlign={INPUT_ALIGN}
                   className={INPUT_CLASS}
                 />
               )
@@ -114,7 +114,7 @@ export default function CompanyGeneralInfoSection({
           {nameLocked && (
             <Text
               className="mt-1.5 font-cairo-regular text-[12px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl', lineHeight: 20 }}
+              style={{ ...TEXT_DIR, lineHeight: 20 }}
             >
               الاسم والتخصص ثابتان بعد توثيق الحساب
             </Text>
@@ -170,7 +170,7 @@ export default function CompanyGeneralInfoSection({
             <Text
               numberOfLines={1}
               className={`flex-1 font-cairo-regular text-[14px] leading-[22px] ${identity.hqLocation ? 'text-[#111111]' : 'text-[#979797]'}`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {identity.hqLocation || 'حدد المقر على الخريطة'}
             </Text>
@@ -204,7 +204,7 @@ export default function CompanyGeneralInfoSection({
               className={`flex-1 font-cairo-regular text-[14px] leading-[22px] ${identity.serviceAreas ? 'text-[#111111]' : 'text-[#979797]'}`}
               // No textAlign: 'right' (swapped to the left in the app's
               // forced RTL); the rtl writing direction starts it right
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {identity.serviceAreas || 'اختر نطاقات الخدمة'}
             </Text>
@@ -224,11 +224,10 @@ export default function CompanyGeneralInfoSection({
               maxLength={ABOUT_MAX_LENGTH}
               placeholder="اكتب نبذة عن الشركة"
               placeholderTextColor="#979797"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
               className="font-cairo-regular text-[14px] leading-[22px] text-[#111111]"
               style={{
-                writingDirection: 'rtl',
-                textAlign: 'right',
+                ...INPUT_DIR,
                 minHeight: 85,
               }}
             />
@@ -236,7 +235,7 @@ export default function CompanyGeneralInfoSection({
           <Text
             testID="about-counter"
             className="mt-1 font-cairo-medium text-[10px] leading-[16px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {identity.about.length}/{ABOUT_MAX_LENGTH} حرف
           </Text>

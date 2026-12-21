@@ -54,6 +54,10 @@ export interface ComposerPreviewProps {
   priceDrop?: ComposerChipsProps['priceDrop'];
   // Business Stories D2 «عملاء مطابقون» (flag on only)
   matches?: ComposerChipsProps['matches'];
+  // Business Stories F3 «جدولة» (flag on only): the clock button, and the
+  // chip once a time is chosen
+  onSchedule?: () => void;
+  schedule?: ComposerChipsProps['schedule'];
 }
 
 /**
@@ -89,6 +93,8 @@ export default function ComposerPreview({
   questionsOn = false,
   priceDrop,
   matches,
+  onSchedule,
+  schedule,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -131,6 +137,8 @@ export default function ComposerPreview({
         onToggleMuted={onToggleMuted}
         maxMs={maxMs}
         sizeLabel={sizeLabel}
+        onSchedule={onSchedule}
+        scheduled={!!schedule}
       />
 
       <View className="flex-1" pointerEvents="none" />
@@ -152,6 +160,7 @@ export default function ComposerPreview({
           questionsOn={questionsOn}
           priceDrop={priceDrop}
           matches={matches}
+          schedule={schedule}
         />
         <ComposerBottomBar
           busy={busy}

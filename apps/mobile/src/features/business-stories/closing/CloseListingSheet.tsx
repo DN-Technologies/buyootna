@@ -12,6 +12,7 @@ import {
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { CLOSED_LABEL, CLOSING_TEXT as T } from './strings';
 
@@ -141,7 +142,7 @@ const CloseListingSheet = forwardRef<
       <Text
         testID="close-listing-hint"
         className="pb-4 pt-1 font-cairo-medium text-[14px] leading-[21px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {!result ? T.askHint : live > 0 ? `${T.live(live)} ${T.keptAs(label)}` : T.celebrate}
       </Text>

@@ -186,10 +186,21 @@ model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?
 // businessIdentityId null = built-in
 ```
 
-### F3 Scheduling
+### F3 Scheduling (built, migration `20261220220000_scheduled_stories`)
 ```prisma
-// StoryStatus gains SCHEDULED; on Story: publishAt DateTime?, scheduleError String?
-// @@index([status, publishAt])
+// StoryStatus gains SCHEDULED; NotificationType gains STORY_SCHEDULE_FAILED
+// On Story: publishAt DateTime? (UTC), schedule StorySchedule?,
+// @@index([status, publishAt]). Why it failed: Story.failureReason = "schedule:<why>"
+model StorySchedule {
+  storyId String @id            // the SCHEDULED story; cascade
+  options Json                  // { propertyId, listingActive, audience, poll, questionsEnabled, priceDrop }
+  createdByUserId String
+  revision Int @default(0)      // +1 on every change of time
+  claimedUntil DateTime?        // the publishing instance's lease
+  attempts Int @default(0)
+  failedAt DateTime?
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+}
 ```
 
 ### E1 / E3 / E2 / F5 Campaigns and collections

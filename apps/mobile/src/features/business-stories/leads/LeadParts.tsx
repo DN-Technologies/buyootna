@@ -8,6 +8,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LEAD_STATUS_LABEL, LEAD_STATUS_TONE, LEADS_TEXT } from './strings';
 
@@ -69,7 +70,7 @@ export function LeadRow({ lead, onPress }: { lead: Lead; onPress: () => void }) 
           <Text
             numberOfLines={1}
             className="flex-1 font-cairo-semibold text-[15px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {lead.customer.name}
           </Text>
@@ -78,7 +79,7 @@ export function LeadRow({ lead, onPress }: { lead: Lead; onPress: () => void }) 
         <Text
           numberOfLines={1}
           className="font-cairo text-[12px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {[leadSubject(lead), origin, formatTimeAgo(lead.updatedAt)]
             .filter(Boolean)

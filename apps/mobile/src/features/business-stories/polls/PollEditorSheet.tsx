@@ -5,6 +5,7 @@ import { Switch, Text, TouchableOpacity, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import SheetField from '@/features/company-clients/components/SheetField';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   EMPTY_POLL,
@@ -97,13 +98,13 @@ const PollEditorSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }
           <View className="flex-1">
             <Text
               className="text-left font-cairo-medium text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {POLL_TEXT.showResults}
             </Text>
             <Text
               className="text-left font-cairo text-[12px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {POLL_TEXT.showResultsHint}
             </Text>

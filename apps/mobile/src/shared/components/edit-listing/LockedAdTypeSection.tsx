@@ -1,7 +1,9 @@
 import { Text, View } from 'react-native';
 
 import { LockIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 import { ListingType } from '@/shared/store/useListingStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface LockedAdTypeSectionProps {
   listingType: ListingType;
@@ -14,9 +16,9 @@ export default function LockedAdTypeSection({
     <View>
       <Text
         className="mb-4 font-cairo-semibold text-lg text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
-        نوع الإعلان
+        {t('editListing.adType')}
       </Text>
 
       <View className="flex-row items-center gap-10">
@@ -31,7 +33,7 @@ export default function LockedAdTypeSection({
             )}
           </View>
           <Text className="ml-3 font-cairo-medium text-[15px] text-[#111111]">
-            بيع
+            {t('editListing.sale')}
           </Text>
         </View>
 
@@ -46,7 +48,7 @@ export default function LockedAdTypeSection({
             )}
           </View>
           <Text className="ml-3 font-cairo-medium text-[15px] text-[#111111]">
-            إيجار
+            {t('editListing.rent')}
           </Text>
         </View>
 
@@ -61,7 +63,7 @@ export default function LockedAdTypeSection({
             )}
           </View>
           <Text className="ml-3 font-cairo-medium text-[15px] text-[#111111]">
-            بدل
+            {t('editListing.exchange')}
           </Text>
         </View>
       </View>

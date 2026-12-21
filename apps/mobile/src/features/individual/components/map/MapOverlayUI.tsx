@@ -5,17 +5,16 @@ import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MapDropdownMenu from '@/features/individual/components/map/MapDropdownMenu';
+import { MAP_CATEGORIES, type MapPinType } from '@/features/individual/services/map.service';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
-
-export const MAP_CATEGORIES = ['بيع', 'ايجار', 'بدل', 'شركات'] as const;
 
 const FILTER_ICON = require('@/assets/icons/map/filter.svg');
 const LIST_ICON = require('@/assets/icons/map/list-view.svg');
 const CHEVRON = require('@/assets/icons/map/chevron-down.svg');
 
 interface MapOverlayUIProps {
-  activeCategory: string;
-  onCategoryChange: (category: string) => void;
+  activeCategory: MapPinType;
+  onCategoryChange: (category: MapPinType) => void;
   // One governorate and one area ('' for «الكل»), as in the design
   governorateId: string;
   areaId: string;
@@ -94,13 +93,13 @@ export default function MapOverlayUI({
           {/* The tabs, بيع on the right */}
           <View className="h-10 flex-1 flex-row items-center gap-2 rounded-full border border-[#ECECEC] bg-[#F9FAFE] px-[18px]">
             {MAP_CATEGORIES.map((cat) => {
-              const active = activeCategory === cat;
+              const active = activeCategory === cat.id;
               return (
                 <TouchableOpacity
-                  key={cat}
-                  testID={`map-tab-${cat}`}
+                  key={cat.id}
+                  testID={`map-tab-${cat.label}`}
                   activeOpacity={0.7}
-                  onPress={() => onCategoryChange(cat)}
+                  onPress={() => onCategoryChange(cat.id)}
                   className="h-10 flex-1 items-center justify-between pt-[11px]"
                 >
                   <Text
@@ -108,7 +107,7 @@ export default function MapOverlayUI({
                       active ? 'font-cairo-bold text-[#15304D]' : 'font-cairo text-[#6B6A6A]'
                     }`}
                   >
-                    {cat}
+                    {cat.label}
                   </Text>
                   <View
                     className="h-[2px] w-full rounded-t-[6px]"

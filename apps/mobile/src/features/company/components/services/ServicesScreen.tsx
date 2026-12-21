@@ -12,6 +12,7 @@ import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import HeaderOptionsMenu from '../HeaderOptionsMenu';
@@ -139,7 +140,7 @@ export default function ServicesScreen() {
             <View className="flex-row items-center gap-2">
               <Text
                 className="flex-1 font-cairo-bold text-[16px] leading-[22px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {specialty}
               </Text>
@@ -153,7 +154,7 @@ export default function ServicesScreen() {
             <Text
               testID="services-description"
               className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {SERVICES_CARD_TEXT}
             </Text>
@@ -162,7 +163,7 @@ export default function ServicesScreen() {
           <View className="gap-3">
             <Text
               className="font-cairo-bold text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الخدمات الفرعية
             </Text>
@@ -178,7 +179,7 @@ export default function ServicesScreen() {
                     className={`flex-1 font-cairo-medium text-[14px] leading-[21px] ${
                       visible ? 'text-[#111111]' : 'text-[#A0A0A0]'
                     }`}
-                    style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+                    style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
                   >
                     {serviceName(service)}
                   </Text>

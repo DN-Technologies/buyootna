@@ -54,6 +54,7 @@ model User {
   adminActionLogsAbout AdminActionLog[]         @relation("AdminActionLogTarget")
   adminNotesAuthored   AdminNote[]              @relation("AdminNoteAuthor")
   adminNotesAbout      AdminNote[]              @relation("AdminNoteTarget")
+  adminRoleAssignments AdminRoleAssignment[]    @relation("AdminRoleAssignmentUser")
   blocksMade           UserBlock[]              @relation("UserBlocksMade")
   blocksReceived       UserBlock[]              @relation("UserBlocksReceived")
 

@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SheetBackdrop from '@/features/service-invoices/components/SheetBackdrop';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ClientSheetProps {
   title?: string;
@@ -47,7 +48,7 @@ const ClientSheet = forwardRef<BottomSheetModal, ClientSheetProps>(
           {title !== undefined && (
             <View className="flex-row items-center justify-between py-1.5">
               <Text
-                style={{ writingDirection: 'rtl' }} className="flex-1 font-cairo-semibold text-[18px] leading-[24px] text-[#111111]">
+                style={TEXT_DIR} className="flex-1 font-cairo-semibold text-[18px] leading-[24px] text-[#111111]">
                 {title}
               </Text>
               <TouchableOpacity
@@ -108,7 +109,7 @@ export function SheetButton({
     >
       <Text
         className="font-cairo-semibold text-[14px]"
-        style={{ writingDirection: 'rtl', color: variant === 'danger' ? '#D12121' : '#FFFFFF' }}
+        style={{ ...TEXT_DIR, color: variant === 'danger' ? '#D12121' : '#FFFFFF' }}
       >
         {loading ? '...' : label}
       </Text>

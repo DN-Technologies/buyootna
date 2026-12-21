@@ -1,0 +1,30 @@
+{
+  "showMore": "Show more",
+  "startChat": "Start a chat",
+  "call": "Call",
+  "properties_one": "{{count}} property",
+  "properties_other": "{{count}} properties",
+  "latestAd": "Latest ad {{latest}}",
+  "noReviewsYet": "No reviews yet",
+  "openOnMap": "Open {{address}} on the map",
+  "ads": "Ads",
+  "services": "Services",
+  "responseTime": "Response time",
+  "shareProfile": "Share profile",
+  "reportOffice": "Report the office",
+  "unblockOffice": "Unblock the office",
+  "blockOffice": "Block the office",
+  "about": "About",
+  "licenseNo": "License no. {{licenseNumber}}",
+  "workingHours": "Working hours",
+  "noAds": "This office has no ads right now",
+  "sample": {
+    "sales": "Property sales and rentals",
+    "salesDescription": "Marketing and managing residential and commercial property across Kuwait.",
+    "consulting": "Real estate consulting",
+    "consultingDescription": "Specialist studies and advice on the property market."
+  },
+  "storiesOf": "{{name}}'s stories",
+  "reviewsInBrackets_one": "({{count}} review)",
+  "reviewsInBrackets_other": "({{count}} reviews)"
+}

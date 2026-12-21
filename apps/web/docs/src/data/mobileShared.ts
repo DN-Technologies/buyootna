@@ -32,7 +32,9 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx."],
+        en: [
+          "Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx.",
+        ],
         ar: ["آلياً: useFeatureFlag.spec.tsx."],
       },
       updatedIn: "feat/feature-flags",
@@ -77,6 +79,188 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "feat/beta-look",
+    },
+    {
+      id: "mobile-app-language",
+      title: {
+        en: "App language: Arabic by default, English chosen in settings (hidden behind a flag while being translated)",
+        ar: "لغة التطبيق: العربية افتراضياً، والإنجليزية تُختار من الإعدادات (مخفية بمفتاح أثناء الترجمة)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 1 of Arabic + English: the switch, the layout direction and the language sent to the API. Most screens are still Arabic after switching; their text comes in the next phases (the left-to-right layout is phase 2, its own story). The row shows in اعدادات الحساب (every persona) and the guest's المزيد while the `english-language` flag is on, and only on app version 1.9 or later: older iPhone builds force right-to-left on every launch. Changing the language restarts the app.",
+        ar: "المرحلة 1 من العربية + الإنجليزية: تبديل اللغة واتجاه الواجهة وإرسال اللغة إلى الخادم. ما زالت معظم الشاشات بالعربية بعد التبديل، ونصوصها في المراحل التالية (الاتجاه من اليسار لليمين هو المرحلة 2 وله قصته). يظهر الخيار في اعدادات الحساب (لكل الهويات) وفي «المزيد» للزائر ما دام مفتاح `english-language` مفعلاً، وفي الإصدار 1.9 وما بعده فقط: نسخ iPhone الأقدم تفرض الاتجاه من اليمين في كل تشغيل. تغيير اللغة يعيد تشغيل التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new install, and an update from an older version, open in Arabic, right-to-left, whatever the phone's language.",
+          "With the flag off and the app in Arabic, no language row shows.",
+          "«English» asks to confirm, then restarts the app left-to-right; it stays so after the app is closed and opened again.",
+          "In English the row reads «العربية» and is there even with the flag off.",
+          "While a story is being posted the language can't be changed; a message says to wait.",
+          "Every API request carries X-App-Language: ar or en.",
+        ],
+        ar: [
+          "التثبيت الجديد والتحديث من إصدار أقدم يفتحان بالعربية من اليمين لليسار مهما كانت لغة الهاتف.",
+          "والمفتاح متوقف والتطبيق بالعربية، لا يظهر خيار اللغة.",
+          "«English» يطلب التأكيد ثم يعيد تشغيل التطبيق من اليسار لليمين، ويبقى كذلك بعد إغلاقه وفتحه.",
+          "في الإنجليزية يظهر الخيار باسم «العربية» حتى لو كان المفتاح متوقفاً.",
+          "أثناء نشر قصة لا يمكن تغيير اللغة، وتظهر رسالة بالانتظار.",
+          "كل طلب إلى الخادم يحمل X-App-Language بقيمة ar أو en.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On a new native build (iPhone and Android): install, switch to English, force-quit, reopen, switch back.",
+          "Repeat the first launch on a phone set to English and on one set to Arabic.",
+          "Automated: i18n.spec.ts, rtl.spec.ts, useLanguageChoice.spec.tsx.",
+        ],
+        ar: [
+          "على نسخة جديدة (iPhone وAndroid): ثبّت، وبدّل إلى الإنجليزية، وأغلق التطبيق تماماً، وافتحه، ثم ارجع للعربية.",
+          "كرر التشغيل الأول على هاتف لغته الإنجليزية وآخر لغته العربية.",
+          "آلياً: i18n.spec.ts وrtl.spec.ts وuseLanguageChoice.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/i18n-layout",
+    },
+    {
+      id: "mobile-layout-both-directions",
+      title: {
+        en: "Layout in both directions: English lays out left-to-right, Arabic exactly as before",
+        ar: "الواجهة في الاتجاهين: الإنجليزية من اليسار لليمين، والعربية كما كانت تماماً",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 2 of Arabic + English. Text direction, the side text fields start from, back and forward arrows, the send arrow, segmented switches, the home's avatar pill and the map cards now follow the app's language instead of being fixed to Arabic. The text itself is still mostly Arabic in English until the translation phase, so a full stop at the end of an untranslated Arabic sentence can sit on the wrong side there. Text people typed (descriptions, messages, reviews) reads in its own language's direction. Prices, phone numbers, emails, code boxes, the video trimmer and full-screen photos run left-to-right in both languages. Reels follow later. A check in CI refuses a new fixed right-to-left text direction.",
+        ar: "المرحلة 2 من العربية + الإنجليزية. اتجاه النص، والجهة التي تبدأ منها حقول الإدخال، وأسهم الرجوع والمتابعة، وسهم الإرسال، وأزرار التبديل المنزلقة، وكبسولة الصورة في الرئيسية، وبطاقات الخريطة صارت تتبع لغة التطبيق بدل أن تكون ثابتة على العربية. النصوص نفسها ما زالت عربية في معظمها داخل الإنجليزية حتى مرحلة الترجمة، فقد تظهر النقطة في آخر جملة عربية غير مترجمة في الجهة الخطأ. النص الذي يكتبه الناس (الأوصاف والرسائل والتقييمات) يُقرأ باتجاه لغته. الأسعار وأرقام الهواتف والبريد وخانات الرمز وشريط قص الفيديو والصور بملء الشاشة من اليسار لليمين في اللغتين. الريلز لاحقاً. وفحص في CI يرفض أي اتجاه نص ثابت جديد من اليمين لليسار.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen looks exactly as before this change.",
+          "In English the back arrow sits on the left and points left; a row's arrow sits on its right and points right.",
+          "In English typing and placeholders start from the left; in Arabic from the right.",
+          "In English the first option of a switch (الرئيسية / القصص, list / photos) is on the left, and the selection slides to the option tapped.",
+          "In English the home's avatar pill opens to the right, also with a swipe right, and its quick view opens under it.",
+          "In English a map card has its price or name on the left and the heart on the right.",
+          "Prices, phone numbers and verification codes read left to right in both languages.",
+        ],
+        ar: [
+          "في العربية كل الشاشات كما كانت تماماً قبل هذا التغيير.",
+          "في الإنجليزية سهم الرجوع على اليسار ويشير لليسار، وسهم الصف على يمينه ويشير لليمين.",
+          "في الإنجليزية تبدأ الكتابة والنص التوضيحي من اليسار، وفي العربية من اليمين.",
+          "في الإنجليزية أول خيار في أزرار التبديل (الرئيسية / القصص، القائمة / الصور) على اليسار، وينزلق التحديد إلى الخيار المضغوط.",
+          "في الإنجليزية تفتح كبسولة الصورة في الرئيسية نحو اليمين، وبالسحب لليمين أيضاً، وتفتح النظرة السريعة تحتها.",
+          "في الإنجليزية السعر أو الاسم في بطاقة الخريطة على اليسار والقلب على اليمين.",
+          "الأسعار وأرقام الهواتف ورموز التحقق تُقرأ من اليسار لليمين في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: home, an ad, a chat, المزيد, a form with fields, checkout, the company and office homes.",
+          "Switch to English and open the same screens on an iPhone and an Android phone; swipe the photos of an ad, the ads' rows on the office home, and a story.",
+          "Type Arabic, then English, in a chat, an ad's description and a search field, in both app languages.",
+          "Automated: rtlText.spec.ts, rtlRule.spec.ts, SlidingSegment.spec.tsx, pnpm --filter buyootna lint:rtl.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: الرئيسية، وإعلان، ومحادثة، والمزيد، ونموذج فيه حقول، والدفع، ورئيسية الشركة والمكتب.",
+          "بدّل إلى الإنجليزية وافتح الشاشات نفسها على iPhone وAndroid، واسحب صور إعلان، وصفوف الإعلانات في رئيسية المكتب، وقصة.",
+          "اكتب بالعربية ثم بالإنجليزية في محادثة ووصف إعلان وحقل بحث، في لغتي التطبيق.",
+          "آلياً: rtlText.spec.ts وrtlRule.spec.ts وSlidingSegment.spec.tsx وpnpm --filter buyootna lint:rtl.",
+        ],
+      },
+      updatedIn: "feat/i18n-layout",
+    },
+    {
+      id: "mobile-labels-used-as-data",
+      title: {
+        en: "Labels used as data: what the app decides and sends no longer depends on the words shown",
+        ar: "النصوص كبيانات: ما يقرره التطبيق وما يرسله لم يعد يعتمد على الكلمات المعروضة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 3 of Arabic + English. Some logic read Arabic words to decide things, and would have broken once the words are English: the receipt icon of an invoice notification, the map's بيع / ايجار / بدل / شركات tabs, the house icon on ad cards, «نشط الآن» on profiles, and the specialty and request type sent by the companies list's and the requests list's filters. These now go by the notification's type, the tab's id, the ad's category (the API now also returns it on ad cards) and the catalogue's own value. Specialties and request types, governorates and areas, and property categories also have English names, shown in English only: the request-a-quote pickers already show them. What is stored, sent and matched stays the exact Arabic, so a request made in English reaches the same companies.",
+        ar: "المرحلة 3 من العربية + الإنجليزية. بعض المنطق كان يقرأ كلمات عربية ليقرر، وكان سيتعطل حين تصير الكلمات إنجليزية: أيقونة الفاتورة في الإشعارات، وتبويبات الخريطة بيع / ايجار / بدل / شركات، وأيقونة البيت في بطاقات الإعلانات، و«نشط الآن» في الملفات، والتخصص ونوع الطلب المرسلان من فلاتر قائمة الشركات وقائمة الطلبات. صارت تعتمد على نوع الإشعار، ومعرّف التبويب، وفئة الإعلان (يرسلها الخادم الآن أيضاً مع بطاقات الإعلانات)، وقيمة الدليل نفسها. وللتخصصات وأنواع الطلبات والمحافظات والمناطق وفئات العقار أسماء إنجليزية تظهر في الإنجليزية فقط، وتظهر الآن في قوائم طلب عرض السعر. ما يُحفظ ويُرسل ويُطابق يبقى بالعربية نفسها، فالطلب المرسل بالإنجليزية يصل إلى الشركات نفسها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic everything looks and works exactly as before this change.",
+          "An invoice notification (issued, paid or cancelled) shows the receipt icon; other notifications keep their icons.",
+          "Each map tab shows its own pins and its own empty card; شركات shows companies and its filter button opens المحافظة.",
+          "Ad cards show the house icon for بيت and فيلا only.",
+          "In English the specialty and request type pickers of a quote request show English names; the request is saved with the Arabic and reaches the companies that offer it.",
+          "Filtering the companies list or the requests list by specialty or type gives the same results in both languages.",
+        ],
+        ar: [
+          "في العربية كل شيء يظهر ويعمل كما كان تماماً قبل هذا التغيير.",
+          "إشعار الفاتورة (إصدار أو تأكيد دفع أو إلغاء) يظهر بأيقونة الفاتورة، وبقية الإشعارات بأيقوناتها.",
+          "كل تبويب في الخريطة يعرض دبابيسه وبطاقة «لا توجد نتائج» الخاصة به، وشركات يعرض الشركات وزر الفلتر فيه يفتح المحافظة.",
+          "بطاقات الإعلانات تظهر بأيقونة البيت لبيت وفيلا فقط.",
+          "في الإنجليزية تظهر قائمتا التخصص ونوع الطلب في طلب عرض السعر بأسماء إنجليزية، ويُحفظ الطلب بالعربية ويصل إلى الشركات التي تقدم الخدمة.",
+          "فلترة قائمة الشركات أو قائمة الطلبات حسب التخصص أو النوع تعطي النتائج نفسها في اللغتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the notifications list with an invoice notice, the four map tabs with and without results, home ad cards, a profile's activity badge, and the companies and requests filters.",
+          "Switch to English and send a quote request with an English-named specialty and type; check in the company's requests that it arrived with the Arabic names.",
+          "In English, filter the companies list by a specialty and the company requests list by a specialty and type; compare with the same filters in Arabic.",
+          "Automated: dataNames.spec.ts, NotificationCardIcon.spec.tsx, MapOverlayUI.spec.tsx, MapBottom.spec.tsx, isHouseOrVilla.spec.ts, activityLanguage.spec.ts, requestFiltersLanguage.spec.ts.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: قائمة الإشعارات وفيها إشعار فاتورة، وتبويبات الخريطة الأربعة مع نتائج ومن دونها، وبطاقات الإعلانات في الرئيسية، وشارة النشاط في ملف، وفلاتر الشركات والطلبات.",
+          "بدّل إلى الإنجليزية وأرسل طلب عرض سعر بتخصص ونوع بالإنجليزية، وتأكد في طلبات الشركة أنه وصل بالأسماء العربية.",
+          "في الإنجليزية فلتر قائمة الشركات حسب تخصص، وقائمة طلبات الشركة حسب تخصص ونوع، وقارن مع الفلاتر نفسها بالعربية.",
+          "آلياً: dataNames.spec.ts وNotificationCardIcon.spec.tsx وMapOverlayUI.spec.tsx وMapBottom.spec.tsx وisHouseOrVilla.spec.ts وactivityLanguage.spec.ts وrequestFiltersLanguage.spec.ts.",
+        ],
+      },
+      updatedIn: "feat/i18n-data-labels",
+    },
+    {
+      id: "mobile-app-text-shared",
+      title: {
+        en: "App text in English: the shared parts (relative times, dates, messages, profile and company cards, forms, search, report, the Pulse notch)",
+        ar: "نصوص التطبيق بالإنجليزية: الأجزاء المشتركة (الأوقات النسبية، والتواريخ، والرسائل، وبطاقات الملفات والشركات، والنماذج، والبحث، والإبلاغ، ونافذة النبض)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, first slice. The text of the shared components and helpers now comes from named English keys, t('time.minutesAgo'), with the Arabic in ar/<feature>.json and the English in en/<feature>.json (owner, 2026-12-20: keys in English, not the Arabic text). Arabic stays exactly as it was. In English: «5 minutes ago» / «A minute ago», «Active 3 hours ago», chat times «2:05 PM» and days «5 December 2026», the tab bar, the sign-in sheets, company and office profiles, the quote request sheet, the report sheet, search, forms and the Pulse notch. What is sent stays Arabic: the report reason, the quote request's offer type and price range, the whole-of-Kuwait service area. A check, lint:i18n (also in CI), fails on Arabic left outside the text files in a finished folder, on a key without Arabic or English, and on an unused entry. Still Arabic in English: chat, stories, reels, filters, add-alert, add-listing, the map and property cards, and the feature screens, which come in later slices; the switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء الأول. نصوص المكونات والأدوات المشتركة صارت تأتي من مفاتيح إنجليزية بأسماء، t('time.minutesAgo')، والعربية في ar/<feature>.json والإنجليزية في en/<feature>.json (المالك، 2026-12-20: المفاتيح بالإنجليزية لا بالنص العربي). العربية كما كانت تماماً. وفي الإنجليزية: «5 minutes ago» و«A minute ago»، و«Active 3 hours ago»، وأوقات المحادثة «2:05 PM» وأيامها «5 December 2026»، وشريط التبويبات، ونوافذ تسجيل الدخول، وملفات الشركات والمكاتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، والبحث، والنماذج، ونافذة النبض. ما يُرسل يبقى بالعربية: سبب البلاغ، ونوع العرض ونطاق السعر في طلب عرض السعر، ومنطقة الخدمة «كل المحافظات». وفحص lint:i18n (وفي CI) يرفض نصاً عربياً خارج ملفات النصوص في مجلد منتهٍ، ومفتاحاً بلا عربي أو إنجليزي، ومدخلاً غير مستخدم. ما زال بالعربية في الإنجليزية: المحادثة، والقصص، والريلز، والفلاتر، وإضافة التنبيه، وإضافة الإعلان، والخريطة وبطاقات العقار، وشاشات الميزات، وتأتي في أجزاء لاحقة؛ والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every screen reads exactly as before.",
+          "In English, a notification or ad from a minute ago reads «A minute ago», from 5 minutes «5 minutes ago», from 2 hours «2 hours ago».",
+          "In English the tab bar reads Home / Companies / My activity / Requests / Properties / Chats / More, as the account type allows.",
+          "In English a company's and an office's profile header, tabs, working hours and «Request a quote» are English; the company's own names and descriptions stay as typed.",
+          "Reporting in English shows English reasons, and the admin panel receives the reason in Arabic.",
+          "A quote request sent in English reaches the company with «عرض مخصص» and the price range in «د.ك».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر كل شاشة كما كانت تماماً.",
+          "في الإنجليزية يظهر إشعار أو إعلان من دقيقة «A minute ago»، ومن 5 دقائق «5 minutes ago»، ومن ساعتين «2 hours ago».",
+          "في الإنجليزية يظهر شريط التبويبات Home / Companies / My activity / Requests / Properties / Chats / More حسب نوع الحساب.",
+          "في الإنجليزية رأس ملف الشركة والمكتب وتبويباته ومواعيد العمل و«Request a quote» بالإنجليزية، وأسماء الشركة وأوصافها كما كُتبت.",
+          "الإبلاغ بالإنجليزية يعرض أسباباً بالإنجليزية، ولوحة الإدارة تستلم السبب بالعربية.",
+          "طلب عرض السعر المرسل بالإنجليزية يصل إلى الشركة بـ«عرض مخصص» ونطاق السعر بـ«د.ك».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: the tab bar, a company and an office profile, the quote request sheet, the report sheet, search with no results, a chat list's last-message previews and times.",
+          "Turn on english-language (TESTERS), switch to English, and walk the same screens; note any Arabic left in these parts.",
+          "In English, report a review and send a quote request; check in admin and in the company's requests that both arrived in Arabic.",
+          "Automated: i18n.spec.ts, sharedText.spec.ts, dataNames.spec.ts, useLanguageChoice.spec.tsx and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: شريط التبويبات، وملف شركة ومكتب، ونافذة طلب عرض السعر، ونافذة الإبلاغ، وبحث بلا نتائج، ومعاينات وأوقات آخر رسالة في قائمة المحادثات.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية، ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ في هذه الأجزاء.",
+          "في الإنجليزية أبلغ عن تقييم وأرسل طلب عرض سعر، وتأكد في الإدارة وفي طلبات الشركة أن كليهما وصل بالعربية.",
+          "آلياً: i18n.spec.ts وsharedText.spec.ts وdataNames.spec.ts وuseLanguageChoice.spec.tsx وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-shared",
     },
     {
       id: "mobile-rtl-text-alignment",
@@ -270,12 +454,24 @@ export const mobileShared: DocSection = {
         ar: "QA (متوسط): بعد «تراجع» في تأكيد تسجيل الخروج، الضغط على «تسجيل الخروج» مباشرة لم يفعل شيئاً وتحتاج ضغطة ثانية، لأن النافذة كانت ما زالت تُغلق. صارت تحفظ الضغطة أثناء الإغلاق وتُفتح فور انتهائه، في «المزيد» للأفراد والشركات والمكاتب.",
       },
       acceptanceCriteria: {
-        en: ["Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.", "«تسجيل الخروج» in the confirmation still logs out."],
-        ar: ["اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.", "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج."],
+        en: [
+          "Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.",
+          "«تسجيل الخروج» in the confirmation still logs out.",
+        ],
+        ar: [
+          "اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.",
+          "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج.",
+        ],
       },
       testScenarios: {
-        en: ["As an individual, a company and an office: المزيد → the steps above, quickly.", "Automated: LogoutBottomSheet.spec (fails without the fix)."],
-        ar: ["كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.", "آلياً: LogoutBottomSheet.spec."],
+        en: [
+          "As an individual, a company and an office: المزيد → the steps above, quickly.",
+          "Automated: LogoutBottomSheet.spec (fails without the fix).",
+        ],
+        ar: [
+          "كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.",
+          "آلياً: LogoutBottomSheet.spec.",
+        ],
       },
       updatedIn: "fix/logout-sheet-reopen",
     },
@@ -291,12 +487,22 @@ export const mobileShared: DocSection = {
         ar: "المالك: عطّلت آبل خصائص حساب المطوّر فلا يمكن بناء iOS لنسخة 1.8.0؛ وحتى تُعاد تُرسل كل التحديثات إلى 1.7.0. رقم الإصدار من 1.8.0 إلى 1.7.0. آمن لنسخة 1.7.0: لم تُضف مكتبات أصلية منذ بنائها، وضغط الفيديو يعمل فقط على النسخ التي تدعمه، وروابط الريلز تحتاج النسخة الجديدة. وتصل الإصلاحات المعلقة لمستخدمي 1.7.0 بالتحديث. ويُرفع إلى 1.8.0 مجدداً قبل البناء.",
       },
       acceptanceCriteria: {
-        en: ["release-ota.js targets runtime 1.7.0.", "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial."],
-        ar: ["سكربت التحديث يستهدف 1.7.0.", "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول."],
+        en: [
+          "release-ota.js targets runtime 1.7.0.",
+          "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial.",
+        ],
+        ar: [
+          "سكربت التحديث يستهدف 1.7.0.",
+          "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول.",
+        ],
       },
       testScenarios: {
-        en: ["After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before."],
-        ar: ["بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل."],
+        en: [
+          "After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before.",
+        ],
+        ar: [
+          "بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل.",
+        ],
       },
       updatedIn: "release/ota-back-to-1.7.0",
     },
@@ -392,8 +598,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story."],
-        ar: ["ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض."],
+        en: [
+          "Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story.",
+        ],
+        ar: [
+          "ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض.",
+        ],
       },
       updatedIn: "release/app-1.8.0",
     },
@@ -717,7 +927,9 @@ export const mobileShared: DocSection = {
         ar: "QA (منخفض): عندما يكون الطرف الآخر متصلاً كان رأس المحادثة يعرض النقطة الخضراء مرتين — على صورته وبجانب «متصل». بقيت النقطة على الصورة (كما في قائمة المحادثات) وصارت «متصل» كلمة وحدها.",
       },
       acceptanceCriteria: {
-        en: ["Online: one green dot, on the photo; «متصل» under the name without a dot."],
+        en: [
+          "Online: one green dot, on the photo; «متصل» under the name without a dot.",
+        ],
         ar: ["متصل: نقطة خضراء واحدة على الصورة، و«متصل» تحت الاسم دون نقطة."],
       },
       testScenarios: {
@@ -1205,9 +1417,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every text in «الإبلاغ» starts from the right, wherever it's opened from.",
         ],
-        ar: [
-          "كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها.",
-        ],
+        ar: ["كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها."],
       },
       testScenarios: {
         en: [
@@ -1267,9 +1477,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every name in «المحظورون» starts from the right, whatever its first letter.",
         ],
-        ar: [
-          "كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه.",
-        ],
+        ar: ["كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه."],
       },
       testScenarios: {
         en: [
@@ -2387,8 +2595,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens."],
-        ar: ["سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة."],
+        en: [
+          "Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens.",
+        ],
+        ar: [
+          "سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة.",
+        ],
       },
       updatedIn: "fix/new-company-goes-home",
     },
@@ -2416,8 +2628,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond."],
-        ar: ["أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب."],
+        en: [
+          "Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond.",
+        ],
+        ar: [
+          "أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب.",
+        ],
       },
       updatedIn: "fix/own-company-actions, feat/own-company-tag",
     },
@@ -2482,8 +2698,14 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.", "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع."],
-        ar: ["كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.", "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع."],
+        en: [
+          "As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.",
+          "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع.",
+        ],
+        ar: [
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.",
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع.",
+        ],
       },
       updatedIn: "fix/more-stack-back-again",
     },
@@ -2626,7 +2848,8 @@ export const mobileShared: DocSection = {
           "فعّل وضع الطيران ثم بدّل: تعود إلى الرئيسية السابقة مع «تعذر تبديل الهوية».",
         ],
       },
-      updatedIn: "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
+      updatedIn:
+        "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
     },
     {
       id: "mobile-payments",
@@ -3205,12 +3428,14 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», long-press it, or use ⋮ inside the chat («أرشفة المحادثة»). It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
-        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو اضغط عليها مطولاً، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
+        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», or use ⋮ inside the chat («أرشفة المحادثة»). A long-press opens the chat's options, as in WhatsApp: its name, then «أرشفة» (or «إلغاء الأرشفة» in the archive), «تحديد كمقروءة» when it has unread messages, «عرض الملف» and «فتح المحادثة»; nothing happens until one is picked. With every chat archived, «الكل» shows only «المؤرشفة» and «كل محادثاتك في «المؤرشفة»», never «لا توجد محادثات حالياً». It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
+        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). والضغط المطول يفتح خيارات المحادثة كما في واتساب: اسمها ثم «أرشفة» (أو «إلغاء الأرشفة» في الأرشيف) و«تحديد كمقروءة» إن كان فيها غير مقروء و«عرض الملف» و«فتح المحادثة»، ولا يحدث شيء قبل اختيار أحدها. وإذا كانت كل المحادثات مؤرشفة تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»» فقط، لا «لا توجد محادثات حالياً». تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
       },
       acceptanceCriteria: {
         en: [
-          "With the flag off there is no row, slide, long-press or ⋮ item.",
+          "With the flag off there is no row, slide, long-press menu or ⋮ item.",
+          "Archive every chat: «الكل» shows the «المؤرشفة» row and «كل محادثاتك في «المؤرشفة»», not «لا توجد محادثات حالياً».",
+          "A long-press shows the options menu; archiving happens only after «أرشفة» is picked.",
           "Archive, then «تراجع»: the chat is back in its place by date.",
           "A message in an archived chat: no notification; the chat goes first in «المؤرشفة» and the grey count follows.",
           "As an office, «لهذا الإعلان فقط»: a message about the same ad stays silent; one sent from another ad brings the chat back with a notification.",
@@ -3218,7 +3443,9 @@ export const mobileShared: DocSection = {
           "An archived chat opened from a notification or an ad doesn't appear on the main list.",
         ],
         ar: [
-          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا الضغط المطول ولا خيار ⋮.",
+          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا قائمة الضغط المطول ولا خيار ⋮.",
+          "أرشف كل المحادثات: تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»»، لا «لا توجد محادثات حالياً».",
+          "الضغط المطول يعرض قائمة الخيارات، والأرشفة لا تتم إلا بعد اختيار «أرشفة».",
           "أرشف ثم «تراجع»: تعود المحادثة إلى مكانها حسب التاريخ.",
           "رسالة في محادثة مؤرشفة: لا إشعار؛ وتصبح الأولى في «المؤرشفة» ويتبعها العدد الرمادي.",
           "كمكتب مع «لهذا الإعلان فقط»: رسالة عن الإعلان نفسه صامتة؛ ورسالة من إعلان آخر تعيد المحادثة مع إشعار.",
@@ -3240,7 +3467,7 @@ export const mobileShared: DocSection = {
           "آلياً: useChatStore.archive.spec.ts وChatInboxScreen.spec.tsx وchat-archive.service.spec.ts.",
         ],
       },
-      updatedIn: "feat/chat-archive-app",
+      updatedIn: "fix/chat-archive-inbox",
     },
     {
       id: "mobile-chat-new-intro",
@@ -4248,6 +4475,7 @@ export const mobileShared: DocSection = {
           "Replying to a message while attaching quotes it on the sent attachment.",
           "A sent file's bubble appears at once with its progress and stays on screen until it is sent: it never disappears in between, also when the chat reloads after coming back from the file picker (Android), and it turns into the sent message in place, without a flicker.",
           "A failed send keeps its bubble with retry when the chat reloads.",
+          "الكاميرا takes a photo or records a video (up to 2 minutes): iPhone with the camera's own photo/video switch, Android after choosing «التقاط صورة» or «تسجيل فيديو». A recorded video is sent as a video, like one from فيديو.",
         ],
         ar: [
           "الصور حتى 10 ميجابايت لكل صورة والمستندات حتى 20 ميجابايت؛ وأكثر من 10 ملفات أو ملف أكبر أو نوع آخر (zip، فيديو) يُرفض برسالة واضحة.",
@@ -4257,6 +4485,7 @@ export const mobileShared: DocSection = {
           "الرد على رسالة أثناء الإرفاق يظهر الاقتباس على المرفق المرسل.",
           "فقاعة الملف المرسل تظهر فوراً بتقدّم الرفع وتبقى على الشاشة حتى يُرسل: لا تختفي في الأثناء، حتى حين تُعاد تحميل المحادثة بعد العودة من منتقي الملفات (Android)، وتتحول إلى الرسالة المرسلة في مكانها دون وميض.",
           "الإرسال الفاشل يحتفظ بفقاعته مع إعادة المحاولة عند إعادة تحميل المحادثة.",
+          "الكاميرا تلتقط صورة أو تسجّل فيديو (حتى دقيقتين): على iPhone بزر صورة/فيديو في الكاميرا نفسها، وعلى Android بعد اختيار «التقاط صورة» أو «تسجيل فيديو». والفيديو المسجّل يُرسل كفيديو، مثل المختار من فيديو.",
         ],
       },
       testScenarios: {
@@ -4271,6 +4500,8 @@ export const mobileShared: DocSection = {
           "Send a PDF: your own bubble shows no download icon (the other person's does); tap it while it is still uploading — your copy opens from the phone; tap it after it is sent — it opens the same way a received file does.",
           "Open the same received document twice — the second time it opens without downloading again (also with the phone offline).",
           "Take a photo with the camera and send it (Android: check the camera permission prompt).",
+          "iPhone: الكاميرا → switch to Video, record 20 seconds, use it → the preview shows the video → إرسال — both phones show a playable video bubble with its still and length; the chats list shows '🎥 فيديو'.",
+          "Android: الكاميرا → «تسجيل فيديو» → record and confirm → sent as a video; «التقاط صورة» still takes a photo; «إلغاء» opens nothing.",
           "Refuse the camera, then press الكاميرا again — 'الإذن مطلوب' shows with فتح الإعدادات; press it — the app's settings page opens; allow the camera and come back — it opens.",
         ],
         ar: [
@@ -4284,10 +4515,12 @@ export const mobileShared: DocSection = {
           "أرسل ملف PDF: فقاعتك بلا أيقونة تنزيل (وفقاعة الطرف الآخر بها)؛ اضغطها أثناء الرفع — تُفتح نسختك من الهاتف؛ واضغطها بعد الإرسال — تُفتح كما يُفتح الملف المستلَم.",
           "افتح المستند المستلَم نفسه مرتين — في المرة الثانية يُفتح دون تنزيل جديد (وحتى والهاتف دون اتصال).",
           "التقط صورة بالكاميرا وأرسلها (Android: تحقق من طلب إذن الكاميرا).",
+          "iPhone: الكاميرا ← بدّل إلى فيديو وسجّل 20 ثانية واستخدمه ← تظهر المعاينة بالفيديو ← إرسال — يظهر على الهاتفين فيديو يعمل بصورته ومدته، وتظهر قائمة المحادثات '🎥 فيديو'.",
+          "Android: الكاميرا ← «تسجيل فيديو» ← سجّل وأكّد ← يُرسل كفيديو؛ و«التقاط صورة» ما زال يلتقط صورة؛ و«إلغاء» لا يفتح شيئاً.",
           "ارفض الكاميرا ثم اضغط الكاميرا مجدداً — يظهر 'الإذن مطلوب' مع فتح الإعدادات؛ اضغطه — تُفتح صفحة إعدادات التطبيق؛ اسمح بالكاميرا وعُد — تُفتح.",
         ],
       },
-      updatedIn: "fix/chat-sent-file-flicker",
+      updatedIn: "hotfix/chat-camera-video",
     },
     {
       id: "mobile-chat-media-cache",
@@ -5237,8 +5470,14 @@ export const mobileShared: DocSection = {
         ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 3 ثوانٍ بدلاً من 5.6، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.32 ثانية بدلاً من 0.6.",
       },
       acceptanceCriteria: {
-        en: ["From a cold start, the logo animation ends in about 3 seconds.", "It still plays in full, without being cut, and fades to home."],
-        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
+        en: [
+          "From a cold start, the logo animation ends in about 3 seconds.",
+          "It still plays in full, without being cut, and fades to home.",
+        ],
+        ar: [
+          "من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.",
+          "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية.",
+        ],
       },
       testScenarios: {
         en: ["Close the app fully, open it, and time the animation."],
@@ -5332,8 +5571,14 @@ export const mobileShared: DocSection = {
         ar: "بعد نشر الإعلان تظهر «تم إضافة الاعلان بنجاح!» مع الشارة الخضراء وعلامة الصح. وكانت حافتاها اليمنى واليسرى مقصوصتين (نسخة مرسومة يدوياً تتجاوز إطارها)؛ وهي الآن أيقونة النجاح في التطبيق، نفسها في نوافذ النجاح الأخرى، بمقاس 74×75.",
       },
       acceptanceCriteria: {
-        en: ["The badge's scalloped edge is round all the way, with nothing cut on either side.", "It matches the badge on the other success sheets."],
-        ar: ["حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.", "تطابق الشارة في نوافذ النجاح الأخرى."],
+        en: [
+          "The badge's scalloped edge is round all the way, with nothing cut on either side.",
+          "It matches the badge on the other success sheets.",
+        ],
+        ar: [
+          "حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.",
+          "تطابق الشارة في نوافذ النجاح الأخرى.",
+        ],
       },
       testScenarios: {
         en: ["Publish an ad and look at the badge on the success sheet."],
@@ -5388,12 +5633,24 @@ export const mobileShared: DocSection = {
         ar: "حين تمنح الإدارة «مميزات استثنائية» مع «إشعار داخل التطبيق» لم يعد الإشعار ينتظر في «الإشعارات» فقط: يعرضه التطبيق مرة واحدة في نافذة منبثقة بعنوانه ونصه، مع «عرض الرصيد» (يفتح «رصيد الحساب» بالهوية التي مُنحت لها) و«إغلاق». تظهر عند فتح التطبيق أو العودة إليه أو وصول الإشعار وهو مفتوح. وظهورها يعني قراءته فلا يتكرر، ويبقى الإشعار في «الإشعارات».",
       },
       acceptanceCriteria: {
-        en: ["After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.", "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.", "Reopening the app doesn't show it again; the notice is read in «الإشعارات»."],
-        ar: ["بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.", "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.", "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات»."],
+        en: [
+          "After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.",
+          "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.",
+          "Reopening the app doesn't show it again; the notice is read in «الإشعارات».",
+        ],
+        ar: [
+          "بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.",
+          "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.",
+          "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات».",
+        ],
       },
       testScenarios: {
-        en: ["In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup."],
-        ar: ["من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة."],
+        en: [
+          "In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup.",
+        ],
+        ar: [
+          "من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة.",
+        ],
       },
       updatedIn: "feat/admin-grant-popup",
     },
@@ -5409,12 +5666,22 @@ export const mobileShared: DocSection = {
         ar: "في «تعذر إتمام الدفع» كان سطرا «لم نتمكن من إتمام عملية الدفع…» يتداخلان: ارتفاع سطر 21 بكسل وتباعد حروف سالب يكسر الحروف العربية. والآن للرسالة ارتفاع سطر 24 بكسل دون تباعد حروف، وللعنوان 26 بكسل، وكذلك رسالة النجاح.",
       },
       acceptanceCriteria: {
-        en: ["The failed payment message shows two clear lines, nothing overlapping or cut.", "The success message reads the same way."],
-        ar: ["رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.", "وكذلك رسالة النجاح."],
+        en: [
+          "The failed payment message shows two clear lines, nothing overlapping or cut.",
+          "The success message reads the same way.",
+        ],
+        ar: [
+          "رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.",
+          "وكذلك رسالة النجاح.",
+        ],
       },
       testScenarios: {
-        en: ["Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message."],
-        ar: ["ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح."],
+        en: [
+          "Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message.",
+        ],
+        ar: [
+          "ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح.",
+        ],
       },
       updatedIn: "fix/payment-failed-text",
     },
@@ -5430,12 +5697,26 @@ export const mobileShared: DocSection = {
         ar: "حين ترفض Tap إنشاء عملية الدفع (مفتاح غير صالح أو تعطل البوابة) لم يعد «اتمام الدفع» يعرض رسالة Tap «Invalid API Key». شراء باقة إعلانات يمنح الحساب بدلاً منها إعلاناً مجانياً واحداً مرة واحدة: «هدية من بيوتنا» وفاتورة بصفر د.ك «هدية — تعطل الدفع: إعلان واحد». وبعدها، ولتمييز إعلان أو اشتراك شركة، تظهر «نعتذر عن هذا العطل» مع «تواصل عبر واتساب» (96599507399) و«إغلاق»، وتُلغى فاتورة المحاولة. والإصدارات التي لا تعرف النافذة تعرض الاعتذار نفسه مع الرقم في «خطأ». وحين تعود Tap للعمل يعود الدفع كما كان.",
       },
       acceptanceCriteria: {
-        en: ["With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.", "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.", "No «Invalid API Key» text reaches the user.", "With Tap working, payment opens Tap's page as before."],
-        ar: ["مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.", "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.", "لا يصل نص «Invalid API Key» إلى المستخدم.", "حين تعمل Tap يفتح الدفع صفحة Tap كما كان."],
+        en: [
+          "With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.",
+          "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.",
+          "No «Invalid API Key» text reaches the user.",
+          "With Tap working, payment opens Tap's page as before.",
+        ],
+        ar: [
+          "مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.",
+          "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.",
+          "لا يصل نص «Invalid API Key» إلى المستخدم.",
+          "حين تعمل Tap يفتح الدفع صفحة Tap كما كان.",
+        ],
       },
       testScenarios: {
-        en: ["On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts."],
-        ar: ["على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة."],
+        en: [
+          "On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts.",
+        ],
+        ar: [
+          "على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة.",
+        ],
       },
       updatedIn: "hotfix/payment-outage-gift",
     },
@@ -5705,6 +5986,98 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "feat/profile-photo-zoom",
+    },
+    {
+      id: "mobile-provider-signup",
+      title: {
+        en: "Individual service providers, step 2: signing up as «مقدم خدمة فردي» in the app",
+        ar: "مزودو الخدمة الأفراد، الخطوة 2: التسجيل كـ«مقدم خدمة فردي» في التطبيق",
+      },
+      priority: "P1",
+      endUserStory: {
+        en: "As an electrician, plumber or other craftsman working on my own, I want to sign up in the app, list my trade and services and prove who I am, so that Buyootna can approve me and customers can find me.",
+        ar: "بصفتي كهربائياً أو سباكاً أو حرفياً مستقلاً، أريد أن أسجل في التطبيق وأحدد تخصصي وخدماتي وأثبت هويتي، حتى توافق عليّ بيوتنا ويجدني العملاء.",
+      },
+      story: {
+        en: "Behind the individual-providers flag (off: nothing of this shows, and every /providers call is 404). «اختر نوع حسابك للبدء» gets a fourth card, «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». It opens the usual phone (or email) sign-up and its code, which make the account; then seven steps with «خطوة 7/n» over a bar, as the company sign-up: 1 «البيانات الشخصية» (photo, full name as on the civil ID, prefilled from the sign-up, date of birth, 18 or older); 2 «مجال التخصص» (one main trade and up to 2 extra ones, from GET /providers/trades, plus the terms box): here POST /providers/me makes the profile and the app switches to the new PROVIDER persona; 3 «الخدمات» (a checklist of the chosen trades' services, at least one); 4 «تفاصيل العمل» (service areas, at least one, «جميع المحافظات» alone or governorates; years of experience; a bio up to 500; working hours; «استقبال طلبات»); 5 «معرض الأعمال» (optional, up to 10 photos, uploaded as added, «تخطي» when empty); 6 «تحقق الهوية» (civil ID front, back and a selfie from the camera or the photo library, the 12-digit civil ID number, its expiry, the declaration «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل», and the note that the photos are only for verification and deleted 90 days after the decision); 7 «مراجعة الطلب» (everything, each part with «تعديل»), then «إرسال الطلب» and «تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». Each step saves to the server, so closing the app half way and opening it again carries on from the saved state. An existing account adds one from «إضافة هوية جديدة» (flag on). A provider persona's home shows its status: «طلبك قيد المراجعة» (PENDING), «مطلوب تعديل على طلبك» with the admin's points and «تعديل الطلب» (CHANGES_REQUESTED), «تعذر قبول طلبك» (REJECTED), an unfinished application reopens the form, and APPROVED shows «تم تفعيل حسابك» on a placeholder (the full provider home comes in a later step). «تبديل الحساب» on it opens the persona switcher. Certificates are not in this step: the API has no endpoint for them yet. The account's personas (login, switch, /users/me, /identities) now carry the provider's name, photo and status.",
+        ar: "خلف مفتاح individual-providers (مغلق: لا يظهر شيء من هذا، وكل طلبات /providers تعيد 404). تضاف إلى «اختر نوع حسابك للبدء» بطاقة رابعة «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». تفتح التسجيل المعتاد بالهاتف (أو البريد) ورمزه، فيُنشأ الحساب، ثم سبع خطوات مع «خطوة 7/n» فوق شريط كما في تسجيل الشركة: 1 «البيانات الشخصية» (الصورة، الاسم الكامل كما في البطاقة المدنية مملوءاً من التسجيل، تاريخ الميلاد، 18 سنة فأكثر)؛ 2 «مجال التخصص» (تخصص رئيسي واحد وحتى تخصصين إضافيين من GET /providers/trades، مع مربع الشروط): هنا ينشئ POST /providers/me الملف وينتقل التطبيق إلى هوية PROVIDER الجديدة؛ 3 «الخدمات» (قائمة اختيار بخدمات التخصصات المختارة، خدمة واحدة على الأقل)؛ 4 «تفاصيل العمل» (مناطق الخدمة، واحدة على الأقل، «جميع المحافظات» وحدها أو محافظات؛ سنوات الخبرة؛ نبذة حتى 500 حرف؛ مواعيد العمل؛ «استقبال طلبات»)؛ 5 «معرض الأعمال» (اختياري، حتى 10 صور تُرفع عند إضافتها، و«تخطي» إن كان فارغاً)؛ 6 «تحقق الهوية» (وجه البطاقة المدنية وظهرها وصورة سلفي من الكاميرا أو المعرض، الرقم المدني من 12 رقماً، تاريخ انتهائها، الإقرار «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل»، وملاحظة أن الصور للتحقق فقط وتُحذف بعد 90 يوماً من القرار)؛ 7 «مراجعة الطلب» (كل البيانات مع «تعديل» لكل جزء)، ثم «إرسال الطلب» و«تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». كل خطوة تُحفظ في الخادم، فإغلاق التطبيق في المنتصف ثم فتحه يكمل من حيث توقف. ويضيف الحساب الموجود ملفاً من «إضافة هوية جديدة» (مع تشغيل المفتاح). وتعرض رئيسية هوية مقدم الخدمة حالتها: «طلبك قيد المراجعة» (PENDING)، و«مطلوب تعديل على طلبك» مع ملاحظات الإدارة و«تعديل الطلب» (CHANGES_REQUESTED)، و«تعذر قبول طلبك» (REJECTED)، والطلب غير المكتمل يعيد فتح النموذج، وAPPROVED يعرض «تم تفعيل حسابك» في صفحة مؤقتة (الرئيسية الكاملة لمقدم الخدمة في خطوة لاحقة). و«تبديل الحساب» فيها يفتح مبدّل الهويات. الشهادات ليست في هذه الخطوة: لا يوجد لها مسار في الخادم بعد. وصارت هويات الحساب (الدخول، التبديل، /users/me، /identities) تحمل اسم مقدم الخدمة وصورته وحالته.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no «مقدم خدمة فردي» card on «اختر نوع حسابك للبدء» or «إضافة هوية جديدة».",
+          "Flag on: the card opens the phone sign-up labelled «مقدم خدمة فردي»; after the code, the provider steps open (not the success sheet).",
+          "The progress reads «خطوة 7/1» to «خطوة 7/7».",
+          "Nothing is created before step 2 is passed with the terms ticked; then the persona switcher lists «مقدم خدمة».",
+          "Each step refuses to go on with Arabic messages: «الاسم الكامل قصير جداً», «تاريخ الميلاد مطلوب», «اختر تخصصك الرئيسي», «اختر خدمة واحدة على الأقل», «اختر منطقة خدمة واحدة على الأقل», «الرقم المدني يتكون من 12 رقماً», «البطاقة المدنية منتهية الصلاحية», «يجب الإقرار بأن إقامتك سارية…».",
+          "A third extra trade is refused: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "Changing the main trade drops the services of the trade no longer chosen.",
+          "The portfolio stops at 10 photos.",
+          "Closed at step 4 and opened again: it opens on the provider persona and continues at «تفاصيل العمل».",
+          "After «إرسال الطلب»: «تم إرسال طلبك للمراجعة», then the home shows «طلبك قيد المراجعة».",
+          "An older app build (before this change) with a PROVIDER persona on the account doesn't crash: it treats it as an unknown profile.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح: لا توجد بطاقة «مقدم خدمة فردي» في «اختر نوع حسابك للبدء» ولا في «إضافة هوية جديدة».",
+          "مع تشغيله: البطاقة تفتح التسجيل بالهاتف بعنوان «مقدم خدمة فردي»، وبعد الرمز تفتح خطوات مقدم الخدمة (لا نافذة النجاح).",
+          "التقدم يقرأ من «خطوة 7/1» إلى «خطوة 7/7».",
+          "لا يُنشأ شيء قبل اجتياز الخطوة 2 مع تحديد الشروط، وبعدها يظهر «مقدم خدمة» في مبدّل الهويات.",
+          "كل خطوة ترفض المتابعة برسائل عربية: «الاسم الكامل قصير جداً»، «تاريخ الميلاد مطلوب»، «اختر تخصصك الرئيسي»، «اختر خدمة واحدة على الأقل»، «اختر منطقة خدمة واحدة على الأقل»، «الرقم المدني يتكون من 12 رقماً»، «البطاقة المدنية منتهية الصلاحية»، «يجب الإقرار بأن إقامتك سارية…».",
+          "التخصص الإضافي الثالث يُرفض: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "تغيير التخصص الرئيسي يحذف خدمات التخصص الذي لم يعد مختاراً.",
+          "معرض الأعمال يتوقف عند 10 صور.",
+          "الإغلاق في الخطوة 4 ثم الفتح: يفتح على هوية مقدم الخدمة ويكمل من «تفاصيل العمل».",
+          "بعد «إرسال الطلب»: «تم إرسال طلبك للمراجعة»، ثم تعرض الرئيسية «طلبك قيد المراجعة».",
+          "نسخة أقدم من التطبيق (قبل هذا التغيير) مع هوية PROVIDER في الحساب لا تتعطل: تعاملها كملف غير معروف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta, flag on TESTERS, a tester account: «إضافة هوية جديدة» › «مقدم خدمة فردي», go through all steps with real civil ID photos from the camera, send; check «طلبك قيد المراجعة».",
+          "Fresh install with the flag on for everyone (a guest gets flags only when on for everyone): «إنشاء حساب» › «مقدم خدمة فردي», sign up by phone, quit the app at step 4, reopen: it continues at «تفاصيل العمل».",
+          "Set the profile to CHANGES_REQUESTED with reviewIssues in the database (the admin queue comes in step 3): the home lists the points; «تعديل الطلب» opens the form.",
+          "Automated: features/providers/__tests__ (steps, ProviderSignupScreen, ProviderHomeScreen), (auth)/__tests__/selection.spec.tsx and add-identity.spec.tsx.",
+        ],
+        ar: [
+          "على Beta مع المفتاح على TESTERS بحساب مختبر: «إضافة هوية جديدة» › «مقدم خدمة فردي»، أكمل كل الخطوات بصور حقيقية للبطاقة من الكاميرا، وأرسل، وتحقق من «طلبك قيد المراجعة».",
+          "تثبيت جديد مع المفتاح مفتوحاً للجميع (الزائر لا يرى المفاتيح إلا إن كانت للجميع): «إنشاء حساب» › «مقدم خدمة فردي»، سجّل بالهاتف، أغلق التطبيق في الخطوة 4 ثم افتحه: يكمل من «تفاصيل العمل».",
+          "اجعل الملف CHANGES_REQUESTED مع reviewIssues في قاعدة البيانات (قائمة الإدارة في الخطوة 3): تعرض الرئيسية الملاحظات و«تعديل الطلب» يفتح النموذج.",
+          "آلياً: features/providers/__tests__ (steps وProviderSignupScreen وProviderHomeScreen) و(auth)/__tests__/selection.spec.tsx وadd-identity.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/providers-signup",
+    },
+    {
+      id: "mobile-reserved-names",
+      title: {
+        en: "A name reserved for Buyootna is refused at sign-up and in edit profile",
+        ar: "رفض الاسم المحجوز لبيوتنا عند التسجيل وفي تعديل الملف",
+      },
+      priority: "P2",
+      story: {
+        en: "No app change: the API now refuses names that pose as Buyootna (api-reserved-names), and the app shows its message as for any refused save. Applies to individual, company, office and individual-provider sign-up, adding a profile, and edit profile.",
+        ar: "لا تغيير في التطبيق: يرفض الـ API الآن الأسماء التي تنتحل بيوتنا (api-reserved-names)، ويعرض التطبيق رسالته كأي حفظ مرفوض. ينطبق على تسجيل الفرد والشركة والمكتب ومقدم الخدمة الفرد، وإضافة ملف، وتعديل الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up as «بيوتنا», «دعم بيوتنا» or «شركة بيوتنا»: «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» shows, and no code is sent.",
+          "Edit profile › name «Buyootna» › حفظ: the same message; the old name stays.",
+          "«مستخدم بيوتنا» and «عقارات بيوتنا الكويت» save normally.",
+        ],
+        ar: [
+          "التسجيل باسم «بيوتنا» أو «دعم بيوتنا» أو «شركة بيوتنا»: تظهر «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» ولا يُرسل رمز.",
+          "تعديل الملف › الاسم «Buyootna» › حفظ: الرسالة نفسها، ويبقى الاسم القديم.",
+          "«مستخدم بيوتنا» و«عقارات بيوتنا الكويت» تُحفظ عادياً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA».",
+        ],
+        ar: [
+          "على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA».",
+        ],
+      },
+      updatedIn: "feat/official-reserved-names",
     },
   ],
 };

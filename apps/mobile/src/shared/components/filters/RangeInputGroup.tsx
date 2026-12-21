@@ -1,6 +1,7 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Text, View } from 'react-native';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RangeInputGroupProps {
   title: string;
@@ -23,7 +24,7 @@ export default function RangeInputGroup({
     <View className="mb-6 w-full">
       <Text
         className="mb-1 font-cairo text-sm text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
@@ -33,7 +34,7 @@ export default function RangeInputGroup({
         <View className="h-[40px] flex-1 flex-row items-center justify-between rounded-md border border-[#D7D7D7] bg-white px-4 py-1.5">
           <BottomSheetTextInput
             className="h-10 flex-1 font-cairo leading-[24px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
             placeholder="الحد الأقصى"
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"
@@ -49,7 +50,7 @@ export default function RangeInputGroup({
         <View className="h-[40px] flex-1 flex-row items-center justify-between rounded-md border border-[#D7D7D7] bg-white px-4 py-1.5">
           <BottomSheetTextInput
             className="h-10 flex-1 font-cairo leading-[24px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
             placeholder="الحد الأدنى"
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"

@@ -3,12 +3,13 @@ import { Text, View } from 'react-native';
 
 import { LicenseIcon, LocationIcon } from '@/assets/icons/home/property';
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 function SectionLabel({ children, spacing = 'mb-1.5' }: { children: ReactNode; spacing?: string }) {
   return (
     <Text
       className={`font-cairo-semibold text-xs text-[#6B6A6A] ${spacing}`}
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {children}
     </Text>
@@ -77,7 +78,7 @@ export default function AdPreviewDetails({
         <SectionLabel>الوصف</SectionLabel>
         <Text
           className="font-cairo text-sm leading-6 text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {property.description || '-'}
         </Text>

@@ -10,6 +10,7 @@ import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import SharedAlertCard from './SharedAlertCard';
 import { PREFS_TEXT } from './strings';
@@ -96,7 +97,7 @@ export function useSharePreferences(business: Business | null | undefined) {
         <View className="items-center gap-3 py-6">
           <Text
             testID="share-preferences-error"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             className="text-center font-cairo text-[14px] text-[#454545]"
           >
             {getApiErrorMessage(state.error, PREFS_TEXT.loadFailed)}
@@ -115,7 +116,7 @@ export function useSharePreferences(business: Business | null | undefined) {
         <View className="gap-3 pt-2">
           <Text
             testID="share-preferences-consent"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             className="font-cairo text-[14px] leading-[22px] text-[#454545]"
           >
             {data.alerts.length ? PREFS_TEXT.consent(business!.name) : PREFS_TEXT.consentNone}

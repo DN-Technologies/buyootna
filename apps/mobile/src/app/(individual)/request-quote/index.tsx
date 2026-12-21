@@ -30,6 +30,7 @@ import RequirementMark from '@/shared/components/ui/RequirementMark';
 import { useScrollFieldAboveKeyboard } from '@/shared/hooks/useScrollFieldAboveKeyboard';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function RequestQuoteScreen() {
   const router = useRouter();
@@ -126,7 +127,7 @@ export default function RequestQuoteScreen() {
           <View className="mb-6 w-full" onLayout={descriptionField.onLayout}>
             <Text
               className="mb-2 font-cairo-medium text-sm text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               وصف
               <RequirementMark required />

@@ -11,6 +11,7 @@ import {
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { EDIT_ICONS } from './icons';
 
@@ -91,7 +92,7 @@ const PhoneCodeSheet = forwardRef<BottomSheetModal, PhoneCodeSheetProps>(
           <View className="flex-row items-center justify-between py-1.5">
             <Text
               className="flex-1 font-cairo-semibold text-[18px] leading-[23.4px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               تحقق من الرقم
             </Text>

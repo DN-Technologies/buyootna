@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { Radio } from '@/features/company-clients/components/ClientSortSheet';
 import { companyClientsService } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type SendChoice = 'email' | 'sms' | 'both' | 'none';
 
@@ -74,7 +75,7 @@ const SendOptionsSheet = forwardRef<BottomSheetModal, Props>(
       <ClientSheet ref={ref} title="ارسال الفاتورة" testID="send-options-sheet">
         <View className="gap-3 pt-2">
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
             يصل للعميل رابط خاص لعرض الفاتورة وتحميلها.
           </Text>
           {options.map((o) => {
@@ -94,9 +95,9 @@ const SendOptionsSheet = forwardRef<BottomSheetModal, Props>(
               >
                 <View className="flex-1 gap-0.5">
                   <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">{o.title}</Text>
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">{o.title}</Text>
                   <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[12px] text-[#6B6A6A]" numberOfLines={1}>
+                style={TEXT_DIR} className="font-cairo text-[12px] text-[#6B6A6A]" numberOfLines={1}>
                     {o.sub}
                   </Text>
                 </View>

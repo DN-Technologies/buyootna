@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { FeaturePackage } from '@/shared/api/payments.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface FeaturePackageOptionProps {
   pkg: FeaturePackage;
@@ -30,7 +31,7 @@ export default function FeaturePackageOption({
       <View className="flex-row items-center justify-between">
         <Text
           className="font-cairo-semibold text-[16px] leading-[22px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {pkg.label}
         </Text>
@@ -44,7 +45,7 @@ export default function FeaturePackageOption({
         <View className="mt-1">
           <Text
             className="font-cairo text-[14px] leading-[1.5] text-[#1C1D1F] opacity-80"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {pkg.description}
           </Text>

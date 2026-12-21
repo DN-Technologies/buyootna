@@ -21,6 +21,7 @@ import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { BACK_ARROW } from '@/shared/utils/rtlText';
 
 const individualIdentitySchema = z.object({
   name: z.string().min(2, 'الاسم يجب أن يكون أكثر من حرفين'),
@@ -100,7 +101,7 @@ export default function AddIdentityIndividualScreen() {
             onPress={() => router.back()}
             className="h-10 w-10 items-center justify-center rounded-full bg-gray-100"
           >
-            <Feather name="arrow-right" size={20} color="#111111" />
+            <Feather name={BACK_ARROW} size={20} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-lg text-charcoal">
             إضافة هوية فردية

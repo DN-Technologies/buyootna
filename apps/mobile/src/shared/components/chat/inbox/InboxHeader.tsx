@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
+
 interface InboxHeaderProps {
   title?: string;
   onBack?: () => void;
@@ -23,7 +25,7 @@ export default function InboxHeader({
           {/* Figma flips the asset: it points right, back under RTL */}
           <Image
             source={require('@/assets/icons/chat/inbox/back.svg')}
-            style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+            style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
           />
         </TouchableOpacity>
       ) : (

@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { PropertyCategory } from '@prisma/client';
 
 /** Lightweight property card used by the feed/list/home endpoints. */
 export class PropertyCardDto {
@@ -22,6 +23,12 @@ export class PropertyCardDto {
 
   @ApiProperty()
   categoryLabel: string;
+
+  @ApiProperty({
+    enum: PropertyCategory,
+    description: 'The category itself (HOUSE, VILLA…); categoryLabel is its Arabic label',
+  })
+  category: PropertyCategory;
 
   @ApiProperty({ enum: ['SALE', 'RENT', 'EXCHANGE'] })
   listingType: string;

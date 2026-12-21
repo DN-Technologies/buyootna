@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import type { OfficeDashboard } from '@/features/office/types';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { compactCount } from '../officeProperties';
 
@@ -32,7 +33,7 @@ function Tile({
       <View className="w-full items-start" style={{ gap: 8 }}>
         <Text
           className="font-cairo-medium text-[14px] leading-[18px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
@@ -43,7 +44,7 @@ function Tile({
               ? 'font-cairo text-[12px] leading-[15px] text-[#15A72B]'
               : 'font-cairo-semibold text-[14px] leading-[18px] text-[#15A72B]'
           }
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {value}
         </Text>

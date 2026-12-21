@@ -48,6 +48,11 @@ jest.mock('@/shared/hooks/notifications/useUnreadNotificationsCount', () => ({
   useUnreadNotificationsCount: jest.fn(),
 }));
 
+// The guest menu's «اللغة» row asks for its flag
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: jest.fn(() => false),
+}));
+
 const mockUseAuthStore = useAuthStore as unknown as jest.Mock;
 const mockUseChatStore = useChatStore as unknown as jest.Mock;
 const mockUseUnreadNotificationsCount =

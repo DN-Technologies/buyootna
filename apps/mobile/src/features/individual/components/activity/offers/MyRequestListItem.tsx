@@ -10,6 +10,7 @@ import {
 } from '@/assets/icons/activity';
 import type { CompanyRequestItem } from '@/features/company/components/requests/types';
 import { openChatWith } from '@/shared/utils/openChat';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface MyRequestListItemProps {
   request: CompanyRequestItem;
@@ -43,13 +44,13 @@ const RequestHeading = ({ request }: { request: CompanyRequestItem }) => (
   <>
     <Text
       className="font-cairo text-[12px] leading-[20px] text-[#111111]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {requestLabel(request)}
     </Text>
     <Text
       className="font-cairo-semibold text-[14px] leading-[24px] text-[#15304D]"
-      style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+      style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
       numberOfLines={1}
     >
       {request.title}
@@ -88,7 +89,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
               <View className="flex-1 gap-2">
                 <Text
                   className="font-cairo-medium text-[12px] leading-[20px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   الشركة المنفذة
                 </Text>
@@ -117,7 +118,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
                     {!!provider.specialty && (
                       <Text
                         className="font-cairo-medium text-[12px] leading-[20px] text-[#6B6A6A]"
-                        style={{ writingDirection: 'rtl' }}
+                        style={TEXT_DIR}
                         numberOfLines={1}
                       >
                         {provider.specialty}
@@ -172,13 +173,15 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
             <Text
               testID={`my-request-subtitle-${request.id}`}
               className="font-cairo-medium text-[13px] leading-[20px] text-[#A0A0A0]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {subtitle}
             </Text>
           </View>
           <View className="justify-center self-stretch">
-            <RequestChevronIcon />
+            <View style={MIRROR_IN_LTR}>
+              <RequestChevronIcon />
+            </View>
           </View>
         </View>
       </View>

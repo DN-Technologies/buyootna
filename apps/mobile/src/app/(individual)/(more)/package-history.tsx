@@ -16,6 +16,7 @@ import apiClient from '@/shared/api/api';
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 export default function PackageHistoryScreen() {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function PackageHistoryScreen() {
           onPress={() => router.back()}
           className="h-8 w-8 items-center justify-center"
         >
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           سجل الاعلانات

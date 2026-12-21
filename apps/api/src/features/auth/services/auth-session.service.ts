@@ -4,9 +4,11 @@ import {
   ForbiddenException,
   Injectable,
   Logger,
+  Optional,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { AdminAuditLogService } from '../../admin/services/audit/admin-audit-log.service';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import { IdentityType, User } from '@prisma/client';
 import { JwtPayload } from '../strategies/jwt.strategy';
@@ -51,6 +53,8 @@ export class AuthSessionService {
     private readonly sessions: SessionsService,
     private readonly loginAlerts: LoginAlertService,
     private readonly accountState: AccountStateService,
+    // Global (AdminAccessModule); optional so the auth specs needn't build it
+    @Optional() private readonly adminAudit?: AdminAuditLogService,
   ) {}
 
   // Generate JWT token with identity information
@@ -195,6 +199,25 @@ export class AuthSessionService {
     };
 
     const identities = await this.identities.listAll(user.id);
+
+    // Every sign-in to an admin account, from any app or the admin portal,
+    // with its IP. A failed write is reported (error log, Sentry) but
+    // doesn't refuse the sign-in: this path is the app's sign-in too.
+    if (user.isAdmin && this.adminAudit) {
+      await this.adminAudit.log({
+        actorAdminId: user.id,
+        action: 'ADMIN_SIGNED_IN',
+        targetType: 'ADMIN',
+        targetId: user.id,
+        ip: deviceCtx.ip,
+        userAgent: deviceCtx.userAgent,
+        metadata: {
+          sessionId: session.id,
+          platform: deviceCtx.platform ?? null,
+          newDevice: isNewDevice,
+        },
+      });
+    }
 
     return {
       access_token: this.jwtService.sign(payload),

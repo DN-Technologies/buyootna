@@ -11,6 +11,7 @@ import { useClientLists } from '@/features/company-clients/lists/useClientLists'
 import type { SegmentCondition, SegmentField } from '@/shared/api/segments.service';
 import { GOVERNORATES } from '@/shared/utils/data/locations';
 import { categoryOptionsFor } from '@/shared/utils/data/propertyCategories';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ENGAGED_LABEL, FIELD_LABEL, FIELD_ORDER, INTENT_LABEL, SEGMENTS_TEXT } from './strings';
 
@@ -131,7 +132,7 @@ const ConditionSheet = forwardRef<BottomSheetModal, Props>(({ editing, open, onA
             onToggle={pickMany}
           />
         ) : (
-          <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+          <Text style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
             لا توجد قوائم بعد
           </Text>
         );
@@ -189,7 +190,7 @@ const ConditionSheet = forwardRef<BottomSheetModal, Props>(({ editing, open, onA
               }}
               className="border-b border-[#F1F1F1] py-3.5"
             >
-              <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[15px] text-[#111111]">
+              <Text style={TEXT_DIR} className="font-cairo-semibold text-[15px] text-[#111111]">
                 {FIELD_LABEL[f]}
               </Text>
             </TouchableOpacity>

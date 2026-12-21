@@ -1,0 +1,12 @@
+{
+  "fraudOrScam": "Fraud or scam",
+  "incorrectInformation": "Incorrect information",
+  "abusiveOrInappropriateBehavior": "Abusive or inappropriate behavior",
+  "impersonation": "Impersonation",
+  "other": "Other",
+  "report": "Report",
+  "reasonForReport": "Reason for the report",
+  "moreDetailsOptional": "More details (optional)",
+  "tellUsMoreAbout": "Tell us more about the report...",
+  "sendReport": "Send report"
+}

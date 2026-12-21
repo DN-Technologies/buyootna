@@ -9,6 +9,7 @@ import {
 import { HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyCardProps {
   id: string;
@@ -66,7 +67,7 @@ export default function CompanyCard({
           <View className="ml-3 mr-1 flex-1">
             <Text
               className="font-cairo-semibold text-base leading-[28px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={2}
             >
               {name}{' '}
@@ -76,9 +77,7 @@ export default function CompanyCard({
             </Text>
             <Text
               className="w-full font-cairo-semibold text-[11px] leading-[18px] text-[#6B6A6A]"
-              style={{
-                writingDirection: 'rtl',
-              }}
+              style={TEXT_DIR}
               numberOfLines={2}
             >
               {category}

@@ -4,6 +4,7 @@ import { Image, Text, View } from 'react-native';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { InvoiceItem } from './InvoiceItemsStep';
 
@@ -59,7 +60,7 @@ const Row = ({ label, value, emphasised }: RowProps) => (
   >
     <Text
       className="flex-1 font-cairo text-[13px] leading-[20px] text-[#6B6A6A]"
-      style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+      style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
     >
       {label}
     </Text>

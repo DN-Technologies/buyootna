@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { LocationPinSmallIcon, WalletSmallIcon } from '../icons';
 import { DocumentOfferIcon, PublishClockIcon } from './icons';
 
@@ -44,14 +46,14 @@ export default function RequestDetailsInfoGrid({
           <View className="flex-1">
             <Text
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الموقع
             </Text>
             <Text
               testID="request-details-location-val"
               className="mt-0.5 font-cairo-semibold text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {requestArea(location)}
@@ -67,7 +69,7 @@ export default function RequestDetailsInfoGrid({
           <View className="flex-1">
             <Text
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الميزانية
             </Text>
@@ -96,14 +98,14 @@ export default function RequestDetailsInfoGrid({
           <View>
             <Text
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               تاريخ النشر
             </Text>
             <Text
               testID="request-details-publish-time-val"
               className="mt-0.5 font-cairo-semibold text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {publishTime}
@@ -119,14 +121,14 @@ export default function RequestDetailsInfoGrid({
           <View>
             <Text
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               العروض
             </Text>
             <Text
               testID="request-details-offer-type-val"
               className="mt-0.5 font-cairo-semibold text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {offersLabel(offersCount)}

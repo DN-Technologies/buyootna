@@ -1,9 +1,11 @@
-import type { INestApplication } from '@nestjs/common';
+import type { ExecutionContext, INestApplication } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Test } from '@nestjs/testing';
 
 import { AdminService } from '../admin.service';
 import { AdminGuard } from '../guards/admin.guard';
+import { AdminPermissionsGuard } from '../access/admin-permissions.guard';
+import { AdminAccessService } from '../access/admin-access.service';
 import { ADMIN_CONTROLLERS } from './index';
 
 /**
@@ -15,19 +17,33 @@ describe('admin routing across controllers', () => {
   let app: INestApplication;
   let baseUrl: string;
   const adminService = {
-    exportUsersCsv: jest.fn().mockResolvedValue('csv'),
+    exportUsersCsvAudited: jest.fn().mockResolvedValue('csv'),
     getUserById: jest.fn().mockResolvedValue({ id: 'u-1' }),
   };
   const allow = { canActivate: () => true };
+  // The export names the acting admin, so the overridden JWT guard sets one
+  const signedIn = {
+    canActivate: (ctx: ExecutionContext) => {
+      ctx.switchToHttp().getRequest<{ user?: unknown }>().user = {
+        userId: 'admin-1',
+      };
+      return true;
+    },
+  };
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
       controllers: ADMIN_CONTROLLERS,
-      providers: [{ provide: AdminService, useValue: adminService }],
+      providers: [
+        { provide: AdminService, useValue: adminService },
+        { provide: AdminAccessService, useValue: { grantsFor: jest.fn() } },
+      ],
     })
       .overrideGuard(AuthGuard('jwt'))
-      .useValue(allow)
+      .useValue(signedIn)
       .overrideGuard(AdminGuard)
+      .useValue(allow)
+      .overrideGuard(AdminPermissionsGuard)
       .useValue(allow)
       .compile();
     app = module.createNestApplication();

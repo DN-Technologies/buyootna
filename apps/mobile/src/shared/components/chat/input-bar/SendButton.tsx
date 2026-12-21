@@ -1,6 +1,7 @@
 import { TouchableOpacity, View } from 'react-native';
 
 import { SendIcon } from '@/assets/icons/chat';
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface SendButtonProps {
   hasText: boolean;
@@ -22,7 +23,7 @@ export default function SendButton({
       className="h-8 w-8 items-center justify-center"
     >
       {/* The asset points right; under RTL the plane flies left */}
-      <View className="relative -top-[7px]" style={{ transform: [{ scaleX: -1 }] }}>
+      <View className="relative -top-[7px]" style={MIRROR_IN_RTL}>
         <SendIcon color={hasText && !disabled ? '#15304D' : '#94A3B8'} />
       </View>
     </TouchableOpacity>

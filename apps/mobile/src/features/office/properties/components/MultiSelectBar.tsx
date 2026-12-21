@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 /**
  * «تحديد متعدد»: how many are picked, and what to do with them. No Figma
  * frame: built from the screen's buttons (hide / show in navy, delete red).
@@ -35,7 +37,7 @@ export default function MultiSelectBar({
         <Text
           testID="multi-select-count"
           className="font-cairo-semibold text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {`تم تحديد ${count}`}
         </Text>

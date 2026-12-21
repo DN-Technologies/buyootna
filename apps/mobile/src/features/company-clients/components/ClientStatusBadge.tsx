@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import type { ClientStatus } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { STATUS_BADGE } from '../constants';
 
@@ -21,7 +22,7 @@ export default function ClientStatusBadge({
     >
       <Text
         className="font-cairo-semibold"
-        style={{ writingDirection: 'rtl', color: badge.fg, fontSize: size, lineHeight: size * 1.3 }}
+        style={{ ...TEXT_DIR, color: badge.fg, fontSize: size, lineHeight: size * 1.3 }}
       >
         {badge.label}
       </Text>

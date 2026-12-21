@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface AlertDeleteToastProps {
   visible: boolean;
   onUndo: () => void;
@@ -80,7 +82,7 @@ export default function AlertDeleteToast({
       >
         <Text
           className="font-cairo-bold text-[14px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           تراجع
         </Text>
@@ -89,7 +91,7 @@ export default function AlertDeleteToast({
       {/* Right: Message */}
       <Text
         className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         تم حذف التنبيه بنجاح.
       </Text>

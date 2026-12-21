@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { LockIcon } from '@/assets/icons/home/property';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DrawerTriggerProps {
   label: string;
@@ -32,9 +33,7 @@ export default function DrawerTrigger({
     <View className={isLarge ? 'flex-1' : 'mb-6 flex-1'} style={{ flex: 1 }}>
       <Text
         className={`font-cairo-medium text-sm text-[#111111] ${isLarge ? 'mb-3' : 'mb-1'}`}
-        style={{
-          writingDirection: 'rtl',
-        }}
+        style={TEXT_DIR}
       >
         {label}
         <RequirementMark required={required} optional={optional} />
@@ -49,9 +48,7 @@ export default function DrawerTrigger({
         <View className="flex-row items-center justify-between gap-2 w-full">
           <Text
             className={`font-cairo text-[13px] leading-[22px] ${value ? 'text-[#111111]' : 'text-[#979797]'}`}
-            style={{
-              writingDirection: 'rtl',
-            }}
+            style={TEXT_DIR}
           >
             {value || placeholder}
           </Text>

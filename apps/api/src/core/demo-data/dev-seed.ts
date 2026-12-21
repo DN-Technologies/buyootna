@@ -262,6 +262,8 @@ export async function runDevSeed(
   await prisma.officeProfile.deleteMany();
   await prisma.individualProfile.deleteMany();
   await prisma.otpCode.deleteMany();
+  // Admin roles hold their users (onDelete: Restrict)
+  await prisma.adminRoleAssignment.deleteMany();
   await prisma.user.deleteMany();
   await prisma.area.deleteMany();
   await prisma.governorate.deleteMany();
@@ -1171,6 +1173,17 @@ export async function runDevSeed(
         individualData: { create: { name: 'Admin' } },
       },
     });
+
+    // Owner, or the admin panel would refuse every page (roles: the
+    // 20261222100000_admin_roles_audit migration)
+    const ownerRole = await prisma.adminRole.findUnique({
+      where: { key: 'owner' },
+    });
+    if (ownerRole) {
+      await prisma.adminRoleAssignment.create({
+        data: { userId: adminUserId, roleId: ownerRole.id },
+      });
+    }
 
     log('✅ Seeded Admin account (admin@buyootna.com)');
   }

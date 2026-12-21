@@ -24,8 +24,8 @@ import MapCardPresence from '@/features/individual/components/map/MapCardPresenc
 import MapOverlayUI from '@/features/individual/components/map/MapOverlayUI';
 import {
   boundsToParams,
-  categoryToMapType,
   MapDiscoverResponse,
+  type MapPinType,
   mapService,
 } from '@/features/individual/services/map.service';
 import { countMapFilters } from '@/features/individual/utils/mapFilters';
@@ -42,17 +42,18 @@ type PropertyTab = Exclude<HomeFilterTab, 'offices'>;
 
 const EMPTY_GEOJSON: MapDiscoverResponse = { type: 'FeatureCollection', features: [] };
 
-// The map's tabs and the filter sheet's
-const CATEGORY_TO_FILTER_TAB: Record<string, PropertyTab | undefined> = {
-  بيع: 'sale',
-  ايجار: 'rent',
-  بدل: 'exchange',
+// The map's tabs and the filter sheet's (شركات has none)
+const CATEGORY_TO_FILTER_TAB: Record<MapPinType, PropertyTab | undefined> = {
+  sell: 'sale',
+  rent: 'rent',
+  exchange: 'exchange',
+  company: undefined,
 };
 
 export default function MapDashboardScreen() {
   const token = useAuthStore((state) => state.token);
   const [currentBounds, setCurrentBounds] = useState<MapBounds | null>(null);
-  const [activeCategory, setActiveCategory] = useState('بيع');
+  const [activeCategory, setActiveCategory] = useState<MapPinType>('sell');
   // The chips' place, shared by every tab (and the sheet's المحافظة/المنطقة)
   const [location, setLocation] = useState({ governorateId: '', areaId: '' });
   // The rest of each tab's filters, from the filter sheet
@@ -85,7 +86,7 @@ export default function MapDashboardScreen() {
     setCurrentBounds(bounds);
   }, []);
 
-  const handleCategoryChange = (category: string) => {
+  const handleCategoryChange = (category: MapPinType) => {
     setActiveCategory(category);
     setSelected(null);
   };
@@ -114,7 +115,7 @@ export default function MapDashboardScreen() {
       try {
         return await mapService.discover({
           ...boundsToParams(debouncedBounds!),
-          type: categoryToMapType(activeCategory),
+          type: activeCategory,
           ...(filterTab ? filterParams : companyParams),
         });
       } catch (error) {
@@ -142,7 +143,7 @@ export default function MapDashboardScreen() {
         selectedId={selected?.properties.id ?? null}
         onMarkerPress={setSelected}
         onMapPress={() => setSelected(null)}
-        companies={activeCategory === 'شركات'}
+        companies={activeCategory === 'company'}
       />
 
       <MapOverlayUI
@@ -199,8 +200,10 @@ export default function MapDashboardScreen() {
           setLocation({ governorateId, areaId });
           setSelected(null);
           // The sheet's tab becomes the map's
-          const label = Object.entries(CATEGORY_TO_FILTER_TAB).find(([, t]) => t === tab)?.[0];
-          if (label) setActiveCategory(label);
+          const category = (Object.keys(CATEGORY_TO_FILTER_TAB) as MapPinType[]).find(
+            (c) => CATEGORY_TO_FILTER_TAB[c] === tab,
+          );
+          if (category) setActiveCategory(category);
         }}
         onReset={(tab) => {
           setFilters((prev) => ({ ...prev, [tab]: EMPTY_HOME_FILTERS }));

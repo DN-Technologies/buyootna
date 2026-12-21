@@ -30,6 +30,7 @@ import { useActivityToast } from '@/features/individual/hooks/useActivityToast';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // onBack: opened from an office's «المزيد» (not as a tab)
 export default function CompanyRequestsScreen({
@@ -164,7 +165,7 @@ export default function CompanyRequestsScreen({
           <Text
             testID="company-requests-rejected-note"
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             الطلبات المرفوضة تختفي بعد 30يوم
           </Text>
@@ -189,13 +190,13 @@ export default function CompanyRequestsScreen({
             </View>
             <Text
               className="font-cairo-bold text-[16px] text-[#111111]"
-              style={{ writingDirection: 'rtl', textAlign: 'center' }}
+              style={{ ...TEXT_DIR, textAlign: 'center' }}
             >
               لا توجد طلبات مطابقة
             </Text>
             <Text
               className="mt-1 font-cairo-medium text-[13px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl', textAlign: 'center' }}
+              style={{ ...TEXT_DIR, textAlign: 'center' }}
             >
               جرب تغيير كلمات البحث أو تغيير حالة التصفية
             </Text>

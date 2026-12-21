@@ -1,0 +1,10 @@
+{
+  "language": {
+    "title": "Language",
+    "failed": "Couldn't change the language",
+    "waitForStory": "Wait until your story has been posted, then change the language.",
+    "change": "Change language",
+    "restartNotice": "The app will restart to change the language.",
+    "confirm": "Change"
+  }
+}

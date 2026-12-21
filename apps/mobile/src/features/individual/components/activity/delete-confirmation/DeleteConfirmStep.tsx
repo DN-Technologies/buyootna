@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { TrashIcon } from './DeleteSheetIcons';
 
 interface DeleteConfirmStepProps {
@@ -32,7 +34,7 @@ export default function DeleteConfirmStep({
         </Text>
         <Text
           className="mt-2.5 px-4 text-center font-cairo text-[13px] leading-5 text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {description}
         </Text>

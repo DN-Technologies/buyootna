@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface AdPreviewActionsProps {
   onEditPress: () => void;
   onFeaturePress: () => void;
@@ -43,7 +45,7 @@ export default function AdPreviewActions({
           >
             <Text
               className="font-cairo-semibold text-xs leading-[18px] text-[#B28648]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
               adjustsFontSizeToFit
             >

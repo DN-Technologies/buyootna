@@ -7,6 +7,7 @@ import OfficeGovernorateCard from '@/shared/components/office/OfficeGovernorateC
 import PropertyCard from '@/shared/components/property/PropertyCard';
 import PropertyListItem from '@/shared/components/property/PropertyListItem';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { t } from '@/shared/i18n';
 import { shareProperty } from '@/shared/utils/helpers/property';
 import { groupByGovernorate } from '@/shared/utils/office/officeListings';
 import { PropertyDto } from '@/types/feed';
@@ -32,7 +33,7 @@ export default function OfficeListingsTab({
       <View className="items-center justify-center py-12">
         <Feather name="folder" size={40} color="#CBD5E1" />
         <Text className="mt-3 font-cairo-semibold text-sm text-[#94A3B8]">
-          لا توجد إعلانات حالياً لهذا المكتب
+          {t('office.noAds')}
         </Text>
       </View>
     );
@@ -95,7 +96,7 @@ export default function OfficeListingsTab({
           >
             <Feather name="sliders" size={16} color="#6B6A6A" />
             <Text className="font-cairo-semibold text-sm text-[#6B6A6A]">
-              تصفية
+              {t('common.filter')}
             </Text>
           </TouchableOpacity>
         )}

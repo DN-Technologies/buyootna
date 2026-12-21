@@ -1,11 +1,12 @@
 import { Linking } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 const MESSAGES = {
-  camera: 'يجب السماح للتطبيق باستخدام الكاميرا لالتقاط صورة. يمكنك تفعيل ذلك من الإعدادات.',
+  camera: t('errors.permission.camera'),
   microphone:
-    'يجب السماح للتطبيق باستخدام الميكروفون لتسجيل رسالة صوتية. يمكنك تفعيل ذلك من الإعدادات.',
+    t('errors.permission.microphone'),
 };
 
 /**
@@ -13,8 +14,8 @@ const MESSAGES = {
  * offers the app's page in Settings, where it can be switched on.
  */
 export function showPermissionDenied(what: keyof typeof MESSAGES) {
-  showAlert('الإذن مطلوب', MESSAGES[what], [
-    { text: 'فتح الإعدادات', onPress: () => void Linking.openSettings() },
-    { text: 'إلغاء', style: 'cancel' },
+  showAlert(t('errors.permission.title'), MESSAGES[what], [
+    { text: t('errors.permission.openSettings'), onPress: () => void Linking.openSettings() },
+    { text: t('common.cancel'), style: 'cancel' },
   ]);
 }

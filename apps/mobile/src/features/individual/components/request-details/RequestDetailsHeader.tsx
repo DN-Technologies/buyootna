@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon, TrashOutlineIcon } from '@/assets/icons/activity';
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface RequestDetailsHeaderProps {
   onBack: () => void;
@@ -23,7 +24,7 @@ export default function RequestDetailsHeader({
         className="h-8 w-8 items-center justify-center"
       >
         {/* The asset points left; the RTL back arrow points right */}
-        <View style={{ transform: [{ scaleX: -1 }] }}>
+        <View style={MIRROR_IN_RTL}>
           <BackChevronIcon />
         </View>
       </TouchableOpacity>

@@ -1,5 +1,8 @@
 import { Text } from 'react-native';
 
+import { t } from '@/shared/i18n';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export default function FieldLabel({
   children,
   optional = false,
@@ -16,11 +19,11 @@ export default function FieldLabel({
       className={
         className ?? 'mb-2 font-cairo-medium text-xs text-[#111111]'
       }
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {children}
       {optional && (
-        <Text className="font-cairo text-xs text-[#6B6A6A]"> (اختياري)</Text>
+        <Text className="font-cairo text-xs text-[#6B6A6A]"> {t('common.optional')}</Text>
       )}
     </Text>
   );

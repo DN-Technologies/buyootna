@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { EDIT_ICONS } from './icons';
 
 export type PhoneCodeState = 'idle' | 'ready' | 'sending' | 'verified';
@@ -61,7 +63,7 @@ export default function PhoneCodeHint({
         </Animated.View>
         <Text
           className="flex-1 font-cairo-bold text-[13px] leading-[15.6px] text-[#15304D]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           جاري ارسال رمز التحقق...
         </Text>
@@ -84,7 +86,7 @@ export default function PhoneCodeHint({
         className={`font-cairo-bold text-[13px] leading-[15.6px] ${
           ready ? 'text-[#15304D]' : 'text-[#A0A0A0]'
         }`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         ارسال رمز التحقق
       </Text>

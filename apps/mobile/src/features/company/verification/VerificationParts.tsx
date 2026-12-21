@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CloseIcon } from '@/assets/icons/home/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatFileMeta, isPdf } from './format';
 import { CheckSmallIcon } from './icons';
@@ -42,7 +43,7 @@ export function SheetHeader({
     <View className="w-full flex-row items-center justify-between py-1.5">
       <Text
         className="flex-1 font-cairo-semibold text-[18px] leading-[23px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
@@ -74,7 +75,7 @@ export function IssueText({ children }: { children: ReactNode }) {
   return (
     <Text
       className="w-full font-cairo-medium text-[13px] leading-[16px] text-[#9C1E28]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {children}
     </Text>

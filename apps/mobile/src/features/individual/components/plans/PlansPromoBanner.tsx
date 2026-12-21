@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
 import type { PlansPromo } from '@/shared/api/plans.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** «10%» or «1 د.ك»: what the code takes off. */
 export function promoAmount(promo: PlansPromo): string {
@@ -25,7 +26,7 @@ export default function PlansPromoBanner({ promo }: { promo: PlansPromo }) {
       />
       <Text
         className="flex-1 py-1.5 font-cairo-medium text-[13px] leading-[16px] text-[#15304D]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {`خصم ${promoAmount(promo)} عند استخدامك كود `}
         <Text className="font-cairo-bold">{`“${promo.code}”`}</Text>

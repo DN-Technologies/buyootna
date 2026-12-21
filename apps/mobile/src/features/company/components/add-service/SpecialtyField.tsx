@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DropdownField from './DropdownField';
 
@@ -48,7 +49,7 @@ export default function SpecialtyField({
                   ? 'font-cairo-semibold text-[#15304D]'
                   : 'font-cairo-medium text-[#111111]'
               }`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {specialty}

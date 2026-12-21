@@ -11,6 +11,7 @@ import {
   getArabicCategoryLabel,
   publishedDate,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const IMAGE_HEIGHT = 163;
 
@@ -36,7 +37,7 @@ function Badge({ ad }: { ad: ActivityItem }) {
         end={{ x: 1, y: 0 }}
         className={corners}
       >
-        <Text className={text} style={{ writingDirection: 'rtl' }}>
+        <Text className={text} style={TEXT_DIR}>
           {featured}
         </Text>
       </SafeLinearGradient>
@@ -150,7 +151,7 @@ export default function OfficeAdCard({
             <View className="flex-1 items-start" style={{ gap: 8 }}>
               <Text
                 className="font-cairo text-[14px] leading-[18px] text-[#15304D]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {getArabicCategoryLabel(ad.category)}
               </Text>

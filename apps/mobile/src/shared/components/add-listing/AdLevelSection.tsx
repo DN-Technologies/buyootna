@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import AdLevelSelector from '@/shared/components/add-listing/AdLevelSelector';
 import { useAdLevelChoice } from '@/shared/hooks/properties/useAdLevelChoice';
 import { useListingStore } from '@/shared/store/useListingStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export const AD_LEVEL_REQUIRED_MESSAGE = 'يرجى اختيار نوع الإعلان';
 
@@ -38,7 +39,7 @@ export default function AdLevelSection() {
         <Text
           testID="ad-level-required"
           className="-mt-2 font-cairo text-xs text-[#DC2626]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {AD_LEVEL_REQUIRED_MESSAGE}
         </Text>

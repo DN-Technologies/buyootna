@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon } from '@/assets/icons/activity';
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface CompanyFormHeaderProps {
   title: string;
@@ -27,7 +28,7 @@ export default function CompanyFormHeader({
         className="h-8 w-8 items-center justify-center rounded-full"
       >
         {/* The asset points left; the back arrow points right under RTL */}
-        <View style={{ transform: [{ scaleX: -1 }] }}>
+        <View style={MIRROR_IN_RTL}>
           <BackChevronIcon color="#111111" />
         </View>
       </TouchableOpacity>

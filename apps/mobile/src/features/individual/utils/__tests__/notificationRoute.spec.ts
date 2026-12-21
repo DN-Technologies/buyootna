@@ -37,6 +37,15 @@ describe('getNotificationRoute', () => {
     expect(opensAsPersona('STORY_LISTING_CLOSED')).toBe(true);
   });
 
+  it('a scheduled story failed (F3): a new story, as that business', () => {
+    const notice = notification({
+      type: 'STORY_SCHEDULE_FAILED',
+      data: { route: '/stories/new' },
+    });
+    expect(getNotificationRoute(notice)).toBe('/stories/new');
+    expect(opensAsPersona('STORY_SCHEDULE_FAILED')).toBe(true);
+  });
+
   it.each([
     ['their client page', '/company-client/c1'],
     ['what they shared, to add or ignore', '/shared-preferences/cust'],

@@ -12,6 +12,7 @@ import GoldSegment, {
   GoldSegmentOption,
 } from '@/shared/components/ui/GoldSegment';
 import { openChatWith } from '@/shared/utils/openChat';
+import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import OfficeSectionHeader from './OfficeSectionHeader';
 
@@ -81,7 +82,7 @@ export default function OfficeBusinessSectors({
       ) : isEmpty ? (
         <Text
           className="py-6 text-center font-cairo-medium text-[13px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {sector === 'offices' ? 'لا توجد مكاتب عقارية حالياً' : 'لا توجد شركات حالياً'}
         </Text>
@@ -92,7 +93,7 @@ export default function OfficeBusinessSectors({
           contentContainerStyle={{
             paddingHorizontal: 16,
             gap: 12,
-            flexDirection: 'row-reverse',
+            flexDirection: LAYOUT_DIR === 'rtl' ? 'row-reverse' : 'row',
           }}
         >
           {sector === 'offices'

@@ -1,6 +1,8 @@
 import { Fragment } from 'react';
 import { Text, View } from 'react-native';
 
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface PropertyDetailsBodyProps {
   type: 'SALE' | 'RENT' | 'EXCHANGE';
   description: string;
@@ -23,7 +25,7 @@ const Section = ({
   <View className="mb-5">
     <Text
       className="mb-2 font-cairo-semibold text-sm text-[#6B6A6A]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {title}
     </Text>
@@ -46,7 +48,7 @@ export default function PropertyDetailsBody({
         <Section title="المطلوب">
           <Text
             className="font-cairo-semibold text-sm leading-6 text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {exchangeRequirement}
           </Text>
@@ -65,7 +67,7 @@ export default function PropertyDetailsBody({
               <Fragment key={index}>
                 <Text
                   className="font-cairo-medium text-sm text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {feature}
                 </Text>
@@ -86,7 +88,7 @@ export default function PropertyDetailsBody({
             <Section title="المصاريف الإضافية">
               <Text
                 className="font-cairo-medium text-sm leading-6 text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {additionalCosts}
               </Text>
@@ -97,7 +99,7 @@ export default function PropertyDetailsBody({
             <Section title="شروط الإيجار">
               <Text
                 className="font-cairo-medium text-sm leading-6 text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {rentTerms}
               </Text>
@@ -111,7 +113,7 @@ export default function PropertyDetailsBody({
         <Section title="الوصف">
           <Text
             className="font-cairo-medium text-sm leading-7 text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {description}
           </Text>

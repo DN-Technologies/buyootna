@@ -4,21 +4,22 @@ import React, { forwardRef } from 'react';
 import RadioSelectionSheet, {
   RadioOption,
 } from '@/shared/components/profile/RadioSelectionSheet';
+import { t } from '@/shared/i18n';
 
 // Option Definitions matching Figma Design
 export const SORT_OPTIONS: RadioOption[] = [
-  { label: 'الكل', value: 'all' },
-  { label: 'الأحدث أولاً', value: 'newest' },
-  { label: 'الأقدم أولاً', value: 'oldest' },
-  { label: 'التقييم (من الأقل للأعلى)', value: 'rating_asc' },
-  { label: 'التقييم (من الأعلى للأقل)', value: 'rating_desc' },
+  { label: t('common.all'), value: 'all' },
+  { label: t('profile.newestFirst'), value: 'newest' },
+  { label: t('profile.oldestFirst'), value: 'oldest' },
+  { label: t('profile.ratingLowToHigh'), value: 'rating_asc' },
+  { label: t('profile.ratingHighToLow'), value: 'rating_desc' },
 ];
 
 export const PROPERTY_FILTER_OPTIONS: RadioOption[] = [
-  { label: 'الكل', value: 'all' },
-  { label: 'بيع', value: 'sale' },
-  { label: 'ايجار', value: 'rent' },
-  { label: 'بدل', value: 'exchange' },
+  { label: t('common.all'), value: 'all' },
+  { label: t('profile.sale'), value: 'sale' },
+  { label: t('profile.rent'), value: 'rent' },
+  { label: t('profile.exchange'), value: 'exchange' },
 ];
 
 interface SortBottomSheetProps {
@@ -34,7 +35,7 @@ export const SortBottomSheet = forwardRef<
   return (
     <RadioSelectionSheet
       ref={ref}
-      title="الترتيب حسب"
+      title={t('common.sortBy')}
       options={SORT_OPTIONS}
       selectedValue={selectedValue}
       onSelect={onSelect}
@@ -59,7 +60,7 @@ export const FilterBottomSheet = forwardRef<
   return (
     <RadioSelectionSheet
       ref={ref}
-      title="تصفية العقارات"
+      title={t('profile.filterProperties')}
       options={PROPERTY_FILTER_OPTIONS}
       selectedValue={selectedValue}
       onSelect={onSelect}

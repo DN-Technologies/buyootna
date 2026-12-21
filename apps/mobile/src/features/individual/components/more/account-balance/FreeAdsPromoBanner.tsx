@@ -2,6 +2,7 @@ import { Image as ExpoImage } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { startNewAd } from '@/shared/navigation/newAdLauncher';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface FreeAdsPromoBannerProps {
   freeAdsRemaining: number;
@@ -22,13 +23,13 @@ export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps
         <View className="flex-1">
           <Text
             className="font-cairo-semibold text-[14px] text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             أعلن عن عقارك مجاناً
           </Text>
           <Text
             className="mt-1.5 font-cairo text-[13px] leading-5 text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             متبقي لديك {freeAdsRemaining} إعلان مجاني جاهز للنشر الآن. استغل
             الفرصة واجذب المشترين.

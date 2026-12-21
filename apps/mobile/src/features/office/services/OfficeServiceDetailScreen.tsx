@@ -7,13 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import ServiceSwitch from '@/features/company/components/services/ServiceSwitch';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ServiceConfirmSheet from './ServiceConfirmSheet';
 import { ServiceTextFields, ServiceTypeLocked } from './ServiceFields';
 import ServiceLoadState from './ServiceLoadState';
 import { useOfficeServices } from './useOfficeServices';
-
-const RTL = { writingDirection: 'rtl' as const };
 
 /** «ادارة الخدمة»: one service (Figma 11120:179919). */
 export default function OfficeServiceDetailScreen() {
@@ -40,10 +39,10 @@ export default function OfficeServiceDetailScreen() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24, gap: 20 }}>
         <View className="flex-row items-center gap-3 rounded-[8px] bg-[#F5F7F9] p-3">
           <View className="flex-1 gap-1">
-            <Text className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]" style={RTL}>
+            <Text className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]" style={TEXT_DIR}>
               حالة ظهور الخدمة
             </Text>
-            <Text className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]" style={RTL}>
+            <Text className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]" style={TEXT_DIR}>
               إطفاء الزر يخفي الخدمة مؤقتاً دون حذفها
             </Text>
           </View>

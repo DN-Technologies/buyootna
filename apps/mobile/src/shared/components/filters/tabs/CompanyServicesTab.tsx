@@ -7,6 +7,7 @@ import InlineDropdown from '@/shared/components/filters/InlineDropdown';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { useFilterStore } from '@/shared/store/useFilterStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Configuration Constants ---
 const SPECIALTY_OPTIONS = [
@@ -85,18 +86,18 @@ export default function CompanyServicesTab() {
         <View className="mb-6 w-full">
           <Text
             className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             نوع الطلب
           </Text>
           <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
             <BottomSheetTextInput
-              className="h-10 text-right font-cairo text-[13px] leading-[22px] text-[#111111]"
+              className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] leading-[22px] text-[#111111]`}
               placeholder="اكتب الخدمة التي تريدها.."
               placeholderTextColor="#D1D5DB"
               value={tabState.requestType}
               onChangeText={(value) => setField('requestType', value)}
-              style={{ writingDirection: 'rtl' }}
+              style={CONTENT_TEXT}
             />
           </View>
         </View>

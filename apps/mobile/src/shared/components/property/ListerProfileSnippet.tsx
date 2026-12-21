@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import Avatar from '@/shared/components/ui/Avatar';
 import type { IdentityType } from '@/shared/store/useAuthStore';
+import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
 export interface ListerProfileSnippetProps {
   name: string;
@@ -70,7 +71,7 @@ export default function ListerProfileSnippet({
             </Text>
           </View>
         )}
-        <Feather name="chevron-left" size={20} color="#6B6A6A" />
+        <Feather name={FORWARD_CHEVRON} size={20} color="#6B6A6A" />
       </View>
     </TouchableOpacity>
   );

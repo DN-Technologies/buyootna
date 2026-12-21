@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import SubServicePickerSheet from './SubServicePickerSheet';
 import type { AddSubService } from './useAddSubService';
@@ -42,7 +43,7 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
         <BottomSheetView style={{ paddingBottom: Math.max(insets.bottom, 24) }}>
           {/* Title on the right, close on the left */}
           <View className="flex-row items-center justify-between py-[6px] pl-[10px] pr-4">
-            <Text className="flex-1 font-cairo-semibold text-[18px] text-[#111111]" style={{ writingDirection: 'rtl' }}>
+            <Text className="flex-1 font-cairo-semibold text-[18px] text-[#111111]" style={TEXT_DIR}>
               اضافة خدمة فرعية
             </Text>
             <TouchableOpacity
@@ -73,7 +74,7 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
                   className={`flex-1 font-cairo text-[14px] ${
                     add.typesLabel ? 'text-[#111111]' : 'text-[#979797]'
                   }`}
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {add.typesLabel || 'اختر نوع الخدمة'}
                 </Text>
@@ -95,8 +96,8 @@ export default function AddSubServiceSheet({ add }: { add: AddSubService }) {
                   maxLength={100}
                   placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
                   placeholderTextColor="#979797"
-                  className="h-[56px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  className={`h-[56px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
+                  style={CONTENT_TEXT}
                 />
               </View>
             )}

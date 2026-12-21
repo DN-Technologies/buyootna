@@ -1,3 +1,6 @@
+import { t } from '@/shared/i18n';
+
+
 /**
  * مواعيد العمل of a company or office, like WhatsApp Business: the week,
  * Sunday (0) to Saturday (6), each day open or closed, an open day with one
@@ -23,13 +26,13 @@ export interface WorkingHourItem {
 }
 
 export const DAY_NAMES = [
-  'الأحد',
-  'الاثنين',
-  'الثلاثاء',
-  'الأربعاء',
-  'الخميس',
-  'الجمعة',
-  'السبت',
+  t('workingHours.day.sunday'),
+  t('workingHours.day.monday'),
+  t('workingHours.day.tuesday'),
+  t('workingHours.day.wednesday'),
+  t('workingHours.day.thursday'),
+  t('workingHours.day.friday'),
+  t('workingHours.day.saturday'),
 ];
 
 export const MAX_RANGES_PER_DAY = 3;
@@ -73,7 +76,7 @@ export function readWeek(saved: unknown): WorkingDay[] | null {
 /** "13:30" → "1:30 م" */
 export function formatTime(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number);
-  const suffix = h < 12 ? 'ص' : 'م';
+  const suffix = h < 12 ? t('time.am') : t('time.pm');
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${hour}:${String(m).padStart(2, '0')} ${suffix}`;
 }
@@ -87,13 +90,13 @@ export function weekProblem(week: WorkingDay[]): string | null {
     if (!day.open) continue;
     const name = DAY_NAMES[day.day];
     const ranges = [...day.ranges].sort((a, b) => a.from.localeCompare(b.from));
-    if (ranges.length === 0) return `أضف ساعات العمل ليوم ${name}`;
+    if (ranges.length === 0) return t('workingHours.errors.addHours', { name });
     for (let i = 0; i < ranges.length; i++) {
       if (ranges[i].from >= ranges[i].to) {
-        return `وقت البداية يجب أن يسبق النهاية (${name})`;
+        return t('workingHours.errors.startBeforeEnd', { name });
       }
       if (i > 0 && ranges[i].from < ranges[i - 1].to) {
-        return `الفترات متداخلة (${name})`;
+        return t('workingHours.errors.overlap', { name });
       }
     }
   }
@@ -129,7 +132,7 @@ export function summarizeWeek(week: WorkingDay[]): WorkingHourItem[] {
             .sort((a, b) => a.from.localeCompare(b.from))
             .map(rangeLabel)
             .join('، ')
-        : 'مغلق',
+        : t('workingHours.closed'),
       isOpen: first.open,
     });
     start = i;
