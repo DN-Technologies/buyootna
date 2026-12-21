@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Image, Text, View } from 'react-native';
 
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
@@ -119,7 +120,7 @@ export default function InvoiceReceipt({
             </Text>
             {!!companySpecialty && (
               <Text className="font-cairo-medium text-[12px] leading-[15px] text-[#A0A0A0]">
-                {companySpecialty}
+                {serviceName(companySpecialty)}
               </Text>
             )}
           </View>

@@ -5,6 +5,7 @@ import {
   CardPinIcon,
   CardWalletIcon,
 } from '@/assets/icons/company-home';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { areaOfLocation } from '@/shared/utils/location';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -95,7 +96,7 @@ export default function CompanyRequestCard({
               style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
               numberOfLines={1}
             >
-              {request.title}
+              {serviceName(request.title)}
             </Text>
             <Text
               className="py-1 font-cairo-medium text-[12px] leading-[16px] text-[#111111]"

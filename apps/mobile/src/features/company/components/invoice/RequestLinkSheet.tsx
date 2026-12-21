@@ -7,6 +7,7 @@ import { SmallBadge } from '@/features/company-clients/components/ClientCandidat
 import ClientSheet from '@/features/company-clients/components/ClientSheet';
 import { formatDay } from '@/features/service-invoices/format';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -79,7 +80,7 @@ const RequestLinkSheet = forwardRef<BottomSheetModal, Props>(
             <Row
               key={r.requestId}
               testID={`request-link-${r.requestId}`}
-              title={r.title}
+              title={serviceName(r.title)}
               sub={formatDay(r.completedAt ?? r.acceptedAt)}
               badge={
                 r.completedAt

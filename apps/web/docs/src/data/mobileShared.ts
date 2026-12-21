@@ -708,6 +708,43 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-clients",
     },
     {
+      id: "mobile-app-text-service-catalogue",
+      title: {
+        en: "App text in English: specialties and request types everywhere they show",
+        ar: "نصوص التطبيق بالإنجليزية: التخصصات وأنواع الطلبات أينما ظهرت",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6e. The services catalogue (33 specialties, about 290 request types) stays Arabic in shared/data, because those strings are what is saved, sent and matched; every one of them has its English in serviceCatalog.json. The screens that still showed the raw Arabic now show it through serviceName: a request's title and type (company requests, the reply sheet, the client's cards, my requests, the invoice's request link), the company's specialty (services, edit service, both invoice receipts, the provider summary on a request) and a company card's categories. Arabic reads exactly as before. lint:i18n also checks the chat components again. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6هـ. دليل الخدمات (33 تخصصاً ونحو 290 نوع طلب) يبقى بالعربية في shared/data، لأن هذه النصوص هي ما يُحفظ ويُرسل ويُطابق؛ ولكل منها إنجليزيته في serviceCatalog.json. والشاشات التي كانت تعرض العربية كما هي صارت تعرضها عبر serviceName: عنوان الطلب ونوعه (طلبات الشركة، ونافذة الرد، وبطاقات العميل، وطلباتي، وربط الفاتورة بطلب)، وتخصص الشركة (الخدمات، وتعديل الخدمة، وإيصالا الفاتورة، وملخص المزود في الطلب)، وتصنيفات بطاقة الشركة. والعربية كما كانت تماماً. وصار lint:i18n يفحص مكونات المحادثات من جديد. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, request titles, specialties and company cards read exactly as before.",
+          "In English they show in English, and a request sent from English still matches the same companies.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر عناوين الطلبات والتخصصات وبطاقات الشركات كما كانت تماماً.",
+          "في الإنجليزية تظهر بالإنجليزية، والطلب المرسل من الإنجليزية يطابق الشركات نفسها.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Turn on english-language (TESTERS) and switch to English: send a quote request (مجال التخصص + نوع الطلب), then as the company open its requests, reply, and link an invoice to the request.",
+          "Switch back to Arabic and check the same request reads as before.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية: أرسل طلب عرض سعر (مجال التخصص + نوع الطلب)، ثم بحساب الشركة افتح طلباتها وردّ عليه واربط فاتورة بالطلب.",
+          "ارجع إلى العربية وتأكد أن الطلب نفسه يظهر كما كان.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-data",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

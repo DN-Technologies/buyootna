@@ -2,6 +2,7 @@ import { Image, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
@@ -79,7 +80,7 @@ export default function InvoiceReceipt({ invoice }: { invoice: ServiceInvoice })
           </Text>
           {!!invoice.company.specialty && (
             <Text className="font-cairo text-[11px] text-[#6B6A6A]">
-              {invoice.company.specialty}
+              {serviceName(invoice.company.specialty)}
             </Text>
           )}
         </View>

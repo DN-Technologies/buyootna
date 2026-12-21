@@ -69,6 +69,8 @@ const FINISHED = [
   'src/app/edit-listing',
   'src/app/map.tsx',
   'src/app/(provider)',
+  // Phase 4, slice 6e: the services catalogue (its Arabic is saved values)
+  'src/shared/data',
   // Phase 4, slice 6d: clients, service invoices, providers
   'src/features/company-clients',
   'src/features/service-invoices',
@@ -104,8 +106,6 @@ const FINISHED = [
 // Inside a finished folder, but not finished yet or not app text
 const NOT_FINISHED = [
   // Later slices of phase 4
-  'src/shared/components/chat',
-  'src/shared/components/stories',
   'src/shared/components/reels',
   'src/shared/utils/invoicePdf',
   'src/shared/utils/serviceInvoicePdf.ts',
@@ -113,6 +113,7 @@ const NOT_FINISHED = [
   // Data: Arabic names stored and sent as they are, shown through
   // placeName() / categoryName() (phase 3)
   'src/shared/utils/data',
+  'src/shared/data',
   // The map's Arabic address, tidied before it is saved
   'src/shared/utils/placeAddress.ts',
   // Sample reviews, people's own words (not used)

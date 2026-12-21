@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -187,7 +188,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                     style={TEXT_DIR}
                     numberOfLines={2}
                   >
-                    {request?.title}
+                    {request?.title ? serviceName(request.title) : null}
                   </Text>
                   {!!subtitle && (
                     <Text
