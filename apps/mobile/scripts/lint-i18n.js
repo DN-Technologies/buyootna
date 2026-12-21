@@ -69,6 +69,10 @@ const FINISHED = [
   'src/app/edit-listing',
   'src/app/map.tsx',
   'src/app/(provider)',
+  // Phase 4, slice 6d: clients, service invoices, providers
+  'src/features/company-clients',
+  'src/features/service-invoices',
+  'src/features/providers',
   // Phase 4, slice 6c: shared components and hooks
   'src/shared/hooks',
   ...[

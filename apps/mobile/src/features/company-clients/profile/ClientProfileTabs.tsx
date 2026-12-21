@@ -1,14 +1,15 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type ClientTab = 'overview' | 'requests' | 'invoices' | 'notes';
 
 const TABS: { key: ClientTab; label: string }[] = [
-  { key: 'overview', label: 'نظرة عامة' },
-  { key: 'requests', label: 'الطلبات' },
-  { key: 'invoices', label: 'الفواتير' },
-  { key: 'notes', label: 'الملاحظات' },
+  { key: 'overview', label: t('clients.tabs.overview') },
+  { key: 'requests', label: t('companyApp.requests.title') },
+  { key: 'invoices', label: t('officeApp.more.invoices') },
+  { key: 'notes', label: t('clients.notes') },
 ];
 
 /** نظرة عامة / الطلبات / الفواتير / الملاحظات; an office has no invoices. */

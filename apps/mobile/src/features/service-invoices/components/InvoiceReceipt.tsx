@@ -2,6 +2,7 @@ import { Image, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 
 import {
@@ -85,11 +86,11 @@ export default function InvoiceReceipt({ invoice }: { invoice: ServiceInvoice })
 
         <View className="my-3 h-px bg-[#ECECEC]" />
 
-        <Row label="رقم الفاتورة" value={invoice.invoiceNo} />
-        <Row label="تاريخ الاصدار" value={formatDayTime(invoice.issueDate)} />
+        <Row label={t('companyApp.invoice.number')} value={invoice.invoiceNo} />
+        <Row label={t('companyApp.invoice.issued')} value={formatDayTime(invoice.issueDate)} />
         <Dashed />
-        <Row label="الخدمة" value={invoice.title} />
-        {warranty && <Row label="كفالة الخدمة (ضمان)" value={warranty} />}
+        <Row label={t('companyApp.invoice.service')} value={invoice.title} />
+        {warranty && <Row label={t('companyApp.invoice.warranty')} value={warranty} />}
         <Dashed />
         {invoice.items.map((item, i) => (
           <Row
@@ -98,9 +99,9 @@ export default function InvoiceReceipt({ invoice }: { invoice: ServiceInvoice })
             value={formatMoney(item.price * item.qty)}
           />
         ))}
-        <Row label="الخصم" value={formatMoney(invoice.discount)} />
+        <Row label={t('companyApp.invoice.discountLabel')} value={formatMoney(invoice.discount)} />
         <Dashed />
-        <Row label="الاجمالي" value={formatMoney(invoice.total)} strong />
+        <Row label={t('companyApp.invoice.total')} value={formatMoney(invoice.total)} strong />
         <Text
           className={`mt-1 text-left font-cairo-medium text-[11px] ${
             invoice.paidAt ? 'text-[#018B1B]' : 'text-[#B97500]'

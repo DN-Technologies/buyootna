@@ -5,6 +5,7 @@ import {
   type ServiceInvoice,
   serviceInvoicesService,
 } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import {
@@ -66,7 +67,7 @@ export function useServiceInvoices(mode: InvoicesMode) {
       void refresh();
       return true;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر حذف الفاتورة'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.deleteFailed')));
       return false;
     }
   };
@@ -79,7 +80,7 @@ export function useServiceInvoices(mode: InvoicesMode) {
       );
       return paid;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر تأكيد الدفع'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.markPaidFailed')));
       return null;
     }
   };
@@ -101,23 +102,24 @@ export function useServiceInvoices(mode: InvoicesMode) {
         void queryClient.invalidateQueries({ queryKey: ['company-clients'] });
         onCancelled?.();
       } catch (e) {
-        showAlert('خطأ', getApiErrorMessage(e, 'تعذر حذف الفاتورة'));
+        showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.deleteFailed')));
       } finally {
         setIsCancelling(false);
       }
     };
     showAlert(
-      'حذف الفاتورة',
-      `سيتم إلغاء الفاتورة ${invoice.invoiceNo} وإشعار العميل بذلك، ولا يمكن التراجع عن ذلك.`,
+      t('serviceInvoices.delete'),
+      t('serviceInvoices.cancelBody', { no: invoice.invoiceNo }),
       [
-        { text: 'تراجع', style: 'cancel' },
-        { text: 'حذف', style: 'destructive', onPress: () => void run() },
+        { text: t('bstories.scheduling.keep'), style: 'cancel' },
+        { text: t('officeApp.delete'), style: 'destructive', onPress: () => void run() },
       ],
     );
   };
 
   const runExport = async (
     work: () => Promise<SaveResult>,
+    // i18n-ok: which file, not shown
     what: 'الفاتورة' | 'كشف الفواتير',
   ) => {
     if (isExporting) return;
@@ -125,13 +127,14 @@ export function useServiceInvoices(mode: InvoicesMode) {
     try {
       if ((await work()) === 'saved') confirmPdfSaved(what);
     } catch {
-      showAlert('خطأ', 'حدث خطأ أثناء تصدير الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('serviceInvoices.exportFailed'));
     } finally {
       setIsExporting(false);
     }
   };
 
   const exportOne = (invoice: ServiceInvoice) =>
+    // i18n-ok: which file, not shown
     runExport(() => exportServiceInvoicePdf(invoice), 'الفاتورة');
 
   const shareOne = async (invoice: ServiceInvoice) => {
@@ -140,7 +143,7 @@ export function useServiceInvoices(mode: InvoicesMode) {
     try {
       await shareServiceInvoicePdf(invoice);
     } catch {
-      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('companyApp.invoice.shareFailed'));
     } finally {
       setIsExporting(false);
     }
@@ -148,9 +151,10 @@ export function useServiceInvoices(mode: InvoicesMode) {
 
   const exportAll = () => {
     if (invoices.length === 0) {
-      showAlert('تنبيه', 'لا توجد فواتير لتصديرها حالياً');
+      showAlert(t('common.notice'), t('more.invoices.nothingToExport'));
       return Promise.resolve();
     }
+    // i18n-ok: which file, not shown
     return runExport(() => exportServiceInvoicesPdf(invoices), 'كشف الفواتير');
   };
 

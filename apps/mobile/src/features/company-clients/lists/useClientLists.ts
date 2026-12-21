@@ -5,6 +5,7 @@ import {
   type ClientListKind,
   clientListsService,
 } from '@/shared/api/clientLists.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -43,7 +44,7 @@ export function useClientListMutations() {
       void queryClient.invalidateQueries({ queryKey: ['company-clients'] });
       return result;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, fallback));
+      showAlert(t('common.error'), getApiErrorMessage(e, fallback));
       return null;
     } finally {
       setBusy(false);
@@ -53,20 +54,20 @@ export function useClientListMutations() {
   return {
     busy,
     create: (name: string, kind?: ClientListKind) =>
-      run(() => clientListsService.create({ name, kind }), 'تعذر إنشاء القائمة'),
+      run(() => clientListsService.create({ name, kind }), t('clients.lists.createFailed')),
     rename: (id: string, name: string) =>
-      run(() => clientListsService.rename(id, name), 'تعذر تعديل القائمة'),
+      run(() => clientListsService.rename(id, name), t('clients.lists.updateFailed')),
     remove: (id: string) =>
       run(async () => {
         await clientListsService.remove(id);
         return true;
-      }, 'تعذر حذف القائمة'),
+      }, t('clients.lists.deleteFailed')),
     addMembers: (id: string, clientIds: string[]) =>
-      run(() => clientListsService.addMembers(id, clientIds), 'تعذر إضافة العملاء'),
+      run(() => clientListsService.addMembers(id, clientIds), t('clients.lists.addFailed')),
     removeMembers: (id: string, clientIds: string[]) =>
       run(
         () => clientListsService.removeMembers(id, clientIds),
-        'تعذر إزالة العميل من القائمة',
+        t('clients.lists.removeFailed'),
       ),
   };
 }

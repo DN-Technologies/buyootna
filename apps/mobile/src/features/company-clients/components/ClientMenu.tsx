@@ -12,6 +12,7 @@ import {
   type CompanyClient,
 } from '@/shared/api/companyClients.service';
 import UndoToast from '@/shared/components/ui/UndoToast';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 import { useClientMutations } from '../hooks/useClientMutations';
@@ -66,8 +67,8 @@ const ClientMenu = forwardRef<ClientMenuHandle, Props>(({ onRemoved }, ref) => {
     const name = clientDisplayName(c);
     setToast({
       message: pinned
-        ? `تم تثبيت "${name}" في أعلى القائمة بنجاح.`
-        : `تم إلغاء تثبيت "${name}" بنجاح.`,
+        ? t('clients.pinned', { name })
+        : t('clients.unpinned', { name }),
       undo: () => void setPinned(c, !pinned, false),
     });
   };
@@ -94,12 +95,12 @@ const ClientMenu = forwardRef<ClientMenuHandle, Props>(({ onRemoved }, ref) => {
         break;
       case 'remove':
         showAlert(
-          'الحذف من قائمة العملاء',
-          `سيتم حذف "${clientDisplayName(client)}" وملاحظاته من قائمتك. تبقى فواتيره وطلباته كما هي.`,
+          t('clients.actions.remove'),
+          t('clients.removeBody', { name: clientDisplayName(client) }),
           [
-            { text: 'تراجع', style: 'cancel' },
+            { text: t('bstories.scheduling.keep'), style: 'cancel' },
             {
-              text: 'حذف',
+              text: t('officeApp.delete'),
               style: 'destructive',
               onPress: () =>
                 void m.remove(client.id).then((ok) => {
