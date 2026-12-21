@@ -13,20 +13,14 @@ import { removeReelComment } from '../../../reels/reels.rules';
 import { ADMIN_DELETE_DEFAULT_REASON } from './ad-deletion.rules';
 import { deletedRowKeptUntil } from '../../../stories/stories.rules';
 import { findOwnedIdentity } from '../users/admin-persona.util';
+import { kuwaitDayStart } from '../../../../core/utils/kuwait-calendar';
 
-function dayBounds(daysAgo: number) {
-  const now = new Date();
-  const start = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() - daysAgo,
-  );
-  const end = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() - daysAgo + 1,
-  );
-  return { start, end };
+// Days are Kuwait days, whatever the server's clock is set to
+function dayBounds(daysAgo: number, now = new Date()) {
+  return {
+    start: kuwaitDayStart(now, daysAgo),
+    end: kuwaitDayStart(now, daysAgo - 1),
+  };
 }
 
 const DATE_FILTER_DAYS: Record<string, number | undefined> = {

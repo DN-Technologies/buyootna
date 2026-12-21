@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import PageHeader from '@/components/PageHeader'
 import MetricsGrid, { MetricItem } from '@/components/dashboard/MetricsGrid'
+import MetricInfo from '@/components/dashboard/MetricInfo'
 import DashboardEmptyState from '@/components/dashboard/DashboardEmptyState'
 import RevenueChart from '@/components/dashboard/RevenueChart'
 import UsersDonutChart from '@/components/dashboard/UsersDonutChart'
@@ -22,32 +23,80 @@ import { getStoredUser } from '@/lib/auth'
 import {
   AdminDashboardResponse,
   AdminDashboardPendingVerification,
+  type ChangePct,
   updateIdentityStatus,
   requestIdentityEdit,
   formatRelativeArabicTime,
 } from '@/lib/admin-dashboard'
 import { fetchReports } from '@/lib/admin-reports'
 import { MAIN_PRIORITY_LABEL, reportTypeLabel } from '@/lib/report-labels'
+import {
+  DASHBOARD_DEFINITIONS,
+  type DashboardMetricId,
+} from '@/lib/dashboard-definitions'
+import type { StatCardProps } from '@/components/StatCard'
 
-function formatChange(pct: number): string {
-  const sign = pct > 0 ? '+' : ''
-  return `${sign}${pct}%`
+// The change badge. No baseline (0 before): «جديد» when there is
+// something now, no badge when there is nothing either side; never 0% or ∞.
+function changeBadge(
+  current: number,
+  pct: ChangePct,
+): Pick<StatCardProps, 'change' | 'trend' | 'variant'> {
+  if (pct === null) {
+    return current > 0
+      ? { change: 'جديد', trend: 'none', variant: 'green' }
+      : {}
+  }
+  if (pct === 0) return { change: '0%', trend: 'none', variant: 'green' }
+  return {
+    change: `${pct > 0 ? '+' : ''}${pct}%`,
+    trend: pct > 0 ? 'up' : 'down',
+    variant: pct > 0 ? 'green' : 'red',
+  }
+}
+
+function formatKwd(amount: number): string {
+  return `${amount.toLocaleString('en-US', { maximumFractionDigits: 3 })} د.ك`
+}
+
+// «آخر تحديث» in Kuwait time
+function formatUpdatedAt(iso: string): string {
+  return new Date(iso).toLocaleString('en-GB', {
+    timeZone: 'Asia/Kuwait',
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
 }
 
 const EMPTY_DASHBOARD: AdminDashboardResponse = {
   metrics: {
     totalUsers: 0,
-    totalUsersChangePct: 0,
-    trialAccounts: 0,
-    trialAccountsChangePct: 0,
+    totalUsersPrevious: 0,
+    totalUsersChangePct: null,
+    companyTrials: 0,
+    companyTrialsPrevious: 0,
+    companyTrialsChangePct: null,
     revenueTotal: 0,
-    revenueChangePct: 0,
+    revenuePrevious: 0,
+    revenueChangePct: null,
     newReportsCount: 0,
   },
   usersByType: { individual: 0, company: 0, office: 0 },
   revenueByMonth: [],
   recentRegistrations: [],
   pendingVerifications: [],
+  period: {
+    timeZone: 'Asia/Kuwait',
+    weekStartsOn: 'SATURDAY',
+    monthStart: '',
+    previousMonthStart: '',
+    previousMonthSameSpanEnd: '',
+  },
+  excludedAccounts: 0,
+  generatedAt: '',
 }
 
 export default function DashboardPage() {
@@ -93,33 +142,46 @@ export default function DashboardPage() {
       .catch((err) => console.error('Failed to load pending reports:', err))
   }, [])
 
+  // Until the numbers load (or when they fail) a card shows «—», not 0
+  const m = data?.metrics
+  const updatedAt = data ? formatUpdatedAt(data.generatedAt) : undefined
+  const info = (id: DashboardMetricId, title: string) => (
+    <MetricInfo
+      title={title}
+      definition={DASHBOARD_DEFINITIONS[id]}
+      updatedAt={updatedAt}
+    />
+  )
   const metrics: MetricItem[] = [
     {
       id: 'revenue',
-      title: 'إجمالي الإيرادات',
-      count: `${activeData.metrics.revenueTotal.toLocaleString('en-US')} د.ك`,
-      change: formatChange(activeData.metrics.revenueChangePct),
-      variant: activeData.metrics.revenueChangePct < 0 ? 'red' : 'green',
+      title: 'إيرادات هذا الشهر',
+      count: m ? formatKwd(m.revenueTotal) : '—',
+      ...(m ? changeBadge(m.revenueTotal, m.revenueChangePct) : {}),
+      info: info('revenue', 'إيرادات هذا الشهر'),
     },
     {
       id: 'reports',
       title: 'البلاغات الجديدة',
-      count: activeData.metrics.newReportsCount.toLocaleString('en-US'),
+      count: m ? m.newReportsCount.toLocaleString('en-US') : '—',
       variant: 'red',
+      info: info('reports', 'البلاغات الجديدة'),
     },
     {
-      id: 'demo',
-      title: 'الحسابات التجريبية',
-      count: activeData.metrics.trialAccounts.toLocaleString('en-US'),
-      change: formatChange(activeData.metrics.trialAccountsChangePct),
-      variant: activeData.metrics.trialAccountsChangePct < 0 ? 'red' : 'green',
+      // Real company trials (D12, provisional): it used to count users on
+      // the free plan under «الحسابات التجريبية»
+      id: 'trials',
+      title: 'شركات في الفترة التجريبية',
+      count: m ? m.companyTrials.toLocaleString('en-US') : '—',
+      ...(m ? changeBadge(m.companyTrials, m.companyTrialsChangePct) : {}),
+      info: info('trials', 'شركات في الفترة التجريبية'),
     },
     {
       id: 'users',
       title: 'إجمالي المستخدمين',
-      count: activeData.metrics.totalUsers.toLocaleString('en-US'),
-      change: formatChange(activeData.metrics.totalUsersChangePct),
-      variant: activeData.metrics.totalUsersChangePct < 0 ? 'red' : 'green',
+      count: m ? m.totalUsers.toLocaleString('en-US') : '—',
+      ...(m ? changeBadge(m.totalUsers, m.totalUsersChangePct) : {}),
+      info: info('users', 'إجمالي المستخدمين'),
     },
   ]
 
@@ -251,6 +313,13 @@ export default function DashboardPage() {
 
       {/* Metrics Row matching Figma */}
       <MetricsGrid metrics={metrics} />
+      {data && (
+        <p className="font-['Cairo'] text-[12px] text-[#6B6A6A] -mt-5">
+          آخر تحديث {updatedAt} بتوقيت الكويت
+          {data.excludedAccounts > 0 &&
+            ` · دون ${data.excludedAccounts.toLocaleString('en-US')} حساب داخلي`}
+        </p>
+      )}
 
       {!loading && data && data.metrics.totalUsers === 0 && (
         <DashboardEmptyState />
@@ -258,8 +327,12 @@ export default function DashboardPage() {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <RevenueChart data={activeData.revenueByMonth} />
+        <RevenueChart
+          data={activeData.revenueByMonth}
+          info={info('revenueByMonth', 'الإيرادات الشهرية')}
+        />
         <UsersDonutChart
+          info={info('usersByType', 'المستخدمون حسب النوع')}
           individual={activeData.usersByType.individual}
           company={activeData.usersByType.company}
           office={activeData.usersByType.office}

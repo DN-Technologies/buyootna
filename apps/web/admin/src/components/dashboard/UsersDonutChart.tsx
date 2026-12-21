@@ -1,12 +1,14 @@
 'use client'
 
-import { useMemo } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import { Card } from '@buyootna/ui'
 
 interface UsersDonutChartProps {
   individual: number
   company: number
   office: number
+  // Shown after the title (the dashboard's ⓘ)
+  info?: ReactNode
 }
 
 const RADIUS = 38
@@ -16,6 +18,7 @@ export default function UsersDonutChart({
   individual,
   company,
   office,
+  info,
 }: UsersDonutChartProps) {
   const segments = useMemo(() => {
     const total = individual + company + office || 1
@@ -36,9 +39,12 @@ export default function UsersDonutChart({
       data-node-id="2376:5436"
     >
       <div className="space-y-1 text-right">
-        <h3 className="font-['Cairo'] font-bold text-[16px] text-[#111111] leading-none">
-          المستخدمون
-        </h3>
+        <div className="flex items-center gap-1">
+          <h3 className="font-['Cairo'] font-bold text-[16px] text-[#111111] leading-none">
+            المستخدمون
+          </h3>
+          {info}
+        </div>
         <p className="font-['Cairo'] font-medium text-[13px] text-[#6b6a6a] leading-none">
           تابع اعداد المستخدمون حسب نوع كل حساب
         </p>
