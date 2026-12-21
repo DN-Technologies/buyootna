@@ -30,6 +30,9 @@ const I18N = path.join(SRC, 'shared/i18n');
 
 const FINISHED = [
   'src/shared/utils',
+  // Phase 4, slice 2: sign-in, sign-up, recovery and adding a profile
+  'src/features/auth',
+  'src/app/(auth)',
   ...[
     'auth',
     'avatar-pill',

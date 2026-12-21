@@ -8,6 +8,7 @@ import {
   companyLoginSchema,
 } from '@/features/auth/companyAuthSchemas';
 import FormInput from '@/shared/components/ui/FormInput';
+import { t } from '@/shared/i18n';
 
 interface CompanyLoginFormProps {
   onSubmit: (data: CompanyLoginFormValues) => void;
@@ -36,14 +37,14 @@ export const CompanyLoginForm: React.FC<CompanyLoginFormProps> = ({
       <FormInput
         control={control}
         name="identifier"
-        label="رقم الهاتف أو البريد الالكتروني"
+        label={t('auth.field.emailOrPhone')}
         placeholder="alisalem@gmail.com"
         autoCapitalize="none"
       />
       <FormInput
         control={control}
         name="password"
-        label="كلمة المرور"
+        label={t('auth.field.password')}
         placeholder="**************"
         isPassword={true}
       />
@@ -55,7 +56,7 @@ export const CompanyLoginForm: React.FC<CompanyLoginFormProps> = ({
           onPress={() => router.push('/(auth)/forgot-password')}
         >
           <Text className="font-cairo-medium text-sm text-primary">
-            هل نسيت كلمة المرور؟
+            {t('auth.login.forgotPassword')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -71,7 +72,7 @@ export const CompanyLoginForm: React.FC<CompanyLoginFormProps> = ({
             <ActivityIndicator color="white" size="small" />
           ) : (
             <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-              تسجيل الدخول
+              {t('auth.logInAction')}
             </Text>
           )}
         </TouchableOpacity>
@@ -82,7 +83,7 @@ export const CompanyLoginForm: React.FC<CompanyLoginFormProps> = ({
           className="items-center"
         >
           <Text className="font-cairo-semibold text-base text-charcoal">
-            المتابعة بحساب محفوظ
+            {t('auth.login.continueSaved')}
           </Text>
         </TouchableOpacity>
       </View>

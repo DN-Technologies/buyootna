@@ -9,6 +9,7 @@ import {
 } from '@/features/auth/companyAuthSchemas';
 import apiClient from '@/shared/api/api';
 import { type ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { type IdentityType, useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -163,8 +164,8 @@ export function useBusinessAuth() {
       return 'otp';
     } catch (error: any) {
       showAlert(
-        'فشل التسجيل',
-        getApiErrorMessage(error, 'حدث خطأ أثناء إنشاء الحساب'),
+        t('auth.signup.failed'),
+        getApiErrorMessage(error, t('auth.signup.error')),
       );
       return false;
     } finally {
@@ -196,7 +197,7 @@ export function useBusinessAuth() {
         : null;
       return true;
     } catch (error: any) {
-      showAlert('خطأ', getApiErrorMessage(error, 'رمز التحقق غير صحيح'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('auth.otp.wrongCode')));
       return false;
     } finally {
       setIsLoading(false);
@@ -206,19 +207,19 @@ export function useBusinessAuth() {
   // «إعادة الإرسال»: the same form again (no account exists to send "for")
   const onResendSignupOtp = async (): Promise<ResendOtpResult> => {
     const data = pendingSignupRef.current;
-    if (!data) return { success: false, message: 'انتهت جلسة التسجيل' };
+    if (!data) return { success: false, message: t('auth.signup.sessionExpired') };
     try {
       await apiClient.post(endpoint, buildSignupForm(data), {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      showAlert('تم بنجاح', 'تم إعادة إرسال رمز التحقق');
+      showAlert(t('common.success'), t('auth.otp.resent'));
       return { success: true };
     } catch (error: any) {
       const code = error?.response?.data?.code;
       const retryAfter = error?.response?.data?.retryAfter;
-      const message = getApiErrorMessage(error, 'تعذر إعادة إرسال رمز التحقق');
+      const message = getApiErrorMessage(error, t('auth.otp.resendFailed'));
       if (code !== 'OTP_COOLDOWN' && code !== 'OTP_DAILY_LIMIT') {
-        showAlert('خطأ', message);
+        showAlert(t('common.error'), message);
       }
       return { success: false, code, retryAfter, message };
     }
@@ -231,8 +232,8 @@ export function useBusinessAuth() {
     resetToIdentityHome(signedIn);
     if (!signedIn) {
       showAlert(
-        'تم إنشاء الحساب',
-        'يرجى تسجيل الدخول بالبريد الإلكتروني وكلمة المرور التي أدخلتها.',
+        t('auth.signup.accountCreated'),
+        t('auth.signup.logInWithEmail'),
       );
     }
   };

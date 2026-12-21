@@ -7,6 +7,7 @@ import { SocialAuthButtons } from '@/features/auth/components/SocialAuthButtons'
 import { TermsAgreement } from '@/features/auth/components/TermsAgreement';
 import { requireTermsAccepted } from '@/features/auth/terms';
 import FormInput from '@/shared/components/ui/FormInput';
+import { t } from '@/shared/i18n';
 
 interface IndividualSignupFormProps {
   onSubmit: (data: SignupFormValues) => void;
@@ -37,8 +38,8 @@ export const IndividualSignupForm: React.FC<IndividualSignupFormProps> = ({
       <FormInput
         control={control}
         name="name"
-        label="الاسم"
-        placeholder="علي سالم"
+        label={t('auth.field.name')}
+        placeholder={t('auth.field.namePlaceholder')}
         maxLength={32}
         testID="individual-signup-name-input"
       />
@@ -46,7 +47,7 @@ export const IndividualSignupForm: React.FC<IndividualSignupFormProps> = ({
       <FormInput
         control={control}
         name="identifier"
-        label="رقم الهاتف أو البريد الالكتروني"
+        label={t('auth.field.emailOrPhone')}
         placeholder="alisalem@gmail.com"
         autoCapitalize="none"
         testID="individual-signup-identifier-input"
@@ -55,7 +56,7 @@ export const IndividualSignupForm: React.FC<IndividualSignupFormProps> = ({
       <FormInput
         control={control}
         name="password"
-        label="كلمة المرور"
+        label={t('auth.field.password')}
         placeholder="**************"
         isPassword={true}
         testID="individual-signup-password-input"
@@ -66,7 +67,7 @@ export const IndividualSignupForm: React.FC<IndividualSignupFormProps> = ({
       <FormInput
         control={control}
         name="confirmPassword"
-        label="تأكيد كلمة المرور"
+        label={t('auth.field.confirmPassword')}
         placeholder="**************"
         isPassword={true}
         testID="individual-signup-confirm-password-input"
@@ -86,7 +87,7 @@ export const IndividualSignupForm: React.FC<IndividualSignupFormProps> = ({
           <ActivityIndicator color="white" size="small" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-            إنشاء حساب
+            {t('auth.createAccount')}
           </Text>
         )}
       </TouchableOpacity>

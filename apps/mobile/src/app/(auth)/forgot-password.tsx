@@ -17,6 +17,7 @@ import {
 import apiClient from '@/shared/api/api';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
 import { ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -41,7 +42,7 @@ export default function ForgotPasswordScreen() {
     } catch (error: any) {
       const code = error?.response?.data?.code;
       const retryAfter = error?.response?.data?.retryAfter;
-      const message = getApiErrorMessage(error, 'تعذر إرسال رمز التحقق');
+      const message = getApiErrorMessage(error, t('auth.recovery.sendFailed'));
       // Rate-limited: a code was sent recently, so continue to the code
       // step with the countdown running (no wait-time toast)
       if (code === 'OTP_COOLDOWN' || code === 'OTP_DAILY_LIMIT') {
@@ -50,7 +51,7 @@ export default function ForgotPasswordScreen() {
         setStep(2);
         return;
       }
-      showAlert('خطأ', message);
+      showAlert(t('common.error'), message);
     }
   };
 
@@ -61,11 +62,11 @@ export default function ForgotPasswordScreen() {
     } catch (error: any) {
       const code = error?.response?.data?.code;
       const retryAfter = error?.response?.data?.retryAfter;
-      const message = getApiErrorMessage(error, 'تعذر إعادة إرسال رمز التحقق');
+      const message = getApiErrorMessage(error, t('auth.otp.resendFailed'));
       // Cooldown/daily-limit state is rendered inline by the OTP step
       // itself — an alert on top of that would just be redundant.
       if (code !== 'OTP_COOLDOWN' && code !== 'OTP_DAILY_LIMIT') {
-        showAlert('خطأ', message);
+        showAlert(t('common.error'), message);
       }
       return { success: false, code, retryAfter, message };
     }
@@ -83,7 +84,7 @@ export default function ForgotPasswordScreen() {
       setStep(3);
       return true;
     } catch (error: any) {
-      showAlert('خطأ', getApiErrorMessage(error, 'رمز التحقق غير صحيح'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('auth.otp.wrongCode')));
       return false;
     }
   };
@@ -98,7 +99,7 @@ export default function ForgotPasswordScreen() {
       // Trigger the Success Bottom Sheet!
       successSheetRef.current?.present();
     } catch (error: any) {
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر تحديث كلمة المرور'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('auth.recovery.updateFailed')));
     }
   };
 
@@ -145,9 +146,9 @@ export default function ForgotPasswordScreen() {
 
       <SuccessBottomSheet
         ref={successSheetRef}
-        title="تم تحديث كلمة المرور بنجاح"
-        description="يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة."
-        buttonText="تسجيل الدخول"
+        title={t('auth.recovery.updatedTitle')}
+        description={t('auth.recovery.updatedBody')}
+        buttonText={t('auth.logInAction')}
         onPress={handleSuccessClose}
       />
     </SafeAreaView>

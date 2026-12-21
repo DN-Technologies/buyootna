@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CompanySignupFormValues } from '@/features/auth/companyAuthSchemas';
 import { CompanySignupForm } from '@/features/auth/components/company/CompanySignupForm';
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { type PickedImage, pickSquareImage } from '@/shared/utils/pickImage';
@@ -84,12 +85,12 @@ export default function AddIdentityOfficeScreen() {
       await refreshProfile();
       return true;
     } catch (error: any) {
-      let errorMsg = 'حدث خطأ أثناء إضافة الهوية';
+      let errorMsg = t('auth.addIdentity.failed');
       if (error.response?.data?.message) {
         const message = error.response.data.message;
         errorMsg = Array.isArray(message) ? message.join('\n') : message;
       }
-      showAlert('خطأ', errorMsg);
+      showAlert(t('common.error'), errorMsg);
       return false;
     } finally {
       setIsLoading(false);
@@ -111,7 +112,7 @@ export default function AddIdentityOfficeScreen() {
             <Feather name={BACK_ARROW} size={20} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-lg text-charcoal">
-            إضافة هوية مكتب
+            {t('auth.addIdentity.officeTitle')}
           </Text>
           <View className="w-10" />
         </View>

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { useTermsAgreement } from '@/features/auth/terms';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
@@ -42,14 +43,14 @@ export function TermsAgreement() {
           className="font-cairo-semibold text-primary"
           onPress={() => router.push('/terms')}
         >
-          شروط الاستخدام
+          {t('auth.terms.termsOfUse')}
         </Text>{' '}
-        و{' '}
+        {t('auth.terms.and')}{' '}
         <Text
           className="font-cairo-semibold text-primary"
           onPress={() => router.push('/privacy')}
         >
-          سياسة الخصوصية
+          {t('auth.terms.privacyPolicy')}
         </Text>
       </Text>
     </View>

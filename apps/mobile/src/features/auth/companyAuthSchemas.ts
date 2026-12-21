@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { t } from '@/shared/i18n';
 import {
   BUSINESS_NAME_MESSAGE,
   BUSINESS_NAME_PATTERN,
@@ -10,16 +11,16 @@ import { isEmailIdentifier, isPhoneIdentifier } from './authSchemas';
 
 export const companyLoginSchema = z.object({
   identifier: z
-    .string({ message: 'هذا الحقل مطلوب' })
-    .min(1, 'هذا الحقل مطلوب')
+    .string({ message: t('auth.validation.required') })
+    .min(1, t('auth.validation.required'))
     .refine((val) => {
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
       const isPhone = /^\+?\d+$/.test(val);
       return isEmail || isPhone;
-    }, 'أدخل بريد إلكتروني أو رقم هاتف صحيح'),
+    }, t('auth.validation.emailOrPhone')),
   password: z
-    .string({ message: 'كلمة المرور مطلوبة' })
-    .min(6, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'),
+    .string({ message: t('auth.validation.passwordRequired') })
+    .min(6, t('auth.validation.passwordMin6')),
 });
 
 export type CompanyLoginFormValues = z.infer<typeof companyLoginSchema>;
@@ -33,29 +34,29 @@ export function createCompanySignupSchema(includeAccountFields: boolean) {
     type: z.enum(['company', 'office']),
     // Step 1: Basic Info
     name: z
-      .string({ message: 'الاسم مطلوب' })
+      .string({ message: t('auth.validation.nameRequired') })
       .trim()
-      .min(2, 'الاسم قصير جداً')
+      .min(2, t('auth.validation.nameTooShort'))
       .regex(BUSINESS_NAME_PATTERN, BUSINESS_NAME_MESSAGE),
     // One «البريد الإلكتروني أو رقم الهاتف», as an individual's sign-up (QA:
     // two fields). An email gets the code by email, a phone by SMS
     identifier: includeAccountFields
       ? z
-          .string({ message: 'هذا الحقل مطلوب' })
+          .string({ message: t('auth.validation.required') })
           .trim()
-          .min(1, 'هذا الحقل مطلوب')
+          .min(1, t('auth.validation.required'))
           .refine(
             (val) => isEmailIdentifier(val) || isPhoneIdentifier(val),
-            'أدخل بريد إلكتروني أو رقم هاتف كويتي صحيح',
+            t('auth.validation.emailOrKuwaitiPhone'),
           )
       : z.string().optional(),
     password: includeAccountFields
       ? z
-          .string({ message: 'كلمة المرور مطلوبة' })
-          .min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل')
+          .string({ message: t('auth.validation.passwordRequired') })
+          .min(8, t('auth.validation.passwordMin8'))
       : z.string().optional(),
     confirmPassword: includeAccountFields
-      ? z.string({ message: 'تأكيد كلمة المرور مطلوب' })
+      ? z.string({ message: t('auth.validation.confirmRequired') })
       : z.string().optional(),
 
     // Step 2: Details
@@ -78,19 +79,19 @@ export function createCompanySignupSchema(includeAccountFields: boolean) {
     if (data.type === 'company' && !data.specialty?.trim()) {
       ctx.addIssue({
         code: 'custom',
-        message: 'التخصص مطلوب',
+        message: t('auth.validation.specialtyRequired'),
         path: ['specialty'],
       });
     }
     // Figma (company sign-up and adding a company): «المقر الرئيسي» is
     // required; «مناطق تقديم الخدمة» too on sign-up
     if (data.type === 'company' && !data.hqLocation?.trim()) {
-      ctx.addIssue({ code: 'custom', message: 'المقر الرئيسي مطلوب', path: ['hqLocation'] });
+      ctx.addIssue({ code: 'custom', message: t('auth.validation.headquartersRequired'), path: ['hqLocation'] });
     }
     if (data.type === 'company' && includeAccountFields && !data.serviceAreas?.trim()) {
       ctx.addIssue({
         code: 'custom',
-        message: 'مناطق تقديم الخدمة مطلوبة',
+        message: t('auth.validation.serviceAreasRequired'),
         path: ['serviceAreas'],
       });
     }
@@ -98,7 +99,7 @@ export function createCompanySignupSchema(includeAccountFields: boolean) {
 
   return includeAccountFields
     ? byType.refine((data) => data.password === data.confirmPassword, {
-        message: 'كلمات المرور غير متطابقة',
+        message: t('auth.validation.passwordsMismatch'),
         path: ['confirmPassword'],
       })
     : byType;

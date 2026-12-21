@@ -18,12 +18,19 @@ import SubServicePickerSheet from '@/features/company/components/services/SubSer
 import SelectionBottomSheet from '@/shared/components/feedback/SelectionBottomSheet';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
-import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { serviceName,SPECIALTIES } from '@/shared/data/serviceCatalog';
 import type { ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
-import { ALL_GOVERNORATES, isCoordinates } from '@/shared/utils/location';
+import { isCoordinates } from '@/shared/utils/location';
 import type { PickedImage } from '@/shared/utils/pickImage';
 
+import {
+  LICENSE_ACTIVITIES,
+  licenseActivityName,
+  SERVICE_AREAS,
+  serviceAreaName,
+} from '../../utils/signupOptions';
 import { IndividualSignupOtpStep } from '../individual/IndividualSignupOtpStep';
 import { CompanySignupProgress } from './CompanySignupProgress';
 import { SignupStep1, SignupStep2 } from './CompanySignupSteps';
@@ -153,8 +160,8 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
   // A company or an office is live at once; «موثق» comes with «طلب التوثيق»
   const successMessage =
     type === 'office'
-      ? 'تم تفعيل حساب مكتبك، ويمكنك الآن نشر إعلاناتك. لتوثيق الحساب أرسل «طلب التوثيق» من المزيد.'
-      : 'تم تفعيل حساب شركتك، ويمكنك الآن إضافة خدماتك والظهور للعملاء.';
+      ? t('auth.signup.officeActivated')
+      : t('auth.signup.companyActivated');
 
   return (
     <View className="flex-1">
@@ -220,10 +227,10 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
             ) : (
               <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
                 {step < lastStep
-                  ? 'التالي'
+                  ? t('auth.signup.next')
                   : includeAccountFields || type === 'company'
-                    ? 'إنشاء حساب'
-                    : 'إضافة الهوية'}
+                    ? t('auth.createAccount')
+                    : t('auth.signup.addIdentity')}
               </Text>
             )}
           </TouchableOpacity>
@@ -236,7 +243,7 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
               className="h-[46px] w-[91px] items-center justify-center rounded-3xl"
             >
               <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]">
-                السابق
+                {t('auth.signup.previous')}
               </Text>
             </TouchableOpacity>
           )}
@@ -247,8 +254,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
       {/* «التخصص»: the services catalogue's مجال التخصص */}
       <SelectionBottomSheet
         ref={specialtySheetRef}
-        title="اختر التخصص"
+        title={t('auth.business.chooseSpecialty')}
         options={SPECIALTIES}
+        optionLabel={serviceName}
         selectedValue={selectedSpecialty}
         onSelect={(val) => {
           if (val !== selectedSpecialty) services.reset();
@@ -273,8 +281,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
 
       <SelectionBottomSheet
         ref={activitySheetRef}
-        title="اختر النشاط"
-        options={['تشطيبات', 'بناء', 'ديكور', 'كهرباء', 'سباكة', 'تكييف']}
+        title={t('auth.business.chooseActivity')}
+        options={LICENSE_ACTIVITIES}
+        optionLabel={licenseActivityName}
         selectedValue={selectedActivity}
         onSelect={(val) =>
           setValue('licenseActivity', val, { shouldValidate: true })
@@ -283,16 +292,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
 
       <SelectionBottomSheet
         ref={serviceAreasSheetRef}
-        title="اختر نطاقات الخدمة"
-        options={[
-          ALL_GOVERNORATES,
-          'العاصمة',
-          'حولي',
-          'الفروانية',
-          'الأحمدي',
-          'الجهراء',
-          'مبارك الكبير',
-        ]}
+        title={t('auth.business.chooseServiceAreas')}
+        options={SERVICE_AREAS}
+        optionLabel={serviceAreaName}
         selectedValue={selectedServiceAreas}
         onSelect={(val) =>
           setValue('serviceAreas', val, { shouldValidate: true })
@@ -330,9 +332,9 @@ export const CompanySignupForm: React.FC<CompanySignupFormProps> = ({
         ref={successSheetRef}
         // An office is active at once: registered, not a request under
         // review (QA), so no review time either
-        title={type === 'office' ? 'تم تسجيل حسابك بنجاح' : 'تم إنشاء حساب شركتك بنجاح'}
+        title={type === 'office' ? t('auth.signup.registered') : t('auth.signup.companyCreated')}
         description={successMessage}
-        buttonText="العودة الى الرئيسية"
+        buttonText={t('auth.signup.backHome')}
         onPress={closeSuccessModal}
         // Only «العودة الى الرئيسية» closes it, and any close still leaves
         dismissible={false}

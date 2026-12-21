@@ -12,6 +12,7 @@ import {
   ResendOtpResult,
   useOtpResendTimer,
 } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 interface IndividualSignupOtpStepProps {
@@ -96,10 +97,10 @@ export const IndividualSignupOtpStep: React.FC<IndividualSignupOtpStepProps> = (
       <View>
         <View className="mb-10 items-center">
           <Text className="mb-2 font-cairo-bold text-2xl text-charcoal">
-            تحقق من الرمز
+            {t('auth.otp.checkCode')}
           </Text>
           <Text className="px-4 text-center font-cairo-semibold text-sm text-gray-medium">
-            أرسلنا رمز التحقق المكون من 6 أرقام إلى {maskIdentifier(identifier)}
+            {t('auth.otp.sentTo', { maskedPhone: maskIdentifier(identifier) })}
           </Text>
         </View>
 
@@ -177,12 +178,12 @@ export const IndividualSignupOtpStep: React.FC<IndividualSignupOtpStepProps> = (
           ) : isReady ? (
             <TouchableOpacity activeOpacity={0.7} onPress={handleResend}>
               <Text className="font-cairo-bold text-sm text-[#15304D] underline">
-                إعادة إرسال الرمز
+                {t('auth.otp.resend')}
               </Text>
             </TouchableOpacity>
           ) : (
             <Text className="font-cairo-semibold text-sm text-[#A6A6A6]">
-              إعادة إرسال الرمز خلال{' '}
+              {t('auth.otp.resendIn')}{' '}
               {Math.floor(secondsLeft / 60)
                 .toString()
                 .padStart(2, '0')}
@@ -202,7 +203,7 @@ export const IndividualSignupOtpStep: React.FC<IndividualSignupOtpStepProps> = (
           }`}
         >
           <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-            التحقق من الرمز
+            {t('auth.otp.verify')}
           </Text>
         </TouchableOpacity>
       </View>

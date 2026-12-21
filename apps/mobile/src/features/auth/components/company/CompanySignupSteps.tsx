@@ -7,11 +7,15 @@ import { Platform, Text, TouchableOpacity, View } from 'react-native';
 
 import { CompanySignupFormValues } from '@/features/auth/companyAuthSchemas';
 import FormInput from '@/shared/components/ui/FormInput';
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { keepBusinessNameChars } from '@/shared/utils/businessName';
 import { ABOUT_MAX_LENGTH } from '@/shared/utils/location';
 import type { PickedImage } from '@/shared/utils/pickImage';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
+
+import { licenseActivityName, serviceAreaName } from '../../utils/signupOptions';
 
 interface StepProps {
   control: Control<CompanySignupFormValues>;
@@ -52,8 +56,9 @@ const SpecialtyField = ({
       variant="new"
       control={control}
       name="specialty"
-      label="التخصص"
-      placeholder="تصميم داخلي،تنفيذ،صيانة،إشراف"
+      displayValue={serviceName}
+      label={t('auth.business.specialty')}
+      placeholder={t('auth.business.specialtyPlaceholder')}
       editable={false}
       pointerEvents="none"
     />
@@ -71,8 +76,8 @@ export const SignupStep1: React.FC<Step1Props> = ({
       variant="new"
       control={control}
       name="name"
-      label={type === 'office' ? 'اسم المكتب' : 'اسم الشركة'}
-      placeholder={type === 'office' ? 'اسم المكتب' : 'اسم الشركة'}
+      label={type === 'office' ? t('auth.business.officeName') : t('auth.business.companyName')}
+      placeholder={type === 'office' ? t('auth.business.officeName') : t('auth.business.companyName')}
       // Letters and spaces only (QA: numbers and symbols got through)
       sanitize={keepBusinessNameChars}
     />
@@ -84,7 +89,7 @@ export const SignupStep1: React.FC<Step1Props> = ({
           variant="new"
           control={control}
           name="identifier"
-          label="رقم الهاتف أو البريد الالكتروني"
+          label={t('auth.field.emailOrPhone')}
           placeholder="alisalem@gmail.com"
           keyboardType="email-address"
           autoCapitalize="none"
@@ -95,7 +100,7 @@ export const SignupStep1: React.FC<Step1Props> = ({
           variant="new"
           control={control}
           name="password"
-          label="كلمة المرور"
+          label={t('auth.field.password')}
           placeholder="**************"
           isPassword={true}
         />
@@ -103,7 +108,7 @@ export const SignupStep1: React.FC<Step1Props> = ({
           variant="new"
           control={control}
           name="confirmPassword"
-          label="تأكيد كلمة المرور"
+          label={t('auth.field.confirmPassword')}
           placeholder="**************"
           isPassword={true}
         />
@@ -140,22 +145,22 @@ export const SignupStep2: React.FC<Step2Props> = ({
   addingIdentity = false,
 }) => {
   const isCompany = type === 'company';
-  const aboutLabel = isCompany ? 'نبذة عن الشركة' : 'نبذة عن المكتب';
+  const aboutLabel = isCompany ? t('auth.business.aboutCompany') : t('auth.business.aboutOffice');
   const servicesProps = {
     variant: 'new' as const,
     control,
     name: 'services' as const,
-    label: 'الخدمات',
+    label: t('auth.business.services'),
     isRequired: false,
     ...(addingIdentity
       ? {
           labelColor: '#6B6A6A',
-          placeholder: 'اختر من تصميم داخلي،تنفيذ،صيانة،إشراف',
+          placeholder: t('auth.business.servicesPlaceholder'),
           placeholderColor: '#A0A0A0',
         }
-      : { placeholder: 'تصميم داخلي،تنفيذ،صيانة،إشراف' }),
+      : { placeholder: t('auth.business.specialtyPlaceholder') }),
   };
-  const logoLabel = isCompany ? 'لوجو الشركة' : 'لوجو المكتب';
+  const logoLabel = isCompany ? t('auth.business.companyLogo') : t('auth.business.officeLogo');
 
   return (
     <View className="w-full">
@@ -190,7 +195,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
               className="mb-3 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
               style={TEXT_DIR}
             >
-              المقر الرئيسي
+              {t('auth.business.headquarters')}
               {isCompany && <Text style={{ color: '#D12121' }}>*</Text>}
             </Text>
             <TouchableOpacity
@@ -210,7 +215,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
                 }}
               >
                 {hqAddressLabel ||
-                  (isCompany ? 'أين يقع مقر الشركة ؟' : 'أين يقع مقر المكتب ؟')}
+                  (isCompany ? t('auth.business.whereCompany') : t('auth.business.whereOffice'))}
               </Text>
               <View style={{ marginStart: 8 }}>
                 <LocationPin />
@@ -238,8 +243,9 @@ export const SignupStep2: React.FC<Step2Props> = ({
             variant="new"
             control={control}
             name="serviceAreas"
-            label="مناطق تقديم الخدمة"
-            placeholder="اختر نطاقات الخدمة"
+            displayValue={serviceAreaName}
+            label={t('auth.business.serviceAreas')}
+            placeholder={t('auth.business.chooseServiceAreas')}
             editable={false}
             pointerEvents="none"
             isRequired={!addingIdentity}
@@ -253,7 +259,7 @@ export const SignupStep2: React.FC<Step2Props> = ({
         control={control}
         name="about"
         label={aboutLabel}
-        placeholder={isCompany ? 'نبذة تعريفية عن الشركة...' : 'نبذة تعريفية عن المكتب...'}
+        placeholder={isCompany ? t('auth.business.aboutCompanyPlaceholder') : t('auth.business.aboutOfficePlaceholder')}
         multiline={true}
         maxLength={ABOUT_MAX_LENGTH}
         isRequired={false}
@@ -291,13 +297,13 @@ export const SignupStep2: React.FC<Step2Props> = ({
             ) : (
               <>
                 <Text className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#111111]">
-                  <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text> لرفع ملفك
+                  <Text className="font-cairo-bold text-[#15304D]">{t('auth.business.tapHere')}</Text> {t('auth.business.toUploadFile')}
                 </Text>
                 <Text
                   className="w-full text-center font-cairo-medium text-[12px] leading-[14px] text-[#6B6A6A]"
                   style={TEXT_DIR}
                 >
-                  الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+                  {t('auth.business.supportedFormats')}
                 </Text>
               </>
             )}
@@ -341,8 +347,9 @@ export const SignupStep3: React.FC<Step3Props> = ({
       <FormInput
         control={control}
         name="licenseActivity"
-        label="نشاط الرخصة"
-        placeholder="تشطيبات،بناء،ديكور،كهرباء"
+        displayValue={licenseActivityName}
+        label={t('auth.business.licenseActivity')}
+        placeholder={t('auth.business.licenseActivityPlaceholder')}
         editable={false}
         pointerEvents="none"
         isRequired={false}
@@ -353,16 +360,16 @@ export const SignupStep3: React.FC<Step3Props> = ({
     <FormInput
       control={control}
       name="licenseNumber"
-      label="رقم الرخصة"
-      placeholder="ادخل رقم الرخصة"
+      label={t('auth.business.licenseNumber')}
+      placeholder={t('auth.business.licenseNumberPlaceholder')}
     />
 
     <TouchableOpacity activeOpacity={1} onPress={onOpenDatePicker}>
       <FormInput
         control={control}
         name="licenseExpiry"
-        label="تاريخ انتهاء الرخصة"
-        placeholder="15 ابريل 2027"
+        label={t('auth.business.licenseExpiry')}
+        placeholder={t('auth.business.licenseExpiryPlaceholder')}
         editable={false}
         pointerEvents="none"
         isRequired={false}
@@ -383,7 +390,7 @@ export const SignupStep3: React.FC<Step3Props> = ({
     <View className="mb-4 w-full">
       <View className="mb-1 flex-row justify-start">
         <Text className="font-cairo-semibold text-sm text-charcoal">
-          صورة الرخصة
+          {t('auth.business.licensePhoto')}
         </Text>
       </View>
       <TouchableOpacity
@@ -409,8 +416,8 @@ export const SignupStep3: React.FC<Step3Props> = ({
               <Feather name="file-text" size={22} color="#15304D" />
             </View>
             <Text className="mb-1 font-cairo-medium text-sm text-charcoal">
-              <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
-              لرفع صورة أو فيديو
+              <Text className="font-cairo-bold text-[#15304D]">{t('auth.business.tapHere')}</Text>{' '}
+              {t('auth.business.toUploadPhotoOrVideo')}
             </Text>
             <Text className="font-cairo-medium text-xs text-slate-400" style={TEXT_DIR}>
               {uploadFormatsHint()}

@@ -13,6 +13,7 @@ import { ArrowBackIcon } from '@/assets/icons/home/property';
 import { PROVIDERS_FLAG } from '@/features/providers/api';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { IdentityType } from '@/shared/store/useAuthStore';
 import { FORWARD_CHEVRON, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -27,21 +28,21 @@ interface IdentityOption {
 const identityOptions: IdentityOption[] = [
   {
     type: 'INDIVIDUAL',
-    title: 'حساب فردي',
-    description: 'للأفراد الذين يرغبون في نشر عقاراتهم الشخصية',
+    title: t('auth.addIdentity.individualAccount'),
+    description: t('auth.addIdentity.individualAccountHint'),
     icon: require('@/assets/icons/individual-icon.svg'),
     route: '/(auth)/add-identity-individual',
   },
   {
     type: 'COMPANY',
-    title: 'حساب شركة',
-    description: 'للشركات العقارية والمطورين',
+    title: t('auth.addIdentity.companyAccount'),
+    description: t('auth.addIdentity.companyAccountHint'),
     route: '/(auth)/add-identity-company',
   },
   {
     type: 'OFFICE',
-    title: 'حساب مكتب',
-    description: 'للمكاتب العقارية والوسطاء',
+    title: t('auth.addIdentity.officeAccount'),
+    description: t('auth.addIdentity.officeAccountHint'),
     route: '/(auth)/add-identity-office',
   },
 ];
@@ -49,8 +50,8 @@ const identityOptions: IdentityOption[] = [
 // «مقدم خدمة فردي»: only while the individual-providers flag is on
 const providerOption: IdentityOption = {
   type: 'PROVIDER',
-  title: 'مقدم خدمة فردي',
-  description: 'للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)',
+  title: t('auth.accountType.provider'),
+  description: t('auth.accountType.providerHint'),
   route: '/(provider)/provider-signup',
 };
 
@@ -80,7 +81,7 @@ export default function AddIdentityScreen() {
           </View>
         </TouchableOpacity>
         <Text className="font-cairo-semibold leading-[22px] text-lg text-charcoal">
-          إضافة هوية جديدة
+          {t('auth.addIdentity.title')}
         </Text>
         <View className="w-10" />
       </View>
@@ -91,13 +92,13 @@ export default function AddIdentityScreen() {
           className="mb-2 font-cairo-semibold text-xl text-charcoal"
           style={TEXT_DIR}
         >
-          اختر نوع الهوية
+          {t('auth.addIdentity.chooseType')}
         </Text>
         <Text
           className="mb-8 font-cairo-medium text-sm text-gray-medium"
           style={TEXT_DIR}
         >
-          يمكنك إضافة هويات متعددة للتبديل بينها بسهولة
+          {t('auth.addIdentity.hint')}
         </Text>
 
         {/* Identity Options */}
@@ -144,7 +145,7 @@ export default function AddIdentityScreen() {
                         className="font-cairo-medium text-xs text-gray-500"
                         style={{ paddingTop: Platform.OS === 'ios' ? 2 : 0 }}
                       >
-                        موجود
+                        {t('auth.addIdentity.exists')}
                       </Text>
                     </View>
                   )}

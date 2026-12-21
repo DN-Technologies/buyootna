@@ -9,6 +9,7 @@ import {
 } from '@/features/auth/authSchemas';
 import apiClient from '@/shared/api/api';
 import { ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -106,8 +107,8 @@ export function useIndividualAuth() {
       setSignupStep(2);
     } catch (error: any) {
       showAlert(
-        'فشل التسجيل',
-        getApiErrorMessage(error, 'حدث خطأ أثناء إنشاء الحساب'),
+        t('auth.signup.failed'),
+        getApiErrorMessage(error, t('auth.signup.error')),
       );
     } finally {
       setIsFormLoading(false);
@@ -149,7 +150,7 @@ export function useIndividualAuth() {
       successSheetRef.current?.present();
       return true;
     } catch (error: any) {
-      showAlert('خطأ في التحقق', getApiErrorMessage(error, 'رمز التحقق غير صحيح'));
+      showAlert(t('auth.otp.verifyError'), getApiErrorMessage(error, t('auth.otp.wrongCode')));
       return false;
     } finally {
       setIsFormLoading(false);
@@ -166,16 +167,16 @@ export function useIndividualAuth() {
         identifier: signupIdentifier,
         password: signupPassword,
       });
-      showAlert('تم بنجاح', 'تم إعادة إرسال رمز التحقق');
+      showAlert(t('common.success'), t('auth.otp.resent'));
       return { success: true };
     } catch (error: any) {
       const code = error?.response?.data?.code;
       const retryAfter = error?.response?.data?.retryAfter;
-      const message = getApiErrorMessage(error, 'تعذر إعادة إرسال رمز التحقق');
+      const message = getApiErrorMessage(error, t('auth.otp.resendFailed'));
       // Cooldown/daily-limit state is rendered inline by the OTP step
       // itself — an alert on top of that would just be redundant.
       if (code !== 'OTP_COOLDOWN' && code !== 'OTP_DAILY_LIMIT') {
-        showAlert('خطأ', message);
+        showAlert(t('common.error'), message);
       }
       return { success: false, code, retryAfter, message };
     }

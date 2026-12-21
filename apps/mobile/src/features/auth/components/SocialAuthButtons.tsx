@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface SocialAuthButtonsProps {
   onGooglePress: () => void;
   onApplePress: () => void;
@@ -28,7 +30,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
       <View className="mb-4 flex-row items-center">
         <View className="h-[1px] flex-1 bg-gray-200" />
         <Text className="mx-3 font-cairo text-xs text-[#6B6A6A]">
-          أو قم بالتسجيل باستخدام
+          {t('auth.social.orSignUpWith')}
         </Text>
         <View className="h-[1px] flex-1 bg-gray-200" />
       </View>

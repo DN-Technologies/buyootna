@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { t } from '@/shared/i18n';
 import { NAME_REGEX, NAME_REGEX_MESSAGE } from '@/shared/utils/nameValidation';
 
 // Shared identifier (email or Kuwait phone) shape checks.
@@ -15,16 +16,16 @@ export const isPhoneIdentifier = (value: string) => KUWAIT_PHONE_REGEX.test(valu
 export const loginSchema = z.object({
   // Changed from "email" to "identifier" to handle both
   identifier: z
-    .string({ message: 'هذا الحقل مطلوب' })
-    .min(1, 'هذا الحقل مطلوب')
+    .string({ message: t('auth.validation.required') })
+    .min(1, t('auth.validation.required'))
     .refine((val) => {
       const isEmail = EMAIL_REGEX.test(val);
       const isPhone = /^\+?\d+$/.test(val); // Accepts any numeric string with optional + for flexibility
       return isEmail || isPhone;
-    }, 'أدخل بريد إلكتروني أو رقم هاتف صحيح'),
+    }, t('auth.validation.emailOrPhone')),
   password: z
-    .string({ message: 'كلمة المرور مطلوبة' })
-    .min(6, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'),
+    .string({ message: t('auth.validation.passwordRequired') })
+    .min(6, t('auth.validation.passwordMin6')),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
@@ -33,28 +34,28 @@ export type LoginFormValues = z.infer<typeof loginSchema>;
 export const signupSchema = z
   .object({
     name: z
-      .string({ message: 'الاسم مطلوب' })
+      .string({ message: t('auth.validation.nameRequired') })
       .trim()
-      .min(1, 'الاسم مطلوب')
-      .min(2, 'الاسم يجب أن يكون حرفين على الأقل')
-      .max(32, 'الاسم يجب ألا يتجاوز 32 حرفاً')
+      .min(1, t('auth.validation.nameRequired'))
+      .min(2, t('auth.validation.nameMin2'))
+      .max(32, t('auth.validation.nameMax32'))
       .regex(NAME_REGEX, NAME_REGEX_MESSAGE),
     identifier: z
-      .string({ message: 'هذا الحقل مطلوب' })
-      .min(1, 'هذا الحقل مطلوب')
+      .string({ message: t('auth.validation.required') })
+      .min(1, t('auth.validation.required'))
       .refine(
         (val) => isEmailIdentifier(val) || isPhoneIdentifier(val),
-        'أدخل بريد إلكتروني أو رقم هاتف كويتي صحيح',
+        t('auth.validation.emailOrKuwaitiPhone'),
       ),
     password: z
-      .string({ message: 'كلمة المرور مطلوبة' })
-      .min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'),
+      .string({ message: t('auth.validation.passwordRequired') })
+      .min(8, t('auth.validation.passwordMin8')),
     confirmPassword: z
-      .string({ message: 'تأكيد كلمة المرور مطلوب' })
-      .min(1, 'تأكيد كلمة المرور مطلوب'),
+      .string({ message: t('auth.validation.confirmRequired') })
+      .min(1, t('auth.validation.confirmRequired')),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'كلمات المرور غير متطابقة',
+    message: t('auth.validation.passwordsMismatch'),
     path: ['confirmPassword'],
   });
 

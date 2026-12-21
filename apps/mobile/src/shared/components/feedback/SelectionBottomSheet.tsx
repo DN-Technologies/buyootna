@@ -13,12 +13,15 @@ interface SelectionBottomSheetProps {
   options: string[];
   onSelect: (option: string) => void;
   selectedValue?: string;
+  // How an option reads, when the stored value is not what is shown (an
+  // Arabic value saved as it is, shown in English): placeName, serviceName
+  optionLabel?: (option: string) => string;
 }
 
 const SelectionBottomSheet = forwardRef<
   BottomSheetModal,
   SelectionBottomSheetProps
->(({ title, options, onSelect, selectedValue }, ref) => {
+>(({ title, options, onSelect, selectedValue, optionLabel }, ref) => {
   const snapPoints = useMemo(() => ['50%', '75%'], []);
   const { bottom } = useSafeAreaInsets();
 
@@ -90,7 +93,7 @@ const SelectionBottomSheet = forwardRef<
                 <Text
                   className={`text-left font-cairo-medium text-base ${isSelected ? 'font-cairo-bold text-[#15304D]' : 'text-[#111111]'}`}
                 >
-                  {option}
+                  {optionLabel ? optionLabel(option) : option}
                 </Text>
                 {isSelected ? (
                   <Feather name="check-circle" size={20} color="#15304D" />

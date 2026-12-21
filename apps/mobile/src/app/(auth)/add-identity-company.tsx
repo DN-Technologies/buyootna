@@ -15,6 +15,7 @@ import { ArrowBackIcon } from '@/assets/icons/home/property';
 import { CompanySignupFormValues } from '@/features/auth/companyAuthSchemas';
 import { CompanySignupForm } from '@/features/auth/components/company/CompanySignupForm';
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -70,12 +71,12 @@ export default function AddIdentityCompanyScreen() {
       await refreshProfile();
       return true;
     } catch (error: any) {
-      let errorMsg = 'حدث خطأ أثناء إضافة الهوية';
+      let errorMsg = t('auth.addIdentity.failed');
       if (error.response?.data?.message) {
         const message = error.response.data.message;
         errorMsg = Array.isArray(message) ? message.join('\n') : message;
       }
-      showAlert('خطأ', errorMsg);
+      showAlert(t('common.error'), errorMsg);
       return false;
     } finally {
       setIsLoading(false);
@@ -95,8 +96,8 @@ export default function AddIdentityCompanyScreen() {
       resetToIdentityHome('COMPANY');
     } catch (error) {
       showAlert(
-        'خطأ',
-        getApiErrorMessage(error, 'تعذر فتح حساب الشركة، بدّل إليه من المزيد'),
+        t('common.error'),
+        getApiErrorMessage(error, t('auth.addIdentity.openCompanyFailed')),
       );
       resetToIdentityHome(null);
     }
@@ -119,7 +120,7 @@ export default function AddIdentityCompanyScreen() {
             </View>
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-charcoal">
-            إضافة هوية شركة
+            {t('auth.addIdentity.companyTitle')}
           </Text>
           <View className="w-10" />
         </View>

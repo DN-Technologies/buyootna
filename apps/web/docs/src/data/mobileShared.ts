@@ -263,6 +263,49 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-shared",
     },
     {
+      id: "mobile-app-text-auth",
+      title: {
+        en: "App text in English: signing in, signing up, password recovery and adding a profile",
+        ar: "نصوص التطبيق بالإنجليزية: تسجيل الدخول والتسجيل واستعادة كلمة المرور وإضافة ملف",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, second slice. Everything under features/auth and the (auth) screens now reads from ar/auth.json and en/auth.json: choosing the account type, the individual and company/office log-in and sign-up forms and their errors, the code step («We sent a 6-digit verification code to…», «Resend the code in»), the company/office sign-up steps («Step 1/3»), Google and Apple sign-in messages, the terms line, password recovery, the log-out sheet, the profile switcher and «Add a new profile» for an individual, company, office or provider. Arabic reads exactly as before. What is saved stays Arabic: the specialty, the service areas («كل المحافظات» or a governorate) and the licence activity are sent as before and only shown in English (the selection sheet and the read-only field now take a display label). lint:i18n now treats src/features/auth and src/app/(auth) as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء الثاني. كل ما في features/auth وشاشات (auth) صار يقرأ من ar/auth.json وen/auth.json: اختيار نوع الحساب، ونماذج دخول وتسجيل الفرد والشركة/المكتب وأخطاؤها، وخطوة الرمز، وخطوات تسجيل الشركة/المكتب («Step 1/3»)، ورسائل الدخول عبر Google وApple، وسطر الشروط، واستعادة كلمة المرور، ونافذة تسجيل الخروج، ومبدّل الملفات، و«إضافة هوية جديدة» لفرد أو شركة أو مكتب أو مقدم خدمة. العربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: التخصص ومناطق الخدمة («كل المحافظات» أو محافظة) ونشاط الرخصة تُرسل كما كانت وتُعرض فقط بالإنجليزية (نافذة الاختيار والحقل غير القابل للتعديل يقبلان الآن اسماً للعرض). وصار lint:i18n يعدّ src/features/auth وsrc/app/(auth) منتهيين. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic the sign-in, sign-up, recovery and add-profile screens read exactly as before.",
+          "In English the account type screen, both log-in forms, both sign-up forms, the code step, recovery and the log-out sheet are English, including the form errors.",
+          "Company sign-up in English: the specialty, service area and licence activity sheets list English names; the account is created with the Arabic values (check the company's profile in Arabic or in admin).",
+          "Logging in with a persona the account doesn't have offers «Log in as a company» etc.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر شاشات الدخول والتسجيل والاستعادة وإضافة الملف كما كانت تماماً.",
+          "في الإنجليزية شاشة نوع الحساب ونموذجا الدخول ونموذجا التسجيل وخطوة الرمز والاستعادة ونافذة تسجيل الخروج بالإنجليزية، ومعها أخطاء النماذج.",
+          "تسجيل شركة بالإنجليزية: نوافذ التخصص ومنطقة الخدمة ونشاط الرخصة تعرض أسماء إنجليزية، ويُنشأ الحساب بالقيم العربية (تحقق من ملف الشركة بالعربية أو في الإدارة).",
+          "الدخول بنوع ملف غير موجود في الحساب يعرض «Log in as a company» ونحوها.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic: log out, open the account type screen, sign up as an individual up to the code step, start a company sign-up to step 3, and run password recovery up to the code; compare with the current version.",
+          "Turn on english-language (TESTERS), switch to English and repeat; note any Arabic left.",
+          "In English, finish a company sign-up on the dev server and check the specialty, service area and licence activity in admin are Arabic.",
+          "Automated: the features/auth and app tests, and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية: سجّل الخروج، وافتح شاشة نوع الحساب، وسجّل فرداً حتى خطوة الرمز، وابدأ تسجيل شركة حتى الخطوة 3، واستعد كلمة المرور حتى الرمز؛ وقارن مع النسخة الحالية.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية وكرّر، وسجّل أي نص عربي باقٍ.",
+          "بالإنجليزية أكمل تسجيل شركة على خادم التطوير وتأكد أن التخصص ومنطقة الخدمة ونشاط الرخصة في الإدارة بالعربية.",
+          "آلياً: اختبارات features/auth والتطبيق، وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-auth",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

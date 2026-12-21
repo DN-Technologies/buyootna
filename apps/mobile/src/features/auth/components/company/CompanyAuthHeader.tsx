@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import AppLogo from '@/shared/components/ui/AppLogo';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface CompanyAuthHeaderProps {
@@ -16,7 +17,7 @@ export const CompanyAuthHeader: React.FC<CompanyAuthHeaderProps> = ({
   onSelectAccountType,
   onBack,
 }) => {
-  const title = type === 'office' ? 'مكتب عقاري' : 'شركة';
+  const title = type === 'office' ? t('auth.accountType.office') : t('auth.accountType.company');
   const icon =
     type === 'office'
       ? require('@/assets/icons/owner-icon.svg')

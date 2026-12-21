@@ -17,6 +17,7 @@ import { z } from 'zod';
 
 import apiClient from '@/shared/api/api';
 import FormInput from '@/shared/components/ui/FormInput';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -24,8 +25,8 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { BACK_ARROW } from '@/shared/utils/rtlText';
 
 const individualIdentitySchema = z.object({
-  name: z.string().min(2, 'الاسم يجب أن يكون أكثر من حرفين'),
-  whatsapp: z.string().min(8, 'رقم الواتساب غير صالح').optional().or(z.literal('')),
+  name: z.string().min(2, t('auth.validation.nameMoreThan2')),
+  whatsapp: z.string().min(8, t('auth.validation.whatsappInvalid')).optional().or(z.literal('')),
 });
 
 type IndividualIdentityValues = z.infer<typeof individualIdentitySchema>;
@@ -41,8 +42,8 @@ export default function AddIdentityIndividualScreen() {
       resetToIdentityHome('INDIVIDUAL');
     } catch (error) {
       showAlert(
-        'خطأ',
-        getApiErrorMessage(error, 'تعذر فتح الحساب الفردي، بدّل إليه من المزيد'),
+        t('common.error'),
+        getApiErrorMessage(error, t('auth.addIdentity.openIndividualFailed')),
       );
       resetToIdentityHome(useAuthStore.getState().activeIdentity?.type);
     }
@@ -71,19 +72,19 @@ export default function AddIdentityIndividualScreen() {
 
       // Switch to it and open its home: it went to the individual «المزيد»
       // still as the company, under the company's tabs (QA)
-      showAlert('تم بنجاح', 'تم إضافة الهوية الفردية بنجاح', [
+      showAlert(t('common.success'), t('auth.addIdentity.individualAdded'), [
         {
-          text: 'حسناً',
+          text: t('common.ok'),
           onPress: () => void openIndividualHome(identityId),
         },
       ]);
     } catch (error: any) {
-      let errorMsg = 'حدث خطأ أثناء إضافة الهوية';
+      let errorMsg = t('auth.addIdentity.failed');
       if (error.response?.data?.message) {
         const message = error.response.data.message;
         errorMsg = Array.isArray(message) ? message.join('\n') : message;
       }
-      showAlert('خطأ', errorMsg);
+      showAlert(t('common.error'), errorMsg);
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +105,7 @@ export default function AddIdentityIndividualScreen() {
             <Feather name={BACK_ARROW} size={20} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-lg text-charcoal">
-            إضافة هوية فردية
+            {t('auth.addIdentity.individualTitle')}
           </Text>
           <View className="w-10" />
         </View>
@@ -118,20 +119,20 @@ export default function AddIdentityIndividualScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Text className="mb-6 text-left font-cairo-medium text-sm text-gray-medium">
-            يرجى إدخال البيانات التالية لإنشاء الهوية الفردية الخاصة بك
+            {t('auth.addIdentity.individualHint')}
           </Text>
 
           <FormInput
             control={control}
             name="name"
-            label="الاسم الكامل"
-            placeholder="مثال: محمد أحمد"
+            label={t('auth.field.fullName')}
+            placeholder={t('auth.field.fullNamePlaceholder')}
           />
 
           <FormInput
             control={control}
             name="whatsapp"
-            label="رقم الواتساب (اختياري)"
+            label={t('auth.field.whatsappOptional')}
             placeholder="96512345678"
             keyboardType="phone-pad"
             isRequired={false}
@@ -149,7 +150,7 @@ export default function AddIdentityIndividualScreen() {
               <ActivityIndicator color="white" size="small" />
             ) : (
               <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-                تأكيد وإضافة الهوية
+                {t('auth.addIdentity.confirmAdd')}
               </Text>
             )}
           </TouchableOpacity>
