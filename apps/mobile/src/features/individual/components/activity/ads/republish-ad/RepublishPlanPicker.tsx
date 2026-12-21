@@ -1,5 +1,7 @@
 import { View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import type { RepublishPlanType } from './republishCredits';
 import RepublishPlanOption from './RepublishPlanOption';
 
@@ -21,15 +23,15 @@ export default function RepublishPlanPicker({
     <View className="w-full flex-row gap-2">
       <RepublishPlanOption
         planType="REGULAR"
-        title="إعلان عادي"
-        balanceLabel={`رصيدك: ${regularCount} إعلانات`}
+        title={t('activity.republish.regular')}
+        balanceLabel={t('activity.republish.balanceRegular', { count: regularCount })}
         isSelected={selected === 'REGULAR'}
         onPress={onSelect}
       />
       <RepublishPlanOption
         planType="FEATURED"
-        title="إعلان مميز"
-        balanceLabel={`رصيدك: ${featuredCount} إعلان`}
+        title={t('activity.republish.featured')}
+        balanceLabel={t('activity.republish.balanceFeatured', { count: featuredCount })}
         isSelected={selected === 'FEATURED'}
         onPress={onSelect}
       />

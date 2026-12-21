@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import AdImageGallery from '@/features/individual/components/activity/ads/AdImageGallery';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   formatTimeAgo,
@@ -49,7 +50,7 @@ export default function DraftAdCard({
 
                  {/* Left: Last updated time */}
           <Text className="font-cairo text-xs text-[#6B6A6A]">
-            آخر تحديث: {formatTimeAgo(property.updatedAt)}
+            {t('activity.ads.lastUpdated')} {formatTimeAgo(property.updatedAt)}
           </Text>
         </View>
 
@@ -60,7 +61,7 @@ export default function DraftAdCard({
               {property.price ? formatNumber(property.price) : '---'}
             </Text>
             <Text className="font-cairo text-xs text-[#6B6A6A]">
-              د.ك
+              {t('more.kwd')}
             </Text>
           </View>
         </View>
@@ -74,7 +75,7 @@ export default function DraftAdCard({
             className="h-[40px] flex-[3] items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-semibold leading-[22px] text-sm text-white">
-              معاينة ونشر الاعلان
+              {t('activity.ads.previewPublish')}
             </Text>
           </TouchableOpacity>
           {/* Outline Delete Button (Left side, takes ~30% width) */}
@@ -83,7 +84,7 @@ export default function DraftAdCard({
             onPress={onDeletePress}
             className="h-[40px] flex-[3] items-center justify-center rounded-full border border-[#9C1E28] bg-white"
           >
-            <Text className="font-cairo-semibold leading-[22px] text-sm text-[#9C1E28]">حذف</Text>
+            <Text className="font-cairo-semibold leading-[22px] text-sm text-[#9C1E28]">{t('more.delete.delete')}</Text>
           </TouchableOpacity>
         </View>
       </TouchableOpacity>

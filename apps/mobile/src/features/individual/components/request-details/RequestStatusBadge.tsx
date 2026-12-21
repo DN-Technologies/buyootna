@@ -1,16 +1,17 @@
 import { Text, View } from 'react-native';
 
 import type { RequestStatus } from '@/features/company/components/requests/types';
+import { t } from '@/shared/i18n';
 
 // Figma "states" tag: 20px, Almarai 13, one square corner
 const BADGES: Record<
   RequestStatus,
   { label: string; bg: string; fg: string; squareCorner: 'bl' | 'br' }
 > = {
-  pending: { label: 'قيد الانتظار', bg: '#FFF9DA', fg: '#B97500', squareCorner: 'bl' },
-  responded: { label: 'تم الرد', bg: '#EFF8FF', fg: '#1849A9', squareCorner: 'bl' },
-  accepted: { label: 'مقبول', bg: '#E1EFEC', fg: '#15A72B', squareCorner: 'bl' },
-  rejected: { label: 'مرفوضة', bg: '#FFEBEB', fg: '#9C1E28', squareCorner: 'br' },
+  pending: { label: t('activity.requests.status.pending'), bg: '#FFF9DA', fg: '#B97500', squareCorner: 'bl' },
+  responded: { label: t('activity.requests.status.replied'), bg: '#EFF8FF', fg: '#1849A9', squareCorner: 'bl' },
+  accepted: { label: t('activity.requests.status.acceptedShort'), bg: '#E1EFEC', fg: '#15A72B', squareCorner: 'bl' },
+  rejected: { label: t('activity.requests.status.rejected'), bg: '#FFEBEB', fg: '#9C1E28', squareCorner: 'br' },
 };
 
 export default function RequestStatusBadge({

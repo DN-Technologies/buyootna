@@ -5,6 +5,7 @@ import {
   FilterHorizontalIcon,
   HomeSearchIcon,
 } from '@/assets/icons/home/header/index';
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 interface ActivitySearchBarProps {
@@ -20,7 +21,7 @@ export default function ActivitySearchBar({
   onChangeText,
   onFilterPress,
   onSortPress,
-  placeholder = 'ابحث عن نشاط...',
+  placeholder = t('activity.search'),
 }: ActivitySearchBarProps) {
   return (
     <View className="mb-6 flex-row items-center gap-2 px-5">

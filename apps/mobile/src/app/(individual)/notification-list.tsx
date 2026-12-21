@@ -23,6 +23,7 @@ import {
 import { AppNotification } from '@/shared/api/notifications.service';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { openAsPersona } from '@/shared/navigation/openAsPersona';
 import { useAuthStore } from '@/shared/store/useAuthStore';
@@ -92,7 +93,7 @@ export default function NotificationListScreen() {
           <TouchableOpacity
             onPress={() => router.back()}
             className="w-8"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
           >
             <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
@@ -100,14 +101,14 @@ export default function NotificationListScreen() {
             className="font-cairo-semibold text-lg leading-[24px] text-[#111111]"
             style={TEXT_DIR}
           >
-            الإشعارات
+            {t('more.menu.notifications')}
           </Text>
           <View className="w-8" />
         </View>
         <GuestEmptyState
           icon="bell"
-          title="ابق على اطلاع دائم"
-          description="سجل حسابك لاستقبال إشعارات العقارات الجديدة والرسائل والتنبيهات المهمة."
+          title={t('more.notifications.guestTitle')}
+          description={t('more.notifications.guestBody')}
         />
       </SafeAreaView>
     );
@@ -120,7 +121,7 @@ export default function NotificationListScreen() {
         <TouchableOpacity
           onPress={() => router.back()}
           className="w-8"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
         >
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
@@ -128,7 +129,7 @@ export default function NotificationListScreen() {
           className="font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
           style={TEXT_DIR}
         >
-          الإشعارات
+          {t('more.menu.notifications')}
         </Text>
         <View className="w-8" />
       </View>
@@ -156,7 +157,7 @@ export default function NotificationListScreen() {
             className="font-cairo-semibold text-[14px] text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            لا توجد إشعارات غير مقروءة حالياً
+            {t('activity.notifications.noUnread')}
           </Text>
         </View>
       ) : (

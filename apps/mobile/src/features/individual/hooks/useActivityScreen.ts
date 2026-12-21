@@ -19,6 +19,7 @@ import { useRequestActions } from '@/features/individual/hooks/useRequestActions
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { ActivityItem, useMyActivity } from '@/shared/hooks/properties/useMyActivity';
 import { useMyRequests } from '@/shared/hooks/properties/useMyRequests';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 const TAB_IDS: ActivityTabId[] = ['ads', 'offers', 'alerts'];
@@ -73,7 +74,7 @@ export function useActivityScreen() {
     if (params.draftSaved === 'true') {
       setActiveTab('ads');
       setActiveFilterId('DRAFT');
-      triggerToast('تم حفظ الاعلان كمسودة بنجاح.');
+      triggerToast(t('activity.ads.savedDraft'));
       router.setParams({ draftSaved: undefined });
     }
   }, [params.draftSaved, triggerToast]);

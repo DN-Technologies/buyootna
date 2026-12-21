@@ -5,6 +5,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 function ReplyBlock({ label, text }: { label: string; text: string }) {
@@ -31,11 +32,11 @@ function ReplyBlock({ label, text }: { label: string; text: string }) {
 export function ReplyBlocks({ reply }: { reply: RequestReply }) {
   return (
     <View className="gap-[2px] rounded-[6px] bg-[#F9FAFE]">
-      {!!reply.message && <ReplyBlock label="الرد" text={reply.message} />}
+      {!!reply.message && <ReplyBlock label={t('activity.requests.reply')} text={reply.message} />}
       {!!reply.excludes && (
-        <ReplyBlock label="العرض لا يشمل" text={reply.excludes} />
+        <ReplyBlock label={t('activity.requests.excludes')} text={reply.excludes} />
       )}
-      {!!reply.notes && <ReplyBlock label="ملاحظات" text={reply.notes} />}
+      {!!reply.notes && <ReplyBlock label={t('activity.requests.notes')} text={reply.notes} />}
     </View>
   );
 }
@@ -49,7 +50,7 @@ export default function ProviderReplyCard({ reply }: { reply: RequestReply }) {
         className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
         style={TEXT_DIR}
       >
-        تفاصيل رد الشركة
+        {t('activity.requests.replyDetails')}
       </Text>
       <CardDivider />
       <ReplyBlocks reply={reply} />

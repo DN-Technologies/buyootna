@@ -1,8 +1,9 @@
 import { forwardRef } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-import { OTP_LENGTH } from './constants';
 import { latinDigits } from '@/shared/utils/latinDigits';
+
+import { OTP_LENGTH } from './constants';
 
 interface OtpCodeInputProps {
   value: string;

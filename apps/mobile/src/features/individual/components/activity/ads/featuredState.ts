@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
 
 /**
@@ -11,9 +12,9 @@ export function activeFeatureLabel(
   now = new Date(),
 ): string | null {
   if (!ad.isPremium) return null;
-  if (!ad.featuredUntil) return 'مميز';
+  if (!ad.featuredUntil) return t('activity.ads.featured');
   const until = new Date(ad.featuredUntil);
   if (Number.isNaN(until.getTime()) || until <= now) return null;
   const date = formatArabicDate(ad.featuredUntil).replace(/ \d{4}$/, '');
-  return date ? `مميز حتى ${date}` : 'مميز';
+  return date ? t('activity.ads.featuredUntil', { date }) : t('activity.ads.featured');
 }

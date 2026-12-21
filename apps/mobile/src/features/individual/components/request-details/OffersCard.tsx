@@ -6,6 +6,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OffersCardProps {
@@ -29,10 +30,10 @@ export default function OffersCard({
           className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
           style={TEXT_DIR}
         >
-          العروض
+          {t('activity.requests.offers')}
         </Text>
         <Text className="font-cairo-medium text-[12px] leading-[14px] text-[#A0A0A0]">
-          {offers.length} عروض
+          {t('activity.requests.offersCount', { count: offers.length })}
         </Text>
       </View>
       <CardDivider />
@@ -58,7 +59,7 @@ export default function OffersCard({
                   className="font-cairo-semibold text-[14px] leading-[21px] text-white"
                   style={{ letterSpacing: 0.28 }}
                 >
-                  الرد
+                  {t('activity.requests.reply')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -71,7 +72,7 @@ export default function OffersCard({
                   className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
                   style={{ letterSpacing: 0.28 }}
                 >
-                  التفاصيل
+                  {t('activity.requests.details')}
                 </Text>
               </TouchableOpacity>
             </View>

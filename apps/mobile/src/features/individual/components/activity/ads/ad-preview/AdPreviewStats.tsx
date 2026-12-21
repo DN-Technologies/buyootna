@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Text, View } from 'react-native';
 
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 
 /** Views, saves and contacts, between dividers. */
 export default function AdPreviewStats({
@@ -10,9 +11,9 @@ export default function AdPreviewStats({
   property: Pick<ActivityItem, 'views' | 'favoritesCount' | 'chatsCount'>;
 }) {
   const stats = [
-    { label: 'عدد المشاهدات', value: property.views || 0 },
-    { label: 'مرات الحفظ', value: property.favoritesCount ?? 0 },
-    { label: 'عدد التواصل', value: property.chatsCount ?? 0 },
+    { label: t('activity.ads.views'), value: property.views || 0 },
+    { label: t('activity.ads.saves'), value: property.favoritesCount ?? 0 },
+    { label: t('activity.ads.contacts'), value: property.chatsCount ?? 0 },
   ];
 
   return (

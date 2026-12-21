@@ -4,6 +4,7 @@ import ActivityFilterPills, {
   FilterPill,
 } from '@/features/individual/components/activity/ActivityFilterPills';
 import type { MyRequestStatus } from '@/features/individual/components/activity/offers/requestStatus';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OffersListHeaderProps {
@@ -32,7 +33,7 @@ export default function OffersListHeader({
           className="mb-[15px] font-cairo text-[14px] text-[#111111]"
           style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
         >
-          الطلبات المرفوضة تختفي بعد 30 يوم
+          {t('activity.requests.rejectedHint')}
         </Text>
       )}
     </View>

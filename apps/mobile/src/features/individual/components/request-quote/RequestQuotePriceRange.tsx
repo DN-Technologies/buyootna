@@ -2,10 +2,10 @@ import { Feather } from '@expo/vector-icons';
 import { Keyboard, Platform, Text, TextInput, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
-
-import { PLACEHOLDER_COLOR,requestQuoteInputStyle } from './styles';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
+
+import { PLACEHOLDER_COLOR,requestQuoteInputStyle } from './styles';
 
 export interface RequestQuotePriceRangeProps {
   priceFrom: string;

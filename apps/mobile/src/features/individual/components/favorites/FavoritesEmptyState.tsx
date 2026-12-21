@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface FavoritesEmptyStateProps {
   onExplorePress: () => void;
 }
@@ -22,10 +24,10 @@ export default function FavoritesEmptyState({
       {/* Title & Description */}
       <View className="mb-6 max-w-[280px] items-center">
         <Text className="mb-2 text-center font-cairo-bold text-base text-[#111111]">
-          قائمتك خالية!
+          {t('activity.favorites.emptyTitle')}
         </Text>
         <Text className="text-center font-cairo-semibold text-sm leading-6 text-[#6B6A6A]">
-          ابدأ بإضافة العقارات أو الشركات التي تهمك للرجوع إليها لاحقاً.
+          {t('activity.favorites.emptyBody')}
         </Text>
       </View>
 
@@ -36,7 +38,7 @@ export default function FavoritesEmptyState({
         className="h-11 w-full max-w-[320px] items-center justify-center rounded-[24px] bg-[#15304D]"
       >
         <Text className="font-cairo-semibold text-sm leading-[21px] text-white">
-          استكشف الآن
+          {t('activity.explore')}
         </Text>
       </TouchableOpacity>
     </View>

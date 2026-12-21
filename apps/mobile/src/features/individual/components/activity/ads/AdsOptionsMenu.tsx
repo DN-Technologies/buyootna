@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AdsOptionsMenuProps {
@@ -50,7 +51,7 @@ export default function AdsOptionsMenu({
               className="font-cairo-medium text-[14px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              {allHidden ? 'اظهار جميع الاعلانات' : 'اخفاء جميع الاعلانات'}
+              {allHidden ? t('activity.ads.showAll') : t('activity.ads.hideAll')}
             </Text>
           </TouchableOpacity>
 
@@ -69,7 +70,7 @@ export default function AdsOptionsMenu({
               className="font-cairo-medium text-[14px] leading-[22px] text-[#9C1E28]"
               style={TEXT_DIR}
             >
-              حذف الكل
+              {t('activity.deleteAll')}
             </Text>
           </TouchableOpacity>
         </View>

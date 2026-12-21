@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface RequestActionBarProps {
   onAccept: () => void;
   onReject: () => void;
@@ -35,7 +37,7 @@ export default function RequestActionBar({
             className="font-cairo-semibold text-[14px] leading-[21px] text-white"
             style={{ letterSpacing: 0.28 }}
           >
-            قبول العرض
+            {t('activity.requests.accept')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -48,7 +50,7 @@ export default function RequestActionBar({
             className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
             style={{ letterSpacing: 0.28 }}
           >
-            رفض العرض
+            {t('activity.requests.reject')}
           </Text>
         </TouchableOpacity>
       </View>

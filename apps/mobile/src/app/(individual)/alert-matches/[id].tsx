@@ -10,6 +10,7 @@ import { getAlertTitle } from '@/features/individual/utils/alertCard';
 import PropertyListItem from '@/shared/components/property/PropertyListItem';
 import PropertyListSkeleton from '@/shared/components/skeletons/PropertyListSkeleton';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 export default function AlertMatchesScreen() {
@@ -21,7 +22,7 @@ export default function AlertMatchesScreen() {
   const { isFavorited, toggleFavorite } = useFavorites();
 
   const alert = alerts.find((a) => a.id === id);
-  const title = alert ? getAlertTitle(alert).title : 'العقارات المطابقة';
+  const title = alert ? getAlertTitle(alert).title : t('activity.alerts.matches');
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
@@ -63,10 +64,10 @@ export default function AlertMatchesScreen() {
                 <Feather name="bell" size={32} color="#15304D" />
               </View>
               <Text className="mb-2 text-center font-cairo-bold text-lg text-[#111111]">
-                {error ? 'حدث خطأ' : 'لا توجد عقارات مطابقة حالياً'}
+                {error ? t('activity.somethingWrong') : t('activity.alerts.noMatches')}
               </Text>
               <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-                {error ?? 'سنرسل لك إشعاراً عند نشر عقار يطابق هذا التنبيه.'}
+                {error ?? t('activity.alerts.noMatchesHint')}
               </Text>
             </View>
           }

@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { FeatureIcon } from '@/assets/icons/activity';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // What featuring an ad gets you
@@ -26,19 +27,19 @@ export default function FeatureAdBenefitsBanner() {
             className="font-cairo-semibold text-[14px] leading-[1.5] tracking-[0.28px] text-[#111111] w-full"
             style={TEXT_DIR}
           >
-            ميز اعلانك حتى:
+            {t('activity.feature.benefitsTitle')}
           </Text>
           <Text
             className="font-cairo-medium text-[12px] leading-[18px] text-[#111111] w-full"
             style={TEXT_DIR}
           >
-            <Text className="leading-[1.2]">يظهر أعلى القائمة </Text>
+            <Text className="leading-[1.2]">{t('activity.feature.top')} </Text>
             <Text className="font-cairo-bold leading-[1.2]">• </Text>
-            <Text className="leading-[1.2]">يعرض في الصفحة الرئيسية </Text>
+            <Text className="leading-[1.2]">{t('activity.feature.home')} </Text>
             <Text className="font-cairo-bold leading-[1.2]">• </Text>
-            <Text className="leading-[1.2]">يحصد شارة إعلان مميز </Text>
+            <Text className="leading-[1.2]">{t('activity.feature.badge')} </Text>
             <Text className="font-cairo-bold leading-[1.2]">• </Text>
-            <Text className="leading-[1.2]">تصلك مشاهدات أكثر.</Text>
+            <Text className="leading-[1.2]">{t('activity.feature.views')}</Text>
           </Text>
         </View>
       </View>

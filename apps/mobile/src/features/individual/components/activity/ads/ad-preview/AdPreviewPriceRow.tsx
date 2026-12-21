@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 /** The price (or "---") and when the ad went up. */
@@ -16,10 +17,10 @@ export default function AdPreviewPriceRow({
         <Text className="font-cairo-bold text-2xl text-[#15304D]">
           {price ? formatNumber(price) : '---'}
         </Text>
-        <Text className="font-cairo text-sm text-[#6B6A6A]">د.ك</Text>
+        <Text className="font-cairo text-sm text-[#6B6A6A]">{t('more.kwd')}</Text>
       </View>
       <Text className="font-cairo text-xs text-[#6B6A6A]">
-        تاريخ النشر: {date}
+        {t('activity.ads.publishedOn')} {date}
       </Text>
     </View>
   );

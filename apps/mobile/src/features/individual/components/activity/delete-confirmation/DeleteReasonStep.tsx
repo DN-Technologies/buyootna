@@ -1,6 +1,7 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DeleteReasonOption from './DeleteReasonOption';
@@ -40,7 +41,7 @@ export default function DeleteReasonStep({
           className="font-cairo-semibold text-[16px] text-[#111111]"
           style={TEXT_DIR}
         >
-          ما سبب حذف الاعلان؟
+          {t('activity.ads.deleteReason')}
         </Text>
         <View className="w-8" />
       </View>
@@ -48,12 +49,12 @@ export default function DeleteReasonStep({
       {/* Radio Options List */}
       <View className="mt-4 w-full gap-1">
         <DeleteReasonOption
-          label="تم البيع"
+          label={t('activity.ads.sold')}
           selected={selectedReason === 'SOLD'}
           onPress={() => onSelectReason('SOLD')}
         />
         <DeleteReasonOption
-          label="سبب اخر"
+          label={t('activity.ads.otherReason')}
           selected={selectedReason === 'OTHER'}
           onPress={() => onSelectReason('OTHER')}
         />
@@ -64,7 +65,7 @@ export default function DeleteReasonStep({
             multiline
             value={customReason}
             onChangeText={onChangeCustomReason}
-            placeholder="اذكر سبب حذفك للاعلان"
+            placeholder={t('activity.ads.reasonPlaceholder')}
             placeholderTextColor="#9CA3AF"
             // Plain free text: without these the OS autofill offered
             // saved email/password credentials here (QA)
@@ -88,7 +89,7 @@ export default function DeleteReasonStep({
         }`}
       >
         <Text className="font-cairo-semibold text-sm leading-[22px] text-white">
-          حذف الإعلان
+          {t('activity.ads.delete')}
         </Text>
       </TouchableOpacity>
     </View>

@@ -1,6 +1,8 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { FavoritesTab } from './FavoritesTabs';
 
 interface FavoritesSubHeaderProps {
@@ -18,14 +20,14 @@ export default function FavoritesSubHeader({
   onSortPress,
 }: FavoritesSubHeaderProps) {
   const getCountText = () => {
-    if (totalCount === 0) return 'لا توجد عناصر محفوظة';
+    if (totalCount === 0) return t('activity.favorites.none');
     switch (activeTab) {
       case 'properties':
-        return `${totalCount} عقار`;
+        return t('activity.favorites.count.properties', { count: totalCount });
       case 'companies':
-        return `${totalCount} شركة`;
+        return t('activity.favorites.count.companies', { count: totalCount });
       case 'offices':
-        return `${totalCount} مكتب`;
+        return t('activity.favorites.count.offices', { count: totalCount });
       default:
         return `${totalCount}`;
     }
@@ -44,7 +46,7 @@ export default function FavoritesSubHeader({
           color="#111111"
         />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          الترتيب حسب
+          {t('common.sortBy')}
         </Text>
       </TouchableOpacity>
       {isLoading ? (

@@ -10,7 +10,9 @@ import {
   CATEGORY_OPTIONS,
   OPERATION_OPTIONS,
 } from '@/shared/components/add-alert/AlertPropertiesTab';
-import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { t } from '@/shared/i18n';
+import { AREAS, GOVERNORATES, placeName } from '@/shared/utils/data/locations';
+import { categoryName } from '@/shared/utils/data/propertyCategories';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 export interface AlertDetailField {
@@ -27,26 +29,33 @@ export interface AlertDetails {
   rows: AlertDetailRow[];
 }
 
-const NOT_SET = 'غير محدد';
+const NOT_SET = t('activity.alerts.notSet');
 
 function governorateText(alert: AlertItem) {
   const label = findLabel(GOVERNORATES, alert.governorateId);
   if (!label) return NOT_SET;
-  return label.startsWith('محافظة') ? label : `محافظة ${label}`;
+  // i18n-ok: the stored label may already start with «محافظة»
+  if (label.startsWith('محافظة')) return placeName(label);
+  return t('activity.alerts.governorateOf', { name: placeName(label) });
 }
 
 function areaText(alert: AlertItem) {
   // No area on the alert means it covers the whole governorate
-  if (!alert.areaId) return 'كل المناطق';
-  return findLabel(AREAS[alert.governorateId] ?? [], alert.areaId) ?? NOT_SET;
+  if (!alert.areaId) return t('activity.alerts.allAreas');
+  const area = findLabel(AREAS[alert.governorateId] ?? [], alert.areaId);
+  return area ? placeName(area) : NOT_SET;
 }
 
 function categoryText(alert: AlertItem) {
-  if (!alert.categoryId) return 'كل الفئات';
-  return findLabel(CATEGORY_OPTIONS, alert.categoryId) ?? NOT_SET;
+  if (!alert.categoryId) return t('activity.alerts.allCategories');
+  const category = findLabel(CATEGORY_OPTIONS, alert.categoryId);
+  return category ? categoryName(category) : NOT_SET;
 }
 
 function operationText(alert: AlertItem) {
+  if (alert.operationType === 'RENT') return t('activity.alerts.operation.rent');
+  if (alert.operationType === 'SALE') return t('activity.alerts.operation.sale');
+  if (alert.operationType === 'EXCHANGE') return t('activity.alerts.operation.exchange');
   return (
     OPERATION_OPTIONS.find((o) => o.id === alert.operationType?.toLowerCase())
       ?.label ?? NOT_SET
@@ -55,59 +64,59 @@ function operationText(alert: AlertItem) {
 
 function priceText(alert: AlertItem) {
   const value = alert.operationType === 'RENT' ? alert.rentValue : alert.price;
-  return value ? `${formatNumber(value)} د.ك` : NOT_SET;
+  return value ? t('common.amountKwd', { amount: formatNumber(value) }) : NOT_SET;
 }
 
 function dateRangeText(alert: AlertItem) {
   const start = alert.startDate ? formatAuctionDate(alert.startDate) : null;
   const end = alert.endDate ? formatAuctionDate(alert.endDate) : null;
-  if (start && end) return `${start} حتى ${end}`;
-  if (start) return `من ${start}`;
-  if (end) return `حتى ${end}`;
-  return 'أي تاريخ';
+  if (start && end) return t('activity.alerts.dateRange', { start, end });
+  if (start) return t('activity.alerts.dateFrom', { start });
+  if (end) return t('activity.alerts.dateUntil', { end });
+  return t('activity.alerts.anyDate');
 }
 
 function amenitiesText(alert: AlertItem) {
   const labels = (alert.amenities ?? []).map((id) => AMENITY_LABELS[id] ?? id);
-  return labels.length > 0 ? labels.join(' - ') : 'لا يوجد';
+  return labels.length > 0 ? labels.join(' - ') : t('activity.alerts.none');
 }
 
 function specsText(alert: AlertItem) {
   const parts: string[] = [];
-  if (alert.rooms) parts.push(`${toArabicNumerals(alert.rooms)} غرف`);
-  if (alert.baths) parts.push(`${toArabicNumerals(alert.baths)} حمام`);
-  if (alert.floors) parts.push(`${toArabicNumerals(alert.floors)} أدوار`);
+  if (alert.rooms) parts.push(t('activity.unit.rooms', { value: toArabicNumerals(alert.rooms) }));
+  if (alert.baths) parts.push(t('activity.unit.baths', { value: toArabicNumerals(alert.baths) }));
+  if (alert.floors) parts.push(t('activity.unit.floors', { value: toArabicNumerals(alert.floors) }));
   return parts.length > 0 ? parts.join(' - ') : NOT_SET;
 }
 
 function yearsText(alert: AlertItem) {
   if (!alert.requestYear && !alert.requiredYear) return NOT_SET;
-  return `طلب ${alert.requestYear ?? '—'} مع ${alert.requiredYear ?? '—'}`;
+  return t('activity.alerts.yearsWith', { request: alert.requestYear ?? '—', required: alert.requiredYear ?? '—' });
 }
 
 export function getAlertDetails(alert: AlertItem): AlertDetails {
   const location: AlertDetailRow = [
-    { key: 'area', title: 'المنطقة', value: areaText(alert) },
-    { key: 'gov', title: 'المحافظة', value: governorateText(alert) },
+    { key: 'area', title: t('activity.alerts.area'), value: areaText(alert) },
+    { key: 'gov', title: t('activity.alerts.governorateLabel'), value: governorateText(alert) },
   ];
   const category: AlertDetailField = {
     key: 'category',
-    title: 'فئة العقار',
+    title: t('activity.alerts.category'),
     value: categoryText(alert),
   };
 
   if (alert.type === 'AUCTIONS') {
     return {
-      title: `مزادات ${
-        alert.categoryId ? categoryText(alert) : 'الأراضي السكنية'
-      }`,
+      title: alert.categoryId
+        ? t('activity.alerts.auctionsOf', { category: categoryText(alert) })
+        : t('activity.alerts.residentialLandAuctions'),
       rows: [
         location,
         [category],
         [
           {
             key: 'dates',
-            title: 'التاريخ من وإلى',
+            title: t('activity.alerts.dates'),
             value: dateRangeText(alert),
           },
         ],
@@ -117,7 +126,7 @@ export function getAlertDetails(alert: AlertItem): AlertDetails {
 
   const categoryAndOperation: AlertDetailRow = [
     category,
-    { key: 'operation', title: 'نوع العملية', value: operationText(alert) },
+    { key: 'operation', title: t('activity.alerts.operation.label'), value: operationText(alert) },
   ];
 
   if (alert.operationType === 'EXCHANGE') {
@@ -127,10 +136,10 @@ export function getAlertDetails(alert: AlertItem): AlertDetails {
         categoryAndOperation,
         location,
         [
-          { key: 'specs', title: 'المواصفات', value: specsText(alert) },
-          { key: 'years', title: 'سنة الطلب', value: yearsText(alert) },
+          { key: 'specs', title: t('activity.alerts.specs'), value: specsText(alert) },
+          { key: 'years', title: t('activity.alerts.years'), value: yearsText(alert) },
         ],
-        [{ key: 'amenities', title: 'المزايا', value: amenitiesText(alert) }],
+        [{ key: 'amenities', title: t('activity.alerts.amenities'), value: amenitiesText(alert) }],
       ],
     };
   }
@@ -143,16 +152,16 @@ export function getAlertDetails(alert: AlertItem): AlertDetails {
       [
         {
           key: 'price',
-          title: alert.operationType === 'RENT' ? 'الإيجار حتى' : 'السعر حتى',
+          title: alert.operationType === 'RENT' ? t('activity.alerts.rentUpTo') : t('activity.alerts.priceUpTo'),
           value: priceText(alert),
         },
         {
           key: 'size',
-          title: 'المساحة',
-          value: alert.areaSize ? `${alert.areaSize} م²` : NOT_SET,
+          title: t('activity.alerts.size'),
+          value: alert.areaSize ? t('activity.unit.area', { value: alert.areaSize }) : NOT_SET,
         },
       ],
-      [{ key: 'amenities', title: 'المزايا', value: amenitiesText(alert) }],
+      [{ key: 'amenities', title: t('activity.alerts.amenities'), value: amenitiesText(alert) }],
     ],
   };
 }

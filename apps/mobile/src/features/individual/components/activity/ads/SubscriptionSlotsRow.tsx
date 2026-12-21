@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 
 interface SubscriptionInfo {
   goldRemaining: number;
@@ -26,7 +27,7 @@ export default function SubscriptionSlotsRow({ subscription }: SubscriptionSlots
           {subscription?.normalRemaining ?? 0}
         </Text>
         <Text className="font-cairo text-[13px] leading-[18px] text-[#6B6A6A]">
-          عادي
+          {t('activity.ads.regular')}
         </Text>
       </View>
 
@@ -42,7 +43,7 @@ export default function SubscriptionSlotsRow({ subscription }: SubscriptionSlots
             {goldCount}
           </Text>
           <Text className="font-cairo-bold text-[13px] leading-[18px] text-[#111111]">
-            ذهبي
+            {t('activity.ads.gold')}
           </Text>
         </LinearGradient>
       </View>

@@ -9,6 +9,7 @@ import {
   VerifiedBadgeIcon,
 } from '@/assets/icons/activity';
 import type { CompanyRequestItem } from '@/features/company/components/requests/types';
+import { t } from '@/shared/i18n';
 import { openChatWith } from '@/shared/utils/openChat';
 import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -38,7 +39,7 @@ const RequestBadge = () => (
 
 // "طلب رقم 01#": the # trails the number so it reads #01 right-to-left
 const requestLabel = (request: CompanyRequestItem) =>
-  `طلب رقم ${(request.requestNumber ?? '').replace('#', '')}#`;
+  t('activity.requests.number', { number: (request.requestNumber ?? '').replace('#', '') });
 
 const RequestHeading = ({ request }: { request: CompanyRequestItem }) => (
   <>
@@ -91,7 +92,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
                   className="font-cairo-medium text-[12px] leading-[20px] text-[#111111]"
                   style={TEXT_DIR}
                 >
-                  الشركة المنفذة
+                  {t('activity.requests.company')}
                 </Text>
                 <View className="flex-row items-center gap-2">
                   {provider.logoUrl ? (
@@ -131,7 +132,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
               <View className="w-10 justify-end">
                 <TouchableOpacity
                   testID={`my-request-chat-${request.id}`}
-                  accessibilityLabel="محادثة مع الشركة"
+                  accessibilityLabel={t('activity.requests.chatWithCompany')}
                   activeOpacity={0.8}
                   onPress={() =>
                     openChatWith(router, {
@@ -153,7 +154,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
 
   const subtitle = provider
     ? provider.name
-    : `${request.offersCount ?? 0} عروض`;
+    : t('activity.requests.offersCount', { count: request.offersCount ?? 0 });
 
   return (
     <TouchableOpacity

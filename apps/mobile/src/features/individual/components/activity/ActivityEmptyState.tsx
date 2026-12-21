@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { ActivityFilterType } from '@/features/individual/components/activity/ActivityFilterPills';
 import ActivityCardSkeleton from '@/shared/components/skeletons/ActivityCardSkeleton';
+import { t } from '@/shared/i18n';
 
 interface ActivityEmptyStateProps {
   isLoading: boolean;
@@ -36,8 +37,8 @@ export default function ActivityEmptyState({
     <View className="items-center py-10">
       <Text className="font-cairo-medium text-gray-400">
         {activeFilterId === 'ARCHIVED'
-          ? 'لا توجد إعلانات مؤرشفة حالياً'
-          : 'لا توجد إعلانات حالياً'}
+          ? t('activity.ads.noArchived')
+          : t('activity.ads.none')}
       </Text>
     </View>
   );

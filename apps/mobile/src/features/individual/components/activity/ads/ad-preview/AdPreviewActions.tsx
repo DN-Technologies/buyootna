@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface AdPreviewActionsProps {
@@ -34,7 +35,7 @@ export default function AdPreviewActions({
           onPress={onEditPress}
           className={`${button} bg-[#15304D]`}
         >
-          <Text className={`${label} text-white`}>تعديل</Text>
+          <Text className={`${label} text-white`}>{t('more.profile.edit')}</Text>
         </TouchableOpacity>
 
         {featuredLabel ? (
@@ -59,7 +60,7 @@ export default function AdPreviewActions({
             onPress={onFeaturePress}
             className={`${button} border border-[#B28648] bg-white`}
           >
-            <Text className={`${label} text-[#B28648]`}>تمييز</Text>
+            <Text className={`${label} text-[#B28648]`}>{t('activity.ads.feature')}</Text>
           </TouchableOpacity>
         )}
 
@@ -68,7 +69,7 @@ export default function AdPreviewActions({
           onPress={onDeletePress}
           className={`${button} border border-[#9C1E28] bg-white`}
         >
-          <Text className={`${label} text-[#9C1E28]`}>حذف</Text>
+          <Text className={`${label} text-[#9C1E28]`}>{t('more.delete.delete')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -81,7 +82,7 @@ export default function AdPreviewActions({
             className="h-[40px] w-full items-center justify-center rounded-full border border-[#15304D] bg-white"
           >
             <Text className={`${label} text-[#15304D]`}>
-              {markDoneLabel ?? 'تم البيع'}
+              {markDoneLabel ?? t('activity.ads.sold')}
             </Text>
           </TouchableOpacity>
         </View>

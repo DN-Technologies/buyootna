@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 /**
  * Manages the activity screen's transient success toast: its visibility,
  * message/subtitle text, and the fade/slide-in-then-out animation. Kept
@@ -10,7 +12,7 @@ import { Animated } from 'react-native';
 export function useActivityToast() {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState(
-    'تم تحديث بيانات الإعلان بنجاح.',
+    t('activity.ads.updated'),
   );
   const [toastSubtitle, setToastSubtitle] = useState<string | null>(null);
   const fadeAnim = useRef(new Animated.Value(0)).current;

@@ -47,6 +47,28 @@ const FINISHED = [
     'utils/planPricing.ts',
     'utils/planWallet.ts',
   ].map((file) => `src/features/individual/${file}`),
+  // Phase 4, slice 3b: the individual's activity (ads, alerts, requests),
+  // favourites, notifications and reviews
+  'src/app/(individual)/activity.tsx',
+  'src/app/(individual)/alert-matches',
+  'src/app/(individual)/notification-list.tsx',
+  ...['activity', 'favorites', 'notifications', 'request-details', 'reviews'].map(
+    (folder) => `src/features/individual/components/${folder}`,
+  ),
+  ...[
+    'useActivityFilters.ts',
+    'useActivityScreen.ts',
+    'useActivityToast.ts',
+    'useAdActions.ts',
+    'useAlertActions.ts',
+    'useAlertMatches.ts',
+    'useFeatureAd.ts',
+    'useMyAlerts.ts',
+    'useRequestActions.ts',
+    'useRequestDetails.ts',
+  ].map((file) => `src/features/individual/hooks/${file}`),
+  'src/features/individual/utils/alertCard.ts',
+  'src/features/individual/utils/alertDetails.ts',
   ...[
     'auth',
     'avatar-pill',

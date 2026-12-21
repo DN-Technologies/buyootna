@@ -8,6 +8,7 @@ import {
   FloorIcon,
 } from '@/assets/icons/home/property';
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 
 const ICON = { size: 16, color: '#6B6A6A' };
 
@@ -37,11 +38,11 @@ export default function AdPreviewSpecs({
       key: 'area',
       icon: <AreaIcon {...ICON} />,
       // No area (or 0) shows "-"
-      value: property.areaSize ? `${property.areaSize} م²` : '-',
+      value: property.areaSize ? t('activity.unit.area', { value: property.areaSize }) : '-',
     },
-    { key: 'floors', icon: <FloorIcon {...ICON} />, value: withUnit(property.floors, 'دور') },
-    { key: 'beds', icon: <BedIcon {...ICON} />, value: withUnit(property.beds, 'غرف') },
-    { key: 'baths', icon: <BathIcon {...ICON} />, value: withUnit(property.baths, 'حمام') },
+    { key: 'floors', icon: <FloorIcon {...ICON} />, value: withUnit(property.floors, t('activity.unit.floor')) },
+    { key: 'beds', icon: <BedIcon {...ICON} />, value: withUnit(property.beds, t('activity.unit.room')) },
+    { key: 'baths', icon: <BathIcon {...ICON} />, value: withUnit(property.baths, t('activity.unit.bath')) },
   ];
 
   return (

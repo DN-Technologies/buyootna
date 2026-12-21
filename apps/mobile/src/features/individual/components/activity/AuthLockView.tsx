@@ -3,6 +3,8 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface AuthLockViewProps {
   onLoginPress: () => void;
 }
@@ -14,7 +16,7 @@ export default function AuthLockView({ onLoginPress }: AuthLockViewProps) {
       <View className="flex-row items-center justify-between px-5 py-4 ">
         <View className="" />
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-          نشاطي
+          {t('more.menu.activity')}
         </Text>
         <View className="w-10 h-10" />
       </View>
@@ -28,11 +30,11 @@ export default function AuthLockView({ onLoginPress }: AuthLockViewProps) {
         </View>
 
         <Text className="mb-3 font-cairo-bold text-xl text-[#15304D] text-center">
-          تسجيل الدخول مطلوب
+          {t('activity.lock.title')}
         </Text>
 
         <Text className="mb-8 font-cairo text-[14px] leading-6 text-[#6B6A6A] text-center">
-          يرجى تسجيل الدخول إلى حسابك لتتمكن من إضافة عقاراتك وإدارة مسوداتك، ومتابعة عروضك وتنبيهاتك أولاً بأول.
+          {t('activity.lock.body')}
         </Text>
 
         <TouchableOpacity
@@ -42,7 +44,7 @@ export default function AuthLockView({ onLoginPress }: AuthLockViewProps) {
           style={styles.loginButton}
         >
           <Text className="font-cairo-semibold text-[15px] text-white">
-            تسجيل الدخول أو إنشاء حساب
+            {t('activity.lock.cta')}
           </Text>
         </TouchableOpacity>
       </View>

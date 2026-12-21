@@ -4,6 +4,7 @@ import AdImageGallery from '@/features/individual/components/activity/ads/AdImag
 import { formatAdDate } from '@/features/individual/components/activity/ads/formatAdDate';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   getArabicCategoryLabel,
@@ -55,7 +56,7 @@ export default function ActiveAdCard({
               elevation: 2,
             }}
           >
-            <Text className="font-almarai text-[12px] text-[#111111]">نشط</Text>
+            <Text className="font-almarai text-[12px] text-[#111111]">{t('activity.ads.active')}</Text>
           </LinearGradient>
         )}
 
@@ -63,7 +64,7 @@ export default function ActiveAdCard({
         {property.isPremium && (
           <View className="absolute left-4 top-4 rounded-lg bg-[#FA9E1B] px-3 py-1.5 shadow-sm">
             <Text className="font-cairo-bold text-[11px] text-[#111111]">
-              إعلان مميز
+              {t('activity.republish.featured')}
             </Text>
           </View>
         )}
@@ -76,7 +77,7 @@ export default function ActiveAdCard({
             className="absolute right-4 top-4 rounded-br-[10px] rounded-tl-[8px] rounded-tr-[10px] bg-white/80 px-3 py-[5px]"
           >
             <Text className="font-almarai text-[12px] text-[#111111]">
-              اعلان مخفي
+              {t('activity.ads.hidden')}
             </Text>
           </View>
         )}
@@ -108,11 +109,11 @@ export default function ActiveAdCard({
               {formatNumber(property.price ?? 0)}
             </Text>
             <Text className="font-cairo text-xs text-[#6B6A6A]">
-              د.ك
+              {t('more.kwd')}
             </Text>
           </View>
           <Text className="font-cairo text-xs text-[#6B6A6A]">
-            تاريخ النشر: {formatAdDate(publishedDate(property) ?? property.updatedAt)}
+            {t('activity.ads.publishedOn')} {formatAdDate(publishedDate(property) ?? property.updatedAt)}
           </Text>
         </View>
 
@@ -121,7 +122,7 @@ export default function ActiveAdCard({
           {/* Column 1: Views (Renders on far right in RTL) */}
           <View className="flex-1 items-center">
             <Text className="mb-0.5 font-cairo text-[11px] text-[#6B6A6A]">
-              عدد المشاهدات
+              {t('activity.ads.views')}
             </Text>
             <Text className="font-cairo-bold text-[14px] text-[#15304D]">
               {property.views || 0}
@@ -134,7 +135,7 @@ export default function ActiveAdCard({
           {/* Column 2: Saves (Renders in middle) */}
           <View className="flex-1 items-center">
             <Text className="mb-0.5 font-cairo text-[11px] text-[#6B6A6A]">
-              مرات الحفظ
+              {t('activity.ads.saves')}
             </Text>
             <Text className="font-cairo-bold text-[14px] text-[#15304D]">
               {property.favoritesCount ?? 0}
@@ -147,7 +148,7 @@ export default function ActiveAdCard({
           {/* Column 3: Contacts (Renders on far left in RTL) */}
           <View className="flex-1 items-center">
             <Text className="mb-0.5 font-cairo text-[11px] text-[#6B6A6A]">
-              عدد التواصل
+              {t('activity.ads.contacts')}
             </Text>
             <Text className="font-cairo-bold text-[14px] text-[#15304D]">
               {property.chatsCount ?? 0}

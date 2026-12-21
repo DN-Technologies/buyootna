@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import NotificationBellEmptyIcon from './icons/NotificationBellEmptyIcon';
@@ -22,13 +23,13 @@ export default function NotificationsEmptyState({
           className="text-center font-cairo-bold text-[16px] text-[#111111]"
           style={TEXT_DIR}
         >
-          لا توجد اشعارات حاليا
+          {t('activity.notifications.emptyTitle')}
         </Text>
         <Text
           className="text-center font-cairo-semibold text-[14px] leading-[22px] tracking-[0.28px] text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          لا توجد إشعارات حالياً. سيتم تنبيهك عند حدوث أي جديد !
+          {t('activity.notifications.emptyBody')}
         </Text>
       </View>
 
@@ -44,7 +45,7 @@ export default function NotificationsEmptyState({
               className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white"
               style={TEXT_DIR}
             >
-              استكشف الان
+              {t('activity.exploreNow')}
             </Text>
           </TouchableOpacity>
         </View>

@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { ChatIcon, HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface FavoriteCompanyCardProps {
@@ -30,7 +31,7 @@ export default function FavoriteCompanyCard({
   rating = 3.5,
   reviewsCount = 40,
   projectsCount = '+85',
-  lastActivity = 'منذ ساعة',
+  lastActivity = t('time.hoursAgo', { count: 1 }),
   logoUrl,
   isVerified = true,
   onPress,
@@ -98,7 +99,7 @@ export default function FavoriteCompanyCard({
         {/* Last Activity Column (Right) */}
         <View className="flex-1 items-center">
           <Text className="font-cairo-medium text-xs text-[#111111]">
-            اخر نشاط
+            {t('activity.favorites.lastActive')}
           </Text>
           <Text className="font-cairo text-[11px] text-[#6B6A6A]">
             {lastActivity}
@@ -114,7 +115,7 @@ export default function FavoriteCompanyCard({
             {projectsCount}
           </Text>
           <Text className="font-cairo text-[11px] text-[#6B6A6A]">
-            مشاريع مكتملة
+            {t('activity.favorites.projects')}
           </Text>
         </View>
 
@@ -130,7 +131,7 @@ export default function FavoriteCompanyCard({
             </Text>
           </View>
           <Text className="font-cairo text-[11px] text-[#6B6A6A]">
-            +{reviewsCount} تقييم
+            +{reviewsCount} {t('activity.favorites.rating')}
           </Text>
         </View>
       </View>
@@ -144,7 +145,7 @@ export default function FavoriteCompanyCard({
           className="h-10 w-1/2 items-center justify-center rounded-[24px] bg-[#15304D]"
         >
           <Text className="font-cairo-bold leading-[22px] text-sm text-white">
-            طلب عرض سعر
+            {t('activity.favorites.requestQuote')}
           </Text>
         </TouchableOpacity>
         {/* Chat Outline Button */}

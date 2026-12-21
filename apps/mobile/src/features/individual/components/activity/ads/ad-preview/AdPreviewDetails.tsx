@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 
 import { LicenseIcon, LocationIcon } from '@/assets/icons/home/property';
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 function SectionLabel({ children, spacing = 'mb-1.5' }: { children: ReactNode; spacing?: string }) {
@@ -35,7 +36,7 @@ export default function AdPreviewDetails({
     <>
       {/* Location row */}
       <View className="px-6 mb-4">
-        <SectionLabel>الموقع</SectionLabel>
+        <SectionLabel>{t('activity.ads.location')}</SectionLabel>
         <View className="flex-row items-center gap-1.5">
           <LocationIcon size={18} color="#15304D" />
           <Text className="font-cairo leading-[22px] text-sm text-[#111111] text-left">
@@ -47,7 +48,7 @@ export default function AdPreviewDetails({
       {/* Features Row */}
       {property.features && property.features.length > 0 && (
         <View className="px-6 mb-4">
-          <SectionLabel spacing="mb-2">مزايا العقار</SectionLabel>
+          <SectionLabel spacing="mb-2">{t('activity.ads.features')}</SectionLabel>
           <View className="flex-row flex-wrap gap-2">
             {property.features.map((feature: any, idx: number) => (
               <View
@@ -68,14 +69,14 @@ export default function AdPreviewDetails({
         <View className="px-6 mb-4 flex-row items-center gap-1.5">
           <LicenseIcon size={16} color="#6B6A6A" />
           <Text className="font-cairo text-xs leading-[22px] text-[#6B6A6A]">
-            رقم الآلي للعقار {property.automatedNumber}
+            {t('activity.ads.paciNumber')} {property.automatedNumber}
           </Text>
         </View>
       )}
 
       {/* Description Block */}
       <View className="px-6 mb-6">
-        <SectionLabel>الوصف</SectionLabel>
+        <SectionLabel>{t('activity.ads.description')}</SectionLabel>
         <Text
           className="font-cairo text-sm leading-6 text-[#111111]"
           style={CONTENT_TEXT}

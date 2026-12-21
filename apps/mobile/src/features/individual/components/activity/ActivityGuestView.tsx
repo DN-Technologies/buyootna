@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ActivityHeader from '@/features/individual/components/activity/ActivityHeader';
 import AuthGuardSheet from '@/shared/components/auth/AuthGuardSheet';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
+import { t } from '@/shared/i18n';
 
 export interface ActivityGuestViewProps {
   onMenuPress: () => void;
@@ -26,8 +27,8 @@ export default function ActivityGuestView({
       />
       <GuestEmptyState
         icon="send"
-        title="ابدأ رحلتك العقارية"
-        description="سجل حسابك لإدارة الإعلانات والتنبيهات وعروض الأسعار الخاصة بك"
+        title={t('activity.guest.title')}
+        description={t('activity.guest.body')}
       />
       <AuthGuardSheet ref={authSheetRef} />
     </SafeAreaView>

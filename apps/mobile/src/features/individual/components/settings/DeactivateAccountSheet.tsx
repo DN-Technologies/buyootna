@@ -9,8 +9,8 @@ import DeactivateOtpStep from '@/features/individual/components/settings/deactiv
 import DeactivateReasonsStep from '@/features/individual/components/settings/deactivate-account/DeactivateReasonsStep';
 import { maskPhoneNumber } from '@/features/individual/components/settings/deactivate-account/format';
 import { useDeactivateAccountFlow } from '@/features/individual/components/settings/deactivate-account/useDeactivateAccountFlow';
-import { useAuthStore } from '@/shared/store/useAuthStore';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export interface DeactivateAccountSheetProps {
   userPhone?: string | null;

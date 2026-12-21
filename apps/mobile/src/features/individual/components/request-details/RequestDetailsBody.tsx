@@ -13,6 +13,7 @@ import { RequestSectionCard } from '@/features/individual/components/request-det
 import RequestInfoCard from '@/features/individual/components/request-details/RequestInfoCard';
 import RequestStatusBadge from '@/features/individual/components/request-details/RequestStatusBadge';
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -35,7 +36,7 @@ export function shownOffers(request: CompanyRequestItem): RequestOffer[] {
 }
 
 const lastUpdate = (request: CompanyRequestItem) =>
-  `اخر تحديث ${formatTimeAgo(request.updatedAt ?? request.createdAt)}`;
+  t('activity.requests.lastUpdate', { ago: formatTimeAgo(request.updatedAt ?? request.createdAt) });
 
 /** Badge (left) and "last updated" (right), as under the pending title. */
 function StatusRow({ request }: { request: CompanyRequestItem }) {
@@ -67,7 +68,7 @@ function RequestSectionHeading({
           className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
           style={TEXT_DIR}
         >
-          تفاصيل الطلب
+          {t('activity.requests.requestDetails')}
         </Text>
         <Text
           className="font-cairo-medium text-[12px] leading-[14px] text-[#A0A0A0]"
@@ -103,7 +104,7 @@ function RequestFacts({
         area={area}
         muted={muted}
       />
-      <RequestSectionCard title="الوصف" muted={muted}>
+      <RequestSectionCard title={t('activity.ads.description')} muted={muted}>
         <Text
           testID="request-description"
           className="font-cairo-medium text-[13px] leading-[18px] text-[#111111]"

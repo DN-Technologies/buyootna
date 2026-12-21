@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { alertsService } from '@/shared/api/alerts.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export function useMyAlerts() {
@@ -13,7 +14,7 @@ export function useMyAlerts() {
   });
 
   const error = query.error
-    ? (query.error as any)?.response?.data?.message || 'فشل في تحميل التنبيهات'
+    ? (query.error as any)?.response?.data?.message || t('activity.alerts.loadFailed')
     : null;
 
   return {

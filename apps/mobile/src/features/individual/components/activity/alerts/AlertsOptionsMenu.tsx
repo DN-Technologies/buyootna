@@ -1,5 +1,6 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AlertsOptionsMenuProps {
@@ -16,7 +17,7 @@ export default function AlertsOptionsMenu({
   visible,
   onClose,
   onDeleteAllPress,
-  deleteAllLabel = 'حذف جميع التنبيهات',
+  deleteAllLabel = t('activity.alerts.deleteAll'),
   deleteAllTestID = 'delete-all-alerts-menu-item',
   deleteAllDisabled = false,
 }: AlertsOptionsMenuProps) {

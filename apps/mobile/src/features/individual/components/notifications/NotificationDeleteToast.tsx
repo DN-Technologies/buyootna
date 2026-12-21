@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface NotificationDeleteToastProps {
@@ -75,13 +76,13 @@ export default function NotificationDeleteToast({
         activeOpacity={0.7}
         onPress={onUndo}
         className="px-2 py-1"
-        accessibilityLabel="تراجع عن حذف الإشعار"
+        accessibilityLabel={t('activity.notifications.undoDelete')}
       >
         <Text
           className="font-cairo-bold text-[14px] text-[#15304D]"
           style={TEXT_DIR}
         >
-          تراجع
+          {t('auth.logout.undo')}
         </Text>
       </TouchableOpacity>
 
@@ -91,7 +92,7 @@ export default function NotificationDeleteToast({
           className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#111111]"
           style={TEXT_DIR}
         >
-          تم حذف الإشعار
+          {t('activity.notifications.deleted')}
         </Text>
         <Image
           source={require('@/assets/icons/success-icon.svg')}

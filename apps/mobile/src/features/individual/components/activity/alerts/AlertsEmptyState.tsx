@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import ActivityCardSkeleton from '@/shared/components/skeletons/ActivityCardSkeleton';
 import { FEATURES } from '@/shared/config/features';
+import { t } from '@/shared/i18n';
 
 export interface AlertsEmptyStateProps {
   isLoading: boolean;
@@ -102,12 +103,12 @@ export default function AlertsEmptyState({
 
       <View className="mt-4 w-full items-center">
         <Text className="font-cairo-bold text-center text-base text-[#111111]">
-          لا توجد تنبيهات حاليا
+          {t('activity.alerts.empty')}
         </Text>
         <Text className="mt-2 font-cairo-semibold text-center text-sm leading-6 tracking-[0.28px] text-[#6B6A6A]">
           {FEATURES.auctions
-            ? 'أنشئ تنبيهك المخصص الآن للعقارات أو المزادات، وسنقوم بإرسال إشعار فوري لهاتفك بمجرد توفر أي عقار يطابق مواصفاتك تماماً.'
-            : 'أنشئ تنبيهك المخصص الآن للعقارات، وسنقوم بإرسال إشعار فوري لهاتفك بمجرد توفر أي عقار يطابق مواصفاتك تماماً.'}
+            ? t('activity.alerts.emptyHintAuctions')
+            : t('activity.alerts.emptyHint')}
         </Text>
       </View>
 
@@ -116,11 +117,11 @@ export default function AlertsEmptyState({
         onPress={handlePress}
         testID="create-first-alert-btn"
         accessibilityRole="button"
-        accessibilityLabel="أنشئ تنبيهك الأول الآن"
+        accessibilityLabel={t('activity.alerts.createFirst')}
         className="mt-6 h-11 w-full items-center justify-center rounded-full bg-[#15304D] px-5"
       >
         <Text className="font-cairo-semibold leading-[22px] text-sm text-white">
-          أنشئ تنبيهك الأول الآن
+          {t('activity.alerts.createFirst')}
         </Text>
       </TouchableOpacity>
     </View>

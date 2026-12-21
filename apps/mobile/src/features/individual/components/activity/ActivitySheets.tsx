@@ -24,6 +24,7 @@ import type { useAdActions } from '@/features/individual/hooks/useAdActions';
 import type { useAlertActions } from '@/features/individual/hooks/useAlertActions';
 import type { useRequestActions } from '@/features/individual/hooks/useRequestActions';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
+import { t } from '@/shared/i18n';
 
 export interface ActivitySheetsProps {
   adActions: ReturnType<typeof useAdActions>;
@@ -91,9 +92,9 @@ export default function ActivitySheets({
       <DeleteConfirmationSheet
         ref={adActions.deleteAllSheetRef}
         onConfirm={adActions.handleConfirmDeleteAll}
-        title="هل أنت متأكد من حذف جميع الإعلانات؟"
-        description={`سيتم حذف ${adActions.listedAdsCount} إعلان ولن تظهر للمستخدمين بعد الآن، وسيتم فقدان مدة التميز المتبقية`}
-        confirmLabel="حذف جميع الإعلانات"
+        title={t('activity.ads.deleteAllTitle')}
+        description={t('activity.ads.deleteAllBody', { count: adActions.listedAdsCount })}
+        confirmLabel={t('activity.ads.deleteAll')}
         skipReasonStep
       />
 
@@ -109,9 +110,9 @@ export default function ActivitySheets({
         ref={alertActions.alertDeleteSheetRef}
         onConfirm={alertActions.handleConfirmDeleteAlert}
         onCancel={alertActions.handleCancelDeleteAlert}
-        title="هل أنت متأكد من حذف التنبيه؟"
-        description="لن تصلك إشعارات بعد الآن بخصوص هذا التنبيه"
-        confirmLabel="حذف التنبيه"
+        title={t('activity.alerts.deleteTitle')}
+        description={t('activity.alerts.deleteBody')}
+        confirmLabel={t('activity.alerts.delete')}
         skipReasonStep
       />
 
@@ -161,9 +162,9 @@ export default function ActivitySheets({
         variant="danger"
         icon={<TrashLargeIcon />}
         iconBackground="#FFEBEB"
-        title="هل أنت متأكد من حذف جميع عروضك؟"
-        description="سيتم حذف جميع عروضك،ولن تتمكن الشركات من التواصل."
-        confirmLabel="حذف العروض"
+        title={t('activity.requests.deleteAllTitle')}
+        description={t('activity.requests.deleteAllBody')}
+        confirmLabel={t('activity.requests.deleteAllConfirm')}
         onConfirm={requestActions.handleConfirmDeleteAll}
       />
 
@@ -176,7 +177,7 @@ export default function ActivitySheets({
       {/* --- Sort Ads Bottom Sheet --- */}
       <RadioSelectionSheet
         ref={sortSheetRef}
-        title="الترتيب حسب"
+        title={t('common.sortBy')}
         options={AD_SORT_OPTIONS}
         selectedValue={sortBy}
         onSelect={(value) => onSortChange(value as AdSortBy)}
@@ -187,7 +188,7 @@ export default function ActivitySheets({
           Figma sheet; the status chips stay on the screen --- */}
       <RadioSelectionSheet
         ref={filterSheetRef}
-        title="تصفية البحث"
+        title={t('activity.filterTitle')}
         options={AD_DEAL_OPTIONS}
         selectedValue={dealFilter}
         onSelect={(value) => onDealFilterChange(value as AdDealFilter)}

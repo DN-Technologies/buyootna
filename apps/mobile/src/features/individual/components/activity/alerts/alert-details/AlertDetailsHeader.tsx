@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import AlertToggle from '@/features/individual/components/activity/alerts/alert-card/AlertToggle';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AlertDetailsHeaderProps {
@@ -39,7 +40,7 @@ export default function AlertDetailsHeader({
           onPress={onClose}
           activeOpacity={0.7}
           className="size-8 items-center justify-center rounded-full"
-          accessibilityLabel="إغلاق تفاصيل التنبيه"
+          accessibilityLabel={t('activity.alerts.closeDetails')}
           testID="alert-details-close-btn"
         >
           <Feather name="x" size={20} color="#111111" />

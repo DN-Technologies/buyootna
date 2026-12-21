@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { FeaturePackage } from '@/shared/api/payments.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface FeaturePackageOptionProps {
@@ -36,7 +37,7 @@ export default function FeaturePackageOption({
           {pkg.label}
         </Text>
         <Text className="font-cairo-bold text-[16px] text-[#15304D]">
-          {`${pkg.price} د.ك`}
+          {t('common.amountKwd', { amount: pkg.price })}
         </Text>
       </View>
 

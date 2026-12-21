@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { ActivityFilterType, FilterPill } from '@/features/individual/components/activity/ActivityFilterPills';
 import type { AdDealFilter } from '@/features/individual/components/activity/constants';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 
 export type ActivitySortBy = 'NEWEST' | 'PRICE_ASC' | 'PRICE_DESC';
 
@@ -43,11 +44,11 @@ export function useActivityFilters(
 
     // Reading order (right to left in the app's RTL layout)
     return [
-      { id: 'ALL', label: `الكل (${allCount})` },
-      { id: 'ACTIVE', label: `نشطة (${activeCount})` },
-      { id: 'PREMIUM', label: `مميزة (${premiumCount})` },
-      { id: 'DRAFT', label: `مسودة (${draftCount})` },
-      { id: 'ARCHIVED', label: `مؤرشفة (${archivedCount})` },
+      { id: 'ALL', label: t('activity.filter.all', { n: allCount }) },
+      { id: 'ACTIVE', label: t('activity.filter.active', { n: activeCount }) },
+      { id: 'PREMIUM', label: t('activity.filter.premium', { n: premiumCount }) },
+      { id: 'DRAFT', label: t('activity.filter.draft', { n: draftCount }) },
+      { id: 'ARCHIVED', label: t('activity.filter.archived', { n: archivedCount }) },
     ];
   }, [data]);
 

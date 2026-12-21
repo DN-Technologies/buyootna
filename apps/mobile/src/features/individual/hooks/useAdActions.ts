@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import apiClient from '@/shared/api/api';
 import { useDraftPublish } from '@/shared/hooks/properties/useDraftPublish';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { startNewAd } from '@/shared/navigation/newAdLauncher';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -169,7 +170,7 @@ export function useAdActions({
   };
 
   const handleFeatureSuccess = () => {
-    triggerToast('تم تمييز إعلانك بنجاح', 'تم تفعيل التميز لهذا الإعلان');
+    triggerToast(t('activity.ads.featuredTitle'), t('activity.ads.featuredBody'));
     refetch();
   };
 
@@ -183,7 +184,7 @@ export function useAdActions({
     setPropertyToDelete(null);
     if (!propertyId) {
       // Never close the sheet as if something happened when nothing did
-      showAlert('خطأ', 'تعذر تحديد الإعلان المراد حذفه. حاول مرة أخرى.');
+      showAlert(t('common.error'), t('activity.ads.deleteWhich'));
       return;
     }
     const restore = removeFromCache([propertyId]);
@@ -191,11 +192,11 @@ export function useAdActions({
       await apiClient.delete(`/properties/${propertyId}`, {
         data: reason ? { reason } : undefined,
       });
-      triggerToast('تم حذف الاعلان بنجاح.');
+      triggerToast(t('activity.ads.deleted'));
     } catch (err) {
       console.error('Error deleting property:', err);
       restore();
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في حذف الإعلان'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.ads.deleteFailed')));
     } finally {
       refetch();
     }
@@ -210,15 +211,15 @@ export function useAdActions({
     );
     const failed = results.filter((r) => r.status === 'rejected').length;
     if (failed === 0) {
-      triggerToast('تم حذف جميع الإعلانات بنجاح.');
+      triggerToast(t('activity.ads.deletedAll'));
     } else {
       // Put the list back; the refetch below removes the ones that did go
       restore();
       showAlert(
-        'خطأ',
+        t('common.error'),
         failed === ids.length
-          ? 'فشل في حذف الإعلانات'
-          : `تعذر حذف ${failed} من ${ids.length} إعلانات`,
+          ? t('activity.ads.deleteAllFailed')
+          : t('activity.ads.deletePartial', { failed, total: ids.length }),
       );
     }
     refetch();
@@ -229,10 +230,10 @@ export function useAdActions({
     const restore = updateHiddenInCache([id], hide);
     try {
       await apiClient.patch(`/properties/${id}`, { isHidden: hide });
-      triggerToast(hide ? 'تم إخفاء الإعلان بنجاح' : 'تم إظهار الإعلان بنجاح');
+      triggerToast(hide ? t('activity.ads.hiddenOne') : t('activity.ads.shownOne'));
     } catch (err) {
       restore();
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في تحديث حالة الإعلان'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.ads.updateFailed')));
     } finally {
       refetch();
     }
@@ -253,21 +254,21 @@ export function useAdActions({
       if (failed === 0) {
         triggerToast(
           targetIsHidden
-            ? 'تم إخفاء جميع الإعلانات بنجاح'
-            : 'تم إظهار جميع الإعلانات بنجاح',
+            ? t('activity.ads.hiddenAll')
+            : t('activity.ads.shownAll'),
         );
       } else {
         restore();
         showAlert(
-          'خطأ',
+          t('common.error'),
           failed === ids.length
-            ? 'فشل في تحديث حالة الإعلانات'
-            : `تعذر تحديث حالة ${failed} من ${ids.length} إعلانات`,
+            ? t('activity.ads.updateAllFailed')
+            : t('activity.ads.updatePartial', { failed, total: ids.length }),
         );
       }
     } catch (err) {
       restore();
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في تحديث حالة الإعلانات'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.ads.updateAllFailed')));
     } finally {
       refetch();
     }
@@ -280,7 +281,7 @@ export function useAdActions({
   // «نشر» on a draft goes through the package step (see useDraftPublish)
   const draftPublish = useDraftPublish({
     onPublished: () => {
-      triggerToast('تم نشر الإعلان بنجاح.');
+      triggerToast(t('activity.ads.published'));
       refetch();
     },
   });

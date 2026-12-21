@@ -3,6 +3,7 @@ import { TouchableOpacity, View } from 'react-native';
 
 import { RequestSectionCard } from '@/features/individual/components/request-details/RequestCard';
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
+import { t } from '@/shared/i18n';
 
 /** مرفقات: the request's photos, three per row; tap opens the full-screen viewer. */
 export default function RequestAttachmentsCard({
@@ -16,14 +17,14 @@ export default function RequestAttachmentsCard({
   if (!images.length) return null;
 
   return (
-    <RequestSectionCard title="مرفقات" muted={muted}>
+    <RequestSectionCard title={t('activity.requests.attachments')} muted={muted}>
       <View className="flex-row flex-wrap gap-2">
         {images.map((uri, index) => (
           <TouchableOpacity
             key={`${uri}-${index}`}
             testID={`request-attachment-${index}`}
             accessibilityRole="imagebutton"
-            accessibilityLabel={`عرض المرفق ${index + 1}`}
+            accessibilityLabel={t('activity.requests.viewAttachment', { number: index + 1 })}
             activeOpacity={0.85}
             onPress={() => open(images, index)}
             className="h-[52px] overflow-hidden rounded-[2px]"

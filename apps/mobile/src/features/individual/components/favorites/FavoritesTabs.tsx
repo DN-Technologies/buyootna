@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export type FavoritesTab = 'properties' | 'companies' | 'offices';
 
 interface FavoritesTabsProps {
@@ -12,9 +14,9 @@ export default function FavoritesTabs({
   onTabChange,
 }: FavoritesTabsProps) {
   const tabs: { key: FavoritesTab; label: string }[] = [
-    { key: 'properties', label: 'عقارات' },
-    { key: 'companies', label: 'شركات' },
-    { key: 'offices', label: 'مكاتب' },
+    { key: 'properties', label: t('activity.favorites.tab.properties') },
+    { key: 'companies', label: t('activity.favorites.tab.companies') },
+    { key: 'offices', label: t('activity.favorites.tab.offices') },
   ];
 
   return (

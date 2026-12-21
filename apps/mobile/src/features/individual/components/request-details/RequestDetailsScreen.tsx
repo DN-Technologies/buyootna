@@ -18,6 +18,7 @@ import { useActivityToast } from '@/features/individual/hooks/useActivityToast';
 import { useRequestDetails } from '@/features/individual/hooks/useRequestDetails';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import RequestDetailsSkeleton from '@/shared/components/skeletons/RequestDetailsSkeleton';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -76,7 +77,7 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
       await action();
       return true;
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, failure));
+      showAlert(t('common.error'), getApiErrorMessage(err, failure));
       return false;
     }
   };
@@ -84,29 +85,29 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
   const handleConfirmAccept = async () => {
     if (!request) return;
     if (
-      await run(() => companyRequestsService.acceptOffer(request.id, offerIdOf(decidingOffer)), 'فشل في قبول العرض')
+      await run(() => companyRequestsService.acceptOffer(request.id, offerIdOf(decidingOffer)), t('activity.requests.acceptFailed'))
     ) {
-      triggerToast('تم قبول العرض بنجاح');
+      triggerToast(t('activity.requests.accepted'));
     }
     refetch();
   };
 
   const handleConfirmReject = async () => {
     if (!request) return;
-    await run(() => companyRequestsService.rejectOffer(request.id, offerIdOf(decidingOffer)), 'فشل في رفض العرض');
+    await run(() => companyRequestsService.rejectOffer(request.id, offerIdOf(decidingOffer)), t('activity.requests.rejectFailed'));
     refetch();
   };
 
   const handleConfirmDelete = async () => {
     if (!request) return;
-    if (await run(() => companyRequestsService.remove(request.id), 'فشل في حذف الطلب')) {
+    if (await run(() => companyRequestsService.remove(request.id), t('activity.requests.deleteFailed'))) {
       router.back();
     }
   };
 
   const providerName = decidingOffer?.provider.name ?? '';
   const priceText =
-    decidingOffer?.price != null ? ` مقابل ${formatNumber(decidingOffer.price)} د.ك` : '';
+    decidingOffer?.price != null ? t('activity.requests.forPrice', { price: formatNumber(decidingOffer.price) }) : '';
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
@@ -124,7 +125,7 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
               testID="request-details-error"
               className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
             >
-              {error ?? 'الطلب غير موجود'}
+              {error ?? t('activity.requests.notFound')}
             </Text>
           </View>
         )
@@ -166,9 +167,9 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
 
       <ConfirmActionSheet
         ref={acceptSheetRef}
-        title="هل انت متأكد من قبول العرض ؟"
-        description={`سيتم قبول عرض شركة “${providerName}”${priceText}، وسيتم مشاركة معلومات التواصل مع الشركة بعد تأكيد القبول.`}
-        confirmLabel="تأكيد القبول"
+        title={t('activity.requests.acceptTitle')}
+        description={t('activity.requests.acceptBody', { name: providerName, price: priceText })}
+        confirmLabel={t('activity.requests.acceptConfirm')}
         onConfirm={handleConfirmAccept}
       />
 
@@ -177,9 +178,9 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
         variant="danger"
         icon={<WarningTriangleIcon />}
         iconBackground="#F9FAFE"
-        title={`هل انت متأكد من رفض عرض شركة ${providerName}؟`}
-        description="لن تتمكن من قبول هذا العرض أو استعادة بياناته مجدداً."
-        confirmLabel="رفض العرض"
+        title={t('activity.requests.rejectTitle', { name: providerName })}
+        description={t('activity.requests.rejectBody')}
+        confirmLabel={t('activity.requests.reject')}
         onConfirm={handleConfirmReject}
       />
 
@@ -188,9 +189,9 @@ export default function RequestDetailsScreen({ id }: { id?: string }) {
         variant="danger"
         icon={<WarningTriangleIcon />}
         iconBackground="#FFEBEB"
-        title={`هل انت متأكد من حذف عرض ${request?.title ?? ''}؟`}
-        description="بحذف العرض ستفقد جميع الداتا، لن تتمكن من الوصول لهذا العرض مجددا واستقبال أي ردود."
-        confirmLabel="تأكيد الحذف"
+        title={t('activity.requests.deleteTitle', { title: request?.title ?? '' })}
+        description={t('activity.requests.deleteBody')}
+        confirmLabel={t('activity.requests.deleteConfirm')}
         onConfirm={handleConfirmDelete}
       />
 

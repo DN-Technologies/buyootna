@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SortingIcon } from '@/assets/icons/activity';
 import { FilterHorizontalIcon } from '@/assets/icons/home/header';
+import { t } from '@/shared/i18n';
 
 export interface ActivityTab<T extends string = string> {
   id: T;
@@ -64,7 +65,7 @@ export default function ActivityTabsRow<T extends string>({
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onFilterPress}
-          accessibilityLabel="تصفية البحث"
+          accessibilityLabel={t('activity.filterTitle')}
           className="h-[45px] w-[45px] items-center justify-center rounded-full border border-gray-100 bg-[#F8FAFC]"
         >
           <FilterHorizontalIcon size={18} color="#111111" />

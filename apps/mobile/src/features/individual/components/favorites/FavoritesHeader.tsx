@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface FavoritesHeaderProps {
@@ -36,7 +37,7 @@ export default function FavoritesHeader({
 
       {/* Screen Title */}
       <Text className="font-cairo-semibold text-lg text-[#111111]">
-        المفضلة
+        {t('activity.favorites.title')}
       </Text>
 
       {/* Options Button on Left */}

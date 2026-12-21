@@ -11,6 +11,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface InfoCellProps {
@@ -69,7 +70,7 @@ export default function RequestInfoCard({
       <View className="flex-row items-center gap-[27px]">
         <View className="flex-1">
           <InfoCell
-            label="رقم الطلب"
+            label={t('activity.requests.numberLabel')}
             value={requestNumber}
             muted={muted}
             testID="request-info-number"
@@ -82,7 +83,7 @@ export default function RequestInfoCard({
         </View>
         <View className="w-[157px]">
           <InfoCell
-            label="تاريخ الطلب"
+            label={t('activity.requests.date')}
             value={date}
             muted={muted}
             icon={<WalletOutlineIcon size={11.3} />}
@@ -95,7 +96,7 @@ export default function RequestInfoCard({
       <View className="flex-row items-center gap-[27px]">
         <View className="flex-1">
           <InfoCell
-            label="نوع الخدمة"
+            label={t('activity.requests.serviceType')}
             value={service || '-'}
             muted={muted}
             icon={<BuildOutlineIcon />}
@@ -105,7 +106,7 @@ export default function RequestInfoCard({
             took the whole row on Android and squeezed نوع الخدمة to nothing */}
         <View className="w-[157px]">
           <InfoCell
-            label="نطاق السعر"
+            label={t('activity.requests.priceRange')}
             value={priceRange || '-'}
             muted={muted}
             icon={<OrderOutlineIcon size={12.13} />}
@@ -116,7 +117,7 @@ export default function RequestInfoCard({
       <CardDivider />
 
       <InfoCell
-        label="المنطقة"
+        label={t('activity.alerts.area')}
         value={area || '-'}
         muted={muted}
         icon={<PinOutlineIcon size={12.67} />}
