@@ -3,7 +3,7 @@
 //   users, identity, legacy-profiles, locations, notifications, billing,
 //   company-subscriptions, properties, favorites, alerts, reviews, chat,
 //   stories, reels, company-requests, blocks, reports, admin, social-account,
-//   docs, testing, faq; shared enums in enums.prisma.
+//   docs, testing, faq, analytics; shared enums in enums.prisma.
 
 generator client {
   provider = "prisma-client-js"

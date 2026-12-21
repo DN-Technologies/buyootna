@@ -4,6 +4,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { IdentityType, User, Identity } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { PresenceService } from '../../../core/trust-signals/presence.service';
+import { ActivityService } from '../../analytics/activity/activity.service';
 import { jwtSecret } from 'src/core/utils/jwt-secret';
 
 export interface JwtPayload {
@@ -39,6 +40,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     private readonly prisma: PrismaService,
     @Optional() private readonly presence?: PresenceService,
+    @Optional() private readonly activity?: ActivityService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
@@ -140,6 +142,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
     // Feeds the public activity badge (throttled, never blocks the request)
     this.presence?.touch(identity.id);
+    // «النشاط اليومي» for DAU / MAU (in memory after the day's first
+    // request; never blocks or fails the request)
+    this.activity?.record({
+      userId: user.id,
+      identityId: identity.id,
+      identityType: identity.type,
+    });
 
     return {
       userId: user.id,

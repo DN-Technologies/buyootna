@@ -43,6 +43,8 @@ import { InvoicesModule } from './features/invoices/invoices.module';
 import { PaymentsModule } from './features/payments/payments.module';
 import { ReviewsModule } from './features/reviews/reviews.module';
 import { AdminModule } from './features/admin/admin.module';
+import { AdminAnalyticsModule } from './features/admin/analytics/admin-analytics.module';
+import { AnalyticsModule } from './features/analytics/analytics.module';
 import { AdminAccessModule } from './features/admin/access/admin-access.module';
 import { IdentitiesModule } from './features/identities/identities.module';
 import { ReportsModule } from './features/reports/reports.module';
@@ -122,6 +124,8 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     PaymentsModule,
     ReviewsModule,
     AdminModule,
+    AdminAnalyticsModule,
+    AnalyticsModule,
     IdentitiesModule,
     CompaniesModule,
     ReportsModule,

@@ -1777,5 +1777,48 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/official-reserved-names",
     },
+    {
+      id: "admin-activity-days",
+      title: {
+        en: "«النشاط اليومي»: daily, weekly and monthly active users (Kuwait days)",
+        ar: "«النشاط اليومي»: النشطون يومياً وأسبوعياً وشهرياً (بتوقيت الكويت)",
+      },
+      priority: "P1",
+      story: {
+        en: "A new page under نظرة عامة › النشاط اليومي (/activity) reads GET /admin/analytics/activity. Four cards (active today, weekly, monthly, stickiness), a line chart (daily / weekly / monthly) and a table, newest day first, for 7, 30 or 90 days. Each number can be shown per account (الحسابات: one person, however many personas) or per persona (الملفات: individual, company, office and provider each count, broken down by type in the table), because owner decision D5 is still open. Every number has an ⓘ with its definition. Days are Kuwait days, midnight to midnight. Admin accounts are left out. A banner says the history starts on the day this shipped: there is nothing to backfill from, because the old «آخر ظهور» is overwritten each time. Before that day the table says «لا توجد بيانات: قبل بدء السجل» rather than showing 0. Weekly appears once there are 7 days of history, and monthly and stickiness once there are 28.",
+        ar: "صفحة جديدة في نظرة عامة › النشاط اليومي (/activity) تقرأ GET /admin/analytics/activity. فيها أربع بطاقات (النشطون اليوم، أسبوعياً، شهرياً، الالتصاق) ومخطط خطي (يومياً / أسبوعياً / شهرياً) وجدول، الأحدث أولاً، لمدة 7 أو 30 أو 90 يوماً. ويمكن عرض كل رقم حسب الحساب (الحسابات: شخص واحد مهما كان عدد ملفاته) أو حسب الملف (الملفات: الفرد والشركة والمكتب والمزود يُعدّ كل منها، مع التفصيل حسب النوع في الجدول)، لأن قرار المالك D5 لم يُحسم بعد. ولكل رقم ⓘ بتعريفه. الأيام بتوقيت الكويت من منتصف الليل إلى منتصف الليل. وحسابات المشرفين مستبعدة. وتقول لافتة إن السجل يبدأ يوم إطلاق الميزة: لا يوجد ما يُسترجع، لأن «آخر ظهور» القديم يُستبدل كل مرة. وقبل ذلك اليوم يقول الجدول «لا توجد بيانات: قبل بدء السجل» بدل أن يعرض 0. ويظهر الرقم الأسبوعي بعد 7 أيام من السجل، والشهري والالتصاق بعد 28 يوماً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Needs the «growth.analytics.view» permission (the built-in roles that have it: Owner, Admin, Analyst and View only): without it the menu item is hidden and GET /admin/analytics/activity answers 403.",
+          "On the day it ships: the banner gives that day, today's row says «(حتى الآن)», and weekly / monthly / stickiness show «—» with «السجل أقصر من 7 أيام» and «السجل أقصر من 28 يوماً».",
+          "Use the app on Beta with two personas of one account: «يومياً» goes up by 1 under الحسابات and by 2 under الملفات.",
+          "Use the admin panel only, with an admin account: no number changes.",
+          "Every card and every column header has an ⓘ that shows its definition on hover.",
+          "Days before the history started read «لا توجد بيانات: قبل بدء السجل», never 0.",
+        ],
+        ar: [
+          "تحتاج صلاحية «growth.analytics.view» (الأدوار الجاهزة التي تملكها: المالك والمدير العام والمحلل والمشاهدة فقط): بدونها يختفي البند من القائمة ويعيد GET /admin/analytics/activity الرمز 403.",
+          "يوم الإطلاق: تذكر اللافتة ذلك اليوم، وصف اليوم يقول «(حتى الآن)»، والأسبوعي والشهري والالتصاق «—» مع «السجل أقصر من 7 أيام» و«السجل أقصر من 28 يوماً».",
+          "استخدم التطبيق على Beta بملفين لحساب واحد: يزيد «يومياً» 1 في الحسابات و2 في الملفات.",
+          "استخدم لوحة التحكم وحدها بحساب مشرف: لا يتغير أي رقم.",
+          "لكل بطاقة وكل عنوان عمود ⓘ يعرض تعريفه عند المرور عليه.",
+          "الأيام قبل بدء السجل تقول «لا توجد بيانات: قبل بدء السجل» ولا تعرض 0 أبداً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: open النشاط اليومي, note today's numbers, open Buyootna Beta with a non-admin tester and switch persona once, wait a minute, reload: الحسابات +1 and الملفات +2.",
+          "Switch 7 أيام / 30 يوماً / 90 يوماً and الحسابات / الملفات; the chart and table follow.",
+          "After 23:59 Kuwait time, use the app again: the activity shows on the new day's row.",
+        ],
+        ar: [
+          "على admin.dev: افتح النشاط اليومي ودوّن أرقام اليوم، ثم افتح Buyootna Beta بمختبر غير مشرف وبدّل الملف مرة، وانتظر دقيقة وأعد التحميل: الحسابات +1 والملفات +2.",
+          "بدّل بين 7 أيام / 30 يوماً / 90 يوماً وبين الحسابات / الملفات؛ يتبعها المخطط والجدول.",
+          "بعد 23:59 بتوقيت الكويت استخدم التطبيق مرة أخرى: يظهر النشاط في صف اليوم الجديد.",
+        ],
+      },
+      updatedIn: "feat/admin-activity-days",
+    },
   ],
 };

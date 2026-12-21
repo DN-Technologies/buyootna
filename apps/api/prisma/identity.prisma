@@ -45,6 +45,8 @@ model Identity {
 
   // Devices currently using this persona
   activeOnSessions     Session[]
+  // «النشاط اليومي»: one row per Kuwait day this persona was active
+  activityDays         ActivityDay[]
   // A company's «طلب التوثيق» (licence review for the «موثق» badge)
   verificationRequests CompanyVerificationRequest[]
 

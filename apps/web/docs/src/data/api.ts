@@ -2832,6 +2832,47 @@ export const api: DocSection = {
       updatedIn: "fix/office-manage-services",
     },
     {
+      id: "api-admin-activity-days",
+      title: {
+        en: "Daily activity history (ActivityDay) and GET /admin/analytics/activity",
+        ar: "سجل النشاط اليومي (ActivityDay) و GET /admin/analytics/activity",
+      },
+      priority: "P1",
+      story: {
+        en: "The API writes one ActivityDay row per persona per Kuwait day (UTC+3). The row is created on the persona's first authenticated request or chat-socket connect that day. Further requests only bump a counter in memory, and each API instance writes all its counters in one batched statement a minute (requests, lastAt). The row keeps day, userId, identityId, the persona type, first and last time seen, the request count, and the X-Device-Platform / X-App-Version headers when the app sends them. It never stores an IP address, a device id or a model. Writes are fire-and-forget: a failed write is logged and retried with the next batch, and it never slows or fails the request. The rows go when their account is deleted. A job at 04:30 Kuwait deletes rows older than 25 months (D8, provisional). GET /admin/analytics/activity?from=&to= (YYYY-MM-DD Kuwait days, default the last 30, at most 92, `to` capped at today) is read only, behind the admin guard. Per day it returns DAU, WAU (7 days), MAU (28 days), stickiness (DAU ÷ MAU) and new vs returning (created that Kuwait day or earlier), per account and per persona, plus personas by type. Admin accounts are excluded. Values are null, not 0, before historyStartsOn, and WAU / MAU / stickiness are null until their window is fully covered by history.",
+        ar: "يكتب الـ API صفاً واحداً في ActivityDay لكل ملف في كل يوم بتوقيت الكويت (UTC+3). يُنشأ الصف عند أول طلب مسجّل الدخول أو اتصال بمقبس المحادثات في ذلك اليوم. والطلبات اللاحقة ترفع عدّاداً في الذاكرة فقط، وكل نسخة من الـ API تكتب عدّاداتها كلها في عملية واحدة كل دقيقة (requests وlastAt). يحفظ الصف اليوم وuserId وidentityId ونوع الملف وأول وآخر ظهور وعدد الطلبات، وترويستي X-Device-Platform وX-App-Version حين يرسلهما التطبيق. ولا يحفظ أبداً عنوان IP أو معرّف الجهاز أو طرازه. الكتابة لا تُنتظر: الفشل يُسجَّل ويُعاد مع الدفعة التالية، ولا يبطئ الطلب ولا يفشله. وتُحذف الصفوف مع حذف حسابها. ومهمة الساعة 04:30 بتوقيت الكويت تحذف ما هو أقدم من 25 شهراً (D8، مؤقت). أما GET /admin/analytics/activity?from=&to= (أيام الكويت بصيغة YYYY-MM-DD، الافتراضي آخر 30، والحد 92، و`to` لا يتجاوز اليوم) فللقراءة فقط وخلف حارس المشرف. ويعيد لكل يوم: النشطين يومياً وأسبوعياً (7 أيام) وشهرياً (28 يوماً) والالتصاق (اليومي ÷ الشهري) والجدد مقابل العائدين (أُنشئ في يوم الكويت نفسه أو قبله)، حسب الحساب وحسب الملف، مع الملفات حسب النوع. وحسابات المشرفين مستبعدة. والقيم null لا 0 قبل historyStartsOn، والأسبوعي والشهري والالتصاق null حتى تغطي نافذتها السجل كاملاً.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Two requests from one persona at 23:55 and 00:05 Kuwait time make two rows, on two days.",
+          "A hundred requests in a minute from one persona make one row with requests = 100 after the next minute's batch, and one write for that persona on the request path.",
+          "With the database briefly unreachable, authenticated requests still answer normally; the API log shows «Could not save», and the numbers arrive once it is back.",
+          "A non-admin token on GET /admin/analytics/activity is 403, no token 401.",
+          "from after to, an invalid date such as 2026-02-30, or a range over 92 days is 400.",
+          "The ActivityDay table has exactly the columns day, identityId, userId, identityType, firstAt, lastAt, requests, platform and appVersion.",
+        ],
+        ar: [
+          "طلبان من ملف واحد الساعة 23:55 و00:05 بتوقيت الكويت ينشئان صفين في يومين.",
+          "مئة طلب في دقيقة من ملف واحد تنتج صفاً واحداً فيه requests = 100 بعد دفعة الدقيقة التالية، وكتابة واحدة لهذا الملف أثناء الطلبات.",
+          "إذا تعذّر الوصول لقاعدة البيانات لحظات تبقى الطلبات المسجّلة تعمل عادياً، ويظهر في سجل الـ API «Could not save»، وتصل الأرقام حين تعود.",
+          "رمز غير مشرف على GET /admin/analytics/activity يعيد 403، وبلا رمز 401.",
+          "from بعد to أو تاريخ غير صحيح مثل 2026-02-30 أو مدة فوق 92 يوماً يعيد 400.",
+          "جدول ActivityDay فيه بالضبط الأعمدة day وidentityId وuserId وidentityType وfirstAt وlastAt وrequests وplatform وappVersion.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server: call any authenticated route with a tester token, wait a minute, then curl GET /admin/analytics/activity with an admin token: today's dau rose.",
+          "Automated: activity.service.spec.ts, activity-retention.service.spec.ts, admin-activity.service.spec.ts, chat.gateway.activity.spec.ts; against a throwaway Postgres, verify-activity-days.spec.ts (VERIFY_ACTIVITY_DB).",
+        ],
+        ar: [
+          "على خادم التطوير: استدعِ أي مسار مسجّل الدخول برمز مختبر، وانتظر دقيقة، ثم GET /admin/analytics/activity برمز مشرف: ارتفع dau اليوم.",
+          "آلياً: activity.service.spec.ts وactivity-retention.service.spec.ts وadmin-activity.service.spec.ts وchat.gateway.activity.spec.ts؛ وعلى Postgres مؤقت verify-activity-days.spec.ts (VERIFY_ACTIVITY_DB).",
+        ],
+      },
+      updatedIn: "feat/admin-activity-days",
+    },
+    {
       id: "api-reserved-names",
       title: {
         en: "Names reserved for Buyootna («بيوتنا», \"Buyootna\", «دعم بيوتنا», «إدارة بيوتنا»)",

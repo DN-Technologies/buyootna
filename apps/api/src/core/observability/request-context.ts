@@ -1,7 +1,14 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
+/** The app build a request came from (the mobile app's headers). */
+export interface ClientBuild {
+  platform: string | null;
+  appVersion: string | null;
+}
+
 interface RequestContext {
   requestId: string;
+  client?: ClientBuild;
   // Who sent the request (req.ip honours `trust proxy`), for the admin audit log
   ip?: string;
   userAgent?: string;
@@ -23,6 +30,11 @@ export function runWithRequestId<T>(
 /** The id of the request being handled, if any (none at startup or in jobs). */
 export function currentRequestId(): string | undefined {
   return storage.getStore()?.requestId;
+}
+
+/** The app build of the request being handled, if it sent one. */
+export function currentClientBuild(): ClientBuild | undefined {
+  return storage.getStore()?.client;
 }
 
 /** The caller's IP and user agent, if a request is being handled. */

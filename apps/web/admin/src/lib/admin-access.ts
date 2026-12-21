@@ -114,6 +114,7 @@ export async function fetchMyFlags(): Promise<Record<string, boolean>> {
  */
 const PAGE_PERMISSIONS: { prefix: string; exact?: boolean; permission: AdminPermission }[] = [
   { prefix: '/', exact: true, permission: 'dashboard.view' },
+  { prefix: '/activity', permission: 'growth.analytics.view' },
   { prefix: '/users', permission: 'users.view' },
   { prefix: '/verifications', permission: 'verifications.view' },
   { prefix: '/billing', permission: 'billing.view' },

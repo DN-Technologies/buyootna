@@ -1,0 +1,35 @@
+// Usage analytics (plan: super-admin, P0-5). The admin reads these; the API
+// writes them. No IP address, device id or device model is ever stored here.
+
+// «النشاط اليومي»: one row per persona per Kuwait day (Asia/Kuwait, UTC+3,
+// no daylight saving), written by the API on the persona's first
+// authenticated request or chat-socket connect that day, then topped up in
+// one batched write a minute (requests, lastAt). History starts on the day
+// this shipped: Identity.lastSeenAt and Session.lastActive are overwritten,
+// so there is nothing earlier to backfill from. Rows older than 25 months are
+// deleted nightly (owner decision D8, provisional).
+model ActivityDay {
+  // The Kuwait calendar day
+  day          DateTime     @db.Date
+  identityId   String
+  // The account (denormalised; the persona cascades with its account)
+  userId       String
+  identityType IdentityType
+  // First and last time this persona was seen that day (UTC instants)
+  firstAt      DateTime
+  lastAt       DateTime
+  // Authenticated requests and socket connects that day
+  requests     Int          @default(1)
+  // From the app's X-Device-Platform / X-App-Version headers; null for the
+  // web portals and the chat socket, which don't send them
+  platform     String?
+  appVersion   String?
+
+  identity Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+
+  // One row per persona per day; the day index serves the range reads and
+  // the retention delete
+  @@id([identityId, day])
+  @@index([day])
+  @@index([userId, day])
+}

@@ -5,6 +5,7 @@ import {
   OnGatewayConnection,
   OnGatewayDisconnect,
 } from '@nestjs/websockets';
+import { Optional } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
 import { ChatService } from './chat.service';
@@ -12,6 +13,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SendMessageDto } from './dto/send-message.dto';
 import { JwtPayload } from '../auth/strategies/jwt.strategy';
 import { PresenceService } from '../../core/trust-signals/presence.service';
+import { ActivityService } from '../analytics/activity/activity.service';
 import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatPushService } from './services/chat-push.service';
 import {
@@ -48,6 +50,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly chatPush: ChatPushService,
     private readonly receipts: ChatReceiptsService,
     private readonly archive: ChatArchiveService,
+    @Optional() private readonly activity?: ActivityService,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -81,6 +84,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       if (payload.ident) {
         const wasOnline = this.presence.isConnected(payload.ident);
         this.presence.socketConnected(payload.ident);
+        // «النشاط اليومي»: opening the app counts, even with no request
+        if (payload.sub && payload.type && !payload.kind) {
+          this.activity?.record({
+            userId: payload.sub,
+            identityId: payload.ident,
+            identityType: payload.type,
+          });
+        }
         if (!wasOnline) void this.emitPresence(payload.ident, true);
       }
       // The app is online: messages waiting for this persona are delivered
