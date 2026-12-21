@@ -52,6 +52,9 @@ export interface ViewerStory {
   publishedAt: string;
   expiresAt: string;
   viewed: boolean;
+  // Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up
+  // for everyone then («حصري لك» for its members until then)
+  publicAt?: string;
 }
 
 export interface StoryAuthorStories {

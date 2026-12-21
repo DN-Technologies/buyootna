@@ -34,6 +34,8 @@ export interface ScheduleOptions {
   poll?: PublishStoryDto['poll'];
   questionsEnabled?: boolean;
   priceDrop?: boolean;
+  // B7: when it goes live, a public copy is added for this many hours later
+  earlyAccessHours?: PublishStoryDto['earlyAccessHours'];
 }
 
 /** One story in «مجدولة»: waiting, or failed with why. */
@@ -53,6 +55,10 @@ export interface ScheduledStoryDto {
   poll: boolean;
   questions: boolean;
   priceDrop: boolean;
+  // B7: it goes live with «وصول مبكر» (a copy for everyone follows)
+  earlyAccess: boolean;
+  // B7: it is the public copy of an early-access story
+  publicCopy: boolean;
   failure: { reason: string; message: string } | null;
 }
 

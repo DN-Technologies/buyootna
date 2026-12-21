@@ -15,6 +15,12 @@ import {
 } from '@/features/business-stories/audience/audience';
 import AudienceSheet from '@/features/business-stories/audience/AudienceSheet';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import {
+  EARLY_ACCESS_OPTIONS,
+  hoursFrom,
+  NO_EARLY_ACCESS,
+} from '@/features/business-stories/earlyAccess/earlyAccess';
+import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
 import MatchesSheet from '@/features/business-stories/matching/MatchesSheet';
 import PollEditorSheet from '@/features/business-stories/polls/PollEditorSheet';
 import { POLL_TEXT } from '@/features/business-stories/polls/strings';
@@ -43,6 +49,7 @@ export default function StoryComposer() {
   const matchesSheet = useRef<BottomSheetModal>(null);
   const pollSheet = useRef<BottomSheetModal>(null);
   const scheduleSheet = useRef<BottomSheetModal>(null);
+  const earlyAccessSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -110,6 +117,17 @@ export default function StoryComposer() {
                     }
                   : null,
                 ...(c.publishAt ? { publishLabel: SCHEDULE_TEXT.publishLabel } : {}),
+                // B7: offered once the audience is private
+                earlyAccess: isPrivateChoice(c.audience)
+                  ? {
+                      label: c.earlyAccessHours
+                        ? EARLY_ACCESS_TEXT.chipOn(c.earlyAccessHours)
+                        : EARLY_ACCESS_TEXT.chipOff,
+                      on: !!c.earlyAccessHours,
+                      onPress: () => earlyAccessSheet.current?.present(),
+                      onClear: () => c.setEarlyAccessHours(null),
+                    }
+                  : null,
               }
             : {})}
         />
@@ -149,6 +167,15 @@ export default function StoryComposer() {
         />
       )}
       {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}
+      {c.audienceOn && (
+        <RadioSelectionSheet
+          ref={earlyAccessSheet}
+          title={EARLY_ACCESS_TEXT.sheetTitle}
+          options={EARLY_ACCESS_OPTIONS}
+          selectedValue={c.earlyAccessHours ? String(c.earlyAccessHours) : NO_EARLY_ACCESS}
+          onSelect={(value) => c.setEarlyAccessHours(hoursFrom(value))}
+        />
+      )}
       {c.audienceOn && (
         <ScheduleSheet
           ref={scheduleSheet}

@@ -1,6 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { type Animated, View } from 'react-native';
 
+import EarlyAccessBadge from '@/features/business-stories/earlyAccess/EarlyAccessBadge';
+
 import type { StoryAuthorStories, ViewerStory } from '../types';
 import StoryHeader from './StoryHeader';
 import StoryProgressBars from './StoryProgressBars';
@@ -52,6 +54,7 @@ export default function StoryViewerTop({
           own={isMine ? { onAdd, onDelete } : undefined}
           onOptions={onOptions}
         />
+        <EarlyAccessBadge publicAt={story.publicAt} isMine={isMine} />
       </View>
     </LinearGradient>
   );

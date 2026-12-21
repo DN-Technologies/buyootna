@@ -1,3 +1,4 @@
+import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
 import { matchedClients } from '@/features/business-stories/matching/strings';
 import { PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
@@ -25,6 +26,8 @@ export interface ComposerChipsProps {
   matches?: { count: number; onPress: () => void } | null;
   // F3: when it's scheduled («تُنشر غداً 19:30»); opens the time, ✕ = now
   schedule?: { label: string; onPress: () => void; onClear: () => void } | null;
+  // B7: «وصول مبكر» on a private story; opens the hours, ✕ = none
+  earlyAccess?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
 }
 
 /**
@@ -46,6 +49,7 @@ export default function ComposerChips({
   priceDrop,
   matches,
   schedule,
+  earlyAccess,
 }: ComposerChipsProps) {
   return (
     <>
@@ -70,6 +74,24 @@ export default function ComposerChips({
           label={audienceLabel}
           onPress={onAudience}
           disabled={busy}
+        />
+      )}
+      {earlyAccess && (
+        <ComposerChip
+          testID="composer-early-access-chip"
+          icon="star"
+          label={earlyAccess.label}
+          onPress={earlyAccess.onPress}
+          disabled={busy}
+          {...(earlyAccess.on
+            ? {
+                onRemove: {
+                  testID: 'composer-early-access-clear',
+                  label: EARLY_ACCESS_TEXT.remove,
+                  onPress: earlyAccess.onClear,
+                },
+              }
+            : {})}
         />
       )}
       {questionsOn && onToggleQuestions && (

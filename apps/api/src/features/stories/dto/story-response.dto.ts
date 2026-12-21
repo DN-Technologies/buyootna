@@ -140,6 +140,12 @@ export class ViewerStoryDto {
 
   @ApiProperty({ description: 'The viewing profile has seen it' })
   viewed: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up for everyone at this time',
+  })
+  publicAt?: string;
 }
 
 export class AuthorStoryDto extends ViewerStoryDto {

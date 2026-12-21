@@ -55,7 +55,17 @@ describe('StoriesService: deleting', () => {
       expect(storage.deleteKeysReporting).toHaveBeenCalledWith([
         `stories/${AUTHOR}/${STORY}/media.jpg`,
       ]);
+      // B7: a public copy still waiting goes with it (no files yet)
       expect(prisma.story.updateMany).toHaveBeenNthCalledWith(2, {
+        where: { earlyAccessOfId: STORY, status: 'SCHEDULED' },
+        data: {
+          status: 'DELETED',
+          deletedAt: NOW,
+          expiresAt: NOW,
+          mediaDeletedAt: NOW,
+        },
+      });
+      expect(prisma.story.updateMany).toHaveBeenNthCalledWith(3, {
         where: { id: STORY, mediaDeletedAt: null },
         data: { mediaDeletedAt: NOW },
       });
@@ -69,8 +79,8 @@ describe('StoriesService: deleting', () => {
         failed: [`stories/${AUTHOR}/${STORY}/media.jpg`],
       });
       await service.remove(STORY, AUTHOR, NOW);
-      // Marked deleted, but not recorded as cleared
-      expect(prisma.story.updateMany).toHaveBeenCalledTimes(1);
+      // Marked deleted (with any public copy), but not recorded as cleared
+      expect(prisma.story.updateMany).toHaveBeenCalledTimes(2);
     });
 
     it('a story never published goes at once', async () => {

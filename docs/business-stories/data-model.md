@@ -54,7 +54,8 @@ enum StoryAudience { EVERYONE  ALL_CLIENTS  SELECTED }
 // on Story:
 audience          StoryAudience @default(EVERYONE)
 audienceSpec      Json?          // what the author chose (for "edit" and analytics)
-publicAt          DateTime?      // B7 early access: becomes EVERYONE at this time
+publicAt          DateTime?      // B7 early access: on the private original, when its public copy goes up
+earlyAccessOfId   String? @unique // B7: on the public copy, the original it was made from (SCHEDULED until publicAt)
 createdByUserId   String?        // F1 groundwork (the owner's userId until teams exist)
 
 model StoryAudienceMember {          // resolved at publish

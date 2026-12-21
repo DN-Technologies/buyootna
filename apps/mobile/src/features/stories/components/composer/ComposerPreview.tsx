@@ -58,6 +58,7 @@ export interface ComposerPreviewProps {
   // chip once a time is chosen
   onSchedule?: () => void;
   schedule?: ComposerChipsProps['schedule'];
+  earlyAccess?: ComposerChipsProps['earlyAccess'];
 }
 
 /**
@@ -95,6 +96,7 @@ export default function ComposerPreview({
   matches,
   onSchedule,
   schedule,
+  earlyAccess,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -161,6 +163,7 @@ export default function ComposerPreview({
           priceDrop={priceDrop}
           matches={matches}
           schedule={schedule}
+          earlyAccess={earlyAccess}
         />
         <ComposerBottomBar
           busy={busy}

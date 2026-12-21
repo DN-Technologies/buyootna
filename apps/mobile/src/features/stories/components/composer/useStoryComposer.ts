@@ -13,6 +13,7 @@ import {
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import type { EarlyAccessHours } from '@/features/business-stories/earlyAccess/earlyAccess';
 import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
@@ -184,6 +185,8 @@ export function useStoryComposer() {
   const [questionsOn, setQuestionsOn] = useState(false);
   // Business Stories F3 «جدولة»: when it goes live (ISO), null = now
   const [publishAt, setPublishAt] = useState<string | null>(null);
+  // Business Stories B7 «وصول مبكر»: hours the private audience has it alone
+  const [earlyAccessHours, setEarlyAccessHours] = useState<EarlyAccessHours | null>(null);
   // The upload runs in the background now (storyUploadStore): the composer
   // never shows a progress of its own
   const progress: number | null = null;
@@ -376,6 +379,10 @@ export function useStoryComposer() {
       ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
       ...(priceDrop.percent ? { priceDrop: true } : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
+      // Only for a private story (a story for everyone has no one to be early for)
+      ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
+        ? { earlyAccessHours }
+        : {}),
     };
     const onPosted = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
     // With compression (1.8.0 on) the video is made ready after «نشر»:
@@ -430,6 +437,8 @@ export function useStoryComposer() {
     setQuestionsOn,
     publishAt,
     setPublishAt,
+    earlyAccessHours,
+    setEarlyAccessHours,
     priceDrop,
     matches,
     trim,

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { ScheduledStory } from '@/shared/api/storySchedule.service';
 import { showAlert } from '@/shared/utils/alert';
@@ -22,6 +23,9 @@ const NAVY = '#15304D';
 /** What it goes out with, in words («مرتبطة بإعلان · خاصة»). */
 function extras(story: ScheduledStory): string | null {
   const parts = [
+    // B7: the copy for everyone of an early-access story / one that has it
+    story.publicCopy && EARLY_ACCESS_TEXT.publicCopy,
+    story.earlyAccess && EARLY_ACCESS_TEXT.withEarlyAccess,
     story.linked && SCHEDULE_TEXT.withListing,
     story.private && SCHEDULE_TEXT.withAudience,
     story.poll && SCHEDULE_TEXT.withPoll,

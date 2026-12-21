@@ -6,6 +6,10 @@ import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
 import { lockKeys } from '../identities/persona-rules';
+import {
+  addPublicCopy,
+  assertEarlyAccess,
+} from '../business-stories/early-access/early-access';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
   assertMatchForListing,
@@ -203,6 +207,7 @@ export class StoriesPublishing {
       ? await requirePriceDrop(this.prisma, dto.propertyId, identityId, now)
       : null;
     assertMatchForListing(dto.audience, dto.propertyId);
+    assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
     // audience is refused); written with the publish below
     const audience = dto.audience
@@ -214,7 +219,7 @@ export class StoriesPublishing {
     const count = await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
       await assertWithinLimits(tx, identityId, now);
-      return activateStory(tx, {
+      const activated = await activateStory(tx, {
         id,
         // Still pending and still inside its upload window
         from: { status: 'PENDING', expiresAt: { gt: now } },
@@ -227,6 +232,16 @@ export class StoriesPublishing {
         audience,
         now,
       });
+      // B7: the public copy, waiting for the end of the early access
+      if (activated && dto.earlyAccessHours) {
+        await addPublicCopy(tx, this.media, {
+          originalId: id,
+          hours: dto.earlyAccessHours,
+          choices: dto,
+          now,
+        });
+      }
+      return activated;
     });
     if (count === 0) {
       // A parallel publish won (return it), or the slot ended meanwhile
@@ -302,6 +317,17 @@ export class StoriesPublishing {
         status: 'DELETED',
         deletedAt: now,
         expiresAt: deletedRowKeptUntil(story.publishedAt, now),
+      },
+    });
+    // B7: its public copy, still waiting, goes with it (its files were
+    // never made: the scheduler copies them when it publishes it)
+    await this.prisma.story.updateMany({
+      where: { earlyAccessOfId: id, status: 'SCHEDULED' },
+      data: {
+        status: 'DELETED',
+        deletedAt: now,
+        expiresAt: now,
+        mediaDeletedAt: now,
       },
     });
     await this.deleteMediaNow(id, this.media.keysOf(story), now, story);

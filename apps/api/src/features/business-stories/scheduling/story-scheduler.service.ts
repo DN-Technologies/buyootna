@@ -22,6 +22,7 @@ import {
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
 import { BUSINESS_STORIES_FLAG } from '../business-stories.flag';
+import { addPublicCopy } from '../early-access/early-access';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import type { ScheduleOptions } from './schedule.dto';
 import {
@@ -70,6 +71,18 @@ const STORY_SELECT = {
     },
   },
   schedule: { select: { options: true, revision: true, attempts: true } },
+  // B7: a public copy takes its files from its original when it goes live
+  earlyAccessOfId: true,
+  earlyAccessOf: {
+    select: {
+      status: true,
+      mediaKey: true,
+      posterKey: true,
+      mediaBucket: true,
+      mediaRegion: true,
+      mediaDeletedAt: true,
+    },
+  },
 } satisfies Prisma.StorySelect;
 
 type DueStory = Prisma.StoryGetPayload<{ select: typeof STORY_SELECT }>;
@@ -189,6 +202,7 @@ export class StorySchedulerService {
         return 'skipped';
       }
       const prepared = await this.prepare(story, now);
+      await this.copyOriginalFiles(story);
       const count = await this.prisma.$transaction(async (tx) => {
         await lockKeys(tx, storyLockKey(story!.identityId));
         // Moved while this ran: the revision tells (moving takes this lock)
@@ -201,7 +215,7 @@ export class StorySchedulerService {
           'limit',
           assertWithinLimits(tx, story!.identityId, now),
         );
-        return activateStory(tx, {
+        const activated = await activateStory(tx, {
           id: c.storyId,
           from: { status: 'SCHEDULED' },
           caption: story!.caption,
@@ -212,6 +226,20 @@ export class StorySchedulerService {
           audience: prepared.audience,
           now,
         });
+        // B7: scheduled with «وصول مبكر» (so private): its public copy
+        if (
+          activated &&
+          prepared.options.earlyAccessHours &&
+          prepared.audience
+        ) {
+          await addPublicCopy(tx, this.media, {
+            originalId: c.storyId,
+            hours: prepared.options.earlyAccessHours,
+            choices: prepared.options,
+            now,
+          });
+        }
+        return activated;
       });
       if (count === 0) return 'skipped';
       await this.prisma.storySchedule.update({
@@ -302,6 +330,24 @@ export class StorySchedulerService {
       drop: drop ? { oldPrice: drop.oldPrice, newPrice: drop.newPrice } : null,
       audience,
     };
+  }
+
+  /**
+   * B7: a public copy gets its original's files now, copied on S3's side to
+   * its own keys (so each story's files live and go with it alone). Its
+   * original deleted meanwhile: it fails. Repeating it just copies again.
+   */
+  private async copyOriginalFiles(story: DueStory): Promise<void> {
+    if (!story.earlyAccessOfId) return;
+    const original = story.earlyAccessOf;
+    if (!original || original.status === 'DELETED' || original.mediaDeletedAt) {
+      throw new ScheduleFailure('original');
+    }
+    const storage = this.media.storageFor(original);
+    await storage.copyKey(original.mediaKey, story.mediaKey);
+    if (original.posterKey && story.posterKey) {
+      await storage.copyKey(original.posterKey, story.posterKey);
+    }
   }
 
   /** The ad: still the author's, and still live if it was live then. */

@@ -22,6 +22,7 @@ export const STORY_SELECT = {
   durationMs: true,
   caption: true,
   audience: true,
+  publicAt: true,
   publishedAt: true,
   expiresAt: true,
   property: {
@@ -154,6 +155,9 @@ export function toViewerStoryDto(
     publishedAt: (story.publishedAt ?? story.expiresAt).toISOString(),
     expiresAt: story.expiresAt.toISOString(),
     viewed,
+    // B7: only a private story has it, so only its members and its author
+    // see it: «حصري لك» / when it goes up for everyone
+    ...(story.publicAt ? { publicAt: story.publicAt.toISOString() } : {}),
   };
 }
 
