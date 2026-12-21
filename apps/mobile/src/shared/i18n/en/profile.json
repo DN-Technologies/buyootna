@@ -67,5 +67,6 @@
   "reviewsTab": "Reviews",
   "reviewsCount_one": "{{count}} review",
   "reviewsCount_other": "{{count}} reviews",
-  "setWorkingHours": "Set the working days and hours"
+  "setWorkingHours": "Set the working days and hours",
+  "zoomPhoto": "Enlarge photo"
 }

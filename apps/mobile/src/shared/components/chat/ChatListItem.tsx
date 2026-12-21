@@ -6,6 +6,7 @@ import MessageTicks from '@/shared/components/chat/MessageTicks';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { nameInitials } from '@/shared/utils/nameInitials';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
+import { isRealPhoto } from '@/shared/utils/realPhoto';
 
 export interface ChatItemProps {
   id: string;
@@ -24,16 +25,13 @@ export interface ChatItemProps {
   // The other person is writing: shown in place of the preview
   isTyping?: boolean;
   onPress: () => void;
+  // «أرشفة» / «إلغاء الأرشفة» on long-press, and for screen readers
+  action?: { label: string; run: () => void };
+  // Long-press: the chat's options menu (the action alone without one)
+  onLongPress?: () => void;
+  // Found by search in «المؤرشفة»
+  isArchived?: boolean;
 }
-
-// The API's stand-in for "no photo" is not a loadable image
-// Not a photo: the API's no-image stand-in, or the app's old
-// via.placeholder.com one that older accounts still have (QA: a grey circle)
-const hasPhoto = (url?: string) =>
-  !!url &&
-  /^https?:/.test(url) &&
-  !url.includes('no-image') &&
-  !/^https?:\/\/via\.placeholder\.com\//i.test(url);
 
 /**
  * One chat on the chats list (Figma 9191:26630): a card, tinted while it has
@@ -51,17 +49,25 @@ export default function ChatListItem({
   status,
   isTyping = false,
   onPress,
+  action,
+  onLongPress,
+  isArchived = false,
 }: ChatItemProps) {
   const unread = unreadCount > 0;
   // A photo that can't load (deleted, blocked) shows the initial too, as on
   // the profile, rather than an empty grey circle
   const [photoFailed, setPhotoFailed] = useState<string | null>(null);
-  const showPhoto = hasPhoto(user.avatarUrl) && photoFailed !== user.avatarUrl;
+  const showPhoto = isRealPhoto(user.avatarUrl) && photoFailed !== user.avatarUrl;
   return (
     <TouchableOpacity
       testID={`chat-list-item-${id}`}
       activeOpacity={0.7}
       onPress={onPress}
+      onLongPress={onLongPress ?? action?.run}
+      accessibilityActions={
+        action && [{ name: 'archive', label: action.label }]
+      }
+      onAccessibilityAction={action?.run}
     >
       <View
         testID={`chat-list-card-${id}`}
@@ -115,9 +121,19 @@ export default function ChatListItem({
           >
             {user.name}
           </Text>
-          <Text className="font-cairo text-[12px] leading-[15px] text-[#A4A4A4]">
-            {timestamp}
-          </Text>
+          <View className="flex-row items-center gap-2">
+            {isArchived && (
+              <Text
+                testID="chat-archived-tag"
+                className="rounded-[4px] bg-[#F3F5FB] px-[6px] font-cairo text-[11px] leading-[18px] text-[#6B6A6A]"
+              >
+                مؤرشفة
+              </Text>
+            )}
+            <Text className="font-cairo text-[12px] leading-[15px] text-[#A4A4A4]">
+              {timestamp}
+            </Text>
+          </View>
         </View>
         {propertyContext ? (
           <View className="flex-row items-center pt-1" style={{ gap: 2 }}>

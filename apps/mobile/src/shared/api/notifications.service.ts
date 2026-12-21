@@ -32,7 +32,10 @@ export type NotificationType =
   // Business Stories B6: an ad expired while its story is live
   | 'STORY_LISTING_CLOSED'
   // Business Stories D1: a customer shared their saved searches with it
-  | 'PREFERENCES_SHARED';
+  | 'PREFERENCES_SHARED'
+  // Business Stories F3: its scheduled story couldn't be published (why in
+  // the body); opens a new story
+  | 'STORY_SCHEDULE_FAILED';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {

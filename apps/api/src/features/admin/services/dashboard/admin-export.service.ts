@@ -10,6 +10,14 @@ export class AdminExportService {
     filters: AdminUsersFilterDto,
     getUsersFn?: (filters: AdminUsersFilterDto) => Promise<any>,
   ): Promise<string> {
+    return (await this.buildUsersCsv(filters, getUsersFn)).csv;
+  }
+
+  /** The CSV and how many accounts are in it (the audit entry records both the filters and the count). */
+  async buildUsersCsv(
+    filters: AdminUsersFilterDto,
+    getUsersFn?: (filters: AdminUsersFilterDto) => Promise<any>,
+  ): Promise<{ csv: string; rowCount: number }> {
     const res = getUsersFn
       ? await getUsersFn({ ...filters, page: 1, limit: 10000 })
       : await this.adminUsersService.getUsers({
@@ -55,6 +63,6 @@ export class AdminExportService {
         '\r\n',
       );
 
-    return csvContent;
+    return { csv: csvContent, rowCount: rows.length };
   }
 }

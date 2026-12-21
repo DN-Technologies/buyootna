@@ -65,5 +65,6 @@
   "reviewsInBrackets_other": "({{count}} تقييم)",
   "reviewsTab": "التقييمات",
   "reviewsCount_other": "{{count}} تقييم",
-  "setWorkingHours": "حدد أيام وساعات العمل"
+  "setWorkingHours": "حدد أيام وساعات العمل",
+  "zoomPhoto": "تكبير الصورة"
 }

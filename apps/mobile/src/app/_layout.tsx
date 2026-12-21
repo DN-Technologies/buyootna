@@ -227,6 +227,8 @@ function RootLayout() {
                   <Stack.Screen name="(individual)" />
                   <Stack.Screen name="(company)" />
                   <Stack.Screen name="(office)" />
+                  {/* «مقدم خدمة فردي», behind the individual-providers flag */}
+                  <Stack.Screen name="(provider)" />
                   <Stack.Screen name="property/[id]" />
                   {/* The map from home: a stack screen (not a hidden tab), so
                       the iOS swipe from the edge goes back too. The swipe is

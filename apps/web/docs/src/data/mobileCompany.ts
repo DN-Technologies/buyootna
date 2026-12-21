@@ -1090,6 +1090,39 @@ export const mobileCompany: DocSection = {
       updatedIn: "fix/verification-expiry-picker-closes",
     },
     {
+      id: "mobile-profile-long-address",
+      title: {
+        en: "Company and office profile: a long address wraps inside the card",
+        ar: "ملف الشركة والمكتب: العنوان الطويل يلتف داخل البطاقة",
+      },
+      priority: "P2",
+      story: {
+        en: "On a company's or office's profile card, an address longer than one line ran past the card's edge and its second line sat on the left. It now wraps inside the card, every line starting on the right beside the pin, which stays on the first line. Tapping it still opens the map.",
+        ar: "في بطاقة ملف الشركة أو المكتب كان العنوان الأطول من سطر يتجاوز حافة البطاقة ويظهر سطره الثاني على اليسار. أصبح يلتف داخل البطاقة، وتبدأ كل أسطره من اليمين بجانب علامة الموقع التي تبقى على السطر الأول. ويبقى الضغط عليه يفتح الخريطة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A two-line address stays inside the card, both lines starting on the right.",
+          "A short address looks as before, the pin level with it.",
+        ],
+        ar: [
+          "العنوان ذو السطرين يبقى داخل البطاقة ويبدأ سطراه من اليمين.",
+          "العنوان القصير كما كان، وعلامة الموقع بمحاذاته.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On iPhone and Android, open a company with a long address, then an office, then one with a short address.",
+          "Automated: CompanyHeaderCard.spec.tsx, OfficeHeaderCard.spec.tsx.",
+        ],
+        ar: [
+          "على آيفون وأندرويد افتح شركة عنوانها طويل، ثم مكتباً، ثم ملفاً عنوانه قصير.",
+          "آلياً: CompanyHeaderCard.spec.tsx وOfficeHeaderCard.spec.tsx.",
+        ],
+      },
+      updatedIn: "hotfix/profile-address-wrap",
+    },
+    {
       id: "mobile-company-profile-polish",
       title: {
         en: "Company profile & sign-up: specialty under the name, the «موثق» seal, address opens the map, «كل المحافظات», logo from the photo library",
@@ -2313,8 +2346,8 @@ export const mobileCompany: DocSection = {
         ar: "في «إنشاء حساب شركة» أو مكتب، وعند إضافة شركة أو مكتب إلى الحساب، لا يقبل «اسم الشركة» / «اسم المكتب» إلا الحروف العربية أو الإنجليزية والمسافات. والأرقام (عربية أو إنجليزية) والرموز التعبيرية والرموز لا يمكن كتابتها أو لصقها، إذ تُحذف عند إدخالها. وإن وصل مثل هذا الاسم إلى «التالي» يظهر تحت الحقل «الاسم يجب أن يحتوي على حروف عربية أو إنجليزية ومسافات فقط». والخادم يرفض هذه الأسماء بالرسالة نفسها. وأسماء الشركات الحالية لا تتغير.",
       },
       acceptanceCriteria: {
-        en: ["Typing «Company 123!@#» leaves «Company ».", "Typing «شركة بيوتنا 💲» leaves «شركة بيوتنا ».", "«البنيان للمقاولات» and «Al Bunyan» are accepted.", "The API returns 400 with the message for a name with numbers or symbols."],
-        ar: ["كتابة «Company 123!@#» تُبقي «Company ».", "كتابة «شركة بيوتنا 💲» تُبقي «شركة بيوتنا ».", "«البنيان للمقاولات» و«Al Bunyan» مقبولان.", "الخادم يعيد 400 مع الرسالة لاسم فيه أرقام أو رموز."],
+        en: ["Typing «Company 123!@#» leaves «Company ».", "Typing «شركة البنيان 💲» leaves «شركة البنيان ».", "«البنيان للمقاولات» and «Al Bunyan» are accepted.", "The API returns 400 with the message for a name with numbers or symbols."],
+        ar: ["كتابة «Company 123!@#» تُبقي «Company ».", "كتابة «شركة البنيان 💲» تُبقي «شركة البنيان ».", "«البنيان للمقاولات» و«Al Bunyan» مقبولان.", "الخادم يعيد 400 مع الرسالة لاسم فيه أرقام أو رموز."],
       },
       testScenarios: {
         en: ["Open إنشاء حساب شركة and type numbers, emojis and symbols in اسم الشركة.", "Paste «شركة ٣ 💲» into the field.", "Do the same for an office, and via «إضافة حساب»."],

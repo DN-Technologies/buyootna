@@ -21,6 +21,7 @@ import {
 import { AdminVerificationsListResponseDto } from '../dto/admin-verifications-response.dto';
 import { IdentityResponseDto } from '../../identities/dto/identity-response.dto';
 import { AdminApi } from './admin-api.decorator';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 /** User accounts, company/office verification, notifications and password resets. */
 @AdminApi()
@@ -28,6 +29,7 @@ export class AdminUsersController {
   constructor(private readonly adminService: AdminService) {}
 
   @Get('verifications')
+  @RequirePermission('verifications.view')
   @ApiOperation({
     summary:
       'List company/office verification requests, paginated/filterable, with status counts and today stats',
@@ -39,6 +41,7 @@ export class AdminUsersController {
   }
 
   @Post('users/notify')
+  @RequirePermission('users.notify')
   @ApiOperation({
     summary:
       'Send a custom in-app and/or email notification to one or more users',
@@ -53,6 +56,7 @@ export class AdminUsersController {
   }
 
   @Get('users')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary: 'List users, paginated/filterable, with account stats and counts',
   })
@@ -63,6 +67,7 @@ export class AdminUsersController {
   }
 
   @Post('users/individual')
+  @RequirePermission('users.create')
   @ApiOperation({ summary: 'Create a new individual user account by admin' })
   @ApiResponse({
     status: 201,
@@ -74,6 +79,7 @@ export class AdminUsersController {
   }
 
   @Get('users/:id')
+  @RequirePermission('users.view')
   @ApiOperation({
     summary: 'Get full details for a single user, including identities',
   })
@@ -88,6 +94,7 @@ export class AdminUsersController {
   }
 
   @Patch('users/:id/status')
+  @RequirePermission('users.suspend')
   @ApiOperation({
     summary: "Update a user's account status (active/blocked/suspended)",
   })
@@ -103,15 +110,20 @@ export class AdminUsersController {
   }
 
   @Delete('users/:id')
+  @RequirePermission('users.delete')
   @ApiOperation({ summary: 'Permanently delete a user account' })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiResponse({ status: 200, type: AdminDeleteUserResponseDto })
   @ApiCommonErrors()
-  async deleteUser(@Param('id') id: string) {
-    return this.adminService.deleteUser(id);
+  async deleteUser(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') id: string,
+  ) {
+    return this.adminService.deleteUser(id, reqUser.userId);
   }
 
   @Patch('identities/:id/status')
+  @RequirePermission('verifications.decide')
   @ApiOperation({
     summary:
       "Update an identity's approval status (e.g. company/office verification), optionally with a rejection reason and notify-channel choices",
@@ -128,6 +140,7 @@ export class AdminUsersController {
   }
 
   @Post('identities/:id/request-edit')
+  @RequirePermission('verifications.decide')
   @ApiOperation({
     summary:
       'Send a company/office identity back for corrections -- keeps it PENDING and notifies the owner with the given notes',
@@ -144,6 +157,7 @@ export class AdminUsersController {
   }
 
   @Post('users/:id/reset-password')
+  @RequirePermission('users.reset_password')
   @ApiOperation({
     summary:
       'Send a password reset link to a user via email (valid for 60 minutes)',

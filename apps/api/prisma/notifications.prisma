@@ -31,6 +31,9 @@ enum NotificationType {
   // Business Stories D1: a customer shared their saved searches with the
   // company or office
   PREFERENCES_SHARED
+  // Business Stories F3: a scheduled story couldn't be published (why in
+  // its body)
+  STORY_SCHEDULE_FAILED
   // An office's live ads that end within days («اقتراب انتهاء الإعلان»)
   AD_EXPIRING
 }

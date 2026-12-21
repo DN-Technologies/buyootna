@@ -76,7 +76,7 @@ describe('AvatarPill', () => {
   });
 
   it('closed, it counts unread notifications and chats together', async () => {
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() =>
       expect(screen.getByTestId('avatar-pill-count')).toHaveTextContent('3'),
     );
@@ -88,7 +88,7 @@ describe('AvatarPill', () => {
   it('shows no count when nothing is unread, but the time of day', async () => {
     mockBadge.mockResolvedValue(0);
     mockUnread.mockResolvedValue(0);
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => expect(mockBadge).toHaveBeenCalled());
     expect(screen.queryByTestId('avatar-pill-count')).toBeNull();
     expect(screen.getByTestId('avatar-pill-time')).toBeTruthy();
@@ -112,7 +112,7 @@ describe('AvatarPill', () => {
       { kind: 'requestOffers', count: 2, refId: 'r1', tone: 'gold' },
       { kind: 'alertMatches', count: 4, refId: null, tone: 'gold' },
     ]);
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => screen.getByTestId('pulse-notch-requestOffers'));
     expect(screen.queryByTestId('avatar-pill-time')).toBeNull();
     expect(screen.queryByTestId('pulse-quick-view')).toBeNull();
@@ -132,7 +132,7 @@ describe('AvatarPill', () => {
     mockBadge.mockResolvedValue(0);
     mockUnread.mockResolvedValue(0);
     mockPulse.mockResolvedValue([{ kind: 'adExpiring', count: 1, refId: 'p1', daysLeft: 0, tone: 'amber' }]);
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => screen.getByTestId('pulse-notch'));
     await fireEvent.press(screen.getByTestId('pulse-notch'));
     await fireEvent.press(screen.getByTestId('pulse-quick-view-backdrop'));
@@ -142,7 +142,7 @@ describe('AvatarPill', () => {
 
   it('the red count wins over the pulse', async () => {
     mockPulse.mockResolvedValue([{ kind: 'alertMatches', count: 4, refId: 'a1', tone: 'gold' }]);
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => expect(screen.getByTestId('avatar-pill-count')).toHaveTextContent('3'));
     await waitFor(() => expect(mockPulse).toHaveBeenCalled());
     expect(screen.queryByTestId('pulse-notch')).toBeNull();
@@ -152,13 +152,13 @@ describe('AvatarPill', () => {
   it('an API without the pulse still shows the unread count', async () => {
     mockPulse.mockRejectedValue(new Error('404'));
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => expect(screen.getByTestId('avatar-pill-count')).toHaveTextContent('3'));
     warn.mockRestore();
   });
 
   it('opens to chats and notifications, each routing; › closes it', async () => {
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     await waitFor(() => screen.getByTestId('avatar-pill-count'));
     await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
 
@@ -181,7 +181,7 @@ describe('AvatarPill', () => {
     jest.useFakeTimers();
     try {
       const screen = await render(
-        <AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />,
+        <AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />,
       );
       const actions = () =>
         screen.getByTestId('avatar-pill-actions', { includeHiddenElements: true })
@@ -204,7 +204,7 @@ describe('AvatarPill', () => {
 
   it("signed out, the photo is the individual's default picture", async () => {
     mockToken = null;
-    const screen = await render(<AvatarPill authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={sheet().ref} onSwitchProfile={mockSwitch} />);
     expect(screen.getByTestId('avatar-pill-image').props.source).toEqual(
       DEFAULT_AVATARS.INDIVIDUAL,
     );
@@ -213,7 +213,7 @@ describe('AvatarPill', () => {
   it('signed out, a tap asks to sign in', async () => {
     mockToken = null;
     const { ref, present } = sheet();
-    const screen = await render(<AvatarPill authSheetRef={ref} onSwitchProfile={mockSwitch} />);
+    const screen = await render(<AvatarPill width={141} openWidth={170} authSheetRef={ref} onSwitchProfile={mockSwitch} />);
     await fireEvent.press(screen.getByTestId('avatar-pill-toggle'));
     expect(present).toHaveBeenCalled();
     expect(screen.getByTestId('avatar-pill-actions', { includeHiddenElements: true }).props.pointerEvents).toBe(
@@ -229,7 +229,7 @@ describe('AvatarPill', () => {
     'no + on the photo (%s): stories are added from the studio',
     async (type) => {
       mockBusiness = type;
-      const screen = await render(<AvatarPill onSwitchProfile={mockSwitch} />);
+      const screen = await render(<AvatarPill width={141} openWidth={170} onSwitchProfile={mockSwitch} />);
       await waitFor(() => expect(mockBadge).toHaveBeenCalled());
       expect(screen.queryByTestId('avatar-pill-add-story')).toBeNull();
     },

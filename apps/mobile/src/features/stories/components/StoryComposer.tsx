@@ -15,8 +15,12 @@ import {
 } from '@/features/business-stories/audience/audience';
 import AudienceSheet from '@/features/business-stories/audience/AudienceSheet';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import MatchesSheet from '@/features/business-stories/matching/MatchesSheet';
 import PollEditorSheet from '@/features/business-stories/polls/PollEditorSheet';
 import { POLL_TEXT } from '@/features/business-stories/polls/strings';
+import { whenLabel } from '@/features/business-stories/scheduling/schedule';
+import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
+import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 
 import { STORY_VIDEO_BITRATE } from '../storyPhoto';
@@ -36,7 +40,9 @@ export default function StoryComposer() {
   const c = useStoryComposer();
   const listingSheet = useRef<BottomSheetModal>(null);
   const audienceSheet = useRef<BottomSheetModal>(null);
+  const matchesSheet = useRef<BottomSheetModal>(null);
   const pollSheet = useRef<BottomSheetModal>(null);
+  const scheduleSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -81,6 +87,12 @@ export default function StoryComposer() {
             ? {
                 onAudience: () => audienceSheet.current?.present(),
                 priceDrop: c.priceDrop,
+                matches: c.matches.found?.total
+                  ? {
+                      count: c.matches.found.total,
+                      onPress: () => matchesSheet.current?.present(),
+                    }
+                  : null,
                 // Its own chip says who, when it's the interested ones
                 audienceLabel: isPrivateChoice(c.audience) && !c.priceDrop.interested?.on
                   ? AUDIENCE_TEXT.chip(audienceLabel(c.audience))
@@ -89,6 +101,15 @@ export default function StoryComposer() {
                 pollLabel: c.poll ? POLL_TEXT.chip(c.poll.question) : null,
                 onToggleQuestions: () => c.setQuestionsOn(!c.questionsOn),
                 questionsOn: c.questionsOn,
+                onSchedule: () => scheduleSheet.current?.present(),
+                schedule: c.publishAt
+                  ? {
+                      label: SCHEDULE_TEXT.chip(whenLabel(c.publishAt, Date.now())),
+                      onPress: () => scheduleSheet.current?.present(),
+                      onClear: () => c.setPublishAt(null),
+                    }
+                  : null,
+                ...(c.publishAt ? { publishLabel: SCHEDULE_TEXT.publishLabel } : {}),
               }
             : {})}
         />
@@ -119,7 +140,23 @@ export default function StoryComposer() {
       {c.audienceOn && (
         <AudienceSheet ref={audienceSheet} value={c.audience} onChange={c.setAudience} />
       )}
+      {c.audienceOn && (
+        <MatchesSheet
+          ref={matchesSheet}
+          found={c.matches.found}
+          picked={c.matches.picked}
+          onDone={c.matches.pick}
+        />
+      )}
       {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}
+      {c.audienceOn && (
+        <ScheduleSheet
+          ref={scheduleSheet}
+          value={c.publishAt}
+          onChange={c.setPublishAt}
+          onClear={() => c.setPublishAt(null)}
+        />
+      )}
     </KeyboardAvoidingView>
   );
 }

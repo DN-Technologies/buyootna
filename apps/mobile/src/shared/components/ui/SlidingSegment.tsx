@@ -34,8 +34,9 @@ interface SlidingSegmentProps<T extends string> {
   renderOption: (id: T, active: boolean) => ReactNode;
   // The selected background (colour, radius, border)
   thumbStyle: ViewStyle;
-  // Each option's slot (e.g. flex: 1 for equal widths)
-  optionStyle?: StyleProp<ViewStyle>;
+  // Each option's slot (e.g. flex: 1 for equal widths), or by whether it's
+  // the selected one
+  optionStyle?: StyleProp<ViewStyle> | ((active: boolean) => StyleProp<ViewStyle>);
   style?: StyleProp<ViewStyle>;
   className?: string;
   testID?: string;
@@ -110,7 +111,9 @@ export default function SlidingSegment<T extends string>({
       {(LAYOUT_DIR === 'rtl' ? [...options].reverse() : options).map((id) => (
         <View
           key={id}
-          style={optionStyle}
+          style={
+            typeof optionStyle === 'function' ? optionStyle(id === value) : optionStyle
+          }
           onLayout={(e: LayoutChangeEvent) => {
             frames.current[id] = e.nativeEvent.layout;
             // Follows the selected option when it resizes (a label showing)

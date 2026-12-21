@@ -66,10 +66,10 @@ describe('AdminUsersController', () => {
     );
   });
 
-  it('deleteUser should forward id to service', async () => {
+  it('deleteUser should forward id and the acting admin to service', async () => {
     adminService.deleteUser.mockResolvedValue({ message: 'Deleted' });
-    await controller.deleteUser('u-1');
-    expect(adminService.deleteUser).toHaveBeenCalledWith('u-1');
+    await controller.deleteUser(ADMIN_REQ_USER, 'u-1');
+    expect(adminService.deleteUser).toHaveBeenCalledWith('u-1', 'admin-1');
   });
 
   it('sendUserPasswordResetLink should forward id to service', async () => {

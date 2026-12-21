@@ -256,7 +256,13 @@ export function withLastMessage(
             locationLabel: message.location?.label ?? null,
             proposal: message.proposal ?? null,
           },
-          unreadCount: isOpen || isMine ? conv.unreadCount : conv.unreadCount + 1,
+          updatedAt: message.createdAt,
+          // Two screens can hear of the same message (the archive over the
+          // list): it counts once
+          unreadCount:
+            isOpen || isMine || conv.lastMessage?.id === message.id
+              ? conv.unreadCount
+              : conv.unreadCount + 1,
         }
       : conv,
   );
@@ -287,6 +293,21 @@ export function withNewestPage(
       (c) => !ids.has(c.id) && Date.parse(c.updatedAt) <= oldest,
     ),
   ];
+}
+
+/**
+ * A chat put in its place by date, newest first. Older than everything
+ * loaded, with more to load: left out, its own page will bring it.
+ */
+export function insertByDate(
+  loaded: ConversationSummary[],
+  chat: ConversationSummary,
+  hasMore: boolean,
+): ConversationSummary[] {
+  const at = Date.parse(chat.updatedAt);
+  const index = loaded.findIndex((c) => Date.parse(c.updatedAt) <= at);
+  if (index === -1) return hasMore ? loaded : [...loaded, chat];
+  return [...loaded.slice(0, index), chat, ...loaded.slice(index)];
 }
 
 /**

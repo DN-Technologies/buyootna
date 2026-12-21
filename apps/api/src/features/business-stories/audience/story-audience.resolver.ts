@@ -1,15 +1,17 @@
 import { BadRequestException } from '@nestjs/common';
 import type { Prisma, PrismaClient } from '@prisma/client';
 
+import { matchingClients } from '../matching/matching-clients';
 import { segmentClientIds } from '../segments/segment-clients';
 import { storedRules } from '../segments/segment-rules';
+import { reachableUserWhere } from './reachable-user';
 import type { StoryAudienceDto } from './story-audience.dto';
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
 export interface AudienceMember {
   viewerIdentityId: string;
-  // "all", "client", "list:<listId>" or "segment:<segmentId>"
+  // "all", "client", "match", "list:<listId>" or "segment:<segmentId>"
   reason: string;
 }
 
@@ -22,6 +24,8 @@ export interface ResolvedAudience {
     listIds: string[];
     // A2: only when segments were chosen
     segmentIds?: string[];
+    // D2: only when matches were picked
+    match?: { propertyId: string; clientIds: string[] };
     // A4: only when something was left out
     exclude?: { clientIds: string[]; listIds: string[] };
   };
@@ -36,6 +40,8 @@ export const AUDIENCE_TEXT = {
   clientNotFound: 'عميل غير موجود',
   listNotFound: 'قائمة غير موجودة',
   segmentNotFound: 'شريحة غير موجودة',
+  listingNotFound: 'إعلان غير موجود',
+  otherListing: 'العملاء المطابقون لإعلان آخر غير إعلان القصة',
 };
 
 const unique = (ids: string[] | undefined) => [...new Set(ids ?? [])];
@@ -79,20 +85,28 @@ export async function computeStoryAudience(
   const excludeClientIds = unique(choice.exclude?.clientIds);
   const excludeListIds = unique(choice.exclude?.listIds);
   const selected = choice.mode === 'SELECTED';
+  const match =
+    selected && choice.match
+      ? {
+          propertyId: choice.match.propertyId,
+          clientIds: unique(choice.match.clientIds),
+        }
+      : null;
   const excluding = excludeClientIds.length > 0 || excludeListIds.length > 0;
 
   if (
     selected &&
     clientIds.length === 0 &&
     listIds.length === 0 &&
-    segmentIds.length === 0
+    segmentIds.length === 0 &&
+    !match
   ) {
     throw new BadRequestException(AUDIENCE_TEXT.nothingChosen);
   }
   await assertOwned(
     db,
     businessIdentityId,
-    unique([...clientIds, ...excludeClientIds]),
+    unique([...clientIds, ...excludeClientIds, ...(match?.clientIds ?? [])]),
     unique([...listIds, ...excludeListIds]),
   );
   // A2: who each chosen segment takes in now (a snapshot, like lists)
@@ -119,6 +133,20 @@ export async function computeStoryAudience(
   }
   const segmentClients = [...segmentOf.keys()];
 
+  // D2: the picked matches the listing still suits; one who stopped
+  // sharing since isn't among them
+  let matchClients: string[] = [];
+  if (match) {
+    const found = await matchingClients(
+      db,
+      businessIdentityId,
+      match.propertyId,
+      match.clientIds,
+    );
+    if (!found) throw new BadRequestException(AUDIENCE_TEXT.listingNotFound);
+    matchClients = found.map((m) => m.clientId);
+  }
+
   // Who the choice covers in the book, before who can see stories
   const chosenWhere: Prisma.CompanyClientWhereInput = selected
     ? {
@@ -128,6 +156,7 @@ export async function computeStoryAudience(
             ? [{ listMemberships: { some: { listId: { in: listIds } } } }]
             : []),
           ...(segmentClients.length ? [{ id: { in: segmentClients } }] : []),
+          ...(matchClients.length ? [{ id: { in: matchClients } }] : []),
         ],
       }
     : {};
@@ -149,13 +178,7 @@ export async function computeStoryAudience(
       where: {
         companyIdentityId: businessIdentityId,
         clientIdentity: {
-          user: {
-            id: { not: author.userId },
-            isDisabled: false,
-            isBlocked: false,
-            blocksMade: { none: { blockedUserId: author.userId } },
-            blocksReceived: { none: { blockerUserId: author.userId } },
-          },
+          user: reachableUserWhere(author.userId),
         },
         ...chosenWhere,
       },
@@ -185,6 +208,7 @@ export async function computeStoryAudience(
   ]);
 
   const chosen = new Set(clientIds);
+  const matched = new Set(matchClients);
   const members = new Map<string, ComputedMember>();
   for (const row of rows) {
     if (!row.clientIdentityId || members.has(row.clientIdentityId)) continue;
@@ -196,9 +220,11 @@ export async function computeStoryAudience(
         ? 'all'
         : chosen.has(row.id)
           ? 'client'
-          : list
-            ? `list:${list}`
-            : `segment:${segmentOf.get(row.id)}`,
+          : matched.has(row.id)
+            ? 'match'
+            : list
+              ? `list:${list}`
+              : `segment:${segmentOf.get(row.id)}`,
     });
   }
 
@@ -233,6 +259,7 @@ export async function computeStoryAudience(
       clientIds,
       listIds,
       ...(segmentIds.length ? { segmentIds } : {}),
+      ...(match ? { match } : {}),
       ...(excluding
         ? { exclude: { clientIds: excludeClientIds, listIds: excludeListIds } }
         : {}),
@@ -266,6 +293,20 @@ export async function resolveStoryAudience(
     })),
     excludedCount: computed.excludedClientIds.length,
   };
+}
+
+/** D2: matches are for the story's own listing, not one linked before. */
+export function assertMatchForListing(
+  choice: StoryAudienceDto | undefined,
+  propertyId: string | undefined,
+): void {
+  if (
+    choice?.mode === 'SELECTED' &&
+    choice.match &&
+    choice.match.propertyId !== propertyId
+  ) {
+    throw new BadRequestException(AUDIENCE_TEXT.otherListing);
+  }
 }
 
 /** Another business's client or list is refused (400), never used. */

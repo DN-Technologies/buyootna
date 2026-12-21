@@ -23,6 +23,7 @@ interface Props {
 export function reasonLabel(reason: AudienceReason): string {
   if (reason.kind === 'all') return AUDIENCE_TEXT.fromAll;
   if (reason.kind === 'client') return AUDIENCE_TEXT.fromClients;
+  if (reason.kind === 'match') return AUDIENCE_TEXT.fromMatch;
   if (reason.kind === 'segment') return AUDIENCE_TEXT.fromSegment(reason.name);
   return AUDIENCE_TEXT.fromList(reason.name);
 }

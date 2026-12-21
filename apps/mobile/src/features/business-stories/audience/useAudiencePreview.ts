@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { storyAudienceService } from '@/shared/api/storyAudience.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
-import { audienceBody, type StoryAudienceChoice } from './audience';
+import { audienceBody, nothingChosen, type StoryAudienceChoice } from './audience';
 
 const DEBOUNCE_MS = 400;
 
@@ -23,10 +23,7 @@ export function useAudiencePreview(choice: StoryAudienceChoice, enabled = true) 
     return () => clearTimeout(timer);
   }, [key]);
 
-  const ready =
-    !!request &&
-    (request.mode === 'ALL_CLIENTS' ||
-      (request.clientIds?.length ?? 0) + (request.listIds?.length ?? 0) > 0);
+  const ready = !!request && !nothingChosen(choice);
   const query = useQuery({
     queryKey: ['company-clients', 'audience-preview', identityId, debounced],
     queryFn: () => storyAudienceService.preview(JSON.parse(debounced)),

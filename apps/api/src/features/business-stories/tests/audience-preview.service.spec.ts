@@ -180,6 +180,21 @@ describe('AudiencePreviewService (A5)', () => {
     expect(result.sources).toEqual([{ kind: 'all', count: n }]);
   });
 
+  it('D2: people picked from the matches say so', async () => {
+    const { prisma, service } = setup();
+    jest.spyOn(resolver, 'computeStoryAudience').mockResolvedValue({
+      audience: 'SELECTED',
+      spec: { mode: 'SELECTED', clientIds: [], listIds: [] },
+      members: [{ viewerIdentityId: 'p1', clientId: 'c1', reason: 'match' }],
+      excludedClientIds: [],
+      externalClientIds: [],
+    });
+    prisma.companyClient.findMany.mockResolvedValue([]);
+    const result = await service.preview(BIZ, { mode: 'SELECTED' });
+    expect(result.sources).toEqual([{ kind: 'match', count: 1 }]);
+    expect(result.members[0].reason).toEqual({ kind: 'match' });
+  });
+
   it('everyone has nothing to preview (400); not a business is 403', async () => {
     await expect(
       setup().service.preview(BIZ, { mode: 'EVERYONE' }),

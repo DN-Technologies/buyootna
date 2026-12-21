@@ -34,7 +34,11 @@ if (GOOGLE_SIGNIN_CONFIGURED) {
   });
 }
 
-export function useSocialAuth() {
+/**
+ * `afterSignIn`: where to go once signed in, in place of the persona's home
+ * (the provider sign-up carries on with its own steps).
+ */
+export function useSocialAuth(afterSignIn?: () => void) {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [isAppleLoading, setIsAppleLoading] = useState(false);
   const setAuth = useAuthStore((state) => state.setAuth);
@@ -50,6 +54,7 @@ export function useSocialAuth() {
     notifyIfReactivated(response.data);
 
     resetToIdentityHome(response.data.activeIdentity?.type);
+    afterSignIn?.();
   };
 
   const handleSocialAuthError = (error: any, title: string) => {

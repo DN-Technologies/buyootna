@@ -51,7 +51,7 @@ Highlights: a non-public story can't be added to a highlight (highlights are pub
 ## 4. Audience resolution
 
 ```
-composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[], exclude{clientIds[], listIds[]}, publicAt? }
+composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[], match?, exclude{clientIds[], listIds[]}, publicAt? }
                        │
      preview ◄─────────┤ resolveAudience(businessId, spec)  (pure SQL, read only)
                        │
@@ -60,12 +60,14 @@ composer choices ─► AudienceSpec { mode, clientIds[], listIds[], segmentIds[
 
 - Only clients with an app persona (`CompanyClient.clientIdentityId`) can be members; external clients are listed in the preview as «خارج التطبيق، لن يرى القصة».
 - Blocked users, disabled accounts and blocked-either-way pairs are dropped (reuse `notBlockedSql`).
+- Matches (D2): `matchingClients` scores the book against one of the business's live listings, for the «عملاء مطابقون» list and, limited to the picked clients, for the audience; so one who stopped sharing since is left out (decision 58). Customers' alerts are read only in `preferences/shared-searches.ts`, through an active share.
 - Snapshot at publish (decision 7). Scheduled stories resolve at their publish time, not when scheduled.
 
 ## 5. Events, stats and leads
 
 - `StoryEvent` records what people actually did (INTERESTED, DETAILS_REQUESTED, POLL_VOTE, QUESTION, VIEWING_REQUESTED, PROPERTY_OPENED, CARD_TAPPED). Views stay in `StoryView` (already one per viewer) and are joined, not copied.
 - One-per-person events have a unique key; repeats are idempotent.
+- Matching insights (D3, `matching/matching-insights.service.ts`) are counted live, for now, from the members with reason `match`, their views and events on those stories (people, not taps; reachable accounts only, `audience/reachable-user.ts`), and «suits now» from `loadMatchBook` / `matchBook`, the same code as the «عملاء مطابقون» list.
 - `StoryStatsDaily` is rolled up by a nightly cron (Kuwait midnight) from `StoryView` + `StoryEvent`; campaign and matching insights read the rollup plus today's live counts. No metric is computed from estimates.
 - `Lead` is the business's view of one customer's interest: unique per (business, customer, property or none). Events move it forward automatically (INTERESTED → CONVERSATION when the customer writes → VIEWING_REQUESTED), never backwards; QUALIFIED / CONVERTED / LOST are set by a person. Each change writes a `LeadActivity` row (who, when, from, to, source event) for attribution.
 

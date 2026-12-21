@@ -1,0 +1,70 @@
+// Admin roles and permissions, and the admin audit log that can be trusted
+// (Super Admin plan, P0-1 and P0-2). Permission keys are a fixed list in
+// code (src/features/admin/access/admin-permissions.ts); a role stores the
+// keys it grants, and unknown keys are ignored.
+
+model AdminRole {
+  id          String                @id @default(uuid())
+  // Stable code name: owner, admin, moderator...
+  key         String                @unique
+  // Arabic name shown in the admin portal
+  name        String
+  description String                @default("")
+  permissions String[]              @default([])
+  // Seeded by a migration; can't be deleted
+  isSystem    Boolean               @default(false)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  assignments AdminRoleAssignment[]
+}
+
+// Which admin holds which role. Restrict on the user: an admin with a role
+// can't disappear with a cascade; their roles are taken away first.
+model AdminRoleAssignment {
+  userId      String
+  user        User      @relation("AdminRoleAssignmentUser", fields: [userId], references: [id], onDelete: Restrict)
+  roleId      String
+  role        AdminRole @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  // Plain id (no FK): null for the migration that made every admin an Owner
+  grantedById String?
+  grantedAt   DateTime  @default(now())
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+// Append-only: a trigger refuses UPDATE, DELETE and TRUNCATE, and on INSERT
+// sets seq, at, prevHash and hash (a SHA-256 chain), so a changed or missing
+// row shows up in admin_audit_verify(). Ids are plain strings, with no
+// foreign keys, so deleting a user never deletes what was done to them.
+model AdminAuditEvent {
+  id            String         @id @default(uuid())
+  // Position in the chain, set by the trigger under a lock
+  seq           BigInt         @unique @default(0)
+  // Set by the trigger (UTC), except for rows copied from AdminActionLog
+  at            DateTime       @default(now())
+  actorType     AdminActorType @default(ADMIN)
+  actorUserId   String?
+  // The actor's roles at the time
+  actorRoleKeys String[]       @default([])
+  ip            String?
+  userAgent     String?
+  // ADMIN_SIGNED_IN, USERS_EXPORTED, ADMIN_ROLES_CHANGED, and every
+  // AdminActionType; a string so a new action needs no enum migration
+  action        String
+  targetType    String?
+  targetId      String?
+  targetUserId  String?
+  reason        String?
+  metadata      Json?
+  // Set on rows copied from AdminActionLog (and on its dual-written rows)
+  legacyLogId   String?        @unique
+  prevHash      String?
+  hash          String         @default("")
+
+  @@index([at])
+  @@index([actorUserId, at])
+  @@index([action, at])
+  @@index([targetUserId, at])
+  @@index([targetType, targetId])
+}

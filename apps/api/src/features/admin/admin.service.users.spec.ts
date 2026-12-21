@@ -142,9 +142,9 @@ describe('AdminService facade: users, verifications and the dashboard', () => {
     const mockResult = { message: 'تم حذف المستخدم بنجاح' };
     adminUsersService.deleteUser.mockResolvedValue(mockResult);
 
-    const result = await service.deleteUser('u-1');
+    const result = await service.deleteUser('u-1', 'admin-1');
 
-    expect(adminUsersService.deleteUser).toHaveBeenCalledWith('u-1');
+    expect(adminUsersService.deleteUser).toHaveBeenCalledWith('u-1', 'admin-1');
     expect(result).toBe(mockResult);
   });
 

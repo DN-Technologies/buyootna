@@ -61,6 +61,12 @@ jest.mock('@/shared/hooks/auth/useIdentity', () => ({
   }),
 }));
 
+// «مركز العمل» (business-hub) is off unless a test turns it on
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => mockFlags[key] === true,
+}));
+
 jest.mock('@/features/office/hooks/useOfficeHome', () => ({
   useOfficeHome: jest.fn(),
 }));
@@ -148,6 +154,21 @@ describe('OfficeHomeScreen (Figma 4494:140318 and its states)', () => {
       refreshProfile: jest.fn(),
     });
     mockUseOfficeHome.mockReturnValue(homeWith());
+  });
+
+  it('business-hub off: the bar has nothing in its middle', async () => {
+    mockFlags = {};
+    const { queryByTestId, getByTestId } = await render(<OfficeHomeScreen />);
+    expect(queryByTestId('business-hub-button')).toBeNull();
+    expect(getByTestId('home-bar-centre').props.children).toBeUndefined();
+  });
+
+  it('business-hub on: «مركز العمل», with the ads left in its balance', async () => {
+    mockFlags = { 'business-hub': true };
+    const { getByTestId } = await render(<OfficeHomeScreen />);
+    await fireEvent.press(getByTestId('business-hub-button'));
+    expect(getByTestId('business-hub-number-adBalance-value')).toHaveTextContent('4');
+    mockFlags = {};
   });
 
   it('the header is the home pill alone (no greeting, name or story row)', async () => {

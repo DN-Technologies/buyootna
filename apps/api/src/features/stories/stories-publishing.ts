@@ -1,11 +1,17 @@
 import { randomUUID } from 'crypto';
 
+import type { Prisma } from '@prisma/client';
+
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
 import { lockKeys } from '../identities/persona-rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
-import { resolveStoryAudience } from '../business-stories/audience/story-audience.resolver';
+import {
+  assertMatchForListing,
+  type ResolvedAudience,
+  resolveStoryAudience,
+} from '../business-stories/audience/story-audience.resolver';
 import { CreateStoryUploadDto } from './dto/create-story-upload.dto';
 import { PublishStoryDto } from './dto/publish-story.dto';
 import type {
@@ -196,75 +202,31 @@ export class StoriesPublishing {
     const drop = dto.priceDrop
       ? await requirePriceDrop(this.prisma, dto.propertyId, identityId, now)
       : null;
+    assertMatchForListing(dto.audience, dto.propertyId);
     // A private story's people, checked before reading S3 (an empty
     // audience is refused); written with the publish below
     const audience = dto.audience
       ? await resolveStoryAudience(this.prisma, identityId, dto.audience)
       : null;
 
-    const check =
-      story.mediaType === 'VIDEO'
-        ? await this.media.checkVideo(story)
-        : await this.media.checkImage(story);
-    if (!check.ok && check.missing) throw uploadIncomplete(story.mediaType);
-    if (!check.ok) {
-      await this.prisma.story.updateMany({
-        where: { id, status: 'PENDING' },
-        data: { status: 'FAILED', failureReason: check.reason, expiresAt: now },
-      });
-      // Now if possible; otherwise the cleanup retries until it succeeds
-      await this.deleteMediaNow(id, this.media.keysOf(story), now, story);
-      throw invalidMedia(check.reason, story.mediaType);
-    }
+    const check = await this.verifyUploadedMedia(story, now);
 
-    const caption = dto.caption?.trim() || null;
     const count = await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
       await assertWithinLimits(tx, identityId, now);
-      const result = await tx.story.updateMany({
+      return activateStory(tx, {
+        id,
         // Still pending and still inside its upload window
-        where: { id, status: 'PENDING', expiresAt: { gt: now } },
-        data: {
-          status: 'ACTIVE',
-          publishedAt: now,
-          expiresAt: new Date(now.getTime() + STORY_LIFETIME_MS),
-          width: check.width,
-          height: check.height,
-          durationMs: check.durationMs ?? null,
-          caption,
-          propertyId: dto.propertyId ?? null,
-          ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
-          ...(audience
-            ? { audience: audience.audience, audienceSpec: audience.spec }
-            : {}),
-        },
+        from: { status: 'PENDING', expiresAt: { gt: now } },
+        media: check,
+        caption: dto.caption,
+        propertyId: dto.propertyId,
+        poll: dto.poll,
+        questionsEnabled: dto.questionsEnabled,
+        drop,
+        audience,
+        now,
       });
-      if (result.count > 0 && dto.poll) {
-        await tx.storyPoll.create({
-          data: {
-            storyId: id,
-            question: dto.poll.question,
-            options: dto.poll.options,
-            showResults: dto.poll.showResults ?? true,
-          },
-        });
-      }
-      if (result.count > 0 && drop) {
-        await tx.storyPriceDrop.create({
-          data: {
-            storyId: id,
-            oldPrice: drop.oldPrice,
-            newPrice: drop.newPrice,
-          },
-        });
-      }
-      if (result.count > 0 && audience) {
-        await tx.storyAudienceMember.createMany({
-          data: audience.members.map((m) => ({ storyId: id, ...m })),
-          skipDuplicates: true,
-        });
-      }
-      return result.count;
     });
     if (count === 0) {
       // A parallel publish won (return it), or the slot ended meanwhile
@@ -281,7 +243,37 @@ export class StoriesPublishing {
   }
 
   /**
-   * The author removes a story (published or still uploading). It leaves
+   * The server's own check of an uploaded file (type, size, a video's
+   * length and codecs). A file that isn't there yet is a 409 the app
+   * retries; a bad one fails the slot, its files go, and it's a 422.
+   */
+  async verifyUploadedMedia(
+    story: UploadedStory,
+    now: Date,
+  ): Promise<MediaCheck> {
+    const check =
+      story.mediaType === 'VIDEO'
+        ? await this.media.checkVideo(story)
+        : await this.media.checkImage(story);
+    if (!check.ok && check.missing) throw uploadIncomplete(story.mediaType);
+    if (!check.ok) {
+      await this.prisma.story.updateMany({
+        where: { id: story.id, status: 'PENDING' },
+        data: { status: 'FAILED', failureReason: check.reason, expiresAt: now },
+      });
+      // Now if possible; otherwise the cleanup retries until it succeeds
+      await this.deleteMediaNow(story.id, this.media.keysOf(story), now, story);
+      throw invalidMedia(check.reason, story.mediaType);
+    }
+    return {
+      width: check.width,
+      height: check.height,
+      durationMs: check.durationMs ?? null,
+    };
+  }
+
+  /**
+   * The author removes a story (published, scheduled or still uploading). It leaves
    * every read at once and its files are deleted now; if S3 fails, the
    * cleanup retries until they are gone. A published story's row stays
    * until publishedAt + 24h so it keeps counting toward the 24-hour publish
@@ -304,7 +296,8 @@ export class StoriesPublishing {
     if (story.status === 'DELETED' || story.status === 'FAILED') return;
 
     await this.prisma.story.updateMany({
-      where: { id, status: { in: ['PENDING', 'ACTIVE'] } },
+      // F3: cancelling a scheduled story is deleting it
+      where: { id, status: { in: ['PENDING', 'ACTIVE', 'SCHEDULED'] } },
       data: {
         status: 'DELETED',
         deletedAt: now,
@@ -318,7 +311,7 @@ export class StoriesPublishing {
    * Deletes a deleted / failed story's files and records it once all are
    * gone; whatever fails is left to the cleanup's retries.
    */
-  private async deleteMediaNow(
+  async deleteMediaNow(
     id: string,
     keys: string[],
     now: Date,
@@ -335,4 +328,93 @@ export class StoriesPublishing {
       });
     }
   }
+}
+
+/** What publish reads of a slot before checking its file. */
+export type UploadedStory = StoryLocation & {
+  id: string;
+  mediaType: 'IMAGE' | 'VIDEO';
+  mediaKey: string;
+  mediaContentType: string;
+  mediaSizeBytes: number;
+  posterKey: string | null;
+  posterSizeBytes: number | null;
+};
+
+/** The file's own size and length, from the server's check. */
+export interface MediaCheck {
+  width: number | null;
+  height: number | null;
+  durationMs: number | null;
+}
+
+/**
+ * Makes a story live with what it's published with: its poll (B2), price
+ * drop (B5) and private audience's people (A1) in the same transaction.
+ * Only a story still in `from` changes, so a publish that lost a race (or a
+ * scheduled story cancelled meanwhile) writes nothing: returns how many
+ * rows went live (0 or 1). Run it in the transaction holding the profile's
+ * lock, after the limits were counted there. Used by publish and by the
+ * Business Stories F3 scheduler.
+ */
+export async function activateStory(
+  tx: Prisma.TransactionClient,
+  p: {
+    id: string;
+    from: Prisma.StoryWhereInput;
+    media?: MediaCheck;
+    caption?: string | null;
+    propertyId?: string | null;
+    poll?: { question: string; options: string[]; showResults?: boolean };
+    questionsEnabled?: boolean;
+    drop: { oldPrice: number; newPrice: number } | null;
+    audience: ResolvedAudience | null;
+    now: Date;
+  },
+): Promise<number> {
+  const { id, now, audience, drop } = p;
+  const result = await tx.story.updateMany({
+    where: { ...p.from, id },
+    data: {
+      status: 'ACTIVE',
+      publishedAt: now,
+      expiresAt: new Date(now.getTime() + STORY_LIFETIME_MS),
+      ...(p.media
+        ? {
+            width: p.media.width,
+            height: p.media.height,
+            durationMs: p.media.durationMs,
+          }
+        : {}),
+      caption: p.caption?.trim() || null,
+      propertyId: p.propertyId ?? null,
+      ...(p.questionsEnabled ? { questionsEnabled: true } : {}),
+      ...(audience
+        ? { audience: audience.audience, audienceSpec: audience.spec }
+        : {}),
+    },
+  });
+  if (result.count === 0) return 0;
+  if (p.poll) {
+    await tx.storyPoll.create({
+      data: {
+        storyId: id,
+        question: p.poll.question,
+        options: p.poll.options,
+        showResults: p.poll.showResults ?? true,
+      },
+    });
+  }
+  if (drop) {
+    await tx.storyPriceDrop.create({
+      data: { storyId: id, oldPrice: drop.oldPrice, newPrice: drop.newPrice },
+    });
+  }
+  if (audience) {
+    await tx.storyAudienceMember.createMany({
+      data: audience.members.map((m) => ({ storyId: id, ...m })),
+      skipDuplicates: true,
+    });
+  }
+  return result.count;
 }

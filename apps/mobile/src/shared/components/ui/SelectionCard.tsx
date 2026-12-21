@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CompanyIcon, IndividualIcon, OwnerIcon } from '@/assets/icons/account';
@@ -6,7 +7,8 @@ import { TEXT_DIR } from '@/shared/utils/rtlText';
 interface SelectionCardProps {
   title: string;
   description: string;
-  type: 'individual' | 'office' | 'company';
+  type: 'individual' | 'office' | 'company' | 'provider';
+  testID?: string;
   isSelected: boolean;
   onPress: () => void;
 }
@@ -17,6 +19,7 @@ export default function SelectionCard({
   type,
   isSelected,
   onPress,
+  testID,
 }: SelectionCardProps) {
   // Dynamic styling based on selection state
   const containerBg = isSelected ? 'bg-secondary' : 'bg-white';
@@ -26,6 +29,7 @@ export default function SelectionCard({
 
   return (
     <TouchableOpacity
+      testID={testID}
       activeOpacity={0.8}
       onPress={onPress}
       style={{
@@ -41,6 +45,8 @@ export default function SelectionCard({
         {type === 'individual' && <IndividualIcon size={25} />}
         {type === 'office' && <OwnerIcon size={25} />}
         {type === 'company' && <CompanyIcon size={25} />}
+        {/* No artwork of its own yet: a tool, in the gold accent */}
+        {type === 'provider' && <Feather name="tool" size={22} color="#C5A36D" />}
       </View>
 
       {/* Text Content - appears on the left in RTL, right-aligned text */}

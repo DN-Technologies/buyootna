@@ -6,6 +6,7 @@ import {
 import * as bcrypt from 'bcrypt';
 import { IdentityType, Prisma, Role } from '@prisma/client';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
+import { assertNameNotReserved } from '../../../../core/content-filter/reserved-names';
 import {
   checkUserExists,
   defaultLoginMethod,
@@ -25,7 +26,7 @@ export class AdminUserAccountService {
     private readonly auditLog: AdminAuditLogService,
   ) {}
 
-  async deleteUser(id: string) {
+  async deleteUser(id: string, adminUserId?: string) {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) {
       throw new NotFoundException('المستخدم غير موجود');
@@ -33,7 +34,24 @@ export class AdminUserAccountService {
     if (user.isAdmin) {
       throw new BadRequestException('لا يمكن حذف حساب المشرف');
     }
-    await this.prisma.user.delete({ where: { id } });
+    // The entry and the delete commit together: no delete without a record.
+    // The audit log keeps plain ids, so the entry outlives the account.
+    await this.prisma.$transaction(async (tx) => {
+      await tx.user.delete({ where: { id } });
+      await this.auditLog.record(
+        {
+          actorAdminId: adminUserId,
+          action: 'USER_DELETED',
+          targetType: 'USER',
+          targetId: id,
+          targetUserId: id,
+          // No name, email or phone: the log is kept for years and can't
+          // be edited, and the account was deleted
+          metadata: { accountCreatedAt: user.createdAt.toISOString() },
+        },
+        tx,
+      );
+    });
     return { message: 'تم حذف المستخدم بنجاح' };
   }
 
@@ -84,21 +102,23 @@ export class AdminUserAccountService {
       if (signOut) {
         await tx.session.deleteMany({ where: { userId: id } });
       }
+      await this.auditLog.record(
+        {
+          actorAdminId: adminUserId,
+          action: 'USER_STATUS_CHANGED',
+          targetType: 'USER',
+          targetId: id,
+          targetUserId: id,
+          metadata: { status: dto.status },
+        },
+        tx,
+      );
       return updated;
     });
 
     const userWithoutPassword = { ...updatedUser };
     delete (userWithoutPassword as Partial<typeof userWithoutPassword>)
       .password;
-
-    await this.auditLog.log({
-      actorAdminId: adminUserId,
-      action: 'USER_STATUS_CHANGED',
-      targetType: 'USER',
-      targetId: id,
-      targetUserId: id,
-      metadata: { status: dto.status },
-    });
 
     return {
       message: 'تم تحديث حالة المستخدم بنجاح',
@@ -117,6 +137,9 @@ export class AdminUserAccountService {
     const phone = dto.phone ? dto.phone.trim() : undefined;
 
     await checkUserExists(this.prisma, email, phone);
+
+    // «بيوتنا»'s own names are reserved, for admins too
+    assertNameNotReserved(dto.name);
 
     // Password generation or hashing
     const plainPassword =

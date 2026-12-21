@@ -235,6 +235,16 @@ class SocketService {
     };
   }
 
+  /** A chat was archived or unarchived on one of this persona's devices. */
+  onConversationArchived(
+    callback: (data: { conversationId: string; archived: boolean }) => void,
+  ) {
+    this.socket?.on('conversation_archived', callback);
+    return () => {
+      this.socket?.off('conversation_archived', callback);
+    };
+  }
+
   /** Server could not persist a send_message (see ChatGateway). */
   onMessageError(
     callback: (data: {

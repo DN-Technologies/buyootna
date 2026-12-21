@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import {
   AlertCriteria,
+  alertCriteria,
   alertMatchWhere,
   MatchableProperty,
   propertyMatchesAlert,
@@ -214,6 +215,20 @@ describe('alert matching', () => {
   it.each(cases)('%s', (_name, a, p, expected) => {
     expect(propertyMatchesAlert(a, p)).toBe(expected);
     expect(evaluateWhere(alertMatchWhere(a), p)).toBe(expected);
+  });
+
+  it('names every criterion stated, met or not, and no other', () => {
+    expect(
+      alertCriteria(
+        alert({ categoryId: 'villa', price: 150000, areaSize: 0, rooms: 9 }),
+        property(),
+      ),
+    ).toEqual([
+      { key: 'type', met: true },
+      { key: 'location', met: true },
+      { key: 'category', met: false },
+      { key: 'price', met: true },
+    ]);
   });
 
   it('builds the expected where for a full rent alert', () => {

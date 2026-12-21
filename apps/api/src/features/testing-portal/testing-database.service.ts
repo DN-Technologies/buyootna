@@ -34,6 +34,9 @@ export const WIPE_CONFIRM = 'buyootna-production';
 // shows who wiped. These only reference each other, so emptying the rest
 // never touches them. Everything people made goes: accounts, ads,
 // requests, chats, invoices, payments, stories, reels, reviews, sessions.
+// The admin roles and the admin audit log stay too: the log is append-only
+// (its trigger refuses TRUNCATE) and has no foreign keys; who holds which
+// role (AdminRoleAssignment) goes with the accounts.
 export const KEPT_TABLES = [
   '_prisma_migrations',
   'Plan',
@@ -45,6 +48,8 @@ export const KEPT_TABLES = [
   'Area',
   'FAQ',
   'FeatureFlag',
+  'AdminRole',
+  'AdminAuditEvent',
   'DocsRelease',
   'DocsStoryResult',
   'DocsComment',
@@ -269,6 +274,15 @@ export class TestingDatabaseService {
         individualData: { create: { name: 'Admin' } },
       },
     });
+    // Owner, or the admin panel would refuse every page
+    const owner = await this.prisma.adminRole.findUnique({
+      where: { key: 'owner' },
+    });
+    if (owner) {
+      await this.prisma.adminRoleAssignment.create({
+        data: { userId, roleId: owner.id },
+      });
+    }
   }
 
   /** pg_dump (custom format) to a temp file, then to S3; throws unless S3 has all of it. */

@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PushModule } from '../../core/push/push.module';
+import { FeatureFlagsModule } from '../feature-flags/feature-flags.module';
 import { StoriesModule } from '../stories/stories.module';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatPushService } from './services/chat-push.service';
 import { ChatAttachmentsService } from './services/chat-attachments.service';
 import { ChatController } from './chat.controller';
@@ -21,10 +23,12 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     }),
     PushModule,
     StoriesModule,
+    FeatureFlagsModule,
   ],
   controllers: [ChatController],
   providers: [
     ChatParticipantDisplayService,
+    ChatArchiveService,
     ChatPushService,
     ChatAttachmentsService,
     ChatProposalsService,

@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { PresenceService } from '../../core/trust-signals/presence.service';
 
 import { SendMessageDto } from './dto/send-message.dto';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatConversationsService } from './services/chat-conversations.service';
 import { ChatMessagesService } from './services/chat-messages.service';
 import {
@@ -25,6 +26,7 @@ export class ChatService {
     private readonly conversationsService: ChatConversationsService,
     private readonly messagesService: ChatMessagesService,
     private readonly presence: PresenceService,
+    private readonly archive: ChatArchiveService,
   ) {}
 
   // "متصل": whether the other person's app is open right now
@@ -60,21 +62,36 @@ export class ChatService {
     );
   }
 
-  // The persona's conversations
+  /**
+   * The persona's conversations. `archived` picks the archived ones or the
+   * others; left out (older apps, and search) all of them. While the archive
+   * is off for the account it is ignored and no archive field is sent, which
+   * is how the app knows to hide the feature.
+   */
   async getConversations(
-    identityId: string,
+    caller: { userId: string; identityId: string },
     page = 1,
     limit = 10,
     query?: string,
+    archived?: boolean,
   ) {
+    const { identityId } = caller;
+    const archiveEnabled = await this.archive.isEnabled(caller.userId);
     const result = await this.conversationsService.getConversations(
       identityId,
       page,
       limit,
       query,
+      { archiveEnabled, archived },
     );
+    // The main list carries the «المؤرشفة» row's numbers
+    const summary =
+      archiveEnabled && archived === false
+        ? await this.conversationsService.archivedSummary(identityId)
+        : undefined;
     return {
       ...result,
+      meta: { ...result.meta, ...(summary && { archived: summary }) },
       data: result.data.map((conversation) => ({
         ...conversation,
         otherUser: this.withPresence(conversation.otherUser),
@@ -85,20 +102,22 @@ export class ChatService {
   // Get messages for a single conversation
   async getMessages(
     conversationId: string,
-    identityId: string,
+    caller: { userId: string; identityId: string },
     cursor?: string,
     limit = 20,
   ) {
     const result = await this.messagesService.getMessages(
       conversationId,
-      identityId,
+      caller.identityId,
       cursor,
       limit,
     );
+    const { isArchived, ...meta } = result.meta;
     return {
       ...result,
       meta: {
-        ...result.meta,
+        ...meta,
+        ...((await this.archive.isEnabled(caller.userId)) && { isArchived }),
         otherUser: this.withPresence(result.meta.otherUser),
       },
     };

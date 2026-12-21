@@ -4,8 +4,10 @@ import { getInfoAsync } from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 
+import { listingMatchesService } from '@/shared/api/listingMatches.service';
 import { storiesService } from '@/shared/api/stories.service';
 import { storyListingsService } from '@/shared/api/storyListings.service';
+import { storyScheduleService } from '@/shared/api/storySchedule.service';
 import { userService } from '@/shared/api/user.service';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -75,6 +77,9 @@ jest.mock('expo-file-system/legacy', () => ({ getInfoAsync: jest.fn() }));
 jest.mock('@/shared/api/stories.service', () => ({
   storiesService: { createUpload: jest.fn(), uploadToSlot: jest.fn(), publish: jest.fn() },
 }));
+jest.mock('@/shared/api/storySchedule.service', () => ({
+  storyScheduleService: { schedule: jest.fn() },
+}));
 jest.mock('@/shared/api/user.service', () => ({
   userService: { getUserProperties: jest.fn() },
 }));
@@ -84,6 +89,9 @@ jest.mock('@/shared/utils/permissionDenied', () => ({ showPermissionDenied: jest
 let mockStoriesOn = false;
 jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
   useFeatureFlag: (key: string) => key === 'business-stories' && mockStoriesOn,
+}));
+jest.mock('@/shared/api/listingMatches.service', () => ({
+  listingMatchesService: { get: jest.fn() },
 }));
 jest.mock('@/shared/api/storyListings.service', () => ({
   storyListingsService: { priceDrop: jest.fn() },
@@ -120,6 +128,11 @@ describe('StoryComposer', () => {
     mockCameraModule = null;
     mockCameraProps = {};
     useAuthStore.setState({ token: 't', activeIdentity: { id: 'co-1' } as never });
+    (listingMatchesService.get as jest.Mock).mockResolvedValue({
+      total: 0,
+      outsideApp: 0,
+      matches: [],
+    });
     (userService.getUserProperties as jest.Mock).mockResolvedValue([
       { id: 'p1', location: 'السالمية', categoryLabel: 'شقة', type: 'سكني', images: [], price: 350 },
     ]);
@@ -351,6 +364,166 @@ describe('StoryComposer', () => {
       expect(screen.queryByTestId('composer-price-drop')).toBeNull();
       await press(screen, 'composer-publish');
       expect(storiesService.publish).toHaveBeenCalledWith('s1', {});
+    });
+  });
+
+  // Business Stories D2
+  describe('«عملاء مطابقون»', () => {
+    const match = (clientId: string) => ({
+      clientId,
+      name: clientId,
+      avatarUrl: null,
+      source: 'recorded',
+      criteria: [{ key: 'price', met: true }],
+      matched: 1,
+      stated: 1,
+    });
+    beforeEach(() => {
+      mockStoriesOn = true;
+      mockParams = { propertyId: 'p1', propertyLabel: 'شقة · السالمية' };
+      (listingMatchesService.get as jest.Mock).mockResolvedValue({
+        total: 2,
+        outsideApp: 0,
+        matches: [match('c1'), match('c2')],
+      });
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      mockParams = {};
+    });
+    const open = async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      return screen;
+    };
+    const press = (screen: Awaited<ReturnType<typeof open>>, id: string) =>
+      act(async () => {
+        await fireEvent.press(screen.getByTestId(id));
+      });
+
+    it('flag off: nothing asked, nothing shown', async () => {
+      mockStoriesOn = false;
+      const screen = await open();
+      expect(screen.queryByTestId('composer-matches-chip')).toBeNull();
+      expect(listingMatchesService.get).not.toHaveBeenCalled();
+    });
+
+    it('no ad, or an ad that suits nobody: no chip', async () => {
+      mockParams = {};
+      const none = await open();
+      expect(listingMatchesService.get).not.toHaveBeenCalled();
+      expect(none.queryByTestId('composer-matches-chip')).toBeNull();
+    });
+
+    it('seeing them changes nothing; the picked ones get the story', async () => {
+      const screen = await open();
+      await waitFor(() => expect(screen.getByTestId('composer-matches-chip')).toBeTruthy());
+      expect(screen.getByText('عميلان مطابقان')).toBeTruthy();
+      expect(screen.queryByTestId('composer-audience-chip')).toBeNull();
+      await press(screen, 'match-c2');
+      await press(screen, 'matches-done');
+      expect(screen.getByTestId('composer-audience-chip')).toHaveTextContent(/عميل مطابق/);
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).toHaveBeenCalledWith('s1', {
+        propertyId: 'p1',
+        audience: {
+          mode: 'SELECTED',
+          clientIds: [],
+          listIds: [],
+          match: { propertyId: 'p1', clientIds: ['c2'] },
+        },
+      });
+    });
+
+    it('unlinking the ad drops them, and asks who before publishing', async () => {
+      const screen = await open();
+      await waitFor(() => expect(screen.getByTestId('composer-matches-chip')).toBeTruthy());
+      await press(screen, 'match-c1');
+      await press(screen, 'matches-done');
+      await press(screen, 'composer-unlink');
+      expect(screen.queryByTestId('composer-matches-chip')).toBeNull();
+      await press(screen, 'composer-publish');
+      expect(storiesService.publish).not.toHaveBeenCalled();
+      expect(showAlert).toHaveBeenCalledWith(
+        'تنبيه',
+        expect.stringContaining('لم تختر من يرى القصة'),
+      );
+    });
+  });
+
+  describe('«جدولة» (Business Stories F3)', () => {
+    // 12:00 in Kuwait
+    const NOW = Date.parse('2026-12-20T09:00:00.000Z');
+    beforeEach(() => {
+      mockStoriesOn = true;
+      jest.spyOn(Date, 'now').mockReturnValue(NOW);
+      (storyScheduleService.schedule as jest.Mock).mockResolvedValue({ id: 's1' });
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      jest.restoreAllMocks();
+      useStoryUploadStore.getState().discard();
+    });
+
+    it('flag off: no clock, publishes now', async () => {
+      mockStoriesOn = false;
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.queryByTestId('composer-schedule')).toBeNull();
+      expect(screen.queryByTestId('schedule-sheet')).toBeNull();
+    });
+
+    it('a chosen time shows as a chip; send uploads now and schedules it instead of publishing', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.getByTestId('composer-schedule')).toBeTruthy();
+      // Tomorrow, 00:00
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-day-2026-12-21'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-hour-0'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-confirm'));
+      });
+      expect(screen.getByTestId('composer-schedule-chip')).toBeTruthy();
+      expect(screen.getByText(/^تُنشر غداً 00:00$/)).toBeTruthy();
+      expect(screen.getByLabelText('جدولة القصة')).toBeTruthy();
+
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storyScheduleService.schedule).toHaveBeenCalled());
+      const [id, body] = (storyScheduleService.schedule as jest.Mock).mock.calls[0];
+      expect(id).toBe('s1');
+      // 00:00 Kuwait is 21:00 UTC the day before
+      expect(body.publishAt).toBe('2026-12-20T21:00:00.000Z');
+      expect(storiesService.publish).not.toHaveBeenCalled();
+      expect(mockRouter.back).toHaveBeenCalled();
+    });
+
+    it('✕ on the chip takes the time off: published now', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await act(async () => {
+        await fireEvent.press(screen.getAllByTestId(/^schedule-day-/)[1]);
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getAllByTestId(/^schedule-hour-/)[0]);
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('schedule-confirm'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-schedule-clear'));
+      });
+      expect(screen.queryByTestId('composer-schedule-chip')).toBeNull();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect(storyScheduleService.schedule).not.toHaveBeenCalled();
     });
   });
 

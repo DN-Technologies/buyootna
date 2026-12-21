@@ -4,6 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { PresenceService } from '../../core/trust-signals/presence.service';
 import { ChatGateway } from './chat.gateway';
 import { ChatService } from './chat.service';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatPushService } from './services/chat-push.service';
 import { ChatReceiptsService } from './services/chat-receipts.service';
 
@@ -38,6 +39,7 @@ describe('ChatGateway presence and typing', () => {
       presence,
       {} as ChatPushService,
       {} as ChatReceiptsService,
+      {} as ChatArchiveService,
     );
     gateway.server = { to: chain.to } as unknown as ChatGateway['server'];
     return { gateway, presence };
@@ -109,5 +111,16 @@ describe('ChatGateway presence and typing', () => {
 
     expect(emit).not.toHaveBeenCalled();
     expect(presence.isConnected('me')).toBe(true);
+  });
+
+  // The other side must never learn it was archived
+  it("tells only the archiving persona's own devices", () => {
+    rooms.length = 0;
+    emit.mockClear();
+    const { gateway } = build([]);
+    const update = { conversationId: 'c1', archived: true };
+    gateway.emitArchived('i1', update);
+    expect(rooms).toEqual(['identity:i1']);
+    expect(emit).toHaveBeenCalledWith('conversation_archived', update);
   });
 });

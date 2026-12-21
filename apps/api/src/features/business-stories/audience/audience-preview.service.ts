@@ -5,11 +5,7 @@ import {
 } from '@nestjs/common';
 
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import {
-  PERSONA_SELECT,
-  personaName,
-  personaPhoto,
-} from '../../company-clients/company-clients.view';
+import { BOOK_PERSON_SELECT, bookPerson, type BookPerson } from './book-person';
 import type { StoryAudienceDto } from './story-audience.dto';
 import { computeStoryAudience } from './story-audience.resolver';
 
@@ -19,30 +15,26 @@ export const AUDIENCE_PREVIEW_MAX = 200;
 export type PreviewReason =
   | { kind: 'all' }
   | { kind: 'client' }
+  // D2: picked from the clients the story's listing suits
+  | { kind: 'match' }
   | { kind: 'list'; listId: string; name: string }
   // A2: brought in by a smart segment
   | { kind: 'segment'; segmentId: string; name: string };
 
-export interface PreviewPerson {
-  clientId: string;
-  name: string;
-  avatarUrl: string | null;
-}
-
 export interface AudiencePreview {
   // How many will see the story (what publish would write now)
   total: number;
-  // Where they come from: «كل العملاء», «عملاء محددون», one per list
-  // and per segment
+  // Where they come from: «كل العملاء», «عملاء محددون», «عملاء
+  // مطابقون», one per list and per segment
   sources: (PreviewReason & { count: number })[];
   // The first AUDIENCE_PREVIEW_MAX, by name, each with why
-  members: (PreviewPerson & { reason: PreviewReason })[];
+  members: (BookPerson & { reason: PreviewReason })[];
   // Left out of the list above (the total counts them)
   more: number;
   // A4: chosen but excluded
-  excluded: PreviewPerson[];
+  excluded: BookPerson[];
   // Chosen but outside the app: they can't see stories
-  external: PreviewPerson[];
+  external: BookPerson[];
 }
 
 export const PREVIEW_TEXT = {
@@ -103,12 +95,7 @@ export class AudiencePreviewService {
     const [entries, lists, segments] = await Promise.all([
       this.prisma.companyClient.findMany({
         where: { id: { in: ids }, companyIdentityId: businessIdentityId },
-        select: {
-          id: true,
-          name: true,
-          internalName: true,
-          clientIdentity: { select: PERSONA_SELECT },
-        },
+        select: BOOK_PERSON_SELECT,
       }),
       this.prisma.clientList.findMany({
         where: { id: { in: listIds }, businessIdentityId },
@@ -126,24 +113,13 @@ export class AudiencePreviewService {
     const segmentName = new Map(
       segments.map((g): [string, string] => [g.id, g.name]),
     );
-    const person = (clientId: string): PreviewPerson => {
-      const e = entryOf.get(clientId);
-      const persona = e?.clientIdentity ?? null;
-      return {
-        clientId,
-        name:
-          e?.internalName?.trim() ||
-          (persona ? personaName(persona) : null) ||
-          e?.name ||
-          'عميل',
-        avatarUrl: persona ? personaPhoto(persona) : null,
-      };
-    };
+    const person = (clientId: string) =>
+      bookPerson(clientId, entryOf.get(clientId));
     const reasonOf = (reason: string): PreviewReason =>
       reason === 'all'
         ? { kind: 'all' }
-        : reason === 'client'
-          ? { kind: 'client' }
+        : reason === 'client' || reason === 'match'
+          ? { kind: reason }
           : reason.startsWith('segment:')
             ? {
                 kind: 'segment',

@@ -5,7 +5,14 @@ import type { ClientList } from '@/shared/api/clientLists.service';
 import type { CompanyClient } from '@/shared/api/companyClients.service';
 import type { AudiencePreview } from '@/shared/api/storyAudience.service';
 
-import { audienceBody, audienceLabel, isPrivateChoice } from '../audience/audience';
+import {
+  audienceBody,
+  audienceLabel,
+  forListing,
+  isPrivateChoice,
+  nothingChosen,
+  withMatch,
+} from '../audience/audience';
 import AudiencePreviewSheet from '../audience/AudiencePreviewSheet';
 import AudienceSheet from '../audience/AudienceSheet';
 
@@ -96,6 +103,60 @@ describe('audience helpers', () => {
     });
     expect(audienceBody({ mode: 'SELECTED', clientIds: ['c'] })).toEqual({
       audience: { mode: 'SELECTED', clientIds: ['c'], listIds: [] },
+    });
+  });
+});
+
+describe('matches in the audience (D2)', () => {
+  const match = { propertyId: 'ad-1', clientIds: ['a', 'b', 'c'] };
+
+  it('picking them makes the story private, keeping what was chosen or left out', () => {
+    expect(withMatch({ mode: 'EVERYONE' }, match)).toEqual({ mode: 'SELECTED', match });
+    expect(
+      withMatch({ mode: 'SELECTED', listIds: ['l'], exclude: { clientIds: ['x'] } }, match),
+    ).toEqual({ mode: 'SELECTED', listIds: ['l'], exclude: { clientIds: ['x'] }, match });
+  });
+
+  it('they go to the server with their ad', () => {
+    expect(audienceBody({ mode: 'SELECTED', match })).toEqual({
+      audience: { mode: 'SELECTED', clientIds: [], listIds: [], match },
+    });
+    expect(audienceLabel({ mode: 'SELECTED', match })).toBe('3 عملاء مطابقين');
+  });
+
+  it('another ad takes them off, and never makes the story public', () => {
+    const choice = withMatch({ mode: 'EVERYONE' }, match);
+    expect(forListing(choice, 'ad-1')).toBe(choice);
+    const left = forListing(choice, 'ad-2');
+    expect(left).toEqual({ mode: 'SELECTED' });
+    expect(nothingChosen(left)).toBe(true);
+    expect(nothingChosen(choice)).toBe(false);
+    expect(nothingChosen({ mode: 'EVERYONE' })).toBe(false);
+    expect(nothingChosen({ mode: 'SELECTED', segmentIds: ['s'] })).toBe(false);
+  });
+
+  it('the audience sheet follows matches picked outside it, and can take them off', async () => {
+    mockLists = [list('l-1', 'VIP')];
+    const onChange = jest.fn();
+    const props = { ref: createRef<never>(), onChange };
+    await render(<AudienceSheet {...props} value={{ mode: 'EVERYONE' }} />);
+    expect(screen.queryByTestId('audience-match')).toBeNull();
+    await screen.rerender(<AudienceSheet {...props} value={{ mode: 'SELECTED', match }} />);
+    expect(screen.getByText('3 عملاء مطابقين')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenLastCalledWith({
+      mode: 'SELECTED',
+      listIds: [],
+      clientIds: [],
+      match,
+    });
+    await fireEvent.press(screen.getByTestId('audience-match'));
+    await fireEvent.press(screen.getByTestId('audience-list-l-1'));
+    await fireEvent.press(screen.getByTestId('audience-done'));
+    expect(onChange).toHaveBeenLastCalledWith({
+      mode: 'SELECTED',
+      listIds: ['l-1'],
+      clientIds: [],
     });
   });
 });

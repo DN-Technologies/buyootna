@@ -62,6 +62,7 @@ jest.mock('@/shared/services/socket.service', () => ({
     onConversationReceipt: jest.fn(() => jest.fn()),
     onTyping: jest.fn(() => jest.fn()),
     onPresenceChanged: jest.fn(() => jest.fn()),
+    onConversationArchived: jest.fn(() => jest.fn()),
     emitTyping: jest.fn(),
   },
 }));
@@ -131,7 +132,7 @@ describe('ChatDetailScreen — opened before the conversation exists', () => {
   it('switches to the real conversation once it is created', async () => {
     mockCreate.mockResolvedValue({ id: 'conv-new' });
 
-    const { findByText } = await render(<ChatDetailScreen />);
+    const { findAllByText } = await render(<ChatDetailScreen />);
 
     await waitFor(() =>
       expect(router.setParams).toHaveBeenCalledWith({ id: 'conv-new' }),
@@ -141,7 +142,8 @@ describe('ChatDetailScreen — opened before the conversation exists', () => {
     );
     expect(mockGetMessages).toHaveBeenCalledWith('conv-new', undefined, 20);
     // Header fills in from the messages response
-    expect(await findByText('Company A')).toBeTruthy();
+    // In the header; a chat with no messages yet shows the name again below
+    expect((await findAllByText('Company A')).length).toBeGreaterThan(0);
     expect(mockCreate).toHaveBeenCalledTimes(1);
   });
 

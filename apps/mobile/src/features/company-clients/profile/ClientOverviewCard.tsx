@@ -3,6 +3,7 @@ import { Linking, Text, TouchableOpacity, View } from 'react-native';
 
 import { formatDay, formatMoney } from '@/features/service-invoices/format';
 import type { CompanyClientDetails } from '@/shared/api/companyClients.service';
+import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
 import { FORWARD_MARK, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -64,7 +65,9 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
       >
         <View className="flex-row items-center gap-3 py-2">
           <View className="h-11 w-11 overflow-hidden rounded-full">
-            <Avatar uri={client.avatarUrl} name={client.name} />
+            <ProfilePhotoZoom uri={client.avatarUrl}>
+              <Avatar uri={client.avatarUrl} name={client.name} />
+            </ProfilePhotoZoom>
           </View>
           <View className="flex-1 gap-1.5">
             <Text

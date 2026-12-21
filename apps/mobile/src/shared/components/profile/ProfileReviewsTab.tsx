@@ -39,7 +39,9 @@ export default function ProfileReviewsTab({
         key="reviews-list"
         data={sortedReviews}
         keyExtractor={(item) => item.id}
-        ListHeaderComponent={renderHeader}
+        // An element, not the function: a new function on each render would
+        // rebuild the header and close the photo opened from it
+        ListHeaderComponent={renderHeader()}
         ListEmptyComponent={<ProfileEmptyState tab="reviews" />}
         contentContainerStyle={{
           paddingBottom: bottomInset + 85,

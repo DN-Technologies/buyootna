@@ -65,6 +65,32 @@ describe('ChatListItem (Figma 4410:167994)', () => {
   });
 });
 
+describe('ChatHeader profile', () => {
+  const header = (over: object = {}) => (
+    <ChatHeader
+      userName="المجد"
+      avatarUrl="https://x/a.jpg"
+      onReportUser={jest.fn()}
+      showMoreMenu={false}
+      setShowMoreMenu={jest.fn()}
+      {...over}
+    />
+  );
+
+  it('the photo and name open their profile', async () => {
+    const onPressProfile = jest.fn();
+    const { getByLabelText } = await render(header({ onPressProfile }));
+    await fireEvent.press(getByLabelText('عرض ملف المجد'));
+    expect(onPressProfile).toHaveBeenCalled();
+  });
+
+  it('without a profile to open, nothing is offered', async () => {
+    const { queryByLabelText, getByTestId } = await render(header());
+    expect(queryByLabelText('عرض ملف المجد')).toBeNull();
+    expect(getByTestId('chat-header-profile').props.accessibilityState?.disabled).toBe(true);
+  });
+});
+
 describe('ChatHeader status', () => {
   const header = (over: object = {}) => (
     <ChatHeader

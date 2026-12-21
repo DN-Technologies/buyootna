@@ -82,13 +82,16 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Segment rules schema + matcher (in code, not SQL, decision 52) · ☑ CRUD + count · ☑ editor · ☑ segments in audience sheet · ☑ tests · ☑ QA (decisions 51–55)
 
 ### 16 · D2 Matching
-- ☐ Matching service · ☐ «عملاء مطابقون» sheet · ☐ add to audience with reason · ☐ tests · ☐ QA
+- ☑ Matching service (recorded preferences and shared searches, the alerts' own rules) · ☑ «عملاء مطابقون» chip and sheet in the composer · ☑ add to audience with reason `match`, checked again at publish · ☑ tests · ☑ QA (decisions 56–61)
+- Not in D2: weights per business, an area picker in the preferences form
 
 ### 17 · D3 Matching insights
-- ☐ Aggregates · ☐ insights screen · ☐ tests · ☐ QA
+- ☑ Aggregates (people sent a story as a match, then viewed, interested, viewing requests; suits now by criterion) · ☑ «المطابقة» screen, card on «العملاء المحتملون» · ☑ tests · ☑ QA (decisions 62–65)
+- Not in D3: deals from lead stages, a daily rollup (E2)
 
 ### 18 · F3 Scheduled stories
-- ☐ SCHEDULED status + `publishAt` · ☐ cron with row claim · ☐ failure handling + notification · ☐ schedule sheet · ☐ studio «مجدولة» (edit/cancel) · ☐ cleanup keeps scheduled media · ☐ tests · ☐ QA
+- ☑ SCHEDULED status + `publishAt` (+ `StorySchedule`) · ☑ cron with row claim (lease + revision) · ☑ failure handling + notification · ☑ schedule sheet · ☑ studio «مجدولة» (change time / cancel) · ☑ cleanup keeps scheduled media (only DELETED/FAILED/PENDING are purged) · ☑ tests · ☑ QA (decisions 66–75)
+- Not in F3: changing the photo, caption or options of a waiting story (cancel and make it again), a «نُشرت» notice
 
 ### 19 · B7 Early access
 - ☐ `publicAt` in predicate · ☐ public follow-up story via scheduler · ☐ toggle + badges · ☐ tests · ☐ QA · ☐ owner: listing visibility during exclusivity

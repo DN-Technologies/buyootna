@@ -1,4 +1,5 @@
 import {
+  ArchivedSummary,
   ChatMessage,
   ChatMessageType,
   ChatReceipt,
@@ -34,7 +35,20 @@ export interface SendMessagePayload {
 }
 
 export interface ChatState {
+  // «محادثاتي»: never an archived chat, so the unread numbers summed from it
+  // (tab bar, «المزيد», app icon) leave those out
   conversations: ConversationSummary[];
+  // «المؤرشفة», loaded when it is opened
+  archivedConversations: ConversationSummary[];
+  archivedPage: number;
+  hasMoreArchived: boolean;
+  isLoadingArchived: boolean;
+  isLoadingMoreArchived: boolean;
+  // The «المؤرشفة» row's numbers; null while the server has the archive off,
+  // which hides the feature
+  archivedSummary: ArchivedSummary | null;
+  // Whether each known chat is archived; undefined: unknown, or archive off
+  archivedByConversation: Record<string, boolean | undefined>;
   // Chat message state is keyed by conversationId everywhere below — there
   // is deliberately no single "active conversation's messages" field. A
   // shared/singleton field for the "current" room's messages was the root
@@ -81,6 +95,21 @@ export interface ChatState {
   loadConversations: (reset?: boolean) => Promise<void>;
   /** The next 20 older chats, if there are any. */
   loadMoreConversations: () => Promise<void>;
+  /** The same two for «المؤرشفة». */
+  loadArchived: (reset?: boolean) => Promise<void>;
+  loadMoreArchived: () => Promise<void>;
+  /**
+   * «أرشفة» / «إلغاء الأرشفة»: moved at once; moved back, and rejects, if
+   * the server refuses. `onlyThisAd`: until a message about another one;
+   * unarchiving resolves to whether it had been that.
+   */
+  setArchived: (
+    conversationId: string,
+    archived: boolean,
+    onlyThisAd?: boolean,
+  ) => Promise<boolean>;
+  /** The same, done on another device, or by the server (`onlyThisAd`). */
+  applyArchived: (conversationId: string, archived: boolean) => void;
   loadMessages: (
     conversationId: string,
     cursor?: string,
@@ -124,6 +153,13 @@ export interface ChatState {
 /** The store's starting (and cleared) data. */
 export const EMPTY_CHAT_STATE = {
   conversations: [],
+  archivedConversations: [],
+  archivedPage: 0,
+  hasMoreArchived: false,
+  isLoadingArchived: false,
+  isLoadingMoreArchived: false,
+  archivedSummary: null,
+  archivedByConversation: {},
   messagesByConversation: {},
   receiptByConversation: {},
   paginationByConversation: {},

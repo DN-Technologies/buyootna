@@ -22,6 +22,7 @@ import {
 import { ChatGateway } from './chat.gateway';
 import { ChatService } from './chat.service';
 import { RespondProposalDto } from './dto/respond-proposal.dto';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatProposalsService } from './services/chat-proposals.service';
 import { ChatReceiptsService } from './services/chat-receipts.service';
 import {
@@ -42,6 +43,7 @@ function parseDurations(raw?: string): (number | null)[] | undefined {
     return undefined;
   }
 }
+import { ArchiveConversationDto } from './dto/archive-conversation.dto';
 import { CreateConversationDto } from './dto/create-conversation.dto';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
@@ -63,6 +65,7 @@ export class ChatController {
     private readonly proposals: ChatProposalsService,
     private readonly gateway: ChatGateway,
     private readonly receipts: ChatReceiptsService,
+    private readonly archive: ChatArchiveService,
   ) {}
 
   @Post('conversations')
@@ -97,6 +100,13 @@ export class ChatController {
     required: false,
     description: "Search: the other person's name, the ad title, message text",
   })
+  @ApiQuery({
+    name: 'archived',
+    required: false,
+    enum: ['true', 'false'],
+    description:
+      'Only the archived chats, or only the others (meta.archived then has the archive totals). Left out: all of them. Ignored while the chat-archive flag is off',
+  })
   @ApiResponse({ status: 200, type: ConversationListResponseDto })
   @ApiCommonErrors()
   async getConversations(
@@ -104,6 +114,7 @@ export class ChatController {
     @Query('page') page?: string,
     @Query('limit') limit?: string,
     @Query('q') q?: string,
+    @Query('archived') archived?: string,
   ) {
     const pageNum = page ? parseInt(page, 10) : 1;
     const limitNum = limit ? parseInt(limit, 10) : 10;
@@ -111,10 +122,11 @@ export class ChatController {
     if (pageNum === 1 && !q)
       void this.gateway.deliverWaiting(reqUser.identityId);
     return this.chatService.getConversations(
-      reqUser.identityId,
+      reqUser,
       pageNum,
       limitNum,
       q,
+      archived === 'true' ? true : archived === 'false' ? false : undefined,
     );
   }
 
@@ -212,7 +224,7 @@ export class ChatController {
     const limitNum = limit ? parseInt(limit, 10) : 20;
     return this.chatService.getMessages(
       conversationId,
-      reqUser.identityId,
+      reqUser,
       cursor,
       limitNum,
     );
@@ -234,6 +246,48 @@ export class ChatController {
     );
     if (receipt) this.gateway.emitReceipt(receipt);
     return { success: true };
+  }
+
+  @Post('conversations/:id/archive')
+  @ApiOperation({
+    summary:
+      "Move a chat to the current persona's archive: no message pushes and out of its unread numbers until unarchived, or with onlyThisAd until a message about another ad. Safe to repeat; 404 while the chat-archive flag is off",
+  })
+  @ApiParam({ name: 'id', description: 'Conversation ID' })
+  @ApiResponse({ status: 201, type: ChatSuccessResponseDto })
+  @ApiCommonErrors()
+  async archiveConversation(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') conversationId: string,
+    @Body() dto?: ArchiveConversationDto,
+  ) {
+    const { userId, identityId } = reqUser;
+    await this.archive.archive(
+      userId,
+      identityId,
+      conversationId,
+      dto?.onlyThisAd,
+    );
+    this.gateway.emitArchived(identityId, { conversationId, archived: true });
+    return { success: true };
+  }
+
+  @Post('conversations/:id/unarchive')
+  @ApiOperation({
+    summary:
+      "Take a chat out of the current persona's archive; onlyThisAd: how it had been archived",
+  })
+  @ApiParam({ name: 'id', description: 'Conversation ID' })
+  @ApiResponse({ status: 201, type: ChatSuccessResponseDto })
+  @ApiCommonErrors()
+  async unarchiveConversation(
+    @CurrentUser() reqUser: RequestUser,
+    @Param('id') conversationId: string,
+  ) {
+    const { identityId } = reqUser;
+    const onlyThisAd = await this.archive.unarchive(identityId, conversationId);
+    this.gateway.emitArchived(identityId, { conversationId, archived: false });
+    return { success: true, onlyThisAd };
   }
 
   @Post('messages/:id/hide')

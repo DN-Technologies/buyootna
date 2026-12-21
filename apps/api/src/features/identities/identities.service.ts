@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
 import { assertCleanContent } from 'src/core/content-filter/content-filter';
+import { assertNameNotReserved } from 'src/core/content-filter/reserved-names';
 import { IdentityType, Prisma } from '@prisma/client';
 import { StorageService } from 'src/core/storage/storage.service';
 import { grantTrialIfNew } from '../company-subscriptions/company-subscription.rules';
@@ -118,6 +119,11 @@ const IDENTITY_INCLUDE = {
       status: true,
     },
   },
+  // «مزود خدمة فردي»: its name, photo and review status (the rest through
+  // GET /providers/me)
+  providerData: {
+    select: { name: true, avatarUrl: true, status: true },
+  },
 };
 
 // A map coordinate from JSON (a number) or a multipart body (text);
@@ -180,6 +186,7 @@ export class IdentitiesService {
 
   // Create individual identity
   async createIndividual(userId: string, dto: CreateIndividualIdentityDto) {
+    assertNameNotReserved(dto.name);
     await assertNoPersonaOfType(this.prisma, userId, IdentityType.INDIVIDUAL);
     try {
       return await this.prisma.$transaction(async (tx) => {
@@ -253,6 +260,8 @@ export class IdentitiesService {
     logoFile?: Express.Multer.File,
     licenseFile?: Express.Multer.File,
   ) {
+    // Before any upload: a refused name leaves nothing behind
+    assertNameNotReserved(dto.name);
     await assertNoPersonaOfType(this.prisma, userId, type);
     // A company may come without a licence (it comes with «طلب التوثيق»)
     if (dto.licenseNumber?.trim()) {
@@ -331,6 +340,8 @@ export class IdentitiesService {
     // termsAccepted: the terms were ticked for this profile; recorded on it
     options: { isActive: boolean; termsAccepted?: boolean },
   ) {
+    // Every company/office persona passes here (in-app and direct signup)
+    assertNameNotReserved(data.name);
     const licenseNumber = data.licenseNumber?.trim()
       ? normalizeLicenseNumber(data.licenseNumber)
       : null;
@@ -473,6 +484,13 @@ export class IdentitiesService {
       );
     }
     assertCleanContent(dto.name, about);
+    // A new name may not be «بيوتنا»'s; the one on file may be kept
+    assertNameNotReserved(
+      dto.name,
+      identity.individualData?.name ??
+        identity.companyData?.name ??
+        identity.officeData?.name,
+    );
 
     // مواعيد العمل, when sent: checked and normalised (400 if malformed)
     const rawHours = (dto as UpdateCompanyIdentityDto | UpdateOfficeIdentityDto)

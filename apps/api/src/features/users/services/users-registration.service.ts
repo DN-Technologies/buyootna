@@ -7,6 +7,7 @@ import {
 import { IdentityType, Prisma, Role } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../../../core/prisma/prisma.service';
+import { assertNameNotReserved } from '../../../core/content-filter/reserved-names';
 import { TwilioService } from 'src/core/twilio/twilio.service';
 import { EmailOtpService } from 'src/core/email-otp/email-otp.service';
 import { PhoneRegistrationPendingService } from 'src/core/phone-registration/phone-registration-pending.service';
@@ -50,6 +51,8 @@ export class UsersRegistrationService {
     const email = isEmail(dto.identifier) ? dto.identifier : undefined;
     const phone = isPhone(dto.identifier) ? dto.identifier : undefined;
 
+    // Before any code is sent: «بيوتنا»'s own names are reserved
+    assertNameNotReserved(dto.name);
     await checkUserExists(this.prisma, email, phone);
 
     const hashedPassword = await bcrypt.hash(dto.password, 10);
@@ -253,6 +256,8 @@ export class UsersRegistrationService {
     const phone = dto.phone?.trim() || undefined;
     const byPhone = dto.verification === 'phone';
     const contact = byPhone ? phone : email;
+    // Before any upload or code: «بيوتنا»'s own names are reserved
+    assertNameNotReserved(dto.name);
     if (!contact) {
       throw new BadRequestException(
         byPhone ? 'رقم الهاتف مطلوب' : 'البريد الإلكتروني مطلوب',

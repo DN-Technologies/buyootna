@@ -59,7 +59,7 @@ createdByUserId   String?        // F1 groundwork (the owner's userId until team
 
 model StoryAudienceMember {          // resolved at publish
   storyId String; viewerIdentityId String
-  reason  String                     // "list:VIP", "client", "segment:<id>", "match"
+  reason  String                     // "list:VIP", "client", "segment:<id>", "match" (D2)
   @@id([storyId, viewerIdentityId]) @@index([viewerIdentityId, storyId])
 }
 ```
@@ -172,6 +172,12 @@ model AudienceSegment {
 }
 ```
 
+### D2 Matching
+No new table. A match is worked out when asked for from `ClientPreference` and the active `PreferenceShare`s. The picked ones are kept in `Story.audienceSpec.match` (`{ propertyId, clientIds }`) and as `StoryAudienceMember.reason = "match"`.
+
+### D3 Matching insights
+No new table. Counted when asked from `StoryAudienceMember.reason = "match"`, `StoryView` and `StoryEvent` (INTERESTED, VIEWING_REQUESTED) of the business's own stories of the last 30 days, and «suits now» from the same matching as D2.
+
 ### B8 / B4 / F4
 ```prisma
 // on Story: overlay Json?   // { template, title, priceTag, tags[], investment{ price, expectedRent, yieldPct, isEstimate } }
@@ -180,10 +186,21 @@ model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?
 // businessIdentityId null = built-in
 ```
 
-### F3 Scheduling
+### F3 Scheduling (built, migration `20261220220000_scheduled_stories`)
 ```prisma
-// StoryStatus gains SCHEDULED; on Story: publishAt DateTime?, scheduleError String?
-// @@index([status, publishAt])
+// StoryStatus gains SCHEDULED; NotificationType gains STORY_SCHEDULE_FAILED
+// On Story: publishAt DateTime? (UTC), schedule StorySchedule?,
+// @@index([status, publishAt]). Why it failed: Story.failureReason = "schedule:<why>"
+model StorySchedule {
+  storyId String @id            // the SCHEDULED story; cascade
+  options Json                  // { propertyId, listingActive, audience, poll, questionsEnabled, priceDrop }
+  createdByUserId String
+  revision Int @default(0)      // +1 on every change of time
+  claimedUntil DateTime?        // the publishing instance's lease
+  attempts Int @default(0)
+  failedAt DateTime?
+  createdAt DateTime @default(now()); updatedAt DateTime @updatedAt
+}
 ```
 
 ### E1 / E3 / E2 / F5 Campaigns and collections

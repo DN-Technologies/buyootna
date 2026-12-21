@@ -19,6 +19,13 @@ import {
 } from '../installNavigationDebounce';
 import { getRootNavigationRef, setRootNavigationRef } from '../rootNavigation';
 
+// «اختيار نوع الحساب» reads the providers flag; these tests render it
+// without a QueryClient, so the flag is off, as today
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: () => false,
+  useFeatureFlags: () => ({ data: undefined }),
+}));
+
 jest.unmock('expo-router');
 jest.unmock('react-native-safe-area-context');
 

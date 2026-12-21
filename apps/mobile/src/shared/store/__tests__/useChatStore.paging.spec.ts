@@ -40,7 +40,7 @@ describe('chats list pages', () => {
 
   it('adds the next page until there are no more', async () => {
     await loadTwo();
-    expect(get).toHaveBeenLastCalledWith(2, 20);
+    expect(get).toHaveBeenLastCalledWith(2, 20, undefined, false);
     expect(ids()).toEqual(['c1', 'c2', 'c3', 'c4']);
 
     get.mockResolvedValueOnce(page([5], false));
@@ -70,7 +70,7 @@ describe('chats list pages', () => {
 
     get.mockResolvedValueOnce(page([5], false));
     await store().loadMoreConversations();
-    expect(get).toHaveBeenLastCalledWith(3, 20);
+    expect(get).toHaveBeenLastCalledWith(3, 20, undefined, false);
   });
 
   it('pull-to-refresh starts over', async () => {
@@ -80,7 +80,7 @@ describe('chats list pages', () => {
     expect(ids()).toEqual(['c1', 'c2']);
     get.mockResolvedValueOnce(page([3, 4], false));
     await store().loadMoreConversations();
-    expect(get).toHaveBeenLastCalledWith(2, 20);
+    expect(get).toHaveBeenLastCalledWith(2, 20, undefined, false);
   });
 
   it('a list that now fits one page replaces everything', async () => {

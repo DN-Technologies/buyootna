@@ -14,6 +14,7 @@ import { useIndividualAuth } from '@/features/auth/hooks';
 export default function IndividualAuthScreen() {
   const {
     mode,
+    asProvider,
     signupStep,
     signupIdentifier,
     isFormLoading,
@@ -52,6 +53,7 @@ export default function IndividualAuthScreen() {
           <IndividualAuthHeader
             onSelectAccountType={() => accountTypeSheetRef.current?.present()}
             onBack={handleBack}
+            label={asProvider ? 'مقدم خدمة فردي' : undefined}
           />
 
           {/* Auth Tabs (Login/Signup) */}

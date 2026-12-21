@@ -4,6 +4,7 @@ import { ChatMessage, chatService } from '@/shared/api/chat.service';
 import { socketService } from '@/shared/services/socket.service';
 import { mergeReceipts } from '@/shared/utils/chatReceipts';
 
+import { createChatLists, findChat, inBothLists } from './chat/chatLists';
 import {
   mergeLoadedMessages,
   newTempId,
@@ -12,8 +13,6 @@ import {
   replaceWithServerCopy,
   withConversationMeta,
   withLastMessage,
-  withNewestPage,
-  withOlderPage,
   withoutRefusedSend,
 } from './chat/messageLists';
 import { ChatState, EMPTY_CHAT_STATE } from './chat/types';
@@ -22,16 +21,14 @@ import { useAuthStore } from './useAuthStore';
 
 export { quoteOf } from './chat/messageLists';
 
-const CHATS_PER_PAGE = 20;
-
 /**
  * Chats and their messages, keyed by conversation (see ChatState). The
  * list logic lives in ./chat/messageLists as plain functions; this store
  * wires it to the API, the socket and the state.
  */
 export const useChatStore = create<ChatState>((set, get) => {
-  // The latest load of the chats list; answers to earlier ones are dropped
-  let listRequest = 0;
+  // «محادثاتي» and «المؤرشفة»
+  const lists = createChatLists(set, get);
 
   // One conversation's message list, changed by `update`
   const setMessages = (
@@ -72,67 +69,7 @@ export const useChatStore = create<ChatState>((set, get) => {
   return {
     ...EMPTY_CHAT_STATE,
 
-    loadConversations: async (reset = false) => {
-      const request = ++listRequest;
-      set({ isLoadingConversations: true });
-      try {
-        const res = await chatService.getConversations(1, CHATS_PER_PAGE);
-        // A later load, or a cleared store (another persona), owns the list
-        if (request !== listRequest) return;
-        set((state) => {
-          const keepOlder =
-            !reset && res.meta.hasNextPage && state.conversationsPage > 1;
-          return {
-            conversations: keepOlder
-              ? withNewestPage(state.conversations, res.data)
-              : res.data,
-            conversationsPage: keepOlder ? state.conversationsPage : 1,
-            hasMoreConversations: keepOlder
-              ? state.hasMoreConversations
-              : res.meta.hasNextPage,
-            isLoadingConversations: false,
-            isLoadingMoreConversations: false,
-          };
-        });
-      } catch (error) {
-        console.error('Failed to load conversations:', error);
-        if (request === listRequest) {
-          set({
-            isLoadingConversations: false,
-            isLoadingMoreConversations: false,
-          });
-        }
-      }
-    },
-
-    loadMoreConversations: async () => {
-      const state = get();
-      if (
-        !state.hasMoreConversations ||
-        state.isLoadingConversations ||
-        state.isLoadingMoreConversations
-      ) {
-        return;
-      }
-      const request = listRequest;
-      const page = state.conversationsPage + 1;
-      set({ isLoadingMoreConversations: true });
-      try {
-        const res = await chatService.getConversations(page, CHATS_PER_PAGE);
-        // The list was reloaded meanwhile: that load cleared the flag, and
-        // the next scroll asks again
-        if (request !== listRequest) return;
-        set((current) => ({
-          conversations: withOlderPage(current.conversations, res.data),
-          conversationsPage: page,
-          hasMoreConversations: res.meta.hasNextPage,
-          isLoadingMoreConversations: false,
-        }));
-      } catch (error) {
-        console.error('Failed to load older conversations:', error);
-        if (request === listRequest) set({ isLoadingMoreConversations: false });
-      }
-    },
+    ...lists.actions,
 
     loadMessages: async (conversationId, cursor, shouldRefresh = false) => {
       // A refresh keeps what's cached on screen until the new page arrives
@@ -140,6 +77,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       // and blank for good if the request failed (QA). Only this
       // conversation's own slice is touched.
       setLoading(conversationId, true, false);
+      const movesBefore = lists.movesSoFar();
       try {
         const res = await chatService.getMessages(conversationId, cursor, 20);
         // The other person's receipt (my ticks)
@@ -147,32 +85,52 @@ export const useChatStore = create<ChatState>((set, get) => {
           get().applyReceipt({ conversationId, ...res.meta.otherReceipt });
         }
 
-        set((state) => ({
-          conversations: withConversationMeta(
-            state.conversations,
-            conversationId,
-            res.meta,
-          ),
-          messagesByConversation: {
-            ...state.messagesByConversation,
-            [conversationId]: mergeLoadedMessages(
-              state.messagesByConversation[conversationId] || [],
-              res.data,
-              !!cursor && !shouldRefresh,
+        set((state) => {
+          // Archived or unarchived since this was asked for: what it says
+          // about that is old
+          const isArchived =
+            movesBefore === lists.movesSoFar()
+              ? res.meta.isArchived
+              : state.archivedByConversation[conversationId];
+          // Into the list that has the chat, or the one it belongs to
+          const list = (
+            findChat(state, conversationId)
+              ? state.archivedConversations.some((c) => c.id === conversationId)
+              : isArchived
+          )
+            ? 'archivedConversations'
+            : 'conversations';
+          return {
+            [list]: withConversationMeta(
+              state[list],
+              conversationId,
+              res.meta,
             ),
-          },
-          paginationByConversation: {
-            ...state.paginationByConversation,
-            [conversationId]: {
-              hasNextPage: res.meta.hasNextPage,
-              nextCursor: res.meta.nextCursor,
+            archivedByConversation: {
+              ...state.archivedByConversation,
+              [conversationId]: isArchived,
             },
-          },
-          loadingConversationIds: {
-            ...state.loadingConversationIds,
-            [conversationId]: false,
-          },
-        }));
+            messagesByConversation: {
+              ...state.messagesByConversation,
+              [conversationId]: mergeLoadedMessages(
+                state.messagesByConversation[conversationId] || [],
+                res.data,
+                !!cursor && !shouldRefresh,
+              ),
+            },
+            paginationByConversation: {
+              ...state.paginationByConversation,
+              [conversationId]: {
+                hasNextPage: res.meta.hasNextPage,
+                nextCursor: res.meta.nextCursor,
+              },
+            },
+            loadingConversationIds: {
+              ...state.loadingConversationIds,
+              [conversationId]: false,
+            },
+          };
+        });
       } catch (error) {
         console.error('Failed to load messages:', error);
         setLoading(conversationId, false, true);
@@ -214,8 +172,7 @@ export const useChatStore = create<ChatState>((set, get) => {
       set((state) => {
         const merged = mergeReceipts(
           state.receiptByConversation[conversationId] ??
-            state.conversations.find((c) => c.id === conversationId)
-              ?.otherReceipt,
+            findChat(state, conversationId)?.otherReceipt,
           receipt,
         );
         if (!merged) return {};
@@ -224,8 +181,10 @@ export const useChatStore = create<ChatState>((set, get) => {
             ...state.receiptByConversation,
             [conversationId]: merged,
           },
-          conversations: state.conversations.map((c) =>
-            c.id === conversationId ? { ...c, otherReceipt: merged } : c,
+          ...inBothLists(state, (chats) =>
+            chats.map((c) =>
+              c.id === conversationId ? { ...c, otherReceipt: merged } : c,
+            ),
           ),
         };
       });
@@ -304,24 +263,27 @@ export const useChatStore = create<ChatState>((set, get) => {
       setMessages(conversationId, (messages) =>
         replaceWithServerCopy(messages, incoming),
       );
-      set((state) => ({
-        conversations: withLastMessage(
-          state.conversations,
-          conversationId,
-          incoming,
-          { isMine, isOpen: state.activeConversationId === conversationId },
+      // An archived chat stays archived, first in its list
+      set((state) =>
+        inBothLists(state, (chats) =>
+          withLastMessage(chats, conversationId, incoming, {
+            isMine,
+            isOpen: state.activeConversationId === conversationId,
+          }),
         ),
-      }));
+      );
     },
 
     markConversationAsRead: async (conversationId) => {
       try {
         await chatService.markAsRead(conversationId);
-        set((state) => ({
-          conversations: state.conversations.map((conv) =>
-            conv.id === conversationId ? { ...conv, unreadCount: 0 } : conv,
+        set((state) =>
+          inBothLists(state, (chats) =>
+            chats.map((conv) =>
+              conv.id === conversationId ? { ...conv, unreadCount: 0 } : conv,
+            ),
           ),
-        }));
+        );
       } catch (error) {
         console.error('Failed to mark conversation as read:', error);
       }
@@ -335,7 +297,7 @@ export const useChatStore = create<ChatState>((set, get) => {
     },
 
     clear: () => {
-      listRequest++;
+      lists.clear();
       set({ ...EMPTY_CHAT_STATE });
     },
   };

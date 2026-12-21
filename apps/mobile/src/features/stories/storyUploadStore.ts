@@ -5,6 +5,7 @@ import type { StoryAudienceChoice } from '@/features/business-stories/audience/a
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { storiesService } from '@/shared/api/stories.service';
 import type { StoryPollInput } from '@/shared/api/storyPolls.service';
+import { storyScheduleService } from '@/shared/api/storySchedule.service';
 
 import {
   publishStory,
@@ -24,6 +25,8 @@ type Details = {
   questionsEnabled?: boolean;
   // Business Stories B5 «تخفيض السعر»
   priceDrop?: boolean;
+  // Business Stories F3 «جدولة»: published then by the server (ISO)
+  publishAt?: string;
 };
 
 export interface PendingStoryPost {
@@ -35,6 +38,8 @@ export interface PendingStoryPost {
   // opened while it posts (WhatsApp style, /stories/pending)
   mediaUri: string;
   caption: string | null;
+  // F3: uploading a story to be published later (ISO), not now
+  publishAt?: string | null;
   progress: number;
   // preparing: the video is being compressed (before its upload)
   status: 'preparing' | 'uploading' | 'failed';
@@ -86,7 +91,7 @@ const run = (
   const mine = () => useStoryUploadStore.getState().post?.id === id;
   const send = (toSend: StoryMedia) =>
     publishStory(
-      storiesService,
+      { ...storiesService, schedule: storyScheduleService.schedule },
       toSend,
       details,
       (fraction) => {
@@ -150,6 +155,7 @@ export const useStoryUploadStore = create<StoryUploadState>((set, get) => ({
         previewUri: media.kind === 'VIDEO' ? media.poster.uri : media.uri,
         mediaUri: media.uri,
         caption: details.caption?.trim() || null,
+        publishAt: details.publishAt ?? null,
         progress: 0,
         status: prepare ? 'preparing' : 'uploading',
         error: null,

@@ -9,6 +9,7 @@ import { showPermissionDenied } from '../permissionDenied';
 jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: jest.fn(),
   launchCameraAsync: jest.fn(),
+  UIImagePickerControllerQualityType: { VGA640x480: 5 },
 }));
 jest.mock('expo-document-picker', () => ({}));
 

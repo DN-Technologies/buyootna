@@ -12,6 +12,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SendMessageDto } from './dto/send-message.dto';
 import { JwtPayload } from '../auth/strategies/jwt.strategy';
 import { PresenceService } from '../../core/trust-signals/presence.service';
+import { ChatArchiveService } from './services/chat-archive.service';
 import { ChatPushService } from './services/chat-push.service';
 import {
   ChatReceiptsService,
@@ -46,6 +47,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly presence: PresenceService,
     private readonly chatPush: ChatPushService,
     private readonly receipts: ChatReceiptsService,
+    private readonly archive: ChatArchiveService,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -196,6 +198,19 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     target.emit('conversation_receipt', payload);
   }
 
+  /**
+   * A persona archived or unarchived a chat: its own devices follow. Only to
+   * its room, never the conversation's, so the other side can't tell.
+   */
+  emitArchived(
+    identityId: string,
+    update: { conversationId: string; archived: boolean },
+  ) {
+    this.server
+      .to(`identity:${identityId}`)
+      .emit('conversation_archived', update);
+  }
+
   /** Marks what was waiting for this persona as delivered and says so. */
   async deliverWaiting(identityId: string) {
     try {
@@ -238,6 +253,22 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     // A counter-offer: the offer it answers is now COUNTERED
     if (countered) this.emitMessageUpdated(conversationId, countered);
 
+    // Archived for one ad only, and this is about another: back in the list
+    // before the push below decides who to notify
+    try {
+      const back = await this.archive.bringBack(
+        conversationId,
+        identityId,
+        message.propertyId,
+      );
+      back.forEach((id) =>
+        this.emitArchived(id, { conversationId, archived: false }),
+      );
+    } catch (error) {
+      // The message is sent either way
+      console.error('Failed to bring an archived chat back:', error);
+    }
+
     // Push to recipients who aren't looking at this conversation right now
     // (fire-and-forget: a push problem never fails the send)
     void this.server
@@ -259,6 +290,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
               .map((s) => (s.data as SocketIdentity)?.identityId)
               .filter((id): id is string => !!id),
           ),
+          answersOffer: !!countered,
         }),
       )
       .catch(() => undefined);

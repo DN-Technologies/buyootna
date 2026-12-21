@@ -24,6 +24,7 @@ import {
   OfficeServiceCard,
   OfficeStatsGrid,
 } from '@/features/office/components/home';
+import { officeHub } from '@/features/office/hooks/officeHub';
 import { useOfficeHome } from '@/features/office/hooks/useOfficeHome';
 import StoryStudio from '@/features/stories/studio/StoryStudio';
 import type { BusinessHomeMode } from '@/features/stories/studio/StudioModeSwitch';
@@ -100,6 +101,7 @@ export default function OfficeHomeScreen() {
         <OfficeHomeHeader
           mode={mode}
           onModeChange={setMode}
+          hub={officeHub(home)}
           onSwitchProfile={() => profileSheetRef.current?.present()}
         />
       </ContentContainer>

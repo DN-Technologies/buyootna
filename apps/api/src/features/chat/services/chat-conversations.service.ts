@@ -98,6 +98,19 @@ export const listedFor = (
   OR: [{ messages: { some: {} } }, { startedByIdentityId: identityId }],
 });
 
+// Both sides' rows go back to whoever opened the chat: without the archive
+// date, which is each side's own business
+const PARTICIPANTS = {
+  omit: { archivedAt: true, archivedTopic: true },
+} as const;
+
+export interface ConversationListOptions {
+  // The archive is on for this account: rows say whether they're archived
+  archiveEnabled?: boolean;
+  // Only the archived chats, or only the others; left out = all of them
+  archived?: boolean;
+}
+
 @Injectable()
 export class ChatConversationsService {
   constructor(
@@ -203,7 +216,7 @@ export class ChatConversationsService {
           ],
         },
         include: {
-          participants: true,
+          participants: PARTICIPANTS,
         },
       });
 
@@ -228,7 +241,7 @@ export class ChatConversationsService {
               requestId: nextRequestId,
               updatedAt: new Date(),
             },
-            include: { participants: true },
+            include: { participants: PARTICIPANTS },
           });
         }
       } else {
@@ -245,7 +258,7 @@ export class ChatConversationsService {
             },
           },
           include: {
-            participants: true,
+            participants: PARTICIPANTS,
           },
         });
       }
@@ -254,17 +267,16 @@ export class ChatConversationsService {
     });
   }
 
-  // The persona's inbox: other personas of the same account have their own
-  async getConversations(
+  /**
+   * The chats a persona lists: its own, without accounts this one blocked
+   * (the other side keeps theirs, but can't send) and empty chats the other
+   * side opened. The one filter behind the pages, their total and the
+   * «المؤرشفة» count.
+   */
+  private async listWhere(
     identityId: string,
-    page = 1,
-    limit = 10,
-    query?: string,
-  ) {
-    const skip = (page - 1) * limit;
-
-    // Conversations with accounts this one blocked leave its list (the
-    // other side keeps theirs, but can't send)
+    { query, archived }: { query?: string; archived?: boolean } = {},
+  ): Promise<Prisma.ConversationWhereInput> {
     const me = await this.prisma.identity.findUnique({
       where: { id: identityId },
       select: { userId: true },
@@ -277,9 +289,18 @@ export class ChatConversationsService {
           })
         ).map((b) => b.blockedUserId)
       : [];
-    const mine: Prisma.ConversationWhereInput = {
+    return {
       AND: [
-        { participants: { some: { identityId } } },
+        {
+          participants: {
+            some: {
+              identityId,
+              ...(archived !== undefined && {
+                archivedAt: archived ? { not: null } : null,
+              }),
+            },
+          },
+        },
         ...(blockedByMe.length
           ? [
               {
@@ -289,18 +310,62 @@ export class ChatConversationsService {
               },
             ]
           : []),
-      ],
-    };
-
-    // One filter for the page and the total: the app loads pages until
-    // `total` is reached
-    const where: Prisma.ConversationWhereInput = {
-      AND: [
-        ...(mine.AND as Prisma.ConversationWhereInput[]),
         ...(query?.trim() ? [conversationSearchWhere(identityId, query)] : []),
         listedFor(identityId),
       ],
     };
+  }
+
+  /**
+   * The «المؤرشفة» row: how many chats are archived, and how many of them
+   * have something unread (by the app icon's rules, see BadgeService).
+   */
+  async archivedSummary(
+    identityId: string,
+  ): Promise<{ total: number; unreadChats: number }> {
+    const archived = await this.prisma.conversation.findMany({
+      where: await this.listWhere(identityId, { archived: true }),
+      select: { id: true },
+    });
+    if (archived.length === 0) return { total: 0, unreadChats: 0 };
+    const rows = await this.prisma.$queryRaw<{ count: bigint }[]>`
+      SELECT COUNT(*)::bigint AS count
+      FROM "ConversationParticipant" p
+      WHERE p."identityId" = ${identityId}
+        AND p."conversationId" = ANY(${archived.map((c) => c.id)})
+        AND EXISTS (
+          SELECT 1 FROM "Message" m
+          WHERE m."conversationId" = p."conversationId"
+            AND m."senderIdentityId" IS DISTINCT FROM ${identityId}
+            AND (p."lastReadAt" IS NULL OR m."createdAt" > p."lastReadAt")
+            AND NOT EXISTS (
+              SELECT 1 FROM "MessageHidden" h
+              WHERE h."messageId" = m."id" AND h."identityId" = ${identityId}
+            )
+        )
+    `;
+    return {
+      total: archived.length,
+      unreadChats: Number(rows[0]?.count ?? 0),
+    };
+  }
+
+  // The persona's inbox: other personas of the same account have their own
+  async getConversations(
+    identityId: string,
+    page = 1,
+    limit = 10,
+    query?: string,
+    { archiveEnabled = false, archived }: ConversationListOptions = {},
+  ) {
+    const skip = (page - 1) * limit;
+
+    // One filter for the page and the total: the app loads pages until
+    // `total` is reached
+    const where = await this.listWhere(identityId, {
+      query,
+      archived: archiveEnabled ? archived : undefined,
+    });
 
     const conversations = await this.prisma.conversation.findMany({
       where,
@@ -382,6 +447,8 @@ export class ChatConversationsService {
             id: ident?.id || otherPart?.userId || '',
             name: otherUserName,
             avatarUrl: otherUserAvatar,
+            // Which profile a tap on them opens
+            type: ident?.type ?? null,
             // For "متصل" (ChatService adds isOnline from it)
             lastSeenAt: ident?.lastSeenAt ?? null,
             // False once they are deleted, suspended or blocked
@@ -418,6 +485,9 @@ export class ChatConversationsService {
               }
             : null,
           unreadCount,
+          ...(archiveEnabled && {
+            isArchived: !!myParticipantRecord?.archivedAt,
+          }),
           // How far the other person has received / read (the tick on my
           // last message)
           otherReceipt: receiptOf(otherPart),

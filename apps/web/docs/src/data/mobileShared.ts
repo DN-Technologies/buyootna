@@ -32,7 +32,9 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx."],
+        en: [
+          "Automated: src/shared/hooks/config/__tests__/useFeatureFlag.spec.tsx.",
+        ],
         ar: ["آلياً: useFeatureFlag.spec.tsx."],
       },
       updatedIn: "feat/feature-flags",
@@ -452,12 +454,24 @@ export const mobileShared: DocSection = {
         ar: "QA (متوسط): بعد «تراجع» في تأكيد تسجيل الخروج، الضغط على «تسجيل الخروج» مباشرة لم يفعل شيئاً وتحتاج ضغطة ثانية، لأن النافذة كانت ما زالت تُغلق. صارت تحفظ الضغطة أثناء الإغلاق وتُفتح فور انتهائه، في «المزيد» للأفراد والشركات والمكاتب.",
       },
       acceptanceCriteria: {
-        en: ["Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.", "«تسجيل الخروج» in the confirmation still logs out."],
-        ar: ["اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.", "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج."],
+        en: [
+          "Tap «تسجيل الخروج», «تراجع», then «تسجيل الخروج» at once — repeated several times: the confirmation opens on every first tap.",
+          "«تسجيل الخروج» in the confirmation still logs out.",
+        ],
+        ar: [
+          "اضغط «تسجيل الخروج» ثم «تراجع» ثم «تسجيل الخروج» فوراً عدة مرات: يُفتح التأكيد من أول ضغطة كل مرة.",
+          "«تسجيل الخروج» في التأكيد ما زال يسجل الخروج.",
+        ],
       },
       testScenarios: {
-        en: ["As an individual, a company and an office: المزيد → the steps above, quickly.", "Automated: LogoutBottomSheet.spec (fails without the fix)."],
-        ar: ["كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.", "آلياً: LogoutBottomSheet.spec."],
+        en: [
+          "As an individual, a company and an office: المزيد → the steps above, quickly.",
+          "Automated: LogoutBottomSheet.spec (fails without the fix).",
+        ],
+        ar: [
+          "كفرد وشركة ومكتب: المزيد ← الخطوات أعلاه بسرعة.",
+          "آلياً: LogoutBottomSheet.spec.",
+        ],
       },
       updatedIn: "fix/logout-sheet-reopen",
     },
@@ -473,12 +487,22 @@ export const mobileShared: DocSection = {
         ar: "المالك: عطّلت آبل خصائص حساب المطوّر فلا يمكن بناء iOS لنسخة 1.8.0؛ وحتى تُعاد تُرسل كل التحديثات إلى 1.7.0. رقم الإصدار من 1.8.0 إلى 1.7.0. آمن لنسخة 1.7.0: لم تُضف مكتبات أصلية منذ بنائها، وضغط الفيديو يعمل فقط على النسخ التي تدعمه، وروابط الريلز تحتاج النسخة الجديدة. وتصل الإصلاحات المعلقة لمستخدمي 1.7.0 بالتحديث. ويُرفع إلى 1.8.0 مجدداً قبل البناء.",
       },
       acceptanceCriteria: {
-        en: ["release-ota.js targets runtime 1.7.0.", "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial."],
-        ar: ["سكربت التحديث يستهدف 1.7.0.", "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول."],
+        en: [
+          "release-ota.js targets runtime 1.7.0.",
+          "1.7.0 users get the update: the licence image shows *, the verification sheet opens empty after closing, chat avatars fall back to the initial.",
+        ],
+        ar: [
+          "سكربت التحديث يستهدف 1.7.0.",
+          "يصل التحديث لمستخدمي 1.7.0: علامة * لصورة الرخصة، ونافذة التوثيق تُفتح فارغة، وصور المحادثات تعود للحرف الأول.",
+        ],
       },
       testScenarios: {
-        en: ["After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before."],
-        ar: ["بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل."],
+        en: [
+          "After the OTA, on a 1.7.0 phone: open طلب التوثيق, check the *, fill, close, reopen; story posting still works; a gallery video still posts as before.",
+        ],
+        ar: [
+          "بعد التحديث على جهاز 1.7.0: افتح طلب التوثيق وتحقق من * واملأ وأغلق وأعد الفتح؛ ونشر القصص ما زال يعمل.",
+        ],
       },
       updatedIn: "release/ota-back-to-1.7.0",
     },
@@ -574,8 +598,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story."],
-        ar: ["ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض."],
+        en: [
+          "Install the 1.8.0 build on an iPhone and an Android phone; smoke-test login, home, stories, chat; post a 4K gallery video story.",
+        ],
+        ar: [
+          "ثبّت نسخة 1.8.0 على آيفون وأندرويد؛ جرّب الدخول والرئيسية والقصص والمحادثات؛ انشر قصة فيديو 4K من المعرض.",
+        ],
       },
       updatedIn: "release/app-1.8.0",
     },
@@ -899,7 +927,9 @@ export const mobileShared: DocSection = {
         ar: "QA (منخفض): عندما يكون الطرف الآخر متصلاً كان رأس المحادثة يعرض النقطة الخضراء مرتين — على صورته وبجانب «متصل». بقيت النقطة على الصورة (كما في قائمة المحادثات) وصارت «متصل» كلمة وحدها.",
       },
       acceptanceCriteria: {
-        en: ["Online: one green dot, on the photo; «متصل» under the name without a dot."],
+        en: [
+          "Online: one green dot, on the photo; «متصل» under the name without a dot.",
+        ],
         ar: ["متصل: نقطة خضراء واحدة على الصورة، و«متصل» تحت الاسم دون نقطة."],
       },
       testScenarios: {
@@ -1387,9 +1417,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every text in «الإبلاغ» starts from the right, wherever it's opened from.",
         ],
-        ar: [
-          "كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها.",
-        ],
+        ar: ["كل نص في «الإبلاغ» يبدأ من اليمين أياً كان مكان فتحها."],
       },
       testScenarios: {
         en: [
@@ -1449,9 +1477,7 @@ export const mobileShared: DocSection = {
         en: [
           "Every name in «المحظورون» starts from the right, whatever its first letter.",
         ],
-        ar: [
-          "كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه.",
-        ],
+        ar: ["كل اسم في «المحظورون» يبدأ من اليمين أياً كان أول حرف فيه."],
       },
       testScenarios: {
         en: [
@@ -1758,6 +1784,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/avatar-pill-idle-state",
     },
     {
+      id: "mobile-home-bar",
+      title: {
+        en: "One symmetrical top bar for the individual, company and office homes",
+        ar: "شريط علوي واحد متناظر لرئيسية الفرد والشركة والمكتب",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: make the home's top bar symmetrical. The avatar pill (right) and the mode switch (left) now have the same width, every piece is 44pt tall with the same border and shadow, and the map button sits exactly in the middle of the individual home's bar. Company and office homes use the same bar; its middle stays empty unless the `business-hub` flag is on, which puts «مركز العمل» there (mobile-business-hub). There the open pill hides «مركز العمل» on a tablet too, so the two are never open together. The closed pill keeps its width whatever it shows, with the red count, the notch or the time-of-day glyph centred between the photo and ‹. Opening the pill fades the map out on phones (both fit on a tablet) and the switch doesn't move. Chats and the bell are 44pt to touch. With large system fonts the switch's name grows only as far as its side allows, and on a 320pt phone it shows without its icon. What each part does is unchanged (mobile-home-top-bar-and-stories, mobile-business-home-pill).",
+        ar: "المالك: اجعل الشريط العلوي للرئيسية متناظراً. لكبسولة الصورة (يمين) والمبدّل (يسار) الآن العرض نفسه، وكل قطعة بارتفاع 44 نقطة وبالإطار والظل نفسيهما، وزر الخريطة في منتصف شريط رئيسية الأفراد تماماً. وتستخدم رئيسية الشركة والمكتب الشريط نفسه؛ ويبقى وسطه فارغاً ما لم يكن مفتاح `business-hub` مفعّلاً، فيظهر فيه «مركز العمل» (mobile-business-hub). وهناك تخفي الكبسولة المفتوحة «مركز العمل» على الجهاز اللوحي أيضاً، فلا يُفتحان معاً. وتحافظ الكبسولة المغلقة على عرضها أياً كان ما تعرضه، والرقم الأحمر أو النبض أو رمز وقت اليوم في المنتصف بين الصورة و‹. وفتح الكبسولة يخفي الخريطة على الهواتف (ويتسع الجهاز اللوحي لهما) ولا يتحرك المبدّل. ومساحة لمس المحادثات والجرس 44 نقطة. ومع خطوط النظام الكبيرة يكبر اسم المبدّل بقدر ما يتسع له جانبه فقط، ويظهر بلا أيقونته على هاتف بعرض 320 نقطة. ووظيفة كل جزء كما هي (mobile-home-top-bar-and-stories وmobile-business-home-pill).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The pill and the switch are equally wide, and the map is centred on the screen, on 360, 375, 393 and 430pt phones.",
+          "Nothing in the bar moves when an unread count or the notch appears or goes.",
+          "Opening the pill shows chats and the bell in full, fades the map out on a phone, and leaves the switch in place; closing brings the map back.",
+          "Switching the mode keeps both sides' widths.",
+        ],
+        ar: [
+          "الكبسولة والمبدّل بالعرض نفسه، والخريطة في منتصف الشاشة، على هواتف بعرض 360 و375 و393 و430 نقطة.",
+          "لا يتحرك شيء في الشريط عند ظهور الرقم الأحمر أو النبض أو اختفائهما.",
+          "فتح الكبسولة يعرض المحادثات والجرس كاملين ويخفي الخريطة على الهاتف ويبقي المبدّل مكانه؛ وإغلاقها يعيد الخريطة.",
+          "تبديل الوضع يحافظ على عرض الجانبين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On an iPhone and an Android phone, open the individual, company and office homes; open and close the pill with a tap and with a swipe, and switch modes.",
+          "Set the largest system font: the switch's name stays readable and inside its side.",
+          "Run the home-bar, avatar-pill and HomeTopBar specs.",
+        ],
+        ar: [
+          "على iPhone وهاتف Android افتح رئيسية الفرد والشركة والمكتب؛ وافتح الكبسولة وأغلقها بالضغط وبالسحب، وبدّل الوضع.",
+          "اختر أكبر خط للنظام: يبقى اسم المبدّل مقروءاً وداخل جانبه.",
+          "شغّل اختبارات home-bar وavatar-pill وHomeTopBar.",
+        ],
+      },
+      updatedIn: "feat/business-hub",
+    },
+    {
       id: "mobile-business-home-pill",
       title: {
         en: "Company and office homes: the avatar pill with its notch, and «الرئيسية / الاستوديو»",
@@ -1765,19 +1830,21 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "The company and office homes' header is now the individual home's avatar pill, with the «الرئيسية / الاستوديو» switch on the left (see mobile-business-studio): the logo, the red unread count with the shaking ‹, or the notch («النبض») and its quick view, or the time-of-day glyph; a tap or a swipe opens it to chats (company-chats / office-chats) and the bell; a double tap on the logo opens the profile switcher. The greeting, name, bell and the story row are gone. A company's notch: billing (red: an overdue invoice or an expired plan, → company-plans; amber: the trial or plan ends within 5 days), private requests waiting for its reply, its offers accepted in the last 3 days, new public requests of its specialty from the last day (each → the request, or the requests list when several), and its live story (views, hours left → its stories). An office's notch: ad credits running out (0 red, 1 amber → plans), its ads expiring within 3 days (→ its listings), and its live story.",
-        ar: "أصبح رأس رئيسية الشركة والمكتب هو كبسولة الصورة التي في رئيسية الأفراد، ومبدّل «الرئيسية / الاستوديو» على اليسار (راجع mobile-business-studio): الشعار، والرقم الأحمر لغير المقروء مع اهتزاز ‹، أو النبض وعرضه السريع، أو رمز وقت اليوم؛ الضغط أو السحب يفتحها على المحادثات (company-chats / office-chats) والجرس؛ والضغط مرتين على الشعار يفتح تبديل الحساب. وأزيلت التحية والاسم والجرس وشريط القصص. نبض الشركة: الفوترة (أحمر: فاتورة متأخرة أو باقة منتهية ← company-plans؛ كهرماني: تنتهي التجربة أو الباقة خلال 5 أيام)، والطلبات الخاصة التي تنتظر ردها، وعروضها المقبولة خلال آخر 3 أيام، والطلبات العامة الجديدة في تخصصها خلال آخر يوم (كل منها ← الطلب، أو قائمة الطلبات إن تعددت)، وقصتها الحية (المشاهدات والساعات المتبقية ← قصصها). نبض المكتب: رصيد الإعلانات ينفد (0 أحمر، 1 كهرماني ← الباقات)، وإعلاناته التي تنتهي خلال 3 أيام (← إعلاناته)، وقصته الحية.",
+        en: "The company and office homes' header is now the individual home's avatar pill, with the «الرئيسية / الاستوديو» switch on the left (see mobile-business-studio): the logo, the red unread count with the shaking ‹, or the notch («النبض») and its quick view, or the time-of-day glyph; a tap or a swipe opens it to chats (company-chats / office-chats) and the bell; a double tap on the logo opens the profile switcher. The greeting, name, bell and the story row are gone. A company's notch: billing (red: an overdue invoice or an expired plan, → company-plans; amber: the trial or plan ends within 5 days), private requests waiting for its reply, its offers accepted in the last 3 days, new public requests of its specialty from the last day (each → the request, or the requests list when several), and its live story (views, hours left → its stories). An office's notch: ad credits running out (0 red, 1 amber → plans), its ads expiring within 3 days (→ its listings), and its live story. With the `business-hub` flag on (mobile-business-hub), the notch keeps only good news: the live story's views, and for a company its new public requests (open to every company of the specialty, not addressed to it); what needs an answer moves to «مركز العمل». With the flag off the notch is unchanged.",
+        ar: "أصبح رأس رئيسية الشركة والمكتب هو كبسولة الصورة التي في رئيسية الأفراد، ومبدّل «الرئيسية / الاستوديو» على اليسار (راجع mobile-business-studio): الشعار، والرقم الأحمر لغير المقروء مع اهتزاز ‹، أو النبض وعرضه السريع، أو رمز وقت اليوم؛ الضغط أو السحب يفتحها على المحادثات (company-chats / office-chats) والجرس؛ والضغط مرتين على الشعار يفتح تبديل الحساب. وأزيلت التحية والاسم والجرس وشريط القصص. نبض الشركة: الفوترة (أحمر: فاتورة متأخرة أو باقة منتهية ← company-plans؛ كهرماني: تنتهي التجربة أو الباقة خلال 5 أيام)، والطلبات الخاصة التي تنتظر ردها، وعروضها المقبولة خلال آخر 3 أيام، والطلبات العامة الجديدة في تخصصها خلال آخر يوم (كل منها ← الطلب، أو قائمة الطلبات إن تعددت)، وقصتها الحية (المشاهدات والساعات المتبقية ← قصصها). نبض المكتب: رصيد الإعلانات ينفد (0 أحمر، 1 كهرماني ← الباقات)، وإعلاناته التي تنتهي خلال 3 أيام (← إعلاناته)، وقصته الحية. ومع تفعيل مفتاح `business-hub` (mobile-business-hub) لا يبقى في النبض إلا الأخبار الجيدة: مشاهدات القصة الحية، وللشركة الطلبات العامة الجديدة (المتاحة لكل شركات التخصص وغير الموجهة إليها)؛ وينتقل ما يحتاج رداً إلى «مركز العمل». ومع إيقاف المفتاح يبقى النبض كما هو.",
       },
       acceptanceCriteria: {
         en: [
           "The header shows the pill (its photo is the logo, with no +) and «الرئيسية / الاستوديو»; stories are added from the studio.",
           "The pill opens to the profile's own chats list and the notifications.",
           "Each notch item appears as listed, most pressing first, and its row opens the right screen.",
+          "With business-hub on, the notch shows only the live story and (company) new public requests; billing, private requests, accepted offers, expiring ads and ad credits are only in «مركز العمل».",
         ],
         ar: [
           "يعرض الرأس الكبسولة (صورتها الشعار، بلا +) و«الرئيسية / الاستوديو»؛ وتُضاف القصص من الاستوديو.",
           "تفتح الكبسولة على قائمة محادثات الحساب نفسه والإشعارات.",
           "يظهر كل عنصر في النبض كما هو موصوف، الأهم أولاً، ويفتح صفه الشاشة الصحيحة.",
+          "مع تفعيل business-hub لا يعرض النبض إلا القصة الحية و(للشركة) الطلبات العامة الجديدة؛ والفوترة والطلبات الخاصة والعروض المقبولة والإعلانات المنتهية ورصيد الإعلانات في «مركز العمل» فقط.",
         ],
       },
       testScenarios: {
@@ -1790,7 +1857,58 @@ export const mobileShared: DocSection = {
           "كشركة افتح «الاستوديو» › «قصة جديدة» وانشر قصة: يظهر «قصتك: 0 مشاهدة» في النبض.",
         ],
       },
-      updatedIn: "feat/avatar-pill-idle-state",
+      updatedIn: "feat/business-hub",
+    },
+    {
+      id: "mobile-business-hub",
+      title: {
+        en: "«مركز العمل» on the company and office homes (business-hub flag)",
+        ar: "«مركز العمل» في رئيسية الشركة والمكتب (مفتاح business-hub)",
+      },
+      priority: "P1",
+      story: {
+        en: "Behind the `business-hub` flag (migration 20261220200000_business_hub_flag adds it OFF). Off, unknown or loading, the company and office homes are unchanged: the bar's middle is empty and the notch is as in mobile-business-home-pill. On, the middle of the bar has «مركز العمل»: a round button the size, border and shadow of the individual's map button, with a red number of the things that need an answer (9+ above 9, none at zero, none while loading or after an error); a screen reader hears «مركز العمل، 3 أمور تحتاج ردك». A tap opens a card under the bar (a tap outside closes it). «يحتاج ردك»: up to four rows, most urgent first (red, then amber, then the rest), each opening its screen. Company: billing (overdue invoice or expired plan red, trial or plan ending within 5 days amber → company-plans), private requests waiting for its reply (→ the request, or «الطلبات» on the private list), its offers accepted in the last 3 days (→ the request or the list). Office: its ads expiring within 3 days (→ عقارات المكتب) and ad credits running out (→ الباقات), counting its free ads as «عقارات المكتب» does, so «نفد رصيد إعلاناتك» never shows while a free ad is left. Each request, offer and expiring ad counts as one; a bill or the balance as one thing. Nothing waiting: «لا شيء بانتظارك». «اليوم»: a company sees «طلبات وصلت اليوم» (private and public requests created since midnight Kuwait time) and «مشاهدات قصتك»; an office sees «إعلانات متبقية في رصيدك» (packages plus free ads) and «مشاهدات قصتك». The unread messages, today's messages and the views are left out: the four figures right below already show them (and the office's «4 اليوم» counts archived chats). With no live story it says «لا قصة منشورة», not 0. While loading a figure shows a spinner; after an error it says «تعذّر التحميل» and a tap tries again. «اختصارات»: «قائمة العملاء» (a company's always; an office's only with business-stories, as in «المزيد») and «مشاركة ملفي» (the share sheet with its profile link). Nothing new is asked of the API: the rows come from the pill's own GET /pulse/me (now shared, not fetched twice), and the figures from the home's own lists and dashboard. With the hub on, the pill's notch keeps only good news (see mobile-business-home-pill). The open pill hides the button, on a tablet too, and opening the pill closes the card.",
+        ar: "خلف مفتاح `business-hub` (تضيفه الهجرة 20261220200000_business_hub_flag مغلقاً). عند إيقافه أو عدم معرفته أو أثناء التحميل تبقى رئيسية الشركة والمكتب كما هي: وسط الشريط فارغ والنبض كما في mobile-business-home-pill. وعند تفعيله يظهر في وسط الشريط «مركز العمل»: زر دائري بحجم زر الخريطة لدى الأفراد وإطاره وظله، عليه رقم أحمر بعدد ما يحتاج رداً (9+ فوق التسعة، ولا رقم عند الصفر ولا أثناء التحميل ولا بعد خطأ)؛ ويسمع قارئ الشاشة «مركز العمل، 3 أمور تحتاج ردك». الضغط يفتح بطاقة تحت الشريط (والضغط خارجها يغلقها). «يحتاج ردك»: حتى أربعة صفوف، الأكثر إلحاحاً أولاً (الأحمر ثم الكهرماني ثم الباقي)، وكل صف يفتح شاشته. الشركة: الفوترة (فاتورة متأخرة أو باقة منتهية بالأحمر، وتجربة أو باقة تنتهي خلال 5 أيام بالكهرماني ← company-plans)، والطلبات الخاصة التي تنتظر ردها (← الطلب، أو «الطلبات» على القائمة الخاصة)، وعروضها المقبولة خلال آخر 3 أيام (← الطلب أو القائمة). المكتب: إعلاناته التي تنتهي خلال 3 أيام (← عقارات المكتب) ورصيد الإعلانات الذي ينفد (← الباقات)، محتسباً إعلاناته المجانية كما في «عقارات المكتب»، فلا تظهر «نفد رصيد إعلاناتك» ما دام لديه إعلان مجاني. كل طلب وعرض وإعلان منتهٍ يُعد واحداً؛ والفاتورة أو الرصيد أمر واحد. لا شيء ينتظر: «لا شيء بانتظارك». «اليوم»: الشركة ترى «طلبات وصلت اليوم» (الطلبات الخاصة والعامة منذ منتصف الليل بتوقيت الكويت) و«مشاهدات قصتك»؛ والمكتب يرى «إعلانات متبقية في رصيدك» (الباقات والإعلانات المجانية) و«مشاهدات قصتك». ولم تُعرض الرسائل غير المقروءة ورسائل اليوم والمشاهدات لأن الأرقام الأربعة تحت الشريط تعرضها (و«4 اليوم» لدى المكتب تحتسب المحادثات المؤرشفة). وبلا قصة حية يقول «لا قصة منشورة» لا 0. وأثناء التحميل يظهر مؤشر تحميل؛ وبعد خطأ يقول «تعذّر التحميل» والضغط يعيد المحاولة. «اختصارات»: «قائمة العملاء» (للشركة دائماً؛ وللمكتب مع business-stories فقط كما في «المزيد») و«مشاركة ملفي» (نافذة المشاركة مع رابط ملفه). لا يُطلب من الخادم شيء جديد: الصفوف من طلب GET /pulse/me الذي تجلبه الكبسولة (صار مشتركاً لا يُجلب مرتين)، والأرقام من قوائم الرئيسية ولوحتها. ومع تفعيل المركز لا يبقى في النبض إلا الأخبار الجيدة (راجع mobile-business-home-pill). والكبسولة المفتوحة تخفي الزر، على الجهاز اللوحي أيضاً، وفتح الكبسولة يغلق البطاقة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: the company and office homes look and behave as before; no «مركز العمل», the notch unchanged.",
+          "Flag on: the number on the button equals what «يحتاج ردك» lists; none at zero; 9+ above 9; the screen reader label says the count.",
+          "Rows appear in order (red, amber, then the rest) and each opens its screen; the card closes.",
+          "«اليوم» never shows a 0 it doesn't know: a spinner while loading, «تعذّر التحميل» with a retry after an error, «لا قصة منشورة» without a live story.",
+          "«قائمة العملاء» opens the client list (an office sees it only with business-stories); «مشاركة ملفي» opens the share sheet with the profile's link.",
+          "The card and the open pill are never on screen together, on a phone or a tablet.",
+          "Archived chats count in no number of «مركز العمل».",
+        ],
+        ar: [
+          "المفتاح مغلق: رئيسية الشركة والمكتب كما كانت؛ لا «مركز العمل»، والنبض كما هو.",
+          "المفتاح مفعّل: الرقم على الزر يساوي ما تسرده «يحتاج ردك»؛ ولا رقم عند الصفر؛ و9+ فوق التسعة؛ ويذكر قارئ الشاشة العدد.",
+          "تظهر الصفوف بالترتيب (الأحمر ثم الكهرماني ثم الباقي) وكل منها يفتح شاشته وتُغلق البطاقة.",
+          "لا تعرض «اليوم» صفراً لا تعرفه: مؤشر تحميل أثناء التحميل، و«تعذّر التحميل» مع إعادة المحاولة بعد خطأ، و«لا قصة منشورة» بلا قصة حية.",
+          "«قائمة العملاء» تفتح قائمة العملاء (ويراها المكتب مع business-stories فقط)؛ و«مشاركة ملفي» تفتح نافذة المشاركة برابط الملف.",
+          "لا تظهر البطاقة والكبسولة المفتوحة معاً، على الهاتف أو الجهاز اللوحي.",
+          "لا تُحتسب المحادثات المؤرشفة في أي رقم في «مركز العمل».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Dev server admin › «مفاتيح الميزات» › business-hub › TESTERS with your user id. Locally: `pnpm --filter api pulse:demo company` (and `office`), open that home: the button's number, the card's rows and their screens, «اليوم», both shortcuts. `pnpm --filter api pulse:demo clear`: «لا شيء بانتظارك», no number.",
+          "An office with no package and one free ad: no «نفد رصيد إعلاناتك» row; «إعلانات متبقية في رصيدك» says 1.",
+          "Airplane mode, then open the home: the card says «تعذّر تحميل ما ينتظرك»; back online, «إعادة المحاولة» loads it.",
+          "On an iPad: open the pill, the button fades; open the card, then the pill: the card closes.",
+          "Set business-hub OFF: the homes are as before.",
+          "Automated: business-hub/__tests__ (hubItems, BusinessHomeBar), pulseStore.spec.ts, companyHub.spec.ts, officeHub.spec.ts, company-home.spec.tsx, office-home.spec.tsx.",
+        ],
+        ar: [
+          "في إدارة خادم التطوير › «مفاتيح الميزات» › business-hub › TESTERS بمعرّف حسابك. محلياً: `pnpm --filter api pulse:demo company` (و`office`)، وافتح تلك الرئيسية: رقم الزر وصفوف البطاقة وشاشاتها و«اليوم» والاختصاران. و`pnpm --filter api pulse:demo clear`: «لا شيء بانتظارك» بلا رقم.",
+          "مكتب بلا باقة ولديه إعلان مجاني واحد: لا صف «نفد رصيد إعلاناتك»؛ و«إعلانات متبقية في رصيدك» تقول 1.",
+          "وضع الطيران ثم افتح الرئيسية: تقول البطاقة «تعذّر تحميل ما ينتظرك»؛ وبعد عودة الاتصال يحمّلها «إعادة المحاولة».",
+          "على iPad: افتح الكبسولة فيختفي الزر؛ افتح البطاقة ثم الكبسولة: تُغلق البطاقة.",
+          "أوقف business-hub: الرئيسيتان كما كانتا.",
+          "آلياً: business-hub/__tests__ (hubItems وBusinessHomeBar) وpulseStore.spec.ts وcompanyHub.spec.ts وofficeHub.spec.ts وcompany-home.spec.tsx وoffice-home.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/business-hub",
     },
     {
       id: "mobile-ugc-terms-report",
@@ -2477,8 +2595,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens."],
-        ar: ["سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة."],
+        en: [
+          "Sign in as an individual, المزيد › إضافة حساب › شركة, fill it in and submit; tap «العودة الى الرئيسية»: the company home opens.",
+        ],
+        ar: [
+          "سجّل الدخول كفرد، المزيد ثم إضافة حساب ثم شركة، املأ البيانات وأرسلها؛ اضغط «العودة الى الرئيسية»: تفتح رئيسية الشركة.",
+        ],
       },
       updatedIn: "fix/new-company-goes-home",
     },
@@ -2506,8 +2628,12 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond."],
-        ar: ["أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب."],
+        en: [
+          "Add a company to your account, open شركات: its buttons don't respond, another company's do. Open your company's page: «طلب عرض سعر» doesn't respond.",
+        ],
+        ar: [
+          "أضف شركة إلى حسابك وافتح شركات: أزرارها لا تستجيب وأزرار شركة أخرى تستجيب. افتح صفحة شركتك: «طلب عرض سعر» لا يستجيب.",
+        ],
       },
       updatedIn: "fix/own-company-actions, feat/own-company-tag",
     },
@@ -2572,8 +2698,14 @@ export const mobileShared: DocSection = {
         ],
       },
       testScenarios: {
-        en: ["As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.", "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع."],
-        ar: ["كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.", "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع."],
+        en: [
+          "As a company: + › إضافة مشروع › back; + › إضافة خدمة › back: the home shows.",
+          "As a company: + › إضافة مشروع › back; المزيد › تعديل › حفظ التغييرات: المزيد shows, not إضافة مشروع.",
+        ],
+        ar: [
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم + › إضافة خدمة › رجوع: تظهر الرئيسية.",
+          "كشركة: + › إضافة مشروع › رجوع؛ ثم المزيد › تعديل › حفظ التغييرات: تظهر المزيد لا إضافة مشروع.",
+        ],
       },
       updatedIn: "fix/more-stack-back-again",
     },
@@ -2716,7 +2848,8 @@ export const mobileShared: DocSection = {
           "فعّل وضع الطيران ثم بدّل: تعود إلى الرئيسية السابقة مع «تعذر تبديل الهوية».",
         ],
       },
-      updatedIn: "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
+      updatedIn:
+        "feat/docs-platform, fix/property-host-avatar, perf/instant-profile-switch",
     },
     {
       id: "mobile-payments",
@@ -3288,6 +3421,98 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/chat-list-paging",
     },
     {
+      id: "mobile-chat-archive",
+      title: {
+        en: "Archive a chat: «المؤرشفة»",
+        ar: "أرشفة محادثة: «المؤرشفة»",
+      },
+      priority: "P1",
+      story: {
+        en: "Shows only while the server has the chat-archive flag on for the account. Slide a chat on «محادثاتي» to the right for «أرشفة», or use ⋮ inside the chat («أرشفة المحادثة»). A long-press opens the chat's options, as in WhatsApp: its name, then «أرشفة» (or «إلغاء الأرشفة» in the archive), «تحديد كمقروءة» when it has unread messages, «عرض الملف» and «فتح المحادثة»; nothing happens until one is picked. With every chat archived, «الكل» shows only «المؤرشفة» and «كل محادثاتك في «المؤرشفة»», never «لا توجد محادثات حالياً». It leaves the list at once, with «تراجع» for 4 seconds; if the server refuses, it comes back with an error. While something is archived, «المؤرشفة» sits first under «الكل», with a grey count of archived chats that have unread messages. It opens the archive, where the same gestures do «إلغاء الأرشفة». A company or office archiving a chat that is about an ad or a request chooses: «أرشفة لهذا الإعلان فقط» (or «لهذا الطلب»), which comes back with a notification when the customer writes about something else, or «أرشفة المحادثة كاملة», which stays silent until unarchived. An individual isn't asked. Search finds archived chats, tagged «مؤرشفة». Archived chats are left out of the unread numbers on the tab bar, «المزيد» and the app icon.",
+        ar: "يظهر فقط عندما يكون مفتاح chat-archive مفعّلاً للحساب على الخادم. اسحب المحادثة في «محادثاتي» إلى اليمين لتظهر «أرشفة»، أو من ⋮ داخل المحادثة («أرشفة المحادثة»). والضغط المطول يفتح خيارات المحادثة كما في واتساب: اسمها ثم «أرشفة» (أو «إلغاء الأرشفة» في الأرشيف) و«تحديد كمقروءة» إن كان فيها غير مقروء و«عرض الملف» و«فتح المحادثة»، ولا يحدث شيء قبل اختيار أحدها. وإذا كانت كل المحادثات مؤرشفة تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»» فقط، لا «لا توجد محادثات حالياً». تغادر القائمة فوراً مع «تراجع» لمدة 4 ثوانٍ؛ وإن رفض الخادم تعود مع رسالة خطأ. وما دام هناك مؤرشف تظهر «المؤرشفة» أولاً تحت «الكل» مع عدد رمادي للمحادثات المؤرشفة التي فيها غير مقروء. وتفتح الأرشيف حيث تؤدي الحركات نفسها «إلغاء الأرشفة». والشركة أو المكتب عند أرشفة محادثة حول إعلان أو طلب يختار: «أرشفة لهذا الإعلان فقط» (أو «لهذا الطلب») فتعود مع إشعار عندما يراسله العميل عن شيء آخر، أو «أرشفة المحادثة كاملة» فتبقى صامتة حتى إلغاء الأرشفة. ولا يُسأل الفرد. والبحث يجد المؤرشفة بعلامة «مؤرشفة». ولا تُحسب المؤرشفة في أعداد غير المقروء في شريط التنقل و«المزيد» وأيقونة التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the flag off there is no row, slide, long-press menu or ⋮ item.",
+          "Archive every chat: «الكل» shows the «المؤرشفة» row and «كل محادثاتك في «المؤرشفة»», not «لا توجد محادثات حالياً».",
+          "A long-press shows the options menu; archiving happens only after «أرشفة» is picked.",
+          "Archive, then «تراجع»: the chat is back in its place by date.",
+          "A message in an archived chat: no notification; the chat goes first in «المؤرشفة» and the grey count follows.",
+          "As an office, «لهذا الإعلان فقط»: a message about the same ad stays silent; one sent from another ad brings the chat back with a notification.",
+          "Archiving on one phone moves the chat on the persona's other phone.",
+          "An archived chat opened from a notification or an ad doesn't appear on the main list.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح لا يظهر الصف ولا السحب ولا قائمة الضغط المطول ولا خيار ⋮.",
+          "أرشف كل المحادثات: تعرض «الكل» صف «المؤرشفة» وعبارة «كل محادثاتك في «المؤرشفة»»، لا «لا توجد محادثات حالياً».",
+          "الضغط المطول يعرض قائمة الخيارات، والأرشفة لا تتم إلا بعد اختيار «أرشفة».",
+          "أرشف ثم «تراجع»: تعود المحادثة إلى مكانها حسب التاريخ.",
+          "رسالة في محادثة مؤرشفة: لا إشعار؛ وتصبح الأولى في «المؤرشفة» ويتبعها العدد الرمادي.",
+          "كمكتب مع «لهذا الإعلان فقط»: رسالة عن الإعلان نفسه صامتة؛ ورسالة من إعلان آخر تعيد المحادثة مع إشعار.",
+          "الأرشفة على هاتف تنقل المحادثة على هاتف الهوية الآخر.",
+          "المحادثة المؤرشفة المفتوحة من إشعار أو إعلان لا تظهر في القائمة الرئيسية.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On iPhone and Android: slide, long-press and ⋮; undo each. Check that sliding doesn't clash with scrolling or swipe-back.",
+          "As an office, archive a customer's chat «لهذا الإعلان فقط»; as the customer, write in it, then open another of the office's ads and write from there.",
+          "With more than 20 chats, scroll down, archive one and keep scrolling: no chat is missing.",
+          "Automated: useChatStore.archive.spec.ts, ChatInboxScreen.spec.tsx, chat-archive.service.spec.ts.",
+        ],
+        ar: [
+          "على آيفون وأندرويد: السحب والضغط المطول و⋮، مع التراجع عن كل منها. تأكد أن السحب لا يتعارض مع التمرير أو سحب الرجوع.",
+          "كمكتب أرشف محادثة عميل «لهذا الإعلان فقط»؛ وكعميل اكتب فيها ثم افتح إعلاناً آخر للمكتب واكتب منه.",
+          "مع أكثر من 20 محادثة مرر للأسفل وأرشف واحدة وتابع التمرير: لا تنقص أي محادثة.",
+          "آلياً: useChatStore.archive.spec.ts وChatInboxScreen.spec.tsx وchat-archive.service.spec.ts.",
+        ],
+      },
+      updatedIn: "fix/chat-archive-inbox",
+    },
+    {
+      id: "mobile-chat-new-intro",
+      title: {
+        en: "A new chat: who it's with and first messages, instead of a blank screen",
+        ar: "محادثة جديدة: مع من، ورسائل أولى بدل الشاشة البيضاء",
+      },
+      priority: "P2",
+      story: {
+        en: "A chat with no messages yet shows, in the middle, the other party's photo and name with «عرض الملف», the line «لا توجد رسائل بعد. ابدأ المحادثة برسالة من عندك أو اختر واحدة:», two to four suggested first messages and the note «لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.». The suggestions depend on what the chat is about (an ad, a request, or nothing) and on who is writing: a person asks («هل العقار ما زال متاحاً؟»), a company or office answers («مرحباً، شكراً لاهتمامك بالعقار»). A tap puts the text in the message box and opens the keyboard; nothing is sent until «إرسال». Nothing of this shows while the messages load or when loading failed, and there are no suggestions in a chat with an account that is gone. The photo and name in the chat's header also open the other party's profile: an office's, a company's or a person's. They do nothing for a deleted, suspended or blocked account.",
+        ar: "المحادثة التي ليس فيها رسائل بعد تعرض في المنتصف صورة الطرف الآخر واسمه مع «عرض الملف»، وسطر «لا توجد رسائل بعد. ابدأ المحادثة برسالة من عندك أو اختر واحدة:»، ومن رسالتين إلى أربع رسائل أولى مقترحة، وتنبيه «لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.». تختلف الاقتراحات حسب موضوع المحادثة (إعلان أو طلب أو بلا موضوع) وحسب الكاتب: الفرد يسأل («هل العقار ما زال متاحاً؟») والشركة أو المكتب يجيب («مرحباً، شكراً لاهتمامك بالعقار»). الضغط يضع النص في خانة الرسالة ويفتح لوحة المفاتيح، ولا يُرسل شيء قبل «إرسال». لا يظهر شيء من هذا أثناء تحميل الرسائل أو عند فشله، ولا اقتراحات في محادثة مع حساب لم يعد متاحاً. وصورة الطرف الآخر واسمه في رأس المحادثة تفتح ملفه أيضاً: ملف المكتب أو الشركة أو الفرد، ولا تفعل شيئاً لحساب محذوف أو موقوف أو محظور.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A new chat from an ad: the intro, ad questions, and the ad stays pinned above.",
+          "A tap on a suggestion fills the box and opens the keyboard; the chat still has no messages until «إرسال».",
+          "Once the first message is sent, the intro is gone.",
+          "No intro flashes while an existing chat loads, nor with «تعذّر تحميل الرسائل».",
+          "The header photo or name opens the right profile for an office, a company and a person.",
+        ],
+        ar: [
+          "محادثة جديدة من إعلان: تظهر المقدمة بأسئلة عن الإعلان، ويبقى الإعلان مثبتاً في الأعلى.",
+          "الضغط على اقتراح يملأ الخانة ويفتح لوحة المفاتيح، ولا رسائل في المحادثة قبل «إرسال».",
+          "بعد إرسال أول رسالة تختفي المقدمة.",
+          "لا تظهر المقدمة لحظياً أثناء تحميل محادثة قديمة، ولا مع «تعذّر تحميل الرسائل».",
+          "صورة الرأس أو الاسم تفتح الملف الصحيح للمكتب والشركة والفرد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a person, open a chat from an ad you never wrote about; as an office, open a chat with a customer from «العملاء المحتملون».",
+          "On a small phone with the keyboard open, the suggestions stay reachable and a tap on one doesn't close the keyboard.",
+          "Open a chat with a deleted account: no suggestions, and the header doesn't open anything.",
+          "Automated: NewChatIntro.spec.tsx, ChatMessageList.spec.tsx, ChatFigma.spec.tsx (ChatHeader profile).",
+        ],
+        ar: [
+          "كفرد افتح محادثة من إعلان لم تراسل عنه، وكمكتب افتح محادثة مع عميل من «العملاء المحتملون».",
+          "على هاتف صغير ولوحة المفاتيح مفتوحة تبقى الاقتراحات متاحة، والضغط على أحدها لا يغلق اللوحة.",
+          "افتح محادثة مع حساب محذوف: لا اقتراحات، ورأس المحادثة لا يفتح شيئاً.",
+          "آلياً: NewChatIntro.spec.tsx وChatMessageList.spec.tsx وChatFigma.spec.tsx (ChatHeader profile).",
+        ],
+      },
+      updatedIn: "feat/chat-empty-state",
+    },
+    {
       id: "mobile-chat-inbox-redesign",
       title: {
         en: "Chats list: the new Figma inbox, search behind «+», and letter avatars",
@@ -3826,8 +4051,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "QA: sending a chat message notified nobody unless the recipient had the app open. Each new message now pushes to the devices currently using the recipient persona, titled with the sender's name and previewing the text (📷 صورة / 🏠 عقار for images and property cards). Tapping it opens the chat. No push goes to the sender, to someone already looking at that chat, to a device on another persona of the same account, or to an account with app notifications turned off.",
-        ar: "بلاغ QA: إرسال رسالة لم يكن ينبه أحداً إلا إذا كان التطبيق مفتوحاً عند المستلم. الآن كل رسالة جديدة ترسل إشعاراً إلى الأجهزة التي تستخدم هوية المستلم حالياً، بعنوان اسم المرسل ومعاينة للنص (📷 صورة / 🏠 عقار للصور والعقارات). والضغط عليه يفتح المحادثة. لا يُرسل إشعار للمرسل، ولا لمن يشاهد تلك المحادثة الآن، ولا لجهاز على هوية أخرى في نفس الحساب، ولا لحساب أوقف إشعارات التطبيق.",
+        en: "QA: sending a chat message notified nobody unless the recipient had the app open. Each new message now pushes to the devices currently using the recipient persona, titled with the sender's name and previewing the text (📷 صورة / 🏠 عقار for images and property cards). Tapping it opens the chat. No push goes to the sender, to someone already looking at that chat, to a device on another persona of the same account, or to an account with app notifications turned off, or (with the chat-archive flag on) to someone who archived that chat.",
+        ar: "بلاغ QA: إرسال رسالة لم يكن ينبه أحداً إلا إذا كان التطبيق مفتوحاً عند المستلم. الآن كل رسالة جديدة ترسل إشعاراً إلى الأجهزة التي تستخدم هوية المستلم حالياً، بعنوان اسم المرسل ومعاينة للنص (📷 صورة / 🏠 عقار للصور والعقارات). والضغط عليه يفتح المحادثة. لا يُرسل إشعار للمرسل، ولا لمن يشاهد تلك المحادثة الآن، ولا لجهاز على هوية أخرى في نفس الحساب، ولا لحساب أوقف إشعارات التطبيق، ولا لمن أرشف تلك المحادثة (مع تشغيل مفتاح chat-archive).",
       },
       acceptanceCriteria: {
         en: [
@@ -4250,6 +4475,7 @@ export const mobileShared: DocSection = {
           "Replying to a message while attaching quotes it on the sent attachment.",
           "A sent file's bubble appears at once with its progress and stays on screen until it is sent: it never disappears in between, also when the chat reloads after coming back from the file picker (Android), and it turns into the sent message in place, without a flicker.",
           "A failed send keeps its bubble with retry when the chat reloads.",
+          "الكاميرا takes a photo or records a video (up to 2 minutes): iPhone with the camera's own photo/video switch, Android after choosing «التقاط صورة» or «تسجيل فيديو». A recorded video is sent as a video, like one from فيديو.",
         ],
         ar: [
           "الصور حتى 10 ميجابايت لكل صورة والمستندات حتى 20 ميجابايت؛ وأكثر من 10 ملفات أو ملف أكبر أو نوع آخر (zip، فيديو) يُرفض برسالة واضحة.",
@@ -4259,6 +4485,7 @@ export const mobileShared: DocSection = {
           "الرد على رسالة أثناء الإرفاق يظهر الاقتباس على المرفق المرسل.",
           "فقاعة الملف المرسل تظهر فوراً بتقدّم الرفع وتبقى على الشاشة حتى يُرسل: لا تختفي في الأثناء، حتى حين تُعاد تحميل المحادثة بعد العودة من منتقي الملفات (Android)، وتتحول إلى الرسالة المرسلة في مكانها دون وميض.",
           "الإرسال الفاشل يحتفظ بفقاعته مع إعادة المحاولة عند إعادة تحميل المحادثة.",
+          "الكاميرا تلتقط صورة أو تسجّل فيديو (حتى دقيقتين): على iPhone بزر صورة/فيديو في الكاميرا نفسها، وعلى Android بعد اختيار «التقاط صورة» أو «تسجيل فيديو». والفيديو المسجّل يُرسل كفيديو، مثل المختار من فيديو.",
         ],
       },
       testScenarios: {
@@ -4273,6 +4500,8 @@ export const mobileShared: DocSection = {
           "Send a PDF: your own bubble shows no download icon (the other person's does); tap it while it is still uploading — your copy opens from the phone; tap it after it is sent — it opens the same way a received file does.",
           "Open the same received document twice — the second time it opens without downloading again (also with the phone offline).",
           "Take a photo with the camera and send it (Android: check the camera permission prompt).",
+          "iPhone: الكاميرا → switch to Video, record 20 seconds, use it → the preview shows the video → إرسال — both phones show a playable video bubble with its still and length; the chats list shows '🎥 فيديو'.",
+          "Android: الكاميرا → «تسجيل فيديو» → record and confirm → sent as a video; «التقاط صورة» still takes a photo; «إلغاء» opens nothing.",
           "Refuse the camera, then press الكاميرا again — 'الإذن مطلوب' shows with فتح الإعدادات; press it — the app's settings page opens; allow the camera and come back — it opens.",
         ],
         ar: [
@@ -4286,10 +4515,12 @@ export const mobileShared: DocSection = {
           "أرسل ملف PDF: فقاعتك بلا أيقونة تنزيل (وفقاعة الطرف الآخر بها)؛ اضغطها أثناء الرفع — تُفتح نسختك من الهاتف؛ واضغطها بعد الإرسال — تُفتح كما يُفتح الملف المستلَم.",
           "افتح المستند المستلَم نفسه مرتين — في المرة الثانية يُفتح دون تنزيل جديد (وحتى والهاتف دون اتصال).",
           "التقط صورة بالكاميرا وأرسلها (Android: تحقق من طلب إذن الكاميرا).",
+          "iPhone: الكاميرا ← بدّل إلى فيديو وسجّل 20 ثانية واستخدمه ← تظهر المعاينة بالفيديو ← إرسال — يظهر على الهاتفين فيديو يعمل بصورته ومدته، وتظهر قائمة المحادثات '🎥 فيديو'.",
+          "Android: الكاميرا ← «تسجيل فيديو» ← سجّل وأكّد ← يُرسل كفيديو؛ و«التقاط صورة» ما زال يلتقط صورة؛ و«إلغاء» لا يفتح شيئاً.",
           "ارفض الكاميرا ثم اضغط الكاميرا مجدداً — يظهر 'الإذن مطلوب' مع فتح الإعدادات؛ اضغطه — تُفتح صفحة إعدادات التطبيق؛ اسمح بالكاميرا وعُد — تُفتح.",
         ],
       },
-      updatedIn: "fix/chat-sent-file-flicker",
+      updatedIn: "hotfix/chat-camera-video",
     },
     {
       id: "mobile-chat-media-cache",
@@ -4718,8 +4949,8 @@ export const mobileShared: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "The app icon shows a red number: unread chat messages for the persona the phone is using, plus the account's unread notifications. Every push carries the new total, so the number grows while the app is closed. The app corrects it when it opens, when it goes to the background, after reading a chat or a notification, and when switching persona; signing out clears it. iOS shows the number on the icon; on Android it depends on the launcher (some show a dot or the notification count instead). GET /notifications/badge returns { count, chats, notifications }.",
-        ar: "تعرض أيقونة التطبيق رقماً أحمر: رسائل المحادثات غير المقروءة للهوية المستخدمة على الهاتف، مع إشعارات الحساب غير المقروءة. كل إشعار يحمل المجموع الجديد، فيزيد الرقم والتطبيق مغلق. ويصححه التطبيق عند فتحه، وعند انتقاله للخلفية، وبعد قراءة محادثة أو إشعار، وعند تبديل الهوية، وتسجيل الخروج يمسحه. يعرض iOS الرقم على الأيقونة، وفي Android يعتمد على الواجهة (بعضها يعرض نقطة أو عدد الإشعارات). و GET /notifications/badge يعيد { count, chats, notifications }.",
+        en: "The app icon shows a red number: unread chat messages for the persona the phone is using, plus the account's unread notifications. Every push carries the new total, so the number grows while the app is closed. The app corrects it when it opens, when it goes to the background, after reading a chat or a notification, and when switching persona; signing out clears it. iOS shows the number on the icon; on Android it depends on the launcher (some show a dot or the notification count instead). GET /notifications/badge returns { count, chats, notifications }. With the chat-archive flag on, archived chats aren't counted.",
+        ar: "تعرض أيقونة التطبيق رقماً أحمر: رسائل المحادثات غير المقروءة للهوية المستخدمة على الهاتف، مع إشعارات الحساب غير المقروءة. كل إشعار يحمل المجموع الجديد، فيزيد الرقم والتطبيق مغلق. ويصححه التطبيق عند فتحه، وعند انتقاله للخلفية، وبعد قراءة محادثة أو إشعار، وعند تبديل الهوية، وتسجيل الخروج يمسحه. يعرض iOS الرقم على الأيقونة، وفي Android يعتمد على الواجهة (بعضها يعرض نقطة أو عدد الإشعارات). و GET /notifications/badge يعيد { count, chats, notifications }. ومع تشغيل مفتاح chat-archive لا تُحسب المحادثات المؤرشفة.",
       },
       acceptanceCriteria: {
         en: [
@@ -5239,8 +5470,14 @@ export const mobileShared: DocSection = {
         ar: "عند فتح التطبيق تظهر حركة الشعار على الخلفية الكحلية في نحو 3 ثوانٍ بدلاً من 5.6، ثم تختفي تدريجياً إلى الرئيسية كما كانت. ومع تفعيل «تقليل الحركة» في iOS يظهر الشعار ثابتاً 0.32 ثانية بدلاً من 0.6.",
       },
       acceptanceCriteria: {
-        en: ["From a cold start, the logo animation ends in about 3 seconds.", "It still plays in full, without being cut, and fades to home."],
-        ar: ["من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.", "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية."],
+        en: [
+          "From a cold start, the logo animation ends in about 3 seconds.",
+          "It still plays in full, without being cut, and fades to home.",
+        ],
+        ar: [
+          "من تشغيل جديد تنتهي حركة الشعار في نحو 3 ثوانٍ.",
+          "تظهر كاملة دون قطع، ثم تختفي تدريجياً إلى الرئيسية.",
+        ],
       },
       testScenarios: {
         en: ["Close the app fully, open it, and time the animation."],
@@ -5334,8 +5571,14 @@ export const mobileShared: DocSection = {
         ar: "بعد نشر الإعلان تظهر «تم إضافة الاعلان بنجاح!» مع الشارة الخضراء وعلامة الصح. وكانت حافتاها اليمنى واليسرى مقصوصتين (نسخة مرسومة يدوياً تتجاوز إطارها)؛ وهي الآن أيقونة النجاح في التطبيق، نفسها في نوافذ النجاح الأخرى، بمقاس 74×75.",
       },
       acceptanceCriteria: {
-        en: ["The badge's scalloped edge is round all the way, with nothing cut on either side.", "It matches the badge on the other success sheets."],
-        ar: ["حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.", "تطابق الشارة في نوافذ النجاح الأخرى."],
+        en: [
+          "The badge's scalloped edge is round all the way, with nothing cut on either side.",
+          "It matches the badge on the other success sheets.",
+        ],
+        ar: [
+          "حافة الشارة المتموجة مستديرة بالكامل دون قص من أي جهة.",
+          "تطابق الشارة في نوافذ النجاح الأخرى.",
+        ],
       },
       testScenarios: {
         en: ["Publish an ad and look at the badge on the success sheet."],
@@ -5390,12 +5633,24 @@ export const mobileShared: DocSection = {
         ar: "حين تمنح الإدارة «مميزات استثنائية» مع «إشعار داخل التطبيق» لم يعد الإشعار ينتظر في «الإشعارات» فقط: يعرضه التطبيق مرة واحدة في نافذة منبثقة بعنوانه ونصه، مع «عرض الرصيد» (يفتح «رصيد الحساب» بالهوية التي مُنحت لها) و«إغلاق». تظهر عند فتح التطبيق أو العودة إليه أو وصول الإشعار وهو مفتوح. وظهورها يعني قراءته فلا يتكرر، ويبقى الإشعار في «الإشعارات».",
       },
       acceptanceCriteria: {
-        en: ["After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.", "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.", "Reopening the app doesn't show it again; the notice is read in «الإشعارات»."],
-        ar: ["بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.", "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.", "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات»."],
+        en: [
+          "After a grant with «إشعار داخل التطبيق», the next app open shows the popup once.",
+          "«عرض الرصيد» opens «رصيد الحساب»; «إغلاق» closes it.",
+          "Reopening the app doesn't show it again; the notice is read in «الإشعارات».",
+        ],
+        ar: [
+          "بعد منح مع «إشعار داخل التطبيق» يعرض أول فتح للتطبيق النافذة مرة واحدة.",
+          "«عرض الرصيد» يفتح «رصيد الحساب» و«إغلاق» يغلقها.",
+          "إعادة فتح التطبيق لا تعرضها مرة أخرى، والإشعار مقروء في «الإشعارات».",
+        ],
       },
       testScenarios: {
-        en: ["In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup."],
-        ar: ["من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة."],
+        en: [
+          "In the admin, grant a test account 1 ad with «إشعار داخل التطبيق». With the app open, the popup appears when the push arrives; tap «عرض الرصيد». Grant again with the app closed, open it, and see the popup.",
+        ],
+        ar: [
+          "من لوحة التحكم امنح حساب اختبار إعلاناً واحداً مع «إشعار داخل التطبيق». والتطبيق مفتوح تظهر النافذة عند وصول الإشعار؛ اضغط «عرض الرصيد». امنح مرة أخرى والتطبيق مغلق ثم افتحه وشاهد النافذة.",
+        ],
       },
       updatedIn: "feat/admin-grant-popup",
     },
@@ -5411,12 +5666,22 @@ export const mobileShared: DocSection = {
         ar: "في «تعذر إتمام الدفع» كان سطرا «لم نتمكن من إتمام عملية الدفع…» يتداخلان: ارتفاع سطر 21 بكسل وتباعد حروف سالب يكسر الحروف العربية. والآن للرسالة ارتفاع سطر 24 بكسل دون تباعد حروف، وللعنوان 26 بكسل، وكذلك رسالة النجاح.",
       },
       acceptanceCriteria: {
-        en: ["The failed payment message shows two clear lines, nothing overlapping or cut.", "The success message reads the same way."],
-        ar: ["رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.", "وكذلك رسالة النجاح."],
+        en: [
+          "The failed payment message shows two clear lines, nothing overlapping or cut.",
+          "The success message reads the same way.",
+        ],
+        ar: [
+          "رسالة فشل الدفع تظهر في سطرين واضحين دون تداخل أو قص.",
+          "وكذلك رسالة النجاح.",
+        ],
       },
       testScenarios: {
-        en: ["Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message."],
-        ar: ["ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح."],
+        en: [
+          "Pay with a declined test card: read «تعذر إتمام الدفع»; then pay successfully and read the success message.",
+        ],
+        ar: [
+          "ادفع ببطاقة اختبار مرفوضة واقرأ «تعذر إتمام الدفع»؛ ثم ادفع بنجاح واقرأ رسالة النجاح.",
+        ],
       },
       updatedIn: "fix/payment-failed-text",
     },
@@ -5432,12 +5697,26 @@ export const mobileShared: DocSection = {
         ar: "حين ترفض Tap إنشاء عملية الدفع (مفتاح غير صالح أو تعطل البوابة) لم يعد «اتمام الدفع» يعرض رسالة Tap «Invalid API Key». شراء باقة إعلانات يمنح الحساب بدلاً منها إعلاناً مجانياً واحداً مرة واحدة: «هدية من بيوتنا» وفاتورة بصفر د.ك «هدية — تعطل الدفع: إعلان واحد». وبعدها، ولتمييز إعلان أو اشتراك شركة، تظهر «نعتذر عن هذا العطل» مع «تواصل عبر واتساب» (96599507399) و«إغلاق»، وتُلغى فاتورة المحاولة. والإصدارات التي لا تعرف النافذة تعرض الاعتذار نفسه مع الرقم في «خطأ». وحين تعود Tap للعمل يعود الدفع كما كان.",
       },
       acceptanceCriteria: {
-        en: ["With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.", "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.", "No «Invalid API Key» text reaches the user.", "With Tap working, payment opens Tap's page as before."],
-        ar: ["مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.", "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.", "لا يصل نص «Invalid API Key» إلى المستخدم.", "حين تعمل Tap يفتح الدفع صفحة Tap كما كان."],
+        en: [
+          "With Tap refusing charges, the first package purchase shows «هدية من بيوتنا» and the wallet has one more ad.",
+          "A second purchase on the same account shows «نعتذر عن هذا العطل»; «تواصل عبر واتساب» opens WhatsApp on 96599507399.",
+          "No «Invalid API Key» text reaches the user.",
+          "With Tap working, payment opens Tap's page as before.",
+        ],
+        ar: [
+          "مع رفض Tap، أول شراء باقة يعرض «هدية من بيوتنا» ويزيد الرصيد إعلاناً واحداً.",
+          "الشراء الثاني من الحساب نفسه يعرض «نعتذر عن هذا العطل» و«تواصل عبر واتساب» يفتح واتساب على 96599507399.",
+          "لا يصل نص «Invalid API Key» إلى المستخدم.",
+          "حين تعمل Tap يفتح الدفع صفحة Tap كما كان.",
+        ],
       },
       testScenarios: {
-        en: ["On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts."],
-        ar: ["على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة."],
+        en: [
+          "On a server with a wrong TAP_SECRET_KEY: buy «الباقة الاساسية» and read the gift; buy again and tap «تواصل عبر واتساب»; feature an ad and read the apology. In the admin, the account has a 0 KWD gift invoice and the cancelled attempts.",
+        ],
+        ar: [
+          "على خادم بمفتاح TAP_SECRET_KEY خاطئ: اشترِ «الباقة الاساسية» واقرأ الهدية؛ اشترِ مرة أخرى واضغط «تواصل عبر واتساب»؛ ميّز إعلاناً واقرأ الاعتذار. وفي لوحة التحكم للحساب فاتورة هدية بصفر د.ك والمحاولات الملغاة.",
+        ],
       },
       updatedIn: "hotfix/payment-outage-gift",
     },
@@ -5664,6 +5943,141 @@ export const mobileShared: DocSection = {
         ],
       },
       updatedIn: "fix/image-cache-and-upload-size",
+    },
+    {
+      id: "mobile-profile-photo-zoom",
+      title: {
+        en: "Tapping a profile photo opens it full screen",
+        ar: "الضغط على صورة الملف الشخصي يكبّرها بملء الشاشة",
+      },
+      priority: "P2",
+      story: {
+        en: "Client request: tapping a profile photo makes it large. On a company's, an office's and a person's profile page, on a client's profile in the client book (ملف العميل), and on your own card in المزيد (individual, company and office), tapping the photo or logo opens it full screen in the app's photo viewer (pinch or double-tap to zoom; swipe down, ✕ or Android back to close). Only a real photo opens: the default picture, letters or person icon do nothing. Where a tap already did something it still does: a logo with a story ring plays the stories (so it can't be enlarged while the stories are live), the home's avatar pill, the edit-profile photo buttons, and list rows and chat headers that open a profile.",
+        ar: "طلب العميل: الضغط على صورة الملف الشخصي يكبّرها. في صفحة الشركة والمكتب والفرد، وفي ملف العميل ضمن قائمة العملاء، وفي بطاقتك في المزيد (فرد وشركة ومكتب)، الضغط على الصورة أو الشعار يفتحها بملء الشاشة في عارض الصور (تكبير بإصبعين أو بضغط مزدوج؛ والإغلاق بالسحب للأسفل أو ✕ أو زر الرجوع في Android). تُفتح الصورة الحقيقية فقط: الصورة الافتراضية أو الأحرف أو أيقونة الشخص لا تفعل شيئاً. وما كان له إجراء عند الضغط يبقى كما هو: الشعار الذي حوله حلقة قصص يشغّل القصص (فلا يمكن تكبيره ما دامت القصص متاحة)، وزر الصورة في الرئيسية، وأزرار الصورة في تعديل الملف، وصفوف القوائم ورأس المحادثة التي تفتح الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Company, office and person profile pages, a client's profile and your own المزيد card: tapping the photo opens that photo full screen; closing returns to the same place.",
+          "With no photo a tap does nothing, and the screen reader doesn't announce a button; with one it says «تكبير الصورة».",
+          "A company or office logo with a story ring plays the stories; without one it enlarges.",
+          "The home's avatar pill, the edit-profile photo buttons, list rows and the chat header act as before.",
+        ],
+        ar: [
+          "صفحة الشركة والمكتب والفرد وملف العميل وبطاقتك في المزيد: الضغط على الصورة يفتحها بملء الشاشة، والإغلاق يعيدك إلى المكان نفسه.",
+          "بلا صورة لا يفعل الضغط شيئاً ولا يعلن قارئ الشاشة عن زر؛ ومع صورة يقول «تكبير الصورة».",
+          "شعار الشركة أو المكتب الذي حوله حلقة قصص يشغّل القصص؛ وبدونها يكبّر.",
+          "زر الصورة في الرئيسية وأزرار الصورة في تعديل الملف وصفوف القوائم ورأس المحادثة تعمل كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Open a company with a logo and no live stories; tap the logo, including its lower half: full screen; zoom, then swipe down. Repeat on an office and a person.",
+          "Open a company with live stories: tapping its logo plays them.",
+          "As a company, open a client with a photo from قائمة العملاء and tap it; then a client without one: nothing.",
+          "المزيد as an individual, a company and an office: tap your photo.",
+          "Automated: ProfilePhotoZoom.spec.",
+        ],
+        ar: [
+          "افتح شركة لها شعار وبلا قصص متاحة؛ اضغط الشعار، ونصفه السفلي أيضاً: بملء الشاشة؛ كبّر ثم اسحب للأسفل. كرر ذلك لمكتب ولفرد.",
+          "افتح شركة لها قصص متاحة: الضغط على شعارها يشغّلها.",
+          "كشركة، افتح من قائمة العملاء عميلاً له صورة واضغطها؛ ثم عميلاً بلا صورة: لا شيء.",
+          "المزيد كفرد وشركة ومكتب: اضغط صورتك.",
+          "آلياً: ProfilePhotoZoom.spec.",
+        ],
+      },
+      updatedIn: "feat/profile-photo-zoom",
+    },
+    {
+      id: "mobile-provider-signup",
+      title: {
+        en: "Individual service providers, step 2: signing up as «مقدم خدمة فردي» in the app",
+        ar: "مزودو الخدمة الأفراد، الخطوة 2: التسجيل كـ«مقدم خدمة فردي» في التطبيق",
+      },
+      priority: "P1",
+      endUserStory: {
+        en: "As an electrician, plumber or other craftsman working on my own, I want to sign up in the app, list my trade and services and prove who I am, so that Buyootna can approve me and customers can find me.",
+        ar: "بصفتي كهربائياً أو سباكاً أو حرفياً مستقلاً، أريد أن أسجل في التطبيق وأحدد تخصصي وخدماتي وأثبت هويتي، حتى توافق عليّ بيوتنا ويجدني العملاء.",
+      },
+      story: {
+        en: "Behind the individual-providers flag (off: nothing of this shows, and every /providers call is 404). «اختر نوع حسابك للبدء» gets a fourth card, «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». It opens the usual phone (or email) sign-up and its code, which make the account; then seven steps with «خطوة 7/n» over a bar, as the company sign-up: 1 «البيانات الشخصية» (photo, full name as on the civil ID, prefilled from the sign-up, date of birth, 18 or older); 2 «مجال التخصص» (one main trade and up to 2 extra ones, from GET /providers/trades, plus the terms box): here POST /providers/me makes the profile and the app switches to the new PROVIDER persona; 3 «الخدمات» (a checklist of the chosen trades' services, at least one); 4 «تفاصيل العمل» (service areas, at least one, «جميع المحافظات» alone or governorates; years of experience; a bio up to 500; working hours; «استقبال طلبات»); 5 «معرض الأعمال» (optional, up to 10 photos, uploaded as added, «تخطي» when empty); 6 «تحقق الهوية» (civil ID front, back and a selfie from the camera or the photo library, the 12-digit civil ID number, its expiry, the declaration «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل», and the note that the photos are only for verification and deleted 90 days after the decision); 7 «مراجعة الطلب» (everything, each part with «تعديل»), then «إرسال الطلب» and «تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». Each step saves to the server, so closing the app half way and opening it again carries on from the saved state. An existing account adds one from «إضافة هوية جديدة» (flag on). A provider persona's home shows its status: «طلبك قيد المراجعة» (PENDING), «مطلوب تعديل على طلبك» with the admin's points and «تعديل الطلب» (CHANGES_REQUESTED), «تعذر قبول طلبك» (REJECTED), an unfinished application reopens the form, and APPROVED shows «تم تفعيل حسابك» on a placeholder (the full provider home comes in a later step). «تبديل الحساب» on it opens the persona switcher. Certificates are not in this step: the API has no endpoint for them yet. The account's personas (login, switch, /users/me, /identities) now carry the provider's name, photo and status.",
+        ar: "خلف مفتاح individual-providers (مغلق: لا يظهر شيء من هذا، وكل طلبات /providers تعيد 404). تضاف إلى «اختر نوع حسابك للبدء» بطاقة رابعة «مقدم خدمة فردي: للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)». تفتح التسجيل المعتاد بالهاتف (أو البريد) ورمزه، فيُنشأ الحساب، ثم سبع خطوات مع «خطوة 7/n» فوق شريط كما في تسجيل الشركة: 1 «البيانات الشخصية» (الصورة، الاسم الكامل كما في البطاقة المدنية مملوءاً من التسجيل، تاريخ الميلاد، 18 سنة فأكثر)؛ 2 «مجال التخصص» (تخصص رئيسي واحد وحتى تخصصين إضافيين من GET /providers/trades، مع مربع الشروط): هنا ينشئ POST /providers/me الملف وينتقل التطبيق إلى هوية PROVIDER الجديدة؛ 3 «الخدمات» (قائمة اختيار بخدمات التخصصات المختارة، خدمة واحدة على الأقل)؛ 4 «تفاصيل العمل» (مناطق الخدمة، واحدة على الأقل، «جميع المحافظات» وحدها أو محافظات؛ سنوات الخبرة؛ نبذة حتى 500 حرف؛ مواعيد العمل؛ «استقبال طلبات»)؛ 5 «معرض الأعمال» (اختياري، حتى 10 صور تُرفع عند إضافتها، و«تخطي» إن كان فارغاً)؛ 6 «تحقق الهوية» (وجه البطاقة المدنية وظهرها وصورة سلفي من الكاميرا أو المعرض، الرقم المدني من 12 رقماً، تاريخ انتهائها، الإقرار «أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل»، وملاحظة أن الصور للتحقق فقط وتُحذف بعد 90 يوماً من القرار)؛ 7 «مراجعة الطلب» (كل البيانات مع «تعديل» لكل جزء)، ثم «إرسال الطلب» و«تم إرسال طلبك للمراجعة: سيتم مراجعة طلبك خلال 24 ساعة». كل خطوة تُحفظ في الخادم، فإغلاق التطبيق في المنتصف ثم فتحه يكمل من حيث توقف. ويضيف الحساب الموجود ملفاً من «إضافة هوية جديدة» (مع تشغيل المفتاح). وتعرض رئيسية هوية مقدم الخدمة حالتها: «طلبك قيد المراجعة» (PENDING)، و«مطلوب تعديل على طلبك» مع ملاحظات الإدارة و«تعديل الطلب» (CHANGES_REQUESTED)، و«تعذر قبول طلبك» (REJECTED)، والطلب غير المكتمل يعيد فتح النموذج، وAPPROVED يعرض «تم تفعيل حسابك» في صفحة مؤقتة (الرئيسية الكاملة لمقدم الخدمة في خطوة لاحقة). و«تبديل الحساب» فيها يفتح مبدّل الهويات. الشهادات ليست في هذه الخطوة: لا يوجد لها مسار في الخادم بعد. وصارت هويات الحساب (الدخول، التبديل، /users/me، /identities) تحمل اسم مقدم الخدمة وصورته وحالته.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no «مقدم خدمة فردي» card on «اختر نوع حسابك للبدء» or «إضافة هوية جديدة».",
+          "Flag on: the card opens the phone sign-up labelled «مقدم خدمة فردي»; after the code, the provider steps open (not the success sheet).",
+          "The progress reads «خطوة 7/1» to «خطوة 7/7».",
+          "Nothing is created before step 2 is passed with the terms ticked; then the persona switcher lists «مقدم خدمة».",
+          "Each step refuses to go on with Arabic messages: «الاسم الكامل قصير جداً», «تاريخ الميلاد مطلوب», «اختر تخصصك الرئيسي», «اختر خدمة واحدة على الأقل», «اختر منطقة خدمة واحدة على الأقل», «الرقم المدني يتكون من 12 رقماً», «البطاقة المدنية منتهية الصلاحية», «يجب الإقرار بأن إقامتك سارية…».",
+          "A third extra trade is refused: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "Changing the main trade drops the services of the trade no longer chosen.",
+          "The portfolio stops at 10 photos.",
+          "Closed at step 4 and opened again: it opens on the provider persona and continues at «تفاصيل العمل».",
+          "After «إرسال الطلب»: «تم إرسال طلبك للمراجعة», then the home shows «طلبك قيد المراجعة».",
+          "An older app build (before this change) with a PROVIDER persona on the account doesn't crash: it treats it as an unknown profile.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح: لا توجد بطاقة «مقدم خدمة فردي» في «اختر نوع حسابك للبدء» ولا في «إضافة هوية جديدة».",
+          "مع تشغيله: البطاقة تفتح التسجيل بالهاتف بعنوان «مقدم خدمة فردي»، وبعد الرمز تفتح خطوات مقدم الخدمة (لا نافذة النجاح).",
+          "التقدم يقرأ من «خطوة 7/1» إلى «خطوة 7/7».",
+          "لا يُنشأ شيء قبل اجتياز الخطوة 2 مع تحديد الشروط، وبعدها يظهر «مقدم خدمة» في مبدّل الهويات.",
+          "كل خطوة ترفض المتابعة برسائل عربية: «الاسم الكامل قصير جداً»، «تاريخ الميلاد مطلوب»، «اختر تخصصك الرئيسي»، «اختر خدمة واحدة على الأقل»، «اختر منطقة خدمة واحدة على الأقل»، «الرقم المدني يتكون من 12 رقماً»، «البطاقة المدنية منتهية الصلاحية»، «يجب الإقرار بأن إقامتك سارية…».",
+          "التخصص الإضافي الثالث يُرفض: «يمكن اختيار تخصصين إضافيين كحد أقصى».",
+          "تغيير التخصص الرئيسي يحذف خدمات التخصص الذي لم يعد مختاراً.",
+          "معرض الأعمال يتوقف عند 10 صور.",
+          "الإغلاق في الخطوة 4 ثم الفتح: يفتح على هوية مقدم الخدمة ويكمل من «تفاصيل العمل».",
+          "بعد «إرسال الطلب»: «تم إرسال طلبك للمراجعة»، ثم تعرض الرئيسية «طلبك قيد المراجعة».",
+          "نسخة أقدم من التطبيق (قبل هذا التغيير) مع هوية PROVIDER في الحساب لا تتعطل: تعاملها كملف غير معروف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta, flag on TESTERS, a tester account: «إضافة هوية جديدة» › «مقدم خدمة فردي», go through all steps with real civil ID photos from the camera, send; check «طلبك قيد المراجعة».",
+          "Fresh install with the flag on for everyone (a guest gets flags only when on for everyone): «إنشاء حساب» › «مقدم خدمة فردي», sign up by phone, quit the app at step 4, reopen: it continues at «تفاصيل العمل».",
+          "Set the profile to CHANGES_REQUESTED with reviewIssues in the database (the admin queue comes in step 3): the home lists the points; «تعديل الطلب» opens the form.",
+          "Automated: features/providers/__tests__ (steps, ProviderSignupScreen, ProviderHomeScreen), (auth)/__tests__/selection.spec.tsx and add-identity.spec.tsx.",
+        ],
+        ar: [
+          "على Beta مع المفتاح على TESTERS بحساب مختبر: «إضافة هوية جديدة» › «مقدم خدمة فردي»، أكمل كل الخطوات بصور حقيقية للبطاقة من الكاميرا، وأرسل، وتحقق من «طلبك قيد المراجعة».",
+          "تثبيت جديد مع المفتاح مفتوحاً للجميع (الزائر لا يرى المفاتيح إلا إن كانت للجميع): «إنشاء حساب» › «مقدم خدمة فردي»، سجّل بالهاتف، أغلق التطبيق في الخطوة 4 ثم افتحه: يكمل من «تفاصيل العمل».",
+          "اجعل الملف CHANGES_REQUESTED مع reviewIssues في قاعدة البيانات (قائمة الإدارة في الخطوة 3): تعرض الرئيسية الملاحظات و«تعديل الطلب» يفتح النموذج.",
+          "آلياً: features/providers/__tests__ (steps وProviderSignupScreen وProviderHomeScreen) و(auth)/__tests__/selection.spec.tsx وadd-identity.spec.tsx.",
+        ],
+      },
+      updatedIn: "feat/providers-signup",
+    },
+    {
+      id: "mobile-reserved-names",
+      title: {
+        en: "A name reserved for Buyootna is refused at sign-up and in edit profile",
+        ar: "رفض الاسم المحجوز لبيوتنا عند التسجيل وفي تعديل الملف",
+      },
+      priority: "P2",
+      story: {
+        en: "No app change: the API now refuses names that pose as Buyootna (api-reserved-names), and the app shows its message as for any refused save. Applies to individual, company, office and individual-provider sign-up, adding a profile, and edit profile.",
+        ar: "لا تغيير في التطبيق: يرفض الـ API الآن الأسماء التي تنتحل بيوتنا (api-reserved-names)، ويعرض التطبيق رسالته كأي حفظ مرفوض. ينطبق على تسجيل الفرد والشركة والمكتب ومقدم الخدمة الفرد، وإضافة ملف، وتعديل الملف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up as «بيوتنا», «دعم بيوتنا» or «شركة بيوتنا»: «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» shows, and no code is sent.",
+          "Edit profile › name «Buyootna» › حفظ: the same message; the old name stays.",
+          "«مستخدم بيوتنا» and «عقارات بيوتنا الكويت» save normally.",
+        ],
+        ar: [
+          "التسجيل باسم «بيوتنا» أو «دعم بيوتنا» أو «شركة بيوتنا»: تظهر «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» ولا يُرسل رمز.",
+          "تعديل الملف › الاسم «Buyootna» › حفظ: الرسالة نفسها، ويبقى الاسم القديم.",
+          "«مستخدم بيوتنا» و«عقارات بيوتنا الكويت» تُحفظ عادياً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Buyootna Beta against the dev server: sign up as a company named «إدارة بيوتنا», then edit an office's name to «BUYOOTNA».",
+        ],
+        ar: [
+          "على Buyootna Beta مع خادم التطوير: سجّل شركة باسم «إدارة بيوتنا»، ثم غيّر اسم مكتب إلى «BUYOOTNA».",
+        ],
+      },
+      updatedIn: "feat/official-reserved-names",
     },
   ],
 };

@@ -4,6 +4,9 @@ export interface ChatParticipant {
   id: string;
   name: string;
   avatarUrl: string;
+  // Which profile they have: INDIVIDUAL, OFFICE or COMPANY. Null when the
+  // account is gone, absent from older servers
+  type?: 'INDIVIDUAL' | 'OFFICE' | 'COMPANY' | null;
   // Whether their app is open right now ("متصل"), as of this response;
   // live changes arrive on the socket (see useChatLiveStore)
   isOnline?: boolean;
@@ -55,6 +58,14 @@ export interface ConversationSummary {
     attachmentDurationMs?: number | null;
   } | null;
   unreadCount: number;
+  // Absent while the server has the archive off for this account
+  isArchived?: boolean;
+}
+
+/** The «المؤرشفة» row: archived chats, and those of them with unread. */
+export interface ArchivedSummary {
+  total: number;
+  unreadChats: number;
 }
 
 export type ChatMessageType =
@@ -229,6 +240,8 @@ export interface GetConversationsResponse {
     page: number;
     limit: number;
     hasNextPage: boolean;
+    // With `archived: false`, while the archive is on
+    archived?: ArchivedSummary;
   };
 }
 
@@ -237,6 +250,7 @@ export interface GetMessagesResponse {
   meta: {
     nextCursor?: string;
     hasNextPage: boolean;
+    isArchived?: boolean;
     // How far the other person has received / read (my ticks)
     otherReceipt?: ChatReceipt | null;
     propertyContext?: PropertyContext | null;
@@ -267,9 +281,16 @@ export const chatService = {
     limit = 10,
     // Server-side search: name, the ad title, message text
     q?: string,
+    // Only the archived chats, or only the others; left out: all of them
+    archived?: boolean,
   ): Promise<GetConversationsResponse> => {
     const response = await apiClient.get<GetConversationsResponse>('/chat/conversations', {
-      params: { page, limit, ...(q?.trim() ? { q: q.trim() } : {}) },
+      params: {
+        page,
+        limit,
+        ...(q?.trim() ? { q: q.trim() } : {}),
+        ...(archived === undefined ? {} : { archived }),
+      },
     });
     return response.data;
   },
@@ -370,6 +391,25 @@ export const chatService = {
   /** "حذف لدي": hide a message on this persona's side only. */
   hideMessage: async (messageId: string): Promise<void> => {
     await apiClient.post(`/chat/messages/${messageId}/hide`);
+  },
+
+  /**
+   * «أرشفة»: for this persona only; the other side never knows. With
+   * `onlyThisAd`, a message about another ad or request brings it back.
+   */
+  archive: async (conversationId: string, onlyThisAd = false): Promise<void> => {
+    await apiClient.post(
+      `/chat/conversations/${conversationId}/archive`,
+      onlyThisAd ? { onlyThisAd } : undefined,
+    );
+  },
+
+  /** Returns whether it had been archived for one ad only. */
+  unarchive: async (conversationId: string): Promise<boolean> => {
+    const response = await apiClient.post<{ onlyThisAd?: boolean }>(
+      `/chat/conversations/${conversationId}/unarchive`,
+    );
+    return !!response.data?.onlyThisAd;
   },
 
   // Mark all messages as read

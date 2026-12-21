@@ -12,6 +12,7 @@ import type { ClientList } from '@/shared/api/clientLists.service';
 import { clientDisplayName, type CompanyClient } from '@/shared/api/companyClients.service';
 import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
+import { matchedClients } from '../matching/strings';
 import { useSegments } from '../segments/useSegments';
 import type { StoryAudienceChoice } from './audience';
 import AudiencePreviewSheet from './AudiencePreviewSheet';
@@ -127,6 +128,9 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const [clientIds, setClientIds] = useState<string[]>(value.clientIds ?? []);
   // A2: «شرائح ذكية», worked out at publish
   const [segmentIds, setSegmentIds] = useState<string[]>(value.segmentIds ?? []);
+  // D2: the matches picked for the linked ad, kept or taken out here
+  const [matchOn, setMatchOn] = useState(!!value.match);
+  const match = matchOn ? value.match : undefined;
   const [exListIds, setExListIds] = useState<string[]>(value.exclude?.listIds ?? []);
   const [exClientIds, setExClientIds] = useState<string[]>(value.exclude?.clientIds ?? []);
   const [excluding, setExcluding] = useState(exListIds.length + exClientIds.length > 0);
@@ -136,7 +140,7 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const book = useCompanyClients();
   const segments = useSegments(selecting);
   const appClients = book.clients.filter((c) => !c.isExternal && !!c.clientIdentityId);
-  const chosen = listIds.length + clientIds.length + segmentIds.length;
+  const chosen = listIds.length + clientIds.length + segmentIds.length + (match ? 1 : 0);
   const excluded = exListIds.length + exClientIds.length;
   const dismiss = () => {
     if (ref && 'current' in ref) ref.current?.dismiss();
@@ -145,7 +149,14 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
   const exclude = excluded > 0 ? { exclude: { listIds: exListIds, clientIds: exClientIds } } : {};
   const draft: StoryAudienceChoice =
     mode === 'SELECTED'
-      ? { mode, listIds, clientIds, ...(segmentIds.length ? { segmentIds } : {}), ...exclude }
+      ? {
+          mode,
+          listIds,
+          clientIds,
+          ...(segmentIds.length ? { segmentIds } : {}),
+          ...(match ? { match } : {}),
+          ...exclude,
+        }
       : mode === 'ALL_CLIENTS'
         ? { mode, ...exclude }
         : { mode };
@@ -157,10 +168,18 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
     setListIds(value.listIds ?? []);
     setClientIds(value.clientIds ?? []);
     setSegmentIds(value.segmentIds ?? []);
+    setMatchOn(!!value.match);
     setExListIds(value.exclude?.listIds ?? []);
     setExClientIds(value.exclude?.clientIds ?? []);
     setExcluding((value.exclude?.listIds?.length ?? 0) + (value.exclude?.clientIds?.length ?? 0) > 0);
   };
+
+  // Changed outside (matches picked, the ad changed): start from it
+  const [from, setFrom] = useState(value);
+  if (from !== value) {
+    setFrom(value);
+    reset();
+  }
 
   const done = () => {
     onChange(draft);
@@ -207,6 +226,16 @@ const AudienceSheet = forwardRef<BottomSheetModal, Props>(({ value, onChange }, 
           style={{ maxHeight: 320 }}
           keyboardShouldPersistTaps="handled"
         >
+          {selecting && value.match && (
+            <CheckRow
+              testID="audience-match"
+              title={AUDIENCE_TEXT.matches}
+              subtitle={matchedClients(value.match.clientIds.length)}
+              tone="gold"
+              checked={matchOn}
+              onPress={() => setMatchOn((on) => !on)}
+            />
+          )}
           {selecting && (segments.data?.length ?? 0) > 0 && (
             <>
               <SectionTitle>{AUDIENCE_TEXT.segments}</SectionTitle>

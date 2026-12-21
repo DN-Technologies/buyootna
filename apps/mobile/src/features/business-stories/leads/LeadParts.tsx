@@ -28,15 +28,23 @@ export function LeadStatusChip({ status }: { status: LeadStatus }) {
   );
 }
 
-/** What the lead is about: the listing, a gone listing, or the business. */
-export function leadSubject(lead: Lead): string {
-  const p = lead.property;
-  if (!p) return LEADS_TEXT.aboutBusiness;
+/** An ad in a line: «شقة للبيع · السالمية», and whether it's gone. */
+export function listingSubject(p: {
+  type: string;
+  category: string;
+  location: string;
+  active: boolean;
+}): string {
   const what = [getArabicCategoryLabel(p.category), getArabicTypeLabel(p.type)]
     .filter(Boolean)
     .join(' ');
   const text = [what, p.location].filter(Boolean).join(' · ');
   return p.active ? text : `${text} · ${LEADS_TEXT.listingGone}`;
+}
+
+/** What the lead is about: the listing, a gone listing, or the business. */
+export function leadSubject(lead: Lead): string {
+  return lead.property ? listingSubject(lead.property) : LEADS_TEXT.aboutBusiness;
 }
 
 export function leadOrigin(lead: Lead): string | null {

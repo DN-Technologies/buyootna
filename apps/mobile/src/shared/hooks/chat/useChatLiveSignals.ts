@@ -28,7 +28,15 @@ export function useChatLiveSignals() {
       if (data?.conversationId) live.setTyping(data.conversationId, false);
     });
 
+    // Archived or unarchived on another device, or brought back by a message
+    const offArchived = socketService.onConversationArchived((data) =>
+      useChatStore
+        .getState()
+        .applyArchived(data.conversationId, data.archived),
+    );
+
     return () => {
+      offArchived();
       offTyping();
       offPresence();
       offMessage();
@@ -38,14 +46,15 @@ export function useChatLiveSignals() {
 
   // What the last chats / messages response said about each person
   const conversations = useChatStore((state) => state.conversations);
+  const archived = useChatStore((state) => state.archivedConversations);
   useEffect(() => {
     const { seedOnline, onlineByIdentity } = useChatLiveStore.getState();
-    conversations.forEach((conversation) => {
+    [...conversations, ...archived].forEach((conversation) => {
       const { id, isOnline } = conversation.otherUser;
       // Socket news wins once it has arrived for that person
       if (id && onlineByIdentity[id] === undefined) seedOnline(id, isOnline);
     });
-  }, [conversations]);
+  }, [conversations, archived]);
 }
 
 /** Whether a persona is online right now. */
