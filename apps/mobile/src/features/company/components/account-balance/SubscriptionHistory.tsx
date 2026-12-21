@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { CompanySubscriptionHistoryItem } from '@/shared/api/companySubscriptions.service';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One paid period: plan, end date, id; a green dot while it is running. */
 export function SubscriptionHistoryRow({
@@ -25,13 +26,13 @@ export function SubscriptionHistoryRow({
         <View className="flex-1 items-start" style={{ gap: 6 }}>
           <Text
             className="font-cairo-semibold text-sm text-[#111111]"
-            style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+            style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
           >
             {item.planName}
           </Text>
           <Text
             className="font-cairo-medium text-xs text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تاريخ الانتهاء: {formatArabicDate(item.endsAt)}
           </Text>

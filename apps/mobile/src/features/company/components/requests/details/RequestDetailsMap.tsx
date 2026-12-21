@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { openInMaps } from '@/shared/utils/openInMaps';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LocationPinSmallIcon } from '../icons';
 import { MaximizeMapIcon } from './icons';
@@ -37,7 +38,7 @@ export default function RequestDetailsMap({
       <Text
         testID="request-details-map-title"
         className="mb-2.5 font-cairo-bold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         الموقع على الخريطة
       </Text>

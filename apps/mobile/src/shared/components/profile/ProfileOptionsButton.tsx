@@ -3,6 +3,8 @@ import { useCallback, useRef, useState } from 'react';
 import { Modal, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 import ProfileOptionsMenu, {
   PROFILE_MENU_RED,
   type ProfileMenuItem,
@@ -86,7 +88,7 @@ export default function ProfileOptionsButton({
         <TouchableOpacity
           activeOpacity={0.7}
           testID="profile-options"
-          accessibilityLabel="خيارات"
+          accessibilityLabel={t('common.options')}
           onPress={show}
           className="h-9 w-9 items-center justify-center rounded-full"
         >

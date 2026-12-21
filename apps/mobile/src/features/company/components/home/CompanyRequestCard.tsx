@@ -6,6 +6,7 @@ import {
   CardWalletIcon,
 } from '@/assets/icons/company-home';
 import { areaOfLocation } from '@/shared/utils/location';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type {
   CompanyRequestItem,
@@ -90,14 +91,14 @@ export default function CompanyRequestCard({
           <View className="flex-1 items-start">
             <Text
               className="font-cairo-semibold text-[15px] leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+              style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
               numberOfLines={1}
             >
               {request.title}
             </Text>
             <Text
               className="py-1 font-cairo-medium text-[12px] leading-[16px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {request.clientName}
@@ -111,7 +112,7 @@ export default function CompanyRequestCard({
           >
             <Text
               className={`font-almarai-regular ${badge.textClass}`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {badge.label}
@@ -128,7 +129,7 @@ export default function CompanyRequestCard({
               </View>
               <Text
                 className={`shrink ${META_TEXT}`}
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                 numberOfLines={1}
               >
                 {areaOfLocation(request.location)}
@@ -148,7 +149,7 @@ export default function CompanyRequestCard({
 
           <Text
             className={META_TEXT}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
             numberOfLines={2}
           >
             {request.description}
@@ -156,7 +157,7 @@ export default function CompanyRequestCard({
 
           <View className="flex-row items-center gap-[5px] py-[2px]">
             <CardAttachIcon />
-            <Text className={META_TEXT} style={{ writingDirection: 'rtl' }}>
+            <Text className={META_TEXT} style={TEXT_DIR}>
               {request.attachmentsCount} مرفقات
             </Text>
           </View>

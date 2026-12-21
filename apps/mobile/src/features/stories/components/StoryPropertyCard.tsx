@@ -9,6 +9,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
 import type { StoryPropertyLink } from '../types';
 import { STORY_GLASS } from './composer/storyGlass';
@@ -131,7 +132,7 @@ export default function StoryPropertyCard({
           </Text>
         )}
       </View>
-      {!closed && <Feather name="chevron-left" size={20} color="#FFFFFF" />}
+      {!closed && <Feather name={FORWARD_CHEVRON} size={20} color="#FFFFFF" />}
     </TouchableOpacity>
   );
 }

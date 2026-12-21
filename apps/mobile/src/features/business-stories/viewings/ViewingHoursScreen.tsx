@@ -8,6 +8,7 @@ import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { ViewingWindow } from '@/shared/api/viewings.service';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { clock, SLOT_LENGTHS, VIEWINGS_TEXT, WEEKDAYS } from './strings';
 import { useViewingHours } from './useViewings';
@@ -124,10 +125,10 @@ export default function ViewingHoursScreen() {
         )
       ) : (
         <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 40 }}>
-          <Text className="text-left font-cairo text-[13px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+          <Text className="text-left font-cairo text-[13px] text-[#6B6A6A]" style={TEXT_DIR}>
             {VIEWINGS_TEXT.hoursHint}
           </Text>
-          <Text className="text-left font-cairo-semibold text-[14px] text-[#111111]" style={{ writingDirection: 'rtl' }}>
+          <Text className="text-left font-cairo-semibold text-[14px] text-[#111111]" style={TEXT_DIR}>
             {VIEWINGS_TEXT.slotLength}
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -188,7 +189,7 @@ export default function ViewingHoursScreen() {
                   </View>
                 )}
                 {bad && (
-                  <Text className="text-left font-cairo text-[12px] text-[#EF4444]" style={{ writingDirection: 'rtl' }}>
+                  <Text className="text-left font-cairo text-[12px] text-[#EF4444]" style={TEXT_DIR}>
                     {VIEWINGS_TEXT.endBeforeStart}
                   </Text>
                 )}

@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export type OfficeTab = 'about' | 'services' | 'listings';
 
 interface OfficeTabsSwitcherProps {
@@ -8,9 +10,9 @@ interface OfficeTabsSwitcherProps {
 }
 
 const TABS: { id: OfficeTab; label: string }[] = [
-  { id: 'about', label: 'عن المكتب' },
-  { id: 'services', label: 'الخدمات' },
-  { id: 'listings', label: 'الاعلانات' },
+  { id: 'about', label: t('office.about') },
+  { id: 'services', label: t('office.services') },
+  { id: 'listings', label: t('office.ads') },
 ];
 
 export default function OfficeTabsSwitcher({

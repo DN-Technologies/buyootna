@@ -7,6 +7,8 @@ import {
   View,
 } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface SelectionModalProps {
   visible: boolean;
   title: string;
@@ -44,7 +46,7 @@ export default function SelectionModal({
             <View className="max-h-[70%] rounded-t-2xl bg-white p-5">
               <Text
                 className="mb-4 font-cairo-bold text-lg text-black"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {title}
               </Text>
@@ -64,7 +66,7 @@ export default function SelectionModal({
                           ? 'font-bold text-[#15304D]'
                           : 'text-[#111111]'
                       }`}
-                      style={{ writingDirection: 'rtl' }}
+                      style={TEXT_DIR}
                     >
                       {item}
                     </Text>

@@ -1,0 +1,23 @@
+{
+  "priceRange": "Price range",
+  "description": "Description",
+  "sendRequest": "Send request",
+  "specialty": "Specialty",
+  "requestType": "Request type",
+  "loadingCompanyServices": "Loading the company's services...",
+  "chooseSpecialtyFirst": "Choose a specialty first",
+  "title": "Send a quote request",
+  "descriptionPlaceholder": "Describe the service you need...",
+  "photosFailed": "Something went wrong while choosing the photos. Please try again.",
+  "sendFailed": "Something went wrong while sending the request. Please try again later",
+  "errors": {
+    "specialty": "Please choose a specialty",
+    "requestType": "Please choose a request type",
+    "place": "Please choose the governorate and area",
+    "description": "Please describe your request"
+  },
+  "sent": "Your quote request was sent to {{companyName}}!",
+  "defaultCompanyName": "The company",
+  "specialtyPlaceholder": "Choose a specialty",
+  "requestTypePlaceholder": "Choose the service you want"
+}

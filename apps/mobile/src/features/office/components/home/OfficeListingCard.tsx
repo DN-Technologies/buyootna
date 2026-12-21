@@ -19,6 +19,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OfficeDashboardListing } from '../../types';
 
@@ -50,7 +51,7 @@ function Stat({ value, icon }: { value: number; icon: React.ReactNode }) {
       {icon}
       <Text
         className="font-cairo text-[14px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {value}
       </Text>
@@ -121,7 +122,7 @@ export default function OfficeListingCard({
             >
               <Text
                 className="font-almarai text-[12px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {badge}
               </Text>
@@ -154,7 +155,7 @@ export default function OfficeListingCard({
       >
         <Text
           className="font-cairo text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {title}
@@ -173,7 +174,7 @@ export default function OfficeListingCard({
           ) : (
             <Text
               className="font-cairo-semibold text-[18px] leading-[26px] text-[#15304D]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               السعر غير معلن
             </Text>
@@ -204,7 +205,7 @@ export default function OfficeListingCard({
         >
           <Text
             className="font-cairo-semibold text-[14px] text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             إدارة الإعلان
           </Text>

@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
+
 interface PropertyDescriptionSectionProps {
   description?: string;
 }
@@ -16,7 +18,7 @@ export default function PropertyDescriptionSection({
       </Text>
       <Text
         className="font-cairo text-sm leading-6 text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={CONTENT_TEXT}
       >
         {description}
       </Text>

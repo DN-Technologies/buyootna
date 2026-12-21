@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from 'r
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface LogoutBottomSheetProps {
   onLogout: () => void;
@@ -85,7 +86,7 @@ const LogoutBottomSheet = forwardRef<BottomSheetModal, LogoutBottomSheetProps>(
               name="log-out"
               size={24}
               color="#15304D"
-              style={{ transform: [{ scaleX: -1 }] }}
+              style={MIRROR_IN_RTL}
             />
           </View>
 

@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import DeactivateSheetActions from './DeactivateSheetActions';
 import SuspendIcon from './SuspendIcon';
 
@@ -29,7 +31,7 @@ export default function DeactivateIntroStep({
 
         <Text
           className="px-4 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           سيتم إخفاء إعلاناتك وخدماتك مؤقتًا ولن يتمكن الآخرون من التواصل معك
           حتى إعادة تفعيل الحساب.

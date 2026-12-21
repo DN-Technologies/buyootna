@@ -12,6 +12,7 @@ import {
   RadioIcon,
   RequestCloseIcon,
 } from '@/assets/icons/activity';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type OffersSort = 'all' | 'newest' | 'oldest';
 
@@ -53,7 +54,7 @@ function PickerRow({
         className="flex-1 font-cairo-medium text-[14px] leading-[21px]"
         style={{
           color: selected ? '#15304D' : '#111111',
-          writingDirection: 'rtl',
+          ...TEXT_DIR,
           letterSpacing: -0.408,
         }}
       >
@@ -97,7 +98,7 @@ const PickerShell = forwardRef<
             <Text
               testID="picker-title"
               className="flex-1 font-cairo-semibold text-[18px] leading-[26px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {title}
             </Text>

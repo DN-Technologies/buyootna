@@ -7,6 +7,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface DiscardChangesSheetProps {
   onCancel: () => void; // Continue editing
@@ -66,7 +67,7 @@ const DiscardChangesSheet = forwardRef<BottomSheetModal, DiscardChangesSheetProp
             {/* Description */}
             <Text
               className="font-cairo text-sm text-[#6B6A6A] leading-6 text-center px-4"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               لقد قمت بإجراء بعض التغييرات على الإعلان. إذا غادرت الآن، ستفقد كل التعديلات غير المحفوظة.
             </Text>

@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export type ClientTab = 'overview' | 'requests' | 'invoices' | 'notes';
 
 const TABS: { key: ClientTab; label: string }[] = [
@@ -32,7 +34,7 @@ export default function ClientProfileTabs({
             className="h-11 flex-1 items-center justify-end"
           >
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className={`pb-2 text-[15px] ${on ? 'font-almarai-bold text-[#C5A36D]' : 'font-almarai text-[#6B6A6A]'}`}
             >
               {t.label}

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { showAlert } from '@/shared/utils/alert';
+import { BACK_CHEVRON, FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
 import HighlightCircle from '../components/HighlightCircle';
 import { useHighlightMutations } from '../hooks/useStoryHighlights';
@@ -114,8 +115,8 @@ export default function StudioHighlightsRow({
             <View className="flex-row" style={{ gap: 6 }}>
               {(
                 [
-                  [-1, 'chevron-right', 'تقديم', i === 0],
-                  [1, 'chevron-left', 'تأخير', i === highlights.length - 1],
+                  [-1, BACK_CHEVRON, 'تقديم', i === 0],
+                  [1, FORWARD_CHEVRON, 'تأخير', i === highlights.length - 1],
                 ] as const
               ).map(([by, icon, label, edge]) => (
                 <TouchableOpacity

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import Avatar from '@/shared/components/ui/Avatar';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { SharedBadge } from './SharedAlertCard';
 import { PREFS_TEXT } from './strings';
@@ -27,7 +28,7 @@ export default function ReceivedSharesScreen() {
         >
           {!data?.length ? (
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="mt-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
             >
               {PREFS_TEXT.receivedEmpty}
@@ -46,14 +47,14 @@ export default function ReceivedSharesScreen() {
                 </View>
                 <View className="flex-1 gap-1">
                   <Text
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     className="font-cairo-bold text-[15px] text-[#111111]"
                     numberOfLines={1}
                   >
                     {s.customer.name}
                   </Text>
                   <Text
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     className="font-cairo text-[13px] text-[#6B6A6A]"
                   >
                     {PREFS_TEXT.searchesCount(s.alertsCount)}

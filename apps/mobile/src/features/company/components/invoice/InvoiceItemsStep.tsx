@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { EditIcon, PlusIcon, TrashIcon } from '@/assets/icons/company-add';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface InvoiceItem {
   name: string;
@@ -28,7 +29,7 @@ const SECTION_TITLE = 'font-cairo-semibold text-[16px] leading-[20px] text-black
 // the numbers are centred under theirs, the 22px delete button last.
 // «left» on purpose: the app is RTL (I18nManager.forceRTL) and React
 // Native swaps left/right there, so 'right' sat at the column's left edge
-const NAME_STYLE = { flex: 1.6, writingDirection: 'rtl', textAlign: 'left' } as const;
+const NAME_STYLE = { flex: 1.6, ...TEXT_DIR, textAlign: 'left' } as const;
 const NUMBER_STYLE = { flex: 1, textAlign: 'center' } as const;
 const ACTION_STYLE = { width: 34, alignItems: 'center' } as const;
 // The header gets the rows' 1px border (transparent) so the columns line up
@@ -50,7 +51,7 @@ export default function InvoiceItemsStep({
   return (
     <>
       <View className="gap-[14px]">
-        <Text className={SECTION_TITLE} style={{ writingDirection: 'rtl' }}>
+        <Text className={SECTION_TITLE} style={TEXT_DIR}>
           بنود الفاتورة
         </Text>
 
@@ -128,7 +129,7 @@ export default function InvoiceItemsStep({
       </View>
 
       <View className="gap-[14px]">
-        <Text className={SECTION_TITLE} style={{ writingDirection: 'rtl' }}>
+        <Text className={SECTION_TITLE} style={TEXT_DIR}>
           اجمالي الفاتورة
         </Text>
 
@@ -137,7 +138,7 @@ export default function InvoiceItemsStep({
           <View className="flex-row items-center gap-2 border-b border-[#ECECEC] px-3 py-[14px]">
             <Text
               className="flex-1 font-cairo text-[14px] leading-[21px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الاجمالي
             </Text>
@@ -152,7 +153,7 @@ export default function InvoiceItemsStep({
           <View className="flex-row items-center gap-2 px-3 pb-[10px] pt-[14px]">
             <Text
               className="flex-1 font-cairo text-[14px] leading-[21px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               خصم <Text className="text-[12px] text-[#A0A0A0]">(اختياري)</Text>
             </Text>
@@ -176,7 +177,7 @@ export default function InvoiceItemsStep({
           <View className="flex-row items-center gap-2 border-t border-[#ECECEC] bg-[#F9FAFE] px-3 py-[14px]">
             <Text
               className="flex-1 font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
-              style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+              style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
             >
               الاجمالي النهائي
             </Text>

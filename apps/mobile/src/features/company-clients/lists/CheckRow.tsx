@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface Props {
   testID: string;
@@ -58,14 +59,14 @@ export default function CheckRow({
         <Text
           numberOfLines={1}
           className="font-cairo-medium text-[15px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         {!!subtitle && (
           <Text
             className="font-cairo text-[12px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {subtitle}
           </Text>

@@ -3,20 +3,23 @@ import { Text, View } from 'react-native';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { AreaIcon } from '@/assets/icons/home/property';
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
+import { isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
 
 interface PropertyCardInfoRowProps {
   categoryLabel: string;
+  // The API's category (HOUSE…), when the card has it
+  category?: string;
   location: string;
   area: number;
 }
 
 export default function PropertyCardInfoRow({
   categoryLabel,
+  category,
   location,
   area,
 }: PropertyCardInfoRowProps) {
-  const isHouseOrVilla =
-    categoryLabel.includes('بيت') || categoryLabel.includes('فيلا');
+  const isHouseOrVilla = isHouseCategory(category, categoryLabel);
 
   return (
     <View className="flex-row items-center justify-between gap-2">

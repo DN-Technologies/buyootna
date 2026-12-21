@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import InlineDropdown from '@/shared/components/filters/InlineDropdown';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 /**
@@ -47,19 +48,19 @@ export default function GovAreaFields({ value }: { value: GovArea }) {
     <View className="w-full">
       <InlineDropdown
         testID="request-governorate"
-        title="المحافظة"
+        title={t('forms.governorate')}
         required
-        placeholder="اختر المحافظة"
+        placeholder={t('forms.chooseGovernorate')}
         options={GOVERNORATES}
         value={value.governorateId}
         onChange={value.setGovernorateId}
       />
       <InlineDropdown
         testID="request-area"
-        title="المنطقة"
+        title={t('forms.area')}
         required
         placeholder={
-          value.governorateId ? 'اختر المنطقة' : 'اختر المحافظة أولاً'
+          value.governorateId ? t('forms.chooseArea') : t('forms.chooseGovernorateFirst')
         }
         disabled={!value.governorateId}
         options={AREAS[value.governorateId] ?? []}

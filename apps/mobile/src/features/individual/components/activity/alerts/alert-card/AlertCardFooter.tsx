@@ -1,12 +1,11 @@
-import { I18nManager, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import {
   formatCreatedDate,
   formatRelativeMatchTime,
 } from '@/features/individual/utils/alertCard';
-
-const isRTL = I18nManager.isRTL;
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 function BellOffIcon({
   size = 14,
@@ -36,9 +35,9 @@ export interface AlertCardFooterProps {
   onCancelPress?: () => void;
 }
 
-// Bottom row:
-// Mode 1 (standard): [Status text] (Left) <---> [Green Dot + Relative Time] (Right)
-// Mode 2 (cancel action): [إلغاء التنبيه] (Left) <---> [تم الإنشاء في: ...] (Right)
+// Bottom row, start to end (right to left in Arabic):
+// Mode 1 (standard): [Green Dot + Relative Time] <---> [Status text]
+// Mode 2 (cancel action): [تم الإنشاء في: ...] <---> [إلغاء التنبيه]
 export default function AlertCardFooter({
   lastMatchedAt,
   isActive,
@@ -55,22 +54,22 @@ export default function AlertCardFooter({
           marginTop: 12,
           paddingHorizontal: 16,
           height: 48,
-          flexDirection: isRTL ? 'row' : 'row-reverse',
+          flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}
       >
-        {/* Right Element: Created Date */}
+        {/* Start: Created Date */}
         <View className="flex-row items-center">
           <Text
             className="font-cairo-medium text-[13px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تم الإنشاء في: {formatCreatedDate(createdAt)}
           </Text>
         </View>
 
-        {/* Left Element: Cancel Alert Action */}
+        {/* End: Cancel Alert Action */}
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onCancelPress}
@@ -94,12 +93,12 @@ export default function AlertCardFooter({
         marginTop: 12,
         paddingHorizontal: 16,
         height: 48,
-        flexDirection: isRTL ? 'row' : 'row-reverse',
+        flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
       }}
     >
-      {/* Right Element: Relative Match Time + Active Green Dot */}
+      {/* Start: Relative Match Time + Active Green Dot */}
       <View className="flex-row items-center gap-1.5">
         <View
           className={`h-2 w-2 rounded-full ${
@@ -111,7 +110,7 @@ export default function AlertCardFooter({
         </Text>
       </View>
 
-      {/* Left Element: Status Label */}
+      {/* End: Status Label */}
       <Text
         className={`font-cairo-medium text-[13px] ${
           isActive ? 'text-[#15304D]' : 'text-[#9C1E28]'

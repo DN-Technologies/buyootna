@@ -3,6 +3,8 @@ import type { ViewStyle } from 'react-native';
 import { TouchableOpacity } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { t } from '@/shared/i18n';
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 import { CHEVRON_WIDTH } from './constants';
 
 interface PillChevronProps {
@@ -18,7 +20,7 @@ export default function PillChevron({ open, chevronStyle, onPress }: PillChevron
     <TouchableOpacity
       testID="avatar-pill-toggle"
       accessibilityRole="button"
-      accessibilityLabel={open ? 'إغلاق' : 'فتح'}
+      accessibilityLabel={open ? t('common.close') : t('common.open')}
       // Outwards: the icons are right beside it
       hitSlop={{ top: 4, bottom: 4, left: 10, right: 0 }}
       onPress={onPress}
@@ -29,7 +31,7 @@ export default function PillChevron({ open, chevronStyle, onPress }: PillChevron
       <Animated.View style={chevronStyle}>
         <Image
           source={require('@/assets/icons/home/topbar/chevron.svg')}
-          style={{ width: 14, height: 14 }}
+          style={{ width: 14, height: 14, ...MIRROR_IN_LTR }}
           contentFit="contain"
         />
       </Animated.View>

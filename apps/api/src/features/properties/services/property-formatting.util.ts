@@ -108,6 +108,8 @@ export function formatProperties(properties: PropertyFeedPayload[]) {
             ? 'تجاري'
             : 'استثماري',
       categoryLabel: PROPERTY_CATEGORY_LABELS[p.category] || p.category,
+      // The category itself, for logic that must not read the label
+      category: p.category,
       // SALE / RENT / EXCHANGE (`type` above is the older category group)
       listingType: p.type,
       // سنة الطلب and السنة المطلوبة, set on exchange ads

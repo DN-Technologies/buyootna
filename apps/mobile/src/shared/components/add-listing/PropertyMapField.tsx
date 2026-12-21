@@ -5,6 +5,7 @@ import { Text, TouchableOpacity } from 'react-native';
 import FormField, {
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyMapFieldProps {
   mapLocation: string | null;
@@ -31,7 +32,7 @@ export default function PropertyMapField({
       >
         <Text
           className={`flex-1 font-cairo text-[14px] ${hasLocation ? 'text-[#111111]' : 'text-[#979797]'}`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {mapLocationLabel || mapLocation || 'حدد الموقع على الخريطة'}

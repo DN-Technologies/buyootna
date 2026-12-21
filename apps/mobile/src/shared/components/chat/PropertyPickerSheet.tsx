@@ -20,7 +20,7 @@ import {
   getArabicCategoryLabel,
   getArabicTypeLabel,
 } from '@/shared/utils/helpers/property';
-import { RTL_TEXT } from '@/shared/utils/rtlText';
+import { INPUT_ALIGN_CLASS, RTL_TEXT } from '@/shared/utils/rtlText';
 
 /** What the picked ad's card shows until the server's copy arrives. */
 export interface PickedProperty {
@@ -127,7 +127,7 @@ export default function PropertyPickerSheet({ onClose, onPick }: PropertyPickerS
             onChangeText={setQ}
             placeholder="ابحث بالنوع أو المنطقة..."
             placeholderTextColor="#94A3B8"
-            className="flex-1 px-2 py-2.5 text-right font-cairo text-[14px] text-[#111111]"
+            className={`flex-1 px-2 py-2.5 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
           />
         </View>
 

@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { RefObject } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { OTP_LENGTH } from './constants';
 import DeactivateSheetActions from './DeactivateSheetActions';
 import { formatCountdown } from './format';
@@ -54,7 +56,7 @@ export default function DeactivateOtpStep({
       <View className="items-center px-2 py-3">
         <Text
           className="mb-4 text-center font-cairo text-[14px] leading-[22px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {`أرسلنا رمز التحقق المكون من 6 ارقام إلى  ${destination}`}
         </Text>

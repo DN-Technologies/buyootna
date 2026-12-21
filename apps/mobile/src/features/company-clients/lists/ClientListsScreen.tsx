@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ClientListKind } from '@/shared/api/clientLists.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { FORWARD_MARK, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import BottomBar from '../components/BottomBar';
 import ClientsHeader from '../components/ClientsHeader';
@@ -47,7 +48,7 @@ export default function ClientListsScreen() {
           <View testID="client-lists-suggestions" className="gap-2 pt-2">
             <Text
               className="font-cairo-semibold text-[14px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {`${LISTS_TEXT.suggested} · ${LISTS_TEXT.suggestedHint}`}
             </Text>
@@ -88,7 +89,7 @@ export default function ClientListsScreen() {
           ) : data.lists.length === 0 ? (
             <View testID="client-lists-empty" className="items-center gap-1 py-10">
               <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                 className="font-cairo-semibold text-[15px] text-[#111111]"
               >
                 {LISTS_TEXT.emptyTitle}
@@ -114,18 +115,18 @@ export default function ClientListsScreen() {
                   <Text
                     numberOfLines={1}
                     className="font-cairo-semibold text-[15px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {l.name}
                   </Text>
                   <Text
                     className="font-cairo text-[12px] text-[#6B6A6A]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {LISTS_TEXT.members(l.memberCount)}
                   </Text>
                 </View>
-                <Text className="font-cairo text-[18px] text-[#A6A6A6]">‹</Text>
+                <Text className="font-cairo text-[18px] text-[#A6A6A6]">{FORWARD_MARK}</Text>
               </TouchableOpacity>
             ))
           )}

@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { FileUploadDropzoneIcon } from '@/assets/icons/more';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
 import type { LicenseFile } from '../verification.service';
 import { LicenseFileRow } from '../VerificationParts';
-import { RTL } from './styles';
 
 /** The dashed drop zone (Figma «File Upload Dropzone»). */
 export function LicenseDropzone({ onPick }: { onPick: () => void }) {
@@ -27,7 +27,7 @@ export function LicenseDropzone({ onPick }: { onPick: () => void }) {
         </Text>
         <Text
           className="w-full text-center font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
-          style={RTL}
+          style={TEXT_DIR}
         >
           {uploadFormatsHint('JPG, PNG, PDF')}
         </Text>

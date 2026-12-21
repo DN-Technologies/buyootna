@@ -8,6 +8,7 @@ import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface OfficeAddActionSheetProps {
   onClose?: () => void;
@@ -83,7 +84,7 @@ export const OfficeAddActionSheet = forwardRef<
             <Text
               testID="office-add-title"
               className="flex-1 font-cairo-semibold text-lg text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               إضافة جديد
             </Text>

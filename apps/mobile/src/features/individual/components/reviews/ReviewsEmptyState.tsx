@@ -1,6 +1,8 @@
 import { Image as ExpoImage } from 'expo-image';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface ReviewsEmptyStateProps {
   refreshing: boolean;
   onRefresh: () => void;
@@ -34,7 +36,7 @@ export default function ReviewsEmptyState({
         </Text>
         <Text
           className="px-4 text-center font-cairo-semibold text-[14px] leading-6 text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           التقييمات والنجوم تظهر هنا فور تعاملك مع العملاء وتقييمهم لخدماتك أو
           عقاراتك داخل التطبيق.

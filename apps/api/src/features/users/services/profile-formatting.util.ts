@@ -134,6 +134,7 @@ export function formatOfficeListings(
     isFeatured: p.isFeatured,
     type: mapPropertyCategoryToType(p.category),
     categoryLabel: mapPropertyCategoryToLabel(p.category),
+    category: p.category,
     area: p.areaSize,
     beds: p.beds,
     baths: p.baths,

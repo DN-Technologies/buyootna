@@ -2,6 +2,7 @@ import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { OTHER_TYPE } from '@/shared/data/serviceCatalog';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ServiceDescriptionInput from './ServiceDescriptionInput';
 import ServiceTypeField from './ServiceTypeField';
@@ -45,8 +46,8 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
             placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
             placeholderTextColor="#979797"
             maxLength={100}
-            className="h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            className={`h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
+            style={CONTENT_TEXT}
           />
         </View>
       )}
@@ -68,7 +69,7 @@ export default function AddServiceForm({ service }: AddServiceFormProps) {
           ))}
           <Text
             className="font-cairo-medium text-[10px] leading-[16px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
           </Text>

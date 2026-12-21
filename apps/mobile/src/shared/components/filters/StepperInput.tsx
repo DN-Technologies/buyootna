@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface StepperInputProps {
   title: string;
@@ -50,9 +51,7 @@ export default function StepperInput({
     <View className={stacked ? 'w-full' : 'flex-1'}>
       <Text
         className={`font-cairo-medium text-sm text-[#111111] ${isLarge ? 'mb-3' : 'mb-1'}`}
-        style={{
-          writingDirection: 'rtl',
-        }}
+        style={TEXT_DIR}
       >
         {title}
         <RequirementMark required={required} optional={optional} />

@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { AnswerMode, InboxQuestion } from '@/shared/api/storyQuestions.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ANSWER_MAX, QUESTIONS_TEXT } from './strings';
 import TextBox from './TextBox';
@@ -53,13 +54,13 @@ function ModeRow({
       <View className="flex-1">
         <Text
           className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         <Text
           className="text-left font-cairo text-[12px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {hint}
         </Text>
@@ -97,13 +98,13 @@ const AnswerSheet = forwardRef<BottomSheetModal, Props>(
             <View className="gap-1 rounded-xl bg-[#F8F8F8] p-3">
               <Text
                 className="text-left font-cairo-medium text-[12px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {question.asker.name}
               </Text>
               <Text
                 className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
               >
                 {question.body}
               </Text>
@@ -148,7 +149,7 @@ const AnswerSheet = forwardRef<BottomSheetModal, Props>(
                 <Text
                   testID="answer-too-late"
                   className="text-left font-cairo text-[13px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {QUESTIONS_TEXT.tooLate}
                 </Text>

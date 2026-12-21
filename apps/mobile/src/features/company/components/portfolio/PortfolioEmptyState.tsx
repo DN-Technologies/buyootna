@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import CompanySubmitButton from '../CompanySubmitButton';
 
 interface PortfolioEmptyStateProps {
@@ -32,7 +34,7 @@ export default function PortfolioEmptyState({
           <View className="w-full items-center gap-2">
             <Text
               className="text-center font-cairo-bold text-[16px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {noMatches
                 ? 'لا توجد أي مشاريع مطابقة للبحث'
@@ -40,7 +42,7 @@ export default function PortfolioEmptyState({
             </Text>
             <Text
               className="text-center font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {noMatches
                 ? 'جرّب تعديل المسمى أو توسيع نطاق البحث.'

@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DatePickerGroupProps {
   startDate: string;
@@ -26,7 +27,7 @@ export default function DatePickerGroup({
       <View className="flex-1">
         <Text
           className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           التاريخ من
           <RequirementMark optional={optional} />
@@ -39,7 +40,7 @@ export default function DatePickerGroup({
           <Feather name="calendar" size={16} color="#979797" />
           <Text
             className={`font-cairo text-[13px] leading-[22px] ${startDate ? 'text-[#111111]' : 'text-[#979797]'}`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {startDate || '12/6'}
           </Text>
@@ -50,7 +51,7 @@ export default function DatePickerGroup({
       <View className="flex-1">
         <Text
           className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           التاريخ الى
           <RequirementMark optional={optional} />
@@ -63,7 +64,7 @@ export default function DatePickerGroup({
           <Feather name="calendar" size={16} color="#979797" />
           <Text
             className={`font-cairo text-[13px] leading-[22px] ${endDate ? 'text-[#111111]' : 'text-[#979797]'}`}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {endDate || '12/6'}
           </Text>

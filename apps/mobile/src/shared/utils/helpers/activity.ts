@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
 // Real activity / response-speed signals from the API (IdentityStatsService)
@@ -22,7 +23,7 @@ export function formatPresence(
   presence?: IdentityPresence | null,
 ): { label: string; isOnline: boolean } | null {
   if (!presence) return null;
-  if (presence.isOnline) return { label: 'نشط الآن', isOnline: true };
+  if (presence.isOnline) return { label: t('profile.presence.activeNow'), isOnline: true };
   if (!presence.lastSeenAt) return null;
 
   const seenAt = new Date(presence.lastSeenAt).getTime();
@@ -30,18 +31,20 @@ export function formatPresence(
   if (Date.now() - seenAt > LAST_SEEN_MAX_DAYS * 24 * 60 * 60 * 1000) {
     return null;
   }
-  // formatTimeAgo -> "منذ 3 ساعة"; under a minute it says "الآن"
-  const ago = formatTimeAgo(presence.lastSeenAt);
-  return { label: ago === 'الآن' ? 'نشط الآن' : `نشط ${ago}`, isOnline: false };
+  // Under a minute (formatTimeAgo's «الآن») reads «نشط الآن»; by the time,
+  // not the words, which change with the language
+  if (Date.now() - seenAt < 60 * 1000) return { label: t('profile.presence.activeNow'), isOnline: false };
+  // formatTimeAgo -> "منذ 3 ساعة"
+  return { label: t('profile.presence.activeAgo', { ago: formatTimeAgo(presence.lastSeenAt) }), isOnline: false };
 }
 
 /** Median reply time as a stable bucket, or null when there's too little data. */
 export function formatResponseTime(rt?: ResponseTime | null): string | null {
   if (!rt) return null;
   const minutes = rt.medianSeconds / 60;
-  if (minutes < 15) return 'خلال دقائق';
-  if (minutes < 60) return 'خلال ساعة';
-  if (minutes < 6 * 60) return 'خلال ساعات';
-  if (minutes < 24 * 60) return 'خلال يوم';
-  return 'أكثر من يوم';
+  if (minutes < 15) return t('profile.responseTime.withinMinutes');
+  if (minutes < 60) return t('profile.responseTime.withinHour');
+  if (minutes < 6 * 60) return t('profile.responseTime.withinHours');
+  if (minutes < 24 * 60) return t('profile.responseTime.withinDay');
+  return t('profile.responseTime.moreThanDay');
 }

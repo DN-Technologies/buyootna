@@ -5,6 +5,7 @@ import RequirementMark from '@/shared/components/ui/RequirementMark';
 
 import { PLACEHOLDER_COLOR,requestQuoteInputStyle } from './styles';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RequestQuotePriceRangeProps {
   priceFrom: string;
@@ -26,7 +27,7 @@ export default function RequestQuotePriceRange({
       <View className="mb-2 flex-row items-center gap-1">
         <Text
           className="font-cairo-medium text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           نطاق السعر
           <RequirementMark optional />

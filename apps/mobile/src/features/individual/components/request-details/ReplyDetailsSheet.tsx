@@ -11,6 +11,7 @@ import { RequestCloseIcon } from '@/assets/icons/activity';
 import type { RequestOffer } from '@/features/company/components/requests/types';
 import { ReplyBlocks } from '@/features/individual/components/request-details/ProviderReplyCard';
 import ProviderSummary from '@/features/individual/components/request-details/ProviderSummary';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReplyDetailsSheetProps {
   offer?: RequestOffer;
@@ -51,7 +52,7 @@ const ReplyDetailsSheet = forwardRef<BottomSheetModal, ReplyDetailsSheetProps>(
                 <Text
                   testID="reply-sheet-title"
                   className="flex-1 font-cairo-semibold text-[18px] leading-[26px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   تفاصيل رد {offer.provider.name}
                 </Text>

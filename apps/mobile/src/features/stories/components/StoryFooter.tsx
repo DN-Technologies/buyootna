@@ -8,6 +8,7 @@ import InterestButton from '@/features/business-stories/interest/InterestButton'
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 import { VIEWINGS_TEXT } from '@/features/business-stories/viewings/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import type { ViewerStory } from '../types';
 import { eyeXml, shareXml } from './composer/storyIconXml';
@@ -102,7 +103,7 @@ export default function StoryFooter({
         <Text
           testID="story-caption"
           className="font-cairo-medium text-[14px] leading-[22px] text-white"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {story.caption}
         </Text>

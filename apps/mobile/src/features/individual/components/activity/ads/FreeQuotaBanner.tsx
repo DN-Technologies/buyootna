@@ -1,6 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface FreeQuotaBannerProps {
   freeAdsRemaining: number;
   onPressAction: () => void;
@@ -21,13 +23,13 @@ export default function FreeQuotaBanner({
           <View className="flex-1">
             <Text
               className="font-cairo-semibold text-[14px] text-[#15304D]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               أعلن عن عقارك مجاناً
             </Text>
             <Text
               className="font-cairo text-[12px] leading-5 text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {`متبقي لديك ${freeAdsRemaining} إعلان مجاني جاهز للنشر الآن. استغل الفرصة واجذب المشترين.`}
             </Text>

@@ -1,6 +1,8 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { CONTENT_TEXT, INPUT_ALIGN, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import DeleteReasonOption from './DeleteReasonOption';
 import { ChevronRightIcon } from './DeleteSheetIcons';
 import type { DeleteReason } from './useDeleteReason';
@@ -30,11 +32,13 @@ export default function DeleteReasonStep({
       {/* Header row with back navigation */}
       <View className="w-full flex-row items-center justify-between border-b border-gray-100 pb-3">
         <TouchableOpacity activeOpacity={0.7} onPress={onBack} className="p-1">
-          <ChevronRightIcon size={20} />
+          <View style={MIRROR_IN_LTR}>
+            <ChevronRightIcon size={20} />
+          </View>
         </TouchableOpacity>
         <Text
           className="font-cairo-semibold text-[16px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           ما سبب حذف الاعلان؟
         </Text>
@@ -67,9 +71,9 @@ export default function DeleteReasonStep({
             autoComplete="off"
             textContentType="none"
             importantForAutofill="no"
-            textAlign="right"
+            textAlign={INPUT_ALIGN}
             className="mt-2 h-24 w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 font-cairo text-[13px] text-[#111111]"
-            style={{ textAlignVertical: 'top', writingDirection: 'rtl' }}
+            style={{ textAlignVertical: 'top', ...CONTENT_TEXT }}
           />
         )}
       </View>

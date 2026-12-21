@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Keyboard, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
+
 import type { InboxTab } from './inboxRow';
 import InboxTabs from './InboxTabs';
 
@@ -54,12 +56,12 @@ export default function InboxToolbar({
           <TextInput
             testID="chat-inbox-search"
             autoFocus
-            className="h-11 flex-1 py-0 text-right font-cairo text-[13px] text-[#111111]"
+            className={`h-11 flex-1 py-0 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
             placeholder="ابحث باسم المستخدم..."
             placeholderTextColor="#989898"
             value={query}
             onChangeText={onQueryChange}
-            textAlign="right"
+            textAlign={INPUT_ALIGN}
           />
         </View>
       ) : (

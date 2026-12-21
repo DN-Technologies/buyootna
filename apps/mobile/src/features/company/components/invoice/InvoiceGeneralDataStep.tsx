@@ -7,6 +7,7 @@ import { CalendarIcon } from '@/assets/icons/company-add';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FieldLabel from './FieldLabel';
 import type { InvoiceClient } from './invoiceClient';
@@ -14,8 +15,7 @@ import InvoiceClientField from './InvoiceClientField';
 import InvoiceToCard from './InvoiceToCard';
 
 const inputClassName =
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
+  `h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`;
 
 const formatKwDate = (date: Date) =>
   latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
@@ -97,7 +97,7 @@ export default function InvoiceGeneralDataStep({
     <View className="gap-[14px]">
       <Text
         className="font-cairo-semibold text-[16px] leading-[20px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         بيانات عامة
       </Text>
@@ -125,7 +125,7 @@ export default function InvoiceGeneralDataStep({
               keyboardType="email-address"
               autoCapitalize="none"
               className={inputClassName}
-              style={{ writingDirection: 'rtl' }}
+              style={CONTENT_TEXT}
             />
             {contactError ? (
               <Text className="font-cairo text-[12px] text-[#EF4444]">{contactError}</Text>
@@ -152,7 +152,7 @@ export default function InvoiceGeneralDataStep({
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           />
         </View>
 
@@ -163,8 +163,8 @@ export default function InvoiceGeneralDataStep({
             <TextInput
               value={invoiceNo}
               editable={false}
-              className="h-full flex-1 text-right font-cairo text-[14px] text-[#979797]"
-              style={{ writingDirection: 'ltr', textAlign: 'right' }}
+              className={`h-full flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#979797]`}
+              style={{ writingDirection: 'ltr', textAlign: INPUT_ALIGN }}
             />
             <Feather name="lock" size={16} color="#6B6A6A" />
           </View>
@@ -178,7 +178,7 @@ export default function InvoiceGeneralDataStep({
             placeholder="اكتب عنوان للفاتورة حسب ما تم عمله"
             placeholderTextColor="#979797"
             className={inputClassName}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           />
         </View>
 
@@ -191,7 +191,7 @@ export default function InvoiceGeneralDataStep({
             placeholderTextColor="#979797"
             keyboardType="number-pad"
             className={inputClassName}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           />
         </View>
 
@@ -206,7 +206,7 @@ export default function InvoiceGeneralDataStep({
           >
             <Text
               className="flex-1 font-cairo text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {formatKwDate(issueDate)}
             </Text>
@@ -235,7 +235,7 @@ export default function InvoiceGeneralDataStep({
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           />
         </View>
 
@@ -249,7 +249,7 @@ export default function InvoiceGeneralDataStep({
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           />
         </View>
 
@@ -263,7 +263,7 @@ export default function InvoiceGeneralDataStep({
           >
             <Text
               className={`flex-1 font-cairo text-[14px] ${dueDate ? 'text-[#111111]' : 'text-[#979797]'}`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {dueDate ? formatKwDate(dueDate) : 'اختر تاريخ الاستحقاق'}
             </Text>
@@ -278,7 +278,7 @@ export default function InvoiceGeneralDataStep({
               }}
               hitSlop={8}
             >
-              <Text className="font-cairo text-[12px] text-[#15304D]" style={{ writingDirection: 'rtl' }}>
+              <Text className="font-cairo text-[12px] text-[#15304D]" style={TEXT_DIR}>
                 إزالة تاريخ الاستحقاق
               </Text>
             </TouchableOpacity>

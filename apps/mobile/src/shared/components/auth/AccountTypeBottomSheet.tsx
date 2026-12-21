@@ -8,6 +8,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import SelectionCard from '@/shared/components/ui/SelectionCard';
+import { t } from '@/shared/i18n';
 import { AccountType } from '@/types';
 
 interface AccountTypeBottomSheetProps {
@@ -56,7 +57,7 @@ const AccountTypeBottomSheet = forwardRef<
         {/* Header Section */}
         <View className="mb-6 flex-row items-start justify-between">
           <Text className="mb-2 mt-3 font-cairo-semibold text-xl text-charcoal">
-            اختر نوع حسابك للبدء
+            {t('auth.accountType.title')}
           </Text>
           {/* Close Button (X) */}
           <TouchableOpacity
@@ -71,8 +72,8 @@ const AccountTypeBottomSheet = forwardRef<
         {/* Selection Cards */}
         <View className="flex-1">
           <SelectionCard
-            title="فرد"
-            description="للأشخاص الراغبين في إضافة إعلان بيع أو إيجار أو بدل لعقاراتهم الخاص."
+            title={t('auth.accountType.individual')}
+            description={t('auth.accountType.individualHint')}
             type="individual"
             isSelected={selectedType === 'individual'}
             onPress={() => {
@@ -83,8 +84,8 @@ const AccountTypeBottomSheet = forwardRef<
           />
 
           <SelectionCard
-            title="شركة"
-            description="للمكاتب الهندسية ومحلات المقاولات التي تقدم خدمات تصميم وتنفيذ وتسويق."
+            title={t('auth.accountType.company')}
+            description={t('auth.accountType.companyHint')}
             type="company"
             isSelected={selectedType === 'company'}
             onPress={() => {
@@ -96,8 +97,8 @@ const AccountTypeBottomSheet = forwardRef<
 
           {/* Offices sign up again (owner), verified like a company */}
           <SelectionCard
-            title="مكتب عقاري"
-            description="للمكاتب العقارية والوسطاء الذين ينشرون إعلانات بيع أو إيجار أو بدل لعقارات عملائهم."
+            title={t('auth.accountType.office')}
+            description={t('auth.accountType.officeHint')}
             type="office"
             isSelected={selectedType === 'office'}
             onPress={() => {

@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   AcceptedCard,
@@ -80,7 +81,7 @@ export default function CompleteVerificationScreen() {
               <View className="w-full gap-3">
                 <Text
                   className="font-cairo-bold text-[15px] text-[#111111]"
-                  style={{ lineHeight: 20, writingDirection: 'rtl' }}
+                  style={{ lineHeight: 20, ...TEXT_DIR }}
                 >
                   البيانات المطلوبة للتعديل
                 </Text>

@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import type { HomeServiceChip } from './mockData';
 
 interface ServiceChipProps {
@@ -21,7 +23,7 @@ export default function ServiceChip({ service, onPress }: ServiceChipProps) {
       </View>
       <Text
         className="mt-3 text-center font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
         numberOfLines={1}
       >
         {service.label}

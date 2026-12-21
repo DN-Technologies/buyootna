@@ -12,6 +12,7 @@ import PreviewImageGallery from '@/shared/components/add-listing/PreviewImageGal
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import SuccessModal from '@/shared/components/add-listing/SuccessModal';
 import { useSubmitListing } from '@/shared/hooks/properties/useSubmitListing';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function AdPreviewScreen() {
   const router = useRouter();
@@ -56,7 +57,7 @@ export default function AdPreviewScreen() {
           className="h-8 w-8 items-center justify-center rounded-full"
           activeOpacity={0.7}
         >
-          <Feather name="chevron-right" size={22} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           معاينة الاعلان
@@ -73,7 +74,7 @@ export default function AdPreviewScreen() {
           {/* Subtitle */}
           <Text
             className="mb-5 font-cairo-medium text-xs text-[#979797]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             هذه معاينة لكيف سيظهر إعلانك للمستخدمين
           </Text>

@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface CompanyLicenseSectionProps {
   specialty: string;
   onOpenActivityModal: () => void;
@@ -23,7 +25,7 @@ export default function CompanyLicenseSection({
       {/* Field: التخصص (it can't change while services from it exist) */}
       <Text
         className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         التخصص
       </Text>
@@ -36,7 +38,7 @@ export default function CompanyLicenseSection({
           <Text
             numberOfLines={1}
             className="flex-1 font-cairo-regular text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {specialty}
           </Text>
@@ -52,7 +54,7 @@ export default function CompanyLicenseSection({
         <Text
           numberOfLines={1}
           className={`flex-1 font-cairo-regular text-[14px] ${specialty ? 'text-[#111111]' : 'text-[#979797]'}`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {specialty || 'اختر التخصص'}
         </Text>

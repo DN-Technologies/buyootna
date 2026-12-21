@@ -1,0 +1,23 @@
+{
+  "priceRange": "نطاق السعر",
+  "description": "وصف",
+  "sendRequest": "إرسال الطلب",
+  "specialty": "مجال التخصص",
+  "requestType": "نوع الطلب",
+  "loadingCompanyServices": "جاري تحميل خدمات الشركة...",
+  "chooseSpecialtyFirst": "اختر مجال التخصص أولاً",
+  "title": "تقديم طلب سعر",
+  "descriptionPlaceholder": "اشرح تفاصيل الخدمة المطلوبة...",
+  "photosFailed": "حدث خطأ أثناء اختيار الصور. حاول مرة أخرى.",
+  "sendFailed": "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة لاحقاً",
+  "errors": {
+    "specialty": "يرجى اختيار مجال التخصص",
+    "requestType": "يرجى اختيار نوع الطلب",
+    "place": "يرجى اختيار المحافظة والمنطقة",
+    "description": "يرجى كتابة وصف الطلب"
+  },
+  "sent": "تم إرسال طلب عرض السعر إلى {{companyName}} بنجاح!",
+  "defaultCompanyName": "الشركة",
+  "specialtyPlaceholder": "اختر مجال التخصص",
+  "requestTypePlaceholder": "حدد الخدمة التي ترغب بها"
+}

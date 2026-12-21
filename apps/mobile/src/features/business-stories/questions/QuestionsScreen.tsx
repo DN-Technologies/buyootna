@@ -11,6 +11,7 @@ import type { InboxQuestion, InboxTab } from '@/shared/api/storyQuestions.servic
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { showAlert } from '@/shared/utils/alert';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import AnswerSheet from './AnswerSheet';
 import { INBOX_TABS, QUESTIONS_TEXT } from './strings';
@@ -45,7 +46,7 @@ function QuestionRow({ q, onPress }: { q: InboxQuestion; onPress: () => void }) 
           <Text
             numberOfLines={1}
             className="shrink font-cairo-semibold text-[14px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {q.asker.name}
           </Text>
@@ -54,7 +55,7 @@ function QuestionRow({ q, onPress }: { q: InboxQuestion; onPress: () => void }) 
         <Text
           numberOfLines={3}
           className="text-left font-cairo text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {q.body}
         </Text>
@@ -62,7 +63,7 @@ function QuestionRow({ q, onPress }: { q: InboxQuestion; onPress: () => void }) 
           <Text
             numberOfLines={2}
             className="text-left font-cairo text-[13px] text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {q.answer}
           </Text>
@@ -70,7 +71,7 @@ function QuestionRow({ q, onPress }: { q: InboxQuestion; onPress: () => void }) 
         {note && (
           <Text
             className="text-left font-cairo-medium text-[12px] text-[#C5A36D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {note}
           </Text>

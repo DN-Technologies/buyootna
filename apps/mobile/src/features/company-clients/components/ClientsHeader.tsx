@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
+
 interface Props {
   title: string;
   onBack: () => void;
@@ -24,7 +26,7 @@ export default function ClientsHeader({ title, onBack, onMore }: Props) {
         {/* Figma flips the arrow to point at the start (right) edge */}
         <Image
           source={require('@/assets/icons/clients/back.svg')}
-          style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+          style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
         />
       </TouchableOpacity>
       <Text

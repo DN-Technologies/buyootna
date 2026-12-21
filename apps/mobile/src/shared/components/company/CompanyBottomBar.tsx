@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface CompanyBottomBarProps {
   onRequestQuote: () => void;
   // The viewer's own company: no quote request to yourself
@@ -29,7 +31,7 @@ export default function CompanyBottomBar({
         }`}
       >
         <Text className="font-cairo-bold text-base leading-[24px] text-white">
-          طلب عرض سعر
+          {t('company.quoteRequest')}
         </Text>
       </TouchableOpacity>
     </View>

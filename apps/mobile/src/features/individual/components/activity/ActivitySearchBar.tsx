@@ -5,6 +5,7 @@ import {
   FilterHorizontalIcon,
   HomeSearchIcon,
 } from '@/assets/icons/home/header/index';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 interface ActivitySearchBarProps {
   value?: string;
@@ -34,8 +35,8 @@ export default function ActivitySearchBar({
         <TextInput
           placeholder={placeholder}
           placeholderTextColor="#989898"
-          className="relative top-0.5 ml-1 flex-1 text-right font-cairo text-sm leading-[22px] text-[#111111]"
-          style={{ textAlign: 'right' }}
+          className={`relative top-0.5 ml-1 flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-sm leading-[22px] text-[#111111]`}
+          style={{ textAlign: INPUT_ALIGN }}
           value={value}
           onChangeText={onChangeText}
         />

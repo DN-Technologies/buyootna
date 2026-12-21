@@ -1,6 +1,8 @@
 import React from 'react';
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface AdsOptionsMenuProps {
   visible: boolean;
   onClose: () => void;
@@ -46,7 +48,7 @@ export default function AdsOptionsMenu({
           >
             <Text
               className="font-cairo-medium text-[14px] leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {allHidden ? 'اظهار جميع الاعلانات' : 'اخفاء جميع الاعلانات'}
             </Text>
@@ -65,7 +67,7 @@ export default function AdsOptionsMenu({
           >
             <Text
               className="font-cairo-medium text-[14px] leading-[22px] text-[#9C1E28]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               حذف الكل
             </Text>

@@ -4,6 +4,7 @@ import { Pressable, Text, TouchableOpacity, useWindowDimensions, View } from 're
 import type { MyCompanyProject } from '@/shared/api/company.service';
 import ProjectPhotoCarousel from '@/shared/components/company/ProjectPhotoCarousel';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // Figma 343 × 211.85 at a 375-wide screen
 const PHOTO_RATIO = 211.853 / 343;
@@ -58,7 +59,7 @@ export default function PortfolioProjectCard({
         <View className="flex-row items-center gap-2">
           <Text
             className="flex-1 font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             numberOfLines={1}
           >
             {project.title}
@@ -69,7 +70,7 @@ export default function PortfolioProjectCard({
         </View>
         <Text
           className="font-cairo-medium text-[12px] leading-[16px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
           numberOfLines={4}
         >
           {project.description}

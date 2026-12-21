@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { IncomeIcon, LicenseIcon } from '@/assets/icons/home/property';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyAdditionalDetailsProps {
   location?: string;
@@ -27,7 +28,7 @@ export default function PropertyAdditionalDetails({
           <View className="flex-1">
             <Text
               className="font-cairo-semibold text-sm leading-[20px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {location}
             </Text>
@@ -35,7 +36,7 @@ export default function PropertyAdditionalDetails({
               <Text
                 testID="property-address-line"
                 className="mt-0.5 font-cairo text-[13px] leading-[20px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {addressLine}
               </Text>

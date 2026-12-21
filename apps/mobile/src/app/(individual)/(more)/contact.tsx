@@ -10,6 +10,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { BuyootnaLogoDark } from '@/assets/icons';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // Gmail multicolored logo component
 const GmailIcon = ({ size = 24 }: { size?: number }) => (
@@ -69,7 +70,7 @@ export default function ContactUsScreen() {
       {/* Header */}
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-3">
         <TouchableOpacity onPress={() => router.back()} className="p-1">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           تواصل معنا
@@ -93,7 +94,7 @@ export default function ContactUsScreen() {
         {/* Intro text */}
         <Text
           className="mb-8 px-2 text-center font-cairo text-sm leading-[22px] text-[#333333]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           لا تتردد في الاتصال بنا؛ سواء كان لديك اقتراح لتحسين خدماتنا، أو شكوى
           ترغب في مناقشتها، أو مشكلة تحتاج إلى حل.
@@ -102,7 +103,7 @@ export default function ContactUsScreen() {
         {/* Subtitle */}
         <Text
           className="mb-4 font-cairo-semibold text-base text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           معلومات التواصل
         </Text>

@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 
 import MessageMeta from '@/shared/components/chat/MessageMeta';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 interface MessageProps {
   text: string;
@@ -58,7 +59,7 @@ export default function MessageBubble({
             className={`font-cairo-medium text-[14px] leading-[24px] ${
               isMine ? 'text-white' : 'text-[#111111]'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {text}
           </Text>

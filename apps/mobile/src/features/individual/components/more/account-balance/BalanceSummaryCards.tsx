@@ -3,12 +3,12 @@ import { Text, View } from 'react-native';
 
 import type { WalletBalanceCounts } from '@/shared/api/plans.service';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // «مجاني» / «باقة اساسية» / «باقة ذهبية» (owner's «رصيد الحساب» frames,
 // 2026-12-09). Two tiers are sold: اساسية (regular) and ذهبية. Silver is
 // retired -- credits someone still holds count as ذهبية (see countOf), so
 // no balance disappears.
-const RTL = { writingDirection: 'rtl' } as const;
 const FREE_BG = '#E6F4EA';
 const BASIC_BG = '#E2EBF6';
 
@@ -29,13 +29,13 @@ function CardContent({ label, count }: { label: string; count: number }) {
       <Text
         className="flex-1 font-cairo-medium text-[14px] text-[#111111]"
         numberOfLines={1}
-        style={{ lineHeight: 21, letterSpacing: -0.408, ...RTL }}
+        style={{ lineHeight: 21, letterSpacing: -0.408, ...TEXT_DIR }}
       >
         {label}
       </Text>
       <Text
         className="font-cairo-bold text-[20px] text-[#111111]"
-        style={{ lineHeight: 26, ...RTL }}
+        style={{ lineHeight: 26, ...TEXT_DIR }}
       >
         {count}
       </Text>

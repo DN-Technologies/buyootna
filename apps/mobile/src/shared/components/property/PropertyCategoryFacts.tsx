@@ -10,6 +10,7 @@ import {
   getCategoryFields,
 } from '@/shared/utils/data/propertyCategories';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyCategoryFactsProps extends CategoryDetailValues {
   // The API's category (e.g. BUILDING) and deal type
@@ -53,13 +54,13 @@ export default function PropertyCategoryFacts({
             <View key={entry.label} className="w-1/2 pe-2" style={{ gap: 2 }}>
               <Text
                 className="font-cairo-semibold text-sm text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {entry.label}
               </Text>
               <Text
                 className="font-cairo-bold text-sm text-[#15304D]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {entry.value}
               </Text>

@@ -10,6 +10,8 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface CategoryOption {
   id: string;
   label: string;
@@ -204,7 +206,7 @@ const CategoryFilterSheet = forwardRef<
                 )}
                 <Text
                   className="font-cairo-semibold text-sm text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {item.label}
                 </Text>

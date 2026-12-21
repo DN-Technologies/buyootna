@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { ScrollView, Text, View } from 'react-native';
 
+import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface PreviewImageGalleryProps {
   images: string[];
 }
@@ -12,7 +14,7 @@ export default function PreviewImageGallery({
     <View className="w-full">
       <Text
         className="pb-2 font-cairo-medium text-xs text-[#979797]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         الصور
       </Text>
@@ -37,7 +39,7 @@ export default function PreviewImageGallery({
           horizontal
           showsHorizontalScrollIndicator={false}
           className="mt-3"
-          contentContainerStyle={{ flexDirection: 'row-reverse', gap: 10 }}
+          contentContainerStyle={{ flexDirection: LAYOUT_DIR === 'rtl' ? 'row-reverse' : 'row', gap: 10 }}
         >
           {images.slice(1).map((uri, idx) => (
             <Image

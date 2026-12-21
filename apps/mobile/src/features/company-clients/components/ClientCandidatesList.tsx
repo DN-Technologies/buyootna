@@ -4,6 +4,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { formatDay } from '@/features/service-invoices/format';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** The badge under a candidate's name (frame 11057-13426). */
 export function candidateBadge(c: ClientCandidate) {
@@ -18,7 +19,7 @@ export function SmallBadge({ label, bg, fg }: { label: string; bg: string; fg: s
       className="h-5 items-center justify-center rounded-[10px] px-2"
       style={{ backgroundColor: bg }}
     >
-      <Text className="font-cairo-semibold text-[11px]" style={{ writingDirection: 'rtl', color: fg }}>
+      <Text className="font-cairo-semibold text-[11px]" style={{ ...TEXT_DIR, color: fg }}>
         {label}
       </Text>
     </View>
@@ -79,7 +80,7 @@ export default function ClientCandidatesList({
               </View>
               <View className="flex-1 gap-1.5">
                 <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
                   className="font-cairo-bold text-[14px] text-[#111111]"
                   numberOfLines={1}
                 >
@@ -87,14 +88,14 @@ export default function ClientCandidatesList({
                 </Text>
                 <View className="flex-row flex-wrap items-center gap-1">
                   <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#313131]">
+                style={TEXT_DIR} className="font-cairo text-[14px] text-[#313131]">
                     {`${c.invoicesCount} فاتورة · ${c.requestsCount} طلبات`}
                   </Text>
                   <SmallBadge {...badge} />
                 </View>
                 {c.lastDealtAt && (
                   <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
                     {`آخر تعامل: ${formatDay(c.lastDealtAt)}`}
                   </Text>
                 )}
@@ -138,18 +139,18 @@ export default function ClientCandidatesList({
           </View>
           <View className="gap-1">
             <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[13px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-bold text-[13px] text-[#111111]">
               اضافة عميل خارجي
             </Text>
             <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[13px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo-medium text-[13px] text-[#6B6A6A]">
               عميل ليس له حساب على بيوتنا.
             </Text>
           </View>
         </View>
         <Image
           source={require('@/assets/icons/clients/chevron-12.svg')}
-          style={{ width: 12, height: 12 }}
+          style={{ width: 12, height: 12, ...MIRROR_IN_LTR }}
         />
       </TouchableOpacity>
     </View>

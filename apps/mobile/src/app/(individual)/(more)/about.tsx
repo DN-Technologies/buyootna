@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BuyootnaLogoDark, CompanyLogo } from '@/assets/icons';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 const appVersion = Constants.expoConfig?.version;
 
@@ -42,7 +43,7 @@ export default function AboutScreen() {
       {/* Header */}
       <View className="flex-row items-center justify-between px-5 py-3">
         <TouchableOpacity onPress={() => router.back()} className="p-1">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           عن بيوتنا
@@ -66,7 +67,7 @@ export default function AboutScreen() {
         <View className="mb-8 gap-5">
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تطبيق بيوتنا هو منصتك العقارية الموثوقة والذكية، المصممة خصيصاً
             لتغيير تجربة البحث عن العقارات وتسهيلها. نحن لسنا مجرد دليل عقاري،
@@ -76,7 +77,7 @@ export default function AboutScreen() {
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             رؤيتنا أن نصبح الخيار الأول والمنصة الأكثر كفاءة وموثوقية في السوق
             العقاري، من خلال تقديم تجربة رقمية سلسة تعتمد على الابتكار
@@ -85,7 +86,7 @@ export default function AboutScreen() {
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تمكين الأفراد والشركات من اتخاذ قرارات عقارية ذكية وناجحة، وتسهيل
             رحلة الشراء، البيع، والإيجار بأقل خطوات وبأعلى معايير الأمان البصري
@@ -108,7 +109,7 @@ export default function AboutScreen() {
         <View className="gap-5">
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تأسست دار النخبة للدعاية والتسويق كشركة تقنية كويتية رائدة متخصصة في
             هندسة وبناء المنظومات الرقمية المتكاملة.
@@ -116,7 +117,7 @@ export default function AboutScreen() {
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             وهي تمثل الكيان والمحرك الأساسي خلف مجموعة من أبرز المنتجات والحلول
             الذكية في السوق المحلي مثل منصة &quot;بيوتنا&quot; العقارية، ومنصة
@@ -125,7 +126,7 @@ export default function AboutScreen() {
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تستهدف الشركة قيادة الابتكار الرقمي في دولة الكويت عبر تقديم حلول
             مخصصة لكل قطاع بشكل مستقل (Vertical Solutions)، مبنية على جودة

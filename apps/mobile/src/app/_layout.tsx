@@ -50,7 +50,7 @@ import { setRootNavigationRef } from '@/shared/navigation/rootNavigation';
 import { useLateIdentityRedirect } from '@/shared/navigation/useLateIdentityRedirect';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useOtaResumeReload } from '@/shared/updates/useOtaResumeReload';
-import { ensureRtlDirection } from '@/shared/utils/rtl';
+import { ensureDirection } from '@/shared/utils/rtl';
 
 // Guards every push/navigate/replace call in the app (both `router.push(...)`
 // and `useRouter().push(...)` resolve to the same expo-router singleton this
@@ -59,11 +59,11 @@ import { ensureRtlDirection } from '@/shared/utils/rtl';
 // scope, not inside RootLayout.
 installNavigationDebounce();
 
-// Persists RN's RTL flags on a fresh install and reloads once so the very
-// first launch renders RTL (instead of a mirrored LTR layout until the next
-// manual restart). Also module scope: before first paint, while the splash
-// still covers the screen.
-ensureRtlDirection();
+// Lays the app out in its language's direction (Arabic RTL, English LTR),
+// reloading once if RN's saved flags say otherwise, e.g. on a fresh install
+// (instead of a mirrored layout until the next manual restart). Also module
+// scope: before first paint, while the splash still covers the screen.
+ensureDirection();
 
 // Screen-transition performance + breadcrumbs. The nav container ref gets
 // registered on it once RootLayout mounts, below.

@@ -14,6 +14,7 @@ import Avatar from '@/shared/components/ui/Avatar';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { leadOrigin, LeadStatusChip, leadSubject } from './LeadParts';
 import LeadStatusSheet from './LeadStatusSheet';
@@ -99,7 +100,7 @@ export default function LeadDetailScreen() {
               <Text
                 testID="lead-name"
                 className="font-cairo-semibold text-[17px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {lead.customer.name}
               </Text>
@@ -115,14 +116,14 @@ export default function LeadDetailScreen() {
             >
               <Text
                 className="font-cairo-semibold text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {leadSubject(lead)}
               </Text>
               {leadOrigin(lead) && (
                 <Text
                   className="font-cairo text-[12px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {leadOrigin(lead)}
                 </Text>
@@ -132,7 +133,7 @@ export default function LeadDetailScreen() {
             <View className="gap-2">
               <Text
                 className="font-cairo-semibold text-[14px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {LEADS_TEXT.history}
               </Text>
@@ -193,14 +194,14 @@ function ActivityRow({ activity: a }: { activity: LeadActivity }) {
       <View className="flex-row items-center justify-between gap-2">
         <Text
           className="flex-1 font-cairo-medium text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>
         <Text className="font-cairo text-[12px] text-[#6B6A6A]">{formatTimeAgo(a.at)}</Text>
       </View>
       {a.note && (
-        <Text className="font-cairo text-[13px] text-[#6B6A6A]" style={{ writingDirection: 'rtl' }}>
+        <Text className="font-cairo text-[13px] text-[#6B6A6A]" style={CONTENT_TEXT}>
           {a.note}
         </Text>
       )}

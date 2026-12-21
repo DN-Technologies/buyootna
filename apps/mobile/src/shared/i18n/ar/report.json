@@ -1,0 +1,12 @@
+{
+  "fraudOrScam": "احتيال أو نصب",
+  "incorrectInformation": "معلومات غير صحيحة",
+  "abusiveOrInappropriateBehavior": "سلوك مسيء أو غير لائق",
+  "impersonation": "انتحال شخصية",
+  "other": "أخرى",
+  "report": "الإبلاغ",
+  "reasonForReport": "سبب البلاغ",
+  "moreDetailsOptional": "تفاصيل إضافية (اختياري)",
+  "tellUsMoreAbout": "اكتب المزيد عن البلاغ...",
+  "sendReport": "إرسال البلاغ"
+}

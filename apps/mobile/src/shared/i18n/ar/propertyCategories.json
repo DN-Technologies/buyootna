@@ -1,0 +1,25 @@
+{
+  "category": {
+    "house": "بيت",
+    "apartment": "شقة",
+    "building": "عمارة",
+    "land": "أرض",
+    "commercial": "تجاري",
+    "investment": "استثماري",
+    "chalet": "شاليه",
+    "farm": "مزرعة",
+    "industrial": "صناعي",
+    "jakhour": "جاخور",
+    "office": "مكتب",
+    "villa": "فيلا",
+    "residential": "سكني",
+    "coastal": "ساحلي",
+    "private": "خاص",
+    "craft": "حرفي"
+  },
+  "rentalStatus": {
+    "fullyRented": "مؤجرة بالكامل",
+    "partlyRented": "مؤجرة جزئياً",
+    "notRented": "غير مؤجرة"
+  }
+}

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface StoryToastProps {
   message: string | null;
   bottom: number;
@@ -29,7 +31,7 @@ export default function StoryToast({ message, bottom, onHide }: StoryToastProps)
       <View className="rounded-full bg-[#2B2B2E]/95 px-4 py-2.5">
         <Text
           className="font-cairo-medium text-[14px] text-white"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {message}
         </Text>

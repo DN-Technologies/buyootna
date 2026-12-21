@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { formatRelativeMatchTime } from '@/features/individual/utils/alertCard';
+import { FORWARD_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface AlertDetailsActionsProps {
   matchCount?: number;
@@ -31,20 +32,20 @@ export default function AlertDetailsActions({
         <View className="items-start">
           <Text
             className="font-cairo-semibold text-[13px] text-[#15304D]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             العقارات المطابقة
           </Text>
           <Text
             className="font-cairo text-[12px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {matchCount > 0
               ? `${matchCount} تطابق · ${formatRelativeMatchTime(lastMatchedAt)}`
               : formatRelativeMatchTime(lastMatchedAt)}
           </Text>
         </View>
-        <Feather name="chevron-left" size={20} color="#15304D" />
+        <Feather name={FORWARD_CHEVRON} size={20} color="#15304D" />
       </TouchableOpacity>
 
       {/* [حذف] (Left) <---> [تعديل] (Right) */}
@@ -58,7 +59,7 @@ export default function AlertDetailsActions({
         >
           <Text
             className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تعديل
           </Text>
@@ -72,7 +73,7 @@ export default function AlertDetailsActions({
         >
           <Text
             className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             حذف
           </Text>

@@ -10,6 +10,7 @@ import { getAlertTitle } from '@/features/individual/utils/alertCard';
 import PropertyListItem from '@/shared/components/property/PropertyListItem';
 import PropertyListSkeleton from '@/shared/components/skeletons/PropertyListSkeleton';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 export default function AlertMatchesScreen() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function AlertMatchesScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
         <TouchableOpacity onPress={() => router.back()} className="w-8">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text
           numberOfLines={1}

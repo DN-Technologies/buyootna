@@ -23,6 +23,7 @@ import { getIdentityPlansRoute } from '@/shared/navigation/getIdentityHomeRoute'
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { exportInvoicesToPdf } from '@/shared/utils/invoiceExportHelper';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 import { confirmPdfSaved } from '@/shared/utils/savePdfToDevice';
 
 const TABS = [
@@ -163,7 +164,7 @@ export default function InvoicesScreen() {
           onPress={() => router.back()}
           className="w-8 items-end"
         >
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         {/* Title */}
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
