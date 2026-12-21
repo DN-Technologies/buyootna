@@ -1820,5 +1820,54 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-activity-days",
     },
+    {
+      id: "admin-two-step-sign-in",
+      title: {
+        en: "Admin portal: 2-step sign-in with an authenticator app, and an 8-hour portal session",
+        ar: "لوحة التحكم: التحقق بخطوتين بتطبيق مصادقة، وجلسة لوحة التحكم 8 ساعات",
+      },
+      priority: "P0",
+      story: {
+        en: "Super Admin plan P0-3 (owner decisions 2026-12-21). After the password, the portal swaps the app's 7-day token for its own 8-hour token (POST /admin/session); every /admin route needs that portal token, and signing in to the app still lasts 7 days. Any admin can set up 2-step from the top bar menu › «التحقق بخطوتين»: scan the QR code with an authenticator app (Google or Microsoft Authenticator), enter the first code, and save the 10 backup codes shown once. From then on, the portal asks for a 6-digit code (or a backup code) after the password. Five wrong codes lock it for 15 minutes, and a code can't be used twice. It ships optional: nobody is blocked. When the server's ADMIN_TWO_STEP_REQUIRED_FROM date comes, an admin without it can only reach the set-up page. An Owner can reset another admin's 2-step from «فريق الإدارة والأدوار» (with a reason, in سجل العمليات); if the only Owner loses both phone and codes, apps/api/prisma/manual-scripts/reset_admin_two_step.sql resets it on the server.",
+        ar: "خطة الإدارة العليا P0-3 (قرارات المالك 2026-12-21). بعد كلمة المرور تستبدل لوحة التحكم رمز التطبيق (7 أيام) برمزها الخاص لمدة 8 ساعات (POST /admin/session)؛ وكل مسارات /admin تحتاج هذا الرمز، ويبقى الدخول إلى التطبيق 7 أيام. ويستطيع أي مشرف إعداد التحقق بخطوتين من قائمة الشريط العلوي › «التحقق بخطوتين»: يمسح رمز QR بتطبيق مصادقة (Google أو Microsoft Authenticator)، ويدخل أول رمز، ويحفظ الرموز الاحتياطية العشرة التي تظهر مرة واحدة. وبعدها تطلب لوحة التحكم رمزاً من 6 أرقام (أو رمزاً احتياطياً) بعد كلمة المرور. وخمسة رموز خاطئة تقفله 15 دقيقة، ولا يُستخدم الرمز مرتين. ويصدر اختيارياً: لا يُمنع أحد. وعندما يحين تاريخ ADMIN_TWO_STEP_REQUIRED_FROM في الخادم، لا يصل المشرف الذي لم يفعّله إلا إلى صفحة الإعداد. ويستطيع المالك إعادة ضبط التحقق بخطوتين لمشرف آخر من «فريق الإدارة والأدوار» (مع السبب، في سجل العمليات)؛ وإذا فقد المالك الوحيد هاتفه والرموز معاً يعيد ضبطه apps/api/prisma/manual-scripts/reset_admin_two_step.sql في الخادم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "An admin without 2-step signs in with the password only, as before, and lands on the dashboard.",
+          "Set it up: QR and key shown, a wrong code is refused, the right one shows 10 backup codes (copy / download) and the admin carries on without signing in again.",
+          "Sign out and in: after the password the portal asks for the code; a right code opens the dashboard, a wrong one says «رمز التحقق غير صحيح».",
+          "A backup code works once; the second time it's refused, and «التحقق بخطوتين» shows 9 left.",
+          "Five wrong codes: «محاولات خاطئة كثيرة» for 15 minutes, even with a right code.",
+          "8 hours after signing in to the portal, the next action goes back to the sign-in page; the app on the same account stays signed in.",
+          "Owner: «فريق الإدارة والأدوار» shows each admin's 2-step; «إعادة ضبط التحقق بخطوتين» asks for a reason and the entry appears in سجل العمليات. A non-Owner gets 403.",
+          "Every step is in سجل العمليات: دخول لوحة التحكم, تفعيل التحقق بخطوتين, رمز تحقق بخطوتين خاطئ, استخدام رمز احتياطي, إعادة ضبط التحقق بخطوتين.",
+        ],
+        ar: [
+          "المشرف الذي لم يفعّل التحقق بخطوتين يدخل بكلمة المرور فقط كما كان، ويصل إلى لوحة التحكم.",
+          "الإعداد: يظهر رمز QR والمفتاح، ويُرفض الرمز الخاطئ، ويُظهر الصحيح 10 رموز احتياطية (نسخ / تنزيل) ويتابع المشرف بلا دخول جديد.",
+          "اخرج وادخل: بعد كلمة المرور تطلب اللوحة الرمز؛ الرمز الصحيح يفتح لوحة التحكم، والخاطئ يقول «رمز التحقق غير صحيح».",
+          "الرمز الاحتياطي يعمل مرة واحدة؛ وفي المرة الثانية يُرفض، وتُظهر «التحقق بخطوتين» أنه بقي 9.",
+          "خمسة رموز خاطئة: «محاولات خاطئة كثيرة» لمدة 15 دقيقة، حتى مع رمز صحيح.",
+          "بعد 8 ساعات من دخول اللوحة يعود أول إجراء إلى صفحة الدخول؛ ويبقى التطبيق على الحساب نفسه مسجلاً.",
+          "المالك: يعرض «فريق الإدارة والأدوار» حالة التحقق بخطوتين لكل مشرف؛ و«إعادة ضبط التحقق بخطوتين» تطلب السبب ويظهر القيد في سجل العمليات. وغير المالك يحصل على 403.",
+          "كل خطوة في سجل العمليات: دخول لوحة التحكم، تفعيل التحقق بخطوتين، رمز تحقق بخطوتين خاطئ، استخدام رمز احتياطي، إعادة ضبط التحقق بخطوتين.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with a test admin: set up 2-step with Google Authenticator, sign out, sign in with a code, then with a backup code.",
+          "As Owner (with admin-v2-access on for you), reset the test admin's 2-step and check سجل العمليات.",
+          "On the dev server only: set ADMIN_TWO_STEP_REQUIRED_FROM to a past date and restart the API; an admin without 2-step lands on the set-up page and nothing else opens. Remove it afterwards.",
+          "Automated: pnpm --filter api test -- admin auth (two-step service, TOTP RFC 6238 vectors, AdminGuard, route permissions).",
+        ],
+        ar: [
+          "على admin.dev بمشرف تجريبي: فعّل التحقق بخطوتين بـ Google Authenticator، واخرج، وادخل برمز، ثم برمز احتياطي.",
+          "كمالك (مع تفعيل admin-v2-access لك)، أعد ضبط التحقق بخطوتين للمشرف التجريبي وراجع سجل العمليات.",
+          "على خادم التطوير فقط: اضبط ADMIN_TWO_STEP_REQUIRED_FROM بتاريخ مضى وأعد تشغيل الـ API؛ يصل المشرف الذي لم يفعّله إلى صفحة الإعداد ولا يفتح غيرها. ثم احذفه.",
+          "آلياً: pnpm --filter api test -- admin auth (خدمة التحقق بخطوتين، ومتجهات TOTP من RFC 6238، وAdminGuard، وصلاحيات المسارات).",
+        ],
+      },
+      updatedIn: "feat/admin-two-step",
+    },
   ],
 };
