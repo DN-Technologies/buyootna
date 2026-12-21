@@ -1,4 +1,5 @@
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
 import {
@@ -68,19 +69,19 @@ export type GovernorateAdSort =
 
 // Figma 4494:146425
 export const GOVERNORATE_FILTER_OPTIONS = [
-  { label: 'الكل', value: 'ALL' },
-  { label: 'نشطة', value: 'ACTIVE' },
-  { label: 'مميزة', value: 'FEATURED' },
-  { label: 'الاعلانات المخفية', value: 'HIDDEN' },
+  { label: t('common.all'), value: 'ALL' },
+  { label: t('officeApp.ads.filterActive'), value: 'ACTIVE' },
+  { label: t('officeApp.ads.filterFeatured'), value: 'FEATURED' },
+  { label: t('officeApp.ads.filterHidden'), value: 'HIDDEN' },
 ];
 
 // Figma 4494:146395
 export const GOVERNORATE_SORT_OPTIONS = [
-  { label: 'الكل', value: 'ALL' },
-  { label: 'الأحدث أولاً', value: 'NEWEST' },
-  { label: 'الأقدم أولاً', value: 'OLDEST' },
-  { label: 'السعر (من الأقل للأعلى)', value: 'PRICE_ASC' },
-  { label: 'السعر (من الأعلى للأقل)', value: 'PRICE_DESC' },
+  { label: t('common.all'), value: 'ALL' },
+  { label: t('activity.sort.newest'), value: 'NEWEST' },
+  { label: t('activity.sort.oldest'), value: 'OLDEST' },
+  { label: t('activity.sort.priceAscShort'), value: 'PRICE_ASC' },
+  { label: t('activity.sort.priceDescShort'), value: 'PRICE_DESC' },
 ];
 
 const publishedAt = (item: ActivityItem) =>
@@ -145,9 +146,9 @@ export const areasOf = (governorateId: string) => AREAS[governorateId] ?? [];
 
 /** «تم البيع» / «تم التأجير» / «تمت المبادلة», for the ad's deal. */
 export function markDoneLabel(item: Pick<ActivityItem, 'listingType'>) {
-  if (item.listingType === 'RENT') return 'تم التأجير';
-  if (item.listingType === 'EXCHANGE') return 'تمت المبادلة';
-  return 'تم البيع';
+  if (item.listingType === 'RENT') return t('officeApp.ads.rented');
+  if (item.listingType === 'EXCHANGE') return t('officeApp.ads.exchanged');
+  return t('officeApp.ads.sold');
 }
 
 /** «1.4K»: the total views tile (Figma 4494:145538). */

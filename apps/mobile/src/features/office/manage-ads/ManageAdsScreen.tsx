@@ -18,6 +18,7 @@ import {
   useOfficeProperties,
 } from '@/features/office/properties/useOfficeProperties';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ManageAdsEmpty from './ManageAdsEmpty';
@@ -68,7 +69,7 @@ export default function ManageAdsScreen() {
             className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            تعذر تحميل الإعدادات. تحقق من الاتصال وحاول مرة أخرى.
+            {t('officeApp.manage.loadFailed')}
           </Text>
           <TouchableOpacity
             testID="manage-ads-retry"
@@ -80,7 +81,7 @@ export default function ManageAdsScreen() {
             className="h-11 items-center justify-center rounded-[24px] bg-[#15304D] px-8"
           >
             <Text className="font-cairo-semibold text-[14px] text-white">
-              إعادة المحاولة
+              {t('common.retry')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -108,37 +109,37 @@ export default function ManageAdsScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 40, gap: 24 }}
       >
-        <ManageAdsSection title="التواصل">
+        <ManageAdsSection title={t('officeApp.manage.contact')}>
           <ManageAdsSwitchRow
             testID="manage-ads-call"
-            title="السماح بالاتصال المباشر"
+            title={t('officeApp.manage.allowCalls')}
             value={settings.allowCall}
             onValueChange={(value) => ads.change('allowCall', value)}
           />
         </ManageAdsSection>
 
-        <ManageAdsSection title="الاشعارات">
+        <ManageAdsSection title={t('officeApp.manage.notifications')}>
           <ManageAdsSwitchRow
             testID="manage-ads-expiry"
-            title="اقتراب انتهاء الإعلان"
+            title={t('officeApp.manage.expiring')}
             value={settings.notifyExpiry}
             onValueChange={(value) => ads.change('notifyExpiry', value)}
           />
           <ManageAdsSwitchRow
             testID="manage-ads-messages"
-            title="رسائل جديدة"
+            title={t('officeApp.manage.newMessages')}
             value={settings.notifyMessages}
             onValueChange={(value) => ads.change('notifyMessages', value)}
           />
         </ManageAdsSection>
 
         {data.ads.length > 0 && (
-          <ManageAdsSection title="اجراءات اضافية">
+          <ManageAdsSection title={t('officeApp.moreActions')}>
             <View>
               {shownIds.length > 0 && (
                 <ManageAdsActionRow
                   testID="manage-ads-hide-all"
-                  title="اخفاء جميع الاعلانات"
+                  title={t('officeApp.ads.hideAll')}
                   icon={
                     <Image
                       source={require('@/assets/icons/manage-ads/hide.svg')}
@@ -147,24 +148,24 @@ export default function ManageAdsScreen() {
                   }
                   disabled={bulk.isWorking}
                   onPress={() =>
-                    ask({ kind: 'hideAll', scope: 'all' }, shownIds, 'hide', 'تم إخفاء الإعلانات')
+                    ask({ kind: 'hideAll', scope: 'all' }, shownIds, 'hide', t('officeApp.ads.hidden'))
                   }
                 />
               )}
               {hiddenIds.length > 0 && (
                 <ManageAdsActionRow
                   testID="manage-ads-show-hidden"
-                  title="اظهار الاعلانات المخفية"
+                  title={t('officeApp.ads.showHidden')}
                   icon={<ShowEyeIcon size={16} color="#111111" />}
                   disabled={bulk.isWorking}
                   onPress={() =>
-                    ask({ kind: 'showHidden' }, hiddenIds, 'show', 'تم إظهار الإعلانات')
+                    ask({ kind: 'showHidden' }, hiddenIds, 'show', t('officeApp.ads.shown'))
                   }
                 />
               )}
               <ManageAdsActionRow
                 testID="manage-ads-delete-all"
-                title="حذف الكل"
+                title={t('officeApp.deleteAll')}
                 danger
                 icon={
                   <Image
@@ -178,7 +179,7 @@ export default function ManageAdsScreen() {
                     { kind: 'deleteAll', scope: 'all' },
                     data.ads.map((ad) => ad.id),
                     'delete',
-                    'تم حذف الإعلانات',
+                    t('officeApp.ads.deleted'),
                   )
                 }
               />
@@ -196,7 +197,7 @@ export default function ManageAdsScreen() {
           <TouchableOpacity
             testID="manage-ads-back"
             accessibilityRole="button"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             onPress={() => router.back()}
             className="h-8 w-8 items-center justify-center rounded-full"
           >
@@ -206,7 +207,7 @@ export default function ManageAdsScreen() {
             />
           </TouchableOpacity>
           <Text className="flex-1 text-center font-cairo-semibold text-[18px] leading-[23px] text-[#111111]">
-            ادارة الاعلانات
+            {t('officeApp.manage.title')}
           </Text>
           <View className="w-8" />
         </View>

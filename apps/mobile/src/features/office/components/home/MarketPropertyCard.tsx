@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { AreaIcon, LocationIcon } from '@/assets/icons/home/property';
 import { hasExchangeYears } from '@/shared/components/property/ExchangeYears';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicTypeLabel } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -74,7 +75,7 @@ export default function MarketPropertyCard({
                 className="h-5 w-[57px] items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px]"
               >
                 <Text className="font-almarai text-[12px] text-[#111111]">
-                  مميز
+                  {t('activity.ads.featured')}
                 </Text>
               </SafeLinearGradient>
             ) : null}
@@ -88,7 +89,7 @@ export default function MarketPropertyCard({
                   {formatNumber(price)}
                 </Text>
                 <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
-                  د.ك
+                  {t('more.kwd')}
                 </Text>
               </>
             ) : (
@@ -96,7 +97,7 @@ export default function MarketPropertyCard({
                 className="font-cairo-semibold text-[18px] leading-[26px] text-[#15304D]"
                 style={TEXT_DIR}
               >
-                السعر غير معلن
+                {t('discover.property.noPrice')}
               </Text>
             )}
           </View>
@@ -104,9 +105,9 @@ export default function MarketPropertyCard({
 
         {showYears && (
           <View className="flex-row items-center gap-2">
-            <Year value={`طلب ${property.requestYear}`} />
+            <Year value={t('officeApp.market.requestYear', { year: property.requestYear })} />
             <Text className="font-cairo-medium text-[14px] text-[#111111]">
-              مع
+              {t('officeApp.market.with')}
             </Text>
             <Year value={String(property.requiredYear)} />
           </View>
@@ -130,7 +131,7 @@ export default function MarketPropertyCard({
                 className="font-cairo text-[14px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                {`${formatNumber(property.area)} م2`}
+                {t('officeApp.market.area', { n: formatNumber(property.area) })}
               </Text>
             </View>
           )}
@@ -143,14 +144,14 @@ export default function MarketPropertyCard({
                 className="font-cairo text-[14px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                مدخول العقار
+                {t('activity.favorites.income')}
               </Text>
               <View className="flex-row items-baseline gap-1">
                 <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
                   {formatNumber(income)}
                 </Text>
                 <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
-                  د.ك
+                  {t('more.kwd')}
                 </Text>
               </View>
             </View>
@@ -164,7 +165,7 @@ export default function MarketPropertyCard({
           className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]"
           style={TEXT_DIR}
         >
-          تفاصيل
+          {t('officeApp.market.details')}
         </Text>
       </View>
     </TouchableOpacity>

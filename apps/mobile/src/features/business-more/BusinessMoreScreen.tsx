@@ -21,6 +21,7 @@ import CompanyVerificationAction from '@/features/company/verification/CompanyVe
 import ProfileHeaderCardSkeleton from '@/shared/components/skeletons/ProfileHeaderCardSkeleton';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
@@ -87,8 +88,8 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
   const typeLabel = activeIdentity
     ? getTypeLabel(activeIdentity.type)
     : isOffice
-      ? 'مكتب'
-      : 'شركة';
+      ? t('officeApp.more.office')
+      : t('auth.accountType.company');
   const go = (path: string) => () => router.push(path as never);
 
   return (
@@ -121,34 +122,34 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
         )}
 
         <View className="mt-5 gap-5 px-4">
-          <MoreSection title="الحساب والاشتراك">
+          <MoreSection title={t('officeApp.more.account')}>
             <MoreRow
               icon="plans"
-              title="الباقات"
+              title={t('officeApp.more.plans')}
               onPress={go(isOffice ? '/plans' : '/company-plans')}
             />
             <MoreRow
               icon="balance"
-              title="رصيد الحساب"
+              title={t('officeApp.more.balance')}
               onPress={go(
                 isOffice ? '/account-balance' : '/company-account-balance',
               )}
             />
-            <MoreRow icon="invoices" title="الفواتير" onPress={go('/invoices')} />
+            <MoreRow icon="invoices" title={t('officeApp.more.invoices')} onPress={go('/invoices')} />
             {!isOffice && (
               <MoreRow
                 Icon={ServiceInvoicesIcon}
-                title="فواتير الخدمات"
+                title={t('officeApp.more.serviceInvoices')}
                 onPress={go('/company-service-invoices')}
               />
             )}
           </MoreSection>
 
-          <MoreSection title="ادارة الأعمال">
+          <MoreSection title={t('officeApp.more.business')}>
             {isOffice && (
               <MoreRow
                 icon="ads"
-                title="الاعلانات"
+                title={t('office.ads')}
                 testID="more-ads"
                 // «ادارة الاعلانات», not the عقارات tab (QA)
                 onPress={go('/(office)/(more)/office-manage-ads')}
@@ -156,7 +157,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             )}
             <MoreRow
               icon="services"
-              title="الخدمات"
+              title={t('office.services')}
               // Each its own: an office has no «التخصص»
               onPress={go(
                 isOffice
@@ -166,7 +167,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             />
             <MoreRow
               icon="serviceRequests"
-              title="طلبات الخدمات"
+              title={t('officeApp.more.serviceRequests')}
               testID="more-service-requests"
               // The requests sent to it: the company's tab; an office's page
               onPress={go(
@@ -176,7 +177,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             {!isOffice && (
               <MoreRow
                 Icon={PortfolioIcon}
-                title="معرض الأعمال"
+                title={t('officeApp.more.portfolio')}
                 onPress={go('/company-projects')}
               />
             )}
@@ -185,41 +186,41 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             {(!isOffice || bstoriesOn) && (
               <MoreRow
                 Icon={ClientsIcon}
-                title="قائمة العملاء"
+                title={t('officeApp.more.clients')}
                 onPress={go('/company-clients')}
               />
             )}
             {bstoriesOn && (
               <MoreRow
                 Icon={DealsIcon}
-                title="العملاء المحتملون"
+                title={t('officeApp.more.leads')}
                 onPress={go('/leads')}
               />
             )}
             {bstoriesOn && (
-              <MoreRow Icon={ChatIcon} title="الأسئلة" onPress={go('/questions')} />
+              <MoreRow Icon={ChatIcon} title={t('officeApp.more.questions')} onPress={go('/questions')} />
             )}
             {bstoriesOn && (
               <MoreRow
                 Icon={CalendarClockIcon}
-                title="أوقات المعاينة"
+                title={t('officeApp.more.viewingTimes')}
                 onPress={go('/viewing-hours')}
               />
             )}
           </MoreSection>
 
-          <MoreSection title="التقييمات">
+          <MoreSection title={t('officeApp.more.reviews')}>
             <MoreRow
               icon="star"
-              title="التقييمات والمراجعات"
+              title={t('officeApp.more.reviewsTitle')}
               onPress={go('/reviews')}
             />
           </MoreSection>
 
-          <MoreSection title="نشاطي">
+          <MoreSection title={t('officeApp.more.activity')}>
             <MoreRow
               Icon={ChatIcon}
-              title="المحادثات"
+              title={t('officeApp.more.chats')}
               badgeCount={unreadChatCount}
               onPress={go(
                 isOffice ? '/(office)/office-chats' : '/(company)/company-chats',
@@ -227,15 +228,15 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             />
             <MoreRow
               Icon={SavedIcon}
-              title={isOffice ? 'المفضلة' : 'المحفوظات'}
+              title={isOffice ? t('activity.favorites.title') : t('officeApp.more.saved')}
               onPress={go('/favorites')}
             />
           </MoreSection>
 
-          <MoreSection title="الإعدادات">
+          <MoreSection title={t('officeApp.more.settings')}>
             <MoreRow
               icon="settings"
-              title="اعدادات الحساب"
+              title={t('officeApp.more.accountSettings')}
               onPress={go('/settings')}
             />
           </MoreSection>
@@ -250,7 +251,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
           >
             <Image source={LOGOUT_ICON} style={{ width: 16, height: 16 }} />
             <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#9C1E28]">
-              تسجيل الخروج
+              {t('officeApp.more.logout')}
             </Text>
           </TouchableOpacity>
 
@@ -258,7 +259,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
             className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#A0A0A0]"
             style={TEXT_DIR}
           >
-            تم انشاء وتطوير التطبيق بواسطة دار النخبة
+            {t('officeApp.more.credit')}
           </Text>
         </View>
       </ScrollView>

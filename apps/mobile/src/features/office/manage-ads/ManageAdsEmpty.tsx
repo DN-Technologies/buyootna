@@ -1,4 +1,5 @@
 import ManageEmptyState from '@/features/office/components/ManageEmptyState';
+import { t } from '@/shared/i18n';
 
 /**
  * «ابدأ بنشر أول عقار» (Figma 11120:178533 with no package, 11120:178549
@@ -18,15 +19,15 @@ export default function ManageAdsEmpty({
       testID="manage-ads-empty"
       icon={require('@/assets/icons/manage-ads/megaphone.svg')}
       narrow={hasPackage}
-      title="ابدأ بنشر أول عقار"
+      title={t('officeApp.manage.emptyTitle')}
       text={
         hasPackage
-          ? 'لديك باقة جاهزة للنشر، أضف أول إعلان لبدء الوصول للعملاء.'
-          : 'قم بشراء باقة اعلانات وأنشئ إعلانك الأول لبدء استقبال العملاء وإدارة عقاراتك بسهولة.'
+          ? t('officeApp.manage.emptyHasPlan')
+          : t('officeApp.manage.emptyNoPlan')
       }
-      action={hasPackage ? 'إضافة إعلان' : 'استعرض الباقات'}
+      action={hasPackage ? t('more.balance.addAd') : t('officeApp.manage.browsePlans')}
       onAction={hasPackage ? onAdd : onBrowsePlans}
-      hint="ستظهر الاعدادات بعد إضافة أول اعلان"
+      hint={t('officeApp.manage.settingsAfterAd')}
     />
   );
 }

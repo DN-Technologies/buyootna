@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { EDIT_ICONS } from './icons';
@@ -65,7 +66,7 @@ export default function PhoneCodeHint({
           className="flex-1 font-cairo-bold text-[13px] leading-[15.6px] text-[#15304D]"
           style={TEXT_DIR}
         >
-          جاري ارسال رمز التحقق...
+          {t('officeApp.profile.sendingCode')}
         </Text>
       </View>
     );
@@ -88,7 +89,7 @@ export default function PhoneCodeHint({
         }`}
         style={TEXT_DIR}
       >
-        ارسال رمز التحقق
+        {t('officeApp.profile.sendCode')}
       </Text>
     </TouchableOpacity>
   );

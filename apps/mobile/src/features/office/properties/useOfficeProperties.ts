@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { officeService } from '@/shared/api/office.service';
 import { useMyActivity } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -63,7 +64,7 @@ export function useOfficeBulkActions() {
         await refresh();
         return true;
       } catch (error) {
-        showAlert('خطأ', getApiErrorMessage(error, 'تعذر تنفيذ العملية'));
+        showAlert(t('common.error'), getApiErrorMessage(error, t('officeApp.actionFailed')));
         return false;
       } finally {
         setIsWorking(false);
@@ -79,7 +80,7 @@ export function useOfficeBulkActions() {
         await refresh();
         return true;
       } catch (error) {
-        showAlert('خطأ', getApiErrorMessage(error, 'تعذر نقل الإعلان'));
+        showAlert(t('common.error'), getApiErrorMessage(error, t('officeApp.ads.moveFailed')));
         return false;
       }
     },

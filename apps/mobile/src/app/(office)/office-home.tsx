@@ -30,6 +30,7 @@ import StoryStudio from '@/features/stories/studio/StoryStudio';
 import type { BusinessHomeMode } from '@/features/stories/studio/StudioModeSwitch';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import FadeLayer from '@/shared/components/ui/FadeLayer';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -122,7 +123,7 @@ export default function OfficeHomeScreen() {
                   className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
                   style={TEXT_DIR}
                 >
-                  {home.dashboardError ?? 'فشل في تحميل البيانات'}
+                  {home.dashboardError ?? t('officeApp.loadFailed')}
                 </Text>
                 <TouchableOpacity
                   onPress={() => home.refetch()}
@@ -130,7 +131,7 @@ export default function OfficeHomeScreen() {
                   accessibilityRole="button"
                 >
                   <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                    إعادة المحاولة
+                    {t('common.retry')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -150,7 +151,7 @@ export default function OfficeHomeScreen() {
                 {/* اعلانات المكتب: its ads, or how to get its first one up */}
                 <ContentContainer className="mt-6 px-4">
                   <OfficeSectionHeader
-                    title="اعلانات المكتب"
+                    title={t('officeApp.home.ads')}
                     onPressAction={
                       dashboard.listings.length
                         ? () => router.push('/(office)/office-properties')
@@ -200,7 +201,7 @@ export default function OfficeHomeScreen() {
                   <>
                     <ContentContainer className="mt-6 px-4">
                       <OfficeSectionHeader
-                        title="الخدمات"
+                        title={t('office.services')}
                         onPressAction={() => router.push(EDIT_PROFILE)}
                       />
                     </ContentContainer>
@@ -220,7 +221,7 @@ export default function OfficeHomeScreen() {
                   <>
                     <ContentContainer className="mt-6 px-4">
                       <OfficeSectionHeader
-                        title="عقارات السوق"
+                        title={t('officeApp.market.title')}
                         // The whole market, by deal type (Figma 4494:147645)
                         onPressAction={() => router.push('/(office)/office-market')}
                       />

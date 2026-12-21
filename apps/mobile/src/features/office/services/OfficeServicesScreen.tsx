@@ -17,6 +17,7 @@ import {
   ManageAdsSection,
 } from '@/features/office/manage-ads/ManageAdsRows';
 import type { OfficeService } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { presentSheet } from '@/shared/utils/presentSheet';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -48,7 +49,7 @@ function ServiceCard({
         <ServiceSwitch
           large
           testID={`office-service-switch-${service.id}`}
-          accessibilityLabel={`ظهور ${service.title}`}
+          accessibilityLabel={t('officeApp.services.visibility', { name: service.title })}
           value={!service.isHidden}
           disabled={disabled}
           onValueChange={onToggle}
@@ -70,7 +71,7 @@ function ServiceCard({
         className="self-start px-1 py-1.5"
       >
         <Text className="font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#15304D]">
-          ادارة الخدمة
+          {t('officeApp.manageServiceAlt')}
         </Text>
       </TouchableOpacity>
     </View>
@@ -95,9 +96,9 @@ export default function OfficeServicesScreen() {
   // ⋮ and «اجراءات اضافية» offer the same two
   const visibility =
     active > 0
-      ? { label: 'اخفاء جميع الخدمات', onPress: () => presentSheet(hideRef) }
+      ? { label: t('officeApp.services.hideAll'), onPress: () => presentSheet(hideRef) }
       : {
-          label: 'اظهار جميع الخدمات',
+          label: t('officeApp.services.showAll'),
           onPress: () => void change.setAllHidden(false),
         };
   const askDeleteAll = () => presentSheet(deleteRef);
@@ -105,14 +106,14 @@ export default function OfficeServicesScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white">
       <CompanyFormHeader
-        title="ادارة الخدمات"
+        title={t('officeApp.services.title')}
         onBack={() => router.back()}
         trailing={
           hasAny ? (
             <TouchableOpacity
               testID="office-services-menu-button"
               accessibilityRole="button"
-              accessibilityLabel="خيارات"
+              accessibilityLabel={t('common.options')}
               activeOpacity={0.7}
               onPress={() => setMenuOpen(true)}
               className="h-8 w-8 items-center justify-center rounded-full"
@@ -129,11 +130,11 @@ export default function OfficeServicesScreen() {
         <ManageEmptyState
           testID="office-services-empty"
           icon={require('@/assets/icons/services/empty-services.svg')}
-          title="ابدأ بإضافة خدماتك العقارية"
-          text="فعّل خدمات البحث والاستشارات العقارية لاستقبال طلبات العملاء."
-          action="اضافة خدمة"
+          title={t('officeApp.services.emptyTitle')}
+          text={t('officeApp.services.emptyBody')}
+          action={t('officeApp.addService')}
           onAction={add}
-          hint="ستظهر الاعدادات بعد إضافة أول خدمة"
+          hint={t('officeApp.services.settingsAfter')}
         />
       ) : (
         <>
@@ -167,7 +168,7 @@ export default function OfficeServicesScreen() {
               ))}
             </View>
 
-            <ManageAdsSection title="اجراءات اضافية">
+            <ManageAdsSection title={t('officeApp.moreActions')}>
               <View>
                 <ManageAdsActionRow
                   testID="office-services-visibility"
@@ -187,7 +188,7 @@ export default function OfficeServicesScreen() {
                 />
                 <ManageAdsActionRow
                   testID="office-services-delete-all"
-                  title="حذف الكل"
+                  title={t('officeApp.deleteAll')}
                   danger
                   icon={
                     <Image
@@ -202,7 +203,7 @@ export default function OfficeServicesScreen() {
             </ManageAdsSection>
           </ScrollView>
           <View className="bg-white px-4 py-3">
-            <CompanySubmitButton label="اضافة خدمة" disabled={false} onPress={add} />
+            <CompanySubmitButton label={t('officeApp.addService')} disabled={false} onPress={add} />
           </View>
         </>
       )}
@@ -214,7 +215,7 @@ export default function OfficeServicesScreen() {
         options={[
           { ...visibility, testID: 'office-services-menu-visibility' },
           {
-            label: 'حذف الكل',
+            label: t('officeApp.deleteAll'),
             onPress: askDeleteAll,
             testID: 'office-services-menu-delete',
             danger: true,

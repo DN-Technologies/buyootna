@@ -5,6 +5,7 @@ import AdImageGallery from '@/features/individual/components/activity/ads/AdImag
 import { featuredBadgeLabel } from '@/features/office/components/home/OfficeListingCard';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   formatArabicDate,
@@ -21,7 +22,7 @@ function Badge({ ad }: { ad: ActivityItem }) {
   if (ad.isHidden) {
     return (
       <View className={`${corners} bg-[#F4F8EE]`}>
-        <Text className={text}>اعلان مخفي</Text>
+        <Text className={text}>{t('officeApp.ads.hiddenAd')}</Text>
       </View>
     );
   }
@@ -50,7 +51,7 @@ function Badge({ ad }: { ad: ActivityItem }) {
       end={{ x: 0, y: 1 }}
       className={corners}
     >
-      <Text className={text}>نشط</Text>
+      <Text className={text}>{t('officeApp.ads.active')}</Text>
     </SafeLinearGradient>
   );
 }
@@ -162,12 +163,12 @@ export default function OfficeAdCard({
                       {formatNumber(ad.price)}
                     </Text>
                     <Text className="font-cairo-semibold text-[12px] leading-[15px] text-[#15304D]">
-                      د.ك
+                      {t('more.kwd')}
                     </Text>
                   </>
                 ) : (
                   <Text className="font-cairo-semibold text-[18px] leading-[26px] text-[#15304D]">
-                    السعر غير معلن
+                    {t('discover.property.noPrice')}
                   </Text>
                 )}
               </View>
@@ -178,11 +179,11 @@ export default function OfficeAdCard({
           </View>
 
           <View className="flex-row items-center rounded-[6px] bg-[#F9FAFE] px-3" style={{ gap: 8 }}>
-            <Stat label="عدد المشاهدات" value={ad.views ?? 0} muted={muted} />
+            <Stat label={t('officeApp.ads.views')} value={ad.views ?? 0} muted={muted} />
             <Divider />
-            <Stat label="مرات الحفظ" value={ad.favoritesCount ?? 0} muted={muted} />
+            <Stat label={t('officeApp.ads.saves')} value={ad.favoritesCount ?? 0} muted={muted} />
             <Divider />
-            <Stat label="عدد التواصل" value={ad.chatsCount ?? 0} muted={muted} />
+            <Stat label={t('officeApp.ads.contacts')} value={ad.chatsCount ?? 0} muted={muted} />
           </View>
         </View>
       </TouchableOpacity>

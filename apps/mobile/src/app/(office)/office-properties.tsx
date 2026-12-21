@@ -31,6 +31,7 @@ import {
 } from '@/features/office/properties/useOfficeProperties';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { t } from '@/shared/i18n';
 
 /** «عقارات المكتب»: the office's own ads (Figma 4494:145517 / 145794). */
 export default function OfficePropertiesScreen() {
@@ -75,9 +76,9 @@ export default function OfficePropertiesScreen() {
             ? [
                 {
                   key: 'hide-all',
-                  label: 'اخفاء جميع الاعلانات',
+                  label: t('officeApp.ads.hideAll'),
                   onPress: () =>
-                    ask({ kind: 'hideAll', scope: 'all' }, shownIds, 'hide', 'تم إخفاء الإعلانات'),
+                    ask({ kind: 'hideAll', scope: 'all' }, shownIds, 'hide', t('officeApp.ads.hidden')),
                 },
               ]
             : []),
@@ -85,9 +86,9 @@ export default function OfficePropertiesScreen() {
             ? [
                 {
                   key: 'show-hidden',
-                  label: 'اظهار الاعلانات المخفية',
+                  label: t('officeApp.ads.showHidden'),
                   onPress: () =>
-                    ask({ kind: 'showHidden' }, hiddenIds, 'show', 'تم إظهار الإعلانات'),
+                    ask({ kind: 'showHidden' }, hiddenIds, 'show', t('officeApp.ads.shown')),
                 },
               ]
             : []),
@@ -95,14 +96,14 @@ export default function OfficePropertiesScreen() {
             ? [
                 {
                   key: 'delete-all',
-                  label: 'حذف الكل',
+                  label: t('officeApp.deleteAll'),
                   danger: true,
                   onPress: () =>
                     ask(
                       { kind: 'deleteAll', scope: 'all' },
                       data.ads.map((ad) => ad.id),
                       'delete',
-                      'تم حذف الإعلانات',
+                      t('officeApp.ads.deleted'),
                     ),
                 },
               ]
@@ -112,14 +113,14 @@ export default function OfficePropertiesScreen() {
         ? [
             {
               key: 'delete-drafts',
-              label: 'حذف جميع المسودات',
+              label: t('officeApp.ads.deleteDrafts'),
               danger: true,
               onPress: () =>
                 ask(
                   { kind: 'deleteDrafts' },
                   data.drafts.map((d) => d.id),
                   'delete',
-                  'تم حذف المسودات',
+                  t('officeApp.ads.draftsDeleted'),
                 ),
             },
           ]
@@ -134,16 +135,16 @@ export default function OfficePropertiesScreen() {
   };
 
   const tabs = [
-    { id: 'ads' as const, label: 'الاعلانات' },
-    { id: 'drafts' as const, label: `المسودات (${data.drafts.length})` },
-    { id: 'archived' as const, label: 'المؤرشفة' },
+    { id: 'ads' as const, label: t('office.ads') },
+    { id: 'drafts' as const, label: t('officeApp.draftsCount', { n: data.drafts.length }) },
+    { id: 'archived' as const, label: t('officeApp.ads.archived') },
   ];
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <ContentContainer className="flex-1">
         <OfficePropertiesHeader
-          title="عقارات المكتب"
+          title={t('officeApp.ads.title')}
           onAddPress={addAd}
           onMenuPress={menuItems.length ? () => setMenuOpen(true) : undefined}
         />
@@ -180,7 +181,7 @@ export default function OfficePropertiesScreen() {
           ) : tab === 'drafts' ? (
             <View className="px-4">
               {data.drafts.length === 0 ? (
-                <OfficeEmptyState message="لا توجد مسودات حالياً" />
+                <OfficeEmptyState message={t('officeApp.ads.noDrafts')} />
               ) : (
                 data.drafts.map((draft) => (
                   <DraftAdCard
@@ -195,7 +196,7 @@ export default function OfficePropertiesScreen() {
           ) : (
             <View className="px-4">
               {data.archived.length === 0 ? (
-                <OfficeEmptyState message="لا توجد إعلانات مؤرشفة حالياً" />
+                <OfficeEmptyState message={t('officeApp.ads.noArchived')} />
               ) : (
                 data.archived.map((ad) => (
                   <ArchivedAdCard

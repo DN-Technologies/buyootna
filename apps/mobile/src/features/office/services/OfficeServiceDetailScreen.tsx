@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import ServiceSwitch from '@/features/company/components/services/ServiceSwitch';
+import { t } from '@/shared/i18n';
 import { presentSheet } from '@/shared/utils/presentSheet';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -25,7 +26,7 @@ export default function OfficeServiceDetailScreen() {
   if (!service) {
     return (
       <SafeAreaView className="flex-1 bg-white">
-        <CompanyFormHeader title="ادارة الخدمة" onBack={() => router.back()} />
+        <CompanyFormHeader title={t('officeApp.manageServiceAlt')} onBack={() => router.back()} />
         {services ? null : (
           <ServiceLoadState failed={!!error} onRetry={() => void refetch()} />
         )}
@@ -35,21 +36,21 @@ export default function OfficeServiceDetailScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      <CompanyFormHeader title={`خدمة ${service.title}`} onBack={() => router.back()} />
+      <CompanyFormHeader title={t('officeApp.services.titled', { name: service.title })} onBack={() => router.back()} />
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24, gap: 20 }}>
         <View className="flex-row items-center gap-3 rounded-[8px] bg-[#F5F7F9] p-3">
           <View className="flex-1 gap-1">
             <Text className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]" style={TEXT_DIR}>
-              حالة ظهور الخدمة
+              {t('officeApp.services.visibilityTitle')}
             </Text>
             <Text className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]" style={TEXT_DIR}>
-              إطفاء الزر يخفي الخدمة مؤقتاً دون حذفها
+              {t('officeApp.services.visibilityHint')}
             </Text>
           </View>
           <ServiceSwitch
             large
             testID="office-service-visible"
-            accessibilityLabel="حالة ظهور الخدمة"
+            accessibilityLabel={t('officeApp.services.visibilityTitle')}
             value={!service.isHidden}
             disabled={busy}
             onValueChange={(visible) => void update(service.id, { isHidden: !visible })}
@@ -72,7 +73,7 @@ export default function OfficeServiceDetailScreen() {
           }
           className="h-12 flex-1 items-center justify-center rounded-[24px] bg-[#15304D]"
         >
-          <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">تعديل</Text>
+          <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">{t('officeApp.edit')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           testID="office-service-delete"
@@ -82,7 +83,7 @@ export default function OfficeServiceDetailScreen() {
           onPress={() => presentSheet(deleteRef)}
           className="h-12 flex-1 items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white"
         >
-          <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#9C1E28]">حذف</Text>
+          <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#9C1E28]">{t('officeApp.delete')}</Text>
         </TouchableOpacity>
       </View>
 

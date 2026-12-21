@@ -4,14 +4,15 @@ import {
   localPhone,
   usePhoneVerification,
 } from '@/shared/hooks/verification/usePhoneVerification';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import type { ToastKind } from './EditProfileToast';
 import type { PhoneCodeState } from './PhoneCodeHint';
 
 export const PHONE_NOT_VERIFIED_MESSAGE =
-  'يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.';
-export const PHONE_VERIFIED_MESSAGE = 'تم التحقق من رقم الهاتف بنجاح.';
+  t('officeApp.profile.verifyBeforeSave');
+export const PHONE_VERIFIED_MESSAGE = t('officeApp.profile.phoneVerified');
 
 const toKuwait = (local: string) => `+965${local}`;
 

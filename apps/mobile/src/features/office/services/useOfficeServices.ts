@@ -6,6 +6,7 @@ import {
   officeService,
   type OfficeServicePatch,
 } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -33,7 +34,7 @@ export function useOfficeServices() {
       void queryClient.invalidateQueries({ queryKey: ['office', officeId] });
       return true;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر حفظ التغيير، حاول مرة أخرى'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('officeApp.saveFailed')));
       return false;
     } finally {
       setBusy(false);

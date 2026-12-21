@@ -36,6 +36,13 @@ const FINISHED = [
   // Phase 4, slice 3: the individual's screens
   'src/app/(individual)',
   'src/features/individual',
+  // Phase 4, slice 4: the office's screens and the business menu/profile
+  'src/app/(office)',
+  'src/app/office',
+  'src/app/office-governorate',
+  'src/features/office',
+  'src/features/business-more',
+  'src/features/business-edit-profile',
   ...[
     'auth',
     'avatar-pill',

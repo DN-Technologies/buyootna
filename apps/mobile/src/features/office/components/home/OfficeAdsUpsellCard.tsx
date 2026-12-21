@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { AdFreeIcon } from '@/assets/icons/office-home';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OfficeAdsUpsellCardProps {
@@ -13,19 +14,19 @@ interface OfficeAdsUpsellCardProps {
 
 const COPY = {
   buy: {
-    body: 'اشترك في باقة الإعلانات للوصول إلى المزيد من العملاء وعرض عقاراتك داخل التطبيق',
-    cta: 'اشتر باقة اعلانات',
+    body: t('officeApp.home.upsellBody'),
+    cta: t('officeApp.home.buyPlan'),
   },
   start: {
-    body: 'ابدأ الآن بإضافة أول عقار لعرضه داخل التطبيق والوصول إلى العملاء المهتمين.',
-    cta: 'ابدأ بإضافة أول إعلان لك',
+    body: t('officeApp.home.firstBody'),
+    cta: t('officeApp.home.firstCta'),
   },
 };
 
 const PERKS = [
-  'نشر العقارات بسهولة.',
-  'ظهور أكبر داخل التطبيق.',
-  'استقبال رسائل من العملاء.',
+  t('officeApp.home.perk1'),
+  t('officeApp.home.perk2'),
+  t('officeApp.home.perk3'),
 ];
 
 // اعلانات المكتب when the office has no ads to show
@@ -49,7 +50,7 @@ export default function OfficeAdsUpsellCard({
             className="font-cairo-bold text-[16px] text-white"
             style={TEXT_DIR}
           >
-            ابدأ بنشر إعلاناتك العقارية
+            {t('officeApp.home.upsellTitle')}
           </Text>
           <Text
             className="w-full font-cairo-medium text-[12px] leading-[17px] text-white"

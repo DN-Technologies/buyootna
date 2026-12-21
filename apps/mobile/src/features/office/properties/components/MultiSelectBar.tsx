@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
@@ -39,10 +40,10 @@ export default function MultiSelectBar({
           className="font-cairo-semibold text-[14px] text-[#111111]"
           style={TEXT_DIR}
         >
-          {`تم تحديد ${count}`}
+          {t('officeApp.selected', { n: count })}
         </Text>
         <TouchableOpacity testID="multi-select-cancel" onPress={onCancel}>
-          <Text className="font-cairo-semibold text-[14px] text-[#15304D]">إلغاء</Text>
+          <Text className="font-cairo-semibold text-[14px] text-[#15304D]">{t('common.cancel')}</Text>
         </TouchableOpacity>
       </View>
       <View className="flex-row" style={{ gap: 8 }}>
@@ -53,7 +54,7 @@ export default function MultiSelectBar({
             onPress={onHide}
             className={`${button} bg-[#15304D] ${disabled ? 'opacity-40' : ''}`}
           >
-            <Text className="font-cairo-semibold text-[14px] text-white">إخفاء</Text>
+            <Text className="font-cairo-semibold text-[14px] text-white">{t('officeApp.hide')}</Text>
           </TouchableOpacity>
         )}
         {anyHidden && (
@@ -63,7 +64,7 @@ export default function MultiSelectBar({
             onPress={onShow}
             className={`${button} bg-[#15304D] ${disabled ? 'opacity-40' : ''}`}
           >
-            <Text className="font-cairo-semibold text-[14px] text-white">إظهار</Text>
+            <Text className="font-cairo-semibold text-[14px] text-white">{t('officeApp.show')}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -72,7 +73,7 @@ export default function MultiSelectBar({
           onPress={onDelete}
           className={`${button} border border-[#9C1E28] bg-white ${disabled ? 'opacity-40' : ''}`}
         >
-          <Text className="font-cairo-semibold text-[14px] text-[#9C1E28]">حذف</Text>
+          <Text className="font-cairo-semibold text-[14px] text-[#9C1E28]">{t('officeApp.delete')}</Text>
         </TouchableOpacity>
       </View>
     </View>

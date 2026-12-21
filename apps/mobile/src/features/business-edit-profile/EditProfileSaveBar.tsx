@@ -1,6 +1,8 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 /**
  * «حفظ التغييرات» at the bottom (Figma 11312:199294): the button in a white
  * pill; greyed (#9FADBE) until something changed.
@@ -43,7 +45,7 @@ export default function EditProfileSaveBar({
                   : 'font-cairo-bold'
               }`}
             >
-              حفظ التغييرات
+              {t('officeApp.saveChanges')}
             </Text>
           )}
         </TouchableOpacity>

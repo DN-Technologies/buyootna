@@ -5,6 +5,7 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import { AreaIcon, LocationIcon } from '@/assets/icons/home/property';
 import { hasExchangeYears } from '@/shared/components/property/ExchangeYears';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -81,7 +82,7 @@ export default function OfficeMarketCard({
                 {formatNumber(price)}
               </Text>
               <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
-                د.ك
+                {t('more.kwd')}
               </Text>
             </View>
           ) : (
@@ -89,7 +90,7 @@ export default function OfficeMarketCard({
               className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
               style={TEXT_DIR}
             >
-              السعر غير معلن
+              {t('discover.property.noPrice')}
             </Text>
           )}
           {property.isFeatured ? (
@@ -101,7 +102,7 @@ export default function OfficeMarketCard({
               className="h-5 w-[57px] items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px]"
             >
               <Text className="font-almarai text-[12px] text-[#111111]">
-                مميز
+                {t('activity.ads.featured')}
               </Text>
             </SafeLinearGradient>
           ) : null}
@@ -142,7 +143,7 @@ export default function OfficeMarketCard({
                 className="font-cairo text-[14px] leading-[22px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                {`${formatNumber(property.area)} م2`}
+                {t('officeApp.market.area', { n: formatNumber(property.area) })}
               </Text>
             </View>
           )}
@@ -158,14 +159,14 @@ export default function OfficeMarketCard({
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              مدخول العقار
+              {t('activity.favorites.income')}
             </Text>
             <View className="flex-row items-baseline gap-1">
               <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
                 {formatNumber(income)}
               </Text>
               <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
-                د.ك
+                {t('more.kwd')}
               </Text>
             </View>
           </View>
@@ -177,12 +178,12 @@ export default function OfficeMarketCard({
             testID={`office-market-years-${property.id}`}
             className="flex-row items-center gap-1.5 pt-0.5"
           >
-            <ExchangeYear label={`طلب ${property.requestYear}`} />
+            <ExchangeYear label={t('officeApp.market.requestYear', { year: property.requestYear })} />
             <Text
               className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
               style={TEXT_DIR}
             >
-              مع
+              {t('officeApp.market.with')}
             </Text>
             <ExchangeYear label={String(property.requiredYear)} />
           </View>
@@ -200,7 +201,7 @@ export default function OfficeMarketCard({
           className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#15304D] px-4"
         >
           <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
-            عرض تفاصيل
+            {t('officeApp.market.viewDetails')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -211,13 +212,13 @@ export default function OfficeMarketCard({
           className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4"
         >
           <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]">
-            اقتراح لعميل
+            {t('officeApp.market.suggest')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           testID={`office-market-share-${property.id}`}
           accessibilityRole="button"
-          accessibilityLabel="مشاركة"
+          accessibilityLabel={t('officeApp.market.share')}
           onPress={onShare}
           className="h-8 w-8 items-center justify-center rounded-[8px]"
         >
@@ -226,7 +227,7 @@ export default function OfficeMarketCard({
         <TouchableOpacity
           testID={`office-market-favorite-${property.id}`}
           accessibilityRole="button"
-          accessibilityLabel={isFavorited ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+          accessibilityLabel={isFavorited ? t('officeApp.market.unfavorite') : t('officeApp.market.favorite')}
           accessibilityState={{ selected: isFavorited }}
           onPress={onFavorite}
           className="h-8 w-8 items-center justify-center"

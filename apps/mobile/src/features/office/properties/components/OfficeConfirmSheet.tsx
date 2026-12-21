@@ -3,6 +3,7 @@ import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 
 import { HideEyeIcon, ShowEyeIcon, TrashLargeIcon } from '@/assets/icons/activity';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
+import { t } from '@/shared/i18n';
 
 /** The confirmations on the office's عقارات screens (Figma texts). */
 export type OfficeConfirm =
@@ -21,66 +22,66 @@ function textsFor(confirm: OfficeConfirm) {
   switch (confirm.kind) {
     case 'hideAll':
       return {
-        title: 'اخفاء جميع الاعلانات مؤقتا؟',
+        title: t('officeApp.confirm.hideAllTitle'),
         description:
           confirm.scope === 'governorate'
-            ? 'سيتم إخفاء جميع الاعلانات من السوق ولن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.'
-            : 'سيتم إخفاء جميع الاعلانات ولن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.',
-        confirmLabel: 'اخفاء الاعلانات',
+            ? t('officeApp.confirm.hideAllMarket')
+            : t('officeApp.confirm.hideAllBody'),
+        confirmLabel: t('officeApp.confirm.hideAds'),
         danger: false,
         icon: <HideEyeIcon />,
       };
     case 'showHidden':
       return {
-        title: 'اظهار الاعلانات المخفية ؟',
+        title: t('officeApp.confirm.showHiddenTitle'),
         description:
-          'سيتم اظهار جميع الاعلانات المخفية سيتمكن العملاء من رؤيتها وطلبها.',
-        confirmLabel: 'اظهار الاعلانات',
+          t('officeApp.confirm.showHiddenBody'),
+        confirmLabel: t('officeApp.confirm.showAds'),
         danger: false,
         icon: <ShowEyeIcon />,
       };
     case 'deleteAll':
       return {
-        title: 'هل أنت متأكد من حذف جميع الإعلانات؟',
+        title: t('officeApp.confirm.deleteAllTitle'),
         description:
           confirm.scope === 'governorate'
-            ? 'سيتم حذف جميع اعلاناتك ولن يظهر للمستخدمين بعد الآن، وسيتم فقدان مدة التميز المتبقية.'
-            : 'سيتم حذف جميع اعلاناتك من جميع المحافظات ولن يظهر للمستخدمين بعد الآن.',
-        confirmLabel: 'حذف الإعلانات',
+            ? t('officeApp.confirm.deleteAllBody')
+            : t('officeApp.confirm.deleteAllEverywhere'),
+        confirmLabel: t('officeApp.confirm.deleteAds'),
         danger: true,
         icon: <TrashLargeIcon />,
       };
     case 'deleteDrafts':
       return {
-        title: 'هل أنت متأكد من حذف جميع المسودات؟',
-        description: 'سيتم حذف جميع المسودات، وستفقد كل المعلومات.',
-        confirmLabel: 'حذف',
+        title: t('officeApp.confirm.deleteDraftsTitle'),
+        description: t('officeApp.confirm.deleteDraftsBody'),
+        confirmLabel: t('officeApp.delete'),
         danger: true,
         icon: <TrashLargeIcon />,
       };
     case 'hideSelected':
       return {
-        title: `اخفاء ${confirm.count} من الاعلانات؟`,
+        title: t('officeApp.confirm.hideSome', { n: confirm.count }),
         description:
-          'لن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.',
-        confirmLabel: 'اخفاء الاعلانات',
+          t('officeApp.confirm.hideSomeBody'),
+        confirmLabel: t('officeApp.confirm.hideAds'),
         danger: false,
         icon: <HideEyeIcon />,
       };
     case 'showSelected':
       return {
-        title: `اظهار ${confirm.count} من الاعلانات؟`,
-        description: 'سيتمكن العملاء من رؤيتها وطلبها.',
-        confirmLabel: 'اظهار الاعلانات',
+        title: t('officeApp.confirm.showSome', { n: confirm.count }),
+        description: t('officeApp.confirm.showSomeBody'),
+        confirmLabel: t('officeApp.confirm.showAds'),
         danger: false,
         icon: <ShowEyeIcon />,
       };
     case 'deleteSelected':
       return {
-        title: `حذف ${confirm.count} من الاعلانات؟`,
+        title: t('officeApp.confirm.deleteSome', { n: confirm.count }),
         description:
-          'لن تظهر للمستخدمين بعد الآن، وسيتم فقدان مدة التميز المتبقية.',
-        confirmLabel: 'حذف الإعلانات',
+          t('officeApp.confirm.deleteSomeBody'),
+        confirmLabel: t('officeApp.confirm.deleteAds'),
         danger: true,
         icon: <TrashLargeIcon />,
       };
@@ -88,7 +89,7 @@ function textsFor(confirm: OfficeConfirm) {
       return {
         title: `${confirm.label}؟`,
         description:
-          'سينتقل الإعلان إلى المؤرشفة ولن يظهر في السوق، ويُحسب ضمن العقارات المباعة. يمكنك إعادة نشره لاحقاً.',
+          t('officeApp.confirm.archiveBody'),
         confirmLabel: confirm.label,
         danger: false,
         icon: undefined,

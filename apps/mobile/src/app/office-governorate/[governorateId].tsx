@@ -42,6 +42,7 @@ import {
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import { t } from '@/shared/i18n';
 import {
   governorateTitle,
   OFFICE_DEAL_TABS,
@@ -118,14 +119,14 @@ export default function OfficeGovernorateAdsScreen() {
   // Figma 4494:147363 (with hidden ads) / 5734:146977 (without)
   const menuItems: OptionsMenuItem[] = inGovernorate.length
     ? [
-        { key: 'multi-select', label: 'تحديد متعدد', onPress: () => setSelecting(true) },
+        { key: 'multi-select', label: t('officeApp.multiSelect'), onPress: () => setSelecting(true) },
         ...(hiddenIds.length
           ? [
               {
                 key: 'show-hidden',
-                label: 'اظهار الاعلانات المخفية',
+                label: t('officeApp.ads.showHidden'),
                 onPress: () =>
-                  ask({ kind: 'showHidden' }, hiddenIds, 'show', 'تم إظهار الإعلانات'),
+                  ask({ kind: 'showHidden' }, hiddenIds, 'show', t('officeApp.ads.shown')),
               },
             ]
           : []),
@@ -133,27 +134,27 @@ export default function OfficeGovernorateAdsScreen() {
           ? [
               {
                 key: 'hide-all',
-                label: 'اخفاء جميع الاعلانات',
+                label: t('officeApp.ads.hideAll'),
                 onPress: () =>
                   ask(
                     { kind: 'hideAll', scope: 'governorate' },
                     shownIds,
                     'hide',
-                    'تم إخفاء الإعلانات',
+                    t('officeApp.ads.hidden'),
                   ),
               },
             ]
           : []),
         {
           key: 'delete-all',
-          label: 'حذف',
+          label: t('officeApp.delete'),
           danger: true,
           onPress: () =>
             ask(
               { kind: 'deleteAll', scope: 'governorate' },
               inGovernorate.map((ad) => ad.id),
               'delete',
-              'تم حذف الإعلانات',
+              t('officeApp.ads.deleted'),
             ),
         },
       ]
@@ -198,7 +199,7 @@ export default function OfficeGovernorateAdsScreen() {
               className="flex-1 font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
               style={{ ...TEXT_DIR, includeFontPadding: false, textAlignVertical: 'center' }}
             >
-              {area?.label ?? 'المنطقة'}
+              {area?.label ?? t('discover.area')}
             </Text>
             <Image
               source={require('@/assets/icons/office-properties/chevron-down.svg')}
@@ -209,7 +210,7 @@ export default function OfficeGovernorateAdsScreen() {
           <TouchableOpacity
             testID="governorate-filter"
             accessibilityRole="button"
-            accessibilityLabel="التصفية"
+            accessibilityLabel={t('officeApp.filter')}
             onPress={() => filterRef.current?.present()}
             className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
           >
@@ -224,7 +225,7 @@ export default function OfficeGovernorateAdsScreen() {
           <TouchableOpacity
             testID="governorate-sort"
             accessibilityRole="button"
-            accessibilityLabel="الترتيب حسب"
+            accessibilityLabel={t('common.sortBy')}
             onPress={() => sortRef.current?.present()}
             className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
           >
@@ -245,7 +246,7 @@ export default function OfficeGovernorateAdsScreen() {
           {data.isLoading || data.error ? (
             <OfficeEmptyState loading={data.isLoading} error={data.error} message="" />
           ) : shown.length === 0 ? (
-            <OfficeEmptyState message="لا توجد إعلانات هنا حالياً" />
+            <OfficeEmptyState message={t('officeApp.ads.noneHere')} />
           ) : (
             shown.map((ad) => (
               <OfficeAdCard
@@ -270,7 +271,7 @@ export default function OfficeGovernorateAdsScreen() {
                 { kind: 'hideSelected', count: pickedAds.filter((a) => !a.isHidden).length },
                 pickedAds.filter((a) => !a.isHidden).map((a) => a.id),
                 'hide',
-                'تم إخفاء الإعلانات',
+                t('officeApp.ads.hidden'),
               )
             }
             onShow={() =>
@@ -278,7 +279,7 @@ export default function OfficeGovernorateAdsScreen() {
                 { kind: 'showSelected', count: pickedAds.filter((a) => a.isHidden).length },
                 pickedAds.filter((a) => a.isHidden).map((a) => a.id),
                 'show',
-                'تم إظهار الإعلانات',
+                t('officeApp.ads.shown'),
               )
             }
             onDelete={() =>
@@ -286,7 +287,7 @@ export default function OfficeGovernorateAdsScreen() {
                 { kind: 'deleteSelected', count: pickedAds.length },
                 pickedAds.map((a) => a.id),
                 'delete',
-                'تم حذف الإعلانات',
+                t('officeApp.ads.deleted'),
               )
             }
             onCancel={stopSelecting}
@@ -300,7 +301,7 @@ export default function OfficeGovernorateAdsScreen() {
               onPress={newAd.start}
               className="h-12 items-center justify-center rounded-3xl bg-[#15304D] px-5"
             >
-              <Text className="font-cairo-semibold text-[14px] text-white">اضافة اعلان</Text>
+              <Text className="font-cairo-semibold text-[14px] text-white">{t('officeApp.addAd')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -309,7 +310,7 @@ export default function OfficeGovernorateAdsScreen() {
       <OptionsMenu visible={menuOpen} items={menuItems} onClose={() => setMenuOpen(false)} />
       <RadioSelectionSheet
         ref={filterRef}
-        title="التصفية"
+        title={t('officeApp.filter')}
         options={GOVERNORATE_FILTER_OPTIONS}
         selectedValue={filter}
         onSelect={(value) => setFilter(value as GovernorateAdFilter)}
@@ -317,7 +318,7 @@ export default function OfficeGovernorateAdsScreen() {
       />
       <RadioSelectionSheet
         ref={sortRef}
-        title="الترتيب حسب"
+        title={t('common.sortBy')}
         options={GOVERNORATE_SORT_OPTIONS}
         selectedValue={sort}
         onSelect={(value) => setSort(value as GovernorateAdSort)}
@@ -325,9 +326,9 @@ export default function OfficeGovernorateAdsScreen() {
       />
       <SelectionDrawer
         ref={areaRef}
-        title="المنطقة"
-        data={[{ id: '', label: 'الكل' }, ...areas]}
-        selectedItem={area ?? { id: '', label: 'الكل' }}
+        title={t('discover.area')}
+        data={[{ id: '', label: t('common.all') }, ...areas]}
+        selectedItem={area ?? { id: '', label: t('common.all') }}
         onSelect={(item) => setAreaId(item.id || null)}
       />
       <OfficeAdSheets ref={sheets} adActions={adActions} onMarkDone={closing.closeAd} />

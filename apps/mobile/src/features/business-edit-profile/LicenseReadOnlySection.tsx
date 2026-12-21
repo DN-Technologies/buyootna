@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -76,22 +77,22 @@ export default function LicenseReadOnlySection({
         className="font-cairo-bold text-[17px] leading-[25.5px] text-black"
         style={TEXT_DIR}
       >
-        الرخصة
+        {t('officeApp.profile.license')}
       </Text>
 
       <ReadOnlyField
-        label="النشاط"
+        label={t('officeApp.profile.activity')}
         value={license.activity}
         testID="license-activity"
         icon={{ source: EDIT_ICONS.activity, width: 18, height: 18 }}
       />
       <ReadOnlyField
-        label="رقم الرخصة"
+        label={t('auth.business.licenseNumber')}
         value={license.number}
         testID="license-number"
       />
       <ReadOnlyField
-        label="تاريخ انتهاء"
+        label={t('officeApp.profile.expiry')}
         value={formatArabicDate(license.expiry)}
         testID="license-expiry"
         icon={{ source: EDIT_ICONS.calendar, width: 18, height: 18 }}
@@ -102,7 +103,7 @@ export default function LicenseReadOnlySection({
           className="font-cairo-medium text-[14px] leading-[21px] text-black"
           style={TEXT_DIR}
         >
-          الصورة
+          {t('officeApp.profile.photo')}
         </Text>
         <View className="gap-2">
           {license.fileUrl && isImage(license.fileUrl) ? (
@@ -127,11 +128,11 @@ export default function LicenseReadOnlySection({
                 />
               </View>
               <Text className="text-center text-[14px] leading-[21px] text-[#111111]">
-                <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>
-                <Text className="font-cairo-medium"> لرفع صورة</Text>
+                <Text className="font-cairo-bold text-[#15304D]">{t('officeApp.profile.tapHere')}</Text>
+                <Text className="font-cairo-medium"> {t('officeApp.profile.toUpload')}</Text>
               </Text>
               <Text className="text-center font-cairo-medium text-[12px] leading-[14.4px] text-[#6B6A6A]">
-                الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+                {t('officeApp.profile.formats')}
               </Text>
             </TouchableOpacity>
           )}
@@ -139,7 +140,7 @@ export default function LicenseReadOnlySection({
             className="font-cairo-medium text-[12px] text-[#111111]"
             style={TEXT_DIR}
           >
-            صورة الرخصة تؤهلك لتوثيق حسابك
+            {t('officeApp.profile.licenseVerifies')}
           </Text>
         </View>
       </View>
@@ -153,7 +154,7 @@ export default function LicenseReadOnlySection({
         className="self-start py-1"
       >
         <Text className="font-cairo-bold text-[13px] text-[#15304D]">
-          لتعديل بيانات الرخصة قدّم طلب التوثيق
+          {t('officeApp.profile.licenseEdit')}
         </Text>
       </TouchableOpacity>
     </View>

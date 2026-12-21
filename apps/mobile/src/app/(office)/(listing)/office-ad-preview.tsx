@@ -12,6 +12,7 @@ import PreviewImageGallery from '@/shared/components/add-listing/PreviewImageGal
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import SuccessModal from '@/shared/components/add-listing/SuccessModal';
 import { useSubmitListing } from '@/shared/hooks/properties/useSubmitListing';
+import { t } from '@/shared/i18n';
 import { BACK_ARROW, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function OfficeAdPreviewScreen() {
@@ -45,7 +46,7 @@ export default function OfficeAdPreviewScreen() {
           <View className="items-center rounded-2xl bg-white px-10 py-8 shadow-xl">
             <ActivityIndicator size="large" color="#15304D" />
             <Text className="mt-4 font-cairo-semibold text-[15px] text-[#15304D]">
-              جاري رفع الإعلان...
+              {t('discover.addListing.uploading')}
             </Text>
           </View>
         </View>
@@ -60,12 +61,12 @@ export default function OfficeAdPreviewScreen() {
           className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]"
           activeOpacity={0.7}
           testID="preview-back-button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
         >
           <Feather name={BACK_ARROW} size={20} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          معاينة الاعلان
+          {t('discover.addListing.preview')}
         </Text>
         <View className="w-8" />
       </View>
@@ -81,7 +82,7 @@ export default function OfficeAdPreviewScreen() {
             className="mb-4 font-cairo-medium text-[13px] text-[#8C8C8C]"
             style={TEXT_DIR}
           >
-            هذه معاينة لكيف سيظهر إعلانك للمستخدمين
+            {t('discover.addListing.previewHint')}
           </Text>
 
           {/* Details Card */}
@@ -111,7 +112,7 @@ export default function OfficeAdPreviewScreen() {
             testID="button-save-draft"
           >
             <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-              حفظ كمسودة
+              {t('discover.addListing.saveDraft')}
             </Text>
           </TouchableOpacity>
 
@@ -127,7 +128,7 @@ export default function OfficeAdPreviewScreen() {
             testID="button-confirm-publish"
           >
             <Text className="font-cairo-semibold text-[14px] text-white">
-              إضافة الاعلان
+              {t('discover.addListing.publish')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -152,12 +153,12 @@ export default function OfficeAdPreviewScreen() {
         onBrowsePackages={() => router.push('/plans')}
         title={
           quotaSheetMode === 'featuredUnavailable'
-            ? 'ليس لديك باقة تشمل إعلانات مميزة'
+            ? t('discover.addListing.noFeaturedTitle')
             : undefined
         }
         description={
           quotaSheetMode === 'featuredUnavailable'
-            ? 'لتتمكن من نشر هذا الإعلان كإعلان مميز والحصول على أولوية الظهور، يرجى شراء باقة تشمل أيام إعلان مميز.'
+            ? t('discover.addListing.noFeaturedBody')
             : undefined
         }
       />

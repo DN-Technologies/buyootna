@@ -26,6 +26,7 @@ import { useBlockFlow, useBlockStatus } from '@/shared/hooks/blocks/useBlocks';
 import { useOfficeDetails } from '@/shared/hooks/providers/useOfficeDetails';
 import { useOfficeReport } from '@/shared/hooks/providers/useOfficeReport';
 import { useOfficeReviews } from '@/shared/hooks/providers/useOfficeReviews';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -65,14 +66,14 @@ export default function OfficeProfileScreen() {
   const storyRing = useProviderStoryRing(office?.id);
   // Business Stories D1: «شارك تفضيلاتي» in ⋮, and its consent sheet
   const sharePrefs = useSharePreferences(
-    office && { id: office.id, name: office.name ?? 'المكتب', userId: office.userId },
+    office && { id: office.id, name: office.name ?? t('officeApp.theOffice'), userId: office.userId },
   );
   // Block / unblock the account behind the profile (not your own)
   const blockedByMe = useBlockStatus(office?.userId);
   const { askToBlock, askToUnblock } = useBlockFlow();
   const accountId = useAuthStore((state) => state.user?.id);
   const officeUserId = office?.userId;
-  const officeName = office?.name ?? 'المكتب';
+  const officeName = office?.name ?? t('officeApp.theOffice');
   // Nothing behind the profile (opened by a link, or replaced into place):
   // the active profile's home, never a back button that does nothing (QA)
   const activeType = useAuthStore((state) => state.activeIdentity?.type);
@@ -112,7 +113,7 @@ export default function OfficeProfileScreen() {
   const handleChat = () => {
     if (!office) return;
     if (!token) {
-      showAlert('تنبيه', 'يجب تسجيل الدخول لمراسلة المكتب');
+      showAlert(t('common.notice'), t('discover.offices.loginToChat'));
       return;
     }
     openChatWith(router, { recipientId: office.id });
@@ -120,7 +121,7 @@ export default function OfficeProfileScreen() {
   const handleCall = () => {
     if (!office?.phone) return;
     openUrlThrottled(`tel:${office.phone.replace(/[^0-9+]/g, '')}`).catch(() =>
-      showAlert('خطأ', 'تعذر إجراء المكالمة الهاتفية'),
+      showAlert(t('common.error'), t('discover.callFailed')),
     );
   };
 
@@ -153,7 +154,7 @@ export default function OfficeProfileScreen() {
         ) : isError || !office ? (
           <View className="flex-1 items-center justify-center p-5">
             <Text className="font-cairo-bold text-base text-[#111111]">
-              {isError ? 'تعذر تحميل بيانات المكتب' : 'لم يتم العثور على المكتب'}
+              {isError ? t('officeApp.profileLoadFailed') : t('officeApp.notFound')}
             </Text>
           </View>
         ) : (
@@ -237,7 +238,7 @@ export default function OfficeProfileScreen() {
           filterSheetRef={filterSheetRef}
           quoteModalRef={quoteModalRef}
           reportSheetRef={reportSheetRef}
-          companyName={office?.name || 'المكتب'}
+          companyName={office?.name || t('officeApp.theOffice')}
           companySubtitle={office?.bio}
           companyLogoUrl={office?.logoUrl}
           services={services.length ? services : undefined}
