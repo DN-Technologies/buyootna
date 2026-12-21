@@ -30,6 +30,7 @@ import { useStoryRings } from '@/features/stories/hooks/useStoryRings';
 import FavoriteCompanySkeleton from '@/shared/components/skeletons/FavoriteCompanySkeleton';
 import FavoritePropertySkeleton from '@/shared/components/skeletons/FavoritePropertySkeleton';
 import OfficeListSkeleton from '@/shared/components/skeletons/OfficeListSkeleton';
+import { t } from '@/shared/i18n';
 import {
   formatTimeAgo,
   getArabicCategoryLabel,
@@ -149,7 +150,8 @@ export default function FavoritesScreen() {
                 price={item.price}
                 listingType={item.type}
                 // The API sends the category's code (VILLA): shown in Arabic
-                categoryLabel={getArabicCategoryLabel(item.category) || 'عقار'}
+                categoryLabel={getArabicCategoryLabel(item.category) || t('more.favorites.property')}
+                // i18n-ok: a sample place, for an ad saved without one
                 location={item.location || 'شمال غرب صليبيخات'}
                 area={item.area || 200}
                 propertyIncome={item.propertyIncome ?? 0}

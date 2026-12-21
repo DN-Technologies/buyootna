@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { PackageHistoryRow } from './PackageHistoryRow';
@@ -22,7 +23,7 @@ export function AdHistorySection({ items }: AdHistorySectionProps) {
           className="flex-1 font-almarai-bold text-[16px] text-[#111111]"
           style={{ lineHeight: 22.4, ...TEXT_DIR }}
         >
-          سجل الاعلانات
+          {t('more.balance.adHistory')}
         </Text>
         <TouchableOpacity
           testID="account-balance-see-all"
@@ -34,7 +35,7 @@ export function AdHistorySection({ items }: AdHistorySectionProps) {
             className="font-cairo-semibold text-[14px] text-[#15304D]"
             style={{ lineHeight: 21, letterSpacing: 0.28 }}
           >
-            عرض الكل
+            {t('more.balance.viewAll')}
           </Text>
         </TouchableOpacity>
       </View>

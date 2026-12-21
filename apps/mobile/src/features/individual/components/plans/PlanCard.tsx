@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { PlanOption } from './constants';
@@ -80,7 +81,7 @@ export default function PlanCard({
         style={{ opacity: isProcessing ? 0.6 : 1 }}
       >
         <Text className="font-cairo-semibold leading-[22px] text-sm text-white">
-          {isProcessing ? 'جاري التحميل...' : 'اشتر الان'}
+          {isProcessing ? t('plans.loading') : t('plans.buyNow')}
         </Text>
       </TouchableOpacity>
     </View>

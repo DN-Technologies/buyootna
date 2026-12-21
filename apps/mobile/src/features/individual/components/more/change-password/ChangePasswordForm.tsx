@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import FormInput from '@/shared/components/ui/FormInput';
+import { t } from '@/shared/i18n';
 
 import { ChangePasswordFormValues } from './changePasswordSchema';
 
@@ -28,9 +29,9 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         <FormInput
           control={control}
           name="oldPassword"
-          label="كلمة المرور الحالية"
+          label={t('more.password.current')}
           isPassword
-          placeholder="أدخل كلمة المرور الحالية"
+          placeholder={t('more.password.currentPlaceholder')}
           isRequired
           testID="change-password-old-input"
         />
@@ -38,9 +39,9 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         <FormInput
           control={control}
           name="newPassword"
-          label="كلمة المرور الجديدة"
+          label={t('more.password.new')}
           isPassword
-          placeholder="أدخل كلمة المرور الجديدة"
+          placeholder={t('more.password.newPlaceholder')}
           isRequired
           testID="change-password-new-input"
         />
@@ -48,9 +49,9 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         <FormInput
           control={control}
           name="confirmPassword"
-          label="تأكيد كلمة المرور"
+          label={t('auth.field.confirmPassword')}
           isPassword
-          placeholder="أعد إدخال كلمة المرور الجديدة"
+          placeholder={t('more.password.confirmPlaceholder')}
           isRequired
           testID="change-password-confirm-input"
         />
@@ -62,7 +63,7 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
           render={({ field: { value, onChange } }) => (
             <View className="mt-4 flex-row items-center justify-between border-t border-gray-50 pt-4">
               <Text className="font-cairo-medium text-[14px] text-[#111111]">
-                تسجيل الخروج من جميع الأجهزة
+                {t('more.password.logoutAll')}
               </Text>
               <Switch
                 value={!!value}
@@ -87,7 +88,7 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
           <ActivityIndicator size="small" color="#FFFFFF" />
         ) : (
           <Text className="font-cairo-bold text-base text-white">
-            تحديث كلمة المرور
+            {t('auth.recovery.updatePassword')}
           </Text>
         )}
       </TouchableOpacity>

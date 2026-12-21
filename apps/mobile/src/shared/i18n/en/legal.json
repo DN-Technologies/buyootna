@@ -1,0 +1,203 @@
+{
+  "terms": {
+    "intro": {
+      "p1": "Welcome, dear user.",
+      "p2": "At Buyootna we give users a comfortable and safe place to look for a property to buy or rent, to advertise properties available for sale or rent, and to manage all of their own properties. The app is a meeting point between seller and buyer, and an easy, convenient way to manage your properties, let or rent them, or hire service providers, making us a complete model for working in real estate from one place with ease. We welcome all users to use the app in line with the app's approved terms of use.",
+      "p3": "Last updated: 11 November 2026"
+    },
+    "acceptance": {
+      "title": "Acceptance of the terms of use:",
+      "p1": "Dear Buyootna user, this page is a legally binding agreement between the parties under Kuwaiti law. By registering in the app and creating your own account, whether an individual, company or property management account, you confirm that you accept these terms and conditions for using the app. A claim of not having read or not having accepted the terms is not justified in any way: registering counts as having read and expressly accepted all the terms and conditions for using our platform. So please read all the terms and conditions carefully before registering. If you do not accept them, you may not use our app."
+    },
+    "accounts": {
+      "title": "Creating an account on Buyootna:",
+      "p1": "Users, whether individuals, property managers or companies, may register with us as follows:",
+      "p2": "Registering an individual account:",
+      "p3": "When you use our app with an individual account, you confirm that you have reached the legal age needed to register in and deal with our app, which is the legal age of majority (18 years). When you register an individual account, Buyootna asks for the following details:",
+      "p4": "Full name",
+      "p5": "Phone number",
+      "p6": "Email",
+      "p7": "When you register by phone or email, we send you a code to confirm the phone number or email.",
+      "p8": "Registering a company:",
+      "p9": "When you register as a company on Buyootna, you confirm that you are a company licensed under the laws in force in your country, and you undertake to comply with the laws in force in Kuwait. When you register a company account, Buyootna asks for the following details:",
+      "p10": "Company name",
+      "p11": "Email",
+      "p12": "Phone number",
+      "p13": "Head office",
+      "p14": "Services",
+      "p15": "Service areas",
+      "p16": "A short description of the company",
+      "p17": "Company logo",
+      "p18": "Specialty",
+      "p19": "The company account is activated as soon as it registers, so the company can add its services and reach clients.",
+      "p20": "Verifying a company account:",
+      "p21": "To verify a company account and receive the «Verified account» badge, the company sends a «Verification request» from its account, with the details of its commercial licence:",
+      "p22": "Licence number",
+      "p23": "Licence expiry date",
+      "p24": "Licence activity",
+      "p25": "Clear photos of the commercial licence",
+      "p26": "Buyootna reviews the verification request and the licence details. If any details are wrong or unclear, we will notify you that they need to be corrected or clarified. When the request is accepted, we will notify you of the approval and the verification badge will appear on your account. We may deactivate a company account if its details turn out to be untrue."
+    },
+    "use": {
+      "title": "Using the Buyootna app:",
+      "p1": "When you use the Buyootna app (with an individual, property management or company account), you are bound by the app's usage policy and the nature of its use. So you may not, in any capacity, use our app for purposes it is not meant for. Accordingly, you agree to the following:",
+      "p2": "To use the Buyootna app for the purposes it is meant for, as set out in these terms and conditions.",
+      "p3": "Not to share or post any content that is offensive to others or to the app, or that infringes the rights of others.",
+      "p4": "Not to attempt to tamper with or hack the app or users' data.",
+      "p5": "Not to abuse the app's users or technical support staff in word or deed, and not to harass them unlawfully.",
+      "p6": "If the terms are violated, Buyootna may block and suspend the user's account automatically, and may take legal action against the user if the app, any of its staff or any user suffers harm that calls for compensation."
+    },
+    "zeroTolerance": {
+      "title": "Zero-tolerance policy for objectionable content:",
+      "p1": "Buyootna has no tolerance for objectionable or inappropriate content or for abusive users. This covers ads, reviews, stories, requests, chats and account details. By accepting these terms, you acknowledge the following:",
+      "p2": "The app automatically blocks content that contains offensive words from being posted, and hides such words in chats.",
+      "p3": "You can report any ad, review, story or user with the «Report» option, and block any user with the «Block» option; the blocked user's content disappears from your account at once, and the block reaches us as a report for review.",
+      "p4": "We review every report within 24 hours, delete the content that breaks the rules and suspend the account of the user who posted it."
+    },
+    "content": {
+      "title": "Content:",
+      "p1": "If you post ads through our app (as an individual, property manager or company), you must comply with the following terms:",
+      "p2": "Post correct and complete details for the ad.",
+      "p3": "Comply with the app's policy and the details required to post an ad, and undertake that these ads are correct.",
+      "p4": "If you are registered as an individual or property manager, you may not post an ad for a property you do not own.",
+      "p5": "If you are registered as a company, the properties the company advertises must belong to it and it must have the right to advertise them, either with the written consent of the property's owner or because the properties are owned by the office. In all cases, when posting a property, the company must add all the details needed to post the ad and undertake that they are correct.",
+      "p6": "Whoever posts the ad (as an individual, property manager or company) acknowledges that they are fully responsible for all the details in the ad, and that they must provide every detail shown in the ad to anyone who asks to buy or rent the property or asks for other services.",
+      "p7": "Buyootna may refuse to publish any ad that lacks the required details or breaks the policies and terms, without giving any reason."
+    },
+    "liability": {
+      "title": "Limits of Buyootna's liability:",
+      "p1": "At Buyootna we are careful about the limits of our liability, so we are not responsible for the following:",
+      "p2": "Although we take great care that ads are correct, genuine and accurate, we are not responsible for individuals, property managers or companies giving wrong or misleading information about the advertised property. Accordingly, we are committed only to the terms of use and to enforcing them; any harm arising from a misleading ad or wrong details is the advertiser's responsibility, and the advertiser must compensate for it.",
+      "p3": "The app being temporarily unavailable for reasons beyond our control: at Buyootna we work hard to give customers a complete, stable and continuous service, but circumstances beyond the app's control may cause temporary outages. The app is not responsible for these outages, and we promise to work hard to prevent them, to follow them up quickly when they happen and to fix them as soon as possible.",
+      "p4": "Any fault in the payment gateways available through the app: at Buyootna we work with the best payment methods available, yet some errors beyond our control may still occur. We are not responsible for these errors, and their resolution is followed up only through us."
+    },
+    "closure": {
+      "title": "Deactivating and closing the account:",
+      "p1": "At Buyootna we work to give users a safe and comfortable experience, free of errors and abuse. Users must therefore act responsibly when using the app, and Buyootna may deactivate or close an account that does any of the following:",
+      "p2": "Violating any of the terms and conditions on this page.",
+      "p3": "Using the app for fraudulent or misleading purposes.",
+      "p4": "Giving misleading or deceptive information.",
+      "p5": "Abusing the app or any of its users."
+    },
+    "payments": {
+      "title": "Payment services:",
+      "p1": "At Buyootna we work to give users a safe and comfortable experience, free of errors and abuse. Users must therefore act responsibly when using the website, and the Buyootna website may deactivate or close an account that does any of the following:",
+      "p2": "Violating any of the terms and conditions on this page.",
+      "p3": "Using the website for fraudulent or misleading purposes.",
+      "p4": "Giving misleading or deceptive information.",
+      "p5": "Abusing the website or any of its users."
+    },
+    "refunds": {
+      "title": "Returns and refunds:",
+      "p1": "First: the nature of digital services",
+      "p2": "All paid services in the Buyootna app are electronic services bought and activated through the app, and do not include the delivery of physical products.",
+      "p3": "Second: when a refund may be given",
+      "p4": "Users may ask for a refund in the following cases:",
+      "p5": "Service not activated: if the amount was charged successfully and the paid service or plan was not activated.",
+      "p6": "Duplicate payment: if the price of the service was charged more than once because of an error in the payment.",
+      "p7": "Technical fault: if the service could not be provided because of a technical fault on Buyootna's side, and the problem was not fixed or a suitable alternative service was not provided.",
+      "p8": "Unauthorised transactions: unauthorised payments are subject to checking, review and the necessary action under the applicable regulations.",
+      "p9": "Cases in which the law gives the user the right to a refund.",
+      "p10": "Third: cases not covered by refunds",
+      "p11": "The price of a service cannot be refunded in the following cases, subject to the rights and exceptions set by law:",
+      "p12": "If the digital service was activated and the user started using it.",
+      "p13": "If the paid plan was used or the benefits given to the user were consumed.",
+      "p14": "If the service period ended after activation, according to the period set at purchase.",
+      "p15": "If the refund request results from the user changing their mind after using the service, without a reason that makes a refund legally due.",
+      "p16": "Fourth: how to request a refund",
+      "p17": "Users can request a refund by contacting the technical support team through the following official channels:",
+      "p18": "Email: support@buyootna.com",
+      "p19": "WhatsApp: 99507399",
+      "p20": "The request must state the transaction number, the payment date, the type of service and the reason for the refund request.",
+      "p21": "Fifth: reviewing refund requests",
+      "p22": "The Buyootna team reviews the request and checks the payment details, whether the service was activated and how far it was used, and tells the user the outcome of the review.",
+      "p23": "Sixth: how amounts are refunded",
+      "p24": "If the refund is approved, the amount is returned to the original payment method used for the purchase, or in another agreed way, according to the procedures of the payment service provider and the applicable regulations.",
+      "p25": "Seventh: general provisions",
+      "p26": "This policy is subject to the laws and regulations in force in the State of Kuwait.",
+      "p27": "This policy does not affect any legal rights granted to the consumer.",
+      "p28": "Buyootna reserves the right to update this policy in line with operational and regulatory changes.",
+      "p29": "The user's use of paid services is subject to this policy as well as the app's terms and conditions."
+    },
+    "changes": {
+      "title": "Changes and updates to the terms of use:",
+      "p1": "Buyootna reserves the right to amend, change or update the app's terms and conditions at any time we see fit, which may impose new or different terms on your use of the service. These additional terms will be published here in our app and sent to users' email, and they become effective and legally binding when published. So you should review this page or your email regularly to make sure there are no amendments or changes to the app's terms and conditions, and accept them. Continuing to use the app means you implicitly accept any update to the app's terms and conditions."
+    },
+    "law": {
+      "title": "Governing law:",
+      "p1": "We are an app registered under the laws and regulations in force in the State of Kuwait, including Electronic Transactions Law No. 20 of 2014, Law No. 63 of 2015 on Combating Information Technology Crimes, the Data Privacy Protection Regulation issued by the Communication and Information Technology Regulatory Authority in Resolution No. 26/2024, and other governing laws. Any dispute that arises (God forbid) is therefore governed by and decided under Kuwaiti law, and the competent court in Kuwait hears and decides the dispute."
+    },
+    "contact": {
+      "title": "Contact:",
+      "p1": "To get in touch about the terms and conditions or for other questions, you are welcome to contact us through the following channels:",
+      "p2": "WhatsApp: 99507399",
+      "p3": "Support number: 99507399",
+      "p4": "Email: support@buyootna.com"
+    }
+  },
+  "privacy": {
+    "intro": {
+      "p1": "At Buyootna we follow a firm, comprehensive and complete privacy policy that protects your data and personal information and processes it under the laws, rules and regulations in force in the State of Kuwait, including Electronic Transactions Law No. 20 of 2014, Law No. 63 of 2015 on Combating Information Technology Crimes, the Data Privacy Protection Regulation issued by the Communication and Information Technology Regulatory Authority in Resolution No. 26/2024, and other governing laws. The privacy policy covers how data is collected, processed, used and protected, as follows:"
+    },
+    "collection": {
+      "title": "First: collecting data",
+      "p1": "- Registering individuals and property managers:",
+      "p2": "Dear user, when you register on the platform we ask you for specific personal information:",
+      "p3": "The user's full name",
+      "p4": "Mobile phone number",
+      "p5": "Email",
+      "p6": "- Registering companies and real estate offices:",
+      "p7": "Company name",
+      "p8": "Email",
+      "p9": "Head office",
+      "p10": "Services",
+      "p11": "Service areas",
+      "p12": "A short description of the company",
+      "p13": "Company logo",
+      "p14": "Licence activity",
+      "p15": "Licence expiry date",
+      "p16": "Uploading a clear photo of the commercial licence",
+      "p17": "- Data collected automatically:",
+      "p18": "Internet Protocol (IP) address: a unique number given to you by your internet service provider (ISP), used to analyse the patterns of your activity in the app and so improve your experience of using it.",
+      "p19": "The type of device used and its operating system.",
+      "p20": "Recordings of chats in the app and of phone calls with technical support staff.",
+      "p21": "Cookies."
+    },
+    "use": {
+      "title": "Second: using data",
+      "p1": "At Buyootna we follow a strict policy on using customers' data in order to protect and preserve it, and we use customers' personal information only for:",
+      "p2": "Registering customers in the app and confirming their identity.",
+      "p3": "Paying plan fees and any other payments through the Buyootna app.",
+      "p4": "Writing to you by email.",
+      "p5": "Confirming information with financial service providers (such as banks and electronic payment companies) for payment purposes or to increase security.",
+      "p6": "Despite the strict policy we follow to protect our customers' data, Buyootna may have to disclose your personal information to law enforcement agencies and to other government bodies under decisions issued by the courts in Kuwait or by the authorities and ministries responsible for overseeing apps. This disclosure is part of our deep commitment to the rule of law and to justice."
+    },
+    "rights": {
+      "title": "Third: user rights",
+      "p1": "At Buyootna we guarantee users a set of rights, and we understand that they are entitled to them:",
+      "p2": "The right to access personal information: Buyootna gives users access to all of their personal information held by us, after confirming their identity through steps such as entering the password, to protect that personal information from any breach, theft or fraud.",
+      "p3": "The right to correct inaccurate data: at Buyootna we understand that some personal information may change or may have been entered wrongly by mistake, so you can edit and update your data yourself. This may also need a review on our side to check that the edited and updated data is correct, by contacting our customer service.",
+      "p4": "Making a complaint if data is misused: users can make a complaint if their data was used other than as they agreed, within the limits of the laws that govern our work."
+    },
+    "retention": {
+      "title": "Fourth: keeping data",
+      "p1": "By accepting the privacy policy, you agree that we keep your personal information while you use the app and after you stop using it, in line with the law, to overcome future obstacles and to resolve any dispute or legal matter that may arise in the future."
+    },
+    "emails": {
+      "title": "Fifth: electronic messages",
+      "p1": "At Buyootna we do not use any kind of destructive or deceptive electronic messages, so you should not deal with such messages, and you should report them to the app's technical support if you receive them."
+    },
+    "changes": {
+      "title": "Sixth: changes to the privacy policy",
+      "p1": "At Buyootna we keep updating the privacy policy to protect customers and to develop the platform. So users should check this page regularly. If we make any change to the privacy policy, we send users notices through the platform or by email explaining the changes, and ask them to accept or refuse the updated privacy policy; refusing may mean being unable to use the platform or having to stop using it."
+    },
+    "warning": {
+      "title": "Seventh: warning",
+      "p1": "At Buyootna we forbid customers' accounts from being used by anyone else, and when we find this we close and block the account. We are not responsible for your personal account being used in the app by someone else, and any use of your personal account by a third party counts as an expression of your true will. So you should not give anyone else your login details, your password or any information that lets another person use your personal account in the app. If your login details are lost or anyone else obtains them in any way, contact technical support quickly to deal with it."
+    },
+    "contact": {
+      "title": "Eighth: contact",
+      "p1": "At Buyootna our contact channels are open around the clock, so don't hesitate to get in touch with questions about our services or to report any technical problem through the channels on the «Contact us» page."
+    }
+  }
+}

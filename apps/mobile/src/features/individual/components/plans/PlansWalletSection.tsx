@@ -6,6 +6,7 @@ import {
   walletExpiryText,
 } from '@/features/individual/utils/planWallet';
 import type { UserWallet } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 
 export interface PlansWalletSectionProps {
   wallet: UserWallet;
@@ -22,23 +23,23 @@ export default function PlansWalletSection({
         <View className="flex-row items-center gap-2">
           <Feather name="folder" size={20} color="#15304D" />
           <Text className="font-cairo-bold text-base text-[#15304D]">
-            محفظتك الإعلانية
+            {t('plans.wallet.title')}
           </Text>
         </View>
         <Text className="font-cairo-semibold text-xs text-[#6B6A6A]">
-          رصيد الإعلانات المتوفر
+          {t('plans.wallet.available')}
         </Text>
       </View>
 
       {wallet.freeAdsRemaining > 0 && (
         <View className="mb-2 flex-row items-center justify-between rounded-xl bg-white p-3 border border-gray-100">
           <Text className="font-cairo-semibold text-sm text-[#111111]">
-            الإعلان المجاني الترحيبي
+            {t('plans.wallet.welcomeFree')}
           </Text>
           <Text className="font-cairo-bold text-sm text-[#018B1B]">
             {wallet.freeAdsRemaining === 1
-              ? 'متبقي إعلان مجاني واحد'
-              : `متبقي ${wallet.freeAdsRemaining} إعلانات`}
+              ? t('plans.wallet.oneFreeLeft')
+              : t('plans.wallet.freeLeft', { count: wallet.freeAdsRemaining })}
           </Text>
         </View>
       )}
@@ -55,7 +56,7 @@ export default function PlansWalletSection({
             />
             <View className="items-start">
               <Text className="font-cairo-semibold text-sm text-[#111111]">
-                {tier.featured ? 'إعلانات مميزة' : `باقة ${tier.planName}`}
+                {tier.featured ? t('plans.wallet.featuredAds') : t('plans.tierNamed', { name: tier.planName })}
               </Text>
               {/* An office bundle's validity: unused ads are lost after it */}
               {tier.expiresAt && (
@@ -66,7 +67,7 @@ export default function PlansWalletSection({
             </View>
           </View>
           <Text className="font-cairo-bold text-sm text-[#15304D]">
-            متبقي {tier.adsRemaining} من {tier.totalAds} إعلانات
+            {t('plans.wallet.remaining')} {tier.adsRemaining} {t('common.from')} {tier.totalAds} {t('plans.wallet.ads')}
           </Text>
         </View>
       ))}

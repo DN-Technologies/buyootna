@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export default function EditProfileSubmitBar({
   enabled,
   onSubmit,
@@ -18,7 +20,7 @@ export default function EditProfileSubmitBar({
         }`}
       >
         <Text className="font-cairo-bold text-[15px] text-white">
-          تعديل البيانات
+          {t('more.profile.submit')}
         </Text>
       </TouchableOpacity>
     </View>

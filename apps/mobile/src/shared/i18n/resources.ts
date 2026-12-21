@@ -11,9 +11,12 @@ import arErrors from './ar/errors.json';
 import arFeedback from './ar/feedback.json';
 import arForms from './ar/forms.json';
 import arInvoices from './ar/invoices.json';
+import arLegal from './ar/legal.json';
 import arLocations from './ar/locations.json';
 import arMedia from './ar/media.json';
+import arMore from './ar/more.json';
 import arOffice from './ar/office.json';
+import arPlans from './ar/plans.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
 import arPropertyCategories from './ar/propertyCategories.json';
@@ -37,9 +40,12 @@ import enErrors from './en/errors.json';
 import enFeedback from './en/feedback.json';
 import enForms from './en/forms.json';
 import enInvoices from './en/invoices.json';
+import enLegal from './en/legal.json';
 import enLocations from './en/locations.json';
 import enMedia from './en/media.json';
+import enMore from './en/more.json';
 import enOffice from './en/office.json';
+import enPlans from './en/plans.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
 import enPropertyCategories from './en/propertyCategories.json';
@@ -65,9 +71,12 @@ export const ar = {
   feedback: arFeedback,
   forms: arForms,
   invoices: arInvoices,
+  legal: arLegal,
   locations: arLocations,
   media: arMedia,
+  more: arMore,
   office: arOffice,
+  plans: arPlans,
   profile: arProfile,
   property: arProperty,
   propertyCategories: arPropertyCategories,
@@ -94,9 +103,12 @@ export const en = {
   feedback: enFeedback,
   forms: enForms,
   invoices: enInvoices,
+  legal: enLegal,
   locations: enLocations,
   media: enMedia,
+  more: enMore,
   office: enOffice,
+  plans: enPlans,
   profile: enProfile,
   property: enProperty,
   propertyCategories: enPropertyCategories,

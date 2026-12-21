@@ -5,6 +5,7 @@ import {
   type LoginMethodResponse,
   settingsService,
 } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import {
@@ -55,7 +56,7 @@ export function useLoginMethod({
       setData(current);
       setSelected(current.loginMethod);
     } catch (e) {
-      setLoadError(getApiErrorMessage(e, 'تعذر تحميل طريقة تسجيل الدخول'));
+      setLoadError(getApiErrorMessage(e, t('more.loginMethod.loadFailed')));
     }
   };
 
@@ -83,7 +84,7 @@ export function useLoginMethod({
       dismiss();
       onSaved(result.message ?? SAVED_MESSAGE);
     } catch (e) {
-      showWarning(getApiErrorMessage(e, 'تعذر حفظ طريقة تسجيل الدخول'));
+      showWarning(getApiErrorMessage(e, t('more.loginMethod.saveFailed')));
     } finally {
       setIsSaving(false);
     }

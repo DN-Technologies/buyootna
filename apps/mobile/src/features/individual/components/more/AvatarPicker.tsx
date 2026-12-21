@@ -4,6 +4,7 @@ import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 
 import apiClient from '@/shared/api/api';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { pickSquareImage } from '@/shared/utils/pickImage';
 
@@ -73,7 +74,7 @@ export default function AvatarPicker({
       console.log('Upload successful:', response.data.url);
     } catch (error) {
       console.error('Upload failed:', error);
-      showAlert('خطأ', 'حدث خطأ أثناء رفع الصورة، يرجى المحاولة مرة أخرى.');
+      showAlert(t('common.error'), t('more.profile.photoUploadFailed'));
       // Revert to original image on failure
       setImageUri(currentAvatarUrl);
     } finally {

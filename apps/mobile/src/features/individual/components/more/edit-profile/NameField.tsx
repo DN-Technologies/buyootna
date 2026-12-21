@@ -3,6 +3,7 @@ import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/shared/components/forms/FieldLabel';
 import type { ProfileFormData } from '@/shared/components/forms/types';
+import { t } from '@/shared/i18n';
 import { NAME_REGEX, NAME_REGEX_MESSAGE } from '@/shared/utils/nameValidation';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -15,15 +16,15 @@ export default function NameField({
 }) {
   return (
     <View>
-      <FieldLabel>الاسم</FieldLabel>
+      <FieldLabel>{t('auth.field.name')}</FieldLabel>
       <Controller
         control={control}
         name="name"
         rules={{
-          required: 'الاسم مطلوب',
+          required: t('auth.validation.nameRequired'),
           maxLength: {
             value: 32,
-            message: 'الاسم يجب ألا يتجاوز 32 حرفاً',
+            message: t('auth.validation.nameMax32'),
           },
           pattern: {
             value: NAME_REGEX,
@@ -36,7 +37,7 @@ export default function NameField({
             onBlur={onBlur}
             onChangeText={onChange}
             value={value}
-            placeholder="أدخل اسمك"
+            placeholder={t('more.profile.namePlaceholder')}
             textAlign={INPUT_ALIGN}
             maxLength={32}
           />

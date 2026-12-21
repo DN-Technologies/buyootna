@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { BuyootnaLogoDark } from '@/assets/icons';
+import { t } from '@/shared/i18n';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -44,7 +45,7 @@ export default function ContactUsScreen() {
     try {
       await Clipboard.setStringAsync(text);
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      showToast(`تم نسخ ${label}`);
+      showToast(t('more.contact.copied', { label }));
     } catch (error) {
       console.log('Clipboard error:', error);
     }
@@ -73,7 +74,7 @@ export default function ContactUsScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          تواصل معنا
+          {t('more.menu.contact')}
         </Text>
         <View className="w-8" />
       </View>
@@ -96,8 +97,7 @@ export default function ContactUsScreen() {
           className="mb-8 px-2 text-center font-cairo text-sm leading-[22px] text-[#333333]"
           style={TEXT_DIR}
         >
-          لا تتردد في الاتصال بنا؛ سواء كان لديك اقتراح لتحسين خدماتنا، أو شكوى
-          ترغب في مناقشتها، أو مشكلة تحتاج إلى حل.
+          {t('more.contact.intro')}
         </Text>
 
         {/* Subtitle */}
@@ -105,7 +105,7 @@ export default function ContactUsScreen() {
           className="mb-4 font-cairo-semibold text-base text-[#111111]"
           style={TEXT_DIR}
         >
-          معلومات التواصل
+          {t('more.contact.info')}
         </Text>
 
         {/* Cards */}
@@ -128,7 +128,7 @@ export default function ContactUsScreen() {
             </View>
             <View className="ml-4 flex-1 items-start justify-center">
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
-                واتساب
+                {t('more.contact.whatsapp')}
               </Text>
               <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 99507399
@@ -136,7 +136,7 @@ export default function ContactUsScreen() {
             </View>
 
             <TouchableOpacity
-              onPress={() => copyToClipboard('99507399', 'رقم الواتساب')}
+              onPress={() => copyToClipboard('99507399', t('more.contact.whatsappNumber'))}
               className="rounded-xl border border-gray-100 bg-gray-50 p-2.5"
             >
               <Feather name="link-2" size={18} color="#94A3B8" />
@@ -162,7 +162,7 @@ export default function ContactUsScreen() {
 
             <View className="ml-4 flex-1 items-start justify-center">
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
-                رقم الدعم
+                {t('more.contact.supportNumber')}
               </Text>
               <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 99507399
@@ -170,7 +170,7 @@ export default function ContactUsScreen() {
             </View>
 
             <TouchableOpacity
-              onPress={() => copyToClipboard('99507399', 'رقم الدعم')}
+              onPress={() => copyToClipboard('99507399', t('more.contact.supportNumber'))}
               className="rounded-xl border border-gray-100 bg-gray-50 p-2.5"
             >
               <Feather name="link-2" size={18} color="#94A3B8" />
@@ -204,7 +204,7 @@ export default function ContactUsScreen() {
             </View>
             <View className="ml-4 flex-1 items-start justify-center">
               <Text className="font-cairo-semibold text-xs text-[#94A3B8]">
-                البريد الالكتروني
+                {t('more.contact.email')}
               </Text>
               <Text className="mt-1 text-left font-cairo-semibold text-[15px] text-[#111111]">
                 buyootna@hotmail.com
@@ -213,7 +213,7 @@ export default function ContactUsScreen() {
 
             <TouchableOpacity
               onPress={() =>
-                copyToClipboard('buyootna@hotmail.com', 'البريد الإلكتروني')
+                copyToClipboard('buyootna@hotmail.com', t('more.contact.emailLabel'))
               }
               className="rounded-xl border border-gray-100 bg-gray-50 p-2.5"
             >

@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DeactivateSheetActions from './DeactivateSheetActions';
@@ -26,20 +27,19 @@ export default function DeactivateIntroStep({
         </View>
 
         <Text className="mb-2 text-center font-cairo-semibold text-[18px] text-[#111111]">
-          تعطيل الحساب مؤقتًا؟
+          {t('more.deactivate.introTitle')}
         </Text>
 
         <Text
           className="px-4 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          سيتم إخفاء إعلاناتك وخدماتك مؤقتًا ولن يتمكن الآخرون من التواصل معك
-          حتى إعادة تفعيل الحساب.
+          {t('more.deactivate.introBody')}
         </Text>
       </View>
 
       <DeactivateSheetActions
-        primaryLabel="متابعة التعطيل"
+        primaryLabel={t('more.deactivate.continue')}
         primaryTestID="deactivate-intro-continue"
         onPrimary={onContinue}
         cancelTestID="deactivate-intro-cancel"

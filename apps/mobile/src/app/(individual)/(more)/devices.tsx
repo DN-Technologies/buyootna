@@ -17,6 +17,7 @@ import DeviceCard, {
 import LogoutConfirmationModal from '@/features/individual/components/more/LogoutConfirmationModal';
 import { devicesService } from '@/shared/api/devices.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { resetToSignedOut } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -42,10 +43,10 @@ export default function RegisteredDevicesScreen() {
         platform: session.platform,
         isActive: session.isActive,
         isCurrent: session.id === currentSessionId,
-        status: session.isActive ? 'نشط الان' : 'نشط مؤخراً',
+        status: session.isActive ? t('more.devices.activeNow') : t('more.devices.activeRecently'),
         // Resolved by the server from the login IP; unknown locally / for
         // sessions from before location tracking
-        location: session.location || 'موقع غير معروف',
+        location: session.location || t('more.devices.unknownLocation'),
       }));
     },
   });
@@ -66,7 +67,7 @@ export default function RegisteredDevicesScreen() {
       refetch();
     } catch (e) {
       console.error('Failed to logout device:', e);
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر تسجيل الخروج من الجهاز'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('more.devices.logoutFailed')));
     }
   };
 
@@ -83,8 +84,8 @@ export default function RegisteredDevicesScreen() {
     } catch (e) {
       console.error('Failed to logout all devices:', e);
       showAlert(
-        'خطأ',
-        getApiErrorMessage(e, 'تعذر تسجيل الخروج من جميع الأجهزة'),
+        t('common.error'),
+        getApiErrorMessage(e, t('more.devices.logoutAllFailed')),
       );
     }
   };
@@ -97,7 +98,7 @@ export default function RegisteredDevicesScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-          الاجهزة المسجلة
+          {t('more.menu.devices')}
         </Text>
         <View className="w-8" />
       </View>
@@ -114,7 +115,7 @@ export default function RegisteredDevicesScreen() {
             className="mb-8 flex-row items-center justify-center gap-2 rounded-full border border-[#9C1E28] bg-white py-3.5"
           >
             <Text className="font-cairo-bold text-[14px] leading-[22px] text-[#9C1E28]">
-              تسجيل الخروج من جميع الاجهزة
+              {t('more.devices.logoutAll')}
             </Text>
           </TouchableOpacity>
 
@@ -142,8 +143,8 @@ export default function RegisteredDevicesScreen() {
       {/* --- Confirmation Bottom Sheet for single device --- */}
       <LogoutConfirmationModal
         visible={!!selectedDevice}
-        title="تسجيل الخروج ؟"
-        description={`هل تريد تسجيل الخروج من جهاز “ ${selectedDevice?.name} ” ؟ سيتعين عليك إدخال كلمة المرور مجدداً للوصول إلى حسابك من هذا الجهاز.`}
+        title={t('more.devices.logoutTitle')}
+        description={t('more.devices.logoutBody', { name: selectedDevice?.name })}
         onConfirm={() =>
           selectedDevice && handleLogoutDevice(selectedDevice.id)
         }
@@ -153,8 +154,8 @@ export default function RegisteredDevicesScreen() {
       {/* --- Confirmation Bottom Sheet for all devices --- */}
       <LogoutConfirmationModal
         visible={showLogoutAll}
-        title="تسجيل الخروج من جميع الأجهزة ؟"
-        description="سيتم إنهاء الجلسة وتسجيل الخروج فوراً من كافة المتصفحات والأجهزة المتصلة بحسابك، باستثناء هذا الجهاز الحالي. هذا الإجراء يحمي حسابك إذا كنت تشك في وجود نشاط غير مصرح به."
+        title={t('more.devices.logoutAllTitle')}
+        description={t('more.devices.logoutAllBody')}
         onConfirm={handleLogoutAllDevices}
         onClose={() => setShowLogoutAll(false)}
       />

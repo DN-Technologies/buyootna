@@ -10,6 +10,7 @@ import {
 } from '@/shared/api/notifications.service';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -97,14 +98,14 @@ export default function NotificationsScreen() {
             <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-            الإشعارات
+            {t('more.menu.notifications')}
           </Text>
           <View className="w-8" />
         </View>
         <GuestEmptyState
           icon="bell"
-          title="ابق على اطلاع دائم"
-          description="سجل حسابك لاستقبال إشعارات العقارات الجديدة والرسائل والتنبيهات المهمة."
+          title={t('more.notifications.guestTitle')}
+          description={t('more.notifications.guestBody')}
         />
       </SafeAreaView>
     );
@@ -118,7 +119,7 @@ export default function NotificationsScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-          الإشعارات
+          {t('more.menu.notifications')}
         </Text>
         <View className="w-8" />
       </View>
@@ -156,24 +157,24 @@ export default function NotificationsScreen() {
                     isAnyActive ? 'text-[#9C1E28]' : 'text-[#15304D]'
                   }`}
                 >
-                  {isAnyActive ? 'ايقاف جميع التنبيهات' : 'تشغيل جميع التنبيهات'}
+                  {isAnyActive ? t('more.notifications.allOff') : t('more.notifications.allOn')}
                 </Text>
               </TouchableOpacity>
 
               {/* --- Switch Lists --- */}
               <View>
                 <NotificationSwitchRow
-                  title="الإشعارات التطبيق"
+                  title={t('more.notifications.app')}
                   value={appNotifications}
                   onValueChange={handleToggleApp}
                 />
                 <NotificationSwitchRow
-                  title="إشعارات البريد الإلكتروني"
+                  title={t('more.notifications.email')}
                   value={emailNotifications}
                   onValueChange={handleToggleEmail}
                 />
                 <NotificationSwitchRow
-                  title="إشعارات الهاتف"
+                  title={t('more.notifications.phone')}
                   value={phoneNotifications}
                   onValueChange={handleTogglePhone}
                 />

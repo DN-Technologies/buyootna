@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 
 export default function RecommendedBadge() {
   return (
@@ -19,7 +20,7 @@ export default function RecommendedBadge() {
         }}
       >
         <Text className="font-cairo-semibold leading-[18px] text-xs text-[#111111]">
-          موصى به
+          {t('plans.recommended')}
         </Text>
       </LinearGradient>
     </View>

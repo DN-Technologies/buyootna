@@ -1,4 +1,5 @@
 import type { WalletSlot } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 export interface WalletTierBalance {
@@ -52,5 +53,5 @@ export function walletExpiryText(expiresAt: string): string {
     month: 'long',
     year: 'numeric',
   }));
-  return `تنتهي في ${date}`;
+  return t('plans.endsOn', { date });
 }

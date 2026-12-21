@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { startNewAd } from '@/shared/navigation/newAdLauncher';
 
 interface AccountBalanceActionsProps {
@@ -26,7 +27,7 @@ export function AccountBalanceActions({ hasHistory }: AccountBalanceActionsProps
         className="h-12 w-full items-center justify-center rounded-[24px] bg-[#15304D] px-1"
       >
         <Text className="font-cairo-semibold text-[14px] text-white" style={LABEL}>
-          استعرض الباقات
+          {t('more.browsePlans')}
         </Text>
       </TouchableOpacity>
     );
@@ -41,7 +42,7 @@ export function AccountBalanceActions({ hasHistory }: AccountBalanceActionsProps
         className="h-11 w-full items-center justify-center rounded-[24px] border border-[#15304D] bg-[#15304D] px-5"
       >
         <Text className="font-cairo-semibold text-[14px] text-white" style={LABEL}>
-          إضافة إعلان
+          {t('more.balance.addAd')}
         </Text>
       </TouchableOpacity>
 
@@ -55,7 +56,7 @@ export function AccountBalanceActions({ hasHistory }: AccountBalanceActionsProps
           className="font-cairo-semibold text-[14px] text-[#C5A36D]"
           style={LABEL}
         >
-          استعرض الباقات
+          {t('more.browsePlans')}
         </Text>
       </TouchableOpacity>
     </View>

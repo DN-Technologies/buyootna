@@ -1,6 +1,7 @@
 import { useNavigationContainerRef } from 'expo-router';
 
 import { settingsService } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 import {
   resetToIdentityHome,
   resetToSignedOut,
@@ -14,13 +15,13 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 export function profileLabel(identity: Identity): string {
   if (identity.type === 'COMPANY') {
     const name = identity.companyData?.name?.trim();
-    return name ? `ملف الشركة «${name}»` : 'ملف الشركة';
+    return name ? t('more.delete.companyNamed', { name }) : t('more.delete.companyProfile');
   }
   if (identity.type === 'OFFICE') {
     const name = identity.officeData?.name?.trim();
-    return name ? `ملف المكتب «${name}»` : 'ملف المكتب';
+    return name ? t('more.delete.officeNamed', { name }) : t('more.delete.officeProfile');
   }
-  return 'الملف الشخصي';
+  return t('more.delete.personalProfile');
 }
 
 /**
@@ -33,12 +34,12 @@ export function useDeleteAccount() {
 
   const confirmWholeAccount = () => {
     showAlert(
-      'حذف الحساب نهائياً',
-      'هل أنت متأكد من رغبتك في حذف الحساب نهائياً؟ هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بياناتك.',
+      t('more.delete.title'),
+      t('more.delete.body'),
       // «حذف» first, «إلغاء» under it (owner)
       [
         {
-          text: 'حذف',
+          text: t('more.delete.delete'),
           style: 'destructive',
           onPress: async () => {
             try {
@@ -49,11 +50,11 @@ export function useDeleteAccount() {
               resetToSignedOut();
             } catch (error) {
               console.error(error);
-              showAlert('خطأ', 'حدث خطأ أثناء حذف الحساب');
+              showAlert(t('common.error'), t('more.delete.failed'));
             }
           },
         },
-        { text: 'إلغاء', style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
       ],
     );
   };
@@ -66,7 +67,7 @@ export function useDeleteAccount() {
       await switchIdentity(next.id);
     } catch (error) {
       console.error(error);
-      showAlert('خطأ', 'حدث خطأ أثناء حذف الملف، حاول مرة أخرى');
+      showAlert(t('common.error'), t('more.delete.profileFailed'));
       return;
     }
     try {
@@ -75,8 +76,8 @@ export function useDeleteAccount() {
       console.error(error);
       await switchIdentity(profile.id).catch(() => undefined);
       showAlert(
-        'تعذر حذف الملف',
-        getApiErrorMessage(error, 'حدث خطأ أثناء حذف الملف، حاول مرة أخرى'),
+        t('more.delete.profileFailedTitle'),
+        getApiErrorMessage(error, t('more.delete.profileFailed')),
       );
       return;
     }
@@ -90,16 +91,16 @@ export function useDeleteAccount() {
 
   const confirmProfile = (profile: Identity, next: Identity) => {
     showAlert(
-      `حذف ${profileLabel(profile)}`,
-      'سيُحذف هذا الملف وبياناته نهائياً، وتبقى ملفاتك الأخرى على الحساب نفسه. هذا الإجراء لا يمكن التراجع عنه.',
+      t('more.delete.deleteNamed', { profile: profileLabel(profile) }),
+      t('more.delete.profileBody'),
       // «حذف» first, «إلغاء» under it, as the other choices here (owner)
       [
         {
-          text: 'حذف',
+          text: t('more.delete.delete'),
           style: 'destructive',
           onPress: () => void deleteProfile(profile, next),
         },
-        { text: 'إلغاء', style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
       ],
     );
   };
@@ -114,20 +115,20 @@ export function useDeleteAccount() {
     // Back to the personal profile when there is one
     const next = others.find((i) => i.type === 'INDIVIDUAL') ?? others[0];
     showAlert(
-      'حذف الحساب',
-      `لديك أكثر من ملف على هذا الحساب. يمكنك حذف ${profileLabel(activeIdentity)} فقط والإبقاء على ملفاتك الأخرى، أو حذف الحساب بالكامل بكل ملفاته.`,
+      t('more.settings.deleteAccount'),
+      t('more.delete.choiceBody', { profile: profileLabel(activeIdentity) }),
       [
         {
-          text: 'حذف هذا الملف فقط',
+          text: t('more.delete.onlyThisProfile'),
           style: 'destructive',
           onPress: () => confirmProfile(activeIdentity, next),
         },
         {
-          text: 'حذف الحساب بالكامل',
+          text: t('more.delete.wholeAccount'),
           style: 'destructive',
           onPress: confirmWholeAccount,
         },
-        { text: 'إلغاء', style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
       ],
     );
   };

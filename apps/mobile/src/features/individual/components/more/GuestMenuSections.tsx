@@ -35,20 +35,20 @@ export default function GuestMenuSections({
 
   return (
     <View className="gap-6 px-5">
-      <MenuSection title="نشاطي">
+      <MenuSection title={t('more.menu.activity')}>
         <MenuItem
           icon={ChatIcon}
-          title="المحادثات"
+          title={t('more.menu.chats')}
           onPress={() => guardAction(() => router.push('/chat'))}
         />
         <MenuItem
           icon={SavedIcon}
-          title="المحفوظات"
+          title={t('more.menu.saved')}
           onPress={() => guardAction(() => router.push('/favorites'))}
         />
         <MenuItem
           icon={BellIcon}
-          title="الاشعارات"
+          title={t('more.menu.notificationsShort')}
           onPress={() =>
             guardAction(() => router.push('/notification-list'))
           }
@@ -57,22 +57,22 @@ export default function GuestMenuSections({
 
       {/* الصفقات and المزادات come later (shared/config/features.ts) */}
       {(FEATURES.deals || FEATURES.auctions) && (
-        <MenuSection title="الخدمات">
+        <MenuSection title={t('more.menu.services')}>
           {FEATURES.deals && (
             <MenuItem
               icon={DealsIcon}
-              title="الصفقات"
+              title={t('more.menu.deals')}
               onPress={() =>
-                showAlert('قريباً', 'ميزة الصفقات ستكون متوفرة قريباً')
+                showAlert(t('more.menu.soon'), t('more.menu.dealsSoon'))
               }
             />
           )}
           {FEATURES.auctions && (
             <MenuItem
               icon={AuctionsIcon}
-              title="المزادات"
+              title={t('more.menu.auctions')}
               onPress={() =>
-                showAlert('قريباً', 'ميزة المزادات ستكون متوفرة قريباً')
+                showAlert(t('more.menu.soon'), t('more.menu.auctionsSoon'))
               }
             />
           )}
@@ -88,33 +88,33 @@ export default function GuestMenuSections({
         </MenuSection>
       )}
 
-      <MenuSection title="الدعم والمساعدة">
+      <MenuSection title={t('more.menu.support')}>
         <MenuItem
           icon={InfoIcon}
-          title="عن بيوتنا"
+          title={t('more.menu.about')}
           onPress={() => router.push('/about')}
         />
         <MenuItem
           icon={ShowIcon}
-          title="الأسئلة الشائعة"
+          title={t('more.menu.faq')}
           onPress={() => router.push('/faq')}
         />
         <MenuItem
           icon={CallIcon}
-          title="تواصل معنا"
+          title={t('more.menu.contact')}
           onPress={() => router.push('/contact')}
         />
       </MenuSection>
 
-      <MenuSection title="السياسات">
+      <MenuSection title={t('more.menu.policies')}>
         <MenuItem
           icon={PrivacyIcon}
-          title="سياسة الخصوصية"
+          title={t('auth.terms.privacyPolicy')}
           onPress={() => router.push('/privacy')}
         />
         <MenuItem
           icon={TermsIcon}
-          title="الشروط والأحكام"
+          title={t('more.menu.terms')}
           onPress={() => router.push('/terms')}
         />
       </MenuSection>

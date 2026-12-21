@@ -17,6 +17,7 @@ import {
   localPhone,
   usePhoneVerification,
 } from '@/shared/hooks/verification/usePhoneVerification';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { emailForSave } from '@/shared/utils/profileEmail';
@@ -27,12 +28,12 @@ export interface ProfileToast {
 }
 
 export const EMAIL_VERIFY_FIRST_MESSAGE =
-  'يرجى التحقق من البريد الإلكتروني قبل حفظ التغييرات.';
-export const EMAIL_VERIFIED_MESSAGE = 'تم التحقق من البريد الالكتروني بنجاح.';
+  t('more.profile.verifyEmailFirst');
+export const EMAIL_VERIFIED_MESSAGE = t('more.profile.emailVerified');
 export const EMAIL_REQUIRED_MESSAGE =
-  'البريد الإلكتروني مطلوب حسب طريقة تسجيل الدخول لديك.';
+  t('more.profile.emailRequired');
 export const PHONE_REQUIRED_MESSAGE =
-  'رقم الهاتف مطلوب للتواصل معك.';
+  t('more.profile.phoneRequiredContact');
 const TOAST_MS = 3000;
 
 /**
@@ -51,7 +52,7 @@ export function useEditProfile() {
   const derivedName =
     activeIdentity?.individualData?.name ||
     displayName ||
-    (user?.email ? user.email.split('@')[0] : 'غير معروف');
+    (user?.email ? user.email.split('@')[0] : t('more.profile.unknown'));
 
   // What's saved on the profile -- the form starts from it every time
   const savedValues = (): ProfileFormData => ({
@@ -114,14 +115,14 @@ export function useEditProfile() {
         ...(data.avatarUrl ? { avatarUrl: data.avatarUrl } : {}),
       });
       await useAuthStore.getState().refreshProfile();
-      showAlert('نجاح', 'تم تحديث الملف الشخصي بنجاح', [
-        { text: 'موافق', onPress: () => router.back() },
+      showAlert(t('common.successTitle'), t('more.profile.updated'), [
+        { text: t('more.ok'), onPress: () => router.back() },
       ]);
     } catch (error: any) {
       console.error('Update profile error:', error);
       showAlert(
-        'خطأ',
-        error.response?.data?.message || 'حدث خطأ أثناء تحديث البيانات',
+        t('common.error'),
+        error.response?.data?.message || t('more.profile.updateFailed'),
       );
     }
   };
@@ -161,7 +162,7 @@ export function useEditProfile() {
     if (pending) {
       await saveProfile(pending);
     } else {
-      showAlert('نجاح', 'تم التحقق من رقم الهاتف');
+      showAlert(t('common.successTitle'), t('more.profile.phoneVerified'));
     }
   });
 

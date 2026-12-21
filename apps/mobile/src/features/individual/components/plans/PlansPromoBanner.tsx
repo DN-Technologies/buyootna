@@ -2,11 +2,12 @@ import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
 import type { PlansPromo } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** «10%» or «1 د.ك»: what the code takes off. */
 export function promoAmount(promo: PlansPromo): string {
-  return promo.type === 'PERCENT' ? `${promo.value}%` : `${promo.value} د.ك`;
+  return promo.type === 'PERCENT' ? `${promo.value}%` : t('common.amountKwd', { amount: promo.value });
 }
 
 /**
@@ -28,7 +29,7 @@ export default function PlansPromoBanner({ promo }: { promo: PlansPromo }) {
         className="flex-1 py-1.5 font-cairo-medium text-[13px] leading-[16px] text-[#15304D]"
         style={TEXT_DIR}
       >
-        {`خصم ${promoAmount(promo)} عند استخدامك كود `}
+        {t('plans.promoDiscount', { amount: promoAmount(promo) })}
         <Text className="font-cairo-bold">{`“${promo.code}”`}</Text>
         {'.'}
       </Text>

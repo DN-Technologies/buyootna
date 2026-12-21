@@ -5,6 +5,7 @@ import {
   ShowIcon,
 } from '@/assets/icons/settings';
 import type { SettingsPatch } from '@/features/individual/hooks/useUserSettings';
+import { t } from '@/shared/i18n';
 
 import SettingsSection from './SettingsSection';
 import SettingsSwitchItem from './SettingsSwitchItem';
@@ -25,32 +26,32 @@ export default function PrivacySettingsSection({
   onChange,
 }: PrivacySettingsSectionProps) {
   return (
-    <SettingsSection title="الخصوصية">
+    <SettingsSection title={t('more.settings.privacy')}>
       <SettingsSwitchItem
         testID="switch-phone"
         icon={InfoIcon}
-        title="اظهار رقم الهاتف"
+        title={t('more.settings.showPhone')}
         value={showPhone}
         onValueChange={(value) => onChange({ showPhone: value })}
       />
       <SettingsSwitchItem
         testID="switch-whatsapp"
         icon={ShowIcon}
-        title="اظهار رقم الواتساب"
+        title={t('more.settings.showWhatsapp')}
         value={showWhatsapp}
         onValueChange={(value) => onChange({ showWhatsapp: value })}
       />
       <SettingsSwitchItem
         testID="switch-activity"
         icon={HideIcon}
-        title="اخفاء النشاط"
+        title={t('more.settings.hideActivity')}
         value={hideActivity}
         onValueChange={(value) => onChange({ hideActivity: value })}
       />
       <SettingsSwitchItem
         testID="switch-office-ads"
         icon={HideAdIcon}
-        title="اخفاء اعلانات المكاتب"
+        title={t('more.settings.hideOfficeAds')}
         value={hideOfficeAds}
         onValueChange={(value) => onChange({ hideOfficeAds: value })}
       />

@@ -19,6 +19,7 @@ import {
 } from '@/shared/api/invoices.service';
 import ConnectionErrorModal from '@/shared/components/feedback/ConnectionErrorModal';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { getIdentityPlansRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -27,10 +28,10 @@ import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 import { confirmPdfSaved } from '@/shared/utils/savePdfToDevice';
 
 const TABS = [
-  { key: 'ALL', label: 'الكل' },
-  { key: 'PAID', label: 'مدفوعة' },
-  { key: 'OVERDUE', label: 'منتهية' },
-  { key: 'CANCELLED', label: 'ملغية' },
+  { key: 'ALL', label: t('common.all') },
+  { key: 'PAID', label: t('more.invoices.paid') },
+  { key: 'OVERDUE', label: t('more.invoices.expired') },
+  { key: 'CANCELLED', label: t('more.invoices.cancelled') },
 ];
 
 export default function InvoicesScreen() {
@@ -61,7 +62,7 @@ export default function InvoicesScreen() {
 
   const handleExport = async () => {
     if (invoices.length === 0) {
-      showAlert('تنبيه', 'لا توجد فواتير لتصديرها حالياً');
+      showAlert(t('common.notice'), t('more.invoices.nothingToExport'));
       return;
     }
     try {
@@ -69,10 +70,10 @@ export default function InvoicesScreen() {
       const listToExport =
         filteredInvoices.length > 0 ? filteredInvoices : invoices;
       if ((await exportInvoicesToPdf(listToExport)) === 'saved') {
-        confirmPdfSaved('كشف الفواتير');
+        confirmPdfSaved('كشف الفواتير') // i18n-ok: which file, not shown;
       }
     } catch {
-      showAlert('خطأ', 'حدث خطأ أثناء تصدير الفواتير. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('more.invoices.exportFailed'));
     } finally {
       setIsExporting(false);
     }
@@ -85,12 +86,12 @@ export default function InvoicesScreen() {
     try {
       setDownloadingId(invoice.id);
       const result = await exportInvoicesToPdf([invoice], {
-        subtitle: `فاتورة رقم ${invoice.invoiceNo}`,
-        fileName: `فاتورة-${invoice.invoiceNo}.pdf`,
+        subtitle: t('more.invoices.number', { number: invoice.invoiceNo }),
+        fileName: t('more.invoices.fileName', { number: invoice.invoiceNo }),
       });
-      if (result === 'saved') confirmPdfSaved('الفاتورة');
+      if (result === 'saved') confirmPdfSaved('الفاتورة') // i18n-ok: which file, not shown;
     } catch {
-      showAlert('خطأ', 'حدث خطأ أثناء تحميل الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('more.invoices.downloadFailed'));
     } finally {
       setDownloadingId(null);
     }
@@ -101,18 +102,18 @@ export default function InvoicesScreen() {
     try {
       const date = new Date(dateStr);
       const monthsArabic = [
-        'يناير',
-        'فبراير',
-        'مارس',
-        'أبريل',
-        'مايو',
-        'يونيو',
-        'يوليو',
-        'أغسطس',
-        'سبتمبر',
-        'أكتوبر',
-        'نوفمبر',
-        'ديسمبر',
+        t('time.month.january'),
+        t('time.month.february'),
+        t('time.month.march'),
+        t('time.month.april'),
+        t('time.month.may'),
+        t('time.month.june'),
+        t('time.month.july'),
+        t('time.month.august'),
+        t('time.month.september'),
+        t('time.month.october'),
+        t('time.month.november'),
+        t('time.month.december'),
       ];
       return `${date.getDate()} ${monthsArabic[date.getMonth()]} ${date.getFullYear()}`;
     } catch {
@@ -131,25 +132,25 @@ export default function InvoicesScreen() {
         return {
           bg: 'bg-[#E5FFE8]',
           text: 'text-[#018B1B]',
-          label: 'مدفوعة',
+          label: t('more.invoices.paid'),
         };
       case 'OVERDUE':
         return {
           bg: 'bg-[#EEEEEE]',
           text: 'text-[#6B6A6A]',
-          label: 'منتهية',
+          label: t('more.invoices.expired'),
         };
       case 'CANCELLED':
         return {
           bg: 'bg-[#FFEBEB]',
           text: 'text-[#9C1E28]',
-          label: 'ملغية',
+          label: t('more.invoices.cancelled'),
         };
       default:
         return {
           bg: 'bg-gray-50 border border-gray-100',
           text: 'text-gray-600',
-          label: 'معلقة',
+          label: t('more.invoices.pending'),
         };
     }
   };
@@ -168,7 +169,7 @@ export default function InvoicesScreen() {
         </TouchableOpacity>
         {/* Title */}
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-          الفواتير
+          {t('more.menu.invoices')}
         </Text>
 
         {/* Export / Download Icon */}
@@ -273,7 +274,7 @@ export default function InvoicesScreen() {
                     </View>
                     {/* Price Tag (Left in absolute visual but standard for Arabic numbers) */}
                     <Text className="font-cairo-semibold text-[16px] text-[#111111]">
-                      {invoice.amount} د.ك
+                      {invoice.amount} {t('more.kwd')}
                     </Text>
                   </View>
 
@@ -285,12 +286,12 @@ export default function InvoicesScreen() {
                     {/* Info Statement (Right) */}
                     <Text className="font-cairo-medium text-[12px] text-[#111111]">
                       {invoice.status === 'PAID' &&
-                        `تم الدفع في: ${formatDateArabic(invoice.paidAt)}`}
+                        t('more.invoices.paidOn', { date: formatDateArabic(invoice.paidAt) })}
                       {invoice.status === 'OVERDUE' &&
-                        `تاريخ الاستحقاق: ${formatDateArabic(invoice.dueDate)}`}
+                        t('more.invoices.dueOn', { date: formatDateArabic(invoice.dueDate) })}
                       {invoice.status === 'CANCELLED' &&
                         invoice.delayDays &&
-                        `متأخرة منذ ${invoice.delayDays} أيام!`}
+                        t('more.invoices.overdue', { count: invoice.delayDays })}
                     </Text>
                     {/* Left: pay (when due) and download, which every
                         invoice has, not only paid ones (owner) */}
@@ -299,11 +300,11 @@ export default function InvoicesScreen() {
                         <TouchableOpacity
                           activeOpacity={0.7}
                           onPress={() =>
-                            showAlert('الدفع', 'سيتم تحويلك إلى صفحة الدفع')
+                            showAlert(t('more.invoices.payment'), t('more.invoices.toPayment'))
                           }
                         >
                           <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                            ادفع الان
+                            {t('more.invoices.payNow')}
                           </Text>
                         </TouchableOpacity>
                       )}
@@ -320,7 +321,7 @@ export default function InvoicesScreen() {
                           <Feather name="download" size={14} color="#15304D" />
                         )}
                         <Text className="font-cairo-bold text-[13px] text-[#15304D]">
-                          تحميل
+                          {t('more.invoices.download')}
                         </Text>
                       </TouchableOpacity>
                     </View>
@@ -340,10 +341,10 @@ export default function InvoicesScreen() {
 
           {/* Texts */}
           <Text className="mb-2 font-cairo-bold text-lg text-[#111111]">
-            لا توجد فواتير حتى الآن
+            {t('more.invoices.empty')}
           </Text>
           <Text className="text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]">
-            ستظهر فواتير اشتراكاتك ومدفوعاتك هنا عند إجراء أي عملية شراء.
+            {t('more.invoices.emptyHint')}
           </Text>
 
           {/* Action Button */}
@@ -353,7 +354,7 @@ export default function InvoicesScreen() {
             className="h-[44px] w-full items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
-              استعرض الباقات
+              {t('more.browsePlans')}
             </Text>
           </TouchableOpacity>
         </View>

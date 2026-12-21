@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { LoginMethod } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 
 interface LoginMethodOptionProps {
   id: LoginMethod;
@@ -40,7 +41,7 @@ export default function LoginMethodOption({
       // Greyed out but still tappable: tapping says why it can't be chosen
       accessibilityRole="radio"
       accessibilityState={{ selected }}
-      accessibilityHint={disabled ? 'غير متاح حالياً' : undefined}
+      accessibilityHint={disabled ? t('more.loginMethod.unavailable') : undefined}
       className="rounded-[10px] border border-[#ECECEC] bg-white px-3 py-3"
     >
       <View className="flex-row items-center gap-2">

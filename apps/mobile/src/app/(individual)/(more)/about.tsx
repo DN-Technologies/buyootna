@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BuyootnaLogoDark, CompanyLogo } from '@/assets/icons';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -16,9 +17,9 @@ const appVersion = Constants.expoConfig?.version;
 // static properties of the current launch, not a live check, so they always
 // describe what's running right now.
 const otaStatusLabel = Updates.isEmbeddedLaunch
-  ? 'النسخة المدمجة بالتطبيق (بدون تحديث OTA)'
-  : `تحديث OTA${
-      Updates.createdAt ? ' بتاريخ ' + latinDigits(Updates.createdAt.toLocaleString('ar-KW-u-nu-latn')) : ''
+  ? t('more.about.embeddedBuild')
+  : `${t('more.about.otaUpdate')}${
+      Updates.createdAt ? t('more.about.onDate', { date: latinDigits(Updates.createdAt.toLocaleString('ar-KW-u-nu-latn')) }) : ''
     }`;
 const otaUpdateId = !Updates.isEmbeddedLaunch ? Updates.updateId : null;
 
@@ -46,7 +47,7 @@ export default function AboutScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          عن بيوتنا
+          {t('more.menu.about')}
         </Text>
         <View className="w-8" />
       </View>
@@ -69,35 +70,28 @@ export default function AboutScreen() {
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            تطبيق بيوتنا هو منصتك العقارية الموثوقة والذكية، المصممة خصيصاً
-            لتغيير تجربة البحث عن العقارات وتسهيلها. نحن لسنا مجرد دليل عقاري،
-            بل نحن حلقة الوصل الأكثر أماناً وسرعة بين الباحثين عن العقار،
-            والملاك، والمكاتب المعتمدة.
+            {t('more.about.intro')}
           </Text>
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            رؤيتنا أن نصبح الخيار الأول والمنصة الأكثر كفاءة وموثوقية في السوق
-            العقاري، من خلال تقديم تجربة رقمية سلسة تعتمد على الابتكار
-            والشفافية.
+            {t('more.about.vision')}
           </Text>
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            تمكين الأفراد والشركات من اتخاذ قرارات عقارية ذكية وناجحة، وتسهيل
-            رحلة الشراء، البيع، والإيجار بأقل خطوات وبأعلى معايير الأمان البصري
-            والتقني.
+            {t('more.about.mission')}
           </Text>
         </View>
 
         {/* --- Divider --- */}
         <View className="mb-6 items-center">
           <Text className="font-cairo-medium text-sm text-[#A0A0A0]">
-            تم انشاء وتطوير التطبيق بواسطة دار النخبة
+            {t('more.madeBy')}
           </Text>
         </View>
 
@@ -111,28 +105,21 @@ export default function AboutScreen() {
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            تأسست دار النخبة للدعاية والتسويق كشركة تقنية كويتية رائدة متخصصة في
-            هندسة وبناء المنظومات الرقمية المتكاملة.
+            {t('more.about.companyFounded')}
           </Text>
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            وهي تمثل الكيان والمحرك الأساسي خلف مجموعة من أبرز المنتجات والحلول
-            الذكية في السوق المحلي مثل منصة &quot;بيوتنا&quot; العقارية، ومنصة
-            &quot;لبسي&quot; للأزياء، وتطبيق &quot;قطية&quot; للخدمات المالية.
+            {t('more.about.companyProducts')}
           </Text>
 
           <Text
             className="font-cairo text-sm leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            تستهدف الشركة قيادة الابتكار الرقمي في دولة الكويت عبر تقديم حلول
-            مخصصة لكل قطاع بشكل مستقل (Vertical Solutions)، مبنية على جودة
-            التصميم والفهم العميق لثقافة وبيئة المستخدم المحتسب، لبناء شراكات
-            استراتيجية طويلة الأمد تضمن نمواً مستمراً وتواكب متطلبات السوق
-            بمرونة واحترافية.
+            {t('more.about.companyGoal')}
           </Text>
         </View>
 
@@ -140,14 +127,14 @@ export default function AboutScreen() {
         {!!appVersion && (
           <View className="mt-8 items-center gap-1">
             <Text className="font-cairo-medium text-xs text-[#A0A0A0]">
-              الإصدار {appVersion}
+              {t('more.about.version')} {appVersion}
             </Text>
             <Text className="font-cairo text-[10px] text-[#A0A0A0]">
               {otaStatusLabel}
             </Text>
             {!!otaUpdateId && (
               <Text className="font-cairo text-[10px] text-[#A0A0A0]">
-                معرف التحديث: {otaUpdateId.slice(0, 8)}
+                {t('more.about.updateId')} {otaUpdateId.slice(0, 8)}
                 {otaCommit ? ` (${otaCommit})` : ''}
               </Text>
             )}

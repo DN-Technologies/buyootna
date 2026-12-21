@@ -1,4 +1,5 @@
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { FORWARD_ARROW } from '@/shared/utils/rtlText';
 
@@ -6,18 +7,18 @@ import { FORWARD_ARROW } from '@/shared/utils/rtlText';
 // active «تاريخ الانتهاء: 12 يوليو 2027», ended «12 مارس ← 12 أكتوبر 2027»
 
 const AR_MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 
 const parse = (iso?: string | null) => {
@@ -35,7 +36,7 @@ export function formatPackageDates(
   const ends = parse(item.expiresAt);
   // Older APIs send only dateText, in Arabic digits
   if (!ends) return toWesternDigits(item.dateText ?? '');
-  if (item.status === 'ACTIVE') return `تاريخ الانتهاء: ${fullDate(ends)}`;
+  if (item.status === 'ACTIVE') return t('more.balance.endsOn', { date: fullDate(ends) });
 
   const starts = parse(item.createdAt);
   if (!starts) return fullDate(ends);

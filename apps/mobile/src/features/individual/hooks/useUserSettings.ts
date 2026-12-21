@@ -4,6 +4,7 @@ import {
   settingsService,
   UserSettingsResponse,
 } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 
@@ -37,7 +38,7 @@ export function useUserSettings() {
     } catch (e) {
       console.error('Failed to update settings:', e);
       queryClient.setQueryData(SETTINGS_QUERY_KEY, previous);
-      showAlert('خطأ', 'تعذر حفظ الإعداد، حاول مرة أخرى');
+      showAlert(t('common.error'), t('more.settings.saveFailed'));
     }
   };
 

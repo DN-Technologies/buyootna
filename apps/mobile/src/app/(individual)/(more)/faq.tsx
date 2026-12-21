@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { faqService } from '@/shared/api/faq.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 export default function FAQScreen() {
@@ -38,7 +39,7 @@ export default function FAQScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-bold text-lg text-[#111111]">
-          الأسئلة الشائعة
+          {t('more.menu.faq')}
         </Text>
         <View className="w-8" />
       </View>

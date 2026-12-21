@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 
 import type { WalletBalanceCounts } from '@/shared/api/plans.service';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // «مجاني» / «باقة اساسية» / «باقة ذهبية» (owner's «رصيد الحساب» frames,
@@ -62,7 +63,7 @@ export function BalanceSummaryCards({
           testID="balance-card-free"
           style={[CARD, { backgroundColor: FREE_BG }]}
         >
-          <CardContent label="مجاني" count={freeAdsRemaining} />
+          <CardContent label={t('more.balance.free')} count={freeAdsRemaining} />
         </View>
       </Card>
       <Card>
@@ -70,7 +71,7 @@ export function BalanceSummaryCards({
           testID="balance-card-basic"
           style={[CARD, { backgroundColor: BASIC_BG }]}
         >
-          <CardContent label="باقة اساسية" count={countOf(counts, 'regular')} />
+          <CardContent label={t('more.balance.basic')} count={countOf(counts, 'regular')} />
         </View>
       </Card>
       <Card>
@@ -81,7 +82,7 @@ export function BalanceSummaryCards({
           end={{ x: 1, y: 0 }}
           style={CARD}
         >
-          <CardContent label="باقة ذهبية" count={countOf(counts, 'gold')} />
+          <CardContent label={t('more.balance.gold')} count={countOf(counts, 'gold')} />
         </SafeLinearGradient>
       </Card>
     </View>

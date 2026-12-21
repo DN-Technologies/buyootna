@@ -4,6 +4,7 @@ import type {
   LoginMethod,
   LoginMethodResponse,
 } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 
 import LoginMethodOption from './LoginMethodOption';
 
@@ -23,14 +24,14 @@ export default function LoginMethodOptions({
     <View className="gap-3">
       <LoginMethodOption
         id="BOTH"
-        title="البريد الالكتروني أو رقم الهاتف"
+        title={t('more.loginMethod.either')}
         selected={selected === 'BOTH'}
         disabled={false}
         onPress={() => onChoose('BOTH')}
       />
       <LoginMethodOption
         id="EMAIL"
-        title="البريد الالكتروني"
+        title={t('more.contact.email')}
         subtitle={data.email}
         selected={selected === 'EMAIL'}
         disabled={!data.email}
@@ -38,7 +39,7 @@ export default function LoginMethodOptions({
       />
       <LoginMethodOption
         id="PHONE"
-        title="رقم الهاتف"
+        title={t('more.profile.phone')}
         subtitle={data.phone}
         selected={selected === 'PHONE'}
         disabled={!data.phoneVerified}

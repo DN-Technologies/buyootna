@@ -1,0 +1,40 @@
+{
+  "kuwaitiDinar": "{{amount}} Kuwaiti dinars",
+  "planNamed": "The {{name}} plan",
+  "promoDiscount": "{{amount}} off with the code ",
+  "wallet": {
+    "freeLeft_other": "{{count}} free ads left",
+    "title": "Your ad wallet",
+    "available": "Ads available",
+    "welcomeFree": "Welcome free ad",
+    "oneFreeLeft": "One free ad left",
+    "featuredAds": "Featured ads",
+    "remaining": "Left",
+    "ads": "ads",
+    "freeLeft_one": "{{count}} free ad left"
+  },
+  "tierNamed": "{{name}} plan",
+  "featuredAdsCount_other": "{{count}} featured ads",
+  "featuredAdsCount_one": "{{count}} featured ad",
+  "regularAdsCount_other": "{{count}} regular ads",
+  "regularAdsCount_one": "{{count}} regular ad",
+  "packageLabel_other": "{{count}}-ad bundle",
+  "packageLabel_few": "{{count}}-ad bundle",
+  "endsOn": "Ends on {{date}}",
+  "buyNow": "Buy now",
+  "loading": "Loading...",
+  "recommended": "Recommended",
+  "basicTitle": "Basic plan",
+  "feature": {
+    "days30": "Listed for 30 days.",
+    "photos5": "Up to 5 photos per property.",
+    "inSearch": "Shown in search results.",
+    "directContact": "Direct contact with interested people.",
+    "featured": "Featured ads.",
+    "photos15": "Up to 15 photos per property.",
+    "topOfSearch": "Shown at the top of search results.",
+    "mapPriority": "Priority on the map search."
+  },
+  "goldTitle": "Gold plan",
+  "packageLabel_one": "{{count}}-ad bundle"
+}

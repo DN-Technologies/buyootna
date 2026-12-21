@@ -1,5 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface DeactivateSheetActionsProps {
   primaryLabel: string;
   primaryTestID: string;
@@ -54,7 +56,7 @@ export default function DeactivateSheetActions({
           className="h-[48px] w-full items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white"
         >
           <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-            تراجع
+            {t('auth.logout.undo')}
           </Text>
         </TouchableOpacity>
       )}

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 const BulletItem = ({ text }: { text: string }) => (
@@ -55,7 +56,7 @@ export default function PrivacyPolicyScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          سياسة الخصوصية
+          {t('auth.terms.privacyPolicy')}
         </Text>
         <View className="w-8" />
       </View>
@@ -68,80 +69,80 @@ export default function PrivacyPolicyScreen() {
           paddingBottom: 40,
         }}
       >
-        <Paragraph text="نلتزم في تطبيق (بيوتنا) بسياسة خصوصية راسخة وشاملة وكاملة، تعمل على حماية بياناتك ومعلوماتك الشخصية ومعالجتها وفقاً للقوانين والأنظمة واللوائح المعمول بها في دولة الكويت، بما في ذلك قانون المعاملات الإلكترونية رقم 20 لعام 2014م وقانون مكافحة جرائم تكنولوجيا المعلومات رقم 63 لسنة 2015 ولائحة حماية خصوصية البيانات الصادرة من الهيئة العامة للاتصالات وتقنية المعلومات في القرار رقم 26/2024 والقوانين الأخرى الناظمة. وتشمل سياسة الخصوصية آلية جمع البيانات وكيفية معالجتها واستخدامها وحمايتها على النحو التالي:" />
+        <Paragraph text={t('legal.privacy.intro.p1')} />
 
         {/* Section 1 */}
-        <SectionHeader text="أولاً: جمع البيانات" />
+        <SectionHeader text={t('legal.privacy.collection.title')} />
 
-        <SubSectionHeader text="- تسجيل الأفراد وإدارة العقار:" />
-        <Paragraph text="عزيزي المستخدم، عند تسجيلك في الموقع فإننا نطلب منك تزويدنا بمعلومات شخصية محددة:" />
+        <SubSectionHeader text={t('legal.privacy.collection.p1')} />
+        <Paragraph text={t('legal.privacy.collection.p2')} />
         <View className="mb-2">
-          <BulletItem text="اسم المستخدم كاملاً" />
-          <BulletItem text="رقم الهاتف المحمول" />
-          <BulletItem text="البريد الإلكتروني" />
+          <BulletItem text={t('legal.privacy.collection.p3')} />
+          <BulletItem text={t('legal.privacy.collection.p4')} />
+          <BulletItem text={t('legal.privacy.collection.p5')} />
         </View>
 
-        <SubSectionHeader text="- تسجيل الشركات والمكاتب العقارية:" />
+        <SubSectionHeader text={t('legal.privacy.collection.p6')} />
         <View className="mb-2">
-          <BulletItem text="اسم الشركة" />
-          <BulletItem text="البريد الالكتروني" />
-          <BulletItem text="المقر الرئيسي" />
-          <BulletItem text="الخدمات" />
-          <BulletItem text="مناطق تقديم الخدمة" />
-          <BulletItem text="نبذة قصيرة عن الشركة" />
-          <BulletItem text="لوجو الشركة" />
-          <BulletItem text="نشاط الرخصة" />
-          <BulletItem text="تاريخ انتهاء الرخصة" />
-          <BulletItem text="رفع صورة واضحة للرخصة التجارية" />
+          <BulletItem text={t('legal.privacy.collection.p7')} />
+          <BulletItem text={t('legal.privacy.collection.p8')} />
+          <BulletItem text={t('legal.privacy.collection.p9')} />
+          <BulletItem text={t('legal.privacy.collection.p10')} />
+          <BulletItem text={t('legal.privacy.collection.p11')} />
+          <BulletItem text={t('legal.privacy.collection.p12')} />
+          <BulletItem text={t('legal.privacy.collection.p13')} />
+          <BulletItem text={t('legal.privacy.collection.p14')} />
+          <BulletItem text={t('legal.privacy.collection.p15')} />
+          <BulletItem text={t('legal.privacy.collection.p16')} />
         </View>
 
-        <SubSectionHeader text="- بيانات تُجمع تلقائياً:" />
+        <SubSectionHeader text={t('legal.privacy.collection.p17')} />
         <View className="mb-2 gap-2">
-          <Paragraph text="عنوان بروتوكول الإنترنت: وهو عبارة عن رقم مميز يُعطى لك من مقدم خدمة الإنترنت (ISP)، بهدف تحليل أنماط النشاطات التي تمارسها على التطبيق، وبالتالي تحسين تجربتك في استخدام التطبيق." />
-          <Paragraph text="نوع الجهاز المستخدم ونظام التشغيل الخاص به." />
-          <Paragraph text="تسجيل الدردشات عبر التطبيق والمكالمات الهاتفية مع موظفي الدعم الفني." />
-          <Paragraph text="ملفات تعريف الارتباط." />
+          <Paragraph text={t('legal.privacy.collection.p18')} />
+          <Paragraph text={t('legal.privacy.collection.p19')} />
+          <Paragraph text={t('legal.privacy.collection.p20')} />
+          <Paragraph text={t('legal.privacy.collection.p21')} />
         </View>
 
         {/* Section 2 */}
-        <SectionHeader text="ثانياً: استخدام البيانات" />
-        <Paragraph text="نحن في تطبيق بيوتنا نستخدم سياسة صارمة في عملية استخدام البيانات الخاصة بالعملاء من أجل حمايتها والحفاظ عليها، ونستخدم المعلومات الشخصية للعملاء فقط في:" />
+        <SectionHeader text={t('legal.privacy.use.title')} />
+        <Paragraph text={t('legal.privacy.use.p1')} />
         <View className="mb-4">
-          <BulletItem text="تسجيل العملاء في التطبيق وإثبات هويتهم." />
-          <BulletItem text="عمليات دفع الرسوم الخاصة بالباقات وأي عمليات دفع أخرى عبر تطبيق بيوتنا." />
-          <BulletItem text="استخدام البيانات في مراسلتك عبر البريد الإلكتروني." />
-          <BulletItem text="توثيق المعلومات مع أطراف تزويد الخدمات المالية (مثل البنوك وشركات الدفع الإلكتروني) لأهداف تتعلق بالدفع أو زيادة مستوى الأمان." />
+          <BulletItem text={t('legal.privacy.use.p2')} />
+          <BulletItem text={t('legal.privacy.use.p3')} />
+          <BulletItem text={t('legal.privacy.use.p4')} />
+          <BulletItem text={t('legal.privacy.use.p5')} />
         </View>
-        <Paragraph text="في تطبيق بيوتنا، وبالرغم من السياسة الصارمة التي نتبعها في حماية بيانات عملائنا، إلا أننا قد نضطر إلى الإفصاح عن معلوماتك الشخصية للأجهزة التي تعمل على تنفيذ القانون، وإلى جهات حكومية أخرى بموجب قرارات صادرة من المحاكم في الكويت أو من الهيئات والوزارات المختصة بالرقابة على التطبيقات. ويُعد هذا الإفصاح جزءاً من التزامنا العميق بسيادة القانون ومن أجل تحقيق العدالة." />
+        <Paragraph text={t('legal.privacy.use.p6')} />
 
         {/* Section 3 */}
-        <SectionHeader text="ثالثاً: حقوق المستخدم" />
-        <Paragraph text="نضمن في تطبيق بيوتنا مجموعة من الحقوق للمستخدم ونتفهم أحقيته في ذلك:" />
+        <SectionHeader text={t('legal.privacy.rights.title')} />
+        <Paragraph text={t('legal.privacy.rights.p1')} />
         <View className="mb-2">
-          <BulletItem text="حق المستخدم في الوصول إلى معلوماته الشخصية: تتيح في بيوتنا للمستخدم حق الوصول إلى كافة معلوماته الشخصية المسجلة لدينا، وذلك بعد التأكد من هويته عبر مجموعة من الإجراءات مثل إدخال كلمة المرور، وذلك من أجل حماية تلك المعلومات الشخصية من أي اختراق أو سرقة أو احتيال." />
-          <BulletItem text="حق المستخدم في تعديل البيانات غير الدقيقة: نتفهم في تطبيق بيوتنا أن بعض المعلومات الشخصية قد تتغير أو قد تكون قد أُدخلت بشكل خاطئ دون قصد، وبالتالي يمكنك تعديل البيانات تلقائياً وتحديثها. وهذا يتطلب أيضاً مراجعة من قبلنا للتحقق من صحة البيانات المعدلة والمحدثة من خلال تواصلك مع خدمة العملاء لدينا." />
-          <BulletItem text="تقديم شكوى في حالة إساءة استخدام البيانات: نتيح للمستخدم تقديم شكوى في حال تم استخدام بياناته بشكل مخالف لما وافق عليه، وذلك في حدود القوانين الناظمة لعملنا." />
+          <BulletItem text={t('legal.privacy.rights.p2')} />
+          <BulletItem text={t('legal.privacy.rights.p3')} />
+          <BulletItem text={t('legal.privacy.rights.p4')} />
         </View>
 
         {/* Section 4 */}
-        <SectionHeader text="رابعاً: الاحتفاظ بالبيانات" />
-        <Paragraph text="بالموافقة على سياسة الخصوصية، فإنك توافق على احتفاظنا بمعلوماتك الشخصية عند استخدامك للتطبيق وبعد الانتهاء من استخدامه، بما يتوافق مع القانون، ولتذليل العقبات المستقبلية ولحل أي خلاف أو مسألة قانونية قد تنشأ في المستقبل." />
+        <SectionHeader text={t('legal.privacy.retention.title')} />
+        <Paragraph text={t('legal.privacy.retention.p1')} />
 
         {/* Section 5 */}
-        <SectionHeader text="خامساً: الرسائل الإلكترونية" />
-        <Paragraph text="نحن في تطبيق بيوتنا لا نستخدم أي نوع من الرسائل الإلكترونية التدميرية أو المخادعة، وبالتالي لا يجب عليك التعامل مع مثل هذه الرسائل، ويجب إبلاغ الدعم الفني للتطبيق عند التعرض لمثل هذه المواقف." />
+        <SectionHeader text={t('legal.privacy.emails.title')} />
+        <Paragraph text={t('legal.privacy.emails.p1')} />
 
         {/* Section 6 */}
-        <SectionHeader text="سادساً: التعديلات على سياسة الخصوصية" />
-        <Paragraph text="نحن في تطبيق بيوتنا نعمل على تحديث سياسة الخصوصية بشكل دائم ومتواصل من أجل حماية العملاء وتطوير عمل الموقع الإلكتروني. وبناءً عليه، ينبغي على المستخدم متابعة هذه الصفحة بشكل مستمر، وفي حال إجراء أي تعديل على سياسة الخصوصية، فإننا نرسل للمستخدمين رسائل تنبيه عبر الموقع أو البريد الإلكتروني توضح التعديلات، بالإضافة إلى طلب تحديث الموافقة على سياسة الخصوصية أو رفضها، مما قد يؤدي إلى عدم القدرة على استخدام الموقع أو التخلي عن استخدامه في حال الرفض." />
+        <SectionHeader text={t('legal.privacy.changes.title')} />
+        <Paragraph text={t('legal.privacy.changes.p1')} />
 
         {/* Section 7 */}
-        <SectionHeader text="سابعاً: تنبيه" />
-        <Paragraph text="نحن في تطبيق بيوتنا نحظر استخدام الحساب الخاص بالعملاء من قبل أي طرف آخر، وعند اكتشاف ذلك نقوم بإغلاق وحظر الحساب. ونحن غير مسؤولين عن استخدام حسابك الشخصي عبر التطبيق من قبل شخص آخر، وأي استخدام لحسابك الشخصي من طرف ثالث يُعتبر بمثابة تعبير عن إرادتك الحقيقية. لذلك، ينبغي عليك عدم تزويد أي طرف آخر بمعلومات تسجيل الدخول الخاصة بك، أو بالرقم السري، أو بأي معلومة تتيح لشخص آخر استخدام حسابك الشخصي عبر التطبيق. وفي حال فقدان بيانات الدخول أو حصول أي طرف آخر على المعلومات بأي طريقة كانت، يجب على المستخدم الإسراع بالتواصل مع موظفي الدعم الفني لمعالجة الأمر." />
+        <SectionHeader text={t('legal.privacy.warning.title')} />
+        <Paragraph text={t('legal.privacy.warning.p1')} />
 
         {/* Section 8 */}
-        <SectionHeader text="ثامناً: التواصل" />
-        <Paragraph text="نحن في تطبيق بيوتنا نفتح قنوات التواصل الخاصة بنا على مدار الساعة، فلا تتردد في التواصل والاستفسار عن الخدمات أو الإبلاغ عن أي مشكلة فنية تواجهك عبر قنوات الاتصال المتاحة في صفحة (تواصل معنا)." />
+        <SectionHeader text={t('legal.privacy.contact.title')} />
+        <Paragraph text={t('legal.privacy.contact.p1')} />
       </ScrollView>
     </SafeAreaView>
   );

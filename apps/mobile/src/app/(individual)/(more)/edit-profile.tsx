@@ -17,6 +17,7 @@ import {
 } from '@/features/individual/components/more/edit-profile';
 import { LoginMethodToast } from '@/features/individual/components/settings/login-method';
 import IdentityContactPhone from '@/shared/components/profile/IdentityContactPhone';
+import { t } from '@/shared/i18n';
 import { useVisitKey } from '@/shared/navigation/useVisitKey';
 
 function EditProfileContent() {
@@ -72,8 +73,8 @@ function EditProfileContent() {
               control={control}
               errors={errors}
               name="phone"
-              label="رقم الهاتف"
-              requiredMessage="رقم الهاتف مطلوب"
+              label={t('more.profile.phone')}
+              requiredMessage={t('more.profile.phoneRequired')}
               // Optional for an account that signs in by email; checked on save
               required={!methodKnown || profile.phoneRequired}
               requiredInForm={false}
@@ -89,8 +90,8 @@ function EditProfileContent() {
               control={control}
               errors={errors}
               name="whatsapp"
-              label="رقم الواتساب"
-              requiredMessage="رقم الواتساب مطلوب"
+              label={t('more.contact.whatsappNumber')}
+              requiredMessage={t('more.profile.whatsappRequired')}
               // Optional: buyers can always call or chat in the app
               required={false}
             />
@@ -124,7 +125,7 @@ function EditProfileContent() {
       <ChangePasswordOtpSheet
         ref={emailCheck.sheetRef}
         testID="email-otp-sheet"
-        title="تحقق من البريد الإلكتروني"
+        title={t('more.profile.verifyEmail')}
         otpInputRef={emailCheck.otpInputRef}
         otp={emailCheck.otp}
         onOtpChange={emailCheck.setOtp}

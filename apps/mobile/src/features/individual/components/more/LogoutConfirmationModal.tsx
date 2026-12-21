@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import React from 'react';
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface LogoutConfirmationModalProps {
   visible: boolean;
   title: string;
@@ -56,7 +58,7 @@ export default function LogoutConfirmationModal({
               className="h-[44px] w-full flex-row items-center justify-center rounded-full bg-[#9C1E28]"
             >
               <Text className="font-cairo-bold text-[14px] text-white">
-                تسجيل الخروج
+                {t('auth.logout.confirm')}
               </Text>
             </TouchableOpacity>
 
@@ -65,7 +67,7 @@ export default function LogoutConfirmationModal({
               className="h-[44px] w-full flex-row items-center justify-center rounded-full border border-gray-200 bg-white"
             >
               <Text className="font-cairo-bold text-[14px] text-[#111111]">
-                تراجع
+                {t('auth.logout.undo')}
               </Text>
             </TouchableOpacity>
           </View>

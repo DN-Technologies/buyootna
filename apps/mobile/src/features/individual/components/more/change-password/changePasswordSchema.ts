@@ -1,20 +1,22 @@
 import { z } from 'zod';
 
+import { t } from '@/shared/i18n';
+
 export const changePasswordSchema = z
   .object({
-    oldPassword: z.string().min(1, 'كلمة المرور الحالية مطلوبة'),
+    oldPassword: z.string().min(1, t('more.password.currentRequired')),
     newPassword: z
       .string()
-      .min(6, 'يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل'),
-    confirmPassword: z.string().min(1, 'تأكيد كلمة المرور مطلوب'),
+      .min(6, t('more.password.newMin6')),
+    confirmPassword: z.string().min(1, t('auth.validation.confirmRequired')),
     logoutAllDevices: z.boolean(),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'كلمة المرور الجديدة غير متطابقة',
+    message: t('more.password.mismatch'),
     path: ['confirmPassword'],
   })
   .refine((data) => data.newPassword !== data.oldPassword, {
-    message: 'كلمة المرور الجديدة يجب أن تختلف عن الحالية',
+    message: t('more.password.mustDiffer'),
     path: ['newPassword'],
   });
 
