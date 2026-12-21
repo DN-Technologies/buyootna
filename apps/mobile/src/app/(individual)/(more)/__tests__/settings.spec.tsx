@@ -108,6 +108,8 @@ describe('SettingsScreen', () => {
       expect(getByText('الشروط والأحكام')).toBeTruthy();
       expect(getByText('حذف الحساب')).toBeTruthy();
       expect(getByText('تعطيل الحساب مؤقتا')).toBeTruthy();
+      // For everyone, also with english-language off (owner, 2026-12-21)
+      expect(getByText('لغة الفواتير: لغة التطبيق')).toBeTruthy();
     });
   });
 

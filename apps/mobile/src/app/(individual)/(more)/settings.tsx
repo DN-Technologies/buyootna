@@ -67,18 +67,21 @@ export default function SettingsScreen() {
             <NotificationsSection
               onNotifications={() => router.push('/notifications')}
             />
-            {languageChoice.visible && (
-              <SettingsSection title={t('settings.language.title')}>
+            {/* «لغة الفواتير» is for everyone (owner, 2026-12-21): a PDF
+                needs no English layout; the app's own language waits for
+                its flag */}
+            <SettingsSection title={t('settings.language.title')}>
+              {languageChoice.visible && (
                 <LanguageMenuItem
                   label={languageChoice.label}
                   onPress={languageChoice.choose}
                 />
-                <PdfLanguageMenuItem
-                  label={pdfLanguageChoice.label}
-                  onPress={pdfLanguageChoice.choose}
-                />
-              </SettingsSection>
-            )}
+              )}
+              <PdfLanguageMenuItem
+                label={pdfLanguageChoice.label}
+                onPress={pdfLanguageChoice.choose}
+              />
+            </SettingsSection>
             <AccountSecuritySection
               onChangePassword={() => router.push('/change-password')}
               onDevices={() => router.push('/devices')}
