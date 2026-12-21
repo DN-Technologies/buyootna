@@ -1,6 +1,8 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { EdgeInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 export interface ArchivedPropertyActionBarProps {
   insets: EdgeInsets;
   onDelete: () => void;
@@ -40,7 +42,7 @@ export default function ArchivedPropertyActionBar({
           <ActivityIndicator size="small" color="#FFFFFF" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">
-            إعادة النشر
+            {t('activity.republish.confirm')}
           </Text>
         )}
       </TouchableOpacity>
@@ -57,7 +59,7 @@ export default function ArchivedPropertyActionBar({
           <ActivityIndicator size="small" color="#9C1E28" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#9C1E28]">
-            حذف
+            {t('officeApp.delete')}
           </Text>
         )}
       </TouchableOpacity>

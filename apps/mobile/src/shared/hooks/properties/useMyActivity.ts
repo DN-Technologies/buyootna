@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import apiClient from '@/shared/api/api';
 import { plansService, type UserWallet } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export type ActivityListingStatus =
@@ -115,7 +116,7 @@ export function useMyActivity(status?: ActivityListingStatus) {
   });
 
   const error = query.error
-    ? (query.error as any)?.response?.data?.message || 'فشل في تحميل البيانات'
+    ? (query.error as any)?.response?.data?.message || t('officeApp.loadFailed')
     : null;
 
   return {

@@ -8,6 +8,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { PublishOption } from '@/shared/api/plans.service';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 
 interface PlanSlotPickerSheetProps {
   options: PublishOption[];
@@ -62,10 +63,10 @@ const PlanSlotPickerSheet = forwardRef<
       <SafeBottomSheetView className="flex-1 justify-between px-6 pb-8 pt-4">
         <View>
           <Text className="mb-1 text-center font-cairo-bold text-xl text-[#111111]">
-            اختر الباقة لنشر الإعلان
+            {t('sharedUi.listing.choosePlan')}
           </Text>
           <Text className="mb-5 text-center font-cairo text-sm text-[#6B6A6A]">
-            حدد الباقة أو الرصيد الذي تريد استخدامه لنشر هذا العقار
+            {t('sharedUi.listing.choosePlanBody')}
           </Text>
 
           <View className="gap-3">
@@ -122,7 +123,7 @@ const PlanSlotPickerSheet = forwardRef<
           className="mt-4 h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
         >
           <Text className="font-cairo-bold text-[15px] text-white">
-            متابعة النشر
+            {t('sharedUi.listing.continuePublishing')}
           </Text>
         </TouchableOpacity>
       </SafeBottomSheetView>

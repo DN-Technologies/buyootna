@@ -7,6 +7,7 @@ import {
   ReviewItem,
   ReviewSummary,
 } from '@/shared/components/profile/types';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 
@@ -40,7 +41,7 @@ export function useUserProfile({ id, sort = 'all' }: UseUserProfileOptions) {
 
   useEffect(() => {
     if (profileError) {
-      showAlert('خطأ', 'فشل تحميل بيانات المستخدم');
+      showAlert(t('common.error'), t('sharedUi.userLoadFailed'));
     }
   }, [profileError]);
 
@@ -67,13 +68,13 @@ export function useUserProfile({ id, sort = 'all' }: UseUserProfileOptions) {
   const handleReviewSubmit = async (commentText: string, rating: number) => {
     try {
       await userService.addUserReview(id, rating, commentText);
-      showAlert('نجاح', 'تمت إضافة تقييمك بنجاح');
+      showAlert(t('common.successTitle'), t('sharedUi.review.added'));
       refetchReviews();
     } catch (error: any) {
-      const msg = error.response?.data?.message || 'فشل إضافة التقييم';
+      const msg = error.response?.data?.message || t('sharedUi.review.addFailed');
       showAlert(
-        'خطأ',
-        typeof msg === 'string' ? msg : msg[0] || 'فشل إضافة التقييم',
+        t('common.error'),
+        typeof msg === 'string' ? msg : msg[0] || t('sharedUi.review.addFailed'),
       );
     }
   };

@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { plansService, PublishOption } from '@/shared/api/plans.service';
 import { propertiesService } from '@/shared/api/properties.service';
 import { imageLimitFor } from '@/shared/hooks/properties/useAdImageLimit';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useListingStore } from '@/shared/store/useListingStore';
@@ -78,7 +79,7 @@ export function useSubmitListing() {
       return { success: true, propertyId: res.property.id };
     } catch (error: unknown) {
       const errorMessage =
-        error instanceof Error ? error.message : 'حدث خطأ غير متوقع';
+        error instanceof Error ? error.message : t('auth.unexpectedError');
 
       const axiosError = error as {
         response?: { data?: { message?: string | string[]; code?: string } };
@@ -114,13 +115,13 @@ export function useSubmitListing() {
     // عادي): ask to remove some instead of a server refusal at the end
     const imageLimit = imageLimitFor(draftData.adLevel, optionsRes.options);
     if (draftData.images.length > imageLimit) {
-      const levelLabel =
-        draftData.adLevel === 'premium' ? 'الإعلان المميز' : 'الإعلان العادي';
       showAlert(
-        'عدد الصور أكثر من المسموح',
-        `${levelLabel} يسمح بـ ${imageLimit} صور كحد أقصى. احذف ${
-          draftData.images.length - imageLimit
-        } من الصور ثم انشر.`,
+        t('sharedUi.listing.tooManyPhotos'),
+        `${
+          draftData.adLevel === 'premium'
+            ? t('sharedUi.listing.imageLimitFeatured', { n: imageLimit })
+            : t('sharedUi.listing.imageLimitRegular', { n: imageLimit })
+        } ${t('sharedUi.listing.removeThenPublish', { extra: draftData.images.length - imageLimit })}`,
       );
       return null;
     }
@@ -149,15 +150,15 @@ export function useSubmitListing() {
       return;
     }
     if (res.code !== 'PACKAGE_UNUSABLE') {
-      showAlert('خطأ', res.error || 'فشل في إضافة الإعلان');
+      showAlert(t('common.error'), res.error || t('sharedUi.listing.addFailed'));
       return;
     }
 
     const remaining = await loadEligibleOptions();
     if (!remaining) return;
-    showAlert('تعذر النشر من هذه الباقة', res.error || '', [
+    showAlert(t('sharedUi.listing.planPublishFailed'), res.error || '', [
       {
-        text: 'اختيار باقة أخرى',
+        text: t('sharedUi.listing.otherPlan'),
         onPress: () => {
           setPublishOptions(remaining);
           slotPickerRef.current?.present();
@@ -173,7 +174,7 @@ export function useSubmitListing() {
     // «أنا مالك العقار» is no longer asked (owner)
     const { adDetails } = useListingStore.getState();
     if (qualifiesPrice(adDetails)) {
-      showAlert('السعر غير واضح', PRICE_QUALIFIER_MESSAGE);
+      showAlert(t('sharedUi.listing.priceUnclear'), PRICE_QUALIFIER_MESSAGE);
       return;
     }
     publishingRef.current = true;
@@ -192,8 +193,8 @@ export function useSubmitListing() {
         }
         useListingStore.setState({ planSlotId: null, planMaxImages: null });
         showAlert(
-          'الباقة لم تعد متاحة',
-          'الباقة التي اخترتها لم تعد متاحة لهذا الإعلان. اختر باقة أخرى للنشر.',
+          t('sharedUi.listing.planGone'),
+          t('sharedUi.listing.planGoneBody'),
         );
         setPublishOptions(eligibleOptions);
         slotPickerRef.current?.present();
@@ -209,7 +210,7 @@ export function useSubmitListing() {
       slotPickerRef.current?.present();
     } catch (e) {
       console.error('Failed to check publish options:', e);
-      showAlert('خطأ', 'فشل في التحقق من رصيد الإعلانات');
+      showAlert(t('common.error'), t('sharedUi.listing.balanceCheckFailed'));
     } finally {
       setSubmitting(false);
       publishingRef.current = false;
@@ -224,7 +225,7 @@ export function useSubmitListing() {
       await publishFrom(slotId);
     } catch (e) {
       console.error('Failed to publish:', e);
-      showAlert('خطأ', 'فشل في إضافة الإعلان');
+      showAlert(t('common.error'), t('sharedUi.listing.addFailed'));
     } finally {
       publishingRef.current = false;
     }
@@ -237,9 +238,9 @@ export function useSubmitListing() {
       resetForm();
       router.replace({ pathname: '/activity', params: { draftSaved: 'true' } });
     } else if (res.success) {
-      showAlert('تم الحفظ', 'تم حفظ الإعلان كمسودة بنجاح', [
+      showAlert(t('sharedUi.saved'), t('sharedUi.listing.draftSaved'), [
         {
-          text: 'حسناً',
+          text: t('common.ok'),
           onPress: () => {
             resetForm();
             router.replace(getIdentityHomeRoute(activeIdentity?.type));
@@ -247,8 +248,8 @@ export function useSubmitListing() {
         },
       ]);
     } else {
-      showAlert('خطأ', res.error || 'فشل في حفظ المسودة', [
-        { text: 'حسناً' },
+      showAlert(t('common.error'), res.error || t('sharedUi.listing.draftFailed'), [
+        { text: t('common.ok') },
       ]);
     }
   };

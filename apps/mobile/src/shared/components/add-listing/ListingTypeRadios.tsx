@@ -1,12 +1,13 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
+import { t } from '@/shared/i18n';
 import type { ListingType } from '@/shared/store/useListingStore';
 
 const OPTIONS: { id: ListingType; label: string }[] = [
-  { id: 'sell', label: 'بيع' },
-  { id: 'rent', label: 'إيجار' },
-  { id: 'exchange', label: 'بدل' },
+  { id: 'sell', label: t('property.dealTab.sale') },
+  { id: 'rent', label: t('editListing.rent') },
+  { id: 'exchange', label: t('property.dealTab.exchange') },
 ];
 
 interface ListingTypeRadiosProps {
@@ -21,7 +22,7 @@ export default function ListingTypeRadios({
 }: ListingTypeRadiosProps) {
   return (
     <View className="w-full" style={{ gap: 12 }}>
-      <SectionTitle>نوع الإعلان</SectionTitle>
+      <SectionTitle>{t('editListing.adType')}</SectionTitle>
 
       <View className="h-10 flex-row items-center" style={{ gap: 4 }}>
         {OPTIONS.map((option) => {

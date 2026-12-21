@@ -128,7 +128,10 @@
     "jakhour": "جاخور",
     "farm": "مزرعة",
     "industrial": "مصنع / مخزن",
-    "built": "مبنى"
+    "built": "مبنى",
+    "residential": "سكني",
+    "investment": "استثماري",
+    "villa": "فيلا"
   },
   "filter": {
     "showResults": "عرض النتائج",

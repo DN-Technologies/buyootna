@@ -628,6 +628,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-stories",
     },
     {
+      id: "mobile-app-text-shared-ui",
+      title: {
+        en: "App text in English: filters, add listing, add alert, map, property pages and shared hooks",
+        ar: "نصوص التطبيق بالإنجليزية: التصفية وإضافة إعلان وإضافة تنبيه والخريطة وصفحات العقار والدوال المشتركة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6c. The search filters, adding and previewing a listing, adding an alert, the map picker, the property card and page, and the shared hooks' messages (blocking, reporting, chat, publishing, reviews) now read from the new ar/en sharedUi.json and existing keys; Arabic reads as before. Place names in pickers and filter summaries, and property types on cards, show through placeName / categoryName. Kept Arabic on purpose: the address the map builds and saves with a place, the maps app query, the saved specialty values of the company category filter, and the language's own name «العربية». lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6ج. التصفية في البحث، وإضافة إعلان ومعاينته، وإضافة تنبيه، واختيار الموقع على الخريطة، وبطاقة العقار وصفحته، ورسائل الدوال المشتركة (الحظر والبلاغ والمحادثة والنشر والتقييم) صارت تقرأ من ar/en sharedUi.json الجديد ومن مفاتيح موجودة؛ والعربية كما كانت. وأسماء المناطق في القوائم وملخص التصفية، ونوع العقار في البطاقات، تظهر عبر placeName / categoryName. وبقي بالعربية عمداً: العنوان الذي تبنيه الخريطة ويُحفظ مع الموقع، وبحث تطبيق الخرائط، وقيم التخصص المحفوظة في تصفية الشركات، واسم اللغة «العربية». وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, filters, add listing, add alert, the map and property pages read as before.",
+          "In English the same screens are English, including place names in pickers and the photo-limit messages.",
+          "A place picked on the map from English still saves its Arabic address; a listing or alert from English saves the same values as from Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر التصفية وإضافة إعلان وإضافة تنبيه والخريطة وصفحات العقار كما كانت.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها أسماء المناطق في القوائم ورسائل حد الصور.",
+          "الموقع المختار من الخريطة بالإنجليزية يُحفظ بعنوانه العربي، والإعلان أو التنبيه من الإنجليزية يحفظ القيم نفسها كما من العربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: open the search filters (sale, rent, exchange, companies), add a listing with photos and a map location to the preview, add an alert, open a property page.",
+          "Turn on english-language (TESTERS), switch to English and do the same; then open the saved listing and alert in Arabic and check the address, type and features read correctly.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: افتح التصفية في البحث (بيع وإيجار وبدل وشركات)، وأضف إعلاناً بصور وموقع على الخريطة حتى المعاينة، وأضف تنبيهاً، وافتح صفحة عقار.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية وكرر الخطوات؛ ثم افتح الإعلان والتنبيه المحفوظين بالعربية وتأكد أن العنوان والنوع والمزايا تظهر صحيحة.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-shared-ui",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

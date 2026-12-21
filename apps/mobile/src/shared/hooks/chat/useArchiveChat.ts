@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
 import { scheduleAppBadgeSync } from '@/shared/hooks/notifications/useAppBadge';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -13,9 +14,9 @@ interface Done {
 }
 
 const MESSAGE = {
-  archived: 'تمت أرشفة المحادثة',
-  onlyThisAd: 'تمت أرشفة المحادثة لهذا الإعلان',
-  unarchived: 'تم إلغاء أرشفة المحادثة',
+  archived: t('sharedUi.chat.archived'),
+  onlyThisAd: t('sharedUi.chat.archivedAd'),
+  unarchived: t('sharedUi.chat.unarchived'),
 };
 
 /**
@@ -46,10 +47,10 @@ export function useArchiveChat() {
     } catch {
       setDone((current) => (current === change ? null : current));
       showAlert(
-        'خطأ',
+        t('common.error'),
         change.archived
-          ? 'تعذرت أرشفة المحادثة، حاول مرة أخرى'
-          : 'تعذر إلغاء أرشفة المحادثة، حاول مرة أخرى',
+          ? t('sharedUi.chat.archiveFailed')
+          : t('sharedUi.chat.unarchiveFailed'),
       );
     }
   }, []);

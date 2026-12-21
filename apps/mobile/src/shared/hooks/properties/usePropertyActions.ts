@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Linking, Share } from 'react-native';
 
 import { normalizeKuwaitPhone } from '@/shared/hooks/providers/useProfileContact';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -53,7 +54,7 @@ export function usePropertyActions({
     // The ad's own WhatsApp number when the advertiser gave one
     const phone = property?.whatsappNumber || adContactPhone(property);
     if (!phone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح لهذا الإعلان');
+      showAlert(t('common.notice'), t('discover.property.noPhone'));
       return;
     }
     const cleaned = normalizeKuwaitPhone(phone);
@@ -62,7 +63,7 @@ export function usePropertyActions({
     openUrlThrottled(url).catch(() => {
       const webUrl = `https://wa.me/${cleaned}`;
       Linking.openURL(webUrl).catch(() => {
-        showAlert('خطأ', 'تعذر فتح تطبيق الواتساب');
+        showAlert(t('common.error'), t('sharedUi.whatsappFailed'));
       });
     });
   };
@@ -70,14 +71,14 @@ export function usePropertyActions({
   const handleCall = () => {
     const phone = adContactPhone(property);
     if (!phone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح لهذا الإعلان');
+      showAlert(t('common.notice'), t('discover.property.noPhone'));
       return;
     }
     const cleaned = phone.replace(/[^0-9+]/g, '');
     const url = `tel:${cleaned}`;
 
     openUrlThrottled(url).catch(() => {
-      showAlert('خطأ', 'تعذر إجراء المكالمة الهاتفية');
+      showAlert(t('common.error'), t('discover.callFailed'));
     });
   };
 
@@ -87,11 +88,11 @@ export function usePropertyActions({
     guardAction(() => {
       const hostId = property.host?.id;
       if (hostId && user && user.id === hostId) {
-        showAlert('تنبيه', 'لا يمكنك بدء محادثة مع نفسك، هذا الإعلان خاص بك.');
+        showAlert(t('common.notice'), t('sharedUi.property.ownAd'));
         return;
       }
       if (!hostId) {
-        showAlert('تنبيه', 'تعذر بدء المحادثة، بيانات المعلن غير متاحة حالياً');
+        showAlert(t('common.notice'), t('sharedUi.property.noAdvertiser'));
         return;
       }
       // Opens the chat at once; the chat screen creates the conversation
@@ -105,7 +106,12 @@ export function usePropertyActions({
     try {
       await Share.share({
         title: displayTitle,
-        message: `شاهد هذا العقار على بيوتنا:\n${displayTitle}\nالسعر: ${property.price} د.ك\nالموقع: ${property.location}\nالرابط: ${propertyLink(property.id)}`,
+        message: t('property.shareMessage', {
+          title: displayTitle,
+          price: property.price,
+          location: property.location,
+          link: propertyLink(property.id),
+        }),
       });
     } catch (error) {
       console.error('Error sharing property:', error);

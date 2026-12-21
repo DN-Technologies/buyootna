@@ -5,21 +5,22 @@ import { Text, View } from 'react-native';
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import PillGroup from '@/shared/components/filters/PillGroup';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { useFilterStore } from '@/shared/store/useFilterStore';
-import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { AREAS, GOVERNORATES, placeName } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Category options matching Figma design ---
 const CATEGORY_OPTIONS = [
-  { id: 'investment', label: 'استثماري' },
-  { id: 'apartment', label: 'شقة' },
-  { id: 'house', label: 'بيت' },
-  { id: 'commercial', label: 'تجاري' },
-  { id: 'building', label: 'عمارة' },
-  { id: 'office', label: 'مكتب' },
-  { id: 'chalet', label: 'شاليه' },
-  { id: 'residential', label: 'سكني' },
+  { id: 'investment', label: t('discover.category.investment') },
+  { id: 'apartment', label: t('discover.category.apartment') },
+  { id: 'house', label: t('discover.category.house') },
+  { id: 'commercial', label: t('discover.category.commercial') },
+  { id: 'building', label: t('discover.category.building') },
+  { id: 'office', label: t('discover.category.office') },
+  { id: 'chalet', label: t('discover.category.chalet') },
+  { id: 'residential', label: t('discover.category.residential') },
 ];
 
 export interface StandardPropertyTabProps {
@@ -53,18 +54,18 @@ export default function StandardPropertyTab({
       baseAreas = Object.values(AREAS).flat();
     }
     // Prepend the "All" (الكل) option
-    return [{ id: 'all', label: 'الكل' }, ...baseAreas];
+    return [{ id: 'all', label: t('common.all') }, ...baseAreas];
   }, [tabState.govs]);
 
   // Format comma-separated labels for trigger buttons
   const formattedGovValue = useMemo(() => {
     if (!tabState.govs || tabState.govs.length === 0) return undefined;
-    return tabState.govs.map((g) => g.label).join('، ');
+    return tabState.govs.map((g) => placeName(g)).join('، ');
   }, [tabState.govs]);
 
   const formattedAreaValue = useMemo(() => {
     if (!tabState.areas || tabState.areas.length === 0) return undefined;
-    return tabState.areas.map((a) => a.label).join('، ');
+    return tabState.areas.map((a) => placeName(a)).join('، ');
   }, [tabState.areas]);
 
   return (
@@ -81,14 +82,14 @@ export default function StandardPropertyTab({
         {/* --- 1. Location Row (Governorate & Area) --- */}
         <View className="mb-2 w-full flex-row gap-3">
           <DrawerTrigger
-            label="المحافظة"
-            placeholder="اختر المحافظة"
+            label={t('forms.governorate')}
+            placeholder={t('forms.chooseGovernorate')}
             value={formattedGovValue}
             onPress={() => govDrawerRef.current?.present()}
           />
           <DrawerTrigger
-            label="المنطقة"
-            placeholder="اختر المنطقة"
+            label={t('forms.area')}
+            placeholder={t('forms.chooseArea')}
             value={formattedAreaValue}
             onPress={() => areaDrawerRef.current?.present()}
           />
@@ -98,7 +99,7 @@ export default function StandardPropertyTab({
           <>
             {/* --- 2. Property Category --- */}
             <PillGroup
-              title="فئة العقار"
+              title={t('activity.alerts.category')}
               options={CATEGORY_OPTIONS}
               multiSelect={true}
               value={
@@ -117,12 +118,12 @@ export default function StandardPropertyTab({
                 className="mb-1 font-cairo text-sm text-[#111111]"
                 style={TEXT_DIR}
               >
-                السعر
+                {t('bstories.details.topics.price')}
               </Text>
               <View className="h-[40px] justify-center rounded-md border border-[#ECECEC] bg-white px-4">
                 <BottomSheetTextInput
                   className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
-                  placeholder="200,000 د.ك"
+                  placeholder={t('discover.filter.pricePlaceholder')}
                   placeholderTextColor="#D1D5DB"
                   keyboardType="numeric"
                   value={tabState.maxPrice}
@@ -138,7 +139,7 @@ export default function StandardPropertyTab({
       {/* --- Drawers (Rendered outside the scrollview but inside the tab) --- */}
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('forms.chooseGovernorate')}
         data={GOVERNORATES}
         multiSelect={true}
         selectedItems={tabState.govs}
@@ -158,7 +159,7 @@ export default function StandardPropertyTab({
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('forms.chooseArea')}
         data={areasToDisplay}
         multiSelect={true}
         selectedItems={tabState.areas}
