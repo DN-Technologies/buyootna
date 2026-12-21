@@ -205,6 +205,50 @@ describe('StoriesService: publishing with Business Stories', () => {
       ).not.toHaveProperty('questionsEnabled');
     });
 
+    it('«وصول مبكر»: published private, its public copy scheduled for later (B7)', async () => {
+      jest.spyOn(audienceResolver, 'resolveStoryAudience').mockResolvedValue({
+        audience: 'ALL_CLIENTS',
+        spec: { mode: 'ALL_CLIENTS', clientIds: [], listIds: [] },
+        members: [{ viewerIdentityId: 'client-ident', reason: 'client' }],
+        excludedCount: 0,
+      });
+      prisma.story.update.mockResolvedValue({
+        ...pending(),
+        identity: { userId: 'author-user' },
+        width: 1080,
+        height: 1920,
+        durationMs: null,
+        caption: null,
+      });
+      await service.publish(
+        STORY,
+        AUTHOR,
+        { audience: { mode: 'ALL_CLIENTS' }, earlyAccessHours: 48 },
+        NOW,
+      );
+      expect(prisma.story.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: STORY },
+          data: { publicAt: new Date(NOW.getTime() + 48 * 3600_000) },
+        }),
+      );
+      expect(prisma.story.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          status: 'SCHEDULED',
+          earlyAccessOfId: STORY,
+          publishAt: new Date(NOW.getTime() + 48 * 3600_000),
+        }) as unknown,
+      });
+    });
+
+    it('«وصول مبكر» for everyone is refused before the file is checked (B7)', async () => {
+      await expect(
+        service.publish(STORY, AUTHOR, { earlyAccessHours: 24 }, NOW),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(media.checkImage).not.toHaveBeenCalled();
+      expect(prisma.story.create).not.toHaveBeenCalled();
+    });
+
     it('a story for everyone writes no audience', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyAudienceMember.createMany).not.toHaveBeenCalled();

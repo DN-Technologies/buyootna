@@ -42,7 +42,7 @@ export function storyVisibleWhere(viewer: Viewer, now: Date): Prisma.StoryWhereI
 export function storyVisibleSql(viewer: Viewer, alias: Prisma.Sql, now: Date): Prisma.Sql;
 ```
 
-Rule: `audience = EVERYONE` and (`publicAt` is null or ≤ now), **or** the viewer is the author, **or** a `StoryAudienceMember` row exists for (story, viewer identity). Exclusions are applied when the members are resolved, so they never appear as members.
+Rule: `audience = EVERYONE`, **or** the viewer is the author, **or** a `StoryAudienceMember` row exists for (story, viewer identity). Exclusions are applied when the members are resolved, so they never appear as members.
 
 Every path above switches to the predicate in feature A1, **before** a non-public story can be created. A spec runs the same fixtures through both the SQL and the Prisma version and through each endpoint; a non-member calling any of them directly gets 404 (not 403, so a private story's existence isn't revealed).
 
@@ -78,7 +78,7 @@ All in `@nestjs/schedule`, each claiming rows with `UPDATE … SET status = … 
 | Job | Every | Does |
 |---|---|---|
 | `publishScheduledStories` | 1 min | SCHEDULED stories with `publishAt ≤ now` → resolve audience → ACTIVE; failure → FAILED + notification |
-| `openEarlyAccess` | 1 min | nothing to write: `publicAt` is part of the predicate; the job only sends «أصبح متاحاً للجميع» to the author if asked |
+| (B7, no job of its own) | — | an early-access story's public copy is a SCHEDULED story that `publishScheduledStories` publishes at `publicAt`, copying the original's files first (decision 77) |
 | `campaignTransitions` | 5 min | SCHEDULED→ACTIVE at start, ACTIVE→COMPLETED at end |
 | `rollupStoryStats` | daily 00:10 Asia/Kuwait | `StoryStatsDaily` for yesterday |
 | `closedListingStories` | on listing status change (service hook) + hourly sweep | warn authors of live stories on SOLD/RENTED/CLOSED listings |

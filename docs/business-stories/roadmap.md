@@ -94,7 +94,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in F3: changing the photo, caption or options of a waiting story (cancel and make it again), a «نُشرت» notice
 
 ### 19 · B7 Early access
-- ☐ `publicAt` in predicate · ☐ public follow-up story via scheduler · ☐ toggle + badges · ☐ tests · ☐ QA · ☐ owner: listing visibility during exclusivity
+- ☑ `publicAt` on the private original (its members and author only) · ☑ public copy via the F3 scheduler (files copied at publish) · ☑ «وصول مبكر» chip + hours sheet · ☑ «حصري لك» / «للجميع بعد n ساعة» badges · ☑ copy in «مجدولة», cancelled with its original · ☑ tests · ☑ QA · ☑ owner: the ad stays public (decisions 76–81)
+- Not in B7: a custom length, a «أصبحت للجميع» notice, hiding the copy from the members
 
 ### 20 · B8 Investment stories
 - ☐ Overlay schema + server yield · ☐ editor + overlay · ☐ «تقديري» labels + disclaimer · ☐ tests · ☐ QA

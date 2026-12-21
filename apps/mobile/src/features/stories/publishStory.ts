@@ -94,6 +94,8 @@ export async function publishStory(
     questionsEnabled?: boolean;
     // Business Stories B5 «تخفيض السعر»
     priceDrop?: boolean;
+    // Business Stories B7 «وصول مبكر» (private only)
+    earlyAccessHours?: number;
     // Business Stories F3 «جدولة»: uploaded now, published then (ISO)
     publishAt?: string;
   },
@@ -109,6 +111,7 @@ export async function publishStory(
     ...(details.poll ? { poll: details.poll } : {}),
     ...(details.questionsEnabled ? { questionsEnabled: true } : {}),
     ...(details.priceDrop ? { priceDrop: true } : {}),
+    ...(details.earlyAccessHours ? { earlyAccessHours: details.earlyAccessHours } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];

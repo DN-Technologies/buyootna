@@ -1,4 +1,5 @@
 import {
+  CopyObjectCommand,
   DeleteObjectCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
@@ -212,6 +213,22 @@ export class StorageService {
           : {}),
       }),
       { expiresIn: expiresInSeconds },
+    );
+  }
+
+  /**
+   * Copies a private object to another key in the same bucket, on S3's
+   * side (nothing is downloaded). Its type and metadata go with it. Throws
+   * when S3 refuses, so the caller can retry.
+   */
+  async copyKey(fromKey: string, toKey: string): Promise<void> {
+    await this.s3Client.send(
+      new CopyObjectCommand({
+        Bucket: this.bucketName,
+        Key: toKey,
+        CopySource: `${this.bucketName}/${encodeURI(fromKey)}`,
+        MetadataDirective: 'COPY',
+      }),
     );
   }
 

@@ -2,6 +2,7 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
+  IsIn,
   IsOptional,
   IsString,
   IsUUID,
@@ -10,6 +11,7 @@ import {
 } from 'class-validator';
 
 import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
+import { EARLY_ACCESS_HOURS } from '../../business-stories/early-access/early-access';
 import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
@@ -63,4 +65,15 @@ export class PublishStoryDto {
   @IsOptional()
   @IsBoolean()
   priceDrop?: boolean;
+
+  @ApiPropertyOptional({
+    enum: EARLY_ACCESS_HOURS,
+    description:
+      'Business Stories B7 «وصول مبكر»: the private audience has it alone for these hours, then a copy goes up for everyone. Needs a private audience; only with the business-stories flag on',
+  })
+  @IsOptional()
+  @IsIn(EARLY_ACCESS_HOURS, {
+    message: 'اختر مدة الوصول المبكر: 24 أو 48 أو 72 ساعة',
+  })
+  earlyAccessHours?: (typeof EARLY_ACCESS_HOURS)[number];
 }

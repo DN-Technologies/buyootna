@@ -962,5 +962,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-f3-scheduled",
     },
+    {
+      id: "business-stories-early-access",
+      title: {
+        en: "B7 «وصول مبكر»: chosen clients see a story first, then a copy goes up for everyone",
+        ar: "B7 «وصول مبكر»: يرى العملاء المختارون القصة أولاً، ثم تُنشر نسخة منها للجميع",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. Once a story's audience is private (all clients, a list, chosen clients…), the composer shows the chip «وصول مبكر: لا»; it opens a sheet: لا / 24 / 48 / 72 ساعة. Chosen, the chip reads «وصول مبكر · 48 ساعة» with ✕. The story goes out to that audience as a private story (24 hours, as any story); its clients see «حصري لك» under the header and the business «للجميع بعد n ساعة». At the chosen time the server publishes a copy for everyone by itself (F3's scheduler), with the same photo or video, caption, ad, poll and questions. The ad itself stays public on the app the whole time (owner). The copy waits in the studio's «مجدولة» as «نسخة للجميع (وصول مبكر)», where it can be moved or cancelled; deleting the original cancels it.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. عندما يكون جمهور القصة خاصاً (كل العملاء، قائمة، عملاء مختارون…) تظهر في المحرر شريحة «وصول مبكر: لا»، تفتح نافذة: لا / 24 / 48 / 72 ساعة. بعد الاختيار تصبح «وصول مبكر · 48 ساعة» مع ✕. تُنشر القصة لهذا الجمهور كقصة خاصة (24 ساعة كأي قصة)؛ يرى عملاؤها «حصري لك» تحت الرأس، ويرى النشاط «للجميع بعد n ساعة». وفي الوقت المختار ينشر الخادم وحده نسخة للجميع (بمجدول F3) بنفس الصورة أو الفيديو والوصف والإعلان والاستطلاع والأسئلة. ويبقى الإعلان نفسه ظاهراً للجميع في التطبيق طوال المدة (قرار المالك). تنتظر النسخة في «مجدولة» بالاستوديو باسم «نسخة للجميع (وصول مبكر)»، ويمكن نقلها أو إلغاؤها هناك؛ وحذف القصة الأصلية يلغيها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no chip; `earlyAccessHours` in the publish or schedule body is refused (400 «هذه الميزة غير متاحة» / 404).",
+          "`earlyAccessHours` is 24, 48 or 72 (400 «اختر مدة الوصول المبكر…» otherwise) and needs a private audience: for everyone, 400 «الوصول المبكر يكون لجمهور خاص: اختر العملاء أولاً», before the file is checked. The chip only shows for a private audience, and switching back to everyone sends none.",
+          "Published: the original is private and lives 24 hours; its members and its author get `publicAt`, nobody else sees it. A copy is added as a scheduled story for `publicAt`, with its own file keys.",
+          "At `publicAt` (within about a minute) the copy's files are copied from the original on S3's side, then it goes live for everyone for 24 hours. Its ad must still be live if it was; limits are counted then; a failure tells the business like any scheduled story (new reason: «حُذفت القصة الأصلية قبل أن تصبح للجميع»). S3 refusing the copy is retried.",
+          "Deleting the original cancels its waiting copy (it never goes out). A story scheduled with «وصول مبكر» gets its copy when it goes live.",
+          "The ad is never hidden: only the story is early (owner, 2026-12-21).",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا شريحة؛ و`earlyAccessHours` في جسم النشر أو الجدولة مرفوض (400 «هذه الميزة غير متاحة» / 404).",
+          "`earlyAccessHours` قيمته 24 أو 48 أو 72 (وإلا 400 «اختر مدة الوصول المبكر…») ويحتاج جمهوراً خاصاً: للجميع 400 «الوصول المبكر يكون لجمهور خاص: اختر العملاء أولاً» قبل فحص الملف. ولا تظهر الشريحة إلا لجمهور خاص، والعودة إلى الجميع لا ترسل شيئاً.",
+          "بعد النشر: القصة الأصلية خاصة وتبقى 24 ساعة؛ يصل `publicAt` لأعضائها وصاحبها فقط ولا يراها غيرهم. وتُضاف نسخة كقصة مجدولة في `publicAt` بمفاتيح ملفات خاصة بها.",
+          "في `publicAt` (خلال دقيقة تقريباً) تُنسخ ملفات القصة الأصلية في S3 نفسه ثم تُنشر النسخة للجميع 24 ساعة. ويجب أن يبقى إعلانها فعالاً إن كان فعالاً؛ وتُحسب الحدود حينها؛ والفشل يُبلَّغ كأي قصة مجدولة (سبب جديد: «حُذفت القصة الأصلية قبل أن تصبح للجميع»). ورفض S3 للنسخ يُعاد.",
+          "حذف القصة الأصلية يلغي نسختها المنتظرة (لا تُنشر). والقصة المجدولة مع «وصول مبكر» تُضاف نسختها عند نشرها.",
+          "لا يُخفى الإعلان أبداً: المبكر هو القصة فقط (المالك، 2026-12-21).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: early-access.spec.ts, stories.publish-business.spec.ts, stories.remove.spec.ts (API); earlyAccess.spec.tsx, publishStory.spec.ts (app).",
+          "Beta, flag on, as an office with a client in its book: new story › «الجمهور» › كل العملاء › «وصول مبكر: لا» › 24 ساعة › send. The client sees it with «حصري لك»; a second account that isn't a client doesn't see it. Your own story shows «للجميع بعد 24 ساعة». The studio's «مجدولة» shows «نسخة للجميع (وصول مبكر)».",
+          "In «مجدولة», move the copy to 10 minutes from now: within a minute of the time the second account sees the story (same photo and caption) as a story for everyone.",
+          "Another early-access story: delete it from the viewer. Its copy leaves «مجدولة» and never publishes.",
+          "With the audience back to «الجميع», the chip disappears; curl with `earlyAccessHours` and no audience: 400.",
+        ],
+        ar: [
+          "آلياً: early-access.spec.ts وstories.publish-business.spec.ts وstories.remove.spec.ts في الخادم؛ وearlyAccess.spec.tsx وpublishStory.spec.ts في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب لديه عميل في دفتره: قصة جديدة › «الجمهور» › كل العملاء › «وصول مبكر: لا» › 24 ساعة › أرسل. يراها العميل مع «حصري لك»؛ ولا يراها حساب آخر ليس عميلاً. وتظهر على قصتك «للجميع بعد 24 ساعة». ويظهر في «مجدولة» بالاستوديو «نسخة للجميع (وصول مبكر)».",
+          "في «مجدولة» انقل النسخة إلى بعد 10 دقائق: خلال دقيقة من الوقت يرى الحساب الآخر القصة (نفس الصورة والوصف) كقصة للجميع.",
+          "قصة أخرى بوصول مبكر: احذفها من العارض. تختفي نسختها من «مجدولة» ولا تُنشر.",
+          "عند إعادة الجمهور إلى «الجميع» تختفي الشريحة؛ وبـ curl مع `earlyAccessHours` بلا جمهور: 400.",
+        ],
+      },
+      updatedIn: "feat/bstories-b7-early-access",
+    },
   ],
 };

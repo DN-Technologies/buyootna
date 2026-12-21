@@ -80,6 +80,21 @@ describe('publishStory', () => {
     expect(s.publish).toHaveBeenCalledWith('s1', { poll });
   });
 
+  it('Business Stories B7: «وصول مبكر» goes with a private publish', async () => {
+    const s = service();
+    await publishStory(
+      s,
+      photo,
+      { audience: { mode: 'ALL_CLIENTS' } as never, earlyAccessHours: 48 },
+      undefined,
+      () => NOW,
+    );
+    expect(s.publish).toHaveBeenCalledWith(
+      's1',
+      expect.objectContaining({ earlyAccessHours: 48 }),
+    );
+  });
+
   it('no caption or listing: nothing extra is sent', async () => {
     const s = service();
     await publishStory(s, photo, { caption: '   ' }, undefined, () => NOW);

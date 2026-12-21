@@ -21,6 +21,7 @@ import {
   assertMatchForListing,
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
+import { assertEarlyAccess } from '../early-access/early-access';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
   type RescheduleStoryDto,
@@ -53,6 +54,17 @@ const ROW_SELECT = {
   expiresAt: true,
   failureReason: true,
   schedule: { select: { options: true, claimedUntil: true } },
+  // B7: a public copy has no files of its own until it goes live
+  earlyAccessOfId: true,
+  earlyAccessOf: {
+    select: {
+      mediaKey: true,
+      posterKey: true,
+      mediaBucket: true,
+      mediaRegion: true,
+      mediaDeletedAt: true,
+    },
+  },
 } satisfies Prisma.StorySelect;
 
 type Row = Prisma.StoryGetPayload<{ select: typeof ROW_SELECT }>;
@@ -137,6 +149,7 @@ export class ScheduledStoriesService {
       await requirePriceDrop(this.prisma, dto.propertyId, identityId, now);
     }
     assertMatchForListing(dto.audience, dto.propertyId);
+    assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // Only to refuse an empty or foreign choice now; not kept: the people
     // are worked out at publishAt (decision 7's snapshot, taken then)
     if (dto.audience) {
@@ -152,6 +165,9 @@ export class ScheduledStoriesService {
       ...(dto.poll ? { poll: dto.poll } : {}),
       ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(dto.priceDrop ? { priceDrop: true } : {}),
+      ...(dto.earlyAccessHours
+        ? { earlyAccessHours: dto.earlyAccessHours }
+        : {}),
     };
 
     const count = await this.prisma.$transaction(async (tx) => {
@@ -353,9 +369,18 @@ export class ScheduledStoriesService {
     const waiting = row.status === 'SCHEDULED';
     // Hourly links (as the archive's): the author only, and never past
     // the story's time
+    // A public copy (B7) shows its original's still: its own files are
+    // copied only when it goes live
+    const files = row.earlyAccessOfId
+      ? row.earlyAccessOf && {
+          ...row.earlyAccessOf,
+          id: row.id,
+          expiresAt: row.expiresAt,
+        }
+      : row;
     const links =
-      waiting && !row.mediaDeletedAt
-        ? await this.media.linksFor(row, now, { afterExpiry: true })
+      waiting && files && !files.mediaDeletedAt
+        ? await this.media.linksFor(files, now, { afterExpiry: true })
         : null;
     return {
       id: row.id,
@@ -374,6 +399,8 @@ export class ScheduledStoriesService {
       poll: !!options.poll,
       questions: !!options.questionsEnabled,
       priceDrop: !!options.priceDrop,
+      earlyAccess: !!options.earlyAccessHours,
+      publicCopy: !!row.earlyAccessOfId,
       failure: waiting ? null : failureOf(row.failureReason),
     };
   }

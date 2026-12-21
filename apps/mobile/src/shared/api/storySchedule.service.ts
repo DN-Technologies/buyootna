@@ -21,6 +21,9 @@ export interface ScheduledStory {
   poll: boolean;
   questions: boolean;
   priceDrop: boolean;
+  // B7: goes live with «وصول مبكر» / is the copy for everyone of one
+  earlyAccess?: boolean;
+  publicCopy?: boolean;
   failure: { reason: string; message: string } | null;
 }
 
