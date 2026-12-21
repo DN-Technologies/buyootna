@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { TextInput } from 'react-native';
 
 import { settingsService } from '@/shared/api/settings.service';
+import { t } from '@/shared/i18n';
 import { resetToSignedOut } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -83,7 +84,7 @@ export function useDeactivateAccountFlow({
         return;
       }
       setCountdown(0);
-      setErrorMessage(getApiErrorMessage(error, 'تعذر إرسال رمز التحقق'));
+      setErrorMessage(getApiErrorMessage(error, t('auth.recovery.sendFailed')));
     }
   };
 
@@ -139,7 +140,7 @@ export function useDeactivateAccountFlow({
       console.error('Failed to deactivate account:', error);
       // A wrong/expired code: let them retype straight away
       setOtpState('');
-      setErrorMessage(getApiErrorMessage(error, 'حدث خطأ أثناء تعطيل الحساب'));
+      setErrorMessage(getApiErrorMessage(error, t('more.deactivate.failed')));
     } finally {
       setIsLoading(false);
     }

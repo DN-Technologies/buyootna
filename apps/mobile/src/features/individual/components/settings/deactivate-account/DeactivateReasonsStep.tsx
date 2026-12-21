@@ -5,6 +5,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, INPUT_ALIGN } from '@/shared/utils/rtlText';
 
 import {
@@ -52,7 +53,7 @@ export default function DeactivateReasonsStep({
           <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-          ما سبب تعطيل الحساب؟
+          {t('more.deactivate.reasonsTitle')}
         </Text>
         <View className="h-8 w-8" />
       </View>
@@ -79,7 +80,7 @@ export default function DeactivateReasonsStep({
                 testID="deactivate-reason-other-input"
                 value={otherReasonText}
                 onChangeText={onChangeOtherReason}
-                placeholder="اذكر سبب تعطيلك للحساب"
+                placeholder={t('more.deactivate.reasonPlaceholder')}
                 placeholderTextColor="#979797"
                 multiline
                 numberOfLines={3}
@@ -97,7 +98,7 @@ export default function DeactivateReasonsStep({
 
         {/* How long: the account comes back on its own after a period */}
         <Text className="mb-2 mt-4 font-cairo-semibold text-[14px] text-[#111111]">
-          مدة التعطيل
+          {t('more.deactivate.duration')}
         </Text>
         <View className="flex-row flex-wrap gap-2">
           {DEACTIVATE_DURATIONS.map((option) => {
@@ -131,7 +132,7 @@ export default function DeactivateReasonsStep({
 
       <DeactivateSheetActions
         className="w-full gap-2 pt-2"
-        primaryLabel="تعطيل الحساب"
+        primaryLabel={t('more.deactivate.submit')}
         primaryTestID="deactivate-reasons-submit"
         primaryDisabled={selectedReasons.length === 0}
         onPrimary={onSubmit}

@@ -20,6 +20,7 @@ import { useAuthGuard } from '@/shared/hooks/auth/useAuthGuard';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useUnreadNotificationsCount } from '@/shared/hooks/notifications/useUnreadNotificationsCount';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
 
@@ -96,7 +97,7 @@ export default function ProfileDashboardScreen() {
 
   const activeTypeLabel = activeIdentity
     ? getTypeLabel(activeIdentity.type)
-    : 'فرد';
+    : t('auth.accountType.individual');
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -132,7 +133,7 @@ export default function ProfileDashboardScreen() {
             >
               <Feather name="log-out" size={18} color="#9C1E28" />
               <Text className="font-cairo-bold text-[15px] leading-[24px] text-[#9C1E28]">
-                تسجيل الخروج
+                {t('auth.logout.confirm')}
               </Text>
             </TouchableOpacity>
           </View>

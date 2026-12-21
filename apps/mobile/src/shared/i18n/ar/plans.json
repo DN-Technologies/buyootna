@@ -1,0 +1,38 @@
+{
+  "kuwaitiDinar": "{{amount}} دينار كويتي",
+  "planNamed": "الباقة {{name}}",
+  "promoDiscount": "خصم {{amount}} عند استخدامك كود ",
+  "wallet": {
+    "freeLeft_other": "متبقي {{count}} إعلانات",
+    "title": "محفظتك الإعلانية",
+    "available": "رصيد الإعلانات المتوفر",
+    "welcomeFree": "الإعلان المجاني الترحيبي",
+    "oneFreeLeft": "متبقي إعلان مجاني واحد",
+    "featuredAds": "إعلانات مميزة",
+    "remaining": "متبقي",
+    "ads": "إعلانات"
+  },
+  "tierNamed": "باقة {{name}}",
+  "featuredAdsCount_other": "{{count}} اعلان مميز",
+  "featuredAdsCount_one": "{{count}} اعلان مميز",
+  "regularAdsCount_other": "{{count}} اعلان عادي",
+  "regularAdsCount_one": "{{count}} اعلان عادي",
+  "packageLabel_other": "باقة {{count}} اعلان",
+  "packageLabel_few": "باقة {{count}} اعلانات",
+  "endsOn": "تنتهي في {{date}}",
+  "buyNow": "اشتر الان",
+  "loading": "جاري التحميل...",
+  "recommended": "موصى به",
+  "basicTitle": "الباقة الاساسية",
+  "feature": {
+    "days30": "مدة النشر 30 يوم.",
+    "photos5": "حتى 5 صورة للعقار.",
+    "inSearch": "ظهور في نتائج البحث.",
+    "directContact": "تواصل مباشر مع المهتمين.",
+    "featured": "تمييز الاعلانات.",
+    "photos15": "حتى 15 صورة للعقار.",
+    "topOfSearch": "ظهور في أعلى نتائج البحث.",
+    "mapPriority": "اولوية الظهور في البحث الجغرافي."
+  },
+  "goldTitle": "الباقة الذهبية"
+}

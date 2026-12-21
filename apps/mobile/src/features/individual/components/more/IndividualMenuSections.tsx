@@ -14,6 +14,7 @@ import {
 } from '@/assets/icons/more';
 import MenuItem from '@/shared/components/ui/MenuItem';
 import { FEATURES } from '@/shared/config/features';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 import MenuSection from './MenuSection';
@@ -33,21 +34,21 @@ export default function IndividualMenuSections({
 
   return (
     <View className="gap-6 px-5">
-      <MenuSection title="نشاطي">
+      <MenuSection title={t('more.menu.activity')}>
         <MenuItem
           icon={ChatIcon}
-          title="المحادثات"
+          title={t('more.menu.chats')}
           badgeCount={unreadChatCount}
           onPress={() => router.push('/chat')}
         />
         <MenuItem
           icon={SavedIcon}
-          title="المحفوظات"
+          title={t('more.menu.saved')}
           onPress={() => router.push('/favorites')}
         />
         <MenuItem
           icon={BellIcon}
-          title="الاشعارات"
+          title={t('more.menu.notificationsShort')}
           badgeCount={unreadNotificationsCount}
           onPress={() => router.push('/notification-list')}
         />
@@ -55,63 +56,63 @@ export default function IndividualMenuSections({
 
       {/* الصفقات and المزادات come later (shared/config/features.ts) */}
       {(FEATURES.deals || FEATURES.auctions) && (
-        <MenuSection title="الخدمات">
+        <MenuSection title={t('more.menu.services')}>
           {FEATURES.deals && (
             <MenuItem
               icon={DealsIcon}
-              title="الصفقات"
+              title={t('more.menu.deals')}
               onPress={() =>
-                showAlert('قريباً', 'ميزة الصفقات ستكون متوفرة قريباً')
+                showAlert(t('more.menu.soon'), t('more.menu.dealsSoon'))
               }
             />
           )}
           {FEATURES.auctions && (
             <MenuItem
               icon={AuctionsIcon}
-              title="المزادات"
+              title={t('more.menu.auctions')}
               onPress={() =>
-                showAlert('قريباً', 'ميزة المزادات ستكون متوفرة قريباً')
+                showAlert(t('more.menu.soon'), t('more.menu.auctionsSoon'))
               }
             />
           )}
         </MenuSection>
       )}
 
-      <MenuSection title="التقييمات">
+      <MenuSection title={t('more.menu.reviews')}>
         <MenuItem
           icon={StarIcon}
-          title="التقييمات والمراجعات"
+          title={t('more.menu.reviewsLong')}
           onPress={() => router.push('/reviews')}
         />
       </MenuSection>
 
-      <MenuSection title="الحساب والاشتراك">
+      <MenuSection title={t('more.menu.account')}>
         <MenuItem
           icon={QuotaIcon}
-          title="الباقات"
+          title={t('more.menu.plans')}
           onPress={() => router.push('/plans')}
         />
         <MenuItem
           icon={MoneyIcon}
-          title="رصيد الحساب"
+          title={t('more.menu.accountBalance')}
           onPress={() => router.push('/account-balance')}
         />
         <MenuItem
           icon={BillIcon}
-          title="الفواتير"
+          title={t('more.menu.invoices')}
           onPress={() => router.push('/invoices')}
         />
         <MenuItem
           icon={BillIcon}
-          title="فواتير الخدمات"
+          title={t('more.menu.serviceInvoices')}
           onPress={() => router.push('/service-invoices')}
         />
       </MenuSection>
 
-      <MenuSection title="الإعدادات">
+      <MenuSection title={t('more.menu.settings')}>
         <MenuItem
           icon={SettingsIcon}
-          title="اعدادات الحساب"
+          title={t('more.menu.accountSettings')}
           onPress={() => router.push('/settings')}
         />
       </MenuSection>

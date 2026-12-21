@@ -15,6 +15,7 @@ import { PackageHistoryRow } from '@/features/individual/components/more/account
 import apiClient from '@/shared/api/api';
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -54,7 +55,7 @@ export default function PackageHistoryScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          سجل الاعلانات
+          {t('more.balance.adHistory')}
         </Text>
         <View className="w-8" />
       </View>
@@ -68,7 +69,7 @@ export default function PackageHistoryScreen() {
         >
           <Feather name="sliders" size={16} color="#6B6A6A" />
           <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-            الترتيب حسب
+            {t('common.sortBy')}
           </Text>
         </TouchableOpacity>
 
@@ -83,7 +84,7 @@ export default function PackageHistoryScreen() {
           className="flex-row items-center gap-1.5"
         >
           <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-            تصفية
+            {t('common.filter')}
           </Text>
           <Feather name="filter" size={16} color="#6B6A6A" />
         </TouchableOpacity>
@@ -114,7 +115,7 @@ export default function PackageHistoryScreen() {
             <View className="items-center justify-center py-20">
               <Feather name="package" size={48} color="#94A3B8" />
               <Text className="mt-3 font-cairo-semibold text-base text-[#6B6A6A]">
-                لا يوجد سجل إعلانات حالياً
+                {t('more.balance.adHistoryEmpty')}
               </Text>
             </View>
           ) : (

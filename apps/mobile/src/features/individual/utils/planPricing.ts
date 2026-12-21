@@ -3,11 +3,11 @@ import type {
   PlanTier,
 } from '@/features/individual/components/plans/constants';
 import type { PlanItem } from '@/shared/api/plans.service';
+import { t } from '@/shared/i18n';
 
 /** «باقة 1 اعلان» / «باقة 3 اعلانات»: the Arabic count (3–10 plural). */
 export function packageLabel(adsCount: number): string {
-  const plural = adsCount >= 3 && adsCount <= 10;
-  return `باقة ${adsCount} ${plural ? 'اعلانات' : 'اعلان'}`;
+  return t('plans.packageLabel', { count: adsCount });
 }
 
 /**
@@ -25,7 +25,7 @@ export function tierOptions(tier: PlanTier, plans: PlanItem[]): PlanOption[] {
     slug: slug!,
     adsCount: pkg.adsCount,
     label: packageLabel(pkg.adsCount),
-    price: `${pkg.price} د.ك`,
+    price: t('common.amountKwd', { amount: pkg.price }),
   }));
 }
 

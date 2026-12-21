@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 const BulletItem = ({ text }: { text: string }) => (
@@ -55,7 +56,7 @@ export default function TermsAndConditionsScreen() {
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          الشروط والأحكام
+          {t('more.menu.terms')}
         </Text>
         <View className="w-8" />
       </View>
@@ -68,151 +69,151 @@ export default function TermsAndConditionsScreen() {
           paddingBottom: 40,
         }}
       >
-        <Paragraph text="مرحبًا عزيزي المستخدم." />
-        <Paragraph text="نحن في تطبيق بيوتنا نوفر للمستخدم بيئة مريحة وآمنة للبحث عن عقار للشراء أو الإيجار، والإعلان عن العقارات المتوافرة للبيع أو الإيجار، بالإضافة إلى التحكم في كافة العقارات الخاصة بك. يمثل الموقع نقطة التقاء بين البائع والمشتري، ويوفر وسيلة سهلة ومريحة لإدارة عقاراتك، وتأجيرها أو استئجارها، أو التعاقد مع مزودي الخدمات، بما يجعلنا نموذجًا متكاملاً للعمل في مجال العقارات من مكان واحد بسهولة ويسر، نحن نرحب بجميع المستخدمين لاستخدام التطبيق بما يتوافق مع شروط الاستخدام المعتمدة في التطبيق." />
-        <Paragraph text="آخر تحديث بتاريخ: 11 نوفمبر 2026" />
+        <Paragraph text={t('legal.terms.intro.p1')} />
+        <Paragraph text={t('legal.terms.intro.p2')} />
+        <Paragraph text={t('legal.terms.intro.p3')} />
 
-        <SectionHeader text="قبول شروط الاستخدام:" />
-        <Paragraph text="عزيزي مستخدم تطبيق بيوتنا، تمثل هذه الصفحة اتفاقية قانونية ملزمة بين الأطراف وفقًا للقانون الكويتي. وبمجرد التسجيل في التطبيق وإنشاء حساب خاص بك، سواء كان حسابًا فرديًا أو حساب شركة أو إدارة عقار، فإنك تقر بموافقتك على هذه الشروط والأحكام الخاصة باستخدام التطبيق. ولا يبرر بأي شكل من الأشكال الادعاء بعدم الاطلاع أو عدم الموافقة على الشروط؛ إذ يُعد التسجيل بمثابة اطلاعك وموافقتك الصريحة على كافة الشروط والأحكام المتعلقة باستخدام الموقع الخاص بنا. لذلك، نرجو التكرم بقراءة كافة الشروط والأحكام بعناية قبل التسجيل، وفي حال عدم الموافقة، فإنه لا يمكنك استخدام تطبيقنا." />
+        <SectionHeader text={t('legal.terms.acceptance.title')} />
+        <Paragraph text={t('legal.terms.acceptance.p1')} />
 
-        <SectionHeader text="إنشاء الحساب في بيوتنا:" />
-        <Paragraph text="نتيح للمستخدم، سواء كان فردًا أو إدارة عقار أو شركة، التسجيل لدينا وفقًا لما يلي:" />
-        <SubSectionHeader text="تسجيل حساب فردي:" />
-        <Paragraph text="عند استخدامك تطبيقنا بصفتك حسابًا فرديًا، فإنك تقر بأنك قد بلغت السن القانوني اللازم للتسجيل في تطبيقنا والتعامل معه، وهو سن الرشد القانوني (18 عامًا). ونطلب في تطبيق بيوتنا عند التسجيل كحساب فردي مجموعة من البيانات وهي:" />
+        <SectionHeader text={t('legal.terms.accounts.title')} />
+        <Paragraph text={t('legal.terms.accounts.p1')} />
+        <SubSectionHeader text={t('legal.terms.accounts.p2')} />
+        <Paragraph text={t('legal.terms.accounts.p3')} />
         <View className="mb-4">
-          <BulletItem text="الاسم كاملًا" />
-          <BulletItem text="رقم الهاتف" />
-          <BulletItem text="البريد الإلكتروني" />
+          <BulletItem text={t('legal.terms.accounts.p4')} />
+          <BulletItem text={t('legal.terms.accounts.p5')} />
+          <BulletItem text={t('legal.terms.accounts.p6')} />
         </View>
-        <Paragraph text="وعند التسجيل عبر الهاتف أو البريد الإلكتروني، نرسل للمستخدم رمزًا لتأكيد الهاتف أو البريد الإلكتروني." />
-        <SubSectionHeader text="تسجيل شركة:" />
-        <Paragraph text="عند تسجيلك بصفتك شركة في تطبيق بيوتنا، فإنك تقر بأنك شركة مرخصة وفقًا للقوانين المعمول بها في بلدك، وتقر بالالتزام بالقوانين المعمول بها في الكويت. ونطلب في تطبيق بيوتنا عند التسجيل كحساب شركة مجموعة من البيانات وهي:" />
+        <Paragraph text={t('legal.terms.accounts.p7')} />
+        <SubSectionHeader text={t('legal.terms.accounts.p8')} />
+        <Paragraph text={t('legal.terms.accounts.p9')} />
         <View className="mb-4">
-          <BulletItem text="اسم الشركة" />
-          <BulletItem text="البريد الالكتروني" />
-          <BulletItem text="رقم الهاتف" />
-          <BulletItem text="المقر الرئيسي" />
-          <BulletItem text="الخدمات" />
-          <BulletItem text="مناطق تقديم الخدمة" />
-          <BulletItem text="نبذة قصيرة عن الشركة" />
-          <BulletItem text="لوجو الشركة" />
-          <BulletItem text="التخصص" />
+          <BulletItem text={t('legal.terms.accounts.p10')} />
+          <BulletItem text={t('legal.terms.accounts.p11')} />
+          <BulletItem text={t('legal.terms.accounts.p12')} />
+          <BulletItem text={t('legal.terms.accounts.p13')} />
+          <BulletItem text={t('legal.terms.accounts.p14')} />
+          <BulletItem text={t('legal.terms.accounts.p15')} />
+          <BulletItem text={t('legal.terms.accounts.p16')} />
+          <BulletItem text={t('legal.terms.accounts.p17')} />
+          <BulletItem text={t('legal.terms.accounts.p18')} />
         </View>
-        <Paragraph text="ويُفعَّل حساب الشركة فور التسجيل، لتتمكن من إضافة خدماتها والظهور للعملاء." />
-        <SubSectionHeader text="توثيق حساب الشركة:" />
-        <Paragraph text="لتوثيق حساب الشركة والحصول على شارة «حساب موثق»، تقدّم الشركة «طلب التوثيق» من حسابها، مرفقًا به بيانات الرخصة التجارية وهي:" />
+        <Paragraph text={t('legal.terms.accounts.p19')} />
+        <SubSectionHeader text={t('legal.terms.accounts.p20')} />
+        <Paragraph text={t('legal.terms.accounts.p21')} />
         <View className="mb-4">
-          <BulletItem text="رقم الرخصة" />
-          <BulletItem text="تاريخ انتهاء الرخصة" />
-          <BulletItem text="نشاط الرخصة" />
-          <BulletItem text="صور واضحة للرخصة التجارية" />
+          <BulletItem text={t('legal.terms.accounts.p22')} />
+          <BulletItem text={t('legal.terms.accounts.p23')} />
+          <BulletItem text={t('legal.terms.accounts.p24')} />
+          <BulletItem text={t('legal.terms.accounts.p25')} />
         </View>
-        <Paragraph text="ونراجع في بيوتنا طلب التوثيق وبيانات الرخصة، وفي حال وُجدت بيانات غير صحيحة أو غير واضحة، سوف نرسل إشعارًا لك بضرورة التعديل أو التوضيح. وعند قبول الطلب، سوف نرسل لك إشعارًا يفيد بالموافقة وتظهر شارة التوثيق على حسابك. ويحق لنا تعطيل حساب الشركة إذا تبيّن عدم صحة بياناتها." />
+        <Paragraph text={t('legal.terms.accounts.p26')} />
 
-        <SectionHeader text="استخدام تطبيق بيوتنا:" />
-        <Paragraph text="عند استخدامك لتطبيق بيوتنا بصفتك (حساب فردي، إدارة عقار، أو شركة)، فإنك ملزم بسياسة استخدام التطبيق وطبيعة استخدامه. وبالتالي، لا يجوز لك بأي صفة كانت استخدام تطبيقنا لأغراض غير مخصصة له. وبموجب ذلك، فإنك توافق على ما يلي:" />
+        <SectionHeader text={t('legal.terms.use.title')} />
+        <Paragraph text={t('legal.terms.use.p1')} />
         <View className="mb-4">
-          <BulletItem text="استخدام تطبيق بيوتنا للأغراض المخصصة له والمحددة وفقًا لهذه الشروط والأحكام." />
-          <BulletItem text="عدم مشاركة أو نشر أي محتوى مسيء للآخرين أو للتطبيق، أو محتوى ينتهك حقوق الغير." />
-          <BulletItem text="عدم محاولة التلاعب أو اختراق التطبيق أو بيانات المستخدمين." />
-          <BulletItem text="عدم الإساءة لمستخدمي التطبيق أو موظفي الدعم الفني قولًا أو فعلًا، وعدم التعرض لهم بشكل غير قانوني." />
+          <BulletItem text={t('legal.terms.use.p2')} />
+          <BulletItem text={t('legal.terms.use.p3')} />
+          <BulletItem text={t('legal.terms.use.p4')} />
+          <BulletItem text={t('legal.terms.use.p5')} />
         </View>
-        <Paragraph text="في حال مخالفة الشروط، يحق لنا في تطبيق بيوتنا حظر حساب المستخدم وإيقافه تلقائيًا، بالإضافة إلى ملاحقة المستخدم قانونيًا حال تعرض التطبيق أو أحد العاملين فيه أو المستخدمين لأي ضرر يستلزم التعويض." />
+        <Paragraph text={t('legal.terms.use.p6')} />
 
-        <SectionHeader text="سياسة عدم التسامح مع المحتوى المسيء:" />
-        <Paragraph text="لا تسامح في تطبيق بيوتنا مع أي محتوى مسيء أو غير لائق أو مع المستخدمين المسيئين. ويشمل ذلك الإعلانات والتقييمات والقصص والطلبات والمحادثات وبيانات الحساب. وبموافقتك على هذه الشروط، فإنك تقر بما يلي:" />
+        <SectionHeader text={t('legal.terms.zeroTolerance.title')} />
+        <Paragraph text={t('legal.terms.zeroTolerance.p1')} />
         <View className="mb-4">
-          <BulletItem text="يمنع التطبيق تلقائياً نشر المحتوى الذي يحتوي على ألفاظ مسيئة، ويخفيها في المحادثات." />
-          <BulletItem text="يمكنك الإبلاغ عن أي إعلان أو تقييم أو قصة أو مستخدم من خيار «إبلاغ»، وحظر أي مستخدم من خيار «حظر»؛ ويختفي محتوى المستخدم المحظور من حسابك فوراً، ويصلنا الحظر كبلاغ للمراجعة." />
-          <BulletItem text="نراجع كل بلاغ خلال 24 ساعة، ونحذف المحتوى المخالف ونوقف حساب المستخدم الذي نشره." />
-        </View>
-
-        <SectionHeader text="المحتوى:" />
-        <Paragraph text="ينبغي عليك، في حال نشرك لإعلانات عبر تطبيقنا، سواء بصفتك (فردًا، إدارة عقار، أو شركة)، الالتزام بالشروط التالية:" />
-        <View className="mb-4">
-          <BulletItem text="نشر بيانات صحيحة وكاملة للإعلان." />
-          <BulletItem text="الالتزام بسياسة التطبيق والبيانات المطلوبة لنشر الإعلان، والتعهد بصحة هذه الإعلانات." />
-          <BulletItem text="في حال كنت مسجلاً بصفتك فردًا أو إدارة عقار، فإنه لا يجوز لك نشر إعلان عن عقار غير مالك له." />
-          <BulletItem text="في حال كنت مسجلاً بصفتك شركة، يجب أن تكون العقارات المعلن عنها من خلال الشركة تابعة لها، وتملك حق الإعلان عنها، سواء بموافقة مكتوبة من مالك العقار أو أن تكون هذه العقارات مملوكة للمكتب. وفي جميع الأحوال، عند نشر العقار، فإن الشركة ملزمة بإضافة كافة البيانات اللازمة لنشر الإعلان والتعهد بصحتها." />
-          <BulletItem text="يقر الناشر للإعلان، سواء بصفتك (فردًا، إدارة عقار، أو شركة)، بأنه مسؤول مسؤولية كاملة عن كافة البيانات الواردة في الإعلان، وأنه ملزم بتوفير كافة التفاصيل المعروضة في الإعلان لمن يقوم بطلب العقار للشراء أو الاستئجار، أو طلب خدمات أخرى." />
-          <BulletItem text="يحق لنا في تطبيق بيوتنا رفض نشر أي إعلان لا يحتوي على البيانات المطلوبة أو يخالف السياسات والأحكام، دون تقديم أي تبرير من قبلنا." />
+          <BulletItem text={t('legal.terms.zeroTolerance.p2')} />
+          <BulletItem text={t('legal.terms.zeroTolerance.p3')} />
+          <BulletItem text={t('legal.terms.zeroTolerance.p4')} />
         </View>
 
-        <SectionHeader text="حدود مسؤولية تطبيق بيوتنا:" />
-        <Paragraph text="في تطبيق بيوتنا، نحن نتعامل بحرص فيما يخص حدود المسؤولية، وبالتالي فإننا غير مسؤولين عما يلي:" />
-        <Paragraph text="بالرغم من حرصنا الشديد على أن تكون الإعلانات صحيحة وحقيقية وتحتوي على بيانات دقيقة، إلا أننا غير مسؤولين عن قيام الأفراد أو إدارة العقار أو الشركات بتقديم معلومات غير صحيحة أو مضللة عن العقار المعلن. وبناءً عليه، نحن ملتزمون فقط بشروط الاستخدام ومتابعتها، غير أن أي ضرر ينشأ عن إعلان مضلل أو بيانات غير صحيحة يكون المعلن هو المسؤول عن هذا الضرر وتعويضه." />
-        <Paragraph text="تعطل التطبيق بشكل مؤقت لأسباب خارجة عن إرادتنا: في تطبيق بيوتنا، نعمل بشكل حثيث على تمكين العملاء من خدمة كاملة ومستقرة ودائمة، لكن قد تطرأ ظروف خارجة عن إرادة التطبيق تؤدي إلى تعطل مؤقت. وعليه، فإن التطبيق غير مسؤول عن هذه الأعطال، مع وعدنا بالعمل جاهدين على عدم حدوث مثل هذه الأعطال ومتابعتها بسرعة حال وقوعها، والعمل على إصلاحها في أقرب وقت ممكن." />
-        <Paragraph text="أي خلل في بوابات الدفع المتوفرة عبر التطبيق: نحن في تطبيق بيوتنا نتعامل مع أفضل وسائل الدفع المتوفرة، ورغم ذلك قد تحدث بعض الأخطاء الخارجة عن سيطرتنا. وعليه، فإننا غير مسؤولين عن هذه الأخطاء، ويتم متابعة حلها فقط من خلالنا." />
-
-        <SectionHeader text="تعطيل وإغلاق الحساب:" />
-        <Paragraph text="نحن في بيوتنا نعمل على أن يتمتع المستخدم بتجربة آمنة ومريحة، خالية من أي أخطاء أو تجاوزات. وبالتالي، ينبغي على المستخدمين التحلي بالمسؤولية عند استخدام التطبيق، ويحق لنا في تطبيق بيوتنا تعطيل أو إغلاق الحساب في حال القيام بأي مما يلي:" />
+        <SectionHeader text={t('legal.terms.content.title')} />
+        <Paragraph text={t('legal.terms.content.p1')} />
         <View className="mb-4">
-          <BulletItem text="مخالفة أي من الشروط والأحكام الواردة في هذه الصفحة." />
-          <BulletItem text="استخدام التطبيق لأغراض احتيالية أو مضللة." />
-          <BulletItem text="تقديم معلومات مضللة أو مخادعة." />
-          <BulletItem text="الإساءة للتطبيق أو لأحد المستخدمين." />
+          <BulletItem text={t('legal.terms.content.p2')} />
+          <BulletItem text={t('legal.terms.content.p3')} />
+          <BulletItem text={t('legal.terms.content.p4')} />
+          <BulletItem text={t('legal.terms.content.p5')} />
+          <BulletItem text={t('legal.terms.content.p6')} />
+          <BulletItem text={t('legal.terms.content.p7')} />
         </View>
 
-        <SectionHeader text="خدمات الدفع والسداد:" />
-        <Paragraph text="نحن في بيوتنا نعمل على أن يتمتع المستخدم بتجربة آمنة ومريحة، خالية من أي أخطاء أو تجاوزات. وبالتالي، ينبغي على المستخدمين التحلي بالمسؤولية عند استخدام الموقع، ويحق لنا في موقع بيوتنا تعطيل أو إغلاق الحساب في حال القيام بأي مما يلي:" />
+        <SectionHeader text={t('legal.terms.liability.title')} />
+        <Paragraph text={t('legal.terms.liability.p1')} />
+        <Paragraph text={t('legal.terms.liability.p2')} />
+        <Paragraph text={t('legal.terms.liability.p3')} />
+        <Paragraph text={t('legal.terms.liability.p4')} />
+
+        <SectionHeader text={t('legal.terms.closure.title')} />
+        <Paragraph text={t('legal.terms.closure.p1')} />
         <View className="mb-4">
-          <BulletItem text="مخالفة أي من الشروط والأحكام الواردة في هذه الصفحة." />
-          <BulletItem text="استخدام الموقع لأغراض احتيالية أو مضللة." />
-          <BulletItem text="تقديم معلومات مضللة أو مخادعة." />
-          <BulletItem text="الإساءة للموقع أو لأحد المستخدمين." />
+          <BulletItem text={t('legal.terms.closure.p2')} />
+          <BulletItem text={t('legal.terms.closure.p3')} />
+          <BulletItem text={t('legal.terms.closure.p4')} />
+          <BulletItem text={t('legal.terms.closure.p5')} />
         </View>
 
-        <SectionHeader text="الاسترجاع والاسترداد المالي:" />
-        <SubSectionHeader text="أولاً: طبيعة الخدمات الرقمية" />
-        <Paragraph text="جميع الخدمات المدفوعة في تطبيق بيوتنا هي خدمات إلكترونية يتم شراؤها وتفعيلها عبر التطبيق، ولا تتضمن تسليم منتجات مادية." />
-        <SubSectionHeader text="ثانياً: الحالات التي يمكن فيها استرداد المبلغ" />
-        <Paragraph text="يجوز للمستخدم تقديم طلب استرداد المبلغ في الحالات التالية:" />
+        <SectionHeader text={t('legal.terms.payments.title')} />
+        <Paragraph text={t('legal.terms.payments.p1')} />
         <View className="mb-4">
-          <BulletItem text="عدم تفعيل الخدمة: إذا تم خصم المبلغ بنجاح ولم يتم تفعيل الخدمة أو الباقة المدفوعة." />
-          <BulletItem text="الدفع المكرر: إذا تم خصم قيمة الخدمة أكثر من مرة نتيجة خطأ في عملية الدفع." />
-          <BulletItem text="الخلل التقني: إذا تعذر تقديم الخدمة بسبب خلل تقني من جانب تطبيق بيوتنا ولم تتم معالجة المشكلة أو توفير الخدمة البديلة المناسبة." />
-          <BulletItem text="العمليات غير المصرح بها: تخضع عمليات الدفع غير المصرح بها للتحقق والمراجعة واتخاذ الإجراءات اللازمة وفق الأنظمة المعمول بها." />
-          <BulletItem text="الحالات التي يقرر القانون فيها حق المستخدم في استرداد المبلغ." />
-        </View>
-        <SubSectionHeader text="ثالثاً: الحالات التي لا يشملها الاسترجاع" />
-        <Paragraph text="لا يجوز استرداد قيمة الخدمة في الحالات التالية، مع مراعاة الحقوق والاستثناءات المقررة قانوناً:" />
-        <View className="mb-4">
-          <BulletItem text="إذا تم تفعيل الخدمة الرقمية وبدأ المستخدم بالاستفادة منها." />
-          <BulletItem text="إذا تم استخدام الباقة المدفوعة أو استهلاك المزايا الممنوحة للمستخدم." />
-          <BulletItem text="إذا انتهت مدة الخدمة بعد تفعيلها وفق المدة المحددة عند الشراء." />
-          <BulletItem text="إذا كان طلب الاسترجاع ناتجاً عن تغيير رأي المستخدم بعد الاستفادة من الخدمة، دون وجود سبب يوجب الاسترداد قانوناً." />
-        </View>
-        <SubSectionHeader text="رابعاً: آلية تقديم طلب الاسترجاع" />
-        <Paragraph text="يمكن للمستخدم تقديم طلب استرجاع من خلال التواصل مع فريق الدعم الفني عبر القنوات الرسمية التالية:" />
-        <View className="mb-4">
-          <BulletItem text="البريد الإلكتروني: support@buyootna.com" />
-          <BulletItem text="الواتساب: 99507399" />
-        </View>
-        <Paragraph text="ويجب توضيح رقم العملية وتاريخ الدفع ونوع الخدمة وسبب طلب الاسترجاع." />
-        <SubSectionHeader text="خامساً: مراجعة طلبات الاسترجاع" />
-        <Paragraph text="يقوم فريق بيوتنا بمراجعة الطلب والتحقق من تفاصيل عملية الدفع وحالة تفعيل الخدمة ومدى الاستفادة منها، ويتم إبلاغ المستخدم بنتيجة المراجعة." />
-        <SubSectionHeader text="سادساً: طريقة إعادة المبالغ" />
-        <Paragraph text="في حال الموافقة على الاسترجاع، تتم إعادة المبلغ إلى وسيلة الدفع الأصلية المستخدمة في عملية الشراء، أو بطريقة أخرى يتم الاتفاق عليها، وذلك وفق الإجراءات المعتمدة لدى مزود خدمة الدفع والأنظمة المعمول بها." />
-        <SubSectionHeader text="سابعاً: أحكام عامة" />
-        <View className="mb-4">
-          <BulletItem text="تخضع هذه السياسة للقوانين واللوائح المعمول بها في دولة الكويت." />
-          <BulletItem text="لا تؤثر هذه السياسة على أي حقوق قانونية مقررة للمستهلك." />
-          <BulletItem text="يحتفظ تطبيق بيوتنا بحقه في تحديث هذه السياسة بما يتوافق مع التغييرات التشغيلية والتنظيمية." />
-          <BulletItem text="يعتبر استخدام المستخدم للخدمات المدفوعة خاضعاً لهذه السياسة إلى جانب الشروط والأحكام الخاصة بالتطبيق." />
+          <BulletItem text={t('legal.terms.payments.p2')} />
+          <BulletItem text={t('legal.terms.payments.p3')} />
+          <BulletItem text={t('legal.terms.payments.p4')} />
+          <BulletItem text={t('legal.terms.payments.p5')} />
         </View>
 
-        <SectionHeader text="تعديل وتحديث شروط الاستخدام:" />
-        <Paragraph text="نحتفظ في تطبيق بيوتنا بالحق في تعديل أو تغيير أو تحديث الشروط والأحكام الخاصة بالتطبيق في أي وقت نراه مناسبًا، مما قد يترتب عليه فرض شروط جديدة أو مختلفة على استخدامك للخدمة. سيتم نشر هذه الشروط الإضافية هنا على تطبيقنا، وسيتم إرسالها إلى البريد الإلكتروني الخاص بالمستخدمين، وستكون فعالة وملزمة قانونيًا عند نشرها. لذلك، يجب عليك مراجعة هذه الصفحة أو البريد الإلكتروني الخاص بك بشكل دوري ومنتظم للتأكد من عدم وجود أي تعديلات أو تغييرات على الشروط والأحكام الخاصة بالتطبيق والموافقة عليها. واستمرار استخدامك للتطبيق يعني موافقتك الضمنية على أي تحديث للشروط والأحكام الخاصة بالتطبيق." />
-
-        <SectionHeader text="القانون الناظم للنزاع:" />
-        <Paragraph text="نحن تطبيق مسجل وفقًا للقوانين والأنظمة المعمول بها في دولة الكويت بما في ذلك قانون المعاملات الإلكترونية رقم 20 لعام 2014م وقانون مكافحة جرائم تكنولوجيا المعلومات رقم 63 لسنة 2015 ولائحة حماية خصوصية البيانات الصادرة من الهيئة العامة للاتصالات وتقنية المعلومات في القرار رقم 26/2024 والقوانين الأخرى الناظمة، وبالتالي فإن أي نزاع يثار – لا سمح الله – فإن القانون الكويتي هو القانون الذي يحكم هذا النزاع ويطبق عليه، وتنظر المحكمة المختصة في الكويت في هذا النزاع وتفصل فيه." />
-
-        <SectionHeader text="التواصل:" />
-        <Paragraph text="للتواصل والاستفسار عن الشروط والأحكام أو للاستفسارات الأخرى، نرحب بتواصلكم معنا عبر القنوات الخاصة بالتواصل التالية:" />
+        <SectionHeader text={t('legal.terms.refunds.title')} />
+        <SubSectionHeader text={t('legal.terms.refunds.p1')} />
+        <Paragraph text={t('legal.terms.refunds.p2')} />
+        <SubSectionHeader text={t('legal.terms.refunds.p3')} />
+        <Paragraph text={t('legal.terms.refunds.p4')} />
         <View className="mb-4">
-          <BulletItem text="الواتساب: 99507399" />
-          <BulletItem text="رقم للدعم: 99507399" />
-          <BulletItem text="البريد الالكتروني: support@buyootna.com" />
+          <BulletItem text={t('legal.terms.refunds.p5')} />
+          <BulletItem text={t('legal.terms.refunds.p6')} />
+          <BulletItem text={t('legal.terms.refunds.p7')} />
+          <BulletItem text={t('legal.terms.refunds.p8')} />
+          <BulletItem text={t('legal.terms.refunds.p9')} />
+        </View>
+        <SubSectionHeader text={t('legal.terms.refunds.p10')} />
+        <Paragraph text={t('legal.terms.refunds.p11')} />
+        <View className="mb-4">
+          <BulletItem text={t('legal.terms.refunds.p12')} />
+          <BulletItem text={t('legal.terms.refunds.p13')} />
+          <BulletItem text={t('legal.terms.refunds.p14')} />
+          <BulletItem text={t('legal.terms.refunds.p15')} />
+        </View>
+        <SubSectionHeader text={t('legal.terms.refunds.p16')} />
+        <Paragraph text={t('legal.terms.refunds.p17')} />
+        <View className="mb-4">
+          <BulletItem text={t('legal.terms.refunds.p18')} />
+          <BulletItem text={t('legal.terms.refunds.p19')} />
+        </View>
+        <Paragraph text={t('legal.terms.refunds.p20')} />
+        <SubSectionHeader text={t('legal.terms.refunds.p21')} />
+        <Paragraph text={t('legal.terms.refunds.p22')} />
+        <SubSectionHeader text={t('legal.terms.refunds.p23')} />
+        <Paragraph text={t('legal.terms.refunds.p24')} />
+        <SubSectionHeader text={t('legal.terms.refunds.p25')} />
+        <View className="mb-4">
+          <BulletItem text={t('legal.terms.refunds.p26')} />
+          <BulletItem text={t('legal.terms.refunds.p27')} />
+          <BulletItem text={t('legal.terms.refunds.p28')} />
+          <BulletItem text={t('legal.terms.refunds.p29')} />
+        </View>
+
+        <SectionHeader text={t('legal.terms.changes.title')} />
+        <Paragraph text={t('legal.terms.changes.p1')} />
+
+        <SectionHeader text={t('legal.terms.law.title')} />
+        <Paragraph text={t('legal.terms.law.p1')} />
+
+        <SectionHeader text={t('legal.terms.contact.title')} />
+        <Paragraph text={t('legal.terms.contact.p1')} />
+        <View className="mb-4">
+          <BulletItem text={t('legal.terms.contact.p2')} />
+          <BulletItem text={t('legal.terms.contact.p3')} />
+          <BulletItem text={t('legal.terms.contact.p4')} />
         </View>
       </ScrollView>
     </SafeAreaView>

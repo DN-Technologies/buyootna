@@ -14,6 +14,7 @@ import {
   FreeAdsPromoBanner,
   useAccountBalance,
 } from '@/features/individual/components/more/account-balance';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
@@ -40,7 +41,7 @@ export default function AccountBalanceScreen() {
       className="flex-1 bg-[#F8F8F8]"
       edges={['top', 'left', 'right']}
     >
-      <CompanyFormHeader title="رصيد الحساب" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('more.menu.accountBalance')} onBack={() => router.back()} />
 
       {isLoading ? (
         <AccountBalanceSkeleton />
@@ -69,7 +70,7 @@ export default function AccountBalanceScreen() {
               ...TEXT_DIR,
             }}
           >
-            تابع رصيد إعلاناتك واستخدام الباقات الحالية.
+            {t('more.balance.subtitle')}
           </Text>
 
           {/* «أعلن عن عقارك مجاناً» while free ads are left */}

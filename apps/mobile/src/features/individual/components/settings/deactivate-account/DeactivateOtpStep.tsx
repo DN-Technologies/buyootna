@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { RefObject } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OTP_LENGTH } from './constants';
@@ -48,7 +49,7 @@ export default function DeactivateOtpStep({
           <Feather name="x" size={20} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-          تحقق من الرقم
+          {t('auth.otp.title')}
         </Text>
         <View className="h-8 w-8" />
       </View>
@@ -58,7 +59,7 @@ export default function DeactivateOtpStep({
           className="mb-4 text-center font-cairo text-[14px] leading-[22px] text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          {`أرسلنا رمز التحقق المكون من 6 ارقام إلى  ${destination}`}
+          {t('more.deactivate.codeSentTo', { destination })}
         </Text>
 
         {/* Countdown / resend */}
@@ -66,16 +67,16 @@ export default function DeactivateOtpStep({
           {countdown > 0 ? (
             <>
               <Text className="font-cairo text-[14px] text-[#A0A0A0]">
-                اعادة ارسال الرمز
+                {t('more.deactivate.resend')}
               </Text>
               <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                خلال {formatCountdown(countdown)}
+                {t('more.deactivate.in')} {formatCountdown(countdown)}
               </Text>
             </>
           ) : (
             <TouchableOpacity testID="deactivate-otp-resend" onPress={onResend}>
               <Text className="font-cairo-semibold text-[14px] text-[#15304D] underline">
-                اعادة ارسال الرمز
+                {t('more.deactivate.resend')}
               </Text>
             </TouchableOpacity>
           )}
@@ -96,7 +97,7 @@ export default function DeactivateOtpStep({
       <View className="border-t border-[#ECECEC] pt-4">
         <DeactivateSheetActions
           className="w-full"
-          primaryLabel="تأكيد التعطيل"
+          primaryLabel={t('more.deactivate.confirm')}
           primaryTestID="deactivate-otp-confirm"
           primaryDisabled={otp.length < OTP_LENGTH}
           isLoading={isLoading}

@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import ProfileCover from '@/shared/components/profile/ProfileCover';
 import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 
 interface AccountProfileHeaderCardProps {
   avatarUrl?: string | null;
@@ -66,7 +67,7 @@ export default function AccountProfileHeaderCard({
         >
           <Feather name="edit-2" size={14} color="#FFFFFF" />
           <Text className="font-cairo-bold text-sm leading-[22px] text-white">
-            تعديل
+            {t('more.profile.edit')}
           </Text>
         </TouchableOpacity>
       </View>

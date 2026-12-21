@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 export interface PlansHeaderProps {
@@ -14,7 +15,7 @@ export default function PlansHeader({ onBack }: PlansHeaderProps) {
         <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
       <Text className="font-cairo-semibold text-[18px] leading-[26px] text-[#111111]">
-        الباقات
+        {t('more.menu.plans')}
       </Text>
       <View className="w-8" />
     </View>

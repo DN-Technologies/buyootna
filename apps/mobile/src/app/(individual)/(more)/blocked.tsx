@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import Avatar from '@/shared/components/ui/Avatar';
 import { useBlockedAccounts, useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** Settings › «المحظورون»: the accounts you blocked, each with unblock. */
@@ -26,11 +27,11 @@ export default function BlockedAccountsScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
-        <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel="رجوع">
+        <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel={t('common.back')}>
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-          المحظورون
+          {t('more.menu.blocked')}
         </Text>
         <View className="w-8" />
       </View>
@@ -49,10 +50,10 @@ export default function BlockedAccountsScreen() {
           ListEmptyComponent={
             <View testID="blocked-empty" className="flex-1 items-center justify-center gap-2 px-8">
               <Text className="font-cairo-semibold text-[16px] text-[#111111]">
-                لا يوجد حسابات محظورة
+                {t('more.blocked.empty')}
               </Text>
               <Text className="text-center font-cairo-medium text-[13px] text-[#6B6A6A]">
-                يمكنك حظر أي حساب من المحادثة أو من صفحته.
+                {t('more.blocked.hint')}
               </Text>
             </View>
           }
@@ -92,7 +93,7 @@ export default function BlockedAccountsScreen() {
                 className="rounded-full border border-[#15304D] px-4 py-1.5"
               >
                 <Text className="font-cairo-semibold text-[12px] text-[#15304D]">
-                  إلغاء الحظر
+                  {t('more.blocked.unblock')}
                 </Text>
               </TouchableOpacity>
             </View>

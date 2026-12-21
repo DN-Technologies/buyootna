@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface AccountActionsProps {
   onDelete: () => void;
   onDeactivate: () => void;
@@ -20,7 +22,7 @@ export default function AccountActions({
       >
         <Feather name="user-x" size={18} color="#9C1E28" />
         <Text className="font-cairo-semibold text-[14px] leading-[24px] text-[#9C1E28]">
-          حذف الحساب
+          {t('more.settings.deleteAccount')}
         </Text>
       </TouchableOpacity>
 
@@ -31,7 +33,7 @@ export default function AccountActions({
       >
         <Feather name="pause-circle" size={18} color="#B97500" />
         <Text className="font-cairo-semibold text-[14px] leading-[24px] text-[#B97500]">
-          تعطيل الحساب مؤقتا
+          {t('more.settings.deactivate')}
         </Text>
       </TouchableOpacity>
     </View>

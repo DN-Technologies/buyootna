@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface DeactivateAccountModalProps {
@@ -42,7 +43,7 @@ export default function DeactivateAccountModal({
             >
               {/* Title */}
               <Text className="mb-3 text-center font-cairo-bold text-[18px] text-[#111111]">
-                تعطيل الحساب مؤقتاً
+                {t('more.deactivate.modalTitle')}
               </Text>
 
               {/* Subtitle / Description */}
@@ -50,8 +51,7 @@ export default function DeactivateAccountModal({
                 className="mb-6 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
                 style={TEXT_DIR}
               >
-                هل تريد تعطيل حسابك مؤقتاً؟ يمكنك تسجيل الدخول مرة أخرى في أي
-                وقت لتنشيطه.
+                {t('more.deactivate.modalBody')}
               </Text>
 
               {/* Buttons Stack */}
@@ -64,7 +64,7 @@ export default function DeactivateAccountModal({
                   className="h-[48px] w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white"
                 >
                   <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-                    إلغاء
+                    {t('common.cancel')}
                   </Text>
                 </TouchableOpacity>
 
@@ -76,7 +76,7 @@ export default function DeactivateAccountModal({
                   className="h-[48px] w-full items-center justify-center rounded-full bg-[#15304D]"
                 >
                   <Text className="font-cairo-semibold text-[14px] text-white">
-                    تعطيل
+                    {t('more.deactivate.short')}
                   </Text>
                 </TouchableOpacity>
               </View>

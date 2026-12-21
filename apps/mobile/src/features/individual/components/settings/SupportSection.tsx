@@ -1,5 +1,6 @@
 import { CallIcon, InfoIcon, ShowIcon } from '@/assets/icons/settings';
 import MenuItem from '@/shared/components/ui/MenuItem';
+import { t } from '@/shared/i18n';
 
 import SettingsSection from './SettingsSection';
 
@@ -15,10 +16,10 @@ export default function SupportSection({
   onContact,
 }: SupportSectionProps) {
   return (
-    <SettingsSection title="الدعم والمساعدة">
-      <MenuItem icon={InfoIcon} title="عن بيوتنا" onPress={onAbout} />
-      <MenuItem icon={ShowIcon} title="الأسئلة الشائعة" onPress={onFaq} />
-      <MenuItem icon={CallIcon} title="تواصل معنا" onPress={onContact} />
+    <SettingsSection title={t('more.menu.support')}>
+      <MenuItem icon={InfoIcon} title={t('more.menu.about')} onPress={onAbout} />
+      <MenuItem icon={ShowIcon} title={t('more.menu.faq')} onPress={onFaq} />
+      <MenuItem icon={CallIcon} title={t('more.menu.contact')} onPress={onContact} />
     </SettingsSection>
   );
 }

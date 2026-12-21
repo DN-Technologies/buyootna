@@ -306,6 +306,49 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-auth",
     },
     {
+      id: "mobile-app-text-individual-more",
+      title: {
+        en: "App text in English: the individual's More (settings, account, plans, invoices, Terms and Privacy)",
+        ar: "نصوص التطبيق بالإنجليزية: «المزيد» للفرد (الإعدادات والحساب والباقات والفواتير والشروط والخصوصية)",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 3a. The individual's «المزيد» and everything under it now reads from ar/en more.json, plans.json and legal.json: the menu, edit profile, change password, login method, signed-in devices, blocked accounts, notifications settings, privacy settings, deactivating and deleting the account, account balance and ad history, plans and the ad wallet, invoices, About, Contact us and FAQ. The Terms and conditions and the Privacy policy have a full English translation (legal.json, block by block, same structure as the Arabic). It is a faithful translation, not reviewed by a lawyer. Arabic reads exactly as before. Counts use plural forms («1-ad bundle», «3 days overdue!»), and months come from time.month. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 3أ. «المزيد» للفرد وكل ما تحته صار يقرأ من ar/en more.json وplans.json وlegal.json: القائمة، وتعديل الملف، وتغيير كلمة المرور، وطريقة الدخول، والأجهزة المسجلة، والمحظورون، وإعدادات الإشعارات والخصوصية، وتعطيل الحساب وحذفه، ورصيد الحساب وسجل الإعلانات، والباقات والمحفظة الإعلانية، والفواتير، وعن بيوتنا، وتواصل معنا، والأسئلة الشائعة. وللشروط والأحكام وسياسة الخصوصية ترجمة إنجليزية كاملة (legal.json، فقرة بفقرة وبنفس ترتيب العربية)، وهي ترجمة أمينة لم يراجعها محامٍ. العربية كما كانت تماماً. والأعداد بصيغ الجمع («1-ad bundle» و«3 days overdue!»)، والأشهر من time.month. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every «المزيد» screen, the plans and invoices, Terms and Privacy read exactly as before.",
+          "In English the menu, settings, profile, password, devices, deactivation and deletion dialogs are English.",
+          "In English Terms and Privacy are English from the first paragraph to the contact details, in the same order as the Arabic.",
+          "In English the plans read «1-ad bundle» / «3-ad bundle» and prices «2 KWD»; an overdue invoice reads «N days overdue!».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر كل شاشات «المزيد» والباقات والفواتير والشروط والخصوصية كما كانت تماماً.",
+          "في الإنجليزية القائمة والإعدادات والملف وكلمة المرور والأجهزة ونوافذ التعطيل والحذف بالإنجليزية.",
+          "في الإنجليزية الشروط والخصوصية بالإنجليزية من أول فقرة حتى بيانات التواصل، وبنفس ترتيب العربية.",
+          "في الإنجليزية الباقات «1-ad bundle» و«3-ad bundle» والأسعار «2 KWD»، والفاتورة المتأخرة «N days overdue!».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: المزيد, الإعدادات, تعديل الملف الشخصي, الباقات, رصيد الحساب, الفواتير, الشروط والأحكام, سياسة الخصوصية.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Owner: read the English Terms and Privacy before English goes public (or have them reviewed).",
+          "Automated: the features/individual tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: المزيد، والإعدادات، وتعديل الملف الشخصي، والباقات، ورصيد الحساب، والفواتير، والشروط والأحكام، وسياسة الخصوصية.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "المالك: اقرأ الشروط والخصوصية بالإنجليزية قبل إطلاق الإنجليزية للجميع (أو اعرضها على مختص).",
+          "آلياً: اختبارات features/individual وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-individual",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

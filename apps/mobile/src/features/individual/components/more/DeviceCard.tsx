@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { DeviceIcon } from '@/assets/icons/settings';
+import { t } from '@/shared/i18n';
 
 export interface DeviceItem {
   id: string;
@@ -59,7 +60,7 @@ export default function DeviceCard({ device, onLogoutPress }: DeviceCardProps) {
       {!device.isCurrent && (
         <TouchableOpacity onPress={onLogoutPress}>
           <Text className="font-cairo-medium text-[12px] leading-[20px] text-[#9C1E28]">
-            تسجيل الخروج
+            {t('auth.logout.confirm')}
           </Text>
         </TouchableOpacity>
       )}

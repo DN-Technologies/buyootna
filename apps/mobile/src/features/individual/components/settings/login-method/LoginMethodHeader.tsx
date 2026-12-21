@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { LoginIcon } from '@/assets/icons/settings';
+import { t } from '@/shared/i18n';
 
 export default function LoginMethodHeader() {
   return (
@@ -9,7 +10,7 @@ export default function LoginMethodHeader() {
         <LoginIcon size={26} color="#15304D" />
       </View>
       <Text className="mb-4 font-cairo-semibold text-[18px] text-[#111111]">
-        طريقة تسجيل الدخول
+        {t('more.menu.loginMethod')}
       </Text>
     </View>
   );

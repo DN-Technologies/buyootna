@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 export type PlanTierId = 'basic' | 'gold';
 
 export interface PlanOption {
@@ -21,57 +22,57 @@ export interface PlanTier {
 
 export const BASIC_TIER: PlanTier = {
   id: 'basic',
-  title: 'الباقة الاساسية',
+  title: t('plans.basicTitle'),
   recommended: false,
   features: [
-    'مدة النشر 30 يوم.',
-    'حتى 5 صورة للعقار.',
-    'ظهور في نتائج البحث.',
-    'تواصل مباشر مع المهتمين.',
+    t('plans.feature.days30'),
+    t('plans.feature.photos5'),
+    t('plans.feature.inSearch'),
+    t('plans.feature.directContact'),
   ],
   options: [
     {
       id: 'basic-1',
       slug: 'regular',
       adsCount: 1,
-      label: 'باقة 1 اعلان',
-      price: '2 د.ك',
+      label: t('plans.packageLabel', { count: 1 }),
+      price: t('common.amountKwd', { amount: 2 }),
     },
     {
       id: 'basic-3',
       slug: 'regular',
       adsCount: 3,
-      label: 'باقة 3 اعلانات',
-      price: '6 د.ك',
+      label: t('plans.packageLabel', { count: 3 }),
+      price: t('common.amountKwd', { amount: 6 }),
     },
   ],
 };
 
 export const GOLD_TIER: PlanTier = {
   id: 'gold',
-  title: 'الباقة الذهبية',
+  title: t('plans.goldTitle'),
   recommended: true,
   features: [
-    'تمييز الاعلانات.',
-    'حتى 15 صورة للعقار.',
-    'مدة النشر 30 يوم.',
-    'ظهور في أعلى نتائج البحث.',
-    'اولوية الظهور في البحث الجغرافي.',
+    t('plans.feature.featured'),
+    t('plans.feature.photos15'),
+    t('plans.feature.days30'),
+    t('plans.feature.topOfSearch'),
+    t('plans.feature.mapPriority'),
   ],
   options: [
     {
       id: 'gold-1',
       slug: 'gold',
       adsCount: 1,
-      label: 'باقة 1 اعلان',
-      price: '3 د.ك',
+      label: t('plans.packageLabel', { count: 1 }),
+      price: t('common.amountKwd', { amount: 3 }),
     },
     {
       id: 'gold-3',
       slug: 'gold',
       adsCount: 3,
-      label: 'باقة 3 اعلانات',
-      price: '9 د.ك',
+      label: t('plans.packageLabel', { count: 3 }),
+      price: t('common.amountKwd', { amount: 9 }),
     },
   ],
 };

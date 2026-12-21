@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 // Figma 1684:60146
@@ -15,7 +16,7 @@ export default function SettingsHeader({ onBack }: { onBack: () => void }) {
         <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
       <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-        الإعدادات
+        {t('more.menu.settings')}
       </Text>
       <View className="w-8" />
     </View>

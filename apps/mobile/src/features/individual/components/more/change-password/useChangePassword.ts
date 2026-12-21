@@ -8,6 +8,7 @@ import { Keyboard, TextInput } from 'react-native';
 
 import { settingsService } from '@/shared/api/settings.service';
 import { useOtpResendTimer } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -95,13 +96,13 @@ export function useChangePassword() {
           logoutAllDevices,
         );
         clearSensitiveState();
-        showAlert('نجاح', 'تم تغيير كلمة المرور بنجاح', [
-          { text: 'موافق', onPress: () => router.back() },
+        showAlert(t('common.successTitle'), t('more.password.changed'), [
+          { text: t('more.ok'), onPress: () => router.back() },
         ]);
       } catch (e: any) {
         showAlert(
-          'خطأ',
-          getApiErrorMessage(e, 'فشل تغيير كلمة المرور. يرجى المحاولة لاحقاً.'),
+          t('common.error'),
+          getApiErrorMessage(e, t('more.password.changeFailed')),
         );
       } finally {
         setIsSubmitting(false);
@@ -124,8 +125,8 @@ export function useChangePassword() {
       setTimeout(() => otpInputRef.current?.focus(), 600);
     } catch (e: any) {
       showAlert(
-        'خطأ',
-        getApiErrorMessage(e, 'فشل إرسال رمز التحقق. يرجى المحاولة لاحقاً.'),
+        t('common.error'),
+        getApiErrorMessage(e, t('more.password.sendCodeFailed')),
       );
     } finally {
       setIsRequestingOtp(false);
@@ -147,16 +148,16 @@ export function useChangePassword() {
       setOtp('');
       setOtpError('');
       handleResendResult({ success: true });
-      showAlert('نجاح', 'تم إعادة إرسال رمز التحقق بنجاح');
+      showAlert(t('common.successTitle'), t('more.password.codeResent'));
     } catch (e: any) {
       const code = e?.response?.data?.code;
       const retryAfter = e?.response?.data?.retryAfter;
-      const message = getApiErrorMessage(e, 'فشل إعادة إرسال الرمز.');
+      const message = getApiErrorMessage(e, t('more.password.resendFailed'));
       handleResendResult({ success: false, code, retryAfter, message });
       // Cooldown/daily-limit state is rendered inline below — an alert on
       // top of that would just be redundant.
       if (code !== 'OTP_COOLDOWN' && code !== 'OTP_DAILY_LIMIT') {
-        showAlert('خطأ', message);
+        showAlert(t('common.error'), message);
       }
     }
   };
@@ -164,7 +165,7 @@ export function useChangePassword() {
   // Final Code Verification & Password Change
   const handleVerifyOtp = async () => {
     if (otp.length < 6) {
-      setOtpError('الرجاء إدخال رمز التحقق المكون من 6 أرقام كاملاً');
+      setOtpError(t('more.password.enterFullCode'));
       return;
     }
     setOtpError('');
@@ -179,15 +180,15 @@ export function useChangePassword() {
       );
       // Also dismisses the OTP sheet
       clearSensitiveState();
-      showAlert('نجاح', 'تم تغيير كلمة المرور بنجاح', [
+      showAlert(t('common.successTitle'), t('more.password.changed'), [
         {
-          text: 'موافق',
+          text: t('more.ok'),
           onPress: () => router.back(),
         },
       ]);
     } catch (e: any) {
       setOtpError(
-        getApiErrorMessage(e, 'رمز التحقق غير صحيح أو منتهي الصلاحية'),
+        getApiErrorMessage(e, t('more.password.codeInvalid')),
       );
       // Let the user retype immediately instead of having to clear the
       // stale wrong/expired code themselves first.

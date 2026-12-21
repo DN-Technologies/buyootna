@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 
 interface GuestProfileGreetingCardProps {
   onCreateAccount: () => void;
@@ -26,10 +27,10 @@ export default function GuestProfileGreetingCard({
 
         <View className="mb-4 items-start">
           <Text className="font-cairo-bold text-lg text-[#111111]">
-            مرحبا بك !
+            {t('more.guest.welcome')}
           </Text>
           <Text className="font-cairo-medium text-xs text-[#6B6A6A]">
-            أنشئ حسابك للوصول إلى جميع المميزات
+            {t('more.guest.body')}
           </Text>
         </View>
 
@@ -42,7 +43,7 @@ export default function GuestProfileGreetingCard({
             className="flex-1 items-center justify-center rounded-[24px] border border-[#15304D] bg-[#15304D] py-2.5"
           >
             <Text className="font-cairo-bold text-sm leading-[22px] text-white">
-              إنشاء حساب
+              {t('auth.createAccount')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -52,7 +53,7 @@ export default function GuestProfileGreetingCard({
             className="flex-1 items-center justify-center rounded-[24px] border border-[#15304D] bg-white py-2.5"
           >
             <Text className="font-cairo-bold text-sm leading-[22px] text-[#15304D]">
-              تسجيل الدخول
+              {t('auth.logInAction')}
             </Text>
           </TouchableOpacity>
         </View>

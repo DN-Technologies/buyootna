@@ -1,5 +1,6 @@
 import { DeviceIcon, HideIcon, LockIcon, LoginIcon } from '@/assets/icons/settings';
 import MenuItem from '@/shared/components/ui/MenuItem';
+import { t } from '@/shared/i18n';
 
 import SettingsSection from './SettingsSection';
 
@@ -16,20 +17,20 @@ export default function AccountSecuritySection({
   onBlocked?: () => void;
 }) {
   return (
-    <SettingsSection title="الحساب والامان">
+    <SettingsSection title={t('more.settings.security')}>
       <MenuItem
         icon={LockIcon}
-        title="تغيير كلمة المرور"
+        title={t('more.menu.changePassword')}
         onPress={onChangePassword}
       />
-      <MenuItem icon={DeviceIcon} title="الاجهزة المسجلة" onPress={onDevices} />
+      <MenuItem icon={DeviceIcon} title={t('more.menu.devices')} onPress={onDevices} />
       <MenuItem
         icon={LoginIcon}
-        title="طريقة تسجيل الدخول"
+        title={t('more.menu.loginMethod')}
         onPress={onLoginMethod}
       />
       {onBlocked && (
-        <MenuItem icon={HideIcon} title="المحظورون" onPress={onBlocked} />
+        <MenuItem icon={HideIcon} title={t('more.menu.blocked')} onPress={onBlocked} />
       )}
     </SettingsSection>
   );

@@ -1,6 +1,7 @@
 import { Image as ExpoImage } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { startNewAd } from '@/shared/navigation/newAdLauncher';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -25,14 +26,13 @@ export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps
             className="font-cairo-semibold text-[14px] text-[#15304D]"
             style={TEXT_DIR}
           >
-            أعلن عن عقارك مجاناً
+            {t('more.balance.promoTitle')}
           </Text>
           <Text
             className="mt-1.5 font-cairo text-[13px] leading-5 text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            متبقي لديك {freeAdsRemaining} إعلان مجاني جاهز للنشر الآن. استغل
-            الفرصة واجذب المشترين.
+            {t('more.balance.promoBody', { count: freeAdsRemaining })}
           </Text>
         </View>
       </View>
@@ -43,7 +43,7 @@ export function FreeAdsPromoBanner({ freeAdsRemaining }: FreeAdsPromoBannerProps
         className="mt-3"
       >
         <Text className="text-left font-cairo-bold text-[14px] text-[#15304D]">
-          أنشئ إعلانك المجاني الآن
+          {t('more.balance.promoCta')}
         </Text>
       </TouchableOpacity>
     </View>

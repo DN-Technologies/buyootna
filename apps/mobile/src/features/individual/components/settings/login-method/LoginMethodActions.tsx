@@ -1,5 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface LoginMethodActionsProps {
   canSave: boolean;
   isSaving: boolean;
@@ -29,7 +31,7 @@ export default function LoginMethodActions({
         {isSaving ? (
           <ActivityIndicator size="small" color="#FFFFFF" />
         ) : (
-          <Text className="font-cairo-semibold text-[14px] text-white">حفظ</Text>
+          <Text className="font-cairo-semibold text-[14px] text-white">{t('common.save')}</Text>
         )}
       </TouchableOpacity>
       <TouchableOpacity
@@ -39,7 +41,7 @@ export default function LoginMethodActions({
         className="h-[48px] items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white"
       >
         <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-          تراجع
+          {t('auth.logout.undo')}
         </Text>
       </TouchableOpacity>
     </View>
