@@ -9,6 +9,7 @@ import CompanyDetailSkeleton from '@/shared/components/skeletons/CompanyDetailSk
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
 import { useOfficeDetails } from '@/shared/hooks/providers/useOfficeDetails';
+import { t } from '@/shared/i18n';
 import { shareProperty } from '@/shared/utils/helpers/property';
 import {
   governorateTitle,
@@ -43,7 +44,7 @@ export default function OfficeGovernorateScreen() {
           <TouchableOpacity
             testID="office-governorate-back"
             accessibilityRole="button"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             activeOpacity={0.7}
             onPress={() => router.back()}
             className="h-8 w-8 items-center justify-center rounded-full"
@@ -102,14 +103,14 @@ export default function OfficeGovernorateScreen() {
               testID="office-governorate-count"
               className="mb-3 font-cairo-medium text-[12px] leading-[16px] text-[#6B6A6A]"
             >
-              {listings.length} عقارات
+              {t('officeApp.governorate.count', { count: listings.length })}
             </Text>
 
             {listings.length === 0 ? (
               <View className="items-center justify-center py-12">
                 <Feather name="folder" size={40} color="#CBD5E1" />
                 <Text className="mt-3 font-cairo-semibold text-sm text-[#94A3B8]">
-                  لا توجد إعلانات {OFFICE_DEAL_TABS.find((t) => t.id === deal)?.label} هنا
+                  {t('officeApp.governorate.none', { deal: OFFICE_DEAL_TABS.find((tab) => tab.id === deal)?.label ?? '' })}
                 </Text>
               </View>
             ) : (

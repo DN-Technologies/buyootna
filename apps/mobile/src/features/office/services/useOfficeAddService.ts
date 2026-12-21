@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { officeService } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -44,7 +45,7 @@ export function useOfficeAddService(onAdded?: () => void) {
       void queryClient.invalidateQueries({ queryKey: ['office', officeId] });
       onAdded?.();
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر إضافة الخدمة'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('officeApp.services.addFailed')));
     } finally {
       setSaving(false);
     }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import type { OfficeDashboard } from '@/features/office/types';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { compactCount } from '../officeProperties';
@@ -75,17 +76,17 @@ export default function OfficePropertyStats({
       <View className="flex-row" style={{ gap: 16 }}>
         <Tile
           testID="office-stat-active"
-          title="الإعلانات النشطة"
+          title={t('officeApp.home.activeAds')}
           value={
             thisWeek > 0
-              ? `${thisWeek} هذا الأسبوع`
+              ? t('officeApp.home.thisWeek', { n: thisWeek })
               : String(stats?.activeListings ?? 0)
           }
           icon={icon(require('@/assets/icons/office-properties/stat-check.svg'), 16)}
         />
         <Tile
           testID="office-stat-closed"
-          title="العقارات المباعة"
+          title={t('officeApp.stats.sold')}
           value={String(stats?.closedListings ?? 0)}
           icon={icon(require('@/assets/icons/office-properties/stat-building.svg'), 20)}
         />
@@ -93,13 +94,13 @@ export default function OfficePropertyStats({
       <View className="flex-row" style={{ gap: 16 }}>
         <Tile
           testID="office-stat-balance"
-          title="رصيد الإعلانات"
-          value={total > 0 ? `${remaining} من اصل ${total}` : String(remaining)}
+          title={t('officeApp.stats.adBalance')}
+          value={total > 0 ? t('officeApp.home.ofTotal', { n: remaining, total }) : String(remaining)}
           icon={icon(require('@/assets/icons/office-properties/stat-ad-free.svg'), 19.2)}
         />
         <Tile
           testID="office-stat-views"
-          title="إجمالي المشاهدات"
+          title={t('officeApp.stats.totalViews')}
           value={compactCount(stats?.totalViews ?? 0)}
           small
           icon={icon(require('@/assets/icons/office-properties/stat-eye.svg'), 20)}

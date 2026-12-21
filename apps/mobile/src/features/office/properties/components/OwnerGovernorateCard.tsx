@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { OwnerGovernorateSummary } from '../officeProperties';
@@ -78,7 +79,7 @@ export default function OwnerGovernorateCard({
           testID={`owner-governorate-${summary.governorateId}-count`}
           className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
         >
-          {summary.count} عقارات
+          {summary.count} {t('activity.favorites.tab.properties')}
         </Text>
         <View className="flex-row items-center py-0.5" style={{ gap: 4 }}>
           <Image
@@ -86,7 +87,7 @@ export default function OwnerGovernorateCard({
             style={{ width: 8, height: 8 }}
           />
           <Text className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]">
-            {summary.featuredCount} عقارات مميزة
+            {summary.featuredCount} {t('officeApp.stats.featured')}
           </Text>
         </View>
       </View>

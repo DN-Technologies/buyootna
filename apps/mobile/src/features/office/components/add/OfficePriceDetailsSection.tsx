@@ -8,6 +8,7 @@ import FormField, {
 import PhoneInputField from '@/shared/components/add-listing/PhoneInputField';
 import PriceToggleField from '@/shared/components/add-listing/PriceToggleField';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -40,14 +41,14 @@ export default function OfficePriceDetailsSection({
     updateField,
   } = useListingStore();
   const isRent = listingType === 'rent';
-  const priceLabel = isRent ? 'الايجار الشهري' : 'السعر';
+  const priceLabel = isRent ? t('discover.addListing.monthlyRent') : t('discover.price');
   const priceValue = isRent ? monthlyRent : price;
   const setPrice = (text: string) =>
     updateField(isRent ? 'monthlyRent' : 'price', toWesternDigits(text));
 
   return (
     <View className="w-full" style={{ gap: 16 }} testID="price-details-section">
-      <SectionTitle>السعر والتفاصيل</SectionTitle>
+      <SectionTitle>{t('discover.addListing.priceDetails')}</SectionTitle>
 
       {office.priceRequired ? (
         // A sale or rent ad always states its price: no switch (Ministry of
@@ -56,7 +57,7 @@ export default function OfficePriceDetailsSection({
           <View className={INPUT_BOX_CLASS}>
             <BoxTextInput
               testID="input-price"
-              placeholder="بالدينار الكويتي"
+              placeholder={t('officeApp.inKwd')}
               keyboardType="numeric"
               value={priceValue}
               onChangeText={(text) => (setPrice)(latinDigits(text))}
@@ -77,7 +78,7 @@ export default function OfficePriceDetailsSection({
 
       {listingType === 'sell' && (
         <PriceToggleField
-          label="مدخول العقار"
+          label={t('activity.favorites.income')}
           testID="toggle-income"
           showPrice={showIncome}
           onTogglePrice={(val) => updateField('showIncome', val)}
@@ -87,7 +88,7 @@ export default function OfficePriceDetailsSection({
         />
       )}
 
-      <FormField label="رقم الهاتف" required>
+      <FormField label={t('officeApp.phone')} required>
         <PhoneInputField
           testID="input-phone"
           value={phoneNumber}
@@ -98,16 +99,16 @@ export default function OfficePriceDetailsSection({
       {isRent && (
         <>
           <TextAreaField
-            label="المصاريف الاضافية"
+            label={t('discover.addListing.extraCosts')}
             testID="input-additional-expenses"
-            placeholder="اكتب المصاريف الاضافية ان وجدت.."
+            placeholder={t('discover.addListing.extraCostsPlaceholder')}
             value={additionalExpenses}
             onChangeText={(text) => updateField('additionalExpenses', text)}
           />
           <TextAreaField
-            label="شروط الايجار"
+            label={t('discover.addListing.rentTerms')}
             testID="input-rent-conditions"
-            placeholder="اكتب متطلبات وشروط الايجار ان وجد.."
+            placeholder={t('discover.addListing.rentTermsPlaceholder')}
             value={rentConditions}
             onChangeText={(text) => updateField('rentConditions', text)}
           />
@@ -115,19 +116,19 @@ export default function OfficePriceDetailsSection({
       )}
       {listingType === 'exchange' && (
         <TextAreaField
-          label="حالة التخصيص"
+          label={t('discover.addListing.allocation')}
           testID="input-allocation"
-          placeholder="اكتب حالة التخصيص ان وجدت.."
+          placeholder={t('discover.addListing.allocationPlaceholder')}
           value={allocationState}
           onChangeText={(text) => updateField('allocationState', text)}
         />
       )}
 
       <TextAreaField
-        label="تفاصيل الاعلان"
+        label={t('discover.addListing.details')}
         required
         testID="input-description"
-        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
+        placeholder={t('discover.addListing.detailsPlaceholder')}
         value={adDetails}
         onChangeText={(text) => updateField('adDetails', text)}
       />
@@ -144,7 +145,7 @@ export default function OfficePriceDetailsSection({
           className="text-left font-cairo-medium text-xs text-[#D12121]"
           style={TEXT_DIR}
         >
-          لا توجد إعلانات متبقية في باقتك، يرجى شراء باقة إعلانية لنشر عقار جديد.
+          {t('officeApp.noAdsLeft')}
         </Text>
       )}
     </View>

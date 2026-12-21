@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
@@ -15,7 +16,7 @@ const BOX = 'w-full rounded-[8px] border border-[#ECECEC] bg-white px-3';
 export function ServiceTypeLocked({ type }: { type: string }) {
   return (
     <View className="gap-3">
-      <FieldLabel text="نوع الخدمة" required={false} />
+      <FieldLabel text={t('officeApp.services.type')} required={false} />
       <View className={`h-[46px] flex-row items-center justify-between ${BOX}`}>
         <Text className="flex-1 font-cairo text-[14px] text-[#A0A0A0]" style={TEXT_DIR}>
           {type}
@@ -50,21 +51,21 @@ export function ServiceTextFields({
   return (
     <>
       <View className="gap-3">
-        <FieldLabel text="اسم الخدمة" required={false} />
+        <FieldLabel text={t('officeApp.services.name')} required={false} />
         <TextInput
           testID="office-service-title"
           value={title}
           editable={!!onTitle}
           onChangeText={onTitle}
           maxLength={OFFICE_SERVICE_TITLE_MAX}
-          placeholder="اكتب اسم الخدمة.."
+          placeholder={t('officeApp.services.namePlaceholder')}
           placeholderTextColor="#979797"
           className={`h-[46px] ${INPUT_ALIGN_CLASS} font-cairo text-[14px] ${color} ${BOX}`}
           style={CONTENT_TEXT}
         />
       </View>
       <View className="gap-3">
-        <FieldLabel text="وصف الخدمة" required={descriptionRequired} />
+        <FieldLabel text={t('officeApp.services.description')} required={descriptionRequired} />
         <TextInput
           testID="office-service-description"
           value={description}
@@ -73,7 +74,7 @@ export function ServiceTextFields({
           maxLength={OFFICE_SERVICE_DESCRIPTION_MAX}
           multiline
           textAlignVertical="top"
-          placeholder="اكتب وصف للخدمة"
+          placeholder={t('officeApp.services.descriptionPlaceholder')}
           placeholderTextColor="#979797"
           className={`min-h-[97px] py-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] leading-[21px] ${color} ${BOX}`}
           style={CONTENT_TEXT}

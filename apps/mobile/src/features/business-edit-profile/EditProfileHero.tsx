@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
 
 import { EDIT_ICONS } from './icons';
@@ -72,7 +73,7 @@ export default function EditProfileHero({
       <View className="absolute" style={{ top: 84.6, end: 10 }}>
         <CameraButton
           testID="cover-picker"
-          label="تغيير صورة الغلاف"
+          label={t('officeApp.profile.changeCover')}
           onPress={onPickCover}
         />
       </View>
@@ -91,7 +92,7 @@ export default function EditProfileHero({
         <View className="absolute" style={{ bottom: 0, start: 5 }}>
           <CameraButton
             testID="logo-picker"
-            label="تغيير الشعار"
+            label={t('officeApp.profile.changeLogo')}
             onPress={onPickLogo}
           />
         </View>

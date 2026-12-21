@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { type OfficeAdSettings, officeService } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -30,7 +31,7 @@ export function useOfficeAdSettings() {
       await officeService.updateAdSettings({ [name]: value });
     } catch (e) {
       put(!value);
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر حفظ الإعداد، حاول مرة أخرى'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('officeApp.manage.saveFailed')));
     }
   };
 

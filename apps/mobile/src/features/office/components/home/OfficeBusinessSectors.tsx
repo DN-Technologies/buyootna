@@ -11,6 +11,7 @@ import ContentContainer from '@/shared/components/ui/ContentContainer';
 import GoldSegment, {
   GoldSegmentOption,
 } from '@/shared/components/ui/GoldSegment';
+import { t } from '@/shared/i18n';
 import { openChatWith } from '@/shared/utils/openChat';
 import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -19,8 +20,8 @@ import OfficeSectionHeader from './OfficeSectionHeader';
 type Sector = 'offices' | 'companies';
 
 const TABS: GoldSegmentOption<Sector>[] = [
-  { id: 'offices', label: 'مكاتب عقارية' },
-  { id: 'companies', label: 'شركات' },
+  { id: 'offices', label: t('discover.offices.tab') },
+  { id: 'companies', label: t('activity.favorites.tab.companies') },
 ];
 
 // How many cards the home row shows before «عرض الكل»
@@ -66,7 +67,7 @@ export default function OfficeBusinessSectors({
       <ContentContainer className="px-4">
         {/* No «عرض الكل»: the full directories live in the individual
             tabs, which an office account doesn't navigate into */}
-        <OfficeSectionHeader title="قطاعات الأعمال" />
+        <OfficeSectionHeader title={t('officeApp.home.sectors')} />
         <View className="mb-2.5 h-[42px] flex-row">
           <GoldSegment
             testID="office-home-sectors"
@@ -84,7 +85,7 @@ export default function OfficeBusinessSectors({
           className="py-6 text-center font-cairo-medium text-[13px] text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          {sector === 'offices' ? 'لا توجد مكاتب عقارية حالياً' : 'لا توجد شركات حالياً'}
+          {sector === 'offices' ? t('officeApp.home.noOffices') : t('officeApp.home.noCompanies')}
         </Text>
       ) : (
         <ScrollView

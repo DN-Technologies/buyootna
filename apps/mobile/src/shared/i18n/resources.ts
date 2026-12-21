@@ -18,6 +18,7 @@ import arLocations from './ar/locations.json';
 import arMedia from './ar/media.json';
 import arMore from './ar/more.json';
 import arOffice from './ar/office.json';
+import arOfficeApp from './ar/officeApp.json';
 import arPlans from './ar/plans.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
@@ -49,6 +50,7 @@ import enLocations from './en/locations.json';
 import enMedia from './en/media.json';
 import enMore from './en/more.json';
 import enOffice from './en/office.json';
+import enOfficeApp from './en/officeApp.json';
 import enPlans from './en/plans.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
@@ -82,6 +84,7 @@ export const ar = {
   media: arMedia,
   more: arMore,
   office: arOffice,
+  officeApp: arOfficeApp,
   plans: arPlans,
   profile: arProfile,
   property: arProperty,
@@ -116,6 +119,7 @@ export const en = {
   media: enMedia,
   more: enMore,
   office: enOffice,
+  officeApp: enOfficeApp,
   plans: enPlans,
   profile: enProfile,
   property: enProperty,

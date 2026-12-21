@@ -59,7 +59,7 @@ describe('OfficeGovernorateScreen', () => {
     const { getByText, getByTestId } = await render(<OfficeGovernorateScreen />);
 
     expect(getByText('محافظة العاصمة')).toBeTruthy();
-    expect(getByTestId('office-governorate-count').props.children).toEqual([2, ' عقارات']);
+    expect(getByTestId('office-governorate-count').props.children).toBe('2 عقارات');
   });
 
   it('switches to بدل and shows the two years', async () => {
@@ -67,7 +67,7 @@ describe('OfficeGovernorateScreen', () => {
 
     await fireEvent.press(getByTestId('office-deal-EXCHANGE'));
 
-    expect(getByTestId('office-governorate-count').props.children).toEqual([1, ' عقارات']);
+    expect(getByTestId('office-governorate-count').props.children).toBe('1 عقارات');
     expect(getByText('سنة الطلب')).toBeTruthy();
     expect(getByText('2021')).toBeTruthy();
   });

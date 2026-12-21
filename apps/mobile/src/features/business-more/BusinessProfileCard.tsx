@@ -7,6 +7,7 @@ import { VerifyBadgeIcon } from '@/assets/icons/more';
 import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { DEFAULT_COVERS } from '@/shared/utils/defaultProfileImages';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -167,7 +168,7 @@ export default function BusinessProfileCard({
                     className="flex-1 font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
                     style={TEXT_DIR}
                   >
-                    {`الرخصة: ${licenseNumber}`}
+                    {t('officeApp.profile.licenseLine', { n: licenseNumber })}
                   </Text>
                 </View>
               ) : null}
@@ -215,7 +216,7 @@ export default function BusinessProfileCard({
             {/* The pencil right of the label (first in RTL) */}
             <Image source={EDIT_ICON} style={{ width: 16, height: 16 }} />
             <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">
-              تعديل
+              {t('officeApp.edit')}
             </Text>
           </TouchableOpacity>
           {secondaryAction}

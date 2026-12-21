@@ -4,6 +4,7 @@ import { forwardRef } from 'react';
 
 import { HideEyeIcon } from '@/assets/icons/activity';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
+import { t } from '@/shared/i18n';
 
 type Confirm =
   | { kind: 'hideAll' }
@@ -22,23 +23,23 @@ function textsFor(confirm: Confirm) {
   switch (confirm.kind) {
     case 'hideAll':
       return {
-        title: 'اخفاء جميع الخدمات مؤقتا؟',
+        title: t('officeApp.services.hideAllTitle'),
         description:
-          'سيتم إخفاء جميع الخدمات من صفحتك ولن يتمكن العملاء من رؤيتها وطلبها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.',
-        confirmLabel: 'اخفاء الخدمات',
+          t('officeApp.services.hideAllBody'),
+        confirmLabel: t('officeApp.services.hide'),
       };
     case 'deleteAll':
       return {
-        title: 'هل ترغب في حذف جميع الخدمات نهائيا؟',
+        title: t('officeApp.services.deleteAllTitle'),
         description:
-          'هل أنت متأكد من رغبتك في حذف جميع خدماتك ؟ سيتم إزالتهم تماماً من ملفك العقاري ولن يتمكن العملاء من طلبها مجدداً.',
-        confirmLabel: 'حذف الخدمات',
+          t('officeApp.services.deleteAllBody'),
+        confirmLabel: t('officeApp.services.deleteAll'),
       };
     case 'delete':
       return {
-        title: 'هل ترغب في حذف الخدمة نهائيا؟',
-        description: `هل أنت متأكد من رغبتك في حذف خدمة “${confirm.name}” ؟ سيتم إزالة الخدمة تماماً من ملفك العقاري ولن يتمكن العملاء من طلبها مجدداً.`,
-        confirmLabel: 'حذف الخدمة',
+        title: t('officeApp.services.deleteOneTitle'),
+        description: t('officeApp.services.deleteOneBody', { name: confirm.name }),
+        confirmLabel: t('officeApp.services.deleteOne'),
       };
   }
 }

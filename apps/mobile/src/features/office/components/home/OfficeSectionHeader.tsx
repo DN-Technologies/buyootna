@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface OfficeSectionHeaderProps {
@@ -10,7 +11,7 @@ interface OfficeSectionHeaderProps {
 
 export default function OfficeSectionHeader({
   title,
-  actionText = 'عرض الكل',
+  actionText = t('more.balance.viewAll'),
   onPressAction,
 }: OfficeSectionHeaderProps) {
   return (

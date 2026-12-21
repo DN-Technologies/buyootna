@@ -1,6 +1,7 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OfficeDashboardService } from '../../types';
@@ -15,6 +16,7 @@ type ServiceKind = 'exchange' | 'buy' | 'rent' | 'other';
 // Services are free text in the office profile; the icon and blurb follow
 // the kind the title names
 export function serviceKind(title: string): ServiceKind {
+  // i18n-ok: matches the Arabic words in the title
   if (/تبادل|بدل|تنسيق/.test(title)) return 'exchange';
   if (/شراء|للبيع|بيع/.test(title)) return 'buy';
   if (/ايجار|إيجار|للايجار|للإيجار/.test(title)) return 'rent';
@@ -23,9 +25,9 @@ export function serviceKind(title: string): ServiceKind {
 
 const BLURBS: Record<Exclude<ServiceKind, 'other'>, string> = {
   exchange:
-    'إذا كان لديك طلب بدل في منطقة معينة وتبحث عن الطرف الآخر المناسب، سجل داتا عقارك والمنطقة المستهدفة، وسنتولى نحن مطابقة وتسهيل عملية التبادل.',
-  buy: 'هل تبحث عن العقار المناسب وميزانية محددة؟ أخبرنا بطلبك وسنقوم بمسح السوق، معاينة الوحدات، وجلب خيارات الشراء الأكثر ملاءمة لك فوراً.',
-  rent: 'هل تبحث عن السكن المثالي وميزانية محددة؟ أخبرنا بطلبك وسنقوم بمسح السوق، معاينة الوحدات، وجلب خيارات الإيجار الأكثر ملاءمة لك فوراً.',
+    t('officeApp.home.blurbExchange'),
+  buy: t('officeApp.home.blurbBuy'),
+  rent: t('officeApp.home.blurbRent'),
 };
 
 function ServiceIcon({ kind }: { kind: ServiceKind }) {
@@ -89,7 +91,7 @@ export default function OfficeServiceCard({
               className="font-almarai text-[12px] text-[#15304D]"
               style={TEXT_DIR}
             >
-              {`${service.openRequests} طلب نشط`}
+              {t('officeApp.home.openRequests', { n: service.openRequests })}
             </Text>
           </View>
         ) : (
@@ -99,7 +101,7 @@ export default function OfficeServiceCard({
           className="font-cairo-semibold text-[14px] text-[#15304D]"
           style={TEXT_DIR}
         >
-          إدارة الخدمة
+          {t('officeApp.manageService')}
         </Text>
       </View>
     </TouchableOpacity>

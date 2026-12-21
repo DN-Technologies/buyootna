@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface OfficePropertiesHeaderProps {
@@ -24,7 +25,7 @@ export default function OfficePropertiesHeader({
         <TouchableOpacity
           testID="office-properties-back"
           accessibilityRole="button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
           onPress={onBackPress}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
@@ -37,7 +38,7 @@ export default function OfficePropertiesHeader({
         <TouchableOpacity
           testID="office-properties-add"
           accessibilityRole="button"
-          accessibilityLabel="اضافة اعلان"
+          accessibilityLabel={t('officeApp.addAd')}
           onPress={onAddPress}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
@@ -58,7 +59,7 @@ export default function OfficePropertiesHeader({
       <TouchableOpacity
         testID="office-properties-menu"
         accessibilityRole="button"
-        accessibilityLabel="خيارات"
+        accessibilityLabel={t('common.options')}
         onPress={onMenuPress}
         disabled={!onMenuPress}
         className="h-8 w-8 items-center justify-center rounded-full"

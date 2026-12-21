@@ -13,6 +13,7 @@ import {
 
 import { NO_IMAGE_SOURCE } from '@/constants/images';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   formatArabicDate,
@@ -39,9 +40,9 @@ export function featuredBadgeLabel(
   listing: Pick<OfficeDashboardListing, 'isFeatured' | 'featuredUntil'>,
 ): string | null {
   if (!listing.isFeatured) return null;
-  if (!listing.featuredUntil) return 'مميز';
+  if (!listing.featuredUntil) return t('activity.ads.featured');
   const until = formatArabicDate(listing.featuredUntil).replace(/ \d{4}$/, '');
-  return until ? `التمييز نشط حتى ${until}` : 'مميز';
+  return until ? t('officeApp.home.featuredUntil', { date: until }) : t('activity.ads.featured');
 }
 
 // RTL: the icon (first) on the right of its count
@@ -168,7 +169,7 @@ export default function OfficeListingCard({
                 {formatNumber(listing.price)}
               </Text>
               <Text className="font-cairo-semibold text-[12px] text-[#15304D]">
-                د.ك
+                {t('more.kwd')}
               </Text>
             </>
           ) : (
@@ -176,7 +177,7 @@ export default function OfficeListingCard({
               className="font-cairo-semibold text-[18px] leading-[26px] text-[#15304D]"
               style={TEXT_DIR}
             >
-              السعر غير معلن
+              {t('discover.property.noPrice')}
             </Text>
           )}
         </View>
@@ -201,13 +202,13 @@ export default function OfficeListingCard({
           activeOpacity={0.8}
           className="mt-1 h-8 w-full items-center justify-center rounded-[8px] bg-[#F5F7F9]"
           accessibilityRole="button"
-          accessibilityLabel="إدارة الإعلان"
+          accessibilityLabel={t('officeApp.home.manageAd')}
         >
           <Text
             className="font-cairo-semibold text-[14px] text-[#15304D]"
             style={TEXT_DIR}
           >
-            إدارة الإعلان
+            {t('officeApp.home.manageAd')}
           </Text>
         </TouchableOpacity>
       </View>

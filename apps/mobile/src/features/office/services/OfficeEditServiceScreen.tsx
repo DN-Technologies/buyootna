@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import CompanySubmitButton from '@/features/company/components/CompanySubmitButton';
 import type { OfficeService } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 
 import { ServiceTextFields, ServiceTypeLocked } from './ServiceFields';
 import ServiceLoadState from './ServiceLoadState';
@@ -49,7 +50,7 @@ function EditForm({
       </ScrollView>
       <View className="bg-white px-4 py-3">
         <CompanySubmitButton
-          label="حفظ التغييرات"
+          label={t('officeApp.saveChanges')}
           disabled={saving || !changed || !next.description}
           onPress={() => onSave(next)}
         />
@@ -67,7 +68,7 @@ export default function OfficeEditServiceScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      <CompanyFormHeader title="تعديل الخدمة" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('officeApp.services.edit')} onBack={() => router.back()} />
       {service ? (
         <EditForm
           service={service}

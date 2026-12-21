@@ -20,6 +20,7 @@ import apiClient from '@/shared/api/api';
 import { settingsService } from '@/shared/api/settings.service';
 import { useCoverEdit } from '@/shared/components/profile/CoverPicker';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { readableLocation } from '@/shared/utils/location';
@@ -152,17 +153,17 @@ export default function OfficeEditProfile() {
     if (!isDirty || isSubmitting) return;
 
     if (!name.trim()) {
-      showAlert('تنبيه', 'يرجى إدخال اسم المكتب');
+      showAlert(t('common.notice'), t('officeApp.profile.needName'));
       return;
     }
     // Required when it signs the account in; a number typed in must be whole
     const phoneDigits = phone.replace(/\D/g, '').slice(-8);
     if (phoneDigits === '' && phoneRequired) {
-      showAlert('تنبيه', 'رقم الهاتف مطلوب للتواصل معك.');
+      showAlert(t('common.notice'), t('officeApp.profile.needPhone'));
       return;
     }
     if (phoneDigits !== '' && phoneDigits.length !== 8) {
-      showAlert('تنبيه', 'يرجى إدخال رقم هاتف صحيح من 8 أرقام.');
+      showAlert(t('common.notice'), t('officeApp.profile.badPhone'));
       return;
     }
     // «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»
@@ -220,14 +221,14 @@ export default function OfficeEditProfile() {
       );
 
       await refreshProfile();
-      showAlert('نجاح', 'تم تحديث الملف الشخصي بنجاح', [
-        { text: 'موافق', onPress: () => router.back() },
+      showAlert(t('common.successTitle'), t('officeApp.profile.updated'), [
+        { text: t('officeApp.ok'), onPress: () => router.back() },
       ]);
     } catch (error: any) {
       console.error('Update office profile error:', error);
       const msg =
-        error.response?.data?.message || 'حدث خطأ أثناء تحديث البيانات';
-      showAlert('خطأ', Array.isArray(msg) ? msg.join('\n') : msg);
+        error.response?.data?.message || t('officeApp.profile.updateFailed');
+      showAlert(t('common.error'), Array.isArray(msg) ? msg.join('\n') : msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -247,7 +248,7 @@ export default function OfficeEditProfile() {
         className="flex-1"
       >
         <CompanyFormHeader
-          title="تعديل الملف الشخصي"
+          title={t('officeApp.profile.edit')}
           onBack={() => router.back()}
         />
 

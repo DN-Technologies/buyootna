@@ -8,6 +8,7 @@ import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface OfficeAddActionSheetProps {
@@ -86,13 +87,13 @@ export const OfficeAddActionSheet = forwardRef<
               className="flex-1 font-cairo-semibold text-lg text-[#111111]"
               style={TEXT_DIR}
             >
-              إضافة جديد
+              {t('officeApp.addNew')}
             </Text>
 
             <TouchableOpacity
               onPress={handleClose}
               className="h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F9]"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               testID="close-sheet-button"
             >
               <Feather name="x" size={18} color="#111111" />
@@ -113,7 +114,7 @@ export const OfficeAddActionSheet = forwardRef<
                   <Ionicons name="home-outline" size={18} color="#15304D" />
                 </View>
                 <Text className="font-cairo-medium text-base text-white">
-                  اضافة اعلان
+                  {t('officeApp.addAd')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -134,7 +135,7 @@ export const OfficeAddActionSheet = forwardRef<
                   />
                 </View>
                 <Text className="font-cairo-medium text-base text-[#111111]">
-                  اضافة خدمة
+                  {t('officeApp.addService')}
                 </Text>
               </View>
             </TouchableOpacity>

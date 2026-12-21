@@ -15,6 +15,7 @@ import {
 import SharedPropertyInfo from '@/app/(individual)/add-listing/SharedPropertyInfo';
 import ImageUploadZone from '@/shared/components/add-listing/ImageUploadZone';
 import ListingTypeRadios from '@/shared/components/add-listing/ListingTypeRadios';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -42,7 +43,7 @@ export default function OfficeAddListingScreen() {
         <View className="h-[52px] flex-row items-center justify-between px-4">
           <TouchableOpacity
             testID="top-back-button"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             onPress={office.goBack}
             className="h-8 w-8 items-center justify-center rounded-full"
             activeOpacity={0.7}
@@ -50,7 +51,7 @@ export default function OfficeAddListingScreen() {
             <Feather name={BACK_CHEVRON} size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
-            إضافة إعلان
+            {t('more.balance.addAd')}
           </Text>
           <View className="w-8" />
         </View>
@@ -83,7 +84,7 @@ export default function OfficeAddListingScreen() {
             }`}
           >
             <Text className="font-cairo-semibold text-sm text-white">
-              معاينة الاعلان
+              {t('discover.addListing.preview')}
             </Text>
           </TouchableOpacity>
         </View>

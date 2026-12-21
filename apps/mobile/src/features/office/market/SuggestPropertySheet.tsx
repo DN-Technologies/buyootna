@@ -17,6 +17,7 @@ import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
 import { type ChatParticipant,chatService } from '@/shared/api/chat.service';
 import Avatar from '@/shared/components/ui/Avatar';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
+import { t } from '@/shared/i18n';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { showAlert } from '@/shared/utils/alert';
 import {
@@ -119,15 +120,15 @@ const SuggestPropertySheet = forwardRef<
         }),
     ).length;
     if (failed > 0) {
-      showAlert('خطأ', 'تعذر الإرسال، تحقق من الاتصال وحاول مرة أخرى');
+      showAlert(t('common.error'), t('officeApp.market.sendFailed'));
       return;
     }
     (ref as { current: BottomSheetModal | null })?.current?.dismiss();
     showAlert(
-      'تم اقتراح العقار',
+      t('officeApp.market.suggested'),
       selected.length === 1
-        ? 'أُرسل العقار في المحادثة.'
-        : `أُرسل العقار إلى ${selected.length} عملاء.`,
+        ? t('officeApp.market.sentInChat')
+        : t('officeApp.market.sentTo', { n: selected.length }),
     );
   }, [property, selected, ref]);
 
@@ -165,7 +166,7 @@ const SuggestPropertySheet = forwardRef<
             }`}
           >
             <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
-              اقتراح العقار
+              {t('officeApp.market.suggestTitle')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -176,7 +177,7 @@ const SuggestPropertySheet = forwardRef<
             className="h-11 flex-1 items-center justify-center rounded-[24px] border border-[#E2E8F0] px-5"
           >
             <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]">
-              إلغاء
+              {t('common.cancel')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -209,12 +210,12 @@ const SuggestPropertySheet = forwardRef<
           className="flex-1 font-cairo-semibold text-[18px] leading-[23px] text-[#111111]"
           style={TEXT_DIR}
         >
-          اقترح العقار لعميل
+          {t('officeApp.market.suggestToClient')}
         </Text>
         <TouchableOpacity
           testID="suggest-property-close"
           accessibilityRole="button"
-          accessibilityLabel="إغلاق"
+          accessibilityLabel={t('common.close')}
           onPress={close}
           className="h-8 w-8 items-center justify-center"
         >
@@ -229,7 +230,7 @@ const SuggestPropertySheet = forwardRef<
             testID="suggest-property-search"
             value={search}
             onChangeText={setSearch}
-            placeholder="ابحث عن فرد، أومكتب عقاري"
+            placeholder={t('officeApp.market.searchClient')}
             placeholderTextColor="#989898"
             className="flex-1 font-cairo text-[13px] text-[#111111]"
             style={INPUT_DIR}
@@ -254,8 +255,8 @@ const SuggestPropertySheet = forwardRef<
             className="mt-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
           >
             {q.trim()
-              ? 'لا توجد نتائج'
-              : 'لا توجد محادثات بعد، ابدأ محادثة مع عميل لتقترح عليه العقارات'}
+              ? t('officeApp.noResults')
+              : t('officeApp.market.noChats')}
           </Text>
         ) : (
           contacts.map(({ conversationId, person }) => {

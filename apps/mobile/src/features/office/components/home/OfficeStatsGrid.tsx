@@ -2,6 +2,7 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OfficeDashboardStats } from '../../types';
@@ -73,17 +74,17 @@ export default function OfficeStatsGrid({
 }: OfficeStatsGridProps) {
   const listingsSubtitle =
     stats.activeListingsThisWeek > 0
-      ? `${stats.activeListingsThisWeek} هذا الأسبوع`
+      ? t('officeApp.home.thisWeek', { n: stats.activeListingsThisWeek })
       : String(stats.activeListings);
   const messagesSubtitle =
-    stats.newMessagesToday > 0 ? `${stats.newMessagesToday} اليوم` : '0';
+    stats.newMessagesToday > 0 ? t('officeApp.home.today', { n: stats.newMessagesToday }) : '0';
 
   return (
     // RTL: each row's first tile is the right-hand one
     <View className="gap-4">
       <View className="flex-row gap-4">
         <StatTile
-          title="الإعلانات النشطة"
+          title={t('officeApp.home.activeAds')}
           subtitle={listingsSubtitle}
           icon={
             <Ionicons
@@ -95,7 +96,7 @@ export default function OfficeStatsGrid({
           onPress={onPressActiveListings}
         />
         <StatTile
-          title="خدمات نشطة"
+          title={t('officeApp.home.activeServices')}
           subtitle={String(stats.activeServices)}
           icon={<Feather name="headphones" size={16} color="#15304D" />}
           onPress={onPressActiveServices}
@@ -103,13 +104,13 @@ export default function OfficeStatsGrid({
       </View>
       <View className="flex-row gap-4">
         <StatTile
-          title="المشاهدات"
+          title={t('officeApp.home.views')}
           subtitle={formatViews(stats.totalViews)}
           icon={<Ionicons name="eye-outline" size={16} color="#15304D" />}
           onPress={onPressViews}
         />
         <StatTile
-          title="الرسائل الجديدة"
+          title={t('officeApp.home.newMessages')}
           subtitle={messagesSubtitle}
           icon={<Ionicons name="chatbox-outline" size={16} color="#15304D" />}
           onPress={onPressNewMessages}

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -94,11 +95,11 @@ const PhoneCodeSheet = forwardRef<BottomSheetModal, PhoneCodeSheetProps>(
               className="flex-1 font-cairo-semibold text-[18px] leading-[23.4px] text-[#111111]"
               style={TEXT_DIR}
             >
-              تحقق من الرقم
+              {t('officeApp.profile.verifyNumber')}
             </Text>
             <TouchableOpacity
               testID="phone-otp-close"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               onPress={close}
               className="h-8 w-8 items-center justify-center rounded-full p-1"
             >
@@ -108,7 +109,7 @@ const PhoneCodeSheet = forwardRef<BottomSheetModal, PhoneCodeSheetProps>(
 
           <View className="gap-8">
             <Text className="text-center font-cairo text-[14px] leading-[21px] text-[#6B6A6A]">
-              {`أرسلنا رمز التحقق المكون من 6 ارقام إلى ${destination}`}
+              {t('officeApp.profile.codeSentTo', { destination })}
             </Text>
 
             <View className="gap-6">
@@ -123,16 +124,16 @@ const PhoneCodeSheet = forwardRef<BottomSheetModal, PhoneCodeSheetProps>(
                   onPress={onResend}
                 >
                   <Text className="text-center font-cairo-semibold text-[14px] text-[#15304D]">
-                    اعادة ارسال الرمز
+                    {t('officeApp.profile.resendCode')}
                   </Text>
                 </TouchableOpacity>
               ) : (
                 <View className="flex-row items-center justify-center gap-2">
                   <Text className="font-cairo text-[14px] text-[#A0A0A0]">
-                    اعادة ارسال الرمز
+                    {t('officeApp.profile.resendCode')}
                   </Text>
                   <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                    {`خلال ${mmss(secondsLeft)}`}
+                    {t('officeApp.profile.within', { time: mmss(secondsLeft) })}
                   </Text>
                 </View>
               )}
@@ -205,7 +206,7 @@ const PhoneCodeSheet = forwardRef<BottomSheetModal, PhoneCodeSheetProps>(
                 <ActivityIndicator size="small" color="#FFFFFF" />
               ) : (
                 <Text className="font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-white">
-                  التحقق من الرمز
+                  {t('officeApp.profile.checkCode')}
                 </Text>
               )}
             </TouchableOpacity>

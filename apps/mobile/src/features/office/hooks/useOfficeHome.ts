@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { feedService } from '@/features/individual/services/feed.service';
 import { officeService } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { PropertyDto } from '@/types/feed';
 
@@ -29,7 +30,7 @@ export function interleaveMarket(
 function errorMessage(error: unknown): string | null {
   if (!error) return null;
   return (
-    (error as any)?.response?.data?.message || 'فشل في تحميل البيانات'
+    (error as any)?.response?.data?.message || t('officeApp.loadFailed')
   );
 }
 

@@ -429,6 +429,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-individual-discovery",
     },
     {
+      id: "mobile-app-text-office",
+      title: {
+        en: "App text in English: the office's screens, the business menu and the business profile editor",
+        ar: "نصوص التطبيق بالإنجليزية: شاشات المكتب وقائمة الأعمال وتعديل ملف النشاط التجاري",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 4. The office's home, market, its properties (ads, drafts, archived, multi-select, confirm sheets), managing ads, the governorate lists, adding an ad, its services (add, edit, hide, delete), suggesting a property to a client, the public office page's fallbacks, the business «المزيد» menu and the business profile editor (cover, logo, licence, phone code) now read from ar/en officeApp.json; Arabic reads exactly as before. Saved values stay Arabic: an office service type is still saved as «البحث عن عقار للايجار» and shown through its English name. «N خدمة نشطة» now uses Arabic's own plural forms (لا توجد / خدمتان / 3–10 خدمات), with the same wording as before. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 4. رئيسية المكتب، وعقارات السوق، وعقاراته (الإعلانات والمسودات والمؤرشفة والتحديد المتعدد ونوافذ التأكيد)، وإدارة الإعلانات، وقوائم المحافظات، وإضافة إعلان، وخدماته (إضافة وتعديل وإخفاء وحذف)، واقتراح عقار لعميل، والنصوص الاحتياطية في صفحة المكتب، وقائمة «المزيد» للأعمال، وتعديل ملف النشاط (الغلاف والشعار والرخصة ورمز الهاتف) صارت تقرأ من ar/en officeApp.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: نوع خدمة المكتب ما زال يُحفظ «البحث عن عقار للايجار» ويُعرض باسمه الإنجليزي. و«N خدمة نشطة» تستخدم صيغ الجمع العربية (لا توجد / خدمتان / 3–10 خدمات) بالصياغة نفسها. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic every office screen, the business menu and the profile editor read exactly as before.",
+          "In English the same screens are English, including the confirm sheets («Hide 3 ads?») and the stats cards.",
+          "An office service added in English is saved with the same Arabic type as one added in Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر كل شاشات المكتب وقائمة الأعمال وتعديل الملف كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها نوافذ التأكيد («Hide 3 ads?») وبطاقات الإحصاءات.",
+          "خدمة المكتب المضافة بالإنجليزية تُحفظ بنوع الخدمة العربي نفسه كما بالعربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As an office in Arabic, compare with the current version: home, عقارات السوق, عقارات المكتب (select several, hide, delete), ادارة الاعلانات, add a service, المزيد, تعديل الملف الشخصي.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the office tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "كمكتب بالعربية قارن مع النسخة الحالية: الرئيسية، وعقارات السوق، وعقارات المكتب (تحديد متعدد وإخفاء وحذف)، وادارة الاعلانات، وإضافة خدمة، والمزيد، وتعديل الملف الشخصي.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات المكتب وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-office",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

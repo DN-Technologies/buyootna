@@ -36,6 +36,7 @@ import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet
 import PropertyCard from '@/shared/components/property/PropertyCard';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { shareProperty } from '@/shared/utils/helpers/property';
@@ -44,9 +45,9 @@ import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 import type { PropertyDto } from '@/types/feed';
 
 const TABS: { id: MarketTab; label: string }[] = [
-  { id: 'sale', label: 'بيع' },
-  { id: 'rent', label: 'ايجار' },
-  { id: 'exchange', label: 'بدل' },
+  { id: 'sale', label: t('activity.alerts.operation.sale') },
+  { id: 'rent', label: t('discover.deal.rent') },
+  { id: 'exchange', label: t('activity.alerts.operation.exchange') },
 ];
 
 type ViewMode = 'list' | 'card';
@@ -191,7 +192,7 @@ export default function OfficeMarketScreen() {
         <TouchableOpacity
           testID="office-market-back"
           accessibilityRole="button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
           onPress={() => router.back()}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
@@ -204,7 +205,7 @@ export default function OfficeMarketScreen() {
           numberOfLines={1}
           className="flex-1 text-center font-cairo-semibold text-[18px] leading-[23px] text-[#111111]"
         >
-          عقارات السوق
+          {t('officeApp.market.title')}
         </Text>
         <View className="h-8 w-8" />
       </View>
@@ -214,13 +215,13 @@ export default function OfficeMarketScreen() {
       <View className="mt-1 flex-row items-center px-4" style={{ gap: 10 }}>
         <PlaceChip
           testID="office-market-governorate"
-          label="المحافظة"
+          label={t('discover.governorate')}
           value={governorate?.label}
           onPress={() => presentSheet(governorateSheetRef)}
         />
         <PlaceChip
           testID="office-market-area"
-          label="المنطقة"
+          label={t('discover.area')}
           value={area?.label}
           disabled={!governorate}
           onPress={() => presentSheet(areaSheetRef)}
@@ -228,13 +229,13 @@ export default function OfficeMarketScreen() {
         <RoundIconButton
           testID="office-market-filter"
           icon={ICONS.filter}
-          label="تصفية البحث"
+          label={t('activity.filterTitle')}
           onPress={() => presentSheet(filterSheetRef)}
         />
         <RoundIconButton
           testID="office-market-sort"
           icon={ICONS.sort}
-          label="الترتيب حسب"
+          label={t('common.sortBy')}
           onPress={() => presentSheet(sortSheetRef)}
         />
       </View>
@@ -253,8 +254,8 @@ export default function OfficeMarketScreen() {
         <View className="flex-row items-center rounded-[12px] bg-[#F9FAFE]" style={{ gap: 2 }}>
           {(
             [
-              { id: 'list', icon: ICONS.list, label: 'عرض سريع' },
-              { id: 'card', icon: ICONS.photos, label: 'عرض بالصور' },
+              { id: 'list', icon: ICONS.list, label: t('discover.view.quick') },
+              { id: 'card', icon: ICONS.photos, label: t('discover.view.photos') },
             ] as const
           ).map((option) => {
             const active = viewMode === option.id;
@@ -347,8 +348,8 @@ export default function OfficeMarketScreen() {
               className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
             >
               {market.isError
-                ? 'تعذر تحميل العقارات، اسحب للأسفل لإعادة المحاولة'
-                : 'لا توجد عقارات مطابقة'}
+                ? t('officeApp.market.loadFailed')
+                : t('officeApp.market.none')}
             </Text>
           )
         }
@@ -361,7 +362,7 @@ export default function OfficeMarketScreen() {
 
       <SelectionBottomSheet
         ref={governorateSheetRef}
-        title="المحافظة"
+        title={t('discover.governorate')}
         options={GOVERNORATES.map((g) => g.label)}
         selectedValue={governorate?.label}
         onSelect={(label) => {
@@ -372,7 +373,7 @@ export default function OfficeMarketScreen() {
       />
       <SelectionBottomSheet
         ref={areaSheetRef}
-        title="المنطقة"
+        title={t('discover.area')}
         options={areas.map((a) => a.label)}
         selectedValue={area?.label}
         onSelect={(label) => {
@@ -382,7 +383,7 @@ export default function OfficeMarketScreen() {
       />
       <RadioSelectionSheet
         ref={sortSheetRef}
-        title="الترتيب حسب"
+        title={t('common.sortBy')}
         options={HOME_SORT_OPTIONS}
         selectedValue={sort}
         onSelect={(value) => setSort(value as HomeSort)}

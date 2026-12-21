@@ -5,6 +5,7 @@ import CloseListingSheet, {
 } from '@/features/business-stories/closing/CloseListingSheet';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { getArabicCategoryLabel } from '@/shared/utils/helpers/property';
 
 import type { OfficeAdSheetsHandle } from './components/OfficeAdSheets';
@@ -43,7 +44,7 @@ export function useCloseAd({
       return;
     }
     sheets.current?.confirm({ kind: 'markDone', label }, async () => {
-      if (await bulk.markDone(propertyId)) notify('تم نقل الإعلان إلى المؤرشفة');
+      if (await bulk.markDone(propertyId)) notify(t('officeApp.ads.movedToArchive'));
     });
   };
 

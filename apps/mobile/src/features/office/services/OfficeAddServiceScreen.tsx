@@ -16,10 +16,12 @@ import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import CompanySubmitButton from '@/features/company/components/CompanySubmitButton';
 import CompanySuccessSheet from '@/features/company/components/CompanySuccessSheet';
 import { OFFICE_SERVICE_TYPES } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { presentSheet } from '@/shared/utils/presentSheet';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
+import { serviceTypeName } from './officeServices.utils';
 import { ServiceTextFields } from './ServiceFields';
 import { useOfficeAddService } from './useOfficeAddService';
 
@@ -34,7 +36,7 @@ export default function OfficeAddServiceScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      <CompanyFormHeader title="اضافة خدمة" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('officeApp.addService')} onBack={() => router.back()} />
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -45,9 +47,9 @@ export default function OfficeAddServiceScreen() {
         >
           <DropdownField
             testID="office-service-type"
-            label="نوع الخدمة"
-            placeholder="اختر الخدمة التي ترغب في تقديمها"
-            value={form.type}
+            label={t('officeApp.services.type')}
+            placeholder={t('officeApp.services.typePlaceholder')}
+            value={form.type ? serviceTypeName(form.type) : form.type}
             isOpen={form.typeOpen}
             onToggle={form.toggleType}
             radius={8}
@@ -67,7 +69,7 @@ export default function OfficeAddServiceScreen() {
                     className="font-cairo text-[14px] leading-[21px] text-[#111111]"
                     style={TEXT_DIR}
                   >
-                    {type}
+                    {serviceTypeName(type)}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -83,7 +85,7 @@ export default function OfficeAddServiceScreen() {
         </ScrollView>
         <View className="bg-white px-4 py-3">
           <CompanySubmitButton
-            label="اضافة ونشر الخدمة"
+            label={t('officeApp.services.publish')}
             disabled={!form.canSubmit || form.saving}
             onPress={() => void form.submit()}
           />
@@ -92,11 +94,11 @@ export default function OfficeAddServiceScreen() {
 
       <CompanySuccessSheet
         ref={successRef}
-        title="تم نشر خدمتك بنجاح!"
-        description="تم نشر خدمتك ويمكن للزوار الآن تصفحها وطلبها مباشرة."
-        primaryLabel="إضافة خدمة أخرى"
+        title={t('officeApp.services.publishedTitle')}
+        description={t('officeApp.services.publishedBody')}
+        primaryLabel={t('officeApp.services.addAnother')}
         onPrimary={() => successRef.current?.dismiss()}
-        secondaryLabel="العودة للرئيسية"
+        secondaryLabel={t('discover.backHome')}
         onSecondary={() => {
           successRef.current?.dismiss();
           resetToIdentityHome('OFFICE');
