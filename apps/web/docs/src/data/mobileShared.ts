@@ -4027,6 +4027,7 @@ export const mobileShared: DocSection = {
           "Replying to a message while attaching quotes it on the sent attachment.",
           "A sent file's bubble appears at once with its progress and stays on screen until it is sent: it never disappears in between, also when the chat reloads after coming back from the file picker (Android), and it turns into the sent message in place, without a flicker.",
           "A failed send keeps its bubble with retry when the chat reloads.",
+          "الكاميرا takes a photo or records a video (up to 2 minutes): iPhone with the camera's own photo/video switch, Android after choosing «التقاط صورة» or «تسجيل فيديو». A recorded video is sent as a video, like one from فيديو.",
         ],
         ar: [
           "الصور حتى 10 ميجابايت لكل صورة والمستندات حتى 20 ميجابايت؛ وأكثر من 10 ملفات أو ملف أكبر أو نوع آخر (zip، فيديو) يُرفض برسالة واضحة.",
@@ -4036,6 +4037,7 @@ export const mobileShared: DocSection = {
           "الرد على رسالة أثناء الإرفاق يظهر الاقتباس على المرفق المرسل.",
           "فقاعة الملف المرسل تظهر فوراً بتقدّم الرفع وتبقى على الشاشة حتى يُرسل: لا تختفي في الأثناء، حتى حين تُعاد تحميل المحادثة بعد العودة من منتقي الملفات (Android)، وتتحول إلى الرسالة المرسلة في مكانها دون وميض.",
           "الإرسال الفاشل يحتفظ بفقاعته مع إعادة المحاولة عند إعادة تحميل المحادثة.",
+          "الكاميرا تلتقط صورة أو تسجّل فيديو (حتى دقيقتين): على iPhone بزر صورة/فيديو في الكاميرا نفسها، وعلى Android بعد اختيار «التقاط صورة» أو «تسجيل فيديو». والفيديو المسجّل يُرسل كفيديو، مثل المختار من فيديو.",
         ],
       },
       testScenarios: {
@@ -4050,6 +4052,8 @@ export const mobileShared: DocSection = {
           "Send a PDF: your own bubble shows no download icon (the other person's does); tap it while it is still uploading — your copy opens from the phone; tap it after it is sent — it opens the same way a received file does.",
           "Open the same received document twice — the second time it opens without downloading again (also with the phone offline).",
           "Take a photo with the camera and send it (Android: check the camera permission prompt).",
+          "iPhone: الكاميرا → switch to Video, record 20 seconds, use it → the preview shows the video → إرسال — both phones show a playable video bubble with its still and length; the chats list shows '🎥 فيديو'.",
+          "Android: الكاميرا → «تسجيل فيديو» → record and confirm → sent as a video; «التقاط صورة» still takes a photo; «إلغاء» opens nothing.",
           "Refuse the camera, then press الكاميرا again — 'الإذن مطلوب' shows with فتح الإعدادات; press it — the app's settings page opens; allow the camera and come back — it opens.",
         ],
         ar: [
@@ -4063,10 +4067,12 @@ export const mobileShared: DocSection = {
           "أرسل ملف PDF: فقاعتك بلا أيقونة تنزيل (وفقاعة الطرف الآخر بها)؛ اضغطها أثناء الرفع — تُفتح نسختك من الهاتف؛ واضغطها بعد الإرسال — تُفتح كما يُفتح الملف المستلَم.",
           "افتح المستند المستلَم نفسه مرتين — في المرة الثانية يُفتح دون تنزيل جديد (وحتى والهاتف دون اتصال).",
           "التقط صورة بالكاميرا وأرسلها (Android: تحقق من طلب إذن الكاميرا).",
+          "iPhone: الكاميرا ← بدّل إلى فيديو وسجّل 20 ثانية واستخدمه ← تظهر المعاينة بالفيديو ← إرسال — يظهر على الهاتفين فيديو يعمل بصورته ومدته، وتظهر قائمة المحادثات '🎥 فيديو'.",
+          "Android: الكاميرا ← «تسجيل فيديو» ← سجّل وأكّد ← يُرسل كفيديو؛ و«التقاط صورة» ما زال يلتقط صورة؛ و«إلغاء» لا يفتح شيئاً.",
           "ارفض الكاميرا ثم اضغط الكاميرا مجدداً — يظهر 'الإذن مطلوب' مع فتح الإعدادات؛ اضغطه — تُفتح صفحة إعدادات التطبيق؛ اسمح بالكاميرا وعُد — تُفتح.",
         ],
       },
-      updatedIn: "fix/chat-sent-file-flicker",
+      updatedIn: "hotfix/chat-camera-video",
     },
     {
       id: "mobile-chat-media-cache",

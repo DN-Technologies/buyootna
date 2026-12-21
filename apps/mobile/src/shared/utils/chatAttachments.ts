@@ -2,8 +2,10 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
+import { Platform } from 'react-native';
 
 import { ChatProposal, LocalAttachment } from '@/shared/api/chat.service';
+import { showAlert } from '@/shared/utils/alert';
 import { proposalPreview } from '@/shared/utils/chatProposals';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -40,21 +42,46 @@ const fromImageAsset = (a: ImagePicker.ImagePickerAsset): LocalAttachment => ({
   kind: 'IMAGE',
 });
 
+type CameraMedia = 'images' | 'videos';
+
 /**
- * Opens the camera; null when cancelled or not allowed. Not allowed says so
- * and offers Settings: it used to do nothing at all (QA).
+ * Android's camera takes a photo OR records a video, never both from one
+ * screen, so it asks first. iOS's camera has its own photo/video switch.
+ */
+function askCameraMedia(): Promise<CameraMedia[] | null> {
+  if (Platform.OS === 'ios') return Promise.resolve(['images', 'videos']);
+  return new Promise((resolve) => {
+    showAlert('الكاميرا', undefined, [
+      { text: 'التقاط صورة', onPress: () => resolve(['images']) },
+      { text: 'تسجيل فيديو', onPress: () => resolve(['videos']) },
+      { text: 'إلغاء', style: 'cancel', onPress: () => resolve(null) },
+    ]);
+  });
+}
+
+/**
+ * Opens the camera for a photo or a video (up to 2 minutes); null when
+ * cancelled or not allowed. It used to take photos only (client, 2026-12-21).
+ * Not allowed says so and offers Settings: it used to do nothing at all (QA).
  */
 export async function takePhoto(): Promise<LocalAttachment[] | null> {
+  const mediaTypes = await askCameraMedia();
+  if (!mediaTypes) return null;
   const permission = await ImagePicker.requestCameraPermissionsAsync();
   if (!permission.granted) {
     showPermissionDenied('camera');
     return null;
   }
   const result = await ImagePicker.launchCameraAsync({
-    mediaTypes: ['images'],
+    mediaTypes,
     quality: 0.8,
+    videoMaxDuration: VIDEO_MAX_SECONDS,
+    // iOS records 1080p by default: 2 minutes of it is over the 100 MB limit
+    videoQuality: ImagePicker.UIImagePickerControllerQualityType.VGA640x480,
   });
   if (result.canceled) return null;
+  const asset = result.assets[0];
+  if (asset?.type === 'video') return [await fromVideoAsset(asset)];
   return result.assets.map(fromImageAsset);
 }
 
@@ -84,7 +111,11 @@ export async function pickVideo(): Promise<LocalAttachment[] | null> {
     quality: 0.7,
   });
   if (result.canceled) return null;
-  const asset = result.assets[0];
+  return [await fromVideoAsset(result.assets[0])];
+}
+
+/** A picked or recorded video, with its size and still image. */
+async function fromVideoAsset(asset: ImagePicker.ImagePickerAsset): Promise<LocalAttachment> {
   // The picker doesn't always report an exported video's size, and without
   // it the 100 MB limit was only found out by a failed upload
   const size = asset.fileSize ?? (await sizeOnDisk(asset.uri));
@@ -99,17 +130,15 @@ export async function pickVideo(): Promise<LocalAttachment[] | null> {
   } catch {
     // Sent without a still: the bubble shows a plain play tile
   }
-  return [
-    {
-      uri: asset.uri,
-      name: asset.fileName || `video-${Date.now()}.mp4`,
-      mimeType: asset.mimeType || 'video/mp4',
-      size,
-      kind: 'VIDEO',
-      durationMs: asset.duration ?? undefined,
-      thumbnailUri,
-    },
-  ];
+  return {
+    uri: asset.uri,
+    name: asset.fileName || `video-${Date.now()}.mp4`,
+    mimeType: asset.mimeType || 'video/mp4',
+    size,
+    kind: 'VIDEO',
+    durationMs: asset.duration ?? undefined,
+    thumbnailUri,
+  };
 }
 
 /**
