@@ -27,6 +27,8 @@ type Details = {
   priceDrop?: boolean;
   // Business Stories B7 «وصول مبكر» (private only)
   earlyAccessHours?: number;
+  // Business Stories B8 «فرصة استثمارية»
+  investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
   // Business Stories F3 «جدولة»: published then by the server (ISO)
   publishAt?: string;
 };

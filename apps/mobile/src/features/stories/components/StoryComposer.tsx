@@ -21,6 +21,9 @@ import {
   NO_EARLY_ACCESS,
 } from '@/features/business-stories/earlyAccess/earlyAccess';
 import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
+import { annualRentOf, yieldPctOf } from '@/features/business-stories/investment/investment';
+import InvestmentEditorSheet from '@/features/business-stories/investment/InvestmentEditorSheet';
+import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings';
 import MatchesSheet from '@/features/business-stories/matching/MatchesSheet';
 import PollEditorSheet from '@/features/business-stories/polls/PollEditorSheet';
 import { POLL_TEXT } from '@/features/business-stories/polls/strings';
@@ -50,6 +53,7 @@ export default function StoryComposer() {
   const pollSheet = useRef<BottomSheetModal>(null);
   const scheduleSheet = useRef<BottomSheetModal>(null);
   const earlyAccessSheet = useRef<BottomSheetModal>(null);
+  const investmentSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -128,6 +132,19 @@ export default function StoryComposer() {
                       onClear: () => c.setEarlyAccessHours(null),
                     }
                   : null,
+                // B8: offered once a sale ad is linked
+                investment: c.investmentOffer
+                  ? {
+                      label: c.investment
+                        ? INVESTMENT_TEXT.chipOn(
+                            yieldPctOf(annualRentOf(c.investment), c.investmentOffer.price),
+                          )
+                        : INVESTMENT_TEXT.chipOff,
+                      on: !!c.investment,
+                      onPress: () => investmentSheet.current?.present(),
+                      onClear: () => c.setInvestment(null),
+                    }
+                  : null,
               }
             : {})}
         />
@@ -167,6 +184,17 @@ export default function StoryComposer() {
         />
       )}
       {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}
+      {c.investmentOffer && (
+        <InvestmentEditorSheet
+          // Starts again from each ad's own price and «مدخول العقار»
+          key={c.propertyId}
+          ref={investmentSheet}
+          value={c.investment}
+          onChange={c.setInvestment}
+          price={c.investmentOffer.price}
+          suggestedRent={c.investmentOffer.suggestedRent}
+        />
+      )}
       {c.audienceOn && (
         <RadioSelectionSheet
           ref={earlyAccessSheet}

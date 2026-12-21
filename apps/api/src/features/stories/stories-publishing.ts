@@ -10,6 +10,7 @@ import {
   addPublicCopy,
   assertEarlyAccess,
 } from '../business-stories/early-access/early-access';
+import { investmentOf } from '../business-stories/investment/investment.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
   assertMatchForListing,
@@ -206,6 +207,8 @@ export class StoriesPublishing {
     const drop = dto.priceDrop
       ? await requirePriceDrop(this.prisma, dto.propertyId, identityId, now)
       : null;
+    // B8: the price is the ad's own; only the rent is the author's
+    const investment = await investmentOf(this.prisma, dto, identityId);
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
@@ -229,6 +232,7 @@ export class StoriesPublishing {
         poll: dto.poll,
         questionsEnabled: dto.questionsEnabled,
         drop,
+        investment,
         audience,
         now,
       });
@@ -237,7 +241,7 @@ export class StoriesPublishing {
         await addPublicCopy(tx, this.media, {
           originalId: id,
           hours: dto.earlyAccessHours,
-          choices: dto,
+          choices: { ...dto, investment },
           now,
         });
       }
@@ -394,6 +398,7 @@ export async function activateStory(
     poll?: { question: string; options: string[]; showResults?: boolean };
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
+    investment?: { annualRent: number } | null;
     audience: ResolvedAudience | null;
     now: Date;
   },
@@ -434,6 +439,11 @@ export async function activateStory(
   if (drop) {
     await tx.storyPriceDrop.create({
       data: { storyId: id, oldPrice: drop.oldPrice, newPrice: drop.newPrice },
+    });
+  }
+  if (p.investment) {
+    await tx.storyInvestment.create({
+      data: { storyId: id, annualRent: p.investment.annualRent },
     });
   }
   if (audience) {

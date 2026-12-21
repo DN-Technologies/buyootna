@@ -86,6 +86,7 @@ export function setupStoriesService() {
     storyPoll: { create: jest.fn() },
     // Business Stories B5
     storyPriceDrop: { create: jest.fn() },
+    storyInvestment: { create: jest.fn() },
     providerFavorite: { findUnique: jest.fn() },
     property: { findFirst: jest.fn() },
     storyHighlight: {

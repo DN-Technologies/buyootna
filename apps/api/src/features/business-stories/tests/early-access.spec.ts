@@ -94,6 +94,7 @@ describe('B7: the public copy', () => {
         propertyId: 'p1',
         poll: { question: 'أي؟', options: ['أ', 'ب'] },
         questionsEnabled: true,
+        investment: { annualRent: 6000 },
       },
       now: NOW,
     });
@@ -133,6 +134,8 @@ describe('B7: the public copy', () => {
             listingActive: true,
             poll: { question: 'أي؟', options: ['أ', 'ب'] },
             questionsEnabled: true,
+            // B8: the same figures
+            investment: { annualRent: 6000 },
           },
         },
       },
@@ -180,6 +183,7 @@ describe('B7: the scheduler and early access', () => {
       },
       storyPoll: { create: jest.fn() },
       storyPriceDrop: { create: jest.fn() },
+      storyInvestment: { create: jest.fn() },
       storyAudienceMember: { createMany: jest.fn() },
     };
     const prisma = {

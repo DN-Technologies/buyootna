@@ -4,13 +4,14 @@ import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
+import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings';
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { ScheduledStory } from '@/shared/api/storySchedule.service';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { whenLabel } from './schedule';
 import { SCHEDULE_TEXT } from './strings';
-import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface Props {
   story: ScheduledStory | null;
@@ -32,6 +33,7 @@ function extras(story: ScheduledStory): string | null {
     story.poll && SCHEDULE_TEXT.withPoll,
     story.questions && SCHEDULE_TEXT.withQuestions,
     story.priceDrop && SCHEDULE_TEXT.withPriceDrop,
+    story.investment && INVESTMENT_TEXT.withInvestment,
   ].filter(Boolean);
   return parts.length ? parts.join(' · ') : null;
 }

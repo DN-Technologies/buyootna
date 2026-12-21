@@ -23,6 +23,7 @@ import {
 } from '../audience/story-audience.resolver';
 import { BUSINESS_STORIES_FLAG } from '../business-stories.flag';
 import { addPublicCopy } from '../early-access/early-access';
+import { requireInvestmentListing } from '../investment/investment.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import type { ScheduleOptions } from './schedule.dto';
 import {
@@ -223,6 +224,7 @@ export class StorySchedulerService {
           poll: prepared.options.poll,
           questionsEnabled: prepared.options.questionsEnabled,
           drop: prepared.drop,
+          investment: prepared.options.investment ?? null,
           audience: prepared.audience,
           now,
         });
@@ -307,6 +309,13 @@ export class StorySchedulerService {
       );
     } else if (options.priceDrop) {
       throw new ScheduleFailure('priceDrop');
+    }
+    // B8: still a live sale ad of the author's (its price is shown)
+    if (options.investment) {
+      await this.orFail(
+        'investment',
+        requireInvestmentListing(this.prisma, options.propertyId, identityId),
+      );
     }
     const drop = options.priceDrop
       ? await this.orFail(

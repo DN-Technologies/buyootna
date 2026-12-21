@@ -216,7 +216,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Non-members get 404 before `publicAt` and see the public story after.
 16. M · 17. Product semantics (listing visibility) to confirm.
 
-### B8 · Investment opportunity stories
+### B8 · Investment opportunity stories · ✅ Done (decisions 82–86 replace points 5, 8 and 9 where they differ)
 1. B8 · 2. Investment opportunity (فرصة استثمارية)
 3. Present income property figures clearly and honestly.
 4. As a biz I show price, expected annual rent and yield; customers tap «اطلب معلومات».

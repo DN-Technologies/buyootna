@@ -1,4 +1,5 @@
 import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strings';
+import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings';
 import { matchedClients } from '@/features/business-stories/matching/strings';
 import { PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
@@ -28,13 +29,16 @@ export interface ComposerChipsProps {
   schedule?: { label: string; onPress: () => void; onClear: () => void } | null;
   // B7: «وصول مبكر» on a private story; opens the hours, ✕ = none
   earlyAccess?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
+  // B8: «فرصة استثمارية» on a linked sale ad; opens the rent, ✕ = none
+  investment?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
 }
 
 /**
  * What's set on the story, as white chips above the caption: when it's
  * scheduled (F3), a private
  * audience (A1), questions open (C3), the poll (B2), a price drop (B5), the
- * clients the linked listing suits (D2), the linked listing.
+ * clients the linked listing suits (D2), investment figures (B8), the
+ * linked listing.
  */
 export default function ComposerChips({
   busy,
@@ -50,6 +54,7 @@ export default function ComposerChips({
   matches,
   schedule,
   earlyAccess,
+  investment,
 }: ComposerChipsProps) {
   return (
     <>
@@ -140,6 +145,24 @@ export default function ComposerChips({
           label={matchedClients(matches.count)}
           onPress={matches.onPress}
           disabled={busy}
+        />
+      )}
+      {investment && (
+        <ComposerChip
+          testID="composer-investment-chip"
+          icon="trending-up"
+          label={investment.label}
+          onPress={investment.onPress}
+          disabled={busy}
+          {...(investment.on
+            ? {
+                onRemove: {
+                  testID: 'composer-investment-clear',
+                  label: INVESTMENT_TEXT.remove,
+                  onPress: investment.onClear,
+                },
+              }
+            : {})}
         />
       )}
       {linkedLabel && (

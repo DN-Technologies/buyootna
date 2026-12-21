@@ -14,6 +14,7 @@ import {
 } from '@/features/business-stories/audience/audience';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import type { EarlyAccessHours } from '@/features/business-stories/earlyAccess/earlyAccess';
+import type { InvestmentDraft } from '@/features/business-stories/investment/investment';
 import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
@@ -175,9 +176,12 @@ export function useStoryComposer() {
     audience,
     setAudience,
   });
+  // Business Stories B8 «فرصة استثمارية»: the expected rent, for this ad only
+  const [investment, setInvestment] = useState<InvestmentDraft | null>(null);
   const linkListing = (id: string) => {
     setPropertyId(id);
     setAudience((choice) => forListing(choice, id));
+    if (id !== propertyId) setInvestment(null);
   };
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
@@ -210,6 +214,15 @@ export function useStoryComposer() {
       label: [p.categoryLabel ?? p.type, p.location].filter(Boolean).join(' · '),
     })),
   ];
+  // B8: offered on one of the author's own sale ads (its price is used)
+  const linkedListing = (listings.data ?? []).find((p) => p.id === propertyId);
+  const investmentOffer =
+    audienceOn && linkedListing?.listingType === 'SALE'
+      ? {
+          price: linkedListing.price > 0 ? linkedListing.price : null,
+          suggestedRent: linkedListing.propertyIncome ?? null,
+        }
+      : null;
   const linkedLabel =
     propertyId === NO_LISTING
       ? null
@@ -378,6 +391,7 @@ export function useStoryComposer() {
       ...(audienceOn && poll ? { poll } : {}),
       ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
       ...(priceDrop.percent ? { priceDrop: true } : {}),
+      ...(investmentOffer && investment ? { investment } : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
       // Only for a private story (a story for everyone has no one to be early for)
       ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
@@ -440,6 +454,9 @@ export function useStoryComposer() {
     earlyAccessHours,
     setEarlyAccessHours,
     priceDrop,
+    investmentOffer,
+    investment: investmentOffer ? investment : null,
+    setInvestment,
     matches,
     trim,
     setTrim,

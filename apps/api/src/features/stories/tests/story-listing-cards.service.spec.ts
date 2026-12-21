@@ -42,15 +42,24 @@ function setup(enabled: boolean) {
   const isEnabled = jest.fn().mockResolvedValue(enabled);
   const findStories = jest.fn().mockResolvedValue([]);
   const findDrops = jest.fn().mockResolvedValue([]);
+  const findInvestments = jest.fn().mockResolvedValue([]);
   const service = new StoryListingCardsService(
     {
       property: { findMany },
       story: { findMany: findStories },
       storyPriceDrop: { findMany: findDrops },
+      storyInvestment: { findMany: findInvestments },
     } as unknown as PrismaService,
     { isEnabled } as unknown as FeatureFlagsService,
   );
-  return { service, findMany, findStories, findDrops, isEnabled };
+  return {
+    service,
+    findMany,
+    findStories,
+    findDrops,
+    findInvestments,
+    isEnabled,
+  };
 }
 
 describe('StoryListingCardsService (Business Stories B1)', () => {
@@ -203,5 +212,65 @@ describe('the old price on a «تخفيض السعر» story (Business Stories B
   it('not once the story is over (a highlight, the archive)', async () => {
     const over = one('s1', '2026-12-16T09:00:00.000Z');
     expect(await oldPriceOf(drop(85000), over)).toBeUndefined();
+  });
+});
+
+describe('the figures on a «فرصة استثمارية» story (Business Stories B8)', () => {
+  const NOW = new Date('2026-12-21T10:00:00.000Z');
+  const story = (id: string, property: object | null = link('p1')) => ({
+    id,
+    mediaUrl: 'x',
+    expiresAt: '2026-12-22T09:00:00.000Z',
+    property,
+  });
+  const figures = async (answer: { stories: object[] }, rent = 6000) => {
+    const { service, findInvestments } = setup(true);
+    findInvestments.mockResolvedValue([{ storyId: 's1', annualRent: rent }]);
+    const out = await service.fill('u', answer, NOW);
+    return out.stories.map(
+      (s) =>
+        ((s as { property: StoryPropertyLinkDto | null }).property ?? {})
+          .investment,
+    );
+  };
+
+  it('the yield follows from the price on the card (85000) and the rent, rounded down', async () => {
+    // 6000 / 85000 = 7.0588…% → 7.0
+    expect(await figures({ stories: [story('s1')] })).toEqual([
+      { annualRent: 6000, yieldPct: 7, isEstimate: true },
+    ]);
+    // 9999 / 85000 = 11.763…% → 11.7, never 11.8
+    expect((await figures({ stories: [story('s1')] }, 9999))[0]?.yieldPct).toBe(
+      11.7,
+    );
+  });
+
+  it('no price on the ad: the rent only, no yield', async () => {
+    const out = await figures({ stories: [story('s1', link('p2'))] });
+    expect(out[0]).toEqual({
+      annualRent: 6000,
+      yieldPct: null,
+      isEstimate: true,
+    });
+  });
+
+  it('only on its own story', async () => {
+    expect(await figures({ stories: [story('s2')] })).toEqual([undefined]);
+  });
+
+  it('none once the ad is closed or no longer for sale', async () => {
+    const rent = { ...link('p1'), type: 'RENT' };
+    const { service, findInvestments } = setup(true);
+    const out = await service.fill('u', { stories: [story('s1', rent)] }, NOW);
+    expect(findInvestments).not.toHaveBeenCalled();
+    expect(
+      (out.stories[0].property as StoryPropertyLinkDto).investment,
+    ).toBeUndefined();
+  });
+
+  it('flag off: not looked up', async () => {
+    const { service, findInvestments } = setup(false);
+    await service.fill('u', { stories: [story('s1')] }, NOW);
+    expect(findInvestments).not.toHaveBeenCalled();
   });
 });
