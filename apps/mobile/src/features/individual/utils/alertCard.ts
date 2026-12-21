@@ -3,24 +3,27 @@ import {
   CATEGORY_OPTIONS,
   OPERATION_OPTIONS,
 } from '@/shared/components/add-alert/AlertPropertiesTab';
-import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { isEnglish, t } from '@/shared/i18n';
+import { AREAS, GOVERNORATES, placeName } from '@/shared/utils/data/locations';
+import { categoryName } from '@/shared/utils/data/propertyCategories';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 export const AMENITY_LABELS: Record<string, string> = {
-  pool: 'حمام سباحة',
-  garage: 'جراج',
-  parking: 'مواقف سيارات',
-  elevator: 'مصعد',
-  garden: 'حديقة',
-  maid_room: 'غرفة خادمة',
-  central_ac: 'تكييف مركزي',
-  security: 'أمن وحراسة',
-  furnished: 'مفروشة',
+  pool: t('activity.amenity.pool'),
+  garage: t('activity.amenity.garage'),
+  parking: t('activity.amenity.parking'),
+  elevator: t('activity.amenity.elevator'),
+  garden: t('activity.amenity.garden'),
+  maid_room: t('activity.amenity.maidRoom'),
+  central_ac: t('activity.amenity.centralAc'),
+  security: t('activity.amenity.security'),
+  furnished: t('activity.amenity.furnished'),
 };
 
 export function toArabicNumerals(num: number | string | null | undefined): string {
   if (num === null || num === undefined) return '';
   const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  if (isEnglish) return String(num);
   return String(num).replace(/[0-9]/g, (w) => arabicDigits[+w]);
 }
 
@@ -33,22 +36,22 @@ export function findLabel(
 }
 
 const ARABIC_MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 
 export function formatCreatedDate(dateStr?: string | null): string {
-  if (!dateStr) return '12 مايو 2026';
+  if (!dateStr) return '12 مايو 2026'; // i18n-ok: a sample date, never shown for a real alert
   try {
     const d = new Date(dateStr);
     const day = d.getDate();
@@ -70,28 +73,32 @@ export function formatAuctionDate(dateStr: string) {
 }
 
 export function formatRelativeMatchTime(dateStr?: string | null): string {
-  if (!dateStr) return 'لا يوجد تطابق بعد';
+  if (!dateStr) return t('activity.alerts.noMatch');
   try {
     const diffMs = Date.now() - new Date(dateStr).getTime();
-    if (diffMs <= 0) return 'اخر تطابق منذ قليل';
+    if (diffMs <= 0) return t('activity.alerts.matchedJustNow');
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    if (diffHours < 1) return 'اخر تطابق منذ قليل';
-    if (diffHours < 24) return `اخر تطابق منذ ${diffHours} ساعات`;
+    if (diffHours < 1) return t('activity.alerts.matchedJustNow');
+    if (diffHours < 24) return t('activity.alerts.matchedHours', { count: diffHours });
     const diffDays = Math.floor(diffHours / 24);
-    if (diffDays === 1) return 'اخر تطابق منذ يوم';
-    if (diffDays === 2) return 'اخر تطابق منذ يومين';
-    if (diffDays <= 10) return `اخر تطابق منذ ${diffDays} أيام`;
-    return `اخر تطابق منذ ${diffDays} يوم`;
+    if (diffDays === 1) return t('activity.alerts.matchedDays', { count: 1 });
+    if (diffDays === 2) return t('activity.alerts.matchedDays', { count: 2 });
+    if (diffDays <= 10) return t('activity.alerts.matchedDays', { count: diffDays });
+    return t('activity.alerts.matchedDaysMany', { n: diffDays });
   } catch {
-    return 'لا يوجد تطابق بعد';
+    return t('activity.alerts.noMatch');
   }
 }
 
+// The lists' labels are Arabic: shown through their English names in English
+const shown = (name: (label: string) => string, label?: string) =>
+  label ? name(label) : label;
+
 function getAlertLabels(alert: AlertItem) {
   return {
-    governorateLabel: findLabel(GOVERNORATES, alert.governorateId),
-    areaLabel: findLabel(AREAS[alert.governorateId] ?? [], alert.areaId),
-    categoryLabel: findLabel(CATEGORY_OPTIONS, alert.categoryId),
+    governorateLabel: shown(placeName, findLabel(GOVERNORATES, alert.governorateId)),
+    areaLabel: shown(placeName, findLabel(AREAS[alert.governorateId] ?? [], alert.areaId)),
+    categoryLabel: shown(categoryName, findLabel(CATEGORY_OPTIONS, alert.categoryId)),
     operationLabel: OPERATION_OPTIONS.find(
       (o) => o.id === alert.operationType?.toLowerCase(),
     )?.label,
@@ -107,31 +114,31 @@ export function getAlertTitle(alert: AlertItem): {
 
   if (alert.type === 'AUCTIONS') {
     const categoryPart = categoryLabel
-      ? `مزادات ${categoryLabel}`
-      : 'مزادات الأراضي السكنية';
-    const locationPart = governorateLabel || areaLabel || 'محافظة العاصمة';
+      ? t('activity.alerts.auctionsOf', { category: categoryLabel })
+      : t('activity.alerts.residentialLandAuctions');
+    const locationPart = governorateLabel || areaLabel || t('activity.alerts.capitalGovernorate');
     return {
-      title: 'مزادات وزارة العدل',
+      title: t('activity.alerts.mojAuctions'),
       subtitle: `${categoryPart} - ${locationPart}`,
     };
   }
 
-  const categoryPart = categoryLabel || 'عقار';
-  const locationPart = areaLabel || governorateLabel || 'الكويت';
+  const categoryPart = categoryLabel || t('property.fallbackName');
+  const locationPart = areaLabel || governorateLabel || t('activity.alerts.kuwait');
 
   if (alert.operationType === 'EXCHANGE') {
-    return { title: `${categoryPart} للبدل - ${locationPart}`, subtitle: '' };
+    return { title: t('activity.alerts.titleExchange', { category: categoryPart, location: locationPart }), subtitle: '' };
   }
 
   const opPart =
     alert.operationType === 'RENT'
-      ? 'للإيجار'
+      ? t('property.forRent')
       : alert.operationType === 'SALE'
-        ? 'للبيع'
+        ? t('property.forSale')
         : operationLabel
-          ? `للـ${operationLabel}`
-          : 'للإيجار';
-  return { title: `${categoryPart} ${opPart} - ${locationPart}`, subtitle: '' };
+          ? t('activity.alerts.forOperation', { operation: operationLabel })
+          : t('property.forRent');
+  return { title: t('activity.alerts.titleDeal', { category: categoryPart, deal: opPart, location: locationPart }), subtitle: '' };
 }
 
 // Feature badges shown under the title of property/exchange alerts
@@ -143,7 +150,7 @@ export function getAlertChips(alert: AlertItem): string[] {
     const { governorateLabel, areaLabel } = getAlertLabels(alert);
     if (alert.requestYear || alert.requiredYear) {
       chips.push(
-        `طلب ${alert.requestYear ?? '—'} مع ${alert.requiredYear ?? '—'}`,
+        t('activity.alerts.yearsWith', { request: alert.requestYear ?? '—', required: alert.requiredYear ?? '—' }),
       );
     }
     if (areaLabel && governorateLabel) {
@@ -153,18 +160,18 @@ export function getAlertChips(alert: AlertItem): string[] {
   }
 
   if (alert.rentValue) {
-    chips.push(`حتى ${formatNumber(alert.rentValue)} د.ك`);
+    chips.push(t('activity.alerts.upTo', { amount: formatNumber(alert.rentValue) }));
   } else if (alert.price) {
-    chips.push(`${formatNumber(alert.price)} د.ك`);
+    chips.push(t('common.amountKwd', { amount: formatNumber(alert.price) }));
   }
   if (alert.rooms) {
-    chips.push(`${toArabicNumerals(alert.rooms)} غرف`);
+    chips.push(t('activity.unit.rooms', { value: toArabicNumerals(alert.rooms) }));
   }
   if (alert.baths) {
-    chips.push(`${toArabicNumerals(alert.baths)} حمام`);
+    chips.push(t('activity.unit.baths', { value: toArabicNumerals(alert.baths) }));
   }
   if (alert.areaSize) {
-    chips.push(`${alert.areaSize} م²`);
+    chips.push(t('activity.unit.area', { value: alert.areaSize }));
   }
   if (alert.amenities && alert.amenities.length > 0) {
     alert.amenities.forEach((amenityId) => {

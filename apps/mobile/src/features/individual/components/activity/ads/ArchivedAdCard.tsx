@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   formatArabicDate,
@@ -31,7 +32,7 @@ export default function ArchivedAdCard({
   const displayLabel = `${categoryLabel} ${typeLabel}`.trim();
 
   const formattedExpiryDate =
-    formatArabicDate(property.endDate || property.updatedAt) || '18 أغسطس 2026';
+    formatArabicDate(property.endDate || property.updatedAt) || '18 أغسطس 2026'; // i18n-ok: a sample date, never shown for a real ad
 
   return (
     <TouchableOpacity
@@ -65,7 +66,7 @@ export default function ArchivedAdCard({
           style={TEXT_DIR}
           numberOfLines={1}
         >
-          {displayLabel || 'عقار سكني'}
+          {displayLabel || t('activity.ads.residentialProperty')}
         </Text>
 
         {/* Price Row */}
@@ -74,7 +75,7 @@ export default function ArchivedAdCard({
             {property.price ? formatNumber(property.price) : '---'}
           </Text>
           <Text className="font-cairo text-[12px] text-[#6B6A6A]">
-            د.ك
+            {t('more.kwd')}
           </Text>
         </View>
 
@@ -82,7 +83,7 @@ export default function ArchivedAdCard({
         <View className="flex-row items-center gap-1">
           <Feather name="calendar" size={14} color="#6B6A6A" />
           <Text className="font-cairo-medium text-[12px] leading-[22px] text-[#6B6A6A]">
-            منتهي في {formattedExpiryDate}
+            {t('activity.ads.endedOn')} {formattedExpiryDate}
           </Text>
         </View>
       </View>

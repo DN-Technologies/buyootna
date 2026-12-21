@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { TrashIcon } from './DeleteSheetIcons';
@@ -58,7 +59,7 @@ export default function DeleteConfirmStep({
           className="h-[48px] w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white"
         >
           <Text className="font-cairo-semibold text-sm leading-[22px] text-[#111111]">
-            تراجع
+            {t('auth.logout.undo')}
           </Text>
         </TouchableOpacity>
       </View>

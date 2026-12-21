@@ -7,6 +7,7 @@ import ActivityFilterPills, {
 import FreeQuotaBanner from '@/features/individual/components/activity/ads/FreeQuotaBanner';
 import SubscriptionSlotsRow from '@/features/individual/components/activity/ads/SubscriptionSlotsRow';
 import { SubscriptionInfo } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ActivityListHeaderProps {
@@ -44,7 +45,7 @@ export default function ActivityListHeader({
             className="font-cairo text-[14px] leading-[20px] text-[#111111]"
             style={TEXT_DIR}
           >
-            اعلانات منتهية بعد مدة النشر (30يوم)
+            {t('activity.ads.archivedHint')}
           </Text>
         </View>
       )}

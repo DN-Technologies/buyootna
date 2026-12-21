@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { HeartIcon, LocationIcon, RulerIcon } from '@/assets/icons/home/cards';
 import { ShareIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 export interface FavoritePropertyCardProps {
@@ -26,7 +27,9 @@ export default function FavoritePropertyCard({
   id: _id,
   price,
   listingType,
+  // i18n-ok: sample values, for an ad saved without them
   categoryLabel = 'عمارة',
+  // i18n-ok: sample values, for an ad saved without them
   location = 'شمال غرب صليبيخات',
   area = 200,
   propertyIncome = 0,
@@ -41,7 +44,7 @@ export default function FavoritePropertyCard({
   // No price (an exchange ad): say so, not a lone "د.ك" (QA screenshot)
   const hasPrice = Number(price) > 0;
   const noPriceLabel =
-    listingType?.toUpperCase() === 'EXCHANGE' ? 'للبدل' : 'السعر غير محدد';
+    listingType?.toUpperCase() === 'EXCHANGE' ? t('property.forExchange') : t('activity.favorites.noPrice');
 
   const hasIncome = Number(propertyIncome) > 0;
   const formattedIncome =
@@ -49,7 +52,7 @@ export default function FavoritePropertyCard({
       ? formatNumber(propertyIncome)
       : propertyIncome;
 
-  const areaText = typeof area === 'number' ? `${area} م2` : area;
+  const areaText = typeof area === 'number' ? t('activity.unit.area2', { value: area }) : area;
 
   return (
     <View className="mb-3 w-full rounded-[16px] border border-[#ECECEC] bg-[#FEFEFE] p-3 shadow-xs">
@@ -71,7 +74,7 @@ export default function FavoritePropertyCard({
                 isExpired ? 'text-[#A0AEC0]' : 'text-[#6B6A6A]'
               }`}
             >
-              د.ك
+              {t('more.kwd')}
             </Text>
           )}
         </View>
@@ -81,7 +84,7 @@ export default function FavoritePropertyCard({
           <View>
             {isExpired ? (
               <View className="h-5 items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px] bg-[#A0AEC0] px-2">
-                <Text className="font-almarai text-xs text-white">مميز</Text>
+                <Text className="font-almarai text-xs text-white">{t('activity.ads.featured')}</Text>
               </View>
             ) : (
               <LinearGradient
@@ -91,7 +94,7 @@ export default function FavoritePropertyCard({
                 className="h-5 items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px] px-2"
               >
                 <Text className="font-almarai text-xs text-[#111111]">
-                  مميز
+                  {t('activity.ads.featured')}
                 </Text>
               </LinearGradient>
             )}
@@ -171,7 +174,7 @@ export default function FavoritePropertyCard({
               isExpired ? 'text-[#A0AEC0]' : 'text-[#111111]'
             }`}
           >
-            مدخول العقار
+            {t('activity.favorites.income')}
           </Text>
           <View className="flex-row items-baseline gap-1">
             <Text
@@ -186,7 +189,7 @@ export default function FavoritePropertyCard({
                 isExpired ? 'text-[#A0AEC0]' : 'text-[#018B1B]'
               }`}
             >
-              د.ك
+              {t('more.kwd')}
             </Text>
           </View>
         </View>
@@ -210,7 +213,7 @@ export default function FavoritePropertyCard({
               isExpired ? 'text-white' : 'text-[#15304D]'
             }`}
           >
-            عرض تفاصيل
+            {t('activity.favorites.details')}
           </Text>
         </TouchableOpacity>
         <View className="flex-row items-center gap-2">

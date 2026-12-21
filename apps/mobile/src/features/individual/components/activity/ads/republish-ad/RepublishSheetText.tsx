@@ -1,16 +1,17 @@
 import { Text } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { RepublishMode } from './republishCredits';
 
 const description = (mode: RepublishMode, days: number) => {
   if (mode === 'zero-credit') {
-    return 'لا يوجد لديك رصيد إعلانات حاليًا.\nلبدء إعادة نشر إعلانك، اختر إحدى الباقات المتاحة.';
+    return t('activity.republish.noCredit');
   }
-  const base = `سيتم خصم إعلان واحد من رصيدك، وسيتم نشر الإعلان لمدة ${days} يومًا`;
+  const base = t('activity.republish.oneCredit', { days });
   return mode === 'multi'
-    ? `${base}، اختر نوع الإعلان الذي تريد إعادة نشره به:`
+    ? t('activity.republish.chooseType', { base })
     : `${base}.`;
 };
 
@@ -29,7 +30,7 @@ export default function RepublishSheetText({
         className="mb-2 text-center font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
         style={TEXT_DIR}
       >
-        إعادة نشر الإعلان؟
+        {t('activity.republish.title')}
       </Text>
       <Text
         className={`w-[305px] text-center font-cairo-medium text-[14px] leading-[22px] text-[#7E7D7D] ${

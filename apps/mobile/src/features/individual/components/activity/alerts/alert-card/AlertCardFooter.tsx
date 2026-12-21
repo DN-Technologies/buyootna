@@ -5,6 +5,7 @@ import {
   formatCreatedDate,
   formatRelativeMatchTime,
 } from '@/features/individual/utils/alertCard';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 function BellOffIcon({
@@ -65,7 +66,7 @@ export default function AlertCardFooter({
             className="font-cairo-medium text-[13px] text-[#111111]"
             style={TEXT_DIR}
           >
-            تم الإنشاء في: {formatCreatedDate(createdAt)}
+            {t('activity.alerts.createdOn')} {formatCreatedDate(createdAt)}
           </Text>
         </View>
 
@@ -77,7 +78,7 @@ export default function AlertCardFooter({
           className="flex-row items-center gap-1.5"
         >
           <Text className="font-cairo-semibold text-[13px] text-[#9C1E28]">
-            إلغاء التنبيه
+            {t('activity.alerts.cancel')}
           </Text>
           <BellOffIcon size={14} color="#9C1E28" />
         </TouchableOpacity>
@@ -116,7 +117,7 @@ export default function AlertCardFooter({
           isActive ? 'text-[#15304D]' : 'text-[#9C1E28]'
         }`}
       >
-        {isActive ? 'تم تفعيل التنبيهات' : 'تم ايقاف التنبيهات'}
+        {isActive ? t('activity.alerts.enabled') : t('activity.alerts.disabled')}
       </Text>
     </View>
   );

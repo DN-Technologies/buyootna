@@ -7,6 +7,7 @@ import { forwardRef, ReactNode, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface ConfirmActionSheetProps {
@@ -34,7 +35,7 @@ const ConfirmActionSheet = forwardRef<BottomSheetModal, ConfirmActionSheetProps>
       title,
       description,
       confirmLabel,
-      cancelLabel = 'تراجع',
+      cancelLabel = t('auth.logout.undo'),
       variant = 'primary',
       icon,
       iconBackground = '#F9FAFE',

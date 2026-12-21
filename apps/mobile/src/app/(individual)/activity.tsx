@@ -15,6 +15,7 @@ import {
   TABS,
 } from '@/features/individual/components/activity/constants';
 import { useActivityScreen } from '@/features/individual/hooks/useActivityScreen';
+import { t } from '@/shared/i18n';
 import { startNewAd } from '@/shared/navigation/newAdLauncher';
 
 export default function ActivityScreen() {
@@ -113,7 +114,7 @@ export default function ActivityScreen() {
         visible={requestActions.isMenuVisible}
         onClose={requestActions.closeMenu}
         onDeleteAllPress={requestActions.promptDeleteAll}
-        deleteAllLabel="حذف جميع العروض"
+        deleteAllLabel={t('activity.requests.deleteAll')}
         deleteAllTestID="delete-all-offers-menu-item"
         deleteAllDisabled={!requestActions.hasRequests}
       />

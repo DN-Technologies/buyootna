@@ -7,6 +7,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { HideEyeIcon, ShowEyeIcon } from '@/assets/icons/activity';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type AdsVisibilityMode = 'hide' | 'show';
@@ -85,15 +86,15 @@ const ToggleAdsVisibilitySheet = forwardRef<
             className="mb-2 text-center font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
             style={TEXT_DIR}
           >
-            {isHide ? 'اخفاء جميع الاعلانات مؤقتا؟' : 'اظهار الاعلانات المخفية ؟'}
+            {isHide ? t('activity.ads.hideAllTitle') : t('activity.ads.showAllTitle')}
           </Text>
           <Text
             className="px-2 text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
             style={TEXT_DIR}
           >
             {isHide
-              ? 'سيتم إخفاء جميع الاعلانات من السوق ولن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة.'
-              : 'سيتم اظهار جميع الاعلانات المخفية سيتمكن العملاء من رؤيتها وطلبها.'}
+              ? t('activity.ads.hideAllBody')
+              : t('activity.ads.showAllBody')}
           </Text>
         </View>
 
@@ -107,7 +108,7 @@ const ToggleAdsVisibilitySheet = forwardRef<
             className="h-[48px] w-full items-center justify-center rounded-[24px] bg-[#15304D]"
           >
             <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">
-              {isHide ? 'اخفاء الاعلانات' : 'اظهار الاعلانات'}
+              {isHide ? t('activity.ads.hide') : t('activity.ads.show')}
             </Text>
           </TouchableOpacity>
 
@@ -118,7 +119,7 @@ const ToggleAdsVisibilitySheet = forwardRef<
             className="h-[48px] w-full items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white"
           >
             <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#111111]">
-              تراجع
+              {t('auth.logout.undo')}
             </Text>
           </TouchableOpacity>
         </View>

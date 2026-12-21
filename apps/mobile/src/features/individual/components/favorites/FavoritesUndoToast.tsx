@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface FavoritesUndoToastProps {
   visible: boolean;
   onUndo: () => void;
@@ -13,7 +15,7 @@ export default function FavoritesUndoToast({
   visible,
   onUndo,
   onDismiss,
-  message = 'تمت الإزالة من المفضلة',
+  message = t('activity.favorites.removed'),
   duration = 4000,
 }: FavoritesUndoToastProps) {
   const opacityAnim = useRef(new Animated.Value(0)).current;
@@ -86,7 +88,7 @@ export default function FavoritesUndoToast({
           className="py-1 pr-2"
         >
           <Text className="font-cairo-bold text-sm text-[#15304D]">
-            تراجع
+            {t('auth.logout.undo')}
           </Text>
         </TouchableOpacity>
 

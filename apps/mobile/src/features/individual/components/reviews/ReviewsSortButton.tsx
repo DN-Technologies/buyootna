@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export default function ReviewsSortButton({ onPress }: { onPress: () => void }) {
   return (
     <View className="mt-4 px-5">
@@ -11,7 +13,7 @@ export default function ReviewsSortButton({ onPress }: { onPress: () => void }) 
       >
         <Feather name="sliders" size={16} color="#111111" />
         <Text className="font-cairo-semibold text-sm text-[#111111]">
-          الترتيب حسب
+          {t('common.sortBy')}
         </Text>
       </TouchableOpacity>
     </View>

@@ -1,5 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface FeatureAdCheckoutButtonProps {
   price?: number;
   isProcessing: boolean;
@@ -29,7 +31,7 @@ export default function FeatureAdCheckoutButton({
           <ActivityIndicator color="#FFFFFF" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">
-            {price !== undefined ? `إتمام الدفع • ${price} د.ك` : 'إتمام الدفع'}
+            {price !== undefined ? t('activity.feature.checkoutPrice', { price }) : t('activity.feature.checkout')}
           </Text>
         )}
       </TouchableOpacity>

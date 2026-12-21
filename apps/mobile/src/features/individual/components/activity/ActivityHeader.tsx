@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface ActivityHeaderProps {
   onAddPress: () => void;
   // Omitted on tabs with no bulk actions (عروضي) — the ⋮ button is hidden
@@ -18,7 +20,7 @@ export default function ActivityHeader({
         onPress={onAddPress}
         testID="activity-add-btn"
         accessibilityRole="button"
-        accessibilityLabel="إضافة"
+        accessibilityLabel={t('activity.add')}
         className="h-10 w-10 items-center justify-center rounded-full"
         activeOpacity={0.7}
       >
@@ -27,7 +29,7 @@ export default function ActivityHeader({
 
       {/* Centered Title */}
       <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-        نشاطي
+        {t('more.menu.activity')}
       </Text>
 
       {/* More Options Button (Left side in RTL) */}
@@ -36,7 +38,7 @@ export default function ActivityHeader({
           onPress={onMenuPress}
           testID="activity-menu-btn"
           accessibilityRole="button"
-          accessibilityLabel="خيارات الإعلانات"
+          accessibilityLabel={t('activity.ads.options')}
           className="h-10 w-10 items-center justify-center rounded-full"
           activeOpacity={0.7}
         >

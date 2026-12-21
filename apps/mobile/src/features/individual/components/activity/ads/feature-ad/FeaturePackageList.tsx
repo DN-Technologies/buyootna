@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { FeaturePackage } from '@/shared/api/payments.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FeaturePackageOption from './FeaturePackageOption';
@@ -30,7 +31,7 @@ export default function FeaturePackageList({
         className="mb-3 font-cairo-medium text-[14px] leading-[1.5] text-[#111111]"
         style={TEXT_DIR}
       >
-        اختر الباقة المناسبة لك
+        {t('activity.feature.choose')}
       </Text>
 
       {isLoading ? (
@@ -40,12 +41,12 @@ export default function FeaturePackageList({
       ) : isError || packages.length === 0 ? (
         <View className="items-center gap-2 py-6">
           <Text className="font-cairo text-[14px] text-[#6B6A6A]">
-            {isError ? 'تعذر تحميل الباقات' : 'لا توجد باقات تمييز متاحة حالياً'}
+            {isError ? t('activity.feature.loadFailed') : t('activity.feature.none')}
           </Text>
           {isError && (
             <TouchableOpacity onPress={onRetry} activeOpacity={0.7}>
               <Text className="font-cairo-bold text-[14px] text-[#15304D] underline">
-                إعادة المحاولة
+                {t('common.retry')}
               </Text>
             </TouchableOpacity>
           )}

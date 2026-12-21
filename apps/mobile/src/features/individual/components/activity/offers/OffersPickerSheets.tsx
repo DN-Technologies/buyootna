@@ -12,14 +12,15 @@ import {
   RadioIcon,
   RequestCloseIcon,
 } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type OffersSort = 'all' | 'newest' | 'oldest';
 
 const SORT_OPTIONS: { value: OffersSort; label: string }[] = [
-  { value: 'all', label: 'الكل' },
-  { value: 'newest', label: 'الأحدث أولاً' },
-  { value: 'oldest', label: 'الأقدم أولاً' },
+  { value: 'all', label: t('common.all') },
+  { value: 'newest', label: t('activity.sort.newest') },
+  { value: 'oldest', label: t('activity.sort.oldest') },
 ];
 
 // Figma "input" row: 46px, radius 16, 1px border (navy when selected)
@@ -104,7 +105,7 @@ const PickerShell = forwardRef<
             </Text>
             <TouchableOpacity
               testID="picker-close"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               activeOpacity={0.7}
               onPress={() => (ref as any)?.current?.dismiss()}
               className="h-8 w-8 items-center justify-center rounded-[64px]"
@@ -128,7 +129,7 @@ interface OffersSortSheetProps {
 /** "الترتيب حسب": الكل / الأحدث أولاً / الأقدم أولاً. */
 export const OffersSortSheet = forwardRef<BottomSheetModal, OffersSortSheetProps>(
   ({ value, onChange }, ref) => (
-    <PickerShell ref={ref} title="الترتيب حسب">
+    <PickerShell ref={ref} title={t('common.sortBy')}>
       {SORT_OPTIONS.map((option) => (
         <PickerRow
           key={option.value}
@@ -159,10 +160,10 @@ export const OffersFilterSheet = forwardRef<
   BottomSheetModal,
   OffersFilterSheetProps
 >(({ categories, selected, onChange }, ref) => (
-  <PickerShell ref={ref} title="تصفية البحث">
+  <PickerShell ref={ref} title={t('activity.filterTitle')}>
     <PickerRow
       testID="offers-filter-all"
-      label="الكل"
+      label={t('common.all')}
       selected={selected.length === 0}
       icon={<RadioIcon selected={selected.length === 0} />}
       onPress={() => onChange([])}

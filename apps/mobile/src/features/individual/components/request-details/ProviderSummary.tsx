@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { RequestChatIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
 import type { RequestProviderInfo } from '@/features/company/components/requests/types';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ProviderSummaryProps {
@@ -57,7 +58,7 @@ export default function ProviderSummary({
       {onChatPress && (
         <TouchableOpacity
           testID="provider-chat"
-          accessibilityLabel="محادثة مع الشركة"
+          accessibilityLabel={t('activity.requests.chatWithCompany')}
           activeOpacity={0.8}
           onPress={onChatPress}
           className="h-8 w-10 items-center justify-center rounded-[18px]"

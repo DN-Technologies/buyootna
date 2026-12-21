@@ -1,13 +1,14 @@
 import type { CompanyRequestItem } from '@/features/company/components/requests/types';
+import { t } from '@/shared/i18n';
 
 export type MyRequestStatus = CompanyRequestItem['status'];
 
 // Order of the عروضي status pills
 export const MY_REQUEST_STATUSES: { id: MyRequestStatus; label: string }[] = [
-  { id: 'pending', label: 'قيد الانتظار' },
-  { id: 'responded', label: 'تم الرد' },
-  { id: 'accepted', label: 'المقبولة' },
-  { id: 'rejected', label: 'مرفوضة' },
+  { id: 'pending', label: t('activity.requests.status.pending') },
+  { id: 'responded', label: t('activity.requests.status.replied') },
+  { id: 'accepted', label: t('activity.requests.status.accepted') },
+  { id: 'rejected', label: t('activity.requests.status.rejected') },
 ];
 
 export function countByStatus(

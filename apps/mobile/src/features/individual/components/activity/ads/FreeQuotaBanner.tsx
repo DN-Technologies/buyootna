@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface FreeQuotaBannerProps {
@@ -25,13 +26,13 @@ export default function FreeQuotaBanner({
               className="font-cairo-semibold text-[14px] text-[#15304D]"
               style={TEXT_DIR}
             >
-              أعلن عن عقارك مجاناً
+              {t('more.balance.promoTitle')}
             </Text>
             <Text
               className="font-cairo text-[12px] leading-5 text-[#6B6A6A]"
               style={TEXT_DIR}
             >
-              {`متبقي لديك ${freeAdsRemaining} إعلان مجاني جاهز للنشر الآن. استغل الفرصة واجذب المشترين.`}
+              {t('activity.ads.freeQuota', { count: freeAdsRemaining })}
             </Text>
           </View>
         </View>
@@ -44,7 +45,7 @@ export default function FreeQuotaBanner({
         className="h-[50px] w-full items-center justify-center rounded-full bg-[#15304D]"
       >
         <Text className="font-cairo-semibold text-[14px] leading-[24px] text-white">
-          {hasFreeAds ? 'أنشئ إعلانك المجاني الآن' : 'اشتر باقة إعلانات'}
+          {hasFreeAds ? t('more.balance.promoCta') : t('activity.ads.buyPlan')}
         </Text>
       </TouchableOpacity>
     </View>

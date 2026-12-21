@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
-import { formatTimeAgo } from '@/shared/utils/helpers/property';
 import { formatNumber } from '@/shared/utils/formatNumber';
+import { formatTimeAgo } from '@/shared/utils/helpers/property';
 
 interface PropertyPriceViewsRowProps {
   price: number;

@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type NotificationTabKey = 'ALL' | 'UNREAD';
@@ -36,7 +37,7 @@ export default function NotificationTabs({
             }`}
             style={TEXT_DIR}
           >
-            الكل
+            {t('common.all')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -54,7 +55,7 @@ export default function NotificationTabs({
             }`}
             style={TEXT_DIR}
           >
-            غير مقروء
+            {t('activity.notifications.unread')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -72,7 +73,7 @@ export default function NotificationTabs({
           }`}
           style={TEXT_DIR}
         >
-          تحديد الكل كمقروء
+          {t('activity.notifications.markAllRead')}
         </Text>
       </TouchableOpacity>
     </View>

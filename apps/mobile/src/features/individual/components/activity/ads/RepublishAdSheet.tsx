@@ -17,8 +17,8 @@ import RepublishPlanPicker from '@/features/individual/components/activity/ads/r
 import RepublishSheetActions from '@/features/individual/components/activity/ads/republish-ad/RepublishSheetActions';
 import RepublishSheetText from '@/features/individual/components/activity/ads/republish-ad/RepublishSheetText';
 import type { PublishOption } from '@/shared/api/plans.service';
-import { SubscriptionInfo } from '@/shared/hooks/properties/useMyActivity';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { SubscriptionInfo } from '@/shared/hooks/properties/useMyActivity';
 
 export type {
   RepublishMode,

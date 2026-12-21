@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon, TrashOutlineIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface RequestDetailsHeaderProps {
@@ -18,7 +19,7 @@ export default function RequestDetailsHeader({
     <View className="h-[52px] flex-row items-center justify-between px-4 py-[6px]">
       <TouchableOpacity
         testID="request-details-back"
-        accessibilityLabel="رجوع"
+        accessibilityLabel={t('common.back')}
         onPress={onBack}
         activeOpacity={0.7}
         className="h-8 w-8 items-center justify-center"
@@ -33,13 +34,13 @@ export default function RequestDetailsHeader({
         className="flex-1 text-center font-cairo-semibold text-[18px] leading-[26px] text-[#111111]"
         numberOfLines={1}
       >
-        تفاصيل العرض
+        {t('activity.requests.offerDetails')}
       </Text>
 
       {onDelete ? (
         <TouchableOpacity
           testID="request-details-delete"
-          accessibilityLabel="حذف الطلب"
+          accessibilityLabel={t('activity.requests.delete')}
           onPress={onDelete}
           activeOpacity={0.7}
           className="h-8 w-8 items-center justify-center"

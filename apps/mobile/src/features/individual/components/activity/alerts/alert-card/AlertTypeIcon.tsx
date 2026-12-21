@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { AlertItem } from '@/shared/api/alerts.service';
+import { t } from '@/shared/i18n';
 
 function JusticeMinistryEmblem({ size = 36 }: { size?: number }) {
   // Source logo is 140x160
@@ -11,7 +12,7 @@ function JusticeMinistryEmblem({ size = 36 }: { size?: number }) {
       source={require('@/assets/images/justice-logo.png')}
       style={{ width: size, height: (size * 160) / 140 }}
       contentFit="contain"
-      accessibilityLabel="وزارة العدل"
+      accessibilityLabel={t('activity.alerts.moj')}
     />
   );
 }

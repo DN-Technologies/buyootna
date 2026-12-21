@@ -8,6 +8,7 @@ import DeleteConfirmStep from '@/features/individual/components/activity/delete-
 import DeleteReasonStep from '@/features/individual/components/activity/delete-confirmation/DeleteReasonStep';
 import { useDeleteReason } from '@/features/individual/components/activity/delete-confirmation/useDeleteReason';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 
 interface DeleteConfirmationSheetProps {
   onConfirm: (reason?: string) => void;
@@ -27,9 +28,9 @@ const DeleteConfirmationSheet = forwardRef<
     {
       onConfirm,
       onCancel,
-      title = 'هل أنت متأكد من حذف الإعلان؟',
-      description = 'سيتم حذف الإعلان ولن يظهر للمستخدمين بعد الآن، وسيتم فقدان مدة التميز المتبقية',
-      confirmLabel = 'حذف الإعلان',
+      title = t('activity.ads.deleteTitle'),
+      description = t('activity.ads.deleteBody'),
+      confirmLabel = t('activity.ads.delete'),
       skipReasonStep = false,
     },
     ref,

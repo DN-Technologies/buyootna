@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 
 import { FavoritesTab } from './FavoritesTabs';
 
@@ -27,19 +28,19 @@ interface FavoritesSortSheetProps {
 }
 
 const PROPERTY_SORT_OPTIONS: { key: FavoritesSortOption; label: string }[] = [
-  { key: 'all', label: 'الكل' },
-  { key: 'oldest', label: 'الأقدم أولاً' },
-  { key: 'newest', label: 'الأحدث أولاً' },
-  { key: 'price_desc', label: 'السعر (من الأعلى للأقل)' },
-  { key: 'price_asc', label: 'السعر (من الأقل للأعلى)' },
+  { key: 'all', label: t('common.all') },
+  { key: 'oldest', label: t('activity.sort.oldest') },
+  { key: 'newest', label: t('activity.sort.newest') },
+  { key: 'price_desc', label: t('activity.sort.priceDescShort') },
+  { key: 'price_asc', label: t('activity.sort.priceAscShort') },
 ];
 
 const ENTITY_SORT_OPTIONS: { key: FavoritesSortOption; label: string }[] = [
-  { key: 'all', label: 'الكل' },
-  { key: 'oldest', label: 'الأقدم أولاً' },
-  { key: 'newest', label: 'الأحدث أولاً' },
-  { key: 'rating_desc', label: 'الأعلى تقييماً' },
-  { key: 'rating_asc', label: 'الأقل تقييماً' },
+  { key: 'all', label: t('common.all') },
+  { key: 'oldest', label: t('activity.sort.oldest') },
+  { key: 'newest', label: t('activity.sort.newest') },
+  { key: 'rating_desc', label: t('activity.sort.ratingDesc') },
+  { key: 'rating_asc', label: t('activity.sort.ratingAsc') },
 ];
 
 const FavoritesSortSheet = forwardRef<BottomSheetModal, FavoritesSortSheetProps>(
@@ -91,7 +92,7 @@ const FavoritesSortSheet = forwardRef<BottomSheetModal, FavoritesSortSheetProps>
           {/* Header */}
           <View className="mb-4 flex-row items-center justify-between">
             <Text className="font-cairo-semibold text-lg text-[#111111]">
-              الترتيب حسب
+              {t('common.sortBy')}
             </Text>
             <TouchableOpacity
               activeOpacity={0.7}

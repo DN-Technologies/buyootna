@@ -1,6 +1,7 @@
 // Every feature's text, by file: ar/<feature>.json and en/<feature>.json.
 // A new feature file is added to both lists (lint:i18n checks).
 import arAccount from './ar/account.json';
+import arActivity from './ar/activity.json';
 import arAuth from './ar/auth.json';
 import arAvatarPill from './ar/avatarPill.json';
 import arChat from './ar/chat.json';
@@ -30,6 +31,7 @@ import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
 import enAccount from './en/account.json';
+import enActivity from './en/activity.json';
 import enAuth from './en/auth.json';
 import enAvatarPill from './en/avatarPill.json';
 import enChat from './en/chat.json';
@@ -61,6 +63,7 @@ import enWorkingHours from './en/workingHours.json';
 
 export const ar = {
   account: arAccount,
+  activity: arActivity,
   auth: arAuth,
   avatarPill: arAvatarPill,
   chat: arChat,
@@ -93,6 +96,7 @@ export const ar = {
 
 export const en = {
   account: enAccount,
+  activity: enActivity,
   auth: enAuth,
   avatarPill: enAvatarPill,
   chat: enChat,

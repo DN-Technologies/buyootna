@@ -1,6 +1,7 @@
 import { Image as ExpoImage } from 'expo-image';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReviewsEmptyStateProps {
@@ -32,14 +33,13 @@ export default function ReviewsEmptyState({
           />
         </View>
         <Text className="font-cairo-bold text-[16px] text-[#111111]">
-          سجل تقييماتك فارغ حالياً
+          {t('activity.reviews.emptyTitle')}
         </Text>
         <Text
           className="px-4 text-center font-cairo-semibold text-[14px] leading-6 text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          التقييمات والنجوم تظهر هنا فور تعاملك مع العملاء وتقييمهم لخدماتك أو
-          عقاراتك داخل التطبيق.
+          {t('activity.reviews.emptyBody')}
         </Text>
       </View>
     </ScrollView>

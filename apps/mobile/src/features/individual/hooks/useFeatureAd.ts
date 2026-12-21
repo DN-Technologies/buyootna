@@ -3,6 +3,7 @@ import * as Linking from 'expo-linking';
 import { useState } from 'react';
 
 import { type FeaturePackage, paymentsService } from '@/shared/api/payments.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { openPaymentPage } from '@/shared/utils/openPaymentPage';
@@ -65,7 +66,7 @@ export function useFeatureAd(propertyId?: string) {
       );
       if (charge.status === 'PAID') return 'success';
       if (!charge.checkoutUrl) {
-        throw new Error('لم يتم استلام رابط الدفع من بوابة الدفع.');
+        throw new Error(t('activity.feature.noPaymentLink'));
       }
 
       const session = await openPaymentPage(
@@ -83,7 +84,7 @@ export function useFeatureAd(propertyId?: string) {
       );
       return status === 'PAID' ? 'success' : 'cancelled';
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ أثناء معالجة الدفع.'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('errors.paymentFailed')));
       return 'error';
     } finally {
       setIsProcessing(false);

@@ -2,6 +2,7 @@ import { FontAwesome } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
 import type { ReviewSummary } from '@/shared/components/profile/types';
+import { t } from '@/shared/i18n';
 
 /** The average with its stars, and a bar per star count (5 down to 1). */
 export default function ReviewsSummaryCard({
@@ -49,7 +50,7 @@ export default function ReviewsSummaryCard({
             ))}
           </View>
           <Text className="font-cairo-medium text-xs text-[#94A3B8]">
-            {summary.totalRatingsCount} تقييم
+            {summary.totalRatingsCount} {t('activity.favorites.rating')}
           </Text>
         </View>
       </View>

@@ -1,5 +1,7 @@
 import { TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export interface AlertToggleProps {
   isOn: boolean;
   onToggle: () => void;
@@ -27,7 +29,7 @@ export default function AlertToggle({
       testID={testID ?? 'alert-toggle-switch'}
       accessibilityRole="switch"
       accessibilityState={{ checked: isOn }}
-      accessibilityLabel={isOn ? 'تفعيل التنبيه' : 'ايقاف التنبيه'}
+      accessibilityLabel={isOn ? t('activity.alerts.enable') : t('activity.alerts.disable')}
       style={{
         width,
         height,

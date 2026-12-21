@@ -183,10 +183,9 @@ describe('ReplyDetailsSheet', () => {
       />,
     );
 
-    expect(getByTestId('reply-sheet-title').props.children).toEqual([
-      'تفاصيل رد ',
-      'شركة اركان',
-    ]);
+    expect(getByTestId('reply-sheet-title').props.children).toBe(
+      'تفاصيل رد شركة اركان',
+    );
     expect(getByText(reply.message)).toBeTruthy();
 
     await fireEvent.press(getByTestId('reply-sheet-accept'));

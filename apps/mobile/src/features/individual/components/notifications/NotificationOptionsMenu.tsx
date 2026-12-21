@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import { AppNotification } from '@/shared/api/notifications.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface NotificationOptionsMenuProps {
@@ -45,7 +46,7 @@ export default function NotificationOptionsMenu({
           taps — back included — hit the modal and did nothing) */}
       <Pressable
         testID="notification-menu-backdrop"
-        accessibilityLabel="إغلاق القائمة"
+        accessibilityLabel={t('activity.closeMenu')}
         onPress={onClose}
         style={StyleSheet.absoluteFill}
         className="bg-black/10"
@@ -70,7 +71,7 @@ export default function NotificationOptionsMenu({
               className="font-cairo text-[14px] text-[#111111]"
               style={TEXT_DIR}
             >
-              {notification.isRead ? 'تعليم كغير مقروء' : 'تعليم كمقروء'}
+              {notification.isRead ? t('activity.notifications.markUnread') : t('activity.notifications.markRead')}
             </Text>
           </TouchableOpacity>
 
@@ -87,7 +88,7 @@ export default function NotificationOptionsMenu({
               className="font-cairo text-[14px] text-[#9C1E28]"
               style={TEXT_DIR}
             >
-              حذف
+              {t('more.delete.delete')}
             </Text>
           </TouchableOpacity>
         </View>

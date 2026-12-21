@@ -5,12 +5,13 @@ import {
 import { forwardRef, useCallback } from 'react';
 import { ActivityIndicator, Text } from 'react-native';
 
+import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+
 import LoginMethodActions from './LoginMethodActions';
 import LoginMethodHeader from './LoginMethodHeader';
 import LoginMethodOptions from './LoginMethodOptions';
 import LoginMethodToast from './LoginMethodToast';
 import { useLoginMethod } from './useLoginMethod';
-import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
 export { PHONE_NOT_VERIFIED_MESSAGE } from './constants';
 

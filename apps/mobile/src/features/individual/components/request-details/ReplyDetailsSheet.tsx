@@ -11,6 +11,7 @@ import { RequestCloseIcon } from '@/assets/icons/activity';
 import type { RequestOffer } from '@/features/company/components/requests/types';
 import { ReplyBlocks } from '@/features/individual/components/request-details/ProviderReplyCard';
 import ProviderSummary from '@/features/individual/components/request-details/ProviderSummary';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ReplyDetailsSheetProps {
@@ -54,11 +55,11 @@ const ReplyDetailsSheet = forwardRef<BottomSheetModal, ReplyDetailsSheetProps>(
                   className="flex-1 font-cairo-semibold text-[18px] leading-[26px] text-[#111111]"
                   style={TEXT_DIR}
                 >
-                  تفاصيل رد {offer.provider.name}
+                  {t('activity.requests.replyFrom', { name: offer.provider.name })}
                 </Text>
                 <TouchableOpacity
                   testID="reply-sheet-close"
-                  accessibilityLabel="إغلاق"
+                  accessibilityLabel={t('common.close')}
                   activeOpacity={0.7}
                   onPress={() => (ref as any)?.current?.dismiss()}
                   className="h-8 w-8 items-center justify-center rounded-[64px]"
@@ -88,7 +89,7 @@ const ReplyDetailsSheet = forwardRef<BottomSheetModal, ReplyDetailsSheetProps>(
                     className="font-cairo-semibold text-[14px] leading-[21px] text-white"
                     style={{ letterSpacing: 0.28 }}
                   >
-                    قبول العرض
+                    {t('activity.requests.accept')}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -101,7 +102,7 @@ const ReplyDetailsSheet = forwardRef<BottomSheetModal, ReplyDetailsSheetProps>(
                     className="font-cairo-semibold text-[14px] leading-[21px] text-[#9C1E28]"
                     style={{ letterSpacing: 0.28 }}
                   >
-                    رفض
+                    {t('activity.requests.rejectShort')}
                   </Text>
                 </TouchableOpacity>
               </View>

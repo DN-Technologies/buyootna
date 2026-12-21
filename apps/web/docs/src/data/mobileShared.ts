@@ -349,6 +349,47 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-individual",
     },
     {
+      id: "mobile-app-text-individual-activity",
+      title: {
+        en: "App text in English: the individual's activity (ads, alerts, requests), favourites, notifications and reviews",
+        ar: "نصوص التطبيق بالإنجليزية: نشاط الفرد (الإعلانات والتنبيهات والطلبات) والمفضلة والإشعارات والتقييمات",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 3b. «نشاطي» (my ads, my requests, my alerts and their sheets), featuring and republishing an ad, the alert details and matches, a request's details and the company replies, favourites, the notifications list and reviews now read from ar/en activity.json; Arabic reads exactly as before. Saved values stay Arabic: the deal filter still sends بيع / إيجار / بدل. Alert titles and details show the governorate, area and category through their English names, and in English room and bath counts use plain digits. The notification times keep their own Arabic wording («منذ دقيقتين»), with English «2 minutes ago». lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 3ب. «نشاطي» (إعلاناتي وعروضي وتنبيهاتي ونوافذها)، وتمييز الإعلان وإعادة نشره، وتفاصيل التنبيه والعقارات المطابقة، وتفاصيل الطلب وردود الشركات، والمفضلة، وقائمة الإشعارات، والتقييمات صارت تقرأ من ar/en activity.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: تصفية نوع العملية ما زالت ترسل بيع / إيجار / بدل. وعناوين التنبيهات وتفاصيلها تعرض المحافظة والمنطقة والفئة بأسمائها الإنجليزية، وفي الإنجليزية أعداد الغرف والحمامات بأرقام عادية. وأوقات الإشعارات بصيغتها العربية نفسها («منذ دقيقتين»)، وبالإنجليزية «2 minutes ago». وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic «نشاطي», favourites, notifications and reviews read exactly as before.",
+          "In English my ads (filters «All (3)», «Active (2)»…), delete, hide, feature and republish sheets are English.",
+          "In English an alert reads like «Apartment for rent - Hawalli», with its details grid in English.",
+          "Filtering my ads by deal type in English still returns the same ads as in Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر «نشاطي» والمفضلة والإشعارات والتقييمات كما كانت تماماً.",
+          "في الإنجليزية إعلاناتي (التصفية «All (3)» و«Active (2)»…) ونوافذ الحذف والإخفاء والتمييز وإعادة النشر بالإنجليزية.",
+          "في الإنجليزية يظهر التنبيه مثل «Apartment for rent - Hawalli»، وشبكة تفاصيله بالإنجليزية.",
+          "تصفية إعلاناتي حسب نوع العملية بالإنجليزية تعيد الإعلانات نفسها كما في العربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: نشاطي (the three tabs), an alert's details, a request with a company reply, المفضلة, الإشعارات.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the features/individual tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: نشاطي (التبويبات الثلاثة)، وتفاصيل تنبيه، وطلباً فيه رد شركة، والمفضلة، والإشعارات.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات features/individual وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-individual-activity",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

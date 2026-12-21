@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface AlertDeleteToastProps {
@@ -77,14 +78,14 @@ export default function AlertDeleteToast({
         activeOpacity={0.7}
         onPress={onUndo}
         className="px-2 py-1"
-        accessibilityLabel="تراجع عن حذف التنبيه"
+        accessibilityLabel={t('activity.alerts.undoDelete')}
         testID="alert-delete-undo-btn"
       >
         <Text
           className="font-cairo-bold text-[14px] text-[#15304D]"
           style={TEXT_DIR}
         >
-          تراجع
+          {t('auth.logout.undo')}
         </Text>
       </TouchableOpacity>
 
@@ -93,7 +94,7 @@ export default function AlertDeleteToast({
         className="font-cairo-semibold text-[14px] tracking-[0.28px] text-[#111111]"
         style={TEXT_DIR}
       >
-        تم حذف التنبيه بنجاح.
+        {t('activity.alerts.deleted')}
       </Text>
     </Animated.View>
   );

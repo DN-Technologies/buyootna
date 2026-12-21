@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 
 interface FavoritesOptionsSheetProps {
   onClearAll: () => void;
@@ -77,7 +78,7 @@ const FavoritesOptionsSheet = forwardRef<
         >
           <Feather name="trash-2" size={22} color="#9C1E28" />
           <Text className="font-cairo-medium leading-[22px] text-base text-[#9C1E28]">
-            مسح الكل
+            {t('activity.clearAll')}
           </Text>
         </TouchableOpacity>
       </SafeBottomSheetView>

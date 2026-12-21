@@ -5,7 +5,9 @@ import {
 import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DeleteAllAlertsSheetProps {
@@ -78,14 +80,13 @@ const DeleteAllAlertsSheet = forwardRef<
         {/* Title & Description */}
         <View className="mt-3 w-full items-center">
           <Text className="text-center font-cairo-semibold text-[18px] text-[#111111]">
-            هل أنت متأكد من حذف جميع التنبيهات؟
+            {t('activity.alerts.deleteAllTitle')}
           </Text>
           <Text
             className="mt-2 text-center font-cairo-medium text-[14px] leading-5 text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            سيؤدي هذا الإجراء إلى محو جميع التنبيهات الذكية التي قمت بإنشائها
-            حالياً. لن تتمكن من استعادتها وسيتعين عليك إعادة ضبط الفلاتر مجدداً.
+            {t('activity.alerts.deleteAllBody')}
           </Text>
         </View>
 
@@ -96,11 +97,11 @@ const DeleteAllAlertsSheet = forwardRef<
             onPress={handleConfirm}
             testID="confirm-delete-all-alerts-btn"
             accessibilityRole="button"
-            accessibilityLabel="حذف جميع التنبيهات"
+            accessibilityLabel={t('activity.alerts.deleteAll')}
             className="h-[48px] w-full items-center justify-center rounded-full bg-[#9C1E28]"
           >
             <Text className="font-cairo-semibold text-sm leading-[22px] text-white">
-              حذف جميع التنبيهات
+              {t('activity.alerts.deleteAll')}
             </Text>
           </TouchableOpacity>
 
@@ -109,11 +110,11 @@ const DeleteAllAlertsSheet = forwardRef<
             onPress={handleCancel}
             testID="cancel-delete-all-alerts-btn"
             accessibilityRole="button"
-            accessibilityLabel="تراجع"
+            accessibilityLabel={t('auth.logout.undo')}
             className="h-[48px] w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white"
           >
             <Text className="font-cairo-semibold text-sm leading-[22px] text-[#111111]">
-              تراجع
+              {t('auth.logout.undo')}
             </Text>
           </TouchableOpacity>
         </View>

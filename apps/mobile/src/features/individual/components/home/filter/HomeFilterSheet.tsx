@@ -13,6 +13,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
   EMPTY_HOME_FILTERS,
@@ -24,8 +26,6 @@ import {
   type HomeFilterTab,
   SALE_RENT_CATEGORIES,
 } from './homeFilter';
-import { latinDigits } from '@/shared/utils/latinDigits';
-import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeFilterSheetProps {
   // The tab it opens on: the list showing on the home

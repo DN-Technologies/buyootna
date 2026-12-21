@@ -2,6 +2,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useMemo, useRef, useState } from 'react';
 
 import { AlertItem, alertsService } from '@/shared/api/alerts.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -75,7 +76,7 @@ export function useAlertActions({
       await request();
       await refetchAlerts();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في تحديث حالة التنبيه'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.alerts.updateFailed')));
     } finally {
       clearOverrides(ids);
     }
@@ -115,7 +116,7 @@ export function useAlertActions({
       await alertsService.remove(alertId);
       refetchAlerts();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في حذف التنبيه'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.alerts.deleteFailed')));
     }
   };
 
@@ -200,10 +201,10 @@ export function useAlertActions({
     if (!displayedAlerts || displayedAlerts.length === 0) return;
     try {
       await Promise.all(displayedAlerts.map((a) => alertsService.remove(a.id)));
-      triggerToast('تم حذف جميع التنبيهات بنجاح');
+      triggerToast(t('activity.alerts.deletedAll'));
       refetchAlerts();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في حذف التنبيهات'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.alerts.deleteAllFailed')));
     }
   };
 

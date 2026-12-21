@@ -15,6 +15,7 @@ import type { ActivityScreenState } from '@/features/individual/hooks/useActivit
 import { AlertItem } from '@/shared/api/alerts.service';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 
 /** The scrolling list of the active نشاطي tab (ads / offers / alerts). */
 export default function ActivityList({
@@ -117,10 +118,10 @@ export default function ActivityList({
           // ActivityGuestView), so no create-account/sign-in actions here
           <GuestEmptyState
             icon="file-text"
-            title="لا توجد طلبات بعد"
+            title={t('activity.requests.none')}
             description={
               requestsError ||
-              'طلبات عرض السعر التي ترسلها ستظهر هنا لتتابع حالتها.'
+              t('activity.requests.noneHint')
             }
             showAuthActions={false}
           />

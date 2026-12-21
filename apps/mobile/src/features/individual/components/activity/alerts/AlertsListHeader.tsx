@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { t } from '@/shared/i18n';
+
 interface AlertsListHeaderProps {
   allPaused: boolean;
   onToggleAll: () => void;
@@ -38,7 +40,7 @@ export default function AlertsListHeader({
   allPaused,
   onToggleAll,
 }: AlertsListHeaderProps) {
-  const label = allPaused ? 'تفعيل جميع التنبيهات' : 'ايقاف جميع التنبيهات';
+  const label = allPaused ? t('activity.alerts.enableAll') : t('more.notifications.allOff');
 
   return (
     <View className="mb-3 w-full">

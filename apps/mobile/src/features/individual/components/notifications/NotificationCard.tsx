@@ -7,12 +7,13 @@ import {
 } from 'react-native';
 
 import { AppNotification } from '@/shared/api/notifications.service';
+import { t } from '@/shared/i18n';
+import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import NotificationDotsIcon from './icons/NotificationDotsIcon';
 import NotificationHomeIcon from './icons/NotificationHomeIcon';
 import NotificationReceiptIcon from './icons/NotificationReceiptIcon';
-import { latinDigits } from '@/shared/utils/latinDigits';
-import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export function formatRelativeTime(dateString: string): string {
   const date = new Date(dateString);
@@ -20,37 +21,37 @@ export function formatRelativeTime(dateString: string): string {
   const diffInSeconds = Math.max(0, Math.floor((now.getTime() - date.getTime()) / 1000));
 
   if (diffInSeconds < 60) {
-    return 'الآن';
+    return t('activity.notifications.now');
   }
   const diffInMinutes = Math.floor(diffInSeconds / 60);
   if (diffInMinutes === 1) {
-    return 'منذ دقيقة';
+    return t('activity.notifications.minutesAgo', { count: 1 });
   }
   if (diffInMinutes === 2) {
-    return 'منذ دقيقتين';
+    return t('activity.notifications.minutesAgo', { count: 2 });
   }
   if (diffInMinutes < 60) {
-    return `منذ ${diffInMinutes} دقائق`;
+    return t('activity.notifications.minutesAgo', { count: diffInMinutes });
   }
   const diffInHours = Math.floor(diffInMinutes / 60);
   if (diffInHours === 1) {
-    return 'منذ ساعة';
+    return t('activity.notifications.hoursAgo', { count: 1 });
   }
   if (diffInHours === 2) {
-    return 'منذ ساعتين';
+    return t('activity.notifications.hoursAgo', { count: 2 });
   }
   if (diffInHours < 24) {
-    return `منذ ${diffInHours} ساعات`;
+    return t('activity.notifications.hoursAgo', { count: diffInHours });
   }
   const diffInDays = Math.floor(diffInHours / 24);
   if (diffInDays === 1) {
-    return 'منذ يوم';
+    return t('activity.notifications.daysAgo', { count: 1 });
   }
   if (diffInDays === 2) {
-    return 'منذ يومين';
+    return t('activity.notifications.daysAgo', { count: 2 });
   }
   if (diffInDays < 30) {
-    return `منذ ${diffInDays} أيام`;
+    return t('activity.notifications.daysAgo', { count: diffInDays });
   }
   return latinDigits(date.toLocaleDateString('ar-KW-u-nu-latn', {
     day: 'numeric',
@@ -79,8 +80,11 @@ export default function NotificationCard({
   const isInvoice =
     notification.type === 'SERVICE_INVOICE' ||
     (notification.type !== 'ALERT_MATCH' &&
+      // i18n-ok: matches the stored Arabic wording, not shown
       (notification.title?.includes('فاتورة') ||
+        // i18n-ok: matches the stored Arabic wording, not shown
         notification.body?.includes('فاتورة') ||
+        // i18n-ok: matches the stored Arabic wording, not shown
         notification.title?.includes('دفع')));
 
   return (
@@ -140,7 +144,7 @@ export default function NotificationCard({
         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         onPress={(e) => onMenuPress(notification, e)}
         className="size-6 justify-center pt-0.5"
-        accessibilityLabel="خيارات الإشعار"
+        accessibilityLabel={t('activity.notifications.options')}
       >
         <NotificationDotsIcon size={20} color="#111111" />
       </TouchableOpacity>

@@ -8,6 +8,7 @@ import {
   type MyRequestStatus,
 } from '@/features/individual/components/activity/offers/requestStatus';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -74,9 +75,9 @@ export function useRequestActions({
   const handleConfirmDeleteAll = async () => {
     try {
       await companyRequestsService.removeAllMine();
-      triggerToast('تم حذف جميع عروضك بنجاح.');
+      triggerToast(t('activity.requests.deletedAll'));
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في حذف العروض'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('activity.requests.deleteAllFailed')));
     } finally {
       refetchRequests();
     }
