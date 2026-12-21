@@ -84,8 +84,16 @@ export async function createAdminIndividual(data: CreateAdminIndividualInput) {
   return res.data
 }
 
-export async function exportUsersCsv(filters: AdminUsersFilters = {}) {
+/**
+ * The audited server export (users.export permission). With ids, only those
+ * accounts (at most 100: the rows ticked in the table). More than 5,000
+ * matches is refused with EXPORT_TOO_LARGE.
+ */
+export async function exportUsersCsv(
+  filters: AdminUsersFilters & { ids?: string[] } = {},
+) {
   const params: Record<string, any> = {}
+  if (filters.ids?.length) params.ids = filters.ids.join(',')
   if (filters.search) params.search = filters.search
   if (filters.role) params.role = filters.role
   if (filters.status) params.status = filters.status
