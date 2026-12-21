@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface OfficeBottomBarProps {
   // The office's contact number; without one (not added, or hidden) only
   // the chat button shows (Figma note 8971:32397)
@@ -41,7 +43,7 @@ export default function OfficeBottomBar({
       >
         <Feather name="message-square" size={20} color="#FFFFFF" />
         <Text className="font-cairo-bold text-[14px] leading-[22px] text-white">
-          ابدأ المحادثة
+          {t('office.startChat')}
         </Text>
       </TouchableOpacity>
 
@@ -56,7 +58,7 @@ export default function OfficeBottomBar({
         >
           <Feather name="phone" size={20} color="#15304D" />
           <Text className="font-cairo-bold text-[14px] leading-[22px] text-[#15304D]">
-            اتصال
+            {t('office.call')}
           </Text>
         </TouchableOpacity>
       )}

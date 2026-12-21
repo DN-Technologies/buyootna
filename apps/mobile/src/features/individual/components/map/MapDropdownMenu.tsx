@@ -1,5 +1,7 @@
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface MapMenuOption {
   id: string;
   label: string;
@@ -58,7 +60,7 @@ export default function MapDropdownMenu({
                 className={`text-[14px] leading-[21px] ${
                   chosen ? 'font-cairo-bold text-[#15304D]' : 'font-cairo text-[#111111]'
                 }`}
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {option.label}
               </Text>

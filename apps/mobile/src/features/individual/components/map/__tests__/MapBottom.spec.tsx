@@ -38,10 +38,10 @@ beforeEach(() => jest.clearAllMocks());
 // Figma 211:50254 / 50270 / 50285 / 50262
 describe('the map empty card', () => {
   it("says what's missing on each tab", () => {
-    expect(emptyMessage('بيع')).toBe('لا توجد عقارات للبيع في هذه المنطقة حالياً.');
-    expect(emptyMessage('ايجار')).toBe('لا توجد بيوت للايجار في هذه المنطقة حالياً.');
-    expect(emptyMessage('بدل')).toBe('لا توجد عقارات للبدل في هذه المنطقة حالياً.');
-    expect(emptyMessage('شركات', 'تصميم هندسي')).toBe(
+    expect(emptyMessage('sell')).toBe('لا توجد عقارات للبيع في هذه المنطقة حالياً.');
+    expect(emptyMessage('rent')).toBe('لا توجد بيوت للايجار في هذه المنطقة حالياً.');
+    expect(emptyMessage('exchange')).toBe('لا توجد عقارات للبدل في هذه المنطقة حالياً.');
+    expect(emptyMessage('company', 'تصميم هندسي')).toBe(
       'لا توجد شركات تصميم هندسي في هذه المنطقة حالياً.',
     );
   });
@@ -50,7 +50,7 @@ describe('the map empty card', () => {
     const modify = jest.fn();
     const all = jest.fn();
     const screen = await render(
-      <EmptySearchSheet activeCategory="بيع" onModifyFilters={modify} onShowAll={all} />,
+      <EmptySearchSheet activeCategory="sell" onModifyFilters={modify} onShowAll={all} />,
     );
     await fireEvent.press(screen.getByText('تعديل الفلاتر'));
     await fireEvent.press(screen.getByText('عرض كل العقارات'));

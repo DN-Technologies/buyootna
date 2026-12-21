@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
+
 import {
   DiscountCodeField,
   PaymentMethodList,
@@ -52,7 +54,7 @@ export default function CheckoutScreen({ params }: { params: CheckoutParams }) {
           >
             <Image
               source={require('@/assets/icons/checkout/back.svg')}
-              style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+              style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
               contentFit="contain"
             />
           </TouchableOpacity>

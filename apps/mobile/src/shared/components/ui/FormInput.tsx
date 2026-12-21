@@ -11,7 +11,9 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN, INPUT_ALIGN_CLASS, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // Keyboards for digits-only fields (phone numbers, amounts)
 const NUMBER_KEYBOARDS: TextInputProps['keyboardType'][] = [
@@ -89,7 +91,7 @@ export default function FormInput<T extends FieldValues>({
             <View className="mb-5 w-full">
               <Text
                 className="mb-3 font-cairo-medium text-[14px] leading-[21px]"
-                style={{ color: labelColor ?? NEW.label, writingDirection: 'rtl' }}
+                style={{ color: labelColor ?? NEW.label, ...TEXT_DIR }}
               >
                 {label}
                 {isRequired && <Text style={{ color: NEW.star }}>*</Text>}
@@ -106,14 +108,13 @@ export default function FormInput<T extends FieldValues>({
                 {leftIcon && <View style={{ marginEnd: 8 }}>{leftIcon}</View>}
                 <TextInput
                   {...textInputProps}
-                  className={`flex-1 text-right font-cairo text-[14px] ${multiline ? 'h-full' : 'h-full'}`}
-                  textAlign="right"
+                  className={`flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] ${multiline ? 'h-full' : 'h-full'}`}
+                  textAlign={INPUT_ALIGN}
                   textAlignVertical={multiline ? 'top' : 'center'}
                   style={[
                     {
                       color: NEW.text,
-                      writingDirection: 'rtl' as const,
-                      textAlign: 'right',
+                      ...INPUT_DIR,
                       paddingTop: !multiline && Platform.OS === 'ios' ? 2 : 0,
                     },
                     textInputProps.style,
@@ -133,7 +134,7 @@ export default function FormInput<T extends FieldValues>({
                     activeOpacity={0.7}
                     onPress={() => setIsSecureText(!isSecureText)}
                     accessibilityRole="button"
-                    accessibilityLabel={isSecureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'}
+                    accessibilityLabel={isSecureText ? t('forms.showPassword') : t('forms.hidePassword')}
                     style={{ marginStart: 8 }}
                   >
                     {isSecureText ? (
@@ -151,7 +152,7 @@ export default function FormInput<T extends FieldValues>({
               {error && (
                 <Text
                   className="mt-1.5 font-cairo-medium text-xs text-red-500"
-                  style={{ textAlign: 'left', writingDirection: 'rtl' }}
+                  style={{ textAlign: 'left', ...TEXT_DIR }}
                 >
                   {error.message as string}
                 </Text>
@@ -199,7 +200,7 @@ export default function FormInput<T extends FieldValues>({
                 letter-spacing on Arabic) Android measured the label too
                 narrow and wrapped it onto two lines */}
             <Text className="mb-1 font-cairo-semibold text-sm text-charcoal"
-              style={{ writingDirection: "rtl" }}
+              style={TEXT_DIR}
             >
               {label}
               {isRequired && (
@@ -218,18 +219,18 @@ export default function FormInput<T extends FieldValues>({
               {/* Text Input */}
               <TextInput
                 {...textInputProps}
-                className={`flex-1 text-right font-cairo-medium text-base tracking-normal text-charcoal ${
+                className={`flex-1 ${INPUT_ALIGN_CLASS} font-cairo-medium text-base tracking-normal text-charcoal ${
                   textInputProps.multiline ? 'min-h-[100px] pt-2' : 'h-full'
                 }`}
-                textAlign="right"
+                textAlign={INPUT_ALIGN}
                 textAlignVertical={textInputProps.multiline ? 'top' : 'center'}
                 style={[
                   {
                     // A number field (e.g. رقم الواتساب) keeps only the
                     // right alignment, like the add-ad phone box: forcing
                     // RTL there put its placeholder at the left on iOS
-                    ...(isNumberField ? {} : { writingDirection: 'rtl' as const }),
-                    textAlign: 'right',
+                    ...(isNumberField ? {} : CONTENT_TEXT),
+                    textAlign: INPUT_ALIGN,
                     // Fix for Cairo font vertical offset on iOS
                     paddingTop: Platform.OS === 'ios' ? 4 : 0,
                   },
@@ -254,7 +255,7 @@ export default function FormInput<T extends FieldValues>({
                   onPress={() => setIsSecureText(!isSecureText)}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    isSecureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'
+                    isSecureText ? t('forms.showPassword') : t('forms.hidePassword')
                   }
                   className="p-1"
                   style={{ marginStart: 12 }}
@@ -286,7 +287,7 @@ export default function FormInput<T extends FieldValues>({
                 <Text
                   className="font-cairo-medium text-xs text-red-500"
                   // Forcing native RTL alignment for Arabic punctuation
-                  style={{ textAlign: 'left', writingDirection: 'rtl' }}
+                  style={{ textAlign: 'left', ...TEXT_DIR }}
                 >
                   {error?.message as string}
                 </Text>

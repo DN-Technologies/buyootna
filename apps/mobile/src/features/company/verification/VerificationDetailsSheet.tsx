@@ -4,6 +4,7 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { Text, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatSubmittedAt } from './format';
 import {
@@ -21,7 +22,6 @@ import {
   SheetHeader,
 } from './VerificationParts';
 
-const RTL = { writingDirection: 'rtl' } as const;
 // The icons in the yellow dots (Figma 10541:181229): 16.33 in 28
 const DOT_ICON = 16.333;
 
@@ -47,7 +47,7 @@ function Detail({
       <View className="flex-1 items-start gap-1.5">
         <Text
           className="font-cairo-semibold text-[13px] text-[#6B6A6A]"
-          style={{ lineHeight: 16, ...RTL }}
+          style={{ lineHeight: 16, ...TEXT_DIR }}
         >
           {label}
         </Text>
@@ -61,7 +61,7 @@ function Value({ children }: { children: ReactNode }) {
   return (
     <Text
       className="font-cairo-semibold text-[15px] text-[#111111]"
-      style={{ lineHeight: 18, ...RTL }}
+      style={{ lineHeight: 18, ...TEXT_DIR }}
     >
       {children}
     </Text>
@@ -100,7 +100,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                   testID="verification-details-notice"
                   className="w-full text-center font-cairo-semibold text-[14px] text-[#1849A9]"
                   // No letter spacing: it breaks Arabic letters apart on iOS
-                  style={{ lineHeight: 22, writingDirection: 'rtl' }}
+                  style={{ lineHeight: 22, ...TEXT_DIR }}
                 >
                   تم استلام بياناتك بنجاح. جاري مراجعة المستندات، وسيتم إبلاغك
                   بالنتيجة خلال24ساعة.
@@ -111,7 +111,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                 <View className="w-full flex-row items-center gap-3">
                   <Text
                     className="flex-1 font-cairo-bold text-[15px] text-[#111111]"
-                    style={{ lineHeight: 18, ...RTL }}
+                    style={{ lineHeight: 18, ...TEXT_DIR }}
                   >
                     بيانات الرخصة
                   </Text>

@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import type { ListingStateData } from '@/shared/store/useListingStore';
 import { categoryDetailEntries } from '@/shared/utils/categoryDetails';
 import { getCategoryFields } from '@/shared/utils/data/propertyCategories';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PreviewEntry {
   label: string;
@@ -14,7 +15,7 @@ const PreviewItem = ({ label, value }: PreviewEntry) => (
     <Text className="font-cairo-medium text-xs text-[#979797]">{label}</Text>
     <Text
       className="font-cairo-bold text-sm text-[#15304D]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {value === '' ? '-' : value}
     </Text>

@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "uploadTooLarge": "The file is larger than allowed ({{max}} MB for a video)",
+    "tooMany": "You can send up to {{max}} files at a time",
+    "videoTooLong": "The video is longer than allowed ({{minutes}} min)",
+    "videoTooLarge": "The video is larger than allowed (up to {{max}} MB)",
+    "fileTooLarge": "{{name}} is larger than {{max}} MB",
+    "unsupportedType": "This file type isn't supported. Allowed: PDF, Word and Excel"
+  },
+  "preview": {
+    "start": "Start the chat",
+    "location": "📍 Location",
+    "video": "🎥 Video",
+    "voiceWithDuration": "🎤 Voice message ({{duration}})",
+    "voice": "🎤 Voice message",
+    "photos_one": "📷 {{count}} photo",
+    "photos_other": "📷 {{count}} photos",
+    "photo": "📷 Photo",
+    "property": "🏠 Shared property",
+    "appointmentAt": "📅 Viewing appointment: {{when}}",
+    "appointment": "📅 Viewing appointment",
+    "offerOf": "💰 Price offer: {{amount}}",
+    "offer": "💰 Price offer"
+  },
+  "offerPeriod": {
+    "total": "Total",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "perMonth": " / month",
+    "perYear": " / year"
+  },
+  "proposalStatus": {
+    "pending": "Awaiting reply",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "countered": "Countered",
+    "cancelled": "Cancelled"
+  },
+  "file": {
+    "cantOpenHere": "This file can't be opened on this device",
+    "openFailed": "Couldn't open the file. Please try again"
+  },
+  "camera": {
+    "title": "Camera",
+    "photo": "Take a photo",
+    "video": "Record a video"
+  }
+}

@@ -2,9 +2,11 @@ import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { pickCoverImage, type PickedImage, takeCoverPhoto } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ProfileCover from './ProfileCover';
 
@@ -29,13 +31,13 @@ export function useCoverEdit(currentUrl?: string | null) {
     shownUri,
     dirty: !!file || (removed && !!currentUrl),
     open: () =>
-      showAlert('صورة الغلاف', 'تظهر خلف الشعار في ملفك (3:1)', [
-        { text: 'معرض الصور', onPress: () => void choose('library') },
-        { text: 'الكاميرا', onPress: () => void choose('camera') },
+      showAlert(t('profile.cover.title'), t('profile.cover.hint'), [
+        { text: t('profile.cover.library'), onPress: () => void choose('library') },
+        { text: t('profile.cover.camera'), onPress: () => void choose('camera') },
         ...(shownUri
           ? [
               {
-                text: 'إزالة الغلاف',
+                text: t('profile.cover.remove'),
                 style: 'destructive' as const,
                 onPress: () => {
                   setFile(null);
@@ -44,7 +46,7 @@ export function useCoverEdit(currentUrl?: string | null) {
               },
             ]
           : []),
-        { text: 'إلغاء', style: 'cancel' as const },
+        { text: t('common.cancel'), style: 'cancel' as const },
       ]),
     /** Adds the cover's part to the profile form, if it changed. */
     appendTo: (form: FormData) => {
@@ -76,14 +78,14 @@ export default function CoverPicker({
     <View className="mb-4 mt-2 gap-2">
       <Text
         className="font-cairo-semibold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
-        صورة الغلاف
+        {t('profile.cover.title')}
       </Text>
       <TouchableOpacity
         testID="cover-picker"
         accessibilityRole="button"
-        accessibilityLabel="تغيير صورة الغلاف"
+        accessibilityLabel={t('profile.cover.change')}
         activeOpacity={0.85}
         onPress={onPress}
         className="overflow-hidden rounded-[12px]"
@@ -93,7 +95,7 @@ export default function CoverPicker({
           {!uri && !type ? (
             <View className="absolute inset-0 items-center justify-center">
               <Text className="font-cairo-medium text-[13px] text-white/80">
-                أضف صورة غلاف
+                {t('profile.cover.add')}
               </Text>
             </View>
           ) : null}

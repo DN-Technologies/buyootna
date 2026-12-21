@@ -9,6 +9,7 @@ import { forwardRef, useCallback, useState } from 'react';
 import { ActivityIndicator, Switch, Text, TouchableOpacity, View } from 'react-native';
 
 import type { DetailsTopic } from '@/shared/api/storyInterest.service';
+import { INPUT_DIR } from '@/shared/utils/rtlText';
 
 import { DETAILS_NOTE_MAX, DETAILS_TEXT, DETAILS_TOPICS } from './strings';
 
@@ -149,8 +150,7 @@ const DetailsRequestSheet = forwardRef<BottomSheetModal, Props>(
               paddingVertical: 10,
               fontFamily: 'Cairo_400Regular',
               fontSize: 14,
-              textAlign: 'right',
-              writingDirection: 'rtl',
+              ...INPUT_DIR,
               textAlignVertical: 'top',
             }}
           />

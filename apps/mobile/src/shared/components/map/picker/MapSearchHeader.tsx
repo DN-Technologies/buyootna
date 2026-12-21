@@ -12,6 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { SavedLocation } from '@/shared/api/savedLocations.service';
+import { BACK_ARROW, CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { PickedPlace, SearchResultItem } from './types';
 import type { AreaMatch } from './useAreaSearch';
@@ -43,7 +44,7 @@ function SectionTitle({ children }: { children: string }) {
   return (
     <Text
       className="px-3 pb-1 pt-2 font-cairo-semibold text-[11px] text-[#6B6A6A]"
-      style={{ writingDirection: 'rtl' }}
+      style={TEXT_DIR}
     >
       {children}
     </Text>
@@ -76,7 +77,7 @@ function Row({
       <View className="flex-1 pr-3">
         <Text
           className="text-left font-cairo-semibold text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           numberOfLines={1}
         >
           {title}
@@ -85,7 +86,7 @@ function Row({
           <Text
             className="text-left font-cairo text-xs text-gray-500"
             numberOfLines={1}
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {subtitle}
           </Text>
@@ -141,7 +142,7 @@ export function MapSearchHeader({
           onPress={onClose}
           className="h-12 w-12 items-center justify-center rounded-2xl border border-gray-100 bg-white shadow-lg"
         >
-          <Feather name="arrow-right" size={22} color="#15304D" />
+          <Feather name={BACK_ARROW} size={22} color="#15304D" />
         </TouchableOpacity>
 
         {/* Search Input Bar */}
@@ -154,7 +155,7 @@ export function MapSearchHeader({
             placeholder="ابحث عن منطقة أو قطعة أو معلم..."
             placeholderTextColor="#979797"
             className="flex-1 px-2 py-1 font-cairo text-sm leading-[22px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
             onFocus={() => {
               setIsFocused(true);
               if (hasQuery) setShowSearchResults(true);

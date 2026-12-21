@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { SavedLocationLabel } from '@/shared/api/savedLocations.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { AddressDetailsForm } from './AddressDetailsForm';
 import { formatDetails } from './addressParsing';
@@ -67,7 +68,7 @@ export function LocationConfirmCard({
           <View className="mb-3 flex-row items-center justify-between">
             <Text
               className="font-cairo-bold text-base text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               الموقع المحدد
             </Text>
@@ -94,7 +95,7 @@ export function LocationConfirmCard({
                 <Text
                   testID="picker-address"
                   className="font-cairo-semibold text-sm text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                   numberOfLines={2}
                 >
                   {addressLabel}
@@ -103,7 +104,7 @@ export function LocationConfirmCard({
                   <Text
                     testID="picker-details-summary"
                     className="mt-0.5 font-cairo text-xs text-[#15304D]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     numberOfLines={2}
                   >
                     {summary}

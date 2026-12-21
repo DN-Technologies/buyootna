@@ -63,6 +63,7 @@ describe('useIdentity', () => {
         individual: 1,
         company: 1,
         office: 0,
+        provider: 0,
         total: 2,
       });
       expect(result.current.identitiesByType.INDIVIDUAL).toEqual([

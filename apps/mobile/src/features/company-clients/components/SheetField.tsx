@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SheetFieldProps {
   label?: string;
@@ -40,11 +41,11 @@ export default function SheetField({
       {label && (
         <Text
           className="font-cairo-medium text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {label}
           {required && <Text
-                style={{ writingDirection: 'rtl' }} className="text-[#D12121]">*</Text>}
+                style={TEXT_DIR} className="text-[#D12121]">*</Text>}
         </Text>
       )}
       <View
@@ -63,7 +64,7 @@ export default function SheetField({
           keyboardType={keyboardType}
           maxLength={maxLength}
           autoCapitalize="none"
-          textAlign="right"
+          textAlign={INPUT_ALIGN}
           textAlignVertical={multiline ? 'top' : 'center'}
           style={{
             flex: 1,
@@ -71,15 +72,14 @@ export default function SheetField({
             fontFamily: 'Cairo_400Regular',
             fontSize: 14,
             color: '#111111',
-            writingDirection: 'rtl',
-            textAlign: 'right',
+            ...INPUT_DIR,
           }}
         />
         {icon && <View style={{ marginStart: 8 }}>{icon}</View>}
       </View>
       {error ? (
         <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[12px] text-[#EF4444]">{error}</Text>
+                style={TEXT_DIR} className="font-cairo text-[12px] text-[#EF4444]">{error}</Text>
       ) : null}
     </View>
   );

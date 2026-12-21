@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
+
 export interface RequestQuoteHeaderProps {
   onBack: () => void;
   title?: string;
@@ -17,7 +19,7 @@ export default function RequestQuoteHeader({
         onPress={onBack}
         className="w-8 items-end"
       >
-        <Feather name="chevron-right" size={24} color="#111111" />
+        <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
       <Text className="font-cairo-semibold text-lg text-[#111111]">
         {title}

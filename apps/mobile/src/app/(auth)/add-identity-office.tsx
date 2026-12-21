@@ -18,6 +18,7 @@ import apiClient from '@/shared/api/api';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { type PickedImage, pickSquareImage } from '@/shared/utils/pickImage';
+import { BACK_ARROW } from '@/shared/utils/rtlText';
 
 export default function AddIdentityOfficeScreen() {
   const [isLoading, setIsLoading] = useState(false);
@@ -107,7 +108,7 @@ export default function AddIdentityOfficeScreen() {
             onPress={() => router.back()}
             className="h-10 w-10 items-center justify-center rounded-full bg-gray-100"
           >
-            <Feather name="arrow-right" size={20} color="#111111" />
+            <Feather name={BACK_ARROW} size={20} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-lg text-charcoal">
             إضافة هوية مكتب

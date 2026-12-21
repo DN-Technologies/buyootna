@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { Text, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
@@ -27,10 +28,10 @@ export default function ProfileHeaderCard({
   const activity = formatPresence(userProfile.presence);
   const responseTime = formatResponseTime(userProfile.responseTime);
   const stats = [
-    { label: 'الإعلانات', value: propertiesCount },
-    { label: 'المشاهدات', value: userProfile.totalViews },
-    { label: 'المفضلة', value: userProfile.favoritesCount },
-    { label: 'التواصل', value: userProfile.contactsCount },
+    { label: t('profile.ads'), value: propertiesCount },
+    { label: t('profile.views'), value: userProfile.totalViews },
+    { label: t('profile.favorites'), value: userProfile.favoritesCount },
+    { label: t('profile.contacts'), value: userProfile.contactsCount },
   ];
 
   return (
@@ -101,12 +102,12 @@ export default function ProfileHeaderCard({
                     {userProfile.rating.toFixed(1)}
                   </Text>
                   <Text className="mr-1 font-cairo text-xs text-[#6B6A6A]">
-                    ({userProfile.reviewsCount} تقييم)
+                    {t('profile.reviewsInBrackets', { count: userProfile.reviewsCount })}
                   </Text>
                 </>
               ) : (
                 <Text className="font-cairo text-xs text-[#6B6A6A]">
-                  لا توجد تقييمات بعد
+                  {t('profile.noReviewsYet')}
                 </Text>
               )}
             </View>
@@ -160,7 +161,7 @@ export default function ProfileHeaderCard({
                 {responseTime}
               </Text>
               <Text className="mt-0.5 font-cairo text-[10px] text-[#6B6A6A]">
-                سرعة الرد
+                {t('profile.responseTimeLabel')}
               </Text>
             </View>
           )}

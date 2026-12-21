@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { clientDisplayName } from '@/shared/api/companyClients.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import BottomBar from '../components/BottomBar';
 import ClientListItem from '../components/ClientListItem';
@@ -85,7 +86,7 @@ export default function ClientListScreen() {
           <Text
             testID="client-list-count"
             className="pb-1 font-cairo text-[13px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {LISTS_TEXT.members(list.memberCount)}
           </Text>
@@ -95,7 +96,7 @@ export default function ClientListScreen() {
         ) : members.clients.length === 0 ? (
           <View testID="client-list-empty" className="items-center gap-1 py-10">
             <Text
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               className="font-cairo-semibold text-[15px] text-[#111111]"
             >
               {LISTS_TEXT.membersEmptyTitle}

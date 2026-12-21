@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { TouchableOpacity } from 'react-native';
 
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
+import { t } from '@/shared/i18n';
 import { isRealPhoto } from '@/shared/utils/realPhoto';
 
 interface ProfilePhotoZoomProps {
@@ -30,7 +31,7 @@ export default function ProfilePhotoZoom({
         <TouchableOpacity
           testID="profile-photo-zoom"
           accessibilityRole="button"
-          accessibilityLabel="تكبير الصورة"
+          accessibilityLabel={t('profile.zoomPhoto')}
           activeOpacity={0.8}
           onPress={() => open([uri])}
           style={{ width: '100%', height: '100%' }}

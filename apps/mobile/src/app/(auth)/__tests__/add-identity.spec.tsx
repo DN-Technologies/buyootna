@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
 
@@ -7,6 +7,11 @@ jest.mock('@/shared/hooks/auth/useIdentity', () => ({
   useIdentity: () => ({
     canCreateIdentity: (type: string) => type !== 'INDIVIDUAL',
   }),
+}));
+
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => mockFlags[key] === true,
 }));
 
 jest.mock('@/assets/icons/account', () => ({
@@ -26,5 +31,19 @@ describe('AddIdentityScreen', () => {
     expect(getByText('موجود')).toBeTruthy();
     expect(getByText('حساب شركة')).toBeTruthy();
     expect(getByText('حساب مكتب')).toBeTruthy();
+  });
+
+  it('offers مقدم خدمة فردي only with the individual-providers flag on', async () => {
+    mockFlags = {};
+    const off = await render(<AddIdentityScreen />);
+    expect(off.queryByText('مقدم خدمة فردي')).toBeNull();
+    off.unmount();
+
+    mockFlags = { 'individual-providers': true };
+    const { getByText } = await render(<AddIdentityScreen />);
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- the mocked router
+    const { router } = require('expo-router');
+    await fireEvent.press(getByText('مقدم خدمة فردي'));
+    expect(router.push).toHaveBeenCalledWith('/(provider)/provider-signup');
   });
 });

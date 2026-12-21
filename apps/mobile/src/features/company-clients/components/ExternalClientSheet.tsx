@@ -3,6 +3,8 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { forwardRef, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { parseContact } from '../contact';
 import ClientSheet, { SheetButton } from './ClientSheet';
 import SheetField from './SheetField';
@@ -88,11 +90,11 @@ const ExternalClientSheet = forwardRef<BottomSheetModal, Props>(
             >
               <View className="flex-1 gap-1">
                 <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
                   حفظه في قائمة العملاء
                 </Text>
                 <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
                   احفظ الاسم في قائمة عملائك لسهولة الوصول اليه.
                 </Text>
               </View>

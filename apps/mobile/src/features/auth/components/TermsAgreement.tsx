@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { useTermsAgreement } from '@/features/auth/terms';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 /**
  * The terms checkbox above the sign-up button (Guideline 1.2): «شروط
@@ -34,7 +35,7 @@ export function TermsAgreement() {
       {/* Hugs the box, so it starts on the right (RTL) */}
       <Text
         className="shrink font-cairo text-[12px] leading-[20px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         <Text
           testID="terms-agreement-terms-link"

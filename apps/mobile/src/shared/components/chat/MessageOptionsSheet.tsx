@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChatMessage } from '@/shared/api/chat.service';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import { quoteText } from './ReplyQuote';
 
@@ -77,7 +78,7 @@ export default function MessageOptionsSheet({
           <Text
             numberOfLines={2}
             className="mb-3 rounded-xl bg-[#F9FAFE] px-3 py-2 font-cairo text-[13px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {quoteText({
               id: message.id,

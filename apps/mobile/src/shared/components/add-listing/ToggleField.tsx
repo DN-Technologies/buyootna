@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Switch, Text, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ToggleFieldProps {
   label: string;
@@ -28,7 +29,7 @@ export default function ToggleField({
       <View className="h-[30px] flex-row items-center justify-between">
         <Text
           className="font-cairo-medium text-sm text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {label}
           <RequirementMark required={value && required} />

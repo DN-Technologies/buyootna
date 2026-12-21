@@ -410,6 +410,62 @@ describe('UsersRegistrationService', () => {
   });
   // QA [Critical]: a company was created with a fake email, no code at all.
   // Now the form waits and the account is made only with the emailed code
+  // «رسائل بيوتنا الرسمية»: refused at sign-up, before any code is sent
+  describe('reserved names', () => {
+    const reserved = {
+      response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+    };
+
+    it.each(['بيوتنا', 'Buyootna', 'دعم  بيوتنا', 'إدارة بيوتنا'])(
+      'refuses an individual signing up as %s',
+      async (name) => {
+        await expect(
+          service.registerIndividual({
+            name,
+            identifier: '+96599990000',
+            password: 'password123',
+          }),
+        ).rejects.toMatchObject(reserved);
+        expect(twilioService.sendVerification).not.toHaveBeenCalled();
+        expect(emailOtpService.sendRegistrationOtp).not.toHaveBeenCalled();
+        expect(phonePendingService.save).not.toHaveBeenCalled();
+      },
+    );
+
+    it('keeps «مستخدم بيوتنا» allowed', async () => {
+      await service.registerIndividual({
+        name: 'مستخدم بيوتنا',
+        identifier: 'ali@example.com',
+        password: 'password123',
+      });
+      expect(emailOtpService.sendRegistrationOtp).toHaveBeenCalled();
+    });
+
+    it('refuses a company or an office signing up as Buyootna, before upload or code', async () => {
+      for (const register of [
+        () =>
+          service.registerCompany({
+            email: 'co@example.com',
+            password: 'password123',
+            name: 'Buyootna Team',
+            specialty: 'x',
+            verification: 'email',
+          } as never),
+        () =>
+          service.registerOffice({
+            email: 'of@example.com',
+            password: 'password123',
+            name: 'بيوتنا الرسمية',
+            verification: 'email',
+          } as never),
+      ]) {
+        await expect(register()).rejects.toMatchObject(reserved);
+      }
+      expect(identitiesService.uploadProviderFiles).not.toHaveBeenCalled();
+      expect(emailOtpService.sendRegistrationOtp).not.toHaveBeenCalled();
+    });
+  });
+
   describe('company signup with an emailed code', () => {
     const dto = {
       email: 'co@example.com',

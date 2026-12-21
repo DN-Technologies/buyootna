@@ -14,6 +14,7 @@ import {
 
 import { parseWorkingHours } from '../../common/utils/working-hours.util';
 import { assertCleanContent } from '../../core/content-filter/content-filter';
+import { assertNameNotReserved } from '../../core/content-filter/reserved-names';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { StorageService } from '../../core/storage/storage.service';
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
@@ -67,6 +68,7 @@ export class ProvidersService {
   async create(user: RequestUser, dto: CreateProviderDto) {
     this.assertTrades(dto.mainTrade, dto.trades, dto.services);
     assertCleanContent(dto.name, dto.bio);
+    assertNameNotReserved(dto.name);
     const workingHours = this.workingHoursOf(dto.workingHours);
 
     const identity = await this.prisma.$transaction(async (tx) => {
@@ -143,6 +145,8 @@ export class ProvidersService {
       this.assertTrades(mainTrade, trades, services);
     }
     assertCleanContent(dto.name, dto.bio);
+    // A new name may not be «بيوتنا»'s; the one on file may be kept
+    assertNameNotReserved(dto.name, current.name);
     const workingHours = this.workingHoursOf(dto.workingHours);
 
     await this.prisma.providerIdentityData.update({

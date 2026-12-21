@@ -8,6 +8,7 @@ import MessageMeta from '@/shared/components/chat/MessageMeta';
 import { MAPBOX_ACCESS_TOKEN } from '@/shared/components/map/picker/config';
 import { mapLinks } from '@/shared/utils/chatProposals';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface LocationMessageBubbleProps {
   location: ChatLocation;
@@ -71,7 +72,7 @@ export default function LocationMessageBubble({
             <Text
               numberOfLines={2}
               className="flex-1 font-cairo-semibold text-[13px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {location.label || 'موقع'}
             </Text>

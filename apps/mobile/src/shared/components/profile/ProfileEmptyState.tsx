@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
 import PropertySkeleton from '@/shared/components/skeletons/PropertySkeleton';
+import { t } from '@/shared/i18n';
 
 interface ProfileEmptyStateProps {
   tab: 'listings' | 'reviews';
@@ -27,10 +28,10 @@ export default function ProfileEmptyState({
       <View className="items-center justify-center px-5 py-20">
         <Feather name="star" size={48} color="#94A3B8" />
         <Text className="mt-4 font-cairo-bold text-base text-[#111111]">
-          لا توجد تقييمات حالياً
+          {t('profile.noReviewsNow')}
         </Text>
         <Text className="mt-2 text-center font-cairo text-sm text-[#6B6A6A]">
-          لم يقم أحد بتقييم هذا المستخدم بعد.
+          {t('profile.noReviewsBody')}
         </Text>
       </View>
     );
@@ -40,10 +41,10 @@ export default function ProfileEmptyState({
     <View className="items-center justify-center px-5 py-20">
       <Feather name="home" size={48} color="#94A3B8" />
       <Text className="mt-4 font-cairo-bold text-base text-[#111111]">
-        لا توجد إعلانات نشطة
+        {t('profile.noActiveAds')}
       </Text>
       <Text className="mt-2 text-center font-cairo text-sm text-[#6B6A6A]">
-        هذا المستخدم لم يقم بإضافة أي عقارات معروضة حالياً.
+        {t('profile.noAdsBody')}
       </Text>
     </View>
   );

@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import type { SavedLocationLabel } from '@/shared/api/savedLocations.service';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SavePlacePanelProps {
   onSave: (label: SavedLocationLabel, name?: string) => Promise<void>;
@@ -41,7 +42,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
     <View className="mb-3 gap-2.5 rounded-2xl border border-gray-100 bg-gray-50 p-3">
       <Text
         className="font-cairo-semibold text-[13px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         حفظ هذا الموقع باسم
       </Text>
@@ -80,7 +81,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
           placeholderTextColor="#979797"
           maxLength={40}
           className="h-10 rounded-xl border border-gray-200 bg-white px-3 font-cairo text-[13px] text-[#111111]"
-          style={{ textAlign: 'right', writingDirection: 'rtl' }}
+          style={INPUT_DIR}
         />
       )}
       <View className="flex-row gap-2">

@@ -4,10 +4,90 @@ export const admin: DocSection = {
   slug: "web-admin",
   title: { en: "Web Admin", ar: "لوحة تحكم المشرف (ويب)" },
   summary: {
-    en: "Next.js system administrator dashboard (apps/web/admin, port 3005). Covers the dashboard, user management, verifications (approving companies/offices), reports, the Plans page (edits the real plans), Subscriptions & Billing (mock data), and unbuilt placeholders (Deals, Notifications, Content, Roles, Settings, Logs). Feature packages are managed through the admin API only.",
-    ar: "لوحة تحكم مدير النظام (apps/web/admin، المنفذ 3005). تغطي لوحة المعلومات، إدارة المستخدمين، طلبات الاعتماد (قبول الشركات/المكاتب)، البلاغات، صفحة الباقات (تعدّل الباقات الحقيقية)، الاشتراكات والفوترة (بيانات وهمية)، والصفحات غير المبنية (الصفقات، الإشعارات، المحتوى، الأدوار، الإعدادات، السجلات). باقات التمييز تُدار عبر واجهة الإدارة البرمجية فقط.",
+    en: "Next.js system administrator dashboard (apps/web/admin, port 3005). Covers the dashboard, user management, verifications (approving companies/offices), reports, the Plans page (edits the real plans), Subscriptions & Billing (mock data), the team and roles page, the audit log, and unbuilt placeholders (Deals, Notifications, Content, Settings). Feature packages are managed through the admin API only.",
+    ar: "لوحة تحكم مدير النظام (apps/web/admin، المنفذ 3005). تغطي لوحة المعلومات، إدارة المستخدمين، طلبات الاعتماد (قبول الشركات/المكاتب)، البلاغات، صفحة الباقات (تعدّل الباقات الحقيقية)، الاشتراكات والفوترة (بيانات وهمية)، وصفحة الفريق والأدوار، وسجل العمليات، والصفحات غير المبنية (الصفقات، الإشعارات، المحتوى، الإعدادات). باقات التمييز تُدار عبر واجهة الإدارة البرمجية فقط.",
   },
   stories: [
+    {
+      id: "admin-team-roles",
+      title: {
+        en: "«فريق الإدارة والأدوار»: admins and their roles; only an Owner assigns; the menu shows what a role can open",
+        ar: "«فريق الإدارة والأدوار»: المشرفون وأدوارهم؛ المالك وحده يسند الأدوار؛ والقائمة تعرض ما يفتحه الدور",
+      },
+      priority: "P0",
+      story: {
+        en: "/roles is no longer an empty placeholder: it lists every admin account (name, email or phone, roles, last admin sign-in) and the nine roles with what each allows, grouped by area, sensitive rights in red. An Owner sees «تعديل الأدوار» on each admin: tick roles, «حفظ الأدوار». A non-Owner sees the page read-only (with team.view) or «لا تملك صلاحية لهذه الصفحة». Removing the last Owner is refused with the server's message. The menu item is under ادارة المنصة behind the flag `admin-v2-access`. Separately, and with no flag, the side menu now hides every page the admin's roles can't open, and such a page shows «لا تملك صلاحية لهذه الصفحة»; an admin without dashboard.view who opens / is sent to their first allowed page. Every admin at migration time is Owner, so nobody's menu changes until roles are assigned (provisional, decision D2). An account made admin later has no role and sees no page until an Owner gives one. The portal only hides: the server checks every request.",
+        ar: "/roles لم تعد صفحة فارغة: تعرض كل حساب مشرف (الاسم، البريد أو الهاتف، الأدوار، آخر دخول للوحة) والأدوار التسعة وما يسمح به كل دور مجمعاً حسب المجال، والصلاحيات الحساسة بالأحمر. المالك يرى «تعديل الأدوار» لكل مشرف: يحدد الأدوار ثم «حفظ الأدوار». وغير المالك يرى الصفحة للعرض فقط (مع team.view) أو «لا تملك صلاحية لهذه الصفحة». وإزالة آخر مالك تُرفض برسالة الخادم. وبند القائمة تحت ادارة المنصة خلف المفتاح admin-v2-access. وبمعزل عن المفتاح، صارت القائمة الجانبية تخفي كل صفحة لا يفتحها دور المشرف، وتعرض تلك الصفحة «لا تملك صلاحية لهذه الصفحة»، ومن لا يملك dashboard.view ويفتح / يُنقل إلى أول صفحة متاحة له. كل مشرف وقت الترحيل صار مالكاً، فلا تتغير قائمة أحد حتى تُسند الأدوار (مؤقت حتى قرار المالك D2). والحساب الذي يصبح مشرفاً لاحقاً بلا دور ولا يفتح أي صفحة حتى يسند له المالك دوراً. اللوحة تخفي فقط، والخادم يتحقق من كل طلب.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After the migration every existing admin shows the role «المالك» and sees the same menu as before.",
+          "An Owner gives an admin «مشرف المحتوى»: that admin's menu shows the account lists and البلاغات only; opening /billing shows «لا تملك صلاحية لهذه الصفحة».",
+          "Unticking «المالك» from the only Owner shows «لا يمكن إزالة آخر مالك…» and nothing changes.",
+          "A non-Owner never sees «تعديل الأدوار».",
+          "Each role change appears in سجل العمليات (new view) as «تغيير أدوار مشرف» with before and after.",
+          "With `admin-v2-access` OFF the menu has no «فريق الإدارة والأدوار».",
+        ],
+        ar: [
+          "بعد الترحيل يظهر لكل مشرف حالي دور «المالك» ويرى القائمة نفسها كما كانت.",
+          "يسند المالك لمشرف «مشرف المحتوى»: تعرض قائمته قوائم الحسابات والبلاغات فقط، وفتح /billing يعرض «لا تملك صلاحية لهذه الصفحة».",
+          "إلغاء «المالك» عن المالك الوحيد يعرض «لا يمكن إزالة آخر مالك…» ولا يتغير شيء.",
+          "غير المالك لا يرى «تعديل الأدوار» أبداً.",
+          "كل تغيير أدوار يظهر في سجل العمليات (العرض الجديد) باسم «تغيير أدوار مشرف» مع قبل وبعد.",
+          "والمفتاح admin-v2-access متوقف: لا يظهر «فريق الإدارة والأدوار» في القائمة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "admin.dev with `admin-v2-access` TESTERS (your user ID): open «فريق الإدارة والأدوار», give a second test admin «مشرف المحتوى», sign in as them in another browser and check the menu and /billing.",
+          "As the only Owner, try to untick your own «المالك».",
+        ],
+        ar: [
+          "على admin.dev والمفتاح admin-v2-access للمختبرين (معرفك): افتح «فريق الإدارة والأدوار» وأسند لمشرف تجريبي ثانٍ «مشرف المحتوى»، ثم ادخل بحسابه في متصفح آخر وتحقق من القائمة و/billing.",
+          "وأنت المالك الوحيد، حاول إلغاء «المالك» عن نفسك.",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
+    {
+      id: "admin-audit-log-v2",
+      title: {
+        en: "سجل العمليات on the new append-only log: filters, IP, sign-ins and exports, chain check",
+        ar: "سجل العمليات على السجل الجديد غير القابل للتعديل: فلاتر وIP والدخول والتصدير وفحص السلسلة",
+      },
+      priority: "P0",
+      story: {
+        en: "With `admin-v2-access` ON, /logs reads the new audit log (GET /admin/audit): number, action, who, the account, the item, the IP and the date in Kuwait time, newest first. Filters run on the server: المشرف (a list with team.view, else an id), نوع الإجراء, نوع العنصر, معرف العنصر, معرف الحساب المعني, من يوم / إلى يوم (Kuwait days, both included), «تطبيق» and «مسح». A row opens its details: the actor's roles at the time, browser, reason and the details as JSON. On top, «السجل سليم (N عملية فُحصت)» or, in red, «تنبيه: انقطاع في السجل عند العملية رقم N». New entries the old log never had: «دخول مشرف», «محاولة دخول فاشلة لمشرف», «تصدير الحسابات» (with the filters and the row count), «تغيير أدوار مشرف», «حذف حساب». Every old entry is in the new log too (copied by the migration). With the flag OFF, /logs is the old page, unchanged.",
+        ar: "مع تفعيل admin-v2-access تقرأ /logs سجل التدقيق الجديد (GET /admin/audit): الرقم والإجراء والمنفذ والحساب والعنصر والـIP والتاريخ بتوقيت الكويت، الأحدث أولاً. والفلاتر على الخادم: المشرف (قائمة مع team.view وإلا المعرف)، نوع الإجراء، نوع العنصر، معرف العنصر، معرف الحساب المعني، من يوم / إلى يوم (أيام الكويت، شاملة)، ثم «تطبيق» و«مسح». والضغط على صف يفتح تفاصيله: أدوار المنفذ وقتها والمتصفح والسبب والتفاصيل بصيغة JSON. وفي الأعلى «السجل سليم (N عملية فُحصت)» أو بالأحمر «تنبيه: انقطاع في السجل عند العملية رقم N». وإدخالات جديدة لم يكن يسجلها السجل القديم: «دخول مشرف» و«محاولة دخول فاشلة لمشرف» و«تصدير الحسابات» (بالفلاتر وعدد الصفوف) و«تغيير أدوار مشرف» و«حذف حساب». وكل إدخال قديم موجود في السجل الجديد أيضاً (نسخه الترحيل). والمفتاح متوقف: /logs هي الصفحة القديمة دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing in to the admin shows «دخول مشرف» with your IP; a wrong password on an admin account shows «محاولة دخول فاشلة لمشرف».",
+          "Exporting the users CSV shows «تصدير الحسابات»; its details hold the filters and rowCount.",
+          "Filtering by المشرف, نوع الإجراء, or a day range returns only matching rows, with the right total.",
+          "The badge reads «السجل سليم».",
+          "Entries from before the migration are listed, with their original dates.",
+          "An admin without audit.view sees «لا تملك صلاحية لهذه الصفحة».",
+        ],
+        ar: [
+          "الدخول للوحة يُظهر «دخول مشرف» بالـIP، وكلمة مرور خاطئة لحساب مشرف تُظهر «محاولة دخول فاشلة لمشرف».",
+          "تصدير CSV الحسابات يُظهر «تصدير الحسابات» وتفاصيله فيها الفلاتر وعدد الصفوف.",
+          "الفلترة بالمشرف أو نوع الإجراء أو مدى أيام تعيد المطابق فقط بالمجموع الصحيح.",
+          "الشارة تعرض «السجل سليم».",
+          "الإدخالات السابقة للترحيل معروضة بتواريخها الأصلية.",
+          "المشرف الذي لا يملك audit.view يرى «لا تملك صلاحية لهذه الصفحة».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "admin.dev with `admin-v2-access` for you: sign out and in, export the individuals list, then filter /logs by نوع الإجراء = تصدير الحسابات and today.",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك: اخرج وادخل، صدّر قائمة الأفراد، ثم فلتر /logs بنوع الإجراء = تصدير الحسابات واليوم.",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
     {
       id: "admin-user-detail-actions-menu",
       title: {
@@ -1385,8 +1465,8 @@ export const admin: DocSection = {
       },
       priority: "P2",
       story: {
-        en: "Deals, Notifications, Content, Roles and Settings are still scaffolds, so they're no longer linked from the side menu (their URLs still load their placeholder). /logs (سجل العمليات) is built on the admin audit log (GET /admin/logs): every admin action, newest first, with who did it, the account it was about (a link to its السجل tab), the item type and date, a filter by action type and paging; a row opens its details. The dashboard's «اخر الانشطة» shows the four newest of the same actions and links here.",
-        ar: "الصفقات والإشعارات والمحتوى والأدوار والإعدادات لا تزال هياكل، فلم تعد مرتبطة في القائمة الجانبية (عناوينها لا تزال تفتح حالتها الفارغة). و/logs (سجل العمليات) مبني على سجل تدقيق الإدارة (GET /admin/logs): كل إجراء نفذه مشرف، الأحدث أولاً، مع من نفذه والحساب المعني (رابط لتبويب السجل) ونوع العنصر والتاريخ، وفلتر حسب نوع الإجراء وصفحات؛ والضغط على صف يفتح تفاصيله. وبطاقة «اخر الانشطة» في الرئيسية تعرض أحدث أربعة من نفس الإجراءات وتربط إلى هنا.",
+        en: "Deals, Notifications, Content and Settings are still scaffolds, so they're no longer linked from the side menu (their URLs still load their placeholder). Roles (/roles) is now «فريق الإدارة والأدوار» (story admin-team-roles). /logs (سجل العمليات) is built on the admin audit log (GET /admin/logs): every admin action, newest first, with who did it, the account it was about (a link to its السجل tab), the item type and date, a filter by action type and paging; a row opens its details. The dashboard's «اخر الانشطة» shows the four newest of the same actions and links here.",
+        ar: "الصفقات والإشعارات والمحتوى والإعدادات لا تزال هياكل، فلم تعد مرتبطة في القائمة الجانبية (عناوينها لا تزال تفتح حالتها الفارغة). أما الأدوار (/roles) فصارت «فريق الإدارة والأدوار» (قصة admin-team-roles). و/logs (سجل العمليات) مبني على سجل تدقيق الإدارة (GET /admin/logs): كل إجراء نفذه مشرف، الأحدث أولاً، مع من نفذه والحساب المعني (رابط لتبويب السجل) ونوع العنصر والتاريخ، وفلتر حسب نوع الإجراء وصفحات؛ والضغط على صف يفتح تفاصيله. وبطاقة «اخر الانشطة» في الرئيسية تعرض أحدث أربعة من نفس الإجراءات وتربط إلى هنا.",
       },
       acceptanceCriteria: {
         en: [
@@ -1410,7 +1490,7 @@ export const admin: DocSection = {
           "فلتر نوع الإجراء = تغيير الباقة: تبقى تغييرات الباقات فقط.",
         ],
       },
-      updatedIn: "fix/admin-no-mock-data",
+      updatedIn: "feat/admin-roles-audit",
     },
     {
       id: "admin-no-mock-data",
@@ -1617,32 +1697,36 @@ export const admin: DocSection = {
       },
       priority: "P0",
       story: {
-        en: "QA bug: the dialog only waited and closed with a success toast; nothing reached the user, and «ارسال اشعار جماعي» opened it for the first selected user only. It now sends through POST /admin/users/notify, to one user (a row's ⋮ or the user's page) or every selected user: the message goes into their notifications in the app, as a push to each phone they're signed in on, and by email when they have one. A failed send keeps the dialog open with the reason. Each user sent to is recorded in سجل العمليات (USER_NOTIFIED). The admin's text is escaped in the email.",
-        ar: "بلاغ QA: كانت النافذة تنتظر ثم تُغلق برسالة نجاح دون أن يصل شيء للمستخدم، و«ارسال اشعار جماعي» يفتحها لأول مستخدم محدد فقط. الآن ترسل عبر POST /admin/users/notify لمستخدم واحد (⋮ في الصف أو صفحة المستخدم) أو لكل المحددين: تصل الرسالة إلى إشعاراتهم في التطبيق، وكإشعار على كل جوال مسجّل الدخول، وبالبريد إن وُجد. عند الفشل تبقى النافذة مفتوحة مع السبب. كل مستخدم أُرسل له يُسجَّل في سجل العمليات (USER_NOTIFIED). نص المشرف يُهرَّب في البريد.",
+        en: "QA bug: the dialog only waited and closed with a success toast; nothing reached the user, and «ارسال اشعار جماعي» opened it for the first selected user only. It now sends through POST /admin/users/notify, to one user (a row's ⋮ or the user's page) or every selected user: the message goes into their notifications in the app, as a push to each phone they're signed in on, and by email when they have one. A failed send keeps the dialog open with the reason. Each user sent to is recorded in سجل العمليات (USER_NOTIFIED). The admin's text is escaped in the email. One send reaches at most 50 users (the portal selects at most one page, 10): more is refused before anything is sent, with 400 NOTIFY_TOO_MANY_RECIPIENTS «يمكن إرسال الإشعار إلى 50 مستخدماً كحد أقصى في المرة الواحدة (المحدد: N).», and a user listed twice gets it once. Messages to everyone belong to «رسائل بيوتنا الرسمية».",
+        ar: "بلاغ QA: كانت النافذة تنتظر ثم تُغلق برسالة نجاح دون أن يصل شيء للمستخدم، و«ارسال اشعار جماعي» يفتحها لأول مستخدم محدد فقط. الآن ترسل عبر POST /admin/users/notify لمستخدم واحد (⋮ في الصف أو صفحة المستخدم) أو لكل المحددين: تصل الرسالة إلى إشعاراتهم في التطبيق، وكإشعار على كل جوال مسجّل الدخول، وبالبريد إن وُجد. عند الفشل تبقى النافذة مفتوحة مع السبب. كل مستخدم أُرسل له يُسجَّل في سجل العمليات (USER_NOTIFIED). نص المشرف يُهرَّب في البريد. الإرسال الواحد يصل إلى 50 مستخدماً كحد أقصى (اللوحة تحدد صفحة واحدة على الأكثر، 10): وما زاد يُرفض قبل إرسال أي شيء بـ 400 NOTIFY_TOO_MANY_RECIPIENTS «يمكن إرسال الإشعار إلى 50 مستخدماً كحد أقصى في المرة الواحدة (المحدد: N).»، والمستخدم المكرر في القائمة يصله مرة واحدة. والرسائل للجميع مكانها «رسائل بيوتنا الرسمية».",
       },
       acceptanceCriteria: {
         en: [
           "Sending to a user signed in on Buyootna Beta: the push arrives and the message is in الإشعارات.",
           "Selecting 3 users and «ارسال اشعار جماعي»: the dialog says «إلى: 3 مستخدمين», and all 3 get it; the toast gives the count.",
           "With the API unreachable, the dialog stays open with «تعذر إرسال الإشعار»; nothing says it was sent.",
+          "POST /admin/users/notify with 51 different userIds: 400 NOTIFY_TOO_MANY_RECIPIENTS, and nobody gets anything (no notification, push, email or USER_NOTIFIED row); 50 are sent.",
         ],
         ar: [
           "الإرسال لمستخدم مسجّل في Buyootna Beta: يصل الإشعار على الجوال والرسالة في الإشعارات.",
           "تحديد 3 مستخدمين ثم «ارسال اشعار جماعي»: النافذة تقول «إلى: 3 مستخدمين» ويصل للثلاثة؛ ورسالة النجاح تذكر العدد.",
           "إذا تعذّر الوصول للـ API تبقى النافذة مفتوحة مع «تعذر إرسال الإشعار»؛ ولا شيء يقول إنه أُرسل.",
+          "POST /admin/users/notify بـ 51 معرّفاً مختلفاً: 400 NOTIFY_TOO_MANY_RECIPIENTS ولا يصل شيء لأحد (لا إشعار ولا دفع ولا بريد ولا صف USER_NOTIFIED)؛ و50 تُرسل.",
         ],
       },
       testScenarios: {
         en: [
           "On admin.dev, الأفراد › a Beta tester's ⋮ › إرسال إشعار; check the phone and الإشعارات.",
           "Select two users, «ارسال اشعار جماعي», then check سجل العمليات for two USER_NOTIFIED rows.",
+          "With an admin token on the dev server, POST /admin/users/notify with 51 made-up userIds — 400 with the 50 limit. Automated: admin-users.service.spec.ts.",
         ],
         ar: [
           "في admin.dev: الأفراد › ⋮ لمختبر Beta › إرسال إشعار؛ تحقق من الجوال والإشعارات.",
           "حدد مستخدمين، «ارسال اشعار جماعي»، ثم تحقق من صفّي USER_NOTIFIED في سجل العمليات.",
+          "برمز مشرف على خادم التطوير: POST /admin/users/notify بـ 51 معرّفاً وهمياً ← 400 مع حد الـ 50. آلياً: admin-users.service.spec.ts.",
         ],
       },
-      updatedIn: "fix/admin-send-notification",
+      updatedIn: "feat/official-reserved-names",
     },
     {
       id: "admin-activity-days",
@@ -1657,6 +1741,7 @@ export const admin: DocSection = {
       },
       acceptanceCriteria: {
         en: [
+          "Needs the «growth.analytics.view» permission (the built-in roles that have it: Owner, Admin, Analyst and View only): without it the menu item is hidden and GET /admin/analytics/activity answers 403.",
           "On the day it ships: the banner gives that day, today's row says «(حتى الآن)», and weekly / monthly / stickiness show «—» with «السجل أقصر من 7 أيام» and «السجل أقصر من 28 يوماً».",
           "Use the app on Beta with two personas of one account: «يومياً» goes up by 1 under الحسابات and by 2 under الملفات.",
           "Use the admin panel only, with an admin account: no number changes.",
@@ -1664,6 +1749,7 @@ export const admin: DocSection = {
           "Days before the history started read «لا توجد بيانات: قبل بدء السجل», never 0.",
         ],
         ar: [
+          "تحتاج صلاحية «growth.analytics.view» (الأدوار الجاهزة التي تملكها: المالك والمدير العام والمحلل والمشاهدة فقط): بدونها يختفي البند من القائمة ويعيد GET /admin/analytics/activity الرمز 403.",
           "يوم الإطلاق: تذكر اللافتة ذلك اليوم، وصف اليوم يقول «(حتى الآن)»، والأسبوعي والشهري والالتصاق «—» مع «السجل أقصر من 7 أيام» و«السجل أقصر من 28 يوماً».",
           "استخدم التطبيق على Beta بملفين لحساب واحد: يزيد «يومياً» 1 في الحسابات و2 في الملفات.",
           "استخدم لوحة التحكم وحدها بحساب مشرف: لا يتغير أي رقم.",

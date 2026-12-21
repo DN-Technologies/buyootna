@@ -7,6 +7,7 @@ import type {
   ClientRequest,
 } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { CONTENT_TEXT, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { timeAgo } from '../constants';
 
@@ -26,7 +27,7 @@ function OpenPill() {
     <View className="h-5 w-7 items-center justify-center rounded-full bg-[#15304D]">
       <Image
         source={require('@/assets/icons/clients/arrow-open.svg')}
-        style={{ width: 17, height: 17 }}
+        style={{ width: 17, height: 17, ...MIRROR_IN_LTR }}
       />
     </View>
   );
@@ -43,7 +44,7 @@ function IconLine({ icon, text, color = '#4C4C4C', bold = false }: {
       <Image source={icon} style={{ width: 14, height: 14 }} />
       <Text
         className={`${bold ? 'font-cairo-semibold' : 'font-cairo-medium'} text-[14px]`}
-        style={{ writingDirection: 'rtl', color }}
+        style={{ ...TEXT_DIR, color }}
         numberOfLines={1}
       >
         {text}
@@ -72,14 +73,14 @@ export function RequestCard({
     >
       <View className="flex-row items-start justify-between gap-2">
         <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
           className="flex-1 font-cairo-bold text-[14px] text-[#111111]"
           numberOfLines={1}
         >
           {request.title}
         </Text>
         <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[12px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo-medium text-[12px] text-[#6B6A6A]">
           {dayMonth(request.createdAt)}
         </Text>
       </View>
@@ -141,11 +142,11 @@ export function ClientInvoiceCard({
       <View className="flex-row items-start gap-3">
         <View className="flex-1 gap-2.5">
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#111111]">
             {invoice.invoiceNo}
           </Text>
           <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
             className="font-cairo-medium text-[13px] text-[#6B6A6A]"
             numberOfLines={1}
           >
@@ -154,7 +155,7 @@ export function ClientInvoiceCard({
         </View>
         <Text
           className="font-cairo-semibold text-[16px]"
-          style={{ writingDirection: 'rtl', color: cancelled ? '#A6A6A6' : '#15A72B' }}
+          style={{ ...TEXT_DIR, color: cancelled ? '#A6A6A6' : '#15A72B' }}
         >
           {formatMoney(invoice.total)}
         </Text>
@@ -163,7 +164,7 @@ export function ClientInvoiceCard({
       <View className="h-10 flex-row items-center justify-between">
         <Text
           className="font-cairo-medium text-[13px]"
-          style={{ writingDirection: 'rtl',
+          style={{ ...TEXT_DIR,
             color: cancelled ? '#9C1E28' : invoice.paidAt ? '#111111' : '#B97500',
           }}
         >
@@ -200,7 +201,7 @@ export function NoteCard({
             style={{ width: 18, height: 18 }}
           />
           <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
             className="shrink font-cairo-bold text-[14px] text-[#111111]"
             numberOfLines={1}
           >
@@ -215,14 +216,14 @@ export function NoteCard({
         </View>
       </View>
       <Text
-                style={{ writingDirection: 'rtl' }}
+                style={CONTENT_TEXT}
         className="font-cairo-medium text-[13px] leading-[19.5px] text-[#313131]"
         numberOfLines={3}
       >
         {note.body}
       </Text>
       <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+                style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
         {timeAgo(note.createdAt)}
       </Text>
     </TouchableOpacity>
@@ -242,7 +243,7 @@ export function SectionHeader({
   return (
     <View className="flex-row items-center justify-between px-4">
       <Text
-                style={{ writingDirection: 'rtl' }} className="font-almarai-bold text-[17px] text-[#111111]">{title}</Text>
+                style={TEXT_DIR} className="font-almarai-bold text-[17px] text-[#111111]">{title}</Text>
       {onSeeAll && (
         <TouchableOpacity
           testID={`${testID}-all`}
@@ -251,7 +252,7 @@ export function SectionHeader({
           className="h-7 justify-center pr-2"
         >
           <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#15304D]">
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#15304D]">
             عرض الكل
           </Text>
         </TouchableOpacity>

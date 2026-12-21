@@ -6,6 +6,7 @@ import ReviewsHeader from '@/shared/components/profile/ReviewsHeader';
 import ReviewsSummarySection from '@/shared/components/profile/ReviewsSummarySection';
 import { ReviewItem, ReviewSummary } from '@/shared/components/profile/types';
 import { useReviewReport } from '@/shared/hooks/useReviewReport';
+import { t } from '@/shared/i18n';
 import type { WorkingDay } from '@/shared/utils/workingHours';
 
 interface OfficeAboutTabProps {
@@ -77,7 +78,7 @@ export default function OfficeAboutTab({
           className="mt-6 self-center rounded-full border border-gray-200 bg-white px-6 py-2.5"
         >
           <Text className="font-cairo-semibold text-xs text-[#111111]">
-            عرض المزيد
+            {t('office.showMore')}
           </Text>
         </TouchableOpacity>
       )}

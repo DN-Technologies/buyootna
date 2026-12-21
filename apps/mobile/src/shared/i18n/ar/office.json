@@ -1,0 +1,28 @@
+{
+  "showMore": "عرض المزيد",
+  "startChat": "ابدأ المحادثة",
+  "call": "اتصال",
+  "properties_other": "{{count}} عقارات",
+  "latestAd": "اخر الاعلانات {{latest}}",
+  "noReviewsYet": "لا توجد تقييمات بعد",
+  "openOnMap": "افتح {{address}} على الخريطة",
+  "ads": "الاعلانات",
+  "services": "الخدمات",
+  "responseTime": "سرعة الرد",
+  "shareProfile": "مشاركة الملف الشخصي",
+  "reportOffice": "إبلاغ عن المكتب",
+  "unblockOffice": "إلغاء حظر المكتب",
+  "blockOffice": "حظر المكتب",
+  "about": "عن المكتب",
+  "licenseNo": "رقم الرخصة {{licenseNumber}}",
+  "workingHours": "مواعيد العمل",
+  "noAds": "لا توجد إعلانات حالياً لهذا المكتب",
+  "sample": {
+    "sales": "بيع وتأجير العقارات",
+    "salesDescription": "تسويق وإدارة العقارات السكنية والتجارية في جميع مناطق الكويت.",
+    "consulting": "استشارات عقارية",
+    "consultingDescription": "تقديم دراسات واستشارات متخصصة للسوق العقاري."
+  },
+  "storiesOf": "قصص {{name}}",
+  "reviewsInBrackets_other": "({{count}} تقييم)"
+}

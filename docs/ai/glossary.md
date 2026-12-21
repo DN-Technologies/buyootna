@@ -36,3 +36,36 @@ Domain terms in this codebase likely to confuse a fresh session.
   mobile side, not real foreign keys to a `Governorate`/`Area` table.
   Existing, deliberate precedent — see
   [`architecture.md`](./architecture.md).
+
+## English wording (app and website)
+
+The English used for Arabic product terms, so every screen says the same
+thing. Draft until the owner has reviewed it. The app's text lives under
+named English keys (`t('settings.language.title')`), with the Arabic in
+`apps/mobile/src/shared/i18n/ar/` and this English in `en/`.
+
+| Arabic | English |
+|---|---|
+| بيوتنا | Buyootna |
+| إعلان / إعلانات | Ad / Ads |
+| للبيع، للإيجار، للبدل | For sale, For rent, For exchange |
+| مكتب عقاري | Real estate office |
+| شركة | Company |
+| الباقات | Plans |
+| رصيد الحساب | Account balance |
+| طلب عرض سعر | Quote request |
+| التخصص | Specialty |
+| معرض الأعمال | Portfolio |
+| قائمة العملاء | Clients |
+| العملاء المحتملون | Leads |
+| موعد معاينة | Viewing appointment |
+| القصص | Stories |
+| موثق | Verified |
+| محافظة / منطقة | Governorate / Area |
+| د.ك | KWD |
+
+Kuwait's place names (`en/locations.json`): governorates as officially
+written in English (Capital, Hawalli, Al Ahmadi, Al Jahra, Al Farwaniyah,
+Mubarak Al-Kabeer); areas in their common spelling without «Al» (Salmiya,
+Jabriya, Rumaithiya), with «Al-» inside people's names (Jaber Al-Ahmad City,
+Abdullah Al-Salem).

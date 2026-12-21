@@ -42,6 +42,9 @@ import {
 import { QuestionsInboxService } from './questions/questions-inbox.service';
 import { QuestionsNotifier } from './questions/questions.notifier';
 import { QuestionsService } from './questions/questions.service';
+import { ScheduledStoriesService } from './scheduling/scheduled-stories.service';
+import { SchedulingController } from './scheduling/scheduling.controller';
+import { StorySchedulerService } from './scheduling/story-scheduler.service';
 import { SegmentsController } from './segments/segments.controller';
 import { SegmentsService } from './segments/segments.service';
 import { ViewingsController } from './viewings/viewings.controller';
@@ -77,6 +80,7 @@ import { ViewingsService } from './viewings/viewings.service';
     SegmentsController,
     MatchingController,
     MatchingInsightsController,
+    SchedulingController,
   ],
   providers: [
     ClientListsService,
@@ -98,6 +102,8 @@ import { ViewingsService } from './viewings/viewings.service';
     SegmentsService,
     MatchingService,
     MatchingInsightsService,
+    ScheduledStoriesService,
+    StorySchedulerService,
     BusinessStoriesGuard,
   ],
 })

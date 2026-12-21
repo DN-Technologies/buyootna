@@ -7,6 +7,7 @@ import { SmallBadge } from '@/features/company-clients/components/ClientCandidat
 import ClientSheet from '@/features/company-clients/components/ClientSheet';
 import { formatDay } from '@/features/service-invoices/format';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface Props {
   requests: InvoiceableClient[];
@@ -51,11 +52,11 @@ function Row({
       )}
       <View className="flex-1 gap-1">
         <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#111111]" numberOfLines={1}>
+                style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#111111]" numberOfLines={1}>
           {title}
         </Text>
         <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">{sub}</Text>
+                style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">{sub}</Text>
       </View>
       {badge && <SmallBadge {...badge} />}
     </TouchableOpacity>

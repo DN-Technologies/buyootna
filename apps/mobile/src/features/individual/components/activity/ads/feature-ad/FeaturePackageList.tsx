@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { FeaturePackage } from '@/shared/api/payments.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FeaturePackageOption from './FeaturePackageOption';
 
@@ -27,7 +28,7 @@ export default function FeaturePackageList({
     <>
       <Text
         className="mb-3 font-cairo-medium text-[14px] leading-[1.5] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         اختر الباقة المناسبة لك
       </Text>

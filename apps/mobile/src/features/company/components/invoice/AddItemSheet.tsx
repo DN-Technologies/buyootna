@@ -12,13 +12,13 @@ import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { showAlert } from '@/shared/utils/alert';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FieldLabel from './FieldLabel';
 import type { InvoiceItem } from './InvoiceItemsStep';
 
 const inputClassName =
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  'h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
+  `h-[46px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`;
 
 interface AddItemSheetProps {
   /** Called with a validated item when the user presses اضافة. */
@@ -107,7 +107,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                   placeholder="اكتب اسم الخدمة او الخامة"
                   placeholderTextColor="#979797"
                   className={inputClassName}
-                  style={{ writingDirection: 'rtl' }}
+                  style={CONTENT_TEXT}
                 />
               </View>
 
@@ -121,7 +121,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                   placeholderTextColor="#979797"
                   keyboardType="decimal-pad"
                   className={inputClassName}
-                  style={{ writingDirection: 'rtl' }}
+                  style={CONTENT_TEXT}
                 />
               </View>
 
@@ -160,7 +160,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                   <Text
                     testID="invoice-item-total"
                     className={`font-cairo text-[14px] ${total > 0 ? 'text-[#111111]' : 'text-[#979797]'}`}
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     {total > 0
                       ? `${formatNumber(total)} د.ك`

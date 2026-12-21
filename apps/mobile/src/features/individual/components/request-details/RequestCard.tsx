@@ -1,6 +1,8 @@
 import { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export const CARD_BORDER = '#ECECEC';
 
 /** Figma card: #FEFEFE, 1px #ECECEC, radius 6, padding 14. */
@@ -38,7 +40,7 @@ export function RequestSectionCard({
     <RequestCard>
       <Text
         className="font-cairo-semibold text-[13px] leading-[16px]"
-        style={{ color: muted ? '#A0A0A0' : '#6B6A6A', writingDirection: 'rtl' }}
+        style={{ color: muted ? '#A0A0A0' : '#6B6A6A', ...TEXT_DIR }}
       >
         {title}
       </Text>

@@ -2,6 +2,8 @@ import { Feather, FontAwesome } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ReviewItem } from './types';
 
@@ -36,7 +38,7 @@ export default function ReviewCardItem({
             <Text
               testID={`review-name-${item.id}`}
               className="font-cairo-semibold text-[14px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {item.userName}
             </Text>
@@ -61,7 +63,7 @@ export default function ReviewCardItem({
       {!!item.comment && (
         <Text
           className="mt-3 font-cairo text-[14px] leading-6 text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {item.comment}
         </Text>
@@ -115,7 +117,7 @@ export default function ReviewCardItem({
             className="ml-auto flex-row items-center gap-1"
           >
             <Feather name="flag" size={14} color="#94A3B8" />
-            <Text className="font-cairo text-xs text-[#94A3B8]">إبلاغ</Text>
+            <Text className="font-cairo text-xs text-[#94A3B8]">{t('profile.report')}</Text>
           </TouchableOpacity>
         )}
       </View>

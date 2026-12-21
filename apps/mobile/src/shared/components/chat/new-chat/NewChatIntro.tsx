@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface NewChatIntroProps {
   name: string;
@@ -99,7 +100,7 @@ export default function NewChatIntro({
         <Feather name="shield" size={14} color="#64748B" style={{ marginTop: 3 }} />
         <Text
           className="shrink font-cairo text-[12px] leading-[19px] text-[#64748B]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.
         </Text>

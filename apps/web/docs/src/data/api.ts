@@ -9,6 +9,92 @@ export const api: DocSection = {
   },
   stories: [
     {
+      id: "api-admin-permissions",
+      title: {
+        en: "Admin roles and permissions, checked on the server for every /admin route",
+        ar: "أدوار المشرفين وصلاحياتهم، يتحقق منها الخادم في كل مسار /admin",
+      },
+      priority: "P0",
+      story: {
+        en: "Tables AdminRole (key, name, permissions[], isSystem) and AdminRoleAssignment (userId, roleId, grantedById; onDelete Restrict on the user), migration 20261222100000_admin_roles_audit (additive). Permission keys are a fixed list in code (`area.action`, 29 keys: admin-permissions.ts; growth.analytics.view is for GET /admin/analytics/*); unknown keys in a role grant nothing; the Owner holds every key. The migration seeds nine roles (المالك، مدير عام، مشرف المحتوى، مراجع التوثيق، المالية، الدعم، محلل، مشاهدة فقط، مسؤول الفريق) and makes every isAdmin account Owner, so nothing changes until roles are assigned (provisional, decision D2). AdminApi() now runs AuthGuard('jwt') → AdminGuard (isAdmin) → AdminPermissionsGuard: each route names its permission with @RequirePermission; a route without one is refused (403), and admin-route-permissions.spec.ts fails the build on it. Missing permission: 403 { code: ADMIN_PERMISSION_REQUIRED, required: [...] }. Rights are cached 30 s per admin and cleared on a role change. New: GET /admin/me (any admin: roles, permissions, isOwner), GET /admin/team and GET /admin/roles (team.view), PUT /admin/team/:userId/roles { roleKeys } (team.manage, and the caller must be an Owner; 409 LAST_OWNER if no Owner would remain; 400 for an unknown role or a non-admin account; audited in the same transaction with before/after). Kill switch: ADMIN_PERMISSIONS_ENFORCED=false in the server's .env lets any admin through tagged routes (as before roles); untagged routes stay refused. The dev seed and the testing portal's wipe give their admin the Owner role.",
+        ar: "جدولا AdminRole وAdminRoleAssignment (الترحيل 20261222100000_admin_roles_audit، إضافي فقط). مفاتيح الصلاحيات قائمة ثابتة في الكود (29 مفتاحاً بصيغة المجال.الإجراء)، والمفتاح غير المعروف في دور لا يمنح شيئاً، والمالك يملك كل المفاتيح. الترحيل ينشئ تسعة أدوار ويجعل كل حساب مشرف مالكاً، فلا يتغير شيء حتى تُسند الأدوار (مؤقت حتى القرار D2). وصار AdminApi() يمرر كل طلب على JWT ثم isAdmin ثم AdminPermissionsGuard: كل مسار يسمي صلاحيته بـ@RequirePermission، والمسار بلا صلاحية يُرفض (403) واختبار admin-route-permissions.spec.ts يفشل بسببه. ونقص الصلاحية: 403 بالرمز ADMIN_PERMISSION_REQUIRED. والجديد: GET /admin/me لكل مشرف، وGET /admin/team وGET /admin/roles (team.view)، وPUT /admin/team/:userId/roles (team.manage والمنفذ مالك؛ 409 LAST_OWNER إن لم يبق مالك؛ 400 لدور غير معروف أو حساب غير مشرف؛ ويُسجل في المعاملة نفسها مع قبل وبعد). ومفتاح الطوارئ ADMIN_PERMISSIONS_ENFORCED=false في ملف .env للخادم يسمح لأي مشرف بالمسارات الموسومة كما كان قبل الأدوار. وبيانات التطوير ومسح بوابة الاختبار يعطيان مشرفهما دور المالك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "After migrate deploy: SELECT count(*) of Owner assignments equals the number of isAdmin accounts.",
+          "An Owner gets 200 on every /admin route they got 200 on before.",
+          "A Moderator gets 403 ADMIN_PERMISSION_REQUIRED on GET /admin/subscriptions and GET /admin/users/export, and 200 on GET /admin/reports.",
+          "An account made isAdmin after the migration gets 403 on every /admin route but GET /admin/me.",
+          "PUT /admin/team/:id/roles by a non-Owner: 403; removing the last Owner: 409 LAST_OWNER, nothing changed.",
+          "A role change takes effect on the target's next request.",
+          "A non-admin still gets 403 on all of /admin.",
+        ],
+        ar: [
+          "بعد الترحيل: عدد إسنادات المالك يساوي عدد حسابات المشرفين.",
+          "المالك يحصل على 200 في كل مسار /admin كان يحصل فيه على 200 من قبل.",
+          "مشرف المحتوى يحصل على 403 ADMIN_PERMISSION_REQUIRED في GET /admin/subscriptions وGET /admin/users/export، و200 في GET /admin/reports.",
+          "الحساب الذي صار مشرفاً بعد الترحيل يحصل على 403 في كل مسارات /admin عدا GET /admin/me.",
+          "PUT /admin/team/:id/roles من غير المالك: 403؛ وإزالة آخر مالك: 409 LAST_OWNER دون أي تغيير.",
+          "تغيير الدور يسري من طلب المشرف التالي.",
+          "غير المشرف ما زال يحصل على 403 في كل /admin.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: admin-route-permissions.spec.ts (every route tagged), admin-permissions.spec.ts (seed SQL equals the code), admin-permissions.guard.spec.ts, admin-access.service.spec.ts.",
+          "Dev server, curl with two admin tokens: Owner assigns moderator, then the moderator calls /admin/subscriptions (403) and /admin/reports (200).",
+        ],
+        ar: [
+          "آلياً: admin-route-permissions.spec.ts وadmin-permissions.spec.ts وadmin-permissions.guard.spec.ts وadmin-access.service.spec.ts.",
+          "خادم التطوير بـcurl ورمزي مشرفين: المالك يسند مشرف المحتوى، ثم يستدعي المشرف /admin/subscriptions (403) و/admin/reports (200).",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
+    {
+      id: "api-admin-audit-log",
+      title: {
+        en: "An admin audit log that can be trusted: append-only, hash-chained, written with the action",
+        ar: "سجل تدقيق للإدارة يمكن الوثوق به: إضافة فقط، بسلسلة تجزئة، ويُكتب مع الإجراء",
+      },
+      priority: "P0",
+      story: {
+        en: "Table AdminAuditEvent (seq, at, actorType, actorUserId, actorRoleKeys, ip, userAgent, action, targetType, targetId, targetUserId, reason, metadata, legacyLogId, prevHash, hash), plain ids with no foreign keys, so deleting a user deletes nothing from it. Database triggers: on INSERT, under a lock, seq, the server time (UTC), prevHash (the previous row's hash) and hash (SHA-256 over the row) are set, whatever the caller sent; UPDATE, DELETE and TRUNCATE are refused. admin_audit_verify() recomputes the chain; GET /admin/audit/verify returns { ok, checked, firstBrokenSeq, problem }. GET /admin/audit (audit.view): filters actorUserId, action, targetType, targetId, targetUserId, ip, from (inclusive), to (exclusive), page, limit ≤ 100, newest first. The migration copies every AdminActionLog row in (original time, legacyLogId); AdminActionLog is still written for its actions, so GET /admin/logs and the user's السجل tab are unchanged. New entries: ADMIN_SIGNED_IN and ADMIN_SIGN_IN_FAILED (any sign-in to an admin account, with IP), USERS_EXPORTED (before the CSV is sent: filters, rowCount; no entry, no file), ADMIN_ROLES_CHANGED, USER_DELETED (no name, email or phone kept). User status changes, deletes and role changes are written in the action's transaction: if the entry fails, the action is rolled back. Other actions are logged after the fact; a failed write no longer disappears: it is an error log line and a Sentry event. The testing portal's wipe keeps AdminRole and AdminAuditEvent.",
+        ar: "جدول AdminAuditEvent بمعرفات نصية بلا مفاتيح خارجية، فحذف مستخدم لا يحذف منه شيئاً. ومحفزات قاعدة البيانات: عند الإضافة، وتحت قفل، تُضبط seq ووقت الخادم (UTC) وتجزئة الصف السابق وتجزئة الصف (SHA-256) مهما أرسل المستدعي؛ وتُرفض UPDATE وDELETE وTRUNCATE. وadmin_audit_verify() تعيد حساب السلسلة، وGET /admin/audit/verify يعيد ok وعدد المفحوص وأول صف منقطع. وGET /admin/audit (audit.view) بفلاتر المنفذ والإجراء والعنصر والحساب والـIP والتاريخ، الأحدث أولاً. والترحيل ينسخ كل صفوف AdminActionLog (بوقتها الأصلي)، ويبقى AdminActionLog يُكتب لإجراءاته، فلا تتغير GET /admin/logs ولا تبويب السجل. والإدخالات الجديدة: دخول مشرف ومحاولة دخول فاشلة (مع الـIP)، وتصدير الحسابات (قبل إرسال الملف: الفلاتر وعدد الصفوف؛ بلا إدخال لا ملف)، وتغيير الأدوار، وحذف حساب (دون اسم أو بريد أو هاتف). وتغيير حالة الحساب والحذف وتغيير الأدوار تُكتب في معاملة الإجراء نفسها: إن فشل الإدخال أُلغي الإجراء. وباقي الإجراءات تُسجل بعد حدوثها، والفشل لم يعد صامتاً: سطر خطأ وحدث في Sentry. ومسح بوابة الاختبار يُبقي AdminRole وAdminAuditEvent.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "UPDATE, DELETE or TRUNCATE on \"AdminAuditEvent\" fails with «AdminAuditEvent is append-only».",
+          "GET /admin/audit/verify: ok true; after a row is changed with the trigger disabled (throwaway DB only), ok false with that row's seq.",
+          "Every AdminActionLog row before the migration is in GET /admin/audit with its original date.",
+          "GET /admin/users/export writes USERS_EXPORTED with the filters, rowCount and the caller's IP.",
+          "An admin sign-in writes ADMIN_SIGNED_IN with the IP; a wrong password on an admin account ADMIN_SIGN_IN_FAILED.",
+          "If the audit write fails during DELETE /admin/users/:id, the API answers 500 and the user still exists.",
+          "Parallel audited requests never fork the chain (each prevHash is used once).",
+        ],
+        ar: [
+          "أي UPDATE أو DELETE أو TRUNCATE على AdminAuditEvent يفشل برسالة append-only.",
+          "GET /admin/audit/verify يعيد ok؛ وبعد تعديل صف بتعطيل المحفز (على قاعدة تجريبية فقط) يعيد false برقم ذلك الصف.",
+          "كل صفوف AdminActionLog السابقة للترحيل موجودة في GET /admin/audit بتواريخها.",
+          "GET /admin/users/export يكتب USERS_EXPORTED بالفلاتر وعدد الصفوف والـIP.",
+          "دخول المشرف يكتب ADMIN_SIGNED_IN بالـIP، وكلمة مرور خاطئة لحساب مشرف تكتب ADMIN_SIGN_IN_FAILED.",
+          "إن فشلت كتابة السجل أثناء DELETE /admin/users/:id يرد الخادم 500 ويبقى المستخدم.",
+          "الطلبات المتوازية لا تفرّع السلسلة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: admin-audit-log.service.spec.ts, admin-users.service.spec.ts (status and delete in the transaction; a failed entry deletes nothing).",
+          "Dev server, after migrate deploy: export the users CSV, then GET /admin/audit?action=USERS_EXPORTED and GET /admin/audit/verify.",
+        ],
+        ar: [
+          "آلياً: admin-audit-log.service.spec.ts وadmin-users.service.spec.ts.",
+          "خادم التطوير بعد الترحيل: صدّر CSV الحسابات ثم GET /admin/audit?action=USERS_EXPORTED وGET /admin/audit/verify.",
+        ],
+      },
+      updatedIn: "feat/admin-roles-audit",
+    },
+    {
       id: "api-office-ad-settings",
       title: {
         en: "GET/PATCH /offices/me/ad-settings: an office's ad switches, and the ad expiry notice",
@@ -55,6 +141,7 @@ export const api: DocSection = {
           "PERCENT 0 = only testers; 100 = every signed-in account; the same account keeps its answer between calls.",
           "ON: true signed out too.",
           "A non-admin gets 403 on /admin/feature-flags; a bad key 400; a duplicate 409.",
+          "An admin needs flags.view to list flags and flags.edit to create or change one (403 ADMIN_PERMISSION_REQUIRED otherwise).",
           "Every create/change appears in سجل العمليات as «تعديل مفتاح ميزة».",
         ],
         ar: [
@@ -63,6 +150,7 @@ export const api: DocSection = {
           "النسبة 0 للمختبرين فقط و100 لكل المسجلين، والحساب نفسه يبقى على نتيجته.",
           "«مفعّل للجميع» يشمل غير المسجلين.",
           "غير المشرف يرد 403، والمفتاح غير الصالح 400، والمكرر 409.",
+          "المشرف يحتاج flags.view للعرض وflags.edit للإنشاء والتعديل (وإلا 403).",
           "كل تغيير يظهر في سجل العمليات.",
         ],
       },
@@ -76,7 +164,7 @@ export const api: DocSection = {
           "خادم التطوير: إنشاء مفتاح من admin.dev وتجربة /config/flags مسجلاً وغير مسجل.",
         ],
       },
-      updatedIn: "feat/feature-flags",
+      updatedIn: "feat/admin-roles-audit",
     },
     {
       id: "api-environment-health-and-dev-messaging",
@@ -2677,8 +2765,8 @@ export const api: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Behind the individual-providers flag: every /providers route answers 404 while it is off for the caller. GET /providers/trades lists the trades and their services (ids stored, Arabic labels shown). POST /providers/me adds a «مزود خدمة فردي» profile (new identity type PROVIDER) to the caller's account: name, main trade, up to 2 extra trades, services of those trades only, service areas (the six governorates or «جميع المحافظات»), experience, bio, working hours, «استقبال طلبات»; the terms must be accepted. It starts as DRAFT and isn't listed. One per account. With that profile active: PATCH /providers/me edits it (name and date of birth are locked once sent); POST /providers/me/avatar and /providers/me/portfolio (10 photos at most) upload public photos; POST /providers/me/identity-check takes the civil ID's front, back and a selfie, kept in private storage (never a public link, never sent back), with the 12-digit civil ID number (Arabic digits accepted), its expiry and the residency/work declaration. A civil ID already held by another provider is refused. POST /providers/me/submit sends the application (PENDING) once there are services, areas and a check. Admin review comes in step 3.",
-        ar: "خلف مفتاح individual-providers: كل مسارات /providers تعيد 404 ما دام مغلقاً للمستخدم. GET /providers/trades يعرض التخصصات وخدماتها (تُخزن المعرفات وتُعرض الأسماء العربية). POST /providers/me يضيف ملف «مزود خدمة فردي» (نوع هوية جديد PROVIDER) إلى حساب المستخدم: الاسم، التخصص الرئيسي، حتى تخصصين إضافيين، خدمات من تلك التخصصات فقط، مناطق الخدمة (المحافظات الست أو «جميع المحافظات»)، الخبرة، النبذة، أوقات العمل، «استقبال طلبات»، مع الموافقة على الشروط. يبدأ مسودة (DRAFT) ولا يظهر في القوائم، وواحد فقط لكل حساب. ومع تفعيل هذا الملف: PATCH /providers/me يعدّله (الاسم وتاريخ الميلاد يُقفلان بعد الإرسال)، وPOST /providers/me/avatar و/providers/me/portfolio (10 صور كحد أقصى) لرفع صور عامة، وPOST /providers/me/identity-check يأخذ وجه البطاقة المدنية وظهرها وصورة سلفي في تخزين خاص (بلا رابط عام ولا تُعاد في الردود) مع الرقم المدني من 12 رقماً (تُقبل الأرقام العربية) وتاريخ انتهائها والإقرار بسريان الإقامة وحق العمل. ويُرفض رقم مدني مسجل لمزود آخر. وPOST /providers/me/submit يرسل الطلب (PENDING) متى وُجدت خدمات ومناطق وتحقق. مراجعة الإدارة في الخطوة 3.",
+        en: "Behind the individual-providers flag: every /providers route answers 404 while it is off for the caller. GET /providers/trades lists the trades and their services (ids stored, Arabic labels shown). POST /providers/me adds a «مزود خدمة فردي» profile (new identity type PROVIDER) to the caller's account: name, main trade, up to 2 extra trades, services of those trades only, service areas (the six governorates or «جميع المحافظات»), experience, bio, working hours, «استقبال طلبات»; the terms must be accepted. It starts as DRAFT and isn't listed. One per account. With that profile active: PATCH /providers/me edits it (name and date of birth are locked once sent); POST /providers/me/avatar and /providers/me/portfolio (10 photos at most) upload public photos; POST /providers/me/identity-check takes the civil ID's front, back and a selfie, kept in private storage (never a public link, never sent back), with the 12-digit civil ID number (Arabic digits accepted), its expiry and the residency/work declaration. A civil ID already held by another provider is refused. POST /providers/me/submit sends the application (PENDING) once there are services, areas and a check. Admin review comes in step 3. The account's personas (login, identity switch, GET /users/me, GET /identities) carry providerData { name, avatarUrl, status } for a PROVIDER persona, for the app's persona switcher and its home.",
+        ar: "خلف مفتاح individual-providers: كل مسارات /providers تعيد 404 ما دام مغلقاً للمستخدم. GET /providers/trades يعرض التخصصات وخدماتها (تُخزن المعرفات وتُعرض الأسماء العربية). POST /providers/me يضيف ملف «مزود خدمة فردي» (نوع هوية جديد PROVIDER) إلى حساب المستخدم: الاسم، التخصص الرئيسي، حتى تخصصين إضافيين، خدمات من تلك التخصصات فقط، مناطق الخدمة (المحافظات الست أو «جميع المحافظات»)، الخبرة، النبذة، أوقات العمل، «استقبال طلبات»، مع الموافقة على الشروط. يبدأ مسودة (DRAFT) ولا يظهر في القوائم، وواحد فقط لكل حساب. ومع تفعيل هذا الملف: PATCH /providers/me يعدّله (الاسم وتاريخ الميلاد يُقفلان بعد الإرسال)، وPOST /providers/me/avatar و/providers/me/portfolio (10 صور كحد أقصى) لرفع صور عامة، وPOST /providers/me/identity-check يأخذ وجه البطاقة المدنية وظهرها وصورة سلفي في تخزين خاص (بلا رابط عام ولا تُعاد في الردود) مع الرقم المدني من 12 رقماً (تُقبل الأرقام العربية) وتاريخ انتهائها والإقرار بسريان الإقامة وحق العمل. ويُرفض رقم مدني مسجل لمزود آخر. وPOST /providers/me/submit يرسل الطلب (PENDING) متى وُجدت خدمات ومناطق وتحقق. مراجعة الإدارة في الخطوة 3. وتحمل هويات الحساب (الدخول، تبديل الهوية، GET /users/me، GET /identities) providerData { name, avatarUrl, status } لهوية PROVIDER، لمبدّل الهويات في التطبيق ورئيسيتها.",
       },
       acceptanceCriteria: {
         en: [
@@ -2710,7 +2798,7 @@ export const api: DocSection = {
           "آلياً: providers.service.spec.ts.",
         ],
       },
-      updatedIn: "feat/providers-data",
+      updatedIn: "feat/providers-signup",
     },
     {
       id: "api-office-services",
@@ -2783,6 +2871,47 @@ export const api: DocSection = {
         ],
       },
       updatedIn: "feat/admin-activity-days",
+    },
+    {
+      id: "api-reserved-names",
+      title: {
+        en: "Names reserved for Buyootna («بيوتنا», \"Buyootna\", «دعم بيوتنا», «إدارة بيوتنا»)",
+        ar: "أسماء محجوزة لبيوتنا («بيوتنا» و\"Buyootna\" و«دعم بيوتنا» و«إدارة بيوتنا»)",
+      },
+      priority: "P1",
+      story: {
+        en: "Step 1 of «رسائل بيوتنا الرسمية»: no profile may pose as Buyootna's official account. A name is reserved when, after folding (Arabic presentation forms and full-width letters, case, diacritics, tatweel, invisible marks, alef/hamza/alef-maqsura/ta-marbuta forms, Persian and dotless Arabic look-alikes, Cyrillic/Greek look-alikes, leetspeak digits, letters repeated within a word, then spaces and punctuation removed), it is the brand (بيوتنا, or Latin b + up to two vowels + y + one or two vowels + tna/tnah: Buyootna, Buyutna, Beyootna, Bayootna, Buyoutna...) together with only official words (دعم، الدعم، فني، إدارة، فريق، خدمة، عملاء، رسمي/رسمية، حساب، تطبيق، منصة، مساعدة، مسؤول، مشرف، موظف، تواصل، اتصال، مركز، إشعارات، أخبار، إعلانات، رسائل، من، و، ل; support, team, admin, administration, management, manager, official, help, helpdesk, care, customer(s), service(s), app, staff, news, info, contact, the, and, of) and generic business types (شركة، مكتب، مؤسسة، عقارات، عقاري/عقارية، للعقارات; company, office, realty, real estate, properties, property, group), in any order. So «شركة بيوتنا», «مكتب بيوتنا العقاري», «بيوتنا للعقارات» and \"Buyootna Realty\" are refused. A name with a distinctive word of its own, such as a place (عقارات بيوتنا الكويت، بيوتنا الخالدية), stays allowed, as does the app's default «مستخدم بيوتنا». Refused with 400 RESERVED_NAME «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» on: individual sign-up (POST /users/register/individual, before any code is sent), company and office sign-up (before any upload or code), adding an individual, company or office profile, the shared company/office create (direct sign-up step 2), PATCH /users/profile, PATCH /identities/:id, POST and PATCH /providers (individual providers), and the admin's «إضافة فرد». Keeping the name already on file is never refused, so an existing profile with such a name still saves the rest; nobody is renamed. `pnpm --filter api reserved-names:report` (or `node dist/src/scripts/reserved-names-report.js` in the API container) lists existing matches from User, IndividualIdentityData, CompanyIdentityData, OfficeIdentityData and ProviderIdentityData over a read-only connection.",
+        ar: "الخطوة 1 من «رسائل بيوتنا الرسمية»: لا يجوز لأي ملف أن ينتحل حساب بيوتنا الرسمي. يُعد الاسم محجوزاً إذا كان، بعد التوحيد (أشكال العرض العربية والحروف العريضة، وحالة الأحرف، والتشكيل، والتطويل، والعلامات الخفية، وأشكال الألف والهمزة والألف المقصورة والتاء المربوطة، والحروف الفارسية والعربية غير المنقوطة الشبيهة، والحروف الكيريلية واليونانية الشبيهة، والأرقام البديلة، والحرف المكرر داخل الكلمة، ثم حذف المسافات وعلامات الترقيم)، هو العلامة (بيوتنا، أو بالحروف اللاتينية b ثم حتى حرفي علة ثم y ثم حرف علة أو اثنان ثم tna/tnah: Buyootna وBuyutna وBeyootna وBayootna وBuyoutna...) مع كلمات رسمية فقط (دعم، الدعم، فني، إدارة، فريق، خدمة، عملاء، رسمي/رسمية، حساب، تطبيق، منصة، مساعدة، مسؤول، مشرف، موظف، تواصل، اتصال، مركز، إشعارات، أخبار، إعلانات، رسائل، من، و، ل؛ وsupport وteam وadmin وadministration وmanagement وmanager وofficial وhelp وhelpdesk وcare وcustomer(s) وservice(s) وapp وstaff وnews وinfo وcontact وthe وand وof) وأنواع الأنشطة العامة (شركة، مكتب، مؤسسة، عقارات، عقاري/عقارية، للعقارات؛ وcompany وoffice وrealty وreal estate وproperties وproperty وgroup) بأي ترتيب. فتُرفض «شركة بيوتنا» و«مكتب بيوتنا العقاري» و«بيوتنا للعقارات» و\"Buyootna Realty\". ويبقى مسموحاً الاسم الذي فيه كلمة مميزة خاصة به، كاسم مكان (عقارات بيوتنا الكويت، بيوتنا الخالدية)، وكذلك الاسم الافتراضي «مستخدم بيوتنا». الرفض 400 RESERVED_NAME «هذا الاسم محجوز لبيوتنا، يرجى اختيار اسم آخر» في: تسجيل الفرد (POST /users/register/individual، قبل إرسال أي رمز)، وتسجيل الشركة والمكتب (قبل أي رفع أو رمز)، وإضافة ملف فرد أو شركة أو مكتب، والإنشاء المشترك للشركة والمكتب (الخطوة 2 من التسجيل المباشر)، وPATCH /users/profile، وPATCH /identities/:id، وPOST وPATCH /providers (مقدمو الخدمة الأفراد)، و«إضافة فرد» في لوحة الإدارة. إبقاء الاسم المحفوظ لا يُرفض أبداً، فالملف الحالي الذي يحمل اسماً كهذا يحفظ بقية بياناته؛ ولا يُعاد تسمية أحد. ويعرض `pnpm --filter api reserved-names:report` (أو `node dist/src/scripts/reserved-names-report.js` في حاوية الـ API) المطابقات الحالية من User وIndividualIdentityData وCompanyIdentityData وOfficeIdentityData وProviderIdentityData عبر اتصال للقراءة فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Sign-up, add-profile and edit-profile with «بيوتنا», \"BUYOOTNA\", «دعم بيوتنا», «إدارة بيوتنا», «بيـوتنا», «بَيُوتَنَا», «Buyootna Support» or «بيوتنا الرسمية»: 400 RESERVED_NAME, and nothing is saved, uploaded or sent.",
+          "«شركة بيوتنا», «مكتب بيوتنا» and \"Buyootna Realty\" are refused the same way.",
+          "«مستخدم بيوتنا», «عقارات بيوتنا الكويت» and «بيوتنا الخالدية» are accepted.",
+          "A profile already named «بيوتنا» saves its bio with the same name; changing it to «دعم بيوتنا» is refused.",
+          "The report lists matching names and changes nothing.",
+        ],
+        ar: [
+          "التسجيل وإضافة ملف وتعديل الملف باسم «بيوتنا» أو \"BUYOOTNA\" أو «دعم بيوتنا» أو «إدارة بيوتنا» أو «بيـوتنا» أو «بَيُوتَنَا» أو «Buyootna Support» أو «بيوتنا الرسمية»: 400 RESERVED_NAME، ولا يُحفظ أو يُرفع أو يُرسل شيء.",
+          "تُرفض بالطريقة نفسها «شركة بيوتنا» و«مكتب بيوتنا» و\"Buyootna Realty\".",
+          "تُقبل الأسماء «مستخدم بيوتنا» و«عقارات بيوتنا الكويت» و«بيوتنا الخالدية».",
+          "الملف المسمى «بيوتنا» مسبقاً يحفظ نبذته بالاسم نفسه؛ وتغييره إلى «دعم بيوتنا» يُرفض.",
+          "التقرير يعرض الأسماء المطابقة ولا يغيّر شيئاً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server: POST /users/register/individual { name: \"دعم بيوتنا\" } — 400 RESERVED_NAME and no OTP arrives; repeat with «مستخدم بيوتنا» — the OTP is sent.",
+          "PATCH /users/profile and PATCH /identities/:id with { name: \"Buyootna\" } — 400; with the current name — 200.",
+          "On the dev server's API container: node dist/src/scripts/reserved-names-report.js — the list (or «none»). Automated: reserved-names.spec.ts, reserved-names-report.spec.ts and the service specs.",
+        ],
+        ar: [
+          "على خادم التطوير: POST /users/register/individual { name: \"دعم بيوتنا\" } ← 400 RESERVED_NAME ولا يصل رمز؛ وكرر بـ«مستخدم بيوتنا» ← يُرسل الرمز.",
+          "PATCH /users/profile وPATCH /identities/:id بـ { name: \"Buyootna\" } ← 400؛ وبالاسم الحالي ← 200.",
+          "في حاوية الـ API على خادم التطوير: node dist/src/scripts/reserved-names-report.js ← القائمة (أو «none»). آلياً: reserved-names.spec.ts وreserved-names-report.spec.ts ومواصفات الخدمات.",
+        ],
+      },
+      updatedIn: "feat/official-reserved-names",
     },
   ],
 };

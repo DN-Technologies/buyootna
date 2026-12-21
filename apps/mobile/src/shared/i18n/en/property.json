@@ -1,0 +1,41 @@
+{
+  "floor": "Floor",
+  "ground": "Ground",
+  "rentalStatus": "Rental status",
+  "landUse": "Land use",
+  "allocationStatus": "Allocation status",
+  "monthlyIncome": "Monthly income",
+  "cultivated": "Cultivated",
+  "built": "Built",
+  "forSale": "For sale",
+  "forRent": "For rent",
+  "forExchange": "For exchange",
+  "duplex": "Duplex",
+  "restHouse": "Rest house",
+  "residentialProperty": "Residential property",
+  "commercialProperty": "Commercial property",
+  "investmentProperty": "Investment property",
+  "industrialProperty": "Industrial property",
+  "coastalProperty": "Coastal property",
+  "privateHousing": "Private housing",
+  "otherAreas": "Other areas",
+  "apartmentsCount": "Number of apartments",
+  "unitsCount": "Number of units or shops",
+  "priceMustBeClear": "Under the Ministry of Commerce decision (December 2024), the price must be clear and fixed, with no words such as «حد», «سوم» or «مراجعة» added to it. Remove them from the ad's details.",
+  "posted": {
+    "justNow": "Just now",
+    "minutes": "{{diffMins}} min ago",
+    "hours": "{{diffHours}} h ago",
+    "days": "{{diffDays}} d ago",
+    "aWhileAgo": "A while ago"
+  },
+  "fallbackName": "Property",
+  "shareMessage": "Check out this property on Buyootna:\n{{title}}\nPrice: {{price}} KWD\nLocation: {{location}}\nLink: {{link}}",
+  "adUpdated": "The ad's details were updated.",
+  "dealTab": {
+    "sale": "Sale",
+    "rent": "Rent",
+    "exchange": "Exchange"
+  },
+  "governorateTitle": "{{label}} Governorate"
+}

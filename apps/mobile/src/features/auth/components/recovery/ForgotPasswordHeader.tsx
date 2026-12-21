@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { TouchableOpacity, View } from 'react-native';
 
 import AppLogo from '@/shared/components/ui/AppLogo';
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 interface ForgotPasswordHeaderProps {
   onBack: () => void;
@@ -21,7 +22,7 @@ export const ForgotPasswordHeader: React.FC<ForgotPasswordHeaderProps> = ({
         >
           <Image
             source={require('@/assets/icons/arrow-back.svg')}
-            style={{ width: 12, height: 16 }}
+            style={{ width: 12, height: 16, ...MIRROR_IN_LTR }}
           />
         </TouchableOpacity>
       </View>

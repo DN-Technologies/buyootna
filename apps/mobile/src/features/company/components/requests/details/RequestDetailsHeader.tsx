@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { BackChevronIcon, ThreeDotsMenuIcon } from './icons';
 
 export interface RequestDetailsHeaderProps {
@@ -25,14 +27,16 @@ export default function RequestDetailsHeader({
           className="size-[36px] items-center justify-center rounded-full"
           accessibilityLabel="الرجوع"
         >
-          <BackChevronIcon size={22} color="#111111" />
+          <View style={MIRROR_IN_LTR}>
+            <BackChevronIcon size={22} color="#111111" />
+          </View>
         </TouchableOpacity>
 
         {/* Center: Title (flex-1 text-center keeps it perfectly centered) */}
         <Text
           testID="request-details-title"
           className="flex-1 text-center font-cairo-semibold text-[18px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {title}
         </Text>

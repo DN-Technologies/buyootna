@@ -2,8 +2,11 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
+import { Platform } from 'react-native';
 
 import { ChatProposal, LocalAttachment } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
+import { showAlert } from '@/shared/utils/alert';
 import { proposalPreview } from '@/shared/utils/chatProposals';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -40,21 +43,46 @@ const fromImageAsset = (a: ImagePicker.ImagePickerAsset): LocalAttachment => ({
   kind: 'IMAGE',
 });
 
+type CameraMedia = 'images' | 'videos';
+
 /**
- * Opens the camera; null when cancelled or not allowed. Not allowed says so
- * and offers Settings: it used to do nothing at all (QA).
+ * Android's camera takes a photo OR records a video, never both from one
+ * screen, so it asks first. iOS's camera has its own photo/video switch.
+ */
+function askCameraMedia(): Promise<CameraMedia[] | null> {
+  if (Platform.OS === 'ios') return Promise.resolve(['images', 'videos']);
+  return new Promise((resolve) => {
+    showAlert(t('chat.camera.title'), undefined, [
+      { text: t('chat.camera.photo'), onPress: () => resolve(['images']) },
+      { text: t('chat.camera.video'), onPress: () => resolve(['videos']) },
+      { text: t('common.cancel'), style: 'cancel', onPress: () => resolve(null) },
+    ]);
+  });
+}
+
+/**
+ * Opens the camera for a photo or a video (up to 2 minutes); null when
+ * cancelled or not allowed. It used to take photos only (client, 2026-12-21).
+ * Not allowed says so and offers Settings: it used to do nothing at all (QA).
  */
 export async function takePhoto(): Promise<LocalAttachment[] | null> {
+  const mediaTypes = await askCameraMedia();
+  if (!mediaTypes) return null;
   const permission = await ImagePicker.requestCameraPermissionsAsync();
   if (!permission.granted) {
     showPermissionDenied('camera');
     return null;
   }
   const result = await ImagePicker.launchCameraAsync({
-    mediaTypes: ['images'],
+    mediaTypes,
     quality: 0.8,
+    videoMaxDuration: VIDEO_MAX_SECONDS,
+    // iOS records 1080p by default: 2 minutes of it is over the 100 MB limit
+    videoQuality: ImagePicker.UIImagePickerControllerQualityType.VGA640x480,
   });
   if (result.canceled) return null;
+  const asset = result.assets[0];
+  if (asset?.type === 'video') return [await fromVideoAsset(asset)];
   return result.assets.map(fromImageAsset);
 }
 
@@ -84,7 +112,11 @@ export async function pickVideo(): Promise<LocalAttachment[] | null> {
     quality: 0.7,
   });
   if (result.canceled) return null;
-  const asset = result.assets[0];
+  return [await fromVideoAsset(result.assets[0])];
+}
+
+/** A picked or recorded video, with its size and still image. */
+async function fromVideoAsset(asset: ImagePicker.ImagePickerAsset): Promise<LocalAttachment> {
   // The picker doesn't always report an exported video's size, and without
   // it the 100 MB limit was only found out by a failed upload
   const size = asset.fileSize ?? (await sizeOnDisk(asset.uri));
@@ -99,17 +131,15 @@ export async function pickVideo(): Promise<LocalAttachment[] | null> {
   } catch {
     // Sent without a still: the bubble shows a plain play tile
   }
-  return [
-    {
-      uri: asset.uri,
-      name: asset.fileName || `video-${Date.now()}.mp4`,
-      mimeType: asset.mimeType || 'video/mp4',
-      size,
-      kind: 'VIDEO',
-      durationMs: asset.duration ?? undefined,
-      thumbnailUri,
-    },
-  ];
+  return {
+    uri: asset.uri,
+    name: asset.fileName || `video-${Date.now()}.mp4`,
+    mimeType: asset.mimeType || 'video/mp4',
+    size,
+    kind: 'VIDEO',
+    durationMs: asset.duration ?? undefined,
+    thumbnailUri,
+  };
 }
 
 /**
@@ -169,7 +199,9 @@ export function uploadRefusal(error: unknown): string | null {
     ?.response;
   if (!response) return null;
   if (response.status === 413) {
-    return `حجم الملف أكبر من الحد المسموح به (${VIDEO_MAX_BYTES / MB} ميجابايت للفيديو)`;
+    return t('chat.attachments.uploadTooLarge', {
+      max: VIDEO_MAX_BYTES / MB,
+    });
   }
   const message = response.data?.message;
   if (response.status === 400 && typeof message === 'string' && message) return message;
@@ -179,20 +211,24 @@ export function uploadRefusal(error: unknown): string | null {
 /** Why these files can't be sent, or null when they're fine. */
 export function attachmentsProblem(files: LocalAttachment[]): string | null {
   if (files.length > MAX_CHAT_ATTACHMENTS) {
-    return `يمكن إرسال ${MAX_CHAT_ATTACHMENTS} ملفات كحد أقصى في المرة الواحدة`;
+    return t('chat.attachments.tooMany', {
+      max: MAX_CHAT_ATTACHMENTS,
+    });
   }
   for (const f of files) {
     const max = MAX_BYTES[f.kind];
     if (f.kind === 'VIDEO' && (f.durationMs ?? 0) > (VIDEO_MAX_SECONDS + 1) * 1000) {
-      return `مدة الفيديو أطول من الحد المسموح به (${VIDEO_MAX_SECONDS / 60} دقيقة)`;
+      return t('chat.attachments.videoTooLong', {
+        minutes: VIDEO_MAX_SECONDS / 60,
+      });
     }
     if (f.size && f.size > max) {
       return f.kind === 'VIDEO'
-        ? `حجم الفيديو يتجاوز الحد المسموح به (الحد الأقصى ${max / MB} ميجابايت)`
-        : `حجم ${f.name} أكبر من ${max / MB} ميجابايت`;
+        ? t('chat.attachments.videoTooLarge', { max: max / MB })
+        : t('chat.attachments.fileTooLarge', { name: f.name, max: max / MB });
     }
     if (f.kind === 'FILE' && !DOCUMENT_TYPES.includes(f.mimeType)) {
-      return 'نوع الملف غير مدعوم. المسموح: PDF و Word و Excel';
+      return t('chat.attachments.unsupportedType');
     }
   }
   return null;
@@ -249,25 +285,25 @@ export function lastMessagePreview(
     proposal?: ChatProposal | null;
   } | null,
 ): string {
-  if (!last) return 'بدء المحادثة';
+  if (!last) return t('chat.preview.start');
   if (last.type === 'LOCATION') {
     const label = last.locationLabel ?? last.location?.label;
-    return label ? `📍 ${label}` : '📍 موقع';
+    return label ? `📍 ${label}` : t('chat.preview.location');
   }
   if (last.type === 'APPOINTMENT' || last.type === 'OFFER') {
     return proposalPreview(last.proposal, last.type);
   }
-  if (last.type === 'VIDEO') return '🎥 فيديو';
+  if (last.type === 'VIDEO') return t('chat.preview.video');
   if (last.type === 'VOICE') {
     return last.attachmentDurationMs
-      ? `🎤 رسالة صوتية (${formatDuration(last.attachmentDurationMs)})`
-      : '🎤 رسالة صوتية';
+      ? t('chat.preview.voiceWithDuration', { duration: formatDuration(last.attachmentDurationMs) })
+      : t('chat.preview.voice');
   }
   const count = last.attachmentsCount ?? 0;
   if (last.type === 'FILE') {
-    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : 'ملف'}`;
+    return `📎 ${last.attachmentName ? readableFileName(last.attachmentName) : t('common.file')}`;
   }
-  if (last.type === 'IMAGE') return count > 1 ? `📷 ${count} صور` : '📷 صورة';
-  if (last.type === 'PROPERTY') return '🏠 مشاركة عقار';
+  if (last.type === 'IMAGE') return count > 1 ? t('chat.preview.photos', { count }) : t('chat.preview.photo');
+  if (last.type === 'PROPERTY') return t('chat.preview.property');
   return last.content || '';
 }

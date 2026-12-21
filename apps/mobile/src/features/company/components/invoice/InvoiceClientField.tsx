@@ -5,6 +5,7 @@ import ClientCandidatesList from '@/features/company-clients/components/ClientCa
 import { useClientCandidates } from '@/features/company-clients/hooks/useCompanyClients';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN_CLASS, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import FieldLabel from './FieldLabel';
 
@@ -45,8 +46,8 @@ export default function InvoiceClientField({
         placeholder={selectedName ?? 'اختر العميل'}
         placeholderTextColor="#979797"
         autoCapitalize="none"
-        className="h-[46px] w-full rounded-[8px] border-[0.5px] border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl', textAlign: 'right' }}
+        className={`h-[46px] w-full rounded-[8px] border-[0.5px] border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
+        style={INPUT_DIR}
       />
       {open && (
         <View
@@ -76,7 +77,7 @@ export default function InvoiceClientField({
             emptyText={query ? 'لا توجد نتائج' : 'لا يوجد عملاء تعاملت معهم بعد'}
           />
           <Text
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
             testID="invoice-client-dropdown-close"
             onPress={() => setOpen(false)}
             className="pt-2 text-center font-cairo-semibold text-[13px] text-[#15304D]"

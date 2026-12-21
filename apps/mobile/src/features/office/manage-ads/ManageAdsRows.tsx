@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import ServiceSwitch from '@/features/company/components/services/ServiceSwitch';
+import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export function ManageAdsSection({
   title,
@@ -15,7 +16,7 @@ export function ManageAdsSection({
     <View className="gap-2">
       <Text
         className="font-cairo-semibold text-[17px] leading-[25.5px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
@@ -39,7 +40,7 @@ export function ManageAdsSwitchRow({
     <View className="h-9 flex-row items-center justify-between">
       <Text
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
@@ -90,7 +91,7 @@ export function ManageAdsActionRow({
       </View>
       <Image
         source={require('@/assets/icons/manage-ads/chevron.svg')}
-        style={{ width: 14, height: 14 }}
+        style={{ width: 14, height: 14, ...MIRROR_IN_LTR }}
       />
     </TouchableOpacity>
   );

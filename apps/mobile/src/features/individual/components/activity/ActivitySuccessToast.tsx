@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Animated, Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface ActivitySuccessToastProps {
   visible: boolean;
   message: string;
@@ -43,14 +45,14 @@ export default function ActivitySuccessToast({
         <View className="items-start">
           <Text
             className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
-            style={{ writingDirection: 'rtl', letterSpacing: 0.28 }}
+            style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
           >
             {message}
           </Text>
           {subtitle && (
             <Text
               className="mt-0.5 font-cairo text-[12px] leading-[18px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {subtitle}
             </Text>

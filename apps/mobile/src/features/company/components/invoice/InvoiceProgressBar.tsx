@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface InvoiceProgressBarProps {
   /** Current wizard step (1-based). */
   step: number;
@@ -19,7 +21,7 @@ export default function InvoiceProgressBar({
     <View className="gap-[5px]">
       <Text
         className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         خطوة {totalSteps}/{step}
       </Text>

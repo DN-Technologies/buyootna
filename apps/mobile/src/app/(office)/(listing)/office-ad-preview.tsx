@@ -12,6 +12,7 @@ import PreviewImageGallery from '@/shared/components/add-listing/PreviewImageGal
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import SuccessModal from '@/shared/components/add-listing/SuccessModal';
 import { useSubmitListing } from '@/shared/hooks/properties/useSubmitListing';
+import { BACK_ARROW, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function OfficeAdPreviewScreen() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function OfficeAdPreviewScreen() {
           testID="preview-back-button"
           accessibilityLabel="رجوع"
         >
-          <Feather name="arrow-right" size={20} color="#111111" />
+          <Feather name={BACK_ARROW} size={20} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           معاينة الاعلان
@@ -78,7 +79,7 @@ export default function OfficeAdPreviewScreen() {
           {/* Subtitle matching Figma 4494:142685 */}
           <Text
             className="mb-4 font-cairo-medium text-[13px] text-[#8C8C8C]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             هذه معاينة لكيف سيظهر إعلانك للمستخدمين
           </Text>

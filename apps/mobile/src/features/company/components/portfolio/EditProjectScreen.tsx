@@ -18,6 +18,7 @@ import {
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -25,8 +26,7 @@ import { formatCreatedDate } from './portfolio.utils';
 import { useEditProject } from './useEditProject';
 
 const inputClassName =
-  // eslint-disable-next-line no-restricted-syntax -- rtl-ok: styles TextInputs (inputs are not swapped)
-  'w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 text-right font-cairo text-[14px] text-[#111111]';
+  `w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`;
 
 /** تعديل المشروع (Figma 4410:169654 / 8464:26503). */
 export default function EditProjectScreen({ projectId }: { projectId: string }) {
@@ -44,7 +44,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
           ) : (
             <Text
               className="pt-10 text-center font-cairo-semibold text-[14px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               المشروع غير موجود
             </Text>
@@ -67,13 +67,13 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                 <View className="flex-1 gap-3 py-[6px]">
                   <Text
                     className="font-cairo-semibold text-[14px] text-[#111111]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     حالة ظهور المشروع
                   </Text>
                   <Text
                     className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     إطفاء الزر يخفي المشروع مؤقتاً دون حذفه
                   </Text>
@@ -97,7 +97,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                   maxLength={100}
                   placeholderTextColor="#979797"
                   className={`h-[56px] ${inputClassName}`}
-                  style={{ writingDirection: 'rtl' }}
+                  style={CONTENT_TEXT}
                 />
               </View>
 
@@ -112,12 +112,12 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                     textAlignVertical="top"
                     maxLength={DESCRIPTION_MAX_LENGTH}
                     className={`min-h-[104px] pb-4 pt-4 ${inputClassName}`}
-                    style={{ writingDirection: 'rtl' }}
+                    style={CONTENT_TEXT}
                   />
                 </View>
                 <Text
                   className="font-cairo-medium text-[11px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
                 </Text>
@@ -128,7 +128,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                 <View className="gap-3">
                   <Text
                     className="font-cairo-medium text-[14px] text-black"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     الصور
                   </Text>
@@ -189,7 +189,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
 
             <Text
               className="font-cairo-medium text-[13px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               تاريخ الانشاء: {formatCreatedDate(project.createdAt)}
             </Text>

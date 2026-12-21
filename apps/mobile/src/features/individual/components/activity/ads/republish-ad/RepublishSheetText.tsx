@@ -1,5 +1,7 @@
 import { Text } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import type { RepublishMode } from './republishCredits';
 
 const description = (mode: RepublishMode, days: number) => {
@@ -25,7 +27,7 @@ export default function RepublishSheetText({
     <>
       <Text
         className="mb-2 text-center font-cairo-semibold text-[18px] leading-[24px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         إعادة نشر الإعلان؟
       </Text>
@@ -33,7 +35,7 @@ export default function RepublishSheetText({
         className={`w-[305px] text-center font-cairo-medium text-[14px] leading-[22px] text-[#7E7D7D] ${
           mode === 'multi' ? 'mb-4' : ''
         }`}
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {description(mode, days)}
       </Text>

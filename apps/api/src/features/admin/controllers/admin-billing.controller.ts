@@ -26,6 +26,7 @@ import {
 } from '../dto/admin-billing-filter.dto';
 import { ApiCommonErrors } from '../../../core/swagger/api-common-errors.decorator';
 import { AdminApi } from './admin-api.decorator';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 /** Wallets and plans, invoices, coupons, the plan catalogue and "feature this ad" packages. */
 @AdminApi()
@@ -33,6 +34,7 @@ export class AdminBillingController {
   constructor(private readonly adminService: AdminService) {}
 
   @Get('subscriptions')
+  @RequirePermission('billing.view')
   @ApiOperation({
     summary:
       "Every subscription, newest first: companies' paid/trial periods and individuals'/offices' ad-credit plans, with metrics and the plan names to filter by",
@@ -43,6 +45,7 @@ export class AdminBillingController {
   }
 
   @Get('invoices')
+  @RequirePermission('billing.view')
   @ApiOperation({
     summary:
       'Every invoice, newest first, with its owner persona and totals (paid revenue, counts by status)',
@@ -53,6 +56,7 @@ export class AdminBillingController {
   }
 
   @Get('users/:id/wallet')
+  @RequirePermission('billing.view')
   @ApiOperation({
     summary:
       "Get a user's ad-credit wallet: balances, active plan slots, and history",
@@ -67,6 +71,7 @@ export class AdminBillingController {
   }
 
   @Post('users/:id/plan')
+  @RequirePermission('billing.change_plan')
   @ApiOperation({
     summary: "Change a user's plan by creating a new active plan slot",
   })
@@ -81,6 +86,7 @@ export class AdminBillingController {
   }
 
   @Post('users/:id/exceptional-feature')
+  @RequirePermission('billing.change_plan')
   @ApiOperation({
     summary: "Grant a user's account exceptional/promotional features",
   })
@@ -95,6 +101,7 @@ export class AdminBillingController {
   }
 
   @Get('users/:id/invoices')
+  @RequirePermission('billing.view')
   @ApiOperation({ summary: "List a user's invoices" })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -106,6 +113,7 @@ export class AdminBillingController {
   }
 
   @Get('users/:id/coupons')
+  @RequirePermission('billing.view')
   @ApiOperation({ summary: "List a user's coupon-grant history" })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -114,6 +122,7 @@ export class AdminBillingController {
   }
 
   @Get('coupons')
+  @RequirePermission('billing.view')
   @ApiOperation({
     summary: 'Get available promotional discount coupons for user assignment',
   })
@@ -124,6 +133,7 @@ export class AdminBillingController {
   }
 
   @Get('plans')
+  @RequirePermission('plans.view')
   @ApiOperation({
     summary:
       'Every plan the app sells (active and hidden), with its packages and how often it was bought',
@@ -135,6 +145,7 @@ export class AdminBillingController {
   }
 
   @Patch('plans/:id')
+  @RequirePermission('plans.edit')
   @ApiOperation({
     summary:
       'Edit a plan: name, price, hidden/active, ads, days, images, featured days, priority, feature lines',
@@ -151,6 +162,7 @@ export class AdminBillingController {
   }
 
   @Get('company-plans')
+  @RequirePermission('plans.view')
   @ApiOperation({
     summary: 'Company subscriptions with their SMS invoice allowance',
   })
@@ -160,6 +172,7 @@ export class AdminBillingController {
   }
 
   @Patch('company-plans/:id')
+  @RequirePermission('plans.edit')
   @ApiOperation({
     summary:
       "Edit a company plan's SMS invoice allowance (messages per period); audit-logged",
@@ -175,6 +188,7 @@ export class AdminBillingController {
   }
 
   @Get('feature-packages')
+  @RequirePermission('plans.view')
   @ApiOperation({
     summary:
       'List every "feature this ad" package (active and inactive) with its price',
@@ -186,6 +200,7 @@ export class AdminBillingController {
   }
 
   @Post('feature-packages')
+  @RequirePermission('plans.edit')
   @ApiOperation({ summary: 'Add a "feature this ad" package' })
   @ApiResponse({ status: 201, description: 'The created package' })
   @ApiCommonErrors()
@@ -197,6 +212,7 @@ export class AdminBillingController {
   }
 
   @Patch('feature-packages/:id')
+  @RequirePermission('plans.edit')
   @ApiOperation({
     summary:
       'Edit a "feature this ad" package (price, label, days, order, or deactivate it)',
@@ -213,6 +229,7 @@ export class AdminBillingController {
   }
 
   @Get('discount-codes')
+  @RequirePermission('discounts.view')
   @ApiOperation({
     summary:
       'List every discount code (أكواد الخصم), active and inactive, with its uses',
@@ -224,6 +241,7 @@ export class AdminBillingController {
   }
 
   @Post('discount-codes')
+  @RequirePermission('discounts.edit')
   @ApiOperation({
     summary: "Create a discount code for the app's payment screen",
   })
@@ -237,6 +255,7 @@ export class AdminBillingController {
   }
 
   @Patch('discount-codes/:id')
+  @RequirePermission('discounts.edit')
   @ApiOperation({
     summary: 'Edit a discount code (value, limits, dates, or deactivate it)',
   })
@@ -252,6 +271,7 @@ export class AdminBillingController {
   }
 
   @Post('users/bulk/coupon')
+  @RequirePermission('billing.coupons')
   @ApiOperation({
     summary:
       'Grant a promotional discount coupon code to multiple user accounts',
@@ -269,6 +289,7 @@ export class AdminBillingController {
   }
 
   @Post('users/:id/coupon')
+  @RequirePermission('billing.coupons')
   @ApiOperation({
     summary: 'Grant a discount coupon code to a user account',
   })

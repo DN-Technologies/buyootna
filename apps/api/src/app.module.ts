@@ -45,6 +45,7 @@ import { ReviewsModule } from './features/reviews/reviews.module';
 import { AdminModule } from './features/admin/admin.module';
 import { AdminAnalyticsModule } from './features/admin/analytics/admin-analytics.module';
 import { AnalyticsModule } from './features/analytics/analytics.module';
+import { AdminAccessModule } from './features/admin/access/admin-access.module';
 import { IdentitiesModule } from './features/identities/identities.module';
 import { ReportsModule } from './features/reports/reports.module';
 import { CompaniesModule } from './features/company/companies/companies.module';
@@ -77,6 +78,8 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
       ],
     }),
     PrismaModule,
+    // Global: the admin permissions guard and the audit log, for every /admin controller
+    AdminAccessModule,
     HealthModule,
     FeatureFlagsModule,
     ObservabilityModule,

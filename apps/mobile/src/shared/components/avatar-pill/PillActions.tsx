@@ -4,6 +4,7 @@ import type { ViewStyle } from 'react-native';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import ChatIcon from './ChatIcon';
@@ -51,7 +52,7 @@ export default function PillActions({
         <TouchableOpacity
           testID="avatar-pill-chats"
           accessibilityRole="button"
-          accessibilityLabel="المحادثات"
+          accessibilityLabel={t('avatarPill.chats')}
           onPress={() => router.push(chatsHref)}
           className="items-center justify-center"
           style={{ width: ACTION_SIZE, height: ACTION_SIZE }}
@@ -71,7 +72,7 @@ export default function PillActions({
         <TouchableOpacity
           testID="avatar-pill-notifications"
           accessibilityRole="button"
-          accessibilityLabel="الإشعارات"
+          accessibilityLabel={t('avatarPill.notifications')}
           onPress={() => router.push('/notification-list')}
           className="items-center justify-center"
           style={{ width: ACTION_SIZE, height: ACTION_SIZE }}

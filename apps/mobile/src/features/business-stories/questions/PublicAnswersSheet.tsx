@@ -8,6 +8,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { PublicAnswer } from '@/shared/api/storyQuestions.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { QUESTIONS_TEXT } from './strings';
 import { usePublicAnswers } from './useStoryQuestions';
@@ -23,13 +24,13 @@ function AnswerCard({ item }: { item: PublicAnswer }) {
     <View testID={`public-answer-${item.id}`} className="gap-2 rounded-2xl bg-[#F8F8F8] p-3">
       <Text
         className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={CONTENT_TEXT}
       >
         {item.question}
       </Text>
       <Text
         className="text-left font-cairo text-[14px] leading-[22px] text-[#15304D]"
-        style={{ writingDirection: 'rtl' }}
+        style={CONTENT_TEXT}
       >
         {item.answer}
       </Text>
@@ -61,7 +62,7 @@ const PublicAnswersSheet = forwardRef<BottomSheetModal, Props>(({ storyId, onClo
       <Text
         testID="public-answers-title"
         className="px-4 pb-2 text-left font-cairo-semibold text-[16px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {QUESTIONS_TEXT.publicTitle}
       </Text>

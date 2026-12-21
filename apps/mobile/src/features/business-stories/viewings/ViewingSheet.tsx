@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { dayLabel, slotClock, VIEWINGS_TEXT } from './strings';
 import { useStoryViewing } from './useViewings';
@@ -85,7 +86,7 @@ const ViewingSheet = forwardRef<BottomSheetModal, Props>(
         <Text
           testID="viewing-none"
           className="text-left font-cairo text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {slots.data?.available ? VIEWINGS_TEXT.noSlots : VIEWINGS_TEXT.noHours}
         </Text>
@@ -104,7 +105,7 @@ const ViewingSheet = forwardRef<BottomSheetModal, Props>(
       <View className="gap-3">
         <Text
           className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {VIEWINGS_TEXT.pickDay}
         </Text>
@@ -124,7 +125,7 @@ const ViewingSheet = forwardRef<BottomSheetModal, Props>(
         </ScrollView>
         <Text
           className="text-left font-cairo-semibold text-[14px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {`${VIEWINGS_TEXT.pickTime} (${VIEWINGS_TEXT.kuwaitTime})`}
         </Text>
@@ -141,7 +142,7 @@ const ViewingSheet = forwardRef<BottomSheetModal, Props>(
         </View>
         <Text
           className="text-left font-cairo text-[12px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {VIEWINGS_TEXT.requestHint}
         </Text>

@@ -100,6 +100,9 @@ const config: ExpoConfig = {
     : './src/assets/images/icon.png',
   scheme: IS_BETA ? 'buyootnabeta' : 'buyootnamobile',
   userInterfaceStyle: 'automatic',
+  // The iOS permission texts in English. iOS picks by the phone's language
+  // for the app, not by the language chosen inside it
+  locales: { en: './src/shared/i18n/native/en.json' },
   newArchEnabled: true,
   ios: {
     supportsTablet: true,

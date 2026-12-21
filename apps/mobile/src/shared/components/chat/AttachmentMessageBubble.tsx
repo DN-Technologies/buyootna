@@ -13,6 +13,7 @@ import {
 } from '@/shared/utils/chatAttachments';
 import { cachedImageSource, stableMediaKey } from '@/shared/utils/chatMediaCache';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
+import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 interface AttachmentMessageBubbleProps {
   message: ChatMessage;
@@ -210,7 +211,7 @@ export default function AttachmentMessageBubble({
             className={`px-2 pt-1.5 text-left font-cairo-medium text-[14px] leading-6 ${
               onLight ? 'text-[#111111]' : 'text-white'
             }`}
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {message.content}
           </Text>

@@ -25,6 +25,7 @@ import {
   SALE_RENT_CATEGORIES,
 } from './homeFilter';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeFilterSheetProps {
   // The tab it opens on: the list showing on the home
@@ -46,15 +47,10 @@ const INPUT_TEXT = {
   fontFamily: 'Cairo_400Regular',
   fontSize: 14,
   color: '#111111',
-  textAlign: 'right' as const,
-  writingDirection: 'rtl' as const,
+  ...INPUT_DIR,
   letterSpacing: -0.408,
   paddingVertical: 0,
 };
-
-// Arabic text reads from the right: without this a label or placeholder
-// sat on the left of its column (the app's pattern, as in AdLevelSelector)
-const RTL = { writingDirection: 'rtl' as const };
 
 const withCommas = (value: string) =>
   value.replace(/[^\d]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -111,7 +107,7 @@ function PickerField({
 }) {
   return (
     <View className="flex-1" style={{ gap: 10 }}>
-      <Text className={LABEL} style={RTL}>
+      <Text className={LABEL} style={TEXT_DIR}>
         {label}
       </Text>
       <TouchableOpacity
@@ -123,7 +119,7 @@ function PickerField({
       >
         <Text
           numberOfLines={1}
-          style={RTL}
+          style={TEXT_DIR}
           className={`font-cairo text-[14px] leading-[21px] tracking-[-0.408px] ${
             value ? 'text-[#111111]' : 'text-[#979797]'
           }`}
@@ -154,7 +150,7 @@ function NumberField({
 }) {
   return (
     <View className="flex-1" style={{ gap: 10 }}>
-      <Text className={LABEL} style={RTL}>
+      <Text className={LABEL} style={TEXT_DIR}>
         {label}
       </Text>
       <View className={`${BOX} px-[16px]`}>
@@ -297,7 +293,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
           <View className="flex-row items-center justify-between py-[6px] pl-[10px] pr-[16px]">
             <Text
               className="font-cairo-semibold text-[18px] leading-[22px] text-[#111111]"
-              style={RTL}
+              style={TEXT_DIR}
             >
               تصفية البحث
             </Text>
@@ -406,7 +402,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
                   />
                 </View>
                 <View style={{ gap: 12 }}>
-                  <Text className={LABEL} style={RTL}>
+                  <Text className={LABEL} style={TEXT_DIR}>
                     الحالة
                   </Text>
                   <View className="flex-row" style={{ gap: 14 }}>
@@ -431,7 +427,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
 
             {(tab === 'sale' || tab === 'rent') && (
               <View style={{ gap: 12 }}>
-                <Text className={LABEL} style={RTL}>
+                <Text className={LABEL} style={TEXT_DIR}>
                   فئة العقار
                 </Text>
                 <View className="flex-row flex-wrap" style={{ rowGap: 10, columnGap: 8 }}>

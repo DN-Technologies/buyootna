@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { formatArabicDate } from '@/shared/utils/helpers/property';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { EDIT_ICONS } from './icons';
 
@@ -29,7 +30,7 @@ function ReadOnlyField({
     <View className="gap-3">
       <Text
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {label}
       </Text>
@@ -41,7 +42,7 @@ function ReadOnlyField({
         <Text
           numberOfLines={1}
           className="flex-1 font-cairo text-[14px] leading-[21px] text-[#979797]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {value || '—'}
         </Text>
@@ -73,7 +74,7 @@ export default function LicenseReadOnlySection({
     <View testID="license-section" className="gap-5">
       <Text
         className="font-cairo-bold text-[17px] leading-[25.5px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         الرخصة
       </Text>
@@ -99,7 +100,7 @@ export default function LicenseReadOnlySection({
       <View className="gap-3">
         <Text
           className="font-cairo-medium text-[14px] leading-[21px] text-black"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           الصورة
         </Text>
@@ -136,7 +137,7 @@ export default function LicenseReadOnlySection({
           )}
           <Text
             className="font-cairo-medium text-[12px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             صورة الرخصة تؤهلك لتوثيق حسابك
           </Text>

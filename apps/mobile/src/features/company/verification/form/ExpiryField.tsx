@@ -3,10 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CalendarClockIcon } from '@/assets/icons/more';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ExpiryDatePicker from '../ExpiryDatePicker';
 import { formatExpiryDate } from '../format';
-import { INPUT, RTL } from './styles';
+import { INPUT } from './styles';
 
 /** «تاريخ انتهاء»: the text shown and the date picked. */
 export default function ExpiryField({
@@ -41,7 +42,7 @@ export default function ExpiryField({
           className={`flex-1 font-cairo-regular text-[14px] ${
             value ? 'text-[#111111]' : 'text-[#979797]'
           }`}
-          style={RTL}
+          style={TEXT_DIR}
         >
           {value || placeholder}
         </Text>

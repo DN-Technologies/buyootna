@@ -9,6 +9,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { PollVoter, StoryPoll } from '@/shared/api/storyPolls.service';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { percentages } from './poll';
 import { POLL_TEXT } from './strings';
@@ -41,7 +42,7 @@ function VoterRow({ voter, answer }: { voter: PollVoter; answer: string }) {
       <Text
         numberOfLines={1}
         className="flex-1 font-cairo-semibold text-[14px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {voter.name}
       </Text>
@@ -49,7 +50,7 @@ function VoterRow({ voter, answer }: { voter: PollVoter; answer: string }) {
         <Text
           numberOfLines={1}
           className="font-cairo-semibold text-[12px]"
-          style={{ writingDirection: 'rtl', color: NAVY }}
+          style={{ ...TEXT_DIR, color: NAVY }}
         >
           {answer}
         </Text>
@@ -89,13 +90,13 @@ const PollVotersSheet = forwardRef<BottomSheetModal, Props>(({ poll, onClose }, 
         <View testID="poll-voters-sheet" className="px-4 pb-2" style={{ gap: 6 }}>
           <Text
             className="text-left font-cairo-semibold text-[16px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             {`${POLL_TEXT.votersTitle} · ${poll.total ?? 0}`}
           </Text>
           <Text
             className="text-left font-cairo text-[13px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={CONTENT_TEXT}
           >
             {poll.question}
           </Text>
@@ -104,7 +105,7 @@ const PollVotersSheet = forwardRef<BottomSheetModal, Props>(({ poll, onClose }, 
               <Text
                 numberOfLines={1}
                 className="shrink font-cairo-medium text-[13px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {option}
               </Text>

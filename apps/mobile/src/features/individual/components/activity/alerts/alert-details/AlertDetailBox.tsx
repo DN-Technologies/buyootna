@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 export interface AlertDetailBoxProps {
   title: string;
   value: string;
@@ -20,13 +22,13 @@ export default function AlertDetailBox({
     >
       <Text
         className="font-cairo-medium text-[12px] leading-[16px] text-[#A0A0A0]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>
       <Text
         className="mt-1 font-cairo-bold text-[13px] leading-[18px] text-[#15304D]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {value}
       </Text>

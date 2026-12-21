@@ -10,6 +10,7 @@ import ConfirmActionSheet from '@/features/individual/components/activity/offers
 import ProjectDetailsView from '@/shared/components/company/ProjectDetailsView';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import { formatCreatedDate } from './portfolio.utils';
@@ -79,7 +80,7 @@ export default function ProjectDetailsScreen() {
                 >
                   <Text
                     className="font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                   >
                     مخفي — لا يظهر للعملاء في ملف الشركة
                   </Text>

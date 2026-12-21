@@ -7,6 +7,7 @@ import {
   CLIENT_COLORS,
   type CompanyClient,
 } from '@/shared/api/companyClients.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientSheet, { SheetButton } from './ClientSheet';
 import SheetField from './SheetField';
@@ -54,10 +55,10 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
             <View className="gap-3">
               <Text
                 className="font-cairo-medium text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 لون مميز<Text
-                style={{ writingDirection: 'rtl' }} className="text-[#D12121]">*</Text>
+                style={TEXT_DIR} className="text-[#D12121]">*</Text>
               </Text>
               <TouchableOpacity
                 testID="client-color-field"
@@ -74,7 +75,7 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
                   )}
                   <Text
                     className="font-cairo text-[14px]"
-                    style={{ writingDirection: 'rtl', color: color ? '#111111' : '#979797' }}
+                    style={{ ...TEXT_DIR, color: color ? '#111111' : '#979797' }}
                   >
                     {color ? 'تم اختيار اللون' : 'اختيار لون مميز'}
                   </Text>

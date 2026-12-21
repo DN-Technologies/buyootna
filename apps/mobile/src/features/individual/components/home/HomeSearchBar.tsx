@@ -5,6 +5,7 @@ import {
   FilterHorizontalIcon,
   HomeSearchIcon,
 } from '@/assets/icons/home/header/index';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 interface HomeSearchBarProps {
   onFilterPress?: () => void;
@@ -37,8 +38,8 @@ export default function HomeSearchBar({ onFilterPress }: HomeSearchBarProps) {
         <TextInput
           placeholder="ابحث عن عقار أو خدمة..."
           placeholderTextColor="#989898"
-          className="relative top-1 mr-2 flex-1 text-right font-cairo-semibold text-sm text-[#989898]"
-          style={{ textAlign: 'right' }}
+          className={`relative top-1 mr-2 flex-1 ${INPUT_ALIGN_CLASS} font-cairo-semibold text-sm text-[#989898]`}
+          style={{ textAlign: INPUT_ALIGN }}
           editable={false}
           pointerEvents="none"
         />

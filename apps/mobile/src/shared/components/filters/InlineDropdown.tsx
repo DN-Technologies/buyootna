@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DropdownOption {
   id: string;
@@ -56,7 +57,7 @@ export default function InlineDropdown({
       {/* Title */}
       <Text
         className="mb-1 font-cairo text-[14px] leading-[22px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
         <RequirementMark required={required} optional={optional} />
@@ -78,7 +79,7 @@ export default function InlineDropdown({
           className={`font-cairo text-[13px] leading-[22px] ${
             selectedLabel ? 'text-[#111111]' : 'text-[#979797]'
           }`}
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {selectedLabel || placeholder}
         </Text>

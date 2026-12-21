@@ -105,6 +105,9 @@ exports[`app.config production (no APP_VARIANT) is exactly the shipped identity 
     "supportsTablet": true,
     "usesAppleSignIn": true,
   },
+  "locales": {
+    "en": "./src/shared/i18n/native/en.json",
+  },
   "name": "Buyootna",
   "newArchEnabled": true,
   "orientation": "portrait",

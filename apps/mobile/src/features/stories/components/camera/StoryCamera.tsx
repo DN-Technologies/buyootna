@@ -13,6 +13,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { STORY_ASPECT } from '@/features/stories/storyFrame';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CaptureButton from './CaptureButton';
 import { type CapturedStoryMedia, useStoryCamera } from './useStoryCamera';
@@ -130,7 +131,7 @@ export default function StoryCamera({
             <>
               <Text
                 className="text-center font-cairo-bold text-[16px] text-white"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {videoOnly
                   ? 'اسمح للتطبيق باستخدام الكاميرا لإضافة فيديو'
@@ -147,7 +148,7 @@ export default function StoryCamera({
               </TouchableOpacity>
               <Text
                 className="text-center font-cairo text-[13px] text-white/70"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {videoOnly
                   ? 'أو اختر فيديو من المعرض'

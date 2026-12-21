@@ -1,9 +1,11 @@
 import {
   ForbiddenException,
   Injectable,
+  Optional,
   UnauthorizedException,
 } from '@nestjs/common';
 import { PrismaService } from 'src/core/prisma/prisma.service';
+import { AdminAuditLogService } from '../../admin/services/audit/admin-audit-log.service';
 import { User } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { accountStatus, suspendedByAdminError } from '../account-status.util';
@@ -44,7 +46,11 @@ function getDummyHash(): Promise<string> {
  */
 @Injectable()
 export class AuthCredentialsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    // Global (AdminAccessModule); optional so the auth specs needn't build it
+    @Optional() private readonly adminAudit?: AdminAuditLogService,
+  ) {}
 
   async validateUser(
     identifier: string,
@@ -62,6 +68,18 @@ export class AuthCredentialsService {
     const hash = user?.password || (await getDummyHash());
     const isMatch = await bcrypt.compare(pass, hash);
     if (!user || !user.password || !isMatch) {
+      // A wrong password on an admin account is worth knowing (the IP comes
+      // from the request). Not awaited, so the answer takes as long as for
+      // anyone else; log() never throws, and reports its own failures
+      if (user?.isAdmin && this.adminAudit) {
+        void this.adminAudit.log({
+          actorAdminId: user.id,
+          action: 'ADMIN_SIGN_IN_FAILED',
+          targetType: 'ADMIN',
+          targetId: user.id,
+          metadata: { reason: 'wrong_password' },
+        });
+      }
       throw new UnauthorizedException(INVALID_CREDENTIALS_MESSAGE);
     }
 

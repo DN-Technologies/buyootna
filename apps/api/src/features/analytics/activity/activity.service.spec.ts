@@ -147,7 +147,7 @@ describe('ActivityService', () => {
     runWithRequestId(
       'req-1',
       () => service.record(persona(1), new Date('2026-12-20T09:00:00Z')),
-      { platform: 'ios', appVersion: '1.7.0' },
+      { client: { platform: 'ios', appVersion: '1.7.0' } },
     );
     service.record(persona(2), new Date('2026-12-20T09:00:00Z'));
     await flushPromises();

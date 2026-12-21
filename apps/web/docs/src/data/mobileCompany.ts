@@ -2346,8 +2346,8 @@ export const mobileCompany: DocSection = {
         ar: "في «إنشاء حساب شركة» أو مكتب، وعند إضافة شركة أو مكتب إلى الحساب، لا يقبل «اسم الشركة» / «اسم المكتب» إلا الحروف العربية أو الإنجليزية والمسافات. والأرقام (عربية أو إنجليزية) والرموز التعبيرية والرموز لا يمكن كتابتها أو لصقها، إذ تُحذف عند إدخالها. وإن وصل مثل هذا الاسم إلى «التالي» يظهر تحت الحقل «الاسم يجب أن يحتوي على حروف عربية أو إنجليزية ومسافات فقط». والخادم يرفض هذه الأسماء بالرسالة نفسها. وأسماء الشركات الحالية لا تتغير.",
       },
       acceptanceCriteria: {
-        en: ["Typing «Company 123!@#» leaves «Company ».", "Typing «شركة بيوتنا 💲» leaves «شركة بيوتنا ».", "«البنيان للمقاولات» and «Al Bunyan» are accepted.", "The API returns 400 with the message for a name with numbers or symbols."],
-        ar: ["كتابة «Company 123!@#» تُبقي «Company ».", "كتابة «شركة بيوتنا 💲» تُبقي «شركة بيوتنا ».", "«البنيان للمقاولات» و«Al Bunyan» مقبولان.", "الخادم يعيد 400 مع الرسالة لاسم فيه أرقام أو رموز."],
+        en: ["Typing «Company 123!@#» leaves «Company ».", "Typing «شركة البنيان 💲» leaves «شركة البنيان ».", "«البنيان للمقاولات» and «Al Bunyan» are accepted.", "The API returns 400 with the message for a name with numbers or symbols."],
+        ar: ["كتابة «Company 123!@#» تُبقي «Company ».", "كتابة «شركة البنيان 💲» تُبقي «شركة البنيان ».", "«البنيان للمقاولات» و«Al Bunyan» مقبولان.", "الخادم يعيد 400 مع الرسالة لاسم فيه أرقام أو رموز."],
       },
       testScenarios: {
         en: ["Open إنشاء حساب شركة and type numbers, emojis and symbols in اسم الشركة.", "Paste «شركة ٣ 💲» into the field.", "Do the same for an office, and via «إضافة حساب»."],

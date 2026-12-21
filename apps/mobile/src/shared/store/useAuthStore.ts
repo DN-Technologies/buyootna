@@ -14,7 +14,9 @@ import { clearIdentityScopedStores } from './identityScopedStores';
 import { hasInstallStorage } from './installStorage';
 import { useChatStore } from './useChatStore';
 
-export type IdentityType = 'INDIVIDUAL' | 'COMPANY' | 'OFFICE';
+// PROVIDER: «مزود خدمة فردي», an electrician, plumber… on their own
+// (behind the individual-providers flag)
+export type IdentityType = 'INDIVIDUAL' | 'COMPANY' | 'OFFICE' | 'PROVIDER';
 
 // Lives in AsyncStorage, which — unlike the iOS Keychain — is wiped when
 // the app is deleted. Its absence therefore signals a fresh install, and
@@ -75,6 +77,20 @@ export interface OfficeData {
   status?: 'PENDING' | 'APPROVED' | 'REJECTED';
 }
 
+/** Where a provider's application stands (GET /providers/me has the rest). */
+export type ProviderStatus =
+  | 'DRAFT'
+  | 'PENDING'
+  | 'CHANGES_REQUESTED'
+  | 'APPROVED'
+  | 'REJECTED';
+
+export interface ProviderData {
+  name: string;
+  avatarUrl: string | null;
+  status?: ProviderStatus;
+}
+
 export interface Identity {
   id: string;
   type: IdentityType;
@@ -84,6 +100,7 @@ export interface Identity {
   individualData?: IndividualData | null;
   companyData?: CompanyData | null;
   officeData?: OfficeData | null;
+  providerData?: ProviderData | null;
 }
 
 export interface User {
@@ -394,6 +411,8 @@ export function getIdentityDisplayName(identity: Identity | null): string {
       return identity.companyData?.name || 'شركة';
     case 'OFFICE':
       return identity.officeData?.name || 'مكتب';
+    case 'PROVIDER':
+      return identity.providerData?.name || 'مقدم خدمة';
     default:
       return 'مستخدم';
   }
@@ -409,6 +428,8 @@ export function getIdentityAvatarUrl(identity: Identity | null): string | null {
       return identity.companyData?.logoUrl || null;
     case 'OFFICE':
       return identity.officeData?.logoUrl || null;
+    case 'PROVIDER':
+      return identity.providerData?.avatarUrl || null;
     default:
       return null;
   }

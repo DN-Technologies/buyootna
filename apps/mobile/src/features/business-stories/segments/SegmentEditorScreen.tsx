@@ -21,6 +21,7 @@ import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
 import type { SegmentCondition, SegmentRules } from '@/shared/api/segments.service';
 import { showAlert } from '@/shared/utils/alert';
+import { INPUT_ALIGN, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ConditionSheet from './ConditionSheet';
 import { describeCondition } from './describe';
@@ -112,7 +113,7 @@ export default function SegmentEditorScreen() {
       {existing.isError ? (
         <Text
           testID="segment-load-failed"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
           className="mt-10 px-6 text-center font-cairo text-[14px] text-[#6B6A6A]"
         >
           {SEGMENTS_TEXT.loadFailed}
@@ -130,13 +131,13 @@ export default function SegmentEditorScreen() {
             contentContainerStyle={{ padding: 16, paddingBottom: 130, gap: 18 }}
           >
             <View className="gap-2">
-              <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">
+              <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
                 {SEGMENTS_TEXT.name}
               </Text>
               <TextInput
                 testID="segment-name"
                 className="h-11 rounded-md border border-[#ECECEC] bg-white px-3 font-cairo text-[14px] text-[#111111]"
-                style={{ textAlign: 'right' }}
+                style={{ textAlign: INPUT_ALIGN }}
                 placeholder={SEGMENTS_TEXT.namePlaceholder}
                 placeholderTextColor="#9A9A9A"
                 maxLength={40}
@@ -146,7 +147,7 @@ export default function SegmentEditorScreen() {
             </View>
 
             <View className="gap-2">
-              <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">
+              <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
                 {SEGMENTS_TEXT.match}
               </Text>
               <ChoiceChips
@@ -158,11 +159,11 @@ export default function SegmentEditorScreen() {
             </View>
 
             <View className="gap-2">
-              <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#111111]">
+              <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
                 {SEGMENTS_TEXT.conditions}
               </Text>
               {conditions.length === 0 && (
-                <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[13px] text-[#6B6A6A]">
+                <Text style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
                   {SEGMENTS_TEXT.noConditions}
                 </Text>
               )}
@@ -177,7 +178,7 @@ export default function SegmentEditorScreen() {
                     onPress={() => openSheet(i)}
                     className="flex-1"
                   >
-                    <Text style={{ writingDirection: 'rtl' }} className="font-cairo-medium text-[14px] text-[#111111]">
+                    <Text style={TEXT_DIR} className="font-cairo-medium text-[14px] text-[#111111]">
                       {describeCondition(c, listName)}
                     </Text>
                   </TouchableOpacity>
@@ -198,7 +199,7 @@ export default function SegmentEditorScreen() {
                   onPress={() => openSheet(null)}
                   className="h-11 items-center justify-center rounded-full border border-[#15304D]"
                 >
-                  <Text style={{ writingDirection: 'rtl' }} className="font-cairo-semibold text-[14px] text-[#15304D]">
+                  <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#15304D]">
                     {SEGMENTS_TEXT.addCondition}
                   </Text>
                 </TouchableOpacity>
@@ -207,18 +208,18 @@ export default function SegmentEditorScreen() {
 
             {conditions.length > 0 && (
               <View testID="segment-reach" className="gap-1 rounded-md bg-[#F1F5F9] p-3">
-                <Text style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[15px] text-[#15304D]">
+                <Text style={TEXT_DIR} className="font-cairo-bold text-[15px] text-[#15304D]">
                   {reach ? SEGMENTS_TEXT.count(reach.count) : '…'}
                 </Text>
                 {!!reach?.outsideApp && (
-                  <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[12px] text-[#6B6A6A]">
+                  <Text style={TEXT_DIR} className="font-cairo text-[12px] text-[#6B6A6A]">
                     {SEGMENTS_TEXT.outsideApp(reach.outsideApp)}
                   </Text>
                 )}
                 {reach?.count === 0 && (
                   <Text
                     testID="segment-zero"
-                    style={{ writingDirection: 'rtl' }}
+                    style={TEXT_DIR}
                     className="font-cairo text-[12px] text-[#8A6A2F]"
                   >
                     {SEGMENTS_TEXT.zeroWarning}
@@ -226,7 +227,7 @@ export default function SegmentEditorScreen() {
                 )}
               </View>
             )}
-            <Text style={{ writingDirection: 'rtl' }} className="font-cairo text-[12px] leading-[18px] text-[#6B6A6A]">
+            <Text style={TEXT_DIR} className="font-cairo text-[12px] leading-[18px] text-[#6B6A6A]">
               {SEGMENTS_TEXT.preferencesNote}
             </Text>
           </ScrollView>

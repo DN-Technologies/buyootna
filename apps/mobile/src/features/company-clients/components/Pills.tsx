@@ -1,5 +1,7 @@
 import { ScrollView, Text, TouchableOpacity } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface PillsProps<K extends string> {
   options: { key: K; label: string }[];
   selected: K;
@@ -35,7 +37,7 @@ export default function Pills<K extends string>({
             }`}
           >
             <Text
-                style={{ writingDirection: 'rtl' }} className="font-cairo text-[14px] text-[#111111]">
+                style={TEXT_DIR} className="font-cairo text-[14px] text-[#111111]">
               {o.label}
             </Text>
           </TouchableOpacity>

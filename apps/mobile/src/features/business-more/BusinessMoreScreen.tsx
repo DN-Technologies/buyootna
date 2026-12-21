@@ -25,6 +25,7 @@ import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { readableLocation } from '@/shared/utils/location';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import BusinessProfileCard from './BusinessProfileCard';
 import { LOGOUT_ICON } from './icons';
@@ -255,7 +256,7 @@ export default function BusinessMoreScreen({ persona }: { persona: Persona }) {
 
           <Text
             className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#A0A0A0]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تم انشاء وتطوير التطبيق بواسطة دار النخبة
           </Text>

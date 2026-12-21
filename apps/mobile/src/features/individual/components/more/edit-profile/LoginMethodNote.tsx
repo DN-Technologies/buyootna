@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { LoginMethod } from '@/shared/api/settings.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const NOTE: Record<LoginMethod, string> = {
   PHONE:
@@ -29,7 +30,7 @@ export default function LoginMethodNote({
       <View className="flex-1">
         <Text
           className="font-cairo text-xs leading-[20px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {NOTE[method]}
         </Text>

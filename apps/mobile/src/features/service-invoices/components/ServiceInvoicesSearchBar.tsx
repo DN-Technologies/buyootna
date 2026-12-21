@@ -1,6 +1,8 @@
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { TextInput, TouchableOpacity, View } from 'react-native';
 
+import { INPUT_DIR } from '@/shared/utils/rtlText';
+
 interface ServiceInvoicesSearchBarProps {
   value: string;
   onChange: (text: string) => void;
@@ -24,7 +26,7 @@ export default function ServiceInvoicesSearchBar({
           placeholderTextColor="#A6A6A6"
           returnKeyType="search"
           className="flex-1 font-cairo text-[13px] text-[#111111]"
-          style={{ textAlign: 'right', writingDirection: 'rtl' }}
+          style={INPUT_DIR}
         />
       </View>
       <TouchableOpacity

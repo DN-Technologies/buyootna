@@ -16,6 +16,9 @@ export function getIdentityHomeRoute(type: IdentityType | null | undefined): Hre
       return '/(company)/home';
     case 'OFFICE':
       return '/(office)/office-home';
+    // Its review status, or the provider home once approved
+    case 'PROVIDER':
+      return '/(provider)/provider-home' as Href;
     case 'INDIVIDUAL':
     default:
       return '/(individual)/home';

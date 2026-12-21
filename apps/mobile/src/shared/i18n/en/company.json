@@ -1,0 +1,33 @@
+{
+  "showMore": "Show more",
+  "quoteRequest": "Quote request",
+  "photosOf": "Photos of {{title}}",
+  "photos_one": "{{count}} photo",
+  "photos_other": "{{count}} photos",
+  "noReviewsYet": "No reviews yet",
+  "openOnMap": "Open {{address}} on the map",
+  "services": "Services",
+  "projects": "Projects",
+  "responseTime": "Response time",
+  "shareProfile": "Share profile",
+  "reportCompany": "Report the company",
+  "unblockCompany": "Unblock the company",
+  "blockCompany": "Block the company",
+  "about": "About",
+  "portfolio": "Portfolio",
+  "workingHours": "Working hours",
+  "addedOn": "Added on {{dateLabel}}",
+  "sample": {
+    "furniture": "Furniture",
+    "furnitureDescription": "High-quality home and office furniture.",
+    "networks": "Internet networks",
+    "networksDescription": "Installing and maintaining internet and telecom networks."
+  },
+  "requestQuoteFor": "Request a quote: {{title}}",
+  "requestQuote": "Request a quote",
+  "portfolioEmpty": "No work in the portfolio yet",
+  "photoNumber": "Photo {{number}}",
+  "storiesOf": "{{name}}'s stories",
+  "reviewsInBrackets_one": "({{count}} review)",
+  "reviewsInBrackets_other": "({{count}} reviews)"
+}

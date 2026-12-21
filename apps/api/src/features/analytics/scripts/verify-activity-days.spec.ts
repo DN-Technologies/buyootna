@@ -126,7 +126,7 @@ describeIfDb('ActivityDay (real Postgres)', () => {
           { userId: ids.b, identityId: ids.bInd, identityType: 'INDIVIDUAL' },
           at('2026-12-21T07:00:00Z'),
         ),
-      { platform: 'android', appVersion: '1.7.0' },
+      { client: { platform: 'android', appVersion: '1.7.0' } },
     );
     await one.flush();
     await two.flush();

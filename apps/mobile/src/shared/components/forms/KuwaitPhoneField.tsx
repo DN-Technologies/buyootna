@@ -6,6 +6,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import FieldLabel from './FieldLabel';
 import type { ProfileFormData } from './types';
 import { latinDigits } from '@/shared/utils/latinDigits';
+import { INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface KuwaitPhoneFieldProps {
   control: Control<ProfileFormData>;
@@ -71,13 +72,13 @@ export default function KuwaitPhoneField({
                 inputClassName ??
                 `border ${
                   errors[name] ? 'border-red-500' : 'border-gray-200'
-                } rounded-xl bg-white px-4 py-3.5 text-right font-cairo-medium text-[#111111]`
+                } rounded-xl bg-white px-4 py-3.5 ${INPUT_ALIGN_CLASS} font-cairo-medium text-[#111111]`
               }`}
               onBlur={onBlur}
               onChangeText={(text) => (onChange)(latinDigits(text))}
               value={value}
               keyboardType="phone-pad"
-              textAlign="right"
+              textAlign={INPUT_ALIGN}
             />
           )}
         />
@@ -102,7 +103,7 @@ export default function KuwaitPhoneField({
       {errors[name] && (
         <Text
           className="mt-1 font-cairo-medium text-xs text-red-500"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {requiredMessage}
         </Text>

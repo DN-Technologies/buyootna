@@ -158,6 +158,39 @@ describe('ProvidersService', () => {
     ).rejects.toBeInstanceOf(ForbiddenException);
   });
 
+  // «رسائل بيوتنا الرسمية»: no provider may pose as Buyootna
+  describe('reserved names', () => {
+    const reserved = {
+      response: expect.objectContaining({ code: 'RESERVED_NAME' }) as unknown,
+    };
+
+    it('refuses a new provider named «بيوتنا» or «دعم بيوتنا»', async () => {
+      const { service, prisma } = setup();
+      for (const name of ['بيوتنا', 'دعم بيوتنا']) {
+        await expect(
+          service.create(
+            { ...provider, identityType: 'INDIVIDUAL' },
+            { name, mainTrade: 'electrical', acceptTerms: true },
+          ),
+        ).rejects.toMatchObject(reserved);
+      }
+      expect(prisma.identity.create).not.toHaveBeenCalled();
+    });
+
+    it('refuses a rename to Buyootna, but keeps a name already on file', async () => {
+      const { service, prisma } = setup();
+      await expect(
+        service.update(provider, { name: 'Buyootna Support' }),
+      ).rejects.toMatchObject(reserved);
+      expect(prisma.providerIdentityData.update).not.toHaveBeenCalled();
+
+      const named = setup({ name: 'بيوتنا' });
+      await expect(
+        named.service.update(provider, { name: 'بيوتنا', bio: 'كهربائي' }),
+      ).resolves.toBeDefined();
+    });
+  });
+
   it('the name is locked once the application is sent', async () => {
     const { service } = setup({ status: 'PENDING' });
     await expect(

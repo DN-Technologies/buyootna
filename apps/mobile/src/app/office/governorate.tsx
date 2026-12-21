@@ -16,6 +16,7 @@ import {
   type OfficeDeal,
   officeListingsFor,
 } from '@/shared/utils/office/officeListings';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 /**
  * One governorate's ads of an office (Figma 1258:121320), opened from the
@@ -47,7 +48,7 @@ export default function OfficeGovernorateScreen() {
             onPress={() => router.back()}
             className="h-8 w-8 items-center justify-center rounded-full"
           >
-            <Feather name="chevron-right" size={22} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={22} color="#111111" />
           </TouchableOpacity>
           <Text
             numberOfLines={1}

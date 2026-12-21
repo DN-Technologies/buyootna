@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface CompanySignupProgressProps {
   step: number;
   totalSteps: number;
@@ -19,7 +21,7 @@ export const CompanySignupProgress: React.FC<CompanySignupProgressProps> = ({
       <Text
         testID="company-signup-progress"
         className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {`خطوة ${totalSteps}/${step}`}
       </Text>

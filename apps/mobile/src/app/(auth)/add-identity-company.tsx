@@ -20,6 +20,7 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { type PickedImage, pickSquareImage } from '@/shared/utils/pickImage';
+import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 export default function AddIdentityCompanyScreen() {
   const [isLoading, setIsLoading] = useState(false);
@@ -113,7 +114,9 @@ export default function AddIdentityCompanyScreen() {
             onPress={() => router.back()}
             className="h-10 w-10 items-center justify-center rounded-full"
           >
-            <ArrowBackIcon size={16} color="#111111" />
+            <View style={MIRROR_IN_LTR}>
+              <ArrowBackIcon size={16} color="#111111" />
+            </View>
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-charcoal">
             إضافة هوية شركة

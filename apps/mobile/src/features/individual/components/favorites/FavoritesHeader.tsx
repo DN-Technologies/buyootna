@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
+
 interface FavoritesHeaderProps {
   onOptionsPress: () => void;
   onBackPress?: () => void;
@@ -29,7 +31,7 @@ export default function FavoritesHeader({
         onPress={handleBack}
         className="h-9 w-9 items-center justify-center rounded-full"
       >
-        <Feather name="chevron-right" size={24} color="#111111" />
+        <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
 
       {/* Screen Title */}

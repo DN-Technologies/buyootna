@@ -90,7 +90,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in D3: deals from lead stages, a daily rollup (E2)
 
 ### 18 · F3 Scheduled stories
-- ☐ SCHEDULED status + `publishAt` · ☐ cron with row claim · ☐ failure handling + notification · ☐ schedule sheet · ☐ studio «مجدولة» (edit/cancel) · ☐ cleanup keeps scheduled media · ☐ tests · ☐ QA
+- ☑ SCHEDULED status + `publishAt` (+ `StorySchedule`) · ☑ cron with row claim (lease + revision) · ☑ failure handling + notification · ☑ schedule sheet · ☑ studio «مجدولة» (change time / cancel) · ☑ cleanup keeps scheduled media (only DELETED/FAILED/PENDING are purged) · ☑ tests · ☑ QA (decisions 66–75)
+- Not in F3: changing the photo, caption or options of a waiting story (cancel and make it again), a «نُشرت» notice
 
 ### 19 · B7 Early access
 - ☐ `publicAt` in predicate · ☐ public follow-up story via scheduler · ☐ toggle + badges · ☐ tests · ☐ QA · ☐ owner: listing visibility during exclusivity

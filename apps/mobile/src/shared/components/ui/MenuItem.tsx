@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
+
 interface MenuItemProps {
   icon: React.ComponentType<{ color?: string; size?: number }>;
   title: string;
@@ -59,7 +61,7 @@ export default function MenuItem({
         )}
         {!hideChevron && (
           <Feather
-            name="chevron-left"
+            name={FORWARD_CHEVRON}
             size={compact ? 14 : 18}
             color={chevronColor}
           />

@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface ProjectPhotoCarouselProps {
   images: string[];
   width: number;
@@ -46,7 +48,7 @@ export default function ProjectPhotoCarousel({
             <Pressable
               testID={testID ? `${testID}-photo-${i}` : undefined}
               accessibilityRole="imagebutton"
-              accessibilityLabel={`الصورة ${i + 1}`}
+              accessibilityLabel={t('company.photoNumber', { number: i + 1 })}
               onPress={() => onPressPhoto(i)}
             >
               {photo}

@@ -18,6 +18,7 @@ import {
   useOfficeProperties,
 } from '@/features/office/properties/useOfficeProperties';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ManageAdsEmpty from './ManageAdsEmpty';
 import {
@@ -65,7 +66,7 @@ export default function ManageAdsScreen() {
         <View className="flex-1 items-center justify-center gap-4 px-5 pb-24">
           <Text
             className="text-center font-cairo-medium text-[14px] text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             تعذر تحميل الإعدادات. تحقق من الاتصال وحاول مرة أخرى.
           </Text>
@@ -201,7 +202,7 @@ export default function ManageAdsScreen() {
           >
             <Image
               source={require('@/assets/icons/office-properties/header-back.svg')}
-              style={{ width: 20, height: 20, transform: [{ scaleX: -1 }] }}
+              style={{ width: 20, height: 20, ...MIRROR_IN_RTL }}
             />
           </TouchableOpacity>
           <Text className="flex-1 text-center font-cairo-semibold text-[18px] leading-[23px] text-[#111111]">

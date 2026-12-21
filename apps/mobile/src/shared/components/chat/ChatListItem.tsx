@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import MessageTicks from '@/shared/components/chat/MessageTicks';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { nameInitials } from '@/shared/utils/nameInitials';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 import { isRealPhoto } from '@/shared/utils/realPhoto';
 
 export interface ChatItemProps {
@@ -26,6 +27,8 @@ export interface ChatItemProps {
   onPress: () => void;
   // «أرشفة» / «إلغاء الأرشفة» on long-press, and for screen readers
   action?: { label: string; run: () => void };
+  // Long-press: the chat's options menu (the action alone without one)
+  onLongPress?: () => void;
   // Found by search in «المؤرشفة»
   isArchived?: boolean;
 }
@@ -47,6 +50,7 @@ export default function ChatListItem({
   isTyping = false,
   onPress,
   action,
+  onLongPress,
   isArchived = false,
 }: ChatItemProps) {
   const unread = unreadCount > 0;
@@ -59,7 +63,7 @@ export default function ChatListItem({
       testID={`chat-list-item-${id}`}
       activeOpacity={0.7}
       onPress={onPress}
-      onLongPress={action?.run}
+      onLongPress={onLongPress ?? action?.run}
       accessibilityActions={
         action && [{ name: 'archive', label: action.label }]
       }
@@ -140,7 +144,7 @@ export default function ChatListItem({
             <Text
               className="shrink font-cairo-semibold text-[12px] leading-[16px] text-[#15304D]"
               numberOfLines={1}
-              style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+              style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
             >
               {propertyContext}
             </Text>
@@ -156,7 +160,7 @@ export default function ChatListItem({
               isTyping ? 'text-[#15A72B]' : 'text-[#ADB5BD]'
             }`}
             numberOfLines={1}
-            style={{ writingDirection: 'rtl', letterSpacing: -0.408 }}
+            style={{ ...CONTENT_TEXT, letterSpacing: -0.408 }}
           >
             {isTyping ? 'يكتب الان...' : lastMessage}
           </Text>

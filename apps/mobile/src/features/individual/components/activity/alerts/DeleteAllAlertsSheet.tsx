@@ -6,6 +6,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DeleteAllAlertsSheetProps {
   onConfirm: () => void;
@@ -81,7 +82,7 @@ const DeleteAllAlertsSheet = forwardRef<
           </Text>
           <Text
             className="mt-2 text-center font-cairo-medium text-[14px] leading-5 text-[#6B6A6A]"
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
           >
             سيؤدي هذا الإجراء إلى محو جميع التنبيهات الذكية التي قمت بإنشائها
             حالياً. لن تتمكن من استعادتها وسيتعين عليك إعادة ضبط الفلاتر مجدداً.

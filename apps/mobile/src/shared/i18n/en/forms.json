@@ -1,0 +1,20 @@
+{
+  "governorate": "Governorate",
+  "chooseGovernorate": "Choose a governorate",
+  "area": "Area",
+  "chooseArea": "Choose an area",
+  "chooseGovernorateFirst": "Choose a governorate first",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "undo": "Undo",
+  "email": {
+    "label": "Email",
+    "invalid": "Invalid email",
+    "placeholder": "Enter your email",
+    "sendCode": "Send verification code"
+  },
+  "phone": {
+    "codeOnSave": "We'll send a verification code to the new number when you save",
+    "notVerified": "Number not verified — verify it"
+  }
+}

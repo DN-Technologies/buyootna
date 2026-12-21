@@ -45,16 +45,13 @@ export function boundsToParams(bounds: MapBoundsInput): Pick<
   };
 }
 
-const CATEGORY_TO_TYPE: Record<string, MapPinType> = {
-  بيع: 'sell',
-  ايجار: 'rent',
-  بدل: 'exchange',
-  شركات: 'company',
-};
-
-export function categoryToMapType(category: string): MapPinType {
-  return CATEGORY_TO_TYPE[category] ?? 'sell';
-}
+/** The map's tabs: the type each one asks /map/discover for, and its label. */
+export const MAP_CATEGORIES: { id: MapPinType; label: string }[] = [
+  { id: 'sell', label: 'بيع' },
+  { id: 'rent', label: 'ايجار' },
+  { id: 'exchange', label: 'بدل' },
+  { id: 'company', label: 'شركات' },
+];
 
 export const mapService = {
   discover: async (params: MapDiscoverParams): Promise<MapDiscoverResponse> => {

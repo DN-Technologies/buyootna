@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface SectionHeaderProps {
   title: string;
   onPressViewAll?: () => void;
@@ -13,7 +15,7 @@ export default function SectionHeader({
     <View className="flex-row items-center justify-between">
       <Text
         className="font-almarai-bold text-[18px] text-black"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>

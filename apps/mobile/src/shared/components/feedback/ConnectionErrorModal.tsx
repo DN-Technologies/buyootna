@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { t } from '@/shared/i18n';
+
 interface ConnectionErrorModalProps {
   visible: boolean;
   onRetry: () => void;
@@ -65,8 +67,8 @@ function SignalErrorIcon() {
 export default function ConnectionErrorModal({
   visible,
   onRetry,
-  title = 'خطأ في الاتصال',
-  message = 'فشل في التحقق من الاعلانات المتاحة. تأكد من اتصالك بالشبكة',
+  title = t('feedback.connectionError'),
+  message = t('feedback.connectionErrorMessage'),
   onClose,
   isLoading = false,
 }: ConnectionErrorModalProps) {
@@ -108,7 +110,7 @@ export default function ConnectionErrorModal({
                   <ActivityIndicator size="small" color="#FFFFFF" />
                 ) : (
                   <Text className="font-cairo-bold text-base leading-[24px] text-white">
-                    إعادة المحاولة
+                    {t('common.retry')}
                   </Text>
                 )}
               </TouchableOpacity>

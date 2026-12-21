@@ -41,7 +41,13 @@ export class ObservabilityMiddleware implements NestMiddleware {
       this.versions.note(req.headers);
     }
 
-    // The app build, for the daily activity row (features/analytics)
-    runWithRequestId(requestId, next, clientBuildOf(req.headers));
+    const userAgent = req.headers['user-agent'];
+    runWithRequestId(requestId, next, {
+      ip: req.ip,
+      userAgent:
+        typeof userAgent === 'string' ? userAgent.slice(0, 300) : undefined,
+      // The app build, for the daily activity row (features/analytics)
+      client: clientBuildOf(req.headers),
+    });
   }
 }

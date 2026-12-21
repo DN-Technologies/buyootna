@@ -71,3 +71,23 @@ export function logTime(iso: string): string {
 export function logReference(id: string): string {
   return `LOG-${id.replace(/-/g, '').slice(0, 6).toUpperCase()}`
 }
+
+/** The new audit log's actions: the old ones plus those only it records. */
+export const AUDIT_ACTION_LABEL: Record<string, string> = {
+  ...LOG_ACTION_LABEL,
+  ADMIN_SIGNED_IN: 'دخول مشرف',
+  ADMIN_SIGN_IN_FAILED: 'محاولة دخول فاشلة لمشرف',
+  USERS_EXPORTED: 'تصدير الحسابات',
+  ADMIN_ROLES_CHANGED: 'تغيير أدوار مشرف',
+  USER_DELETED: 'حذف حساب',
+  ADMIN_ROLES_SEEDED: 'إنشاء الأدوار (المالك لكل مشرف حالي)',
+  DISCOUNT_CODE_CREATED: 'إضافة كود خصم',
+  DISCOUNT_CODE_UPDATED: 'تعديل كود خصم',
+}
+
+export const AUDIT_TARGET_TYPE_LABEL: Record<string, string> = {
+  ...LOG_TARGET_TYPE_LABEL,
+  ADMIN: 'مشرف',
+  ADMIN_ROLE: 'الأدوار',
+  USER_LIST: 'قائمة الحسابات',
+}

@@ -3,12 +3,14 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BACK_CHEVRON, CONTENT_TEXT } from '@/shared/utils/rtlText';
+
 const BulletItem = ({ text }: { text: string }) => (
   <View className="mb-2 flex-row items-start justify-end">
     <View className="mt-2 h-1.5 w-1.5 rounded-full bg-[#15304D]" />
     <Text
       className="ml-2 flex-1 font-cairo text-[14px] leading-[22px] text-[#333333]"
-      style={{ writingDirection: 'rtl' }}
+      style={CONTENT_TEXT}
     >
       {text}
     </Text>
@@ -18,7 +20,7 @@ const BulletItem = ({ text }: { text: string }) => (
 const SectionHeader = ({ text }: { text: string }) => (
   <Text
     className="mb-3 mt-6 font-cairo-bold text-base text-[#111111]"
-    style={{ writingDirection: 'rtl' }}
+    style={CONTENT_TEXT}
   >
     {text}
   </Text>
@@ -27,7 +29,7 @@ const SectionHeader = ({ text }: { text: string }) => (
 const SubSectionHeader = ({ text }: { text: string }) => (
   <Text
     className="mb-2 mt-3 font-cairo-semibold text-sm text-[#111111]"
-    style={{ writingDirection: 'rtl' }}
+    style={CONTENT_TEXT}
   >
     {text}
   </Text>
@@ -36,7 +38,7 @@ const SubSectionHeader = ({ text }: { text: string }) => (
 const Paragraph = ({ text }: { text: string }) => (
   <Text
     className="mb-4 font-cairo text-[14px] leading-[22px] text-[#333333]"
-    style={{ writingDirection: 'rtl' }}
+    style={CONTENT_TEXT}
   >
     {text}
   </Text>
@@ -50,7 +52,7 @@ export default function TermsAndConditionsScreen() {
       {/* Header */}
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-3">
         <TouchableOpacity onPress={() => router.back()} className="p-1">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
           الشروط والأحكام

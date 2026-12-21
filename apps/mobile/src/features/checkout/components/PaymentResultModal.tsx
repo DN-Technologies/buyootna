@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Linking, Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
 import { openUrlThrottled } from '@/shared/utils/openUrl';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { CheckoutResult } from '../useCheckout';
 
@@ -12,8 +13,6 @@ interface PaymentResultModalProps {
   onClose: () => void;
   onRetry: () => void;
 }
-
-const RTL = { writingDirection: 'rtl' as const };
 
 const GIFT_MESSAGE =
   'نعتذر، الدفع الإلكتروني متوقف مؤقتاً بسبب عطل لدى بوابة الدفع. أهديناك إعلاناً مجانياً واحداً أُضيف إلى رصيدك، ويمكنك نشره الآن.';
@@ -88,7 +87,7 @@ export default function PaymentResultModal({ result, onClose, onRetry }: Payment
               style={{
                 color: success ? '#111111' : '#9C1E28',
                 lineHeight: 26,
-                ...RTL,
+                ...TEXT_DIR,
               }}
             >
               {title}
@@ -98,7 +97,7 @@ export default function PaymentResultModal({ result, onClose, onRetry }: Payment
               className="text-center font-cairo-medium text-[14px] text-[#111111]"
               // Cairo needs a 24px line at 14px, and Arabic no letter
               // spacing: the two lines ran into each other (owner)
-              style={{ lineHeight: 24, ...RTL }}
+              style={{ lineHeight: 24, ...TEXT_DIR }}
             >
               {message}
             </Text>

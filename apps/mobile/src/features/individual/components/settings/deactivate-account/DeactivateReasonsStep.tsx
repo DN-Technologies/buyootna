@@ -5,6 +5,8 @@ import {
 } from '@gorhom/bottom-sheet';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { BACK_CHEVRON, INPUT_ALIGN } from '@/shared/utils/rtlText';
+
 import {
   DEACTIVATE_DURATIONS,
   DEACTIVATE_REASONS,
@@ -47,7 +49,7 @@ export default function DeactivateReasonsStep({
           onPress={onBack}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
-          <Feather name="chevron-right" size={22} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-[18px] text-[#111111]">
           ما سبب تعطيل الحساب؟
@@ -82,7 +84,7 @@ export default function DeactivateReasonsStep({
                 multiline
                 numberOfLines={3}
                 style={{
-                  textAlign: 'right',
+                  textAlign: INPUT_ALIGN,
                   fontFamily: 'Cairo_400Regular',
                   fontSize: 14,
                   minHeight: 64,

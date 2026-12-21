@@ -9,6 +9,11 @@ export interface ClientBuild {
 interface RequestContext {
   requestId: string;
   client?: ClientBuild;
+  // Who sent the request (req.ip honours `trust proxy`), for the admin audit log
+  ip?: string;
+  userAgent?: string;
+  // Set by the admin permissions guard: the admin's roles for this request
+  adminRoleKeys?: string[];
 }
 
 const storage = new AsyncLocalStorage<RequestContext>();
@@ -17,9 +22,9 @@ const storage = new AsyncLocalStorage<RequestContext>();
 export function runWithRequestId<T>(
   requestId: string,
   fn: () => T,
-  client?: ClientBuild,
+  extra: Omit<RequestContext, 'requestId'> = {},
 ): T {
-  return storage.run({ requestId, client }, fn);
+  return storage.run({ requestId, ...extra }, fn);
 }
 
 /** The id of the request being handled, if any (none at startup or in jobs). */
@@ -30,4 +35,20 @@ export function currentRequestId(): string | undefined {
 /** The app build of the request being handled, if it sent one. */
 export function currentClientBuild(): ClientBuild | undefined {
   return storage.getStore()?.client;
+}
+
+/** The caller's IP and user agent, if a request is being handled. */
+export function currentRequestOrigin(): { ip?: string; userAgent?: string } {
+  const store = storage.getStore();
+  return { ip: store?.ip, userAgent: store?.userAgent };
+}
+
+/** Notes the admin's roles for the rest of this request (audit rows carry them). */
+export function setRequestAdminRoles(roleKeys: string[]): void {
+  const store = storage.getStore();
+  if (store) store.adminRoleKeys = roleKeys;
+}
+
+export function currentRequestAdminRoles(): string[] | undefined {
+  return storage.getStore()?.adminRoleKeys;
 }

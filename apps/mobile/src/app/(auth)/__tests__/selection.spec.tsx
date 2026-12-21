@@ -12,8 +12,36 @@ jest.mock('expo-router', () => ({
   },
 }));
 
+let mockFlags: Record<string, boolean> = {};
+jest.mock('@/shared/hooks/config/useFeatureFlag', () => ({
+  useFeatureFlag: (key: string) => mockFlags[key] === true,
+}));
+
 describe('«إنشاء حساب» › account type', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockFlags = {};
+  });
+
+  // «مقدم خدمة فردي»: behind the individual-providers flag
+  it('shows no provider card while the flag is off', async () => {
+    const { queryByText } = await render(<AccountTypeSelectionScreen />);
+    expect(queryByText('مقدم خدمة فردي')).toBeNull();
+  });
+
+  it('with the flag on, مقدم خدمة فردي opens the phone sign-up for a provider', async () => {
+    mockFlags = { 'individual-providers': true };
+    const { getByText } = await render(<AccountTypeSelectionScreen />);
+    expect(
+      getByText('للفنيين والحرفيين المستقلين (كهربائي، سباك، نجار وغيرها)'),
+    ).toBeTruthy();
+    await fireEvent.press(getByText('مقدم خدمة فردي'));
+    await fireEvent.press(getByText('بدء التسجيل'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/(auth)/individual-auth',
+      params: { mode: 'signup', as: 'provider' },
+    });
+  });
 
   // QA: شركة opened تسجيل الدخول instead of the company sign-up
   it('شركة opens the company sign-up', async () => {

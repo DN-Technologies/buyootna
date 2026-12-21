@@ -8,6 +8,10 @@ import { Prisma, Role } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { assertCleanContent } from '../../../core/content-filter/content-filter';
 import {
+  assertNameNotReserved,
+  isReservedName,
+} from '../../../core/content-filter/reserved-names';
+import {
   NAME_REGEX,
   NAME_REGEX_MESSAGE,
 } from '../../../core/validators/name.regex';
@@ -88,6 +92,16 @@ export class UsersProfileService {
           specialty: dto.specialty,
         });
       }
+    }
+
+    // A new name may not be «بيوتنا»'s (official messages). Only a reserved
+    // one costs a read: keeping the name on file is never refused
+    if (isReservedName(dto.name)) {
+      const current = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true },
+      });
+      assertNameNotReserved(dto.name, current?.name);
     }
 
     // 1. Update basic user fields if provided
@@ -409,6 +423,10 @@ export class UsersProfileService {
         individualData: true,
         companyData: true,
         officeData: true,
+        // The provider's name, photo and review status, not the rest
+        providerData: {
+          select: { name: true, avatarUrl: true, status: true },
+        },
       },
     },
   } satisfies Prisma.UserSelect;

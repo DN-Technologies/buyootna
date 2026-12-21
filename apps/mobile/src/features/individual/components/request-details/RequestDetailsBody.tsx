@@ -14,6 +14,7 @@ import RequestInfoCard from '@/features/individual/components/request-details/Re
 import RequestStatusBadge from '@/features/individual/components/request-details/RequestStatusBadge';
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface RequestDetailsBodyProps {
   request: CompanyRequestItem;
@@ -42,7 +43,7 @@ function StatusRow({ request }: { request: CompanyRequestItem }) {
     <View className="h-[21px] flex-row items-center gap-2">
       <Text
         className="flex-1 font-cairo-medium text-[12px] leading-[14px] text-[#A0A0A0]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {lastUpdate(request)}
       </Text>
@@ -64,13 +65,13 @@ function RequestSectionHeading({
       <View className="flex-1 gap-2">
         <Text
           className="font-cairo-bold text-[15px] leading-[20px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           تفاصيل الطلب
         </Text>
         <Text
           className="font-cairo-medium text-[12px] leading-[14px] text-[#A0A0A0]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {lastUpdate(request)}
         </Text>
@@ -106,7 +107,7 @@ function RequestFacts({
         <Text
           testID="request-description"
           className="font-cairo-medium text-[13px] leading-[18px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {request.description}
         </Text>

@@ -11,6 +11,7 @@ import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ClientInvoiceCard, NoteCard } from './components/ClientCards';
 import ClientMenu, { type ClientMenuHandle } from './components/ClientMenu';
@@ -132,7 +133,7 @@ export default function ClientProfileScreen() {
           className="h-11 items-center justify-center rounded-full border border-[#15304D]"
         >
           <Text
-            style={{ writingDirection: 'rtl' }}
+            style={TEXT_DIR}
             className="font-cairo-semibold text-[14px] text-[#15304D]"
           >
             + اضافة ملاحظة

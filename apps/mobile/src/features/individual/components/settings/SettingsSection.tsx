@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 // A titled group of rows on the settings screen
 export default function SettingsSection({
   title,
@@ -13,7 +15,7 @@ export default function SettingsSection({
     <View>
       <Text
         className="mb-2 font-cairo-semibold text-[14px] text-[#6B6A6A]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {title}
       </Text>

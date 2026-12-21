@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import BottomBar from '../components/BottomBar';
 import { SheetButton } from '../components/ClientSheet';
 
@@ -37,7 +39,7 @@ export default function ClientProfileBar({
           className="h-11 flex-1 flex-row items-center justify-center gap-2 rounded-3xl bg-[#D9E2EE]"
         >
           <Image source={require('@/assets/icons/clients/chat.svg')} style={{ width: 20, height: 20 }} />
-          <Text style={{ writingDirection: 'rtl' }} className="font-cairo-bold text-[14px] text-[#15304D]">
+          <Text style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#15304D]">
             ابدأ المحادثة
           </Text>
         </TouchableOpacity>

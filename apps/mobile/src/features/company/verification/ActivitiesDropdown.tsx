@@ -4,10 +4,10 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
 import DropdownField from '@/features/company/components/add-service/DropdownField';
 import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { joinActivities, OFFICE_ACTIVITIES, toggleActivity } from './activities';
 
-const RTL = { writingDirection: 'rtl' } as const;
 // The verification forms' fields (Figma 10541:181051): 8px corners
 const RADIUS = 8;
 
@@ -52,7 +52,7 @@ export function OfficeActivitiesDropdown({
             >
               <Text
                 className="flex-1 font-cairo-medium text-[14px] text-[#111111]"
-                style={{ lineHeight: 21, ...RTL }}
+                style={{ lineHeight: 21, ...TEXT_DIR }}
               >
                 {activity}
               </Text>
@@ -101,7 +101,7 @@ export function SpecialtyDropdown({
             className={`font-cairo-medium text-[13px] ${
               value === specialty ? 'text-[#15304D]' : 'text-[#111111]'
             }`}
-            style={{ lineHeight: 20, ...RTL }}
+            style={{ lineHeight: 20, ...TEXT_DIR }}
           >
             {specialty}
           </Text>

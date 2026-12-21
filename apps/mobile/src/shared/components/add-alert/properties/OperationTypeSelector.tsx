@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 import { OPERATION_OPTIONS, type OperationType } from './constants';
 
 export interface OperationTypeSelectorProps {
@@ -17,7 +19,7 @@ export default function OperationTypeSelector({
     <View className="mb-6 w-full">
       <Text
         className="mb-3 font-cairo-medium text-sm text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         نوع العملية
       </Text>
@@ -38,7 +40,7 @@ export default function OperationTypeSelector({
               />
               <Text
                 className="font-cairo-medium text-sm text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {option.label}
               </Text>

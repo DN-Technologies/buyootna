@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ArchiveChoiceSheetProps {
   // The chat to archive; null: closed
@@ -68,13 +69,13 @@ export default function ArchiveChoiceSheet({
               <View className="flex-1 items-start">
                 <Text
                   className="font-cairo-semibold text-[15px] text-[#111111]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {o.title}
                 </Text>
                 <Text
                   className="font-cairo text-[12px] leading-[20px] text-[#6B6A6A]"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   {o.detail}
                 </Text>

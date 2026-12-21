@@ -11,6 +11,7 @@ import {
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 const PREFS_QUERY_KEY = ['notificationPreferences'];
 
@@ -93,7 +94,7 @@ export default function NotificationsScreen() {
         {/* --- 1. Header --- */}
         <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
           <TouchableOpacity onPress={() => router.back()} className="w-8">
-            <Feather name="chevron-right" size={24} color="#111111" />
+            <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
             الإشعارات
@@ -114,7 +115,7 @@ export default function NotificationsScreen() {
       {/* --- 1. Header --- */}
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
         <TouchableOpacity onPress={() => router.back()} className="w-8">
-          <Feather name="chevron-right" size={24} color="#111111" />
+          <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
           الإشعارات

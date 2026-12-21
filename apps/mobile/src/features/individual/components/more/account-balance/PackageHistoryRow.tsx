@@ -2,10 +2,9 @@ import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
 import type { PackageHistoryItem } from '@/shared/api/plans.service';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatPackageDates } from './format';
-
-const RTL = { writingDirection: 'rtl' } as const;
 
 // The status dot as exported (6x9, the circle in its lower part)
 const DOT_ACTIVE = require('@/assets/icons/account-balance/dot-active.svg');
@@ -37,13 +36,13 @@ export function PackageHistoryRow({ item }: PackageHistoryRowProps) {
           <View className="flex-1 items-start justify-center gap-[10px]">
             <Text
               className="font-cairo-semibold text-[14px] text-[#111111]"
-              style={{ lineHeight: 21, letterSpacing: 0.28, ...RTL }}
+              style={{ lineHeight: 21, letterSpacing: 0.28, ...TEXT_DIR }}
             >
               {item.planName}
             </Text>
             <Text
               className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-              style={{ lineHeight: 14.4, ...RTL }}
+              style={{ lineHeight: 14.4, ...TEXT_DIR }}
             >
               {formatPackageDates(item)}
             </Text>

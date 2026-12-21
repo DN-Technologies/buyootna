@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export interface EmptySearchResultProps {
   title?: string;
   subtitle?: string;
@@ -9,8 +11,8 @@ export interface EmptySearchResultProps {
 }
 
 export default function EmptySearchResult({
-  title = 'لا توجد نتائج مطابقة لبحثك',
-  subtitle = 'فعل التنبيه ليصلك إشعار عند توفر عقارات بهذه المواصفات.',
+  title = t('search.empty.title'),
+  subtitle = t('search.empty.body'),
   onActivateAlert,
   onExploreNow,
 }: EmptySearchResultProps) {
@@ -42,7 +44,7 @@ export default function EmptySearchResult({
           className="h-12 w-full items-center justify-center rounded-[24px] border border-[#B28648] bg-white"
         >
           <Text className="font-cairo-semibold text-sm leading-[20px] text-[#B28648]">
-            تفعيل التنبيهات
+            {t('search.empty.alertsButton')}
           </Text>
         </TouchableOpacity>
 
@@ -53,7 +55,7 @@ export default function EmptySearchResult({
           className="mt-3 h-12 w-full items-center justify-center rounded-[24px] bg-[#15304D]"
         >
           <Text className="font-cairo-semibold text-sm leading-[20px] text-white">
-            استكشف الآن
+            {t('search.empty.explore')}
           </Text>
         </TouchableOpacity>
       </View>

@@ -12,6 +12,7 @@ import { ApiCommonErrors } from '../../../core/swagger/api-common-errors.decorat
 import { AdminReportsListResponseDto } from '../dto/admin-reports-response.dto';
 import { AdminModeratorDto } from '../dto/admin-moderator.dto';
 import { AdminApi } from './admin-api.decorator';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 /** Reports (list, review, resolve/dismiss, «حذف المحتوى وإيقاف الحساب») and moderated listings. */
 @AdminApi()
@@ -19,6 +20,7 @@ export class AdminModerationController {
   constructor(private readonly adminService: AdminService) {}
 
   @Get('reports')
+  @RequirePermission('reports.view')
   @ApiOperation({
     summary:
       'List moderation reports, paginated/filterable, with status/priority/date filters and stats',
@@ -30,6 +32,7 @@ export class AdminModerationController {
   }
 
   @Get('reports/:id')
+  @RequirePermission('reports.view')
   @ApiOperation({ summary: 'Get a single report by ID' })
   @ApiParam({ name: 'id', description: 'Report ID' })
   @ApiCommonErrors()
@@ -38,6 +41,7 @@ export class AdminModerationController {
   }
 
   @Patch('reports/:id')
+  @RequirePermission('reports.resolve')
   @ApiOperation({
     summary: "Update a report's status (resolve/dismiss) and/or priority",
   })
@@ -52,6 +56,7 @@ export class AdminModerationController {
   }
 
   @Post('reports/:id/enforce')
+  @RequirePermission('reports.enforce')
   @ApiOperation({
     summary:
       '«حذف المحتوى وإيقاف الحساب»: remove the reported listing/review/story, suspend the account that posted it, and resolve the report (Guideline 1.2)',
@@ -66,6 +71,7 @@ export class AdminModerationController {
   }
 
   @Post('reports/bulk-resolve')
+  @RequirePermission('reports.resolve')
   @ApiOperation({ summary: 'Resolve multiple reports at once' })
   @ApiCommonErrors()
   async bulkResolveReports(
@@ -76,6 +82,7 @@ export class AdminModerationController {
   }
 
   @Post('reports/bulk-dismiss')
+  @RequirePermission('reports.resolve')
   @ApiOperation({ summary: 'Dismiss multiple reports at once' })
   @ApiCommonErrors()
   async bulkDismissReports(
@@ -86,6 +93,7 @@ export class AdminModerationController {
   }
 
   @Get('users/:id/reports')
+  @RequirePermission('reports.view')
   @ApiOperation({ summary: 'List reports filed against a specific user' })
   @ApiParam({ name: 'id', description: 'User ID' })
   @ApiCommonErrors()
@@ -97,6 +105,7 @@ export class AdminModerationController {
   }
 
   @Get('properties/:id/reports')
+  @RequirePermission('reports.view')
   @ApiOperation({ summary: 'List reports filed against a specific property' })
   @ApiParam({ name: 'id', description: 'Property ID' })
   @ApiCommonErrors()
@@ -105,6 +114,7 @@ export class AdminModerationController {
   }
 
   @Delete('properties/:id')
+  @RequirePermission('listings.moderate')
   @ApiOperation({
     summary: 'Permanently delete a reported property (admin moderation action)',
   })
@@ -124,6 +134,7 @@ export class AdminModerationController {
   }
 
   @Patch('properties/:id')
+  @RequirePermission('listings.moderate')
   @ApiOperation({
     summary:
       "Update a property's moderation flags (hide/unhide, feature, status) as an admin action",
@@ -139,6 +150,7 @@ export class AdminModerationController {
   }
 
   @Get('moderators')
+  @RequirePermission('reports.view')
   @ApiOperation({
     summary: 'List admin accounts assignable as a report moderator',
   })

@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { CompanyPlan } from '@/shared/api/companySubscriptions.service';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanyPlanCardProps {
   plan: CompanyPlan;
@@ -56,14 +57,14 @@ export default function CompanyPlanCard({
           <View className="flex-1 items-start">
             <Text
               className="font-cairo-semibold text-base leading-[22px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {plan.name}
             </Text>
             {purchasable && (
               <Text
                 className="font-cairo-bold text-xl text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {plan.price} دينار كويتي
               </Text>
@@ -97,7 +98,7 @@ export default function CompanyPlanCard({
               />
               <Text
                 className="flex-1 font-cairo text-sm leading-[21px] text-[#1C1D1F]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {feature.trim()}
               </Text>

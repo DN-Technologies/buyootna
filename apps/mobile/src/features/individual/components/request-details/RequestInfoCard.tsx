@@ -11,6 +11,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface InfoCellProps {
   label: string;
@@ -29,14 +30,14 @@ function InfoCell({ label, value, icon, muted, testID }: InfoCellProps) {
       <View className="flex-1 gap-[6px]">
         <Text
           className="font-cairo-semibold text-[13px] leading-[16px]"
-          style={{ color: muted ? '#A0A0A0' : '#6B6A6A', writingDirection: 'rtl' }}
+          style={{ color: muted ? '#A0A0A0' : '#6B6A6A', ...TEXT_DIR }}
         >
           {label}
         </Text>
         <Text
           testID={testID}
           className="font-cairo-semibold text-[13px] leading-[18px] text-[#111111]"
-          style={{ writingDirection: 'rtl' }}
+          style={TEXT_DIR}
         >
           {value}
         </Text>

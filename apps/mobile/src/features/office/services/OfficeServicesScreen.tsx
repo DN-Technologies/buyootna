@@ -18,13 +18,12 @@ import {
 } from '@/features/office/manage-ads/ManageAdsRows';
 import type { OfficeService } from '@/shared/api/office.service';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { activeServicesLabel, officeServiceIcon } from './officeServices.utils';
 import ServiceConfirmSheet from './ServiceConfirmSheet';
 import ServiceLoadState from './ServiceLoadState';
 import { useOfficeServices } from './useOfficeServices';
-
-const RTL = { writingDirection: 'rtl' as const };
 
 function ServiceCard({
   service,
@@ -56,10 +55,10 @@ function ServiceCard({
         />
       </View>
       <View className="gap-1">
-        <Text className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]" style={RTL}>
+        <Text className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]" style={TEXT_DIR}>
           {service.title}
         </Text>
-        <Text className="font-cairo-medium text-[12px] leading-[17px] text-[#6B6A6A]" style={RTL}>
+        <Text className="font-cairo-medium text-[12px] leading-[17px] text-[#6B6A6A]" style={CONTENT_TEXT}>
           {service.description}
         </Text>
       </View>
@@ -147,7 +146,7 @@ export default function OfficeServicesScreen() {
               <Text
                 testID="office-services-count"
                 className="font-cairo-medium text-[12px] leading-[24px] text-[#6B6A6A]"
-                style={RTL}
+                style={TEXT_DIR}
               >
                 {activeServicesLabel(active)}
               </Text>

@@ -2,6 +2,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { TrashIcon } from '@/assets/icons/company-add';
 import { areaOfLocation } from '@/shared/utils/location';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { ClientChatIcon } from './details/icons';
 import {
@@ -88,14 +89,14 @@ export default function CompanyRequestListItem({
           <View className="flex-1 pe-2">
             <Text
               className="font-cairo-semibold text-[15px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {request.title}
             </Text>
             <Text
               className="mt-0.5 font-cairo-medium text-[12px] text-[#111111]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
               numberOfLines={1}
             >
               {request.clientName}
@@ -108,7 +109,7 @@ export default function CompanyRequestListItem({
           >
             <Text
               className={`font-almarai-regular text-[11px] ${statusConfig.textClass}`}
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {statusConfig.label}
             </Text>
@@ -122,7 +123,7 @@ export default function CompanyRequestListItem({
             <LocationPinSmallIcon size={14} color="#6B6A6A" />
             <Text
               className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-              style={{ writingDirection: 'rtl' }}
+              style={TEXT_DIR}
             >
               {areaOfLocation(request.location)}
             </Text>
@@ -147,7 +148,7 @@ export default function CompanyRequestListItem({
               <PaperclipSmallIcon size={14} color="#6B6A6A" />
               <Text
                 className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {request.attachmentsCount} مرفقات
               </Text>
@@ -162,7 +163,7 @@ export default function CompanyRequestListItem({
         <Text
           numberOfLines={2}
           className="font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
-          style={{ writingDirection: 'rtl' }}
+          style={CONTENT_TEXT}
         >
           {request.description}
         </Text>
@@ -191,7 +192,7 @@ export default function CompanyRequestListItem({
               )}
               <Text
                 className="font-cairo-semibold text-[14px] text-[#B28648]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 ابدأ المحادثة
               </Text>
@@ -217,7 +218,7 @@ export default function CompanyRequestListItem({
               >
                 <Text
                   className="font-cairo-semibold text-[14px] text-white"
-                  style={{ writingDirection: 'rtl' }}
+                  style={TEXT_DIR}
                 >
                   الرد
                 </Text>
@@ -231,7 +232,7 @@ export default function CompanyRequestListItem({
             >
               <Text
                 className="font-cairo-semibold text-[14px] text-[#111111]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 التفاصيل
               </Text>

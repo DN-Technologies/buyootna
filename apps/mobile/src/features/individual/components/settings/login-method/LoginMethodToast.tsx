@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
+import { TEXT_DIR } from '@/shared/utils/rtlText';
+
 interface LoginMethodToastProps {
   kind: 'success' | 'warning';
   message: string;
@@ -37,7 +39,7 @@ export default function LoginMethodToast({
       )}
       <Text
         className="flex-1 font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
-        style={{ writingDirection: 'rtl' }}
+        style={TEXT_DIR}
       >
         {message}
       </Text>

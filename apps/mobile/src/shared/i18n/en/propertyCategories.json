@@ -1,0 +1,25 @@
+{
+  "category": {
+    "house": "House",
+    "apartment": "Apartment",
+    "building": "Building",
+    "land": "Land",
+    "commercial": "Commercial",
+    "investment": "Investment",
+    "chalet": "Chalet",
+    "farm": "Farm",
+    "industrial": "Industrial",
+    "jakhour": "Jakhour",
+    "office": "Office",
+    "villa": "Villa",
+    "residential": "Residential",
+    "coastal": "Coastal",
+    "private": "Private",
+    "craft": "Craft"
+  },
+  "rentalStatus": {
+    "fullyRented": "Fully rented",
+    "partlyRented": "Partly rented",
+    "notRented": "Not rented"
+  }
+}

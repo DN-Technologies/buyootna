@@ -1,0 +1,14 @@
+{
+  "noResultsFor": "No results for \"{{searchText}}\"",
+  "mostSearched": "Most searched",
+  "recentSearches": "Recent searches",
+  "range": "Range",
+  "completedProjects": "Completed projects",
+  "empty": {
+    "title": "No results match your search",
+    "body": "Turn on an alert to be notified when properties like this are listed.",
+    "alertsButton": "Turn on alerts",
+    "explore": "Explore now"
+  },
+  "placeholder": "Search for a property or service..."
+}

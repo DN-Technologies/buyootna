@@ -20,6 +20,7 @@ import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
+import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -132,8 +133,8 @@ export default function PortfolioScreen() {
             placeholder="ابحث عن مشروع..."
             placeholderTextColor="#989898"
             returnKeyType="search"
-            className="h-full flex-1 text-right font-cairo text-[13px] text-[#111111]"
-            style={{ writingDirection: 'rtl' }}
+            className={`h-full flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
+            style={CONTENT_TEXT}
           />
         </View>
         <TouchableOpacity
@@ -177,7 +178,7 @@ export default function PortfolioScreen() {
               <Text
                 testID="portfolio-results-count"
                 className="font-cairo-medium text-[12px] text-[#6B6A6A]"
-                style={{ writingDirection: 'rtl' }}
+                style={TEXT_DIR}
               >
                 {shown.length} نتائج بحث
               </Text>

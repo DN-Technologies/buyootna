@@ -23,7 +23,12 @@ export type IndividualAuthMode = 'login' | 'signup';
 export type AuthMode = IndividualAuthMode;
 
 export function useIndividualAuth() {
-  const { mode: initialMode } = useLocalSearchParams<{ mode?: string }>();
+  const { mode: initialMode, as } = useLocalSearchParams<{
+    mode?: string;
+    // 'provider': «مقدم خدمة فردي» picked on «اختر نوع حسابك للبدء»
+    as?: string;
+  }>();
+  const asProvider = as === 'provider';
   const [mode, setMode] = useState<AuthMode>(
     initialMode === 'signup' ? 'signup' : 'login',
   );
@@ -39,13 +44,20 @@ export function useIndividualAuth() {
   const setAuth = useAuthStore((state) => state.setAuth);
 
   // Social Auth hook
+  // On «مقدم خدمة فردي», signing up with Google or Apple goes on to its steps
   const { isGoogleLoading, isAppleLoading, onGoogleSignIn, onAppleSignIn } =
-    useSocialAuth();
+    useSocialAuth(
+      asProvider
+        ? () => router.push('/(provider)/provider-signup' as never)
+        : undefined,
+    );
 
   // Refs for the Bottom Sheets
   const accountTypeSheetRef = useRef<BottomSheetModal>(null);
   const profileSheetRef = useRef<BottomSheetModal>(null);
   const successSheetRef = useRef<BottomSheetModal>(null);
+  // The finished sign-up is left once (the success sheet, or the provider's steps)
+  const leftSignupRef = useRef(false);
 
   const handleModeChange = (newMode: AuthMode) => {
     setMode(newMode);
@@ -66,7 +78,7 @@ export function useIndividualAuth() {
     try {
       await loginAs(
         { identifier: data.identifier, password: data.password },
-        'INDIVIDUAL',
+        asProvider ? 'PROVIDER' : 'INDIVIDUAL',
         setAuth,
       );
     } finally {
@@ -127,6 +139,13 @@ export function useIndividualAuth() {
         response.data.sessionId,
       );
 
+      if (asProvider) {
+        // The account exists: on to the provider's steps, over its home
+        leftSignupRef.current = true;
+        resetToIdentityHome('INDIVIDUAL');
+        router.push('/(provider)/provider-signup' as never);
+        return true;
+      }
       successSheetRef.current?.present();
       return true;
     } catch (error: any) {
@@ -163,7 +182,12 @@ export function useIndividualAuth() {
   };
 
   const handleAccountTypeChange = (type: AccountType) => {
-    if (type === 'company' || type === 'office') {
+    if (type === 'individual' && asProvider) {
+      router.replace({
+        pathname: '/(auth)/individual-auth',
+        params: { mode },
+      } as any);
+    } else if (type === 'company' || type === 'office') {
       router.replace({
         pathname: '/(auth)/business-auth',
         // Signing up stays signing up for a company or office too
@@ -173,7 +197,6 @@ export function useIndividualAuth() {
   };
 
   // Leaves the finished sign-up once, however the success sheet closed
-  const leftSignupRef = useRef(false);
   const handleSuccessClose = () => {
     if (leftSignupRef.current) return;
     leftSignupRef.current = true;
@@ -183,6 +206,7 @@ export function useIndividualAuth() {
 
   return {
     mode,
+    asProvider,
     signupStep,
     signupIdentifier,
     isFormLoading,
