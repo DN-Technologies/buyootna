@@ -28,6 +28,7 @@ import InlineDropdown from '@/shared/components/filters/InlineDropdown';
 import GovAreaFields from '@/shared/components/forms/GovAreaFields';
 import RequirementMark from '@/shared/components/ui/RequirementMark';
 import { useScrollFieldAboveKeyboard } from '@/shared/hooks/useScrollFieldAboveKeyboard';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -88,9 +89,9 @@ export default function RequestQuoteScreen() {
           {/* --- مجال التخصص --- */}
           <InlineDropdown
             testID="request-specialty"
-            title="مجال التخصص"
+            title={t('discover.quote.specialty')}
             required
-            placeholder="اختر نوع الخدمة أو اسم الشركة.."
+            placeholder={t('discover.quote.specialtyPlaceholder')}
             options={SPECIALTY_OPTIONS}
             value={specialtyId}
             onChange={setSpecialtyId}
@@ -100,10 +101,10 @@ export default function RequestQuoteScreen() {
           {/* The chosen specialty's types (the services catalogue) */}
           <InlineDropdown
             testID="request-type"
-            title="نوع الطلب"
+            title={t('discover.quote.requestType')}
             optional
             placeholder={
-              specialtyId ? 'حدد الخدمة اللي ترغب بها' : 'اختر مجال التخصص أولاً'
+              specialtyId ? t('discover.quote.chooseService') : t('discover.quote.chooseSpecialtyFirst')
             }
             disabled={!specialtyId}
             options={requestTypeOptions}
@@ -129,7 +130,7 @@ export default function RequestQuoteScreen() {
               className="mb-2 font-cairo-medium text-sm text-[#111111]"
               style={TEXT_DIR}
             >
-              وصف
+              {t('discover.quote.description')}
               <RequirementMark required />
             </Text>
             <TextInput
@@ -137,7 +138,7 @@ export default function RequestQuoteScreen() {
               value={description}
               onChangeText={setDescription}
               onFocus={descriptionField.onFocus}
-              placeholder="اشرح تفاصيل الخدمة المطلوبة..."
+              placeholder={t('discover.quote.descriptionPlaceholder')}
               placeholderTextColor={PLACEHOLDER_COLOR}
               multiline
               numberOfLines={4}
@@ -172,7 +173,7 @@ export default function RequestQuoteScreen() {
               onPress={() => Keyboard.dismiss()}
             >
               <Text className="font-cairo-bold text-[15px] text-[#15304D]">
-                تم
+                {t('common.done')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -182,14 +183,14 @@ export default function RequestQuoteScreen() {
 
       <SuccessBottomSheet
         ref={successSheetRef}
-        title="تم إرسال طلبك بنجاح"
-        description="تم إرسال طلبك إلى الشركات المناسبة، وستتلقى عروض الأسعار قريباً."
-        buttonText="متابعة العروض"
+        title={t('discover.quote.sentTitle')}
+        description={t('discover.quote.sentBody')}
+        buttonText={t('discover.quote.followOffers')}
         onPress={() => {
           successSheetRef.current?.dismiss();
           router.replace('/activity');
         }}
-        secondaryButtonText="العودة للرئيسية"
+        secondaryButtonText={t('discover.backHome')}
         onSecondaryPress={() => {
           successSheetRef.current?.dismiss();
           router.replace(getIdentityHomeRoute(activeIdentity?.type));

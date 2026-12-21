@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { useGovArea } from '@/shared/components/forms/GovAreaFields';
 import { requestTypeOptions } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 // مجال التخصص and نوع الطلب come from the services catalogue, the same list
@@ -66,8 +67,8 @@ export function useRequestQuoteForm() {
       }
     } catch (error) {
       console.error('Attachment picker error:', error);
-      showAlert('خطأ', 'حدث خطأ أثناء اختيار الصور. حاول مرة أخرى.', [
-        { text: 'حسناً' },
+      showAlert(t('common.error'), t('discover.quote.pickFailed'), [
+        { text: t('common.ok') },
       ]);
     }
   }, [attachments.length]);
@@ -80,15 +81,15 @@ export function useRequestQuoteForm() {
     async (onSuccess?: () => void) => {
       if (submittingRef.current) return;
       if (!specialtyId) {
-        showAlert('تنبيه', 'يرجى اختيار مجال التخصص');
+        showAlert(t('common.notice'), t('discover.quote.needSpecialty'));
         return;
       }
       if (!govArea.isComplete) {
-        showAlert('تنبيه', 'يرجى اختيار المحافظة والمنطقة');
+        showAlert(t('common.notice'), t('discover.quote.needLocation'));
         return;
       }
       if (!description.trim()) {
-        showAlert('تنبيه', 'يرجى كتابة وصف الطلب');
+        showAlert(t('common.notice'), t('discover.quote.needDescription'));
         return;
       }
 
@@ -102,7 +103,8 @@ export function useRequestQuoteForm() {
           category: specialtyId,
           priceRange:
             priceFrom || priceTo
-              ? `${priceFrom || 0} - ${priceTo || 0} د.ك`
+              ? // i18n-ok: sent to the company as written, in Arabic
+                `${priceFrom || 0} - ${priceTo || 0} د.ك`
               : undefined,
           location: govArea.locationLabel,
           description,
@@ -115,8 +117,8 @@ export function useRequestQuoteForm() {
         const backendMessage = error?.response?.data?.message;
         const message = Array.isArray(backendMessage)
           ? backendMessage.join('\n')
-          : backendMessage || 'حدث خطأ أثناء إرسال الطلب. يرجى المحاولة لاحقاً';
-        showAlert('خطأ', message);
+          : backendMessage || t('discover.quote.sendFailed');
+        showAlert(t('common.error'), message);
       } finally {
         submittingRef.current = false;
         setIsSubmitting(false);

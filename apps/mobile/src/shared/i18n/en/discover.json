@@ -1,0 +1,170 @@
+{
+  "addListing": {
+    "freeOne": "You have one free ad",
+    "freeMany": "You have {{n}} free ads",
+    "freeHint": "You can publish this ad for free, then buy more ad plans afterwards.",
+    "preview": "Preview the ad",
+    "uploading": "Uploading the ad...",
+    "previewHint": "This is a preview of how your ad will look to users",
+    "publish": "Publish the ad",
+    "saveDraft": "Save as draft",
+    "noFeaturedTitle": "You don't have a plan with featured ads",
+    "noFeaturedBody": "To publish this ad as featured and get priority placement, please buy a plan that includes featured days.",
+    "propertyInfo": "Property information",
+    "priceDetails": "Price and details",
+    "allocation": "Allocation status",
+    "allocationPlaceholder": "Write the allocation status if there is one..",
+    "details": "Ad details",
+    "detailsPlaceholder": "Write a short description to convince customers...",
+    "monthlyRent": "Monthly rent",
+    "extraCosts": "Extra costs",
+    "extraCostsPlaceholder": "Write any extra costs..",
+    "rentTerms": "Rental terms",
+    "rentTermsPlaceholder": "Write the rental requirements and terms if any.."
+  },
+  "companies": {
+    "category": "Category",
+    "more": "{{first}} +{{n}}",
+    "theCompany": "The company",
+    "mostProjects": "Most projects",
+    "search": "Search by company name...",
+    "none": "No companies",
+    "noneHint": "Sorry, no companies match your search. Try another word or category.",
+    "yours": "Your company",
+    "servicesCount": "Services",
+    "rating": "+ rating",
+    "noRatings": "No ratings",
+    "services": "Service companies",
+    "noneForCategory": "No companies match this category yet."
+  },
+  "map": {
+    "emptyRent": "No homes for rent in this area yet.",
+    "emptyExchange": "No properties for exchange in this area yet.",
+    "emptyCompanies": "No{{specialty}} companies in this area yet.",
+    "emptySale": "No properties for sale in this area yet.",
+    "sizeLine": "{{what}} • {{size}} m²",
+    "years": "{{request}} with {{required}}",
+    "allAreas": "Serves all areas",
+    "title": "Map",
+    "editFilters": "Edit the filters",
+    "showAll": "Show all properties",
+    "list": "List",
+    "showList": "Show the list",
+    "filters": "Filters"
+  },
+  "governorate": "Governorate",
+  "area": "Area",
+  "offices": {
+    "services": "{{n}} services",
+    "reviews": "( +{{n}} reviews )",
+    "noReviews": "( no reviews )",
+    "tab": "Real estate offices",
+    "none": "No real estate offices",
+    "noneHint": "Sorry, no real estate offices are available yet.",
+    "loginToChat": "You need to log in to message the office",
+    "noPhone": "No phone number is available for this office"
+  },
+  "property": {
+    "viewPhoto": "View photo {{n}} full size",
+    "details": "Property details",
+    "user": "User",
+    "income": "Property income:",
+    "noPrice": "Price not given",
+    "noPhone": "No phone number is available for this ad",
+    "loginToChat": "You need to log in to start a chat",
+    "loading": "Loading the details...",
+    "loadingLabel": "Loading the details",
+    "view": "View the property"
+  },
+  "alert": {
+    "notFound": "The alert doesn't exist or was deleted",
+    "chooseGovernorateFirst": "Please choose the governorate first",
+    "editFailed": "Couldn't edit the alert",
+    "createFailed": "Couldn't create the alert",
+    "add": "Add an alert",
+    "auctions": "Auctions",
+    "introAuctions": "Follow the properties, services and auctions you care about to get notified when they become available.",
+    "intro": "Follow the properties and services you care about to get notified when they become available.",
+    "saveChanges": "Save changes",
+    "create": "Create the alert"
+  },
+  "chooseGovernorate": "Choose the governorate",
+  "chooseArea": "Choose the area",
+  "price": "Price",
+  "quote": {
+    "specialty": "Specialty",
+    "specialtyPlaceholder": "Choose the service type or company name..",
+    "requestType": "Request type",
+    "chooseService": "Choose the service you want",
+    "chooseSpecialtyFirst": "Choose the specialty first",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe the service you need...",
+    "sentTitle": "Your request was sent",
+    "sentBody": "Your request was sent to the right companies, and you'll get quotes soon.",
+    "followOffers": "Follow the offers",
+    "uploadPhotos": "Tap here to upload photos",
+    "title": "Request a quote",
+    "sending": "Sending...",
+    "send": "Send the request",
+    "pickFailed": "Something went wrong choosing the photos. Try again.",
+    "needSpecialty": "Please choose the specialty",
+    "needLocation": "Please choose the governorate and area",
+    "needDescription": "Please describe the request",
+    "sendFailed": "Something went wrong sending the request. Please try again later"
+  },
+  "backHome": "Back to home",
+  "coverage": "Coverage",
+  "deal": {
+    "rent": "Rent"
+  },
+  "category": {
+    "chalet": "Chalet",
+    "apartment": "Apartment",
+    "house": "House",
+    "commercial": "Commercial",
+    "building": "Building",
+    "office": "Office",
+    "land": "Land",
+    "jakhour": "Jakhour",
+    "farm": "Farm",
+    "industrial": "Factory / warehouse",
+    "built": "Building"
+  },
+  "filter": {
+    "showResults": "Show results",
+    "reset": "Reset",
+    "requiredYear": "Required year",
+    "state": "Type",
+    "pricePlaceholder": "200,000 KWD"
+  },
+  "tabs": {
+    "all": "All"
+  },
+  "search": "Search for a property or service...",
+  "sort": {
+    "featured": "Featured",
+    "mostViewed": "Most viewed"
+  },
+  "view": {
+    "quick": "Quick view",
+    "photos": "Photo view"
+  },
+  "properties": {
+    "loadFailed": "Couldn't load the properties",
+    "loadFailedBody": "Something went wrong loading the properties. Check your connection.",
+    "none": "No properties",
+    "noneHint": "Sorry, no properties match this category yet. Try changing the filters.",
+    "forExchange": "Properties for exchange",
+    "forRent": "Properties for rent",
+    "forSale": "Properties for sale"
+  },
+  "mode": {
+    "home": "Home",
+    "stories": "Stories"
+  },
+  "callFailed": "Couldn't make the phone call",
+  "unit": {
+    "sqm": "m²",
+    "room": "room"
+  }
+}

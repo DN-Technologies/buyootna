@@ -26,6 +26,7 @@ import ListingTypeRadios from '@/shared/components/add-listing/ListingTypeRadios
 import { useContactPhonePrefill } from '@/shared/hooks/auth/useContactPhonePrefill';
 import { useAdLevelChoice } from '@/shared/hooks/properties/useAdLevelChoice';
 import { useFreshListingForm } from '@/shared/hooks/properties/useFreshListingForm';
+import { t } from '@/shared/i18n';
 import {
   isListingFormValid,
   useListingStore,
@@ -91,7 +92,7 @@ export default function CreateListingScreen() {
             <Feather name={BACK_CHEVRON} size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
-            إضافة إعلان
+            {t('more.balance.addAd')}
           </Text>
           <View className="w-8" />
         </View>
@@ -122,14 +123,14 @@ export default function CreateListingScreen() {
                     style={TEXT_DIR}
                   >
                     {freeAdsRemaining === 1
-                      ? 'لديك إعلان مجاني واحد'
-                      : `لديك ${freeAdsRemaining} إعلانات مجانية`}
+                      ? t('discover.addListing.freeOne')
+                      : t('discover.addListing.freeMany', { n: freeAdsRemaining })}
                   </Text>
                   <Text
                     className="font-cairo-medium text-xs text-[#6B6A6A]"
                     style={TEXT_DIR}
                   >
-                    يمكنك نشر هذا الإعلان مجاناً، وبعده يمكنك شراء باقات إعلانية إضافية.
+                    {t('discover.addListing.freeHint')}
                   </Text>
                 </View>
               </View>
@@ -163,7 +164,7 @@ export default function CreateListingScreen() {
             }`}
           >
             <Text className="font-cairo-semibold text-sm text-white">
-              معاينة الاعلان
+              {t('discover.addListing.preview')}
             </Text>
           </TouchableOpacity>
         </View>

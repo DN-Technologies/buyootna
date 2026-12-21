@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { BathIcon, BedIcon } from '@/assets/icons/home/cards';
 import { AreaIcon, FloorIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 
 interface PropertySpecsRowProps {
   areaSize?: number | null;
@@ -26,7 +27,7 @@ export default function PropertySpecsRow({
       <View key="area" className="flex-row items-center gap-1.5">
         <AreaIcon color="#15304D" size={17} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {areaValue} م²
+          {areaValue} {t('discover.unit.sqm')}
         </Text>
       </View>,
     );
@@ -36,7 +37,7 @@ export default function PropertySpecsRow({
       <View key="floors" className="flex-row items-center gap-1.5">
         <FloorIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {floors} دور
+          {floors} {t('activity.unit.floor')}
         </Text>
       </View>,
     );
@@ -46,7 +47,7 @@ export default function PropertySpecsRow({
       <View key="beds" className="flex-row items-center gap-1.5">
         <BedIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {beds} غرفة
+          {beds} {t('discover.unit.room')}
         </Text>
       </View>,
     );
@@ -56,7 +57,7 @@ export default function PropertySpecsRow({
       <View key="baths" className="flex-row items-center gap-1.5">
         <BathIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {baths} حمام
+          {baths} {t('activity.unit.bath')}
         </Text>
       </View>,
     );

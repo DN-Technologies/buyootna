@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 const PLUS = require('@/assets/icons/map/plus.svg');
 
 /**
@@ -24,7 +26,7 @@ export default function AddPropertyFAB({ onPress }: { onPress: () => void }) {
         elevation: 5,
       }}
     >
-      <Text className="font-cairo text-[14px] leading-[22px] text-white">إضافة</Text>
+      <Text className="font-cairo text-[14px] leading-[22px] text-white">{t('activity.add')}</Text>
       <Image source={PLUS} style={{ width: 16, height: 16 }} tintColor="#FFFFFF" />
     </TouchableOpacity>
   );

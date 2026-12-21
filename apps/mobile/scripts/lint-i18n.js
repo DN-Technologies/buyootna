@@ -33,42 +33,9 @@ const FINISHED = [
   // Phase 4, slice 2: sign-in, sign-up, recovery and adding a profile
   'src/features/auth',
   'src/app/(auth)',
-  // Phase 4, slice 3a: the individual's «المزيد» (settings, account, plans,
-  // invoices, terms and privacy)
-  'src/app/(individual)/(more)',
-  'src/app/(individual)/more.tsx',
-  ...['more', 'plans', 'settings'].map(
-    (folder) => `src/features/individual/components/${folder}`,
-  ),
-  ...[
-    'hooks/useDeleteAccount.ts',
-    'hooks/useUserSettings.ts',
-    'utils/officePlans.ts',
-    'utils/planPricing.ts',
-    'utils/planWallet.ts',
-  ].map((file) => `src/features/individual/${file}`),
-  // Phase 4, slice 3b: the individual's activity (ads, alerts, requests),
-  // favourites, notifications and reviews
-  'src/app/(individual)/activity.tsx',
-  'src/app/(individual)/alert-matches',
-  'src/app/(individual)/notification-list.tsx',
-  ...['activity', 'favorites', 'notifications', 'request-details', 'reviews'].map(
-    (folder) => `src/features/individual/components/${folder}`,
-  ),
-  ...[
-    'useActivityFilters.ts',
-    'useActivityScreen.ts',
-    'useActivityToast.ts',
-    'useAdActions.ts',
-    'useAlertActions.ts',
-    'useAlertMatches.ts',
-    'useFeatureAd.ts',
-    'useMyAlerts.ts',
-    'useRequestActions.ts',
-    'useRequestDetails.ts',
-  ].map((file) => `src/features/individual/hooks/${file}`),
-  'src/features/individual/utils/alertCard.ts',
-  'src/features/individual/utils/alertDetails.ts',
+  // Phase 4, slice 3: the individual's screens
+  'src/app/(individual)',
+  'src/features/individual',
   ...[
     'auth',
     'avatar-pill',

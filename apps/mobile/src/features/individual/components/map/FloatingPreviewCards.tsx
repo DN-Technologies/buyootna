@@ -8,6 +8,7 @@ import { propertiesService } from '@/shared/api/properties.service';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicCategoryLabel, getArabicTypeLabel } from '@/shared/utils/helpers/property';
@@ -31,7 +32,7 @@ const CARD_SHADOW = {
 
 function Heart({ on, onPress, testID }: { on: boolean; onPress: () => void; testID: string }) {
   return (
-    <TouchableOpacity testID={testID} onPress={onPress} hitSlop={8} accessibilityLabel="المفضلة">
+    <TouchableOpacity testID={testID} onPress={onPress} hitSlop={8} accessibilityLabel={t('activity.favorites.title')}>
       <Image
         source={HEART}
         style={{ width: 24, height: 24 }}
@@ -69,7 +70,7 @@ const TOP_ROW_START = INPUT_ALIGN_CLASS;
 function Price({ value }: { value: number }) {
   return (
     <View className="flex-row items-end" style={{ direction: 'ltr', gap: 2 }}>
-      <Text className="font-cairo-semibold text-[12px] leading-[20px] text-[#15304D]" style={{ marginBottom: 4 }}>د.ك</Text>
+      <Text className="font-cairo-semibold text-[12px] leading-[20px] text-[#15304D]" style={{ marginBottom: 4 }}>{t('more.kwd')}</Text>
       <Text className="font-cairo-semibold text-[22px] leading-[32px] text-[#15304D]">{formatNumber(value)}</Text>
     </View>
   );
@@ -103,7 +104,7 @@ export function PropertyPreviewCard({ propertyId }: { propertyId: string }) {
             testID="map-card-featured"
             className="absolute left-[3px] top-[3px] h-5 w-12 items-center justify-center rounded-r-[10px] rounded-tl-[4px] bg-[#FACC15]"
           >
-            <Text className="font-cairo text-[12px] leading-[14px] text-[#111111]">مميز</Text>
+            <Text className="font-cairo text-[12px] leading-[14px] text-[#111111]">{t('activity.ads.featured')}</Text>
           </View>
         ) : null}
       </View>
@@ -117,13 +118,13 @@ export function PropertyPreviewCard({ propertyId }: { propertyId: string }) {
         </Text>
         <View className="flex-row items-center" style={{ gap: 10 }}>
           <Text className="font-cairo text-[14px] leading-[21px] text-[#111111]">
-            {size != null ? `${what} • ${formatNumber(size)} م` : what}
+            {size != null ? t('discover.map.sizeLine', { what, size: formatNumber(size) }) : what}
           </Text>
           {exchange ? (
             p.requestYear && p.requiredYear ? (
               <>
                 <View className="h-[18px] w-px bg-[#D7D7D7]" />
-                <Text className="font-cairo-medium text-[12px] text-[#111111]">{`${p.requestYear} مع ${p.requiredYear}`}</Text>
+                <Text className="font-cairo-medium text-[12px] text-[#111111]">{t('discover.map.years', { request: p.requestYear, required: p.requiredYear })}</Text>
               </>
             ) : null
           ) : (
@@ -197,14 +198,14 @@ export function CompanyPreviewCard({ companyId }: { companyId: string }) {
         <View className="mt-1 flex-row items-center justify-between border-t border-[#ECECEC] pt-2">
           <View>
             <Text numberOfLines={1} className="font-cairo-medium text-[13px] leading-[18px] text-[#111111]">
-              {c.location || 'يخدم جميع المناطق'}
+              {c.location || t('discover.map.allAreas')}
             </Text>
-            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">النطاق</Text>
+            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">{t('discover.coverage')}</Text>
           </View>
           <View className="h-8 w-px bg-[#ECECEC]" />
           <View className="items-center">
             <Text className="font-cairo-semibold text-[13px] leading-[18px] text-[#111111]">{`${c.projectsCount}+`}</Text>
-            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">مشاريع مكتملة</Text>
+            <Text className="font-cairo text-[11px] leading-[14px] text-[#6B6A6A]">{t('activity.favorites.projects')}</Text>
           </View>
         </View>
       </View>

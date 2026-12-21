@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 
 import StoriesModeIcon from '@/features/stories/components/StoriesModeIcon';
 import ModeSwitch from '@/shared/components/ui/ModeSwitch';
+import { t } from '@/shared/i18n';
 
 export type HomeMode = 'home' | 'stories';
 
@@ -12,7 +13,7 @@ interface HomeModeSwitchProps {
 
 const homeMode = {
   id: 'home' as const,
-  label: 'الرئيسية',
+  label: t('discover.mode.home'),
   icon: (
     <Image
       source={require('@/assets/icons/home/topbar/home.svg')}
@@ -36,7 +37,7 @@ export default function HomeModeSwitch({ mode, onChange }: HomeModeSwitchProps) 
         homeMode,
         {
           id: 'stories' as const,
-          label: 'القصص',
+          label: t('discover.mode.stories'),
           icon: <StoriesModeIcon open={mode === 'stories'} />,
         },
       ]}

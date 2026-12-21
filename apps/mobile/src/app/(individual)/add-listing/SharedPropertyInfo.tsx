@@ -12,6 +12,7 @@ import PropertyStepperRow from '@/shared/components/add-listing/PropertyStepperR
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
 import MapPickerModal from '@/shared/components/map/MapPickerModal';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import {
@@ -19,13 +20,14 @@ import {
   getCategoryFields,
 } from '@/shared/utils/data/propertyCategories';
 
+// i18n-ok: sample features, never sent
 const DEFAULT_MOCK_FEATURES = [
-  { id: '1', label: 'حمام سباحة' },
-  { id: '2', label: 'كراج' },
-  { id: '3', label: 'مصعد' },
-  { id: '4', label: 'بطن وظهر' },
-  { id: '5', label: 'زاوية' },
-  { id: '6', label: 'شارع واحد' },
+  { id: '1', label: 'حمام سباحة' }, // i18n-ok: a sample
+  { id: '2', label: 'كراج' }, // i18n-ok: a sample
+  { id: '3', label: 'مصعد' }, // i18n-ok: a sample
+  { id: '4', label: 'بطن وظهر' }, // i18n-ok: a sample
+  { id: '5', label: 'زاوية' }, // i18n-ok: a sample
+  { id: '6', label: 'شارع واحد' }, // i18n-ok: a sample
 ];
 
 export default function SharedPropertyInfo() {
@@ -88,7 +90,7 @@ export default function SharedPropertyInfo() {
 
   return (
     <View className="w-full" style={{ gap: 20 }}>
-      <SectionTitle>معلومات العقار</SectionTitle>
+      <SectionTitle>{t('discover.addListing.propertyInfo')}</SectionTitle>
 
       <PropertyLocationRow
         governorate={governorate}
@@ -153,19 +155,19 @@ export default function SharedPropertyInfo() {
       {/* --- Drawers --- */}
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('discover.chooseGovernorate')}
         data={GOVERNORATES}
         onSelect={handleGovernorateSelect}
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('discover.chooseArea')}
         data={filteredAreas}
         onSelect={(item) => updateField('area', item)}
       />
       <SelectionDrawer
         ref={categoryDrawerRef}
-        title="فئة العقار"
+        title={t('activity.alerts.category')}
         data={categoryOptionsFor(listingType)}
         onSelect={(item) => updateField('propertyCategory', item)}
       />

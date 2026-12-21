@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 export interface RequestQuoteSubmitButtonProps {
   isSubmitting: boolean;
   onSubmit: () => void;
@@ -25,7 +27,7 @@ export default function RequestQuoteSubmitButton({
         className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
       >
         <Text className="font-cairo-bold text-base text-white">
-          {isSubmitting ? 'جارِ الإرسال...' : 'ارسال الطلب'}
+          {isSubmitting ? t('discover.quote.sending') : t('discover.quote.send')}
         </Text>
       </TouchableOpacity>
     </View>

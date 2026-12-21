@@ -7,6 +7,7 @@ import PriceToggleField, {
   usePriceRequired,
 } from '@/shared/components/add-listing/PriceToggleField';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 
 export default function RentPropertyTab() {
@@ -23,10 +24,10 @@ export default function RentPropertyTab() {
 
   return (
     <View className="w-full" style={{ gap: 16 }}>
-      <SectionTitle>السعر والتفاصيل</SectionTitle>
+      <SectionTitle>{t('discover.addListing.priceDetails')}</SectionTitle>
 
       <PriceToggleField
-        label="الايجار الشهري"
+        label={t('discover.addListing.monthlyRent')}
         testID="toggle-price"
         showPrice={showPrice}
         onTogglePrice={(val) => updateField('showPrice', val)}
@@ -39,24 +40,24 @@ export default function RentPropertyTab() {
       <ContactToggles />
 
       <TextAreaField
-        label="المصاريف الاضافية"
-        placeholder="اكتب المصاريف الاضافية ان وجدت.."
+        label={t('discover.addListing.extraCosts')}
+        placeholder={t('discover.addListing.extraCostsPlaceholder')}
         value={additionalExpenses}
         onChangeText={(text) => updateField('additionalExpenses', text)}
       />
 
       <TextAreaField
-        label="شروط الايجار"
-        placeholder="اكتب متطلبات وشروط الايجار ان وجد.."
+        label={t('discover.addListing.rentTerms')}
+        placeholder={t('discover.addListing.rentTermsPlaceholder')}
         value={rentConditions}
         onChangeText={(text) => updateField('rentConditions', text)}
       />
 
       <TextAreaField
-        label="تفاصيل الاعلان"
+        label={t('discover.addListing.details')}
         required
         testID="input-details"
-        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
+        placeholder={t('discover.addListing.detailsPlaceholder')}
         value={adDetails}
         onChangeText={(text) => updateField('adDetails', text)}
       />

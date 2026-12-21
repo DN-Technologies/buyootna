@@ -19,6 +19,7 @@ import { usePropertyContactActions } from '@/features/individual/components/prop
 import { formatDetails } from '@/shared/components/map/picker/addressParsing';
 import ListerProfileSnippet from '@/shared/components/property/ListerProfileSnippet';
 import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { t } from '@/shared/i18n';
 import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import {
   getArabicCategoryLabel,
@@ -86,7 +87,7 @@ const PropertyDetailsSheet = forwardRef<
 
     const displayTitle = property
       ? `${getArabicCategoryLabel(property.category)} ${getArabicTypeLabel(property.type)}`
-      : 'تفاصيل العقار';
+      : t('discover.property.details');
 
     const displayImages: (string | number)[] =
       property?.images && property.images.length > 0
@@ -125,7 +126,7 @@ const PropertyDetailsSheet = forwardRef<
             <View className="flex-1 items-center justify-center py-10">
               <ActivityIndicator size="large" color="#15304D" />
               <Text className="mt-4 font-cairo text-sm text-[#6B6A6A]">
-                جاري تحميل التفاصيل...
+                {t('discover.property.loading')}
               </Text>
             </View>
           ) : (
@@ -166,7 +167,7 @@ const PropertyDetailsSheet = forwardRef<
                   <ActivityIndicator
                     color="#15304D"
                     className="my-4"
-                    accessibilityLabel="جاري تحميل التفاصيل"
+                    accessibilityLabel={t('discover.property.loadingLabel')}
                   />
                 ) : (
                   <PropertyDescriptionSection
@@ -186,7 +187,7 @@ const PropertyDetailsSheet = forwardRef<
                   // The same space below as the call/chat bar's
                   <View className="mb-5">
                   <ListerProfileSnippet
-                    name={property.host.name || 'مستخدم'}
+                    name={property.host.name || t('discover.property.user')}
                     joinedDate={property.host.joinedDate ?? ''}
                     rating={property.host.rating ?? 0}
                     reviewsCount={property.host.reviewsCount}
@@ -210,7 +211,7 @@ const PropertyDetailsSheet = forwardRef<
                   className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
                 >
                   <Text className="font-cairo-semibold text-sm leading-[22px] text-white">
-                    عرض العقار
+                    {t('discover.property.view')}
                   </Text>
                 </TouchableOpacity>
               </View>

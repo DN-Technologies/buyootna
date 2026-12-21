@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Linking } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import {
@@ -40,7 +41,7 @@ export function usePropertyContactActions({
     }
     const targetPhone = adContactPhone(property);
     if (!targetPhone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح لهذا الإعلان');
+      showAlert(t('common.notice'), t('discover.property.noPhone'));
       return;
     }
     const cleanPhone = targetPhone.replace(/[^0-9+]/g, '');
@@ -58,12 +59,12 @@ export function usePropertyContactActions({
     }
     const targetPhone = adContactPhone(property);
     if (!targetPhone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح لهذا الإعلان');
+      showAlert(t('common.notice'), t('discover.property.noPhone'));
       return;
     }
     const cleanPhone = targetPhone.replace(/[^0-9+]/g, '');
     openUrlThrottled(`tel:${cleanPhone}`).catch(() => {
-      showAlert('خطأ', 'تعذر إجراء المكالمة الهاتفية');
+      showAlert(t('common.error'), t('discover.callFailed'));
     });
   };
 
@@ -75,7 +76,7 @@ export function usePropertyContactActions({
     if (!property?.id || !property?.host?.id) return;
 
     if (!token) {
-      showAlert('تنبيه', 'يجب تسجيل الدخول لبدء محادثة');
+      showAlert(t('common.notice'), t('discover.property.loginToChat'));
       return;
     }
 

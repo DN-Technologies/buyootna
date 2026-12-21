@@ -1,5 +1,6 @@
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface MapMenuOption {
@@ -15,7 +16,7 @@ interface MapDropdownMenuProps {
   testID?: string;
 }
 
-const ALL = { id: '', label: 'الكل' };
+const ALL = { id: '', label: t('common.all') };
 
 /**
  * Figma 221:16943 (المحافظة) and 221:17068 (المنطقة): a white card under the

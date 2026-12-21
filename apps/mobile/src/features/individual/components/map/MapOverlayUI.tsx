@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MapDropdownMenu from '@/features/individual/components/map/MapDropdownMenu';
 import { MAP_CATEGORIES, type MapPinType } from '@/features/individual/services/map.service';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 const FILTER_ICON = require('@/assets/icons/map/filter.svg');
@@ -82,7 +83,7 @@ export default function MapOverlayUI({
           <TouchableOpacity
             testID="map-list-view"
             accessibilityRole="button"
-            accessibilityLabel="عرض القائمة"
+            accessibilityLabel={t('discover.map.showList')}
             activeOpacity={0.7}
             onPress={toList}
             className="h-[42px] w-8 items-center justify-center"
@@ -122,7 +123,7 @@ export default function MapOverlayUI({
           <TouchableOpacity
             testID="map-filters"
             accessibilityRole="button"
-            accessibilityLabel="الفلاتر"
+            accessibilityLabel={t('discover.map.filters')}
             activeOpacity={0.7}
             onPress={onOpenFilters ?? (() => setOpenMenu('gov'))}
             className="size-8 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
@@ -145,7 +146,7 @@ export default function MapOverlayUI({
         <View className="w-[160px]">
           <Chip
             testID="map-chip-governorate"
-            label={govLabel ?? 'المحافظة'}
+            label={govLabel ?? t('discover.governorate')}
             filled
             onPress={() => setOpenMenu((m) => (m === 'gov' ? null : 'gov'))}
           />
@@ -166,7 +167,7 @@ export default function MapOverlayUI({
         <View className="w-[160px]">
           <Chip
             testID="map-chip-area"
-            label={areaLabel ?? 'المنطقة'}
+            label={areaLabel ?? t('discover.area')}
             filled={areaEnabled}
             onPress={() => areaEnabled && setOpenMenu((m) => (m === 'area' ? null : 'area'))}
           />

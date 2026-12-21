@@ -43,16 +43,17 @@ import { useDebounce } from '@/shared/hooks/device/useDebounce';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useCompanyDetails } from '@/shared/hooks/providers/useCompanyDetails';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { openChatWith } from '@/shared/utils/openChat';
 import { BACK_CHEVRON, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 // الترتيب حسب options (design); الكل is the default newest-first order
 const COMPANY_SORT_OPTIONS: RadioOption[] = [
-  { label: 'الكل', value: 'NEWEST' },
-  { label: 'الأعلى تقييماً', value: 'RATING_DESC' },
-  { label: 'الأقل تقييماً', value: 'RATING_ASC' },
-  { label: 'الأكثر مشاريعاً', value: 'PROJECTS_DESC' },
+  { label: t('common.all'), value: 'NEWEST' },
+  { label: t('activity.sort.ratingDesc'), value: 'RATING_DESC' },
+  { label: t('activity.sort.ratingAsc'), value: 'RATING_ASC' },
+  { label: t('discover.companies.mostProjects'), value: 'PROJECTS_DESC' },
 ];
 
 export default function CompaniesScreen() {
@@ -85,13 +86,13 @@ export default function CompaniesScreen() {
     : undefined;
   const activeFilters = companyFilterCount(filters);
   const categoryLabel = !filters.categories.length
-    ? 'التصنيف'
+    ? t('discover.companies.category')
     : filters.categories.length === 1
       ? filters.categories[0].label
-      : `${filters.categories[0].label} +${filters.categories.length - 1}`;
+      : t('discover.companies.more', { first: filters.categories[0].label, n: filters.categories.length - 1 });
 
   const providerFavorites = useProviderFavorites();
-  const [selectedCompanyName, setSelectedCompanyName] = useState('الشركة');
+  const [selectedCompanyName, setSelectedCompanyName] = useState(t('discover.companies.theCompany'));
   // The company asked for a quote: the request goes to it, and its own
   // services are the request types offered
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>();
@@ -182,7 +183,7 @@ export default function CompaniesScreen() {
           <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          شركات
+          {t('activity.favorites.tab.companies')}
         </Text>
         <View className="w-10" />
       </View>
@@ -193,7 +194,7 @@ export default function CompaniesScreen() {
           <HomeSearchIcon size={18} color="#989898" />
           <TextInput
             className={`h-full flex-1 ${INPUT_ALIGN_CLASS} px-2 font-cairo-medium text-[13px] text-[#111111]`}
-            placeholder="ابحث باسم الشركة..."
+            placeholder={t('discover.companies.search')}
             placeholderTextColor="#94A3B8"
             value={searchText}
             onChangeText={setSearchText}
@@ -205,7 +206,7 @@ export default function CompaniesScreen() {
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={() => filterSheetRef.current?.present()}
-          accessibilityLabel="تصفية البحث"
+          accessibilityLabel={t('activity.filterTitle')}
           className="h-11 w-11 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F8FAFC]"
         >
           <FilterHorizontalIcon size={18} color="#111111" />
@@ -219,7 +220,7 @@ export default function CompaniesScreen() {
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={() => sortSheetRef.current?.present()}
-          accessibilityLabel="الترتيب حسب"
+          accessibilityLabel={t('common.sortBy')}
           className="h-11 w-11 items-center justify-center rounded-full border border-[#ECECEC] bg-[#F8FAFC]"
         >
           <SortingIcon size={18} color="#111111" />
@@ -256,11 +257,10 @@ export default function CompaniesScreen() {
     return (
       <View className="items-center justify-center py-20">
         <Text className="mb-2 font-cairo-bold text-lg text-[#111111]">
-          لا توجد شركات
+          {t('discover.companies.none')}
         </Text>
         <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-          عذراً، لا توجد شركات مطابقة لبحثك حالياً. جرب تغيير كلمة البحث أو
-          التصنيف.
+          {t('discover.companies.noneHint')}
         </Text>
       </View>
     );
@@ -339,7 +339,7 @@ export default function CompaniesScreen() {
       />
       <RadioSelectionSheet
         ref={sortSheetRef}
-        title="الترتيب حسب"
+        title={t('common.sortBy')}
         options={COMPANY_SORT_OPTIONS}
         selectedValue={sortBy}
         onSelect={(value) => setSortBy(value as CompanySort)}

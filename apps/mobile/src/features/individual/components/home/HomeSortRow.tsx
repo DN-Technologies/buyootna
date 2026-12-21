@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import FadeHighlight from '@/shared/components/ui/FadeHighlight';
 import SlidingSegment from '@/shared/components/ui/SlidingSegment';
+import { t } from '@/shared/i18n';
 
 type ViewMode = 'card' | 'list';
 
@@ -16,12 +17,12 @@ const VIEWS: { id: ViewMode; label: string; icon: number }[] = [
   // In reading order: the list on the right
   {
     id: 'list',
-    label: 'عرض سريع',
+    label: t('discover.view.quick'),
     icon: require('@/assets/icons/home/topbar/view-list.svg'),
   },
   {
     id: 'card',
-    label: 'عرض بالصور',
+    label: t('discover.view.photos'),
     icon: require('@/assets/icons/home/topbar/view-photos.svg'),
   },
 ];
@@ -40,7 +41,7 @@ export default function HomeSortRow({
       <TouchableOpacity
         testID="home-sort-button"
         accessibilityRole="button"
-        accessibilityLabel="الترتيب حسب"
+        accessibilityLabel={t('common.sortBy')}
         activeOpacity={0.7}
         onPress={onSortPress}
         className="flex-row items-center py-[4px]"
@@ -52,7 +53,7 @@ export default function HomeSortRow({
           contentFit="contain"
         />
         <Text className="font-cairo-medium text-[14px] leading-[22px] text-[#111111]">
-          الترتيب حسب
+          {t('common.sortBy')}
         </Text>
       </TouchableOpacity>
 

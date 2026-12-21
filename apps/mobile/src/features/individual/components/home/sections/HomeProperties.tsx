@@ -22,6 +22,7 @@ import PropertySkeleton from '@/shared/components/skeletons/PropertySkeleton';
 import { useResponsiveLayout } from '@/shared/hooks/device/useResponsiveLayout';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useFavorites } from '@/shared/hooks/properties/useFavorites';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import {
   formatTimeAgo,
@@ -154,10 +155,10 @@ export default forwardRef<FlashListRef<any>, HomePropertiesProps>(
       return (
         <View className="items-center justify-center py-20">
           <Text className="mb-2 font-cairo-bold text-lg text-[#111111]">
-            تعذر تحميل العقارات
+            {t('discover.properties.loadFailed')}
           </Text>
           <Text className="mb-4 text-center font-cairo-medium text-sm text-[#6B6A6A]">
-            حدث خطأ أثناء تحميل العقارات. تأكد من اتصالك بالشبكة.
+            {t('discover.properties.loadFailedBody')}
           </Text>
           <TouchableOpacity
             activeOpacity={0.8}
@@ -165,7 +166,7 @@ export default forwardRef<FlashListRef<any>, HomePropertiesProps>(
             className="rounded-full bg-[#15304D] px-6 py-3"
           >
             <Text className="font-cairo-semibold text-sm text-white">
-              إعادة المحاولة
+              {t('common.retry')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -174,11 +175,10 @@ export default forwardRef<FlashListRef<any>, HomePropertiesProps>(
     return (
       <View className="items-center justify-center py-20">
         <Text className="mb-2 font-cairo-bold text-lg text-[#111111]">
-          لا توجد عقارات
+          {t('discover.properties.none')}
         </Text>
         <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-          عذراً، لا توجد عقارات مطابقة لهذا التصنيف حالياً. جرب تغيير عوامل
-          التصفية.
+          {t('discover.properties.noneHint')}
         </Text>
       </View>
     );

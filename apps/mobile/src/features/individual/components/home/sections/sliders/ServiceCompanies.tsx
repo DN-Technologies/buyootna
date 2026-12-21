@@ -15,6 +15,7 @@ import CompanyCard from '@/features/individual/components/CompanyCard';
 import { feedService } from '@/features/individual/services/feed.service';
 import { useStoryRings } from '@/features/stories/hooks/useStoryRings';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { t } from '@/shared/i18n';
 import { CompanyDto } from '@/types/feed';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -33,7 +34,7 @@ const SectionHeader = ({ title }: { title: string }) => (
     <Text className="font-cairo-bold text-lg text-[#111111]">{title}</Text>
     <TouchableOpacity activeOpacity={0.7}>
       <Text className="font-cairo-semibold text-sm text-[#15304D]">
-        عرض الكل
+        {t('more.balance.viewAll')}
       </Text>
     </TouchableOpacity>
   </View>
@@ -156,7 +157,7 @@ export default function ServiceCompanies({
 
   return (
     <View className="justify-center">
-      <SectionHeader title="شركات الخدمات" />
+      <SectionHeader title={t('discover.companies.services')} />
       {data.length > 0 ? (
         <FlatList
           horizontal
@@ -196,7 +197,7 @@ export default function ServiceCompanies({
       ) : (
         <View className="items-center justify-center py-8">
           <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-            لا توجد شركات مطابقة لهذا التصنيف حالياً.
+            {t('discover.companies.noneForCategory')}
           </Text>
         </View>
       )}

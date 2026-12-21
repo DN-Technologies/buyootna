@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import FadeHighlight from '@/shared/components/ui/FadeHighlight';
+import { t } from '@/shared/i18n';
 
 type PrimaryTab = 'all' | 'properties' | 'offices';
 type PropertyFilter = 'all' | 'exchange' | 'rent' | 'sale';
@@ -13,10 +14,10 @@ interface HomeFilterPillsProps {
 
 // In reading order: «الكل» on the right (owner: every listing, the default)
 const PROPERTY_FILTERS: { id: PropertyFilter; label: string }[] = [
-  { id: 'all', label: 'الكل' },
-  { id: 'sale', label: 'بيع' },
-  { id: 'rent', label: 'إيجار' },
-  { id: 'exchange', label: 'بدل' },
+  { id: 'all', label: t('common.all') },
+  { id: 'sale', label: t('activity.alerts.operation.sale') },
+  { id: 'rent', label: t('activity.alerts.operation.rent') },
+  { id: 'exchange', label: t('activity.alerts.operation.exchange') },
 ];
 
 /**
