@@ -468,6 +468,49 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-office",
     },
     {
+      id: "mobile-app-text-company-requests",
+      title: {
+        en: "App text in English: the company's requests, home and verification; counts read naturally in English",
+        ar: "نصوص التطبيق بالإنجليزية: طلبات الشركة ورئيسيتها والتوثيق؛ والأعداد تُقرأ طبيعية بالإنجليزية",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 5a. The company's requests (list, filter, details, reply, end), its home (banners, stats, latest chats), its balance, plans and plan history, the «إضافة جديد» sheet, the subscription prompt and the licence verification screens (submit, complete, details, result) now read from ar/en companyApp.json; Arabic reads exactly as before. Saved values stay Arabic: an office's activities (إدارة أملاك الغير…) and a company's specialty are still sent as before and shown through their English names. Also fixed from earlier slices: counts next to a word now use real plural keys, so English reads «3 rooms», «1 attachment», «2 of 5 ads left» instead of «3 room» or «Left 2 From 5 ads»; the Arabic is unchanged. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 5أ. طلبات الشركة (القائمة والتصفية والتفاصيل والرد والإنهاء)، ورئيسيتها (اللافتات والإحصاءات وأحدث المحادثات)، ورصيدها وباقاتها وسجل الباقات، ونافذة «إضافة جديد»، وتنبيه الاشتراك، وشاشات توثيق الرخصة (التقديم والاستكمال والتفاصيل والنتيجة) صارت تقرأ من ar/en companyApp.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: أنشطة المكتب (إدارة أملاك الغير…) وتخصص الشركة تُرسل كما كانت وتُعرض بأسمائها الإنجليزية. وأُصلح من الأجزاء السابقة: الأعداد بجانب كلمة صارت بصيغ جمع حقيقية، فتقرأ الإنجليزية «3 rooms» و«1 attachment» و«2 of 5 ads left» بدل «3 room» أو «Left 2 From 5 ads»؛ والعربية كما هي. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic the company's requests, home, balance, plans and verification screens read exactly as before.",
+          "In English the same screens are English, including the request statuses and the verification sheets.",
+          "An office's verification sent from English carries the same Arabic activities as from Arabic.",
+          "In English counts read naturally: «1 room», «3 rooms», «2 of 5 ads left».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر طلبات الشركة ورئيسيتها ورصيدها وباقاتها وشاشات التوثيق كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها حالات الطلب ونوافذ التوثيق.",
+          "توثيق المكتب المرسل من الإنجليزية يحمل الأنشطة العربية نفسها كما من العربية.",
+          "في الإنجليزية تُقرأ الأعداد طبيعية: «1 room» و«3 rooms» و«2 of 5 ads left».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company in Arabic, compare with the current version: home, الطلبات (filter, a request, reply, end), رصيد الحساب, الباقات, طلب توثيق.",
+          "As an office, send a verification with two activities and check the admin sees the same Arabic text as before.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the company tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "كشركة بالعربية قارن مع النسخة الحالية: الرئيسية، والطلبات (التصفية وطلب والرد والإنهاء)، ورصيد الحساب، والباقات، وطلب توثيق.",
+          "كمكتب أرسل توثيقاً بنشاطين وتأكد أن الإدارة ترى النص العربي نفسه كما كان.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات الشركة وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-company",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

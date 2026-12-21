@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -100,10 +101,10 @@ export default function EndRequestScreen({ id }: { id?: string }) {
     } catch (error: any) {
       const backendMsg = error?.response?.data?.message;
       showAlert(
-        'تعذر إنهاء الطلب',
+        t('companyApp.requests.endFailed'),
         Array.isArray(backendMsg)
           ? backendMsg.join('\n')
-          : backendMsg || 'حدث خطأ ما، حاول مرة أخرى',
+          : backendMsg || t('companyApp.tryAgain'),
       );
     } finally {
       setSaving(false);
@@ -117,7 +118,7 @@ export default function EndRequestScreen({ id }: { id?: string }) {
           testID="end-request-back"
           onPress={() => router.back()}
           activeOpacity={0.7}
-          accessibilityLabel="الرجوع"
+          accessibilityLabel={t('companyApp.back')}
           className="size-8 items-center justify-center rounded-full"
         >
           <View style={MIRROR_IN_LTR}>
@@ -128,7 +129,7 @@ export default function EndRequestScreen({ id }: { id?: string }) {
           className="flex-1 text-center font-cairo-semibold text-[18px] text-[#111111]"
           style={TEXT_DIR}
         >
-          انهاء الطلب
+          {t('companyApp.requests.end')}
         </Text>
         <View className="size-8" />
       </View>
@@ -139,21 +140,21 @@ export default function EndRequestScreen({ id }: { id?: string }) {
           // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
           style={{ maxWidth: 287, ...TEXT_DIR }}
         >
-          ساعدنا في تحسين تجربة الاستخدام من خلال اختيار الحالة المناسبة.
+          {t('companyApp.end.hint')}
         </Text>
 
         <View className="gap-3">
-          <Question>هل تم الانتهاء من الخدمة ؟</Question>
+          <Question>{t('companyApp.end.done')}</Question>
           <View className="gap-2">
             <RadioCard
               testID="end-request-finished-yes"
-              label="نعم"
+              label={t('common.yes')}
               selected={finished === 'yes'}
               onPress={() => setFinished('yes')}
             />
             <RadioCard
               testID="end-request-finished-no"
-              label="لا، مازال الطلب مستمرًا"
+              label={t('companyApp.end.notDone')}
               selected={finished === 'no'}
               onPress={() => {
                 setFinished('no');
@@ -165,17 +166,17 @@ export default function EndRequestScreen({ id }: { id?: string }) {
 
         {finished === 'yes' && (
           <View className="gap-3">
-            <Question>أين تم الاتفاق النهائي؟</Question>
+            <Question>{t('companyApp.end.where')}</Question>
             <View className="gap-2">
               <RadioCard
                 testID="end-request-via-in_app"
-                label="من خلال التطبيق"
+                label={t('companyApp.end.inApp')}
                 selected={via === 'in_app'}
                 onPress={() => setVia('in_app')}
               />
               <RadioCard
                 testID="end-request-via-outside"
-                label="خارج التطبيق"
+                label={t('companyApp.end.outside')}
                 selected={via === 'outside'}
                 onPress={() => setVia('outside')}
               />
@@ -209,7 +210,7 @@ export default function EndRequestScreen({ id }: { id?: string }) {
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text className="font-cairo-bold text-[14px] text-white">
-              تحديث الحالة
+              {t('companyApp.end.update')}
             </Text>
           )}
         </TouchableOpacity>

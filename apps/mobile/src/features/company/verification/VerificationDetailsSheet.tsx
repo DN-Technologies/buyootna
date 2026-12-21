@@ -4,8 +4,10 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { Text, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
+import { activityText } from './activities';
 import { formatSubmittedAt } from './format';
 import {
   CategoryIcon,
@@ -88,7 +90,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
       >
         <SafeBottomSheetView className="gap-4 px-4 pb-4">
           <SheetHeader
-            title="تفاصيل طلب التوثيق"
+            title={t('companyApp.verify.detailsTitle')}
             onClose={() => sheetRef.current?.dismiss()}
           />
 
@@ -102,8 +104,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                   // No letter spacing: it breaks Arabic letters apart on iOS
                   style={{ lineHeight: 22, ...TEXT_DIR }}
                 >
-                  تم استلام بياناتك بنجاح. جاري مراجعة المستندات، وسيتم إبلاغك
-                  بالنتيجة خلال24ساعة.
+                  {t('companyApp.verify.received')}
                 </Text>
               </View>
 
@@ -113,7 +114,7 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                     className="flex-1 font-cairo-bold text-[15px] text-[#111111]"
                     style={{ lineHeight: 18, ...TEXT_DIR }}
                   >
-                    بيانات الرخصة
+                    {t('companyApp.verify.licenseDetails')}
                   </Text>
                   <Text
                     className="font-cairo-medium text-[14px] text-[#6B6A6A]"
@@ -131,13 +132,13 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                           #01
                         </Text>
                       }
-                      label="رقم الرخصة"
+                      label={t('auth.business.licenseNumber')}
                     >
                       <Value>{request.licenseNumber}</Value>
                     </Detail>
                     <Detail
                       icon={<ClockSmallIcon width={DOT_ICON} height={DOT_ICON} />}
-                      label="تاريخ انتهاء"
+                      label={t('officeApp.profile.expiry')}
                     >
                       <Value>{request.licenseExpiry || '—'}</Value>
                     </Detail>
@@ -152,15 +153,15 @@ const VerificationDetailsSheet = forwardRef<BottomSheetModal, Props>(
                         height={DOT_ICON * 0.667}
                       />
                     }
-                    label="النشاط"
+                    label={t('officeApp.profile.activity')}
                   >
-                    <Value>{request.licenseActivity || '—'}</Value>
+                    <Value>{activityText(request.licenseActivity) || '—'}</Value>
                   </Detail>
 
                   <Detail
                     grow={false}
                     icon={<CollectionsIcon width={DOT_ICON} height={DOT_ICON} />}
-                    label="الصور"
+                    label={t('companyApp.photos')}
                   >
                     <LicenseFileRow
                       url={request.licenseFileUrl}

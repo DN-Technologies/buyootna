@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { RequestStatus } from '../types';
@@ -19,22 +20,22 @@ interface StatusConfig {
 
 const STATUS_CONFIGS: Record<RequestStatus, StatusConfig> = {
   pending: {
-    label: 'قيد الانتظار',
+    label: t('companyApp.status.pending'),
     bgClass: 'bg-[#FFF9DA]',
     textClass: 'text-[#B97500]',
   },
   responded: {
-    label: 'تم الرد',
+    label: t('companyApp.status.replied'),
     bgClass: 'bg-[#EFF8FF]',
     textClass: 'text-[#1849A9]',
   },
   accepted: {
-    label: 'مقبولة',
+    label: t('companyApp.status.accepted'),
     bgClass: 'bg-[#E1EFEC]',
     textClass: 'text-[#15A72B]',
   },
   rejected: {
-    label: 'مرفوضة',
+    label: t('companyApp.status.rejected'),
     bgClass: 'bg-[#FBE9E9]',
     textClass: 'text-[#9C1E28]',
   },

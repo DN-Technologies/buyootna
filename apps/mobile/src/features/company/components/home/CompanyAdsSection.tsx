@@ -1,6 +1,7 @@
 import { FlatList, View } from 'react-native';
 
 import type { ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 
 import CompanyAdCard from './CompanyAdCard';
 import SectionHeader from './SectionHeader';
@@ -16,7 +17,7 @@ export default function CompanyAdsSection({ ads }: CompanyAdsSectionProps) {
 
   return (
     <View className="mt-6 gap-3">
-      <SectionHeader title="الاعلانات" />
+      <SectionHeader title={t('office.ads')} />
       <FlatList
         horizontal
         showsHorizontalScrollIndicator={false}

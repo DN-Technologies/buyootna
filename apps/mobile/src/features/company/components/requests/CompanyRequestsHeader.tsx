@@ -1,6 +1,7 @@
 import { Text,TextInput, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { FilterSlidersIcon, SearchIcon } from './icons';
@@ -17,7 +18,7 @@ export interface CompanyRequestsHeaderProps {
 }
 
 export default function CompanyRequestsHeader({
-  title = 'الطلبات',
+  title = t('companyApp.requests.title'),
   searchQuery,
   onSearchChange,
   onFilterPress,
@@ -31,7 +32,7 @@ export default function CompanyRequestsHeader({
         {onBack ? (
           <TouchableOpacity
             testID="company-requests-back"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             activeOpacity={0.7}
             onPress={onBack}
             className="h-8 w-8 items-center justify-center rounded-full"
@@ -60,7 +61,7 @@ export default function CompanyRequestsHeader({
             testID="company-requests-search-input"
             value={searchQuery}
             onChangeText={onSearchChange}
-            placeholder="ابحث عن طلب عرض سعر..."
+            placeholder={t('companyApp.requests.search')}
             placeholderTextColor="#989898"
             className="flex-1 font-cairo-regular text-[13px] text-[#111111]"
             style={INPUT_DIR}
@@ -76,7 +77,7 @@ export default function CompanyRequestsHeader({
           onPress={onFilterPress}
           activeOpacity={0.7}
           className="size-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
-          accessibilityLabel="تصفية الطلبات"
+          accessibilityLabel={t('companyApp.requests.filter')}
         >
           <FilterSlidersIcon size={20} color="#111111" />
           {filterActive && (

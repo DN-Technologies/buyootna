@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import ProjectDetailsView from '@/shared/components/company/ProjectDetailsView';
 import { useCompanyDetails } from '@/shared/hooks/providers/useCompanyDetails';
+import { t } from '@/shared/i18n';
 
 /**
  * A company's profile › المعرض › a project: «تفاصيل العمل» for clients —
@@ -21,13 +22,13 @@ export default function CompanyProjectDetailsPage() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" testID="company-project-details">
-      <CompanyFormHeader title="تفاصيل العمل" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('companyApp.project.details')} onBack={() => router.back()} />
       {isLoading && !project ? (
         <ActivityIndicator className="mt-10" color="#15304D" />
       ) : !project ? (
         <View className="flex-1 items-center justify-center px-6">
           <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-            لم يعد هذا العمل متاحاً
+            {t('companyApp.project.gone')}
           </Text>
         </View>
       ) : (

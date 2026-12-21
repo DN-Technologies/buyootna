@@ -164,7 +164,6 @@
   },
   "callFailed": "Couldn't make the phone call",
   "unit": {
-    "sqm": "m²",
-    "room": "room"
+    "sqm": "m²"
   }
 }

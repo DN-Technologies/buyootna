@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { TrashIcon } from '@/assets/icons/company-add';
+import { t } from '@/shared/i18n';
 import { areaOfLocation } from '@/shared/utils/location';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -33,22 +34,22 @@ interface StatusConfig {
 // The status chip's label and colours (also on the reply sheet's summary)
 export const STATUS_CONFIGS: Record<RequestStatus, StatusConfig> = {
   pending: {
-    label: 'قيد الانتظار',
+    label: t('companyApp.status.pending'),
     bgClass: 'bg-[#FFF9DA]',
     textClass: 'text-[#B97500]',
   },
   responded: {
-    label: 'تم الرد',
+    label: t('companyApp.status.replied'),
     bgClass: 'bg-[#EFF8FF]',
     textClass: 'text-[#1849A9]',
   },
   accepted: {
-    label: 'مقبولة',
+    label: t('companyApp.status.accepted'),
     bgClass: 'bg-[#E1EFEC]',
     textClass: 'text-[#15A72B]',
   },
   rejected: {
-    label: 'مرفوضة',
+    label: t('companyApp.status.rejected'),
     bgClass: 'bg-[#FBE9E9]',
     textClass: 'text-[#9C1E28]',
   },
@@ -56,7 +57,7 @@ export const STATUS_CONFIGS: Record<RequestStatus, StatusConfig> = {
 
 // A request its company ended (انهاء الطلب)
 const COMPLETED_CONFIG: StatusConfig = {
-  label: 'منتهي',
+  label: t('companyApp.status.ended'),
   bgClass: 'bg-[#F5F7F9]',
   textClass: 'text-[#6B6A6A]',
 };
@@ -150,7 +151,7 @@ export default function CompanyRequestListItem({
                 className="font-cairo-medium text-[12px] text-[#6B6A6A]"
                 style={TEXT_DIR}
               >
-                {request.attachmentsCount} مرفقات
+                {t('common.count.attachments', { count: request.attachmentsCount })}
               </Text>
             </View>
           )}
@@ -194,14 +195,14 @@ export default function CompanyRequestListItem({
                 className="font-cairo-semibold text-[14px] text-[#B28648]"
                 style={TEXT_DIR}
               >
-                ابدأ المحادثة
+                {t('office.startChat')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               testID={`company-request-remove-btn-${request.id}`}
               onPress={() => onRemove?.(request)}
               activeOpacity={0.8}
-              accessibilityLabel="إزالة الطلب"
+              accessibilityLabel={t('companyApp.requests.remove')}
               className="size-[32px] items-center justify-center"
             >
               <TrashIcon size={18} color="#9C1E28" />
@@ -220,7 +221,7 @@ export default function CompanyRequestListItem({
                   className="font-cairo-semibold text-[14px] text-white"
                   style={TEXT_DIR}
                 >
-                  الرد
+                  {t('companyApp.requests.reply')}
                 </Text>
               </TouchableOpacity>
             )}
@@ -234,7 +235,7 @@ export default function CompanyRequestListItem({
                 className="font-cairo-semibold text-[14px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                التفاصيل
+                {t('companyApp.requests.detailsShort')}
               </Text>
             </TouchableOpacity>
           </>

@@ -5,6 +5,7 @@ import {
   CardPinIcon,
   CardWalletIcon,
 } from '@/assets/icons/company-home';
+import { t } from '@/shared/i18n';
 import { areaOfLocation } from '@/shared/utils/location';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -33,29 +34,29 @@ interface Badge {
 
 const STATUS_BADGES: Record<RequestStatus, Badge> = {
   pending: {
-    label: 'قيد الانتظار',
+    label: t('companyApp.status.pending'),
     bgClass: 'bg-[#FFF9DA]',
     textClass: 'text-[12px] text-[#B97500]',
   },
   responded: {
-    label: 'تم الرد',
+    label: t('companyApp.status.replied'),
     bgClass: 'bg-[#EFF8FF]',
     textClass: 'text-[12px] text-[#1849A9]',
   },
   accepted: {
-    label: 'مقبولة',
+    label: t('companyApp.status.accepted'),
     bgClass: 'bg-[#E1EFEC]',
     textClass: 'text-[10px] text-[#15A72B]',
   },
   rejected: {
-    label: 'مرفوضة',
+    label: t('companyApp.status.rejected'),
     bgClass: 'bg-[#FBE9E9]',
     textClass: 'text-[12px] text-[#9C1E28]',
   },
 };
 
 const PUBLIC_BADGE: Badge = {
-  label: 'مناسبة لك',
+  label: t('companyApp.status.forYou'),
   bgClass: 'bg-[#E1EFEC]',
   textClass: 'text-[10px] text-[#15A72B]',
 };
@@ -140,7 +141,7 @@ export default function CompanyRequestCard({
                 <CardWalletIcon />
               </View>
               <Text className={`shrink ${META_TEXT}`} numberOfLines={1}>
-                {request.priceRange || 'لم يحدد'}
+                {request.priceRange || t('companyApp.notSet')}
               </Text>
             </View>
           </View>
@@ -158,7 +159,7 @@ export default function CompanyRequestCard({
           <View className="flex-row items-center gap-[5px] py-[2px]">
             <CardAttachIcon />
             <Text className={META_TEXT} style={TEXT_DIR}>
-              {request.attachmentsCount} مرفقات
+              {t('common.count.attachments', { count: request.attachmentsCount })}
             </Text>
           </View>
         </View>
@@ -184,7 +185,7 @@ export default function CompanyRequestCard({
               className="font-cairo-semibold text-[14px] leading-[21px] text-white"
               style={{ letterSpacing: 0.28 }}
             >
-              {variant === 'company' ? 'الرد' : 'ارسال عرض'}
+              {variant === 'company' ? t('companyApp.requests.reply') : t('companyApp.requests.sendOffer')}
             </Text>
           )}
         </TouchableOpacity>
@@ -198,7 +199,7 @@ export default function CompanyRequestCard({
             className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
             style={{ letterSpacing: 0.28 }}
           >
-            التفاصيل
+            {t('companyApp.requests.detailsShort')}
           </Text>
         </TouchableOpacity>
       </View>

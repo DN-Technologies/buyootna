@@ -9,9 +9,8 @@
     "welcomeFree": "Welcome free ad",
     "oneFreeLeft": "One free ad left",
     "featuredAds": "Featured ads",
-    "remaining": "Left",
-    "ads": "ads",
-    "freeLeft_one": "{{count}} free ad left"
+    "freeLeft_one": "{{count}} free ad left",
+    "remainingOf": "{{left}} of {{total}} ads left"
   },
   "tierNamed": "{{name}} plan",
   "featuredAdsCount_other": "{{count}} featured ads",

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { chatService } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 interface RequestRef {
@@ -40,10 +41,10 @@ export function useOpenRequestChat() {
       if (handleSubscriptionRequired(error, router)) return;
       const backendMsg = error?.response?.data?.message;
       showAlert(
-        'تنبيه',
+        t('common.notice'),
         Array.isArray(backendMsg)
           ? backendMsg.join('\n')
-          : backendMsg || 'تعذر بدء المحادثة مع العميل',
+          : backendMsg || t('companyApp.chatFailed'),
       );
     } finally {
       busy.current = false;

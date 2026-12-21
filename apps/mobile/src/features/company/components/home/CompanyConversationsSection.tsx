@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { FlatList, View } from 'react-native';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 
 import HomeConversationCard from './HomeConversationCard';
 import SectionHeader from './SectionHeader';
@@ -27,7 +28,7 @@ export default function CompanyConversationsSection({
   return (
     <View className="mt-6 gap-3">
       <SectionHeader
-        title="أحدث المحادثات"
+        title={t('companyApp.home.latestChats')}
         onPressViewAll={handleViewAll}
       />
       <FlatList

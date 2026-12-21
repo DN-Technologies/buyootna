@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
+import { t } from '@/shared/i18n';
 
 import { FormBar, PAGE_BG, PageIntro } from './form';
 import { VerifyBadgeIcon } from './icons';
@@ -29,7 +30,7 @@ import { useSubmitVerification } from './submit/useSubmitVerification';
 export default function SubmitVerificationScreen() {
   const router = useRouter();
   const form = useSubmitVerification();
-  const own = form.isOffice ? 'مكتبك' : 'شركتك';
+  const own = form.isOffice ? t('companyApp.verify.yourOffice') : t('companyApp.verify.yourCompany');
 
   return (
     <SafeAreaView
@@ -41,7 +42,7 @@ export default function SubmitVerificationScreen() {
         className="border-b border-[#ECECEC] pb-2"
         style={{ borderBottomWidth: 0.5, backgroundColor: PAGE_BG }}
       >
-        <CompanyFormHeader title="تقديم طلب توثيق" onBack={() => router.back()} />
+        <CompanyFormHeader title={t('companyApp.verify.submitTitle')} onBack={() => router.back()} />
       </View>
 
       <KeyboardAvoidingView
@@ -61,8 +62,8 @@ export default function SubmitVerificationScreen() {
               icon={<VerifyBadgeIcon />}
               text={
                 form.renew
-                  ? `اقترب موعد انتهاء رخصة ${own} المسجلة على بيوتنا. يرجى تجديد الرخصة وإرسال النسخة الجديدة قبل تاريخ الانتهاء للحفاظ على شارة التوثيق في ملف ${own}.`
-                  : `أكمل بيانات ${own} وارفع المستندات المطلوبة ليتمكن فريقنا من مراجعتها واعتماد حسابك لتعزيز ثقة العملاء فيك.`
+                  ? t('companyApp.verify.renewBody', { own })
+                  : t('companyApp.verify.submitBody', { own })
               }
             />
 
@@ -80,7 +81,7 @@ export default function SubmitVerificationScreen() {
 
         <FormBar
           testID="verification-submit"
-          label="ارسال الطلب"
+          label={t('discover.quote.send')}
           busy={form.sending}
           disabled={form.loading}
           onPress={() => void form.send()}

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { BackChevronIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface CompanyFormHeaderProps {
@@ -22,7 +23,7 @@ export default function CompanyFormHeader({
     <View className="h-[52px] flex-row items-center justify-between px-4 py-[6px]">
       <TouchableOpacity
         testID="company-form-back"
-        accessibilityLabel="رجوع"
+        accessibilityLabel={t('common.back')}
         activeOpacity={0.7}
         onPress={onBack}
         className="h-8 w-8 items-center justify-center rounded-full"

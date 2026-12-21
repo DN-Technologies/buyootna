@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RequestDetailsAttachmentsProps {
@@ -31,7 +32,7 @@ export default function RequestDetailsAttachments({
         className="mb-2.5 font-cairo-bold text-[14px] text-[#111111]"
         style={TEXT_DIR}
       >
-        الصور المرفقة
+        {t('companyApp.requests.photos')}
       </Text>
 
       {/* Thumbnails Row (RTL order: Child 0 visual Right, Child 1 middle, Child 2 visual Left) */}
