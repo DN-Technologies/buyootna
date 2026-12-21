@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import { WarningTriangleIcon } from '@/assets/icons/activity';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
+import { t } from '@/shared/i18n';
 
 import StoryViewersSheet from './StoryViewersSheet';
 
@@ -47,9 +48,9 @@ export default function StoryViewerSheets({
         variant="danger"
         icon={<WarningTriangleIcon color="#15304D" />}
         iconBackground="#F9FAFE"
-        title="حذف القصة؟"
-        description="ستختفي القصة من حسابك ومن قصص المتابعين فوراً."
-        confirmLabel="حذف"
+        title={t('stories.deleteTitle')}
+        description={t('stories.deleteBody')}
+        confirmLabel={t('officeApp.delete')}
         onConfirm={onDelete}
         onCancel={onDismiss}
       />

@@ -1,14 +1,18 @@
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 /** Business Stories B5 «تخفيض السعر» (Arabic only for now). */
 export const PRICE_DROP_TEXT = {
-  label: 'تخفيض السعر',
+  label: t('bstories.priceDrop.label'),
   offer: (oldPrice: number, newPrice: number) =>
-    `خفّضت السعر من ${formatNumber(oldPrice)} إلى ${formatNumber(newPrice)} د.ك. هل تريد نشر قصة عن التخفيض؟`,
-  create: 'إنشاء قصة',
-  notNow: 'ليس الآن',
-  chip: (percent: number) => `تخفيض السعر ${percent}%`,
-  interested: (n: number) => `للمهتمين سابقاً فقط (${n})`,
+    t('bstories.priceDrop.offer', {
+      oldPrice: formatNumber(oldPrice),
+      newPrice: formatNumber(newPrice),
+    }),
+  create: t('bstories.priceDrop.create'),
+  notNow: t('bstories.priceDrop.notNow'),
+  chip: (percent: number) => t('bstories.priceDrop.chip', { percent }),
+  interested: (n: number) => t('bstories.priceDrop.interested', { n }),
 };
 
 /** Whole percent off, rounded down like the server's. */

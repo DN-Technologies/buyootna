@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 
 import { chatService } from '@/shared/api/chat.service';
 import { storiesService } from '@/shared/api/stories.service';
+import { t } from '@/shared/i18n';
 
 import type { StoryAuthorStories, ViewerStory } from '../types';
 
@@ -57,7 +58,7 @@ export function useStoryActions({
         },
       });
     } catch (error) {
-      notify(serverMessage(error) ?? 'تعذر بدء المحادثة');
+      notify(serverMessage(error) ?? t('bstories.leads.chatFailed'));
     } finally {
       setReplying(false);
     }
@@ -67,9 +68,9 @@ export function useStoryActions({
     if (!current) return;
     try {
       await storiesService.report(current.id, reason, description);
-      notify('تم إرسال البلاغ، وسيراجعه فريق الدعم');
+      notify(t('stories.reportSent'));
     } catch (error) {
-      notify(serverMessage(error) ?? 'تعذر إرسال البلاغ');
+      notify(serverMessage(error) ?? t('stories.reportFailed'));
     }
   };
 
@@ -79,7 +80,7 @@ export function useStoryActions({
       await storiesService.remove(current.id);
       await afterDelete();
     } catch (error) {
-      notify(serverMessage(error) ?? 'تعذر حذف القصة');
+      notify(serverMessage(error) ?? t('stories.deleteFailed'));
     }
   };
 

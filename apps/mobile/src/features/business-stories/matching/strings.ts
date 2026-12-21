@@ -1,44 +1,41 @@
 import type { MatchCriterionKey } from '@/shared/api/listingMatches.service';
+import { t } from '@/shared/i18n';
 
 /** «عميل مطابق», «عميلان مطابقان», «5 عملاء مطابقين», «12 عميلاً مطابقاً». */
 export function matchedClients(n: number): string {
-  if (n === 1) return 'عميل مطابق';
-  if (n === 2) return 'عميلان مطابقان';
-  const rest = n % 100;
-  if (rest >= 3 && rest <= 10) return `${n} عملاء مطابقين`;
-  return rest >= 11 ? `${n} عميلاً مطابقاً` : `${n} عميل مطابق`;
+  return t('bstories.matching.clients', { count: n });
 }
 
 // Business Stories D2 «عملاء مطابقون»: every word the sheet shows
 export const MATCHES_TEXT = {
-  title: 'عملاء مطابقون',
+  title: t('bstories.matching.title'),
   intro:
-    'عملاء يناسبهم هذا الإعلان، حسب التفضيلات التي سجلتها أو عمليات البحث التي شاركوها معك. لا يصلهم شيء حتى تنشر القصة.',
+    t('bstories.matching.intro'),
   score: (matched: number, stated: number) =>
-    stated === 1 ? 'شرط واحد من شرط واحد' : `${matched} من ${stated} شروط`,
-  recorded: 'من تفضيلات سجلتها',
-  shared: 'شاركها العميل',
-  selectAll: 'تحديد الكل',
-  clearAll: 'إلغاء التحديد',
-  best: (shown: number, total: number) => `أفضل ${shown} من ${total}`,
-  outsideApp: (n: number) =>
-    n === 1
-      ? 'ويناسب عميلاً خارج التطبيق لن يرى القصة'
-      : `ويناسب ${n} من عملائك خارج التطبيق، ولن يروا القصة`,
-  add: (n: number) => (n > 0 ? `إضافة إلى الجمهور (${n})` : 'إضافة إلى الجمهور'),
-  remove: 'إزالة من الجمهور',
-  met: 'متوفر',
-  notMet: 'غير متوفر',
+    stated === 1
+      ? t('bstories.matching.scoreOne')
+      : t('bstories.matching.score', { matched, stated }),
+  recorded: t('bstories.matching.recorded'),
+  shared: t('bstories.matching.shared'),
+  selectAll: t('bstories.matching.selectAll'),
+  clearAll: t('bstories.matching.clearAll'),
+  best: (shown: number, total: number) => t('bstories.matching.best', { shown, total }),
+  outsideApp: (n: number) => t('bstories.matching.outsideApp', { count: n }),
+  add: (n: number) =>
+    n > 0 ? t('bstories.matching.addCount', { n }) : t('bstories.matching.add'),
+  remove: t('bstories.matching.remove'),
+  met: t('bstories.matching.met'),
+  notMet: t('bstories.matching.notMet'),
 };
 
 export const CRITERION_LABEL: Record<MatchCriterionKey, string> = {
-  type: 'نوع العرض',
-  location: 'المنطقة',
-  category: 'نوع العقار',
-  price: 'الميزانية',
-  areaSize: 'المساحة',
-  beds: 'الغرف',
-  baths: 'الحمامات',
-  floors: 'الأدوار',
-  years: 'سنة الطلب',
+  type: t('bstories.matching.criterionLabel.type'),
+  location: t('bstories.matching.criterionLabel.location'),
+  category: t('bstories.matching.criterionLabel.category'),
+  price: t('bstories.matching.criterionLabel.price'),
+  areaSize: t('bstories.matching.criterionLabel.areaSize'),
+  beds: t('bstories.matching.criterionLabel.beds'),
+  baths: t('bstories.matching.criterionLabel.baths'),
+  floors: t('bstories.matching.criterionLabel.floors'),
+  years: t('bstories.matching.criterionLabel.years'),
 };

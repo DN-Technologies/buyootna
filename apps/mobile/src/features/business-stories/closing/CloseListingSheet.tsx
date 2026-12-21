@@ -9,6 +9,7 @@ import {
   type CloseOutcome,
   storyListingsService,
 } from '@/shared/api/storyListings.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { presentSheet } from '@/shared/utils/presentSheet';
@@ -94,7 +95,7 @@ const CloseListingSheet = forwardRef<
     try {
       await work();
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, T.failed));
+      showAlert(t('common.error'), getApiErrorMessage(error, T.failed));
     } finally {
       setBusy(false);
     }

@@ -12,6 +12,7 @@ import Animated, {
 import Svg, { Circle } from 'react-native-svg';
 
 import { STORY_VIDEO_MAX_MS } from '@/features/stories/storyPhoto';
+import { t } from '@/shared/i18n';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -104,7 +105,7 @@ export default function CaptureButton({
       <View
         testID="story-camera-shutter"
         accessibilityRole="button"
-        accessibilityLabel="اضغط لالتقاط صورة، أو اضغط مطولاً لتسجيل فيديو"
+        accessibilityLabel={t('stories.camera.captureHint')}
         accessibilityState={{ disabled }}
         style={{ width: SIZE, height: SIZE, opacity: disabled ? 0.5 : 1 }}
         className="items-center justify-center"

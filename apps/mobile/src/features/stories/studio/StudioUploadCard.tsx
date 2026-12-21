@@ -3,6 +3,8 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { useStoryPostActions } from '../hooks/useStoryPostActions';
 import { useStoryUploadStore } from '../storyUploadStore';
 
@@ -21,12 +23,12 @@ export default function StudioUploadCard() {
 
   // F3: a story for later is uploaded now and only scheduled
   const label = preparing
-    ? 'جاري التجهيز…'
+    ? t('stories.upload.preparing')
     : uploading
       ? post.publishAt
-        ? 'جاري الجدولة…'
-        : 'جاري النشر…'
-      : 'تعذر النشر';
+        ? t('stories.upload.scheduling')
+        : t('stories.upload.publishing')
+      : t('stories.upload.failed');
 
   return (
     <TouchableOpacity
@@ -74,7 +76,7 @@ export default function StudioUploadCard() {
         <TouchableOpacity
           testID="studio-upload-cancel"
           accessibilityRole="button"
-          accessibilityLabel="إلغاء النشر"
+          accessibilityLabel={t('stories.upload.cancel')}
           hitSlop={8}
           activeOpacity={0.7}
           onPress={() => useStoryUploadStore.getState().cancel()}

@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { type MyShare, preferencesService } from '@/shared/api/preferences.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -32,18 +33,18 @@ export default function PreferenceSharesScreen() {
   const stop = useMutation({
     mutationFn: (businessId: string) => preferencesService.revoke(businessId),
     onSuccess: () => qc.invalidateQueries({ queryKey: [SHARES_KEY] }),
-    onError: (e) => showAlert('تنبيه', getApiErrorMessage(e, 'حدث خطأ، حاول مرة أخرى')),
+    onError: (e) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.genericError'))),
   });
   const askToStop = (s: MyShare) =>
     showAlert(PREFS_TEXT.stopButton, PREFS_TEXT.stopConfirm(s.business.name), [
-      { text: 'تراجع', style: 'cancel' },
+      { text: t('bstories.scheduling.keep'), style: 'cancel' },
       { text: PREFS_TEXT.stopButton, style: 'destructive', onPress: () => stop.mutate(s.business.id) },
     ]);
 
   return (
     <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between border-b border-gray-50 px-5 py-4">
-        <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel="رجوع">
+        <TouchableOpacity onPress={() => router.back()} className="w-8" accessibilityLabel={t('common.back')}>
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">

@@ -2,6 +2,8 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 const GOLD = '#C5A36D';
 
 interface HighlightCircleProps {
@@ -25,7 +27,7 @@ export default function HighlightCircle({
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={title}
-      accessibilityHint={onLongPress ? 'اضغط مطولاً للتعديل' : undefined}
+      accessibilityHint={onLongPress ? t('stories.highlight.holdToEdit') : undefined}
       activeOpacity={0.8}
       onPress={onPress}
       onLongPress={onLongPress}

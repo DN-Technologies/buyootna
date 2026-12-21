@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { rememberStoryFiles, storyImageSource } from '../storyCache';
 import { storyFit } from '../storyFrame';
 import type { ViewerStory } from '../types';
@@ -76,7 +78,7 @@ export default function StoryMedia({
       {failed && (
         <View style={StyleSheet.absoluteFill} className="items-center justify-center" pointerEvents="none">
           <Text className="font-cairo-medium text-[14px] text-white">
-            تعذر تحميل القصة
+            {t('stories.loadOneFailed')}
           </Text>
         </View>
       )}
