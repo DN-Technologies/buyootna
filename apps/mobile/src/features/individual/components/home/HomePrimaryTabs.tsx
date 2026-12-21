@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 type PrimaryTab = 'all' | 'properties' | 'companies';
 
 interface HomePrimaryTabsProps {
@@ -27,7 +29,7 @@ export default function HomePrimaryTabs({
               : 'font-cairo-medium text-[#6B6A6A]'
           }`}
         >
-          الجميع
+          {t('discover.tabs.all')}
         </Text>
       </TouchableOpacity>
 
@@ -45,7 +47,7 @@ export default function HomePrimaryTabs({
               : 'font-cairo-medium text-[#6B6A6A]'
           }`}
         >
-          عقارات
+          {t('activity.favorites.tab.properties')}
         </Text>
       </TouchableOpacity>
 
@@ -63,7 +65,7 @@ export default function HomePrimaryTabs({
               : 'font-cairo-medium text-[#6B6A6A]'
           }`}
         >
-          شركات
+          {t('activity.favorites.tab.companies')}
         </Text>
       </TouchableOpacity>
     </View>

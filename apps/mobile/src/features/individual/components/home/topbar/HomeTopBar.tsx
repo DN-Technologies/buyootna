@@ -7,6 +7,7 @@ import { TouchableOpacity, View } from 'react-native';
 import HomeBar from '@/shared/components/home-bar/HomeBar';
 import { CENTRE_SIZE } from '@/shared/components/home-bar/layout';
 import { FLOATING } from '@/shared/components/ui/floating';
+import { t } from '@/shared/i18n';
 
 import HomeModeSwitch, { type HomeMode } from './HomeModeSwitch';
 
@@ -38,7 +39,7 @@ export default function HomeTopBar({
           <TouchableOpacity
             testID="home-map-button"
             accessibilityRole="button"
-            accessibilityLabel="الخريطة"
+            accessibilityLabel={t('discover.map.title')}
             activeOpacity={0.7}
             onPress={() => router.push('/map')}
             className="items-center justify-center rounded-full"

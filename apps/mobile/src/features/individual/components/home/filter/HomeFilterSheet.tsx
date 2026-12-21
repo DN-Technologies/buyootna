@@ -12,6 +12,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -247,7 +248,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
               style={{ backgroundColor: canApply ? '#15304D' : '#A6A6A6' }}
             >
               <Text className="font-cairo-bold text-[14px] tracking-[0.28px] text-white">
-                عرض النتائج
+                {t('discover.filter.showResults')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -258,7 +259,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
               className="h-[48px] w-[100px] items-center justify-center rounded-[24px]"
             >
               <Text className="font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#15304D]">
-                إعادة التعيين
+                {t('discover.filter.reset')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -295,12 +296,12 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
               className="font-cairo-semibold text-[18px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              تصفية البحث
+              {t('activity.filterTitle')}
             </Text>
             <TouchableOpacity
               testID="home-filter-close"
               accessibilityRole="button"
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               onPress={dismiss}
               className="size-[32px] items-center justify-center rounded-[64px] p-[4px]"
             >
@@ -364,16 +365,16 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
             <View className="flex-row" style={{ gap: 8 }}>
               <PickerField
                 testID="home-filter-governorate"
-                label="المحافظة"
+                label={t('discover.governorate')}
                 value={governorate?.label}
-                placeholder="اختر المحافظة"
+                placeholder={t('discover.chooseGovernorate')}
                 onPress={() => governorateRef.current?.present()}
               />
               <PickerField
                 testID="home-filter-area"
-                label="المنطقة"
+                label={t('discover.area')}
                 value={area?.label}
-                placeholder="اختر المنطقة"
+                placeholder={t('discover.chooseArea')}
                 // An area belongs to a governorate: that first
                 onPress={() =>
                   (filters.governorateId ? areaRef : governorateRef).current?.present()
@@ -386,7 +387,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
                 <View className="flex-row" style={{ gap: 8 }}>
                   <NumberField
                     testID="home-filter-request-year"
-                    label="سنة الطلب"
+                    label={t('activity.alerts.years')}
                     value={filters.requestYear}
                     placeholder="2019"
                     maxLength={4}
@@ -394,7 +395,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
                   />
                   <NumberField
                     testID="home-filter-required-year"
-                    label="السنة المطلوبة"
+                    label={t('discover.filter.requiredYear')}
                     value={filters.requiredYear}
                     placeholder="2023"
                     maxLength={4}
@@ -403,7 +404,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
                 </View>
                 <View style={{ gap: 12 }}>
                   <Text className={LABEL} style={TEXT_DIR}>
-                    الحالة
+                    {t('discover.filter.state')}
                   </Text>
                   <View className="flex-row" style={{ gap: 14 }}>
                     {EXCHANGE_CATEGORIES.map((option) => (
@@ -428,7 +429,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
             {(tab === 'sale' || tab === 'rent') && (
               <View style={{ gap: 12 }}>
                 <Text className={LABEL} style={TEXT_DIR}>
-                  فئة العقار
+                  {t('activity.alerts.category')}
                 </Text>
                 <View className="flex-row flex-wrap" style={{ rowGap: 10, columnGap: 8 }}>
                   {SALE_RENT_CATEGORIES.map((option) => (
@@ -448,9 +449,9 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
               <View className="flex-row">
                 <NumberField
                   testID="home-filter-max-price"
-                  label="السعر"
+                  label={t('discover.price')}
                   value={filters.maxPrice}
-                  placeholder="200,000 د.ك"
+                  placeholder={t('discover.filter.pricePlaceholder')}
                   maxLength={13}
                   format={withCommas}
                   onChange={(maxPrice) => update({ maxPrice })}
@@ -462,7 +463,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
 
         <SelectionDrawer
           ref={governorateRef}
-          title="اختر المحافظة"
+          title={t('discover.chooseGovernorate')}
           data={GOVERNORATES}
           selectedItem={governorate ?? null}
           // Another governorate has other areas
@@ -470,7 +471,7 @@ const HomeFilterSheet = forwardRef<BottomSheetModal, HomeFilterSheetProps>(
         />
         <SelectionDrawer
           ref={areaRef}
-          title="اختر المنطقة"
+          title={t('discover.chooseArea')}
           data={areas}
           selectedItem={area ?? null}
           onSelect={(item) => update({ areaId: item.id })}

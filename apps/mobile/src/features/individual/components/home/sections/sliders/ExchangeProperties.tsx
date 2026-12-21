@@ -15,6 +15,7 @@ import PropertyDetailsSheet from '@/features/individual/components/PropertyDetai
 import { feedService } from '@/features/individual/services/feed.service';
 import PropertyCard from '@/shared/components/property/PropertyCard';
 import PropertyListItem from '@/shared/components/property/PropertyListItem';
+import { t } from '@/shared/i18n';
 import {
   formatTimeAgo,
   publishedDate,
@@ -30,7 +31,7 @@ const SectionHeader = ({ title }: { title: string }) => (
     <Text className="font-cairo-bold text-lg text-[#111111]">{title}</Text>
     <TouchableOpacity activeOpacity={0.7}>
       <Text className="font-cairo-semibold text-sm text-[#15304D]">
-        عرض الكل
+        {t('more.balance.viewAll')}
       </Text>
     </TouchableOpacity>
   </View>
@@ -109,7 +110,7 @@ export default function ExchangeProperties({
 
   return (
     <View className="justify-center">
-      <SectionHeader title="عقارات للبدل" />
+      <SectionHeader title={t('discover.properties.forExchange')} />
       <FlatList
         horizontal
         showsHorizontalScrollIndicator={false}

@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
@@ -23,7 +24,7 @@ export default function RequestQuoteAttachments({
           className="font-cairo-medium text-sm text-[#111111]"
           style={TEXT_DIR}
         >
-          مرفقات
+          {t('activity.requests.attachments')}
           <RequirementMark optional />
         </Text>
         <Feather name="info" size={13} color="#94A3B8" />
@@ -62,7 +63,7 @@ export default function RequestQuoteAttachments({
           <Feather name="upload" size={20} color="#15304D" />
         </View>
         <Text className="mb-1 font-cairo-semibold text-sm text-[#111111]">
-          اضغط هنا لرفع الصور
+          {t('discover.quote.uploadPhotos')}
         </Text>
         <Text className="px-6 text-center font-cairo-medium text-[11px] leading-5 text-[#94A3B8]" style={TEXT_DIR}>
           {uploadFormatsHint()}

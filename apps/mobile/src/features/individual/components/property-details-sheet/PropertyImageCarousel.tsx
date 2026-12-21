@@ -12,6 +12,7 @@ import {
 
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 
 interface PropertyImageCarouselProps {
   images: (string | number)[];
@@ -66,7 +67,7 @@ export default function PropertyImageCarousel({
             disabled={typeof img !== 'string'}
             testID={`sheet-photo-${index}`}
             accessibilityRole="imagebutton"
-            accessibilityLabel={`عرض الصورة ${index + 1} بالحجم الكامل`}
+            accessibilityLabel={t('discover.property.viewPhoto', { n: index + 1 })}
             onPress={() => openViewer(images, index)}
           >
             <Image
@@ -100,7 +101,7 @@ export default function PropertyImageCarousel({
             }}
           >
             <Text className="font-almarai text-[12px] leading-[120%] text-[#111111]">
-              مميز
+              {t('activity.ads.featured')}
             </Text>
           </LinearGradient>
         </View>

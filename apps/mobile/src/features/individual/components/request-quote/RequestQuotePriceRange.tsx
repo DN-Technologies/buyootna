@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Keyboard, Platform, Text, TextInput, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -29,7 +30,7 @@ export default function RequestQuotePriceRange({
           className="font-cairo-medium text-sm text-[#111111]"
           style={TEXT_DIR}
         >
-          نطاق السعر
+          {t('activity.requests.priceRange')}
           <RequirementMark optional />
         </Text>
         <Feather name="info" size={13} color="#94A3B8" />
@@ -41,7 +42,7 @@ export default function RequestQuotePriceRange({
           <TextInput
             value={priceFrom}
             onChangeText={(text) => (onPriceFromChange)(latinDigits(text))}
-            placeholder="من"
+            placeholder={t('common.from')}
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
             returnKeyType="done"
@@ -56,7 +57,7 @@ export default function RequestQuotePriceRange({
           <TextInput
             value={priceTo}
             onChangeText={(text) => (onPriceToChange)(latinDigits(text))}
-            placeholder="الى"
+            placeholder={t('common.toPlain')}
             placeholderTextColor={PLACEHOLDER_COLOR}
             keyboardType="numeric"
             returnKeyType="done"

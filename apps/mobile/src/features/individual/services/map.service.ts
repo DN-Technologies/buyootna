@@ -1,5 +1,6 @@
 import type { MapFeatureProperties } from '@/features/individual/utils/mockGeoJSON';
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 
 export type MapPinType = 'sell' | 'rent' | 'exchange' | 'company';
 
@@ -47,10 +48,10 @@ export function boundsToParams(bounds: MapBoundsInput): Pick<
 
 /** The map's tabs: the type each one asks /map/discover for, and its label. */
 export const MAP_CATEGORIES: { id: MapPinType; label: string }[] = [
-  { id: 'sell', label: 'بيع' },
-  { id: 'rent', label: 'ايجار' },
-  { id: 'exchange', label: 'بدل' },
-  { id: 'company', label: 'شركات' },
+  { id: 'sell', label: t('activity.alerts.operation.sale') },
+  { id: 'rent', label: t('discover.deal.rent') },
+  { id: 'exchange', label: t('activity.alerts.operation.exchange') },
+  { id: 'company', label: t('activity.favorites.tab.companies') },
 ];
 
 export const mapService = {

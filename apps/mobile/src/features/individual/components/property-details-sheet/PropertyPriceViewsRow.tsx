@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
 
@@ -23,12 +24,12 @@ export default function PropertyPriceViewsRow({
           <Text className="font-cairo-bold text-2xl text-[#15304D]">
             {formatNumber(price)}{' '}
             <Text className="font-cairo text-sm text-[#6B6A6A]">
-              د.ك
+              {t('more.kwd')}
             </Text>
           </Text>
         ) : (
           <Text className="font-cairo-bold text-xl text-[#15304D]">
-            السعر غير معلن
+            {t('discover.property.noPrice')}
           </Text>
         )}
       </View>

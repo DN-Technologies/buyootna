@@ -9,6 +9,7 @@ import {
 import { HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyCardProps {
@@ -108,7 +109,7 @@ export default function CompanyCard({
             {serviceArea}
           </Text>
           <Text className="font-cairo-medium text-[10px] leading-[16px] text-[#6B6A6A]">
-            النطاق
+            {t('discover.coverage')}
           </Text>
         </View>
 
@@ -120,7 +121,7 @@ export default function CompanyCard({
             {projectsCount}
           </Text>
           <Text className="font-cairo-medium text-[10px] leading-[16px] text-[#6B6A6A]">
-            مشاريع مكتملة
+            {t('activity.favorites.projects')}
           </Text>
         </View>
       </View>
@@ -133,7 +134,7 @@ export default function CompanyCard({
           className="flex-1 flex-row items-center justify-center gap-2 rounded-[24px] bg-[#15304D] py-2.5"
         >
           <Text className="font-cairo-bold text-sm leading-[22px] text-white">
-            طلب عرض سعر
+            {t('activity.favorites.requestQuote')}
           </Text>
         </TouchableOpacity>
 

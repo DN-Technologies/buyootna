@@ -48,6 +48,7 @@ import GoldSegment, {
 } from '@/shared/components/ui/GoldSegment';
 import { useBlocksVersion } from '@/shared/hooks/blocks/useBlocks';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { presentSheet } from '@/shared/utils/presentSheet';
 import { HomeFeedResponse } from '@/types/feed';
@@ -165,8 +166,8 @@ export default function HomeScreen() {
     activeTab === 'offices' ? !!officeLocation : !!propertyFilterParams;
 
   const TABS: GoldSegmentOption<'properties' | 'offices'>[] = [
-    { id: 'properties', label: 'عقارات' },
-    { id: 'offices', label: 'مكاتب عقارية' },
+    { id: 'properties', label: t('activity.favorites.tab.properties') },
+    { id: 'offices', label: t('discover.offices.tab') },
   ];
 
   // Above the عقارات list: «الترتيب حسب» and the list / photos toggle
@@ -229,7 +230,7 @@ export default function HomeScreen() {
                   <TouchableOpacity
                     testID="home-filter-button"
                     accessibilityRole="button"
-                    accessibilityLabel="تصفية البحث"
+                    accessibilityLabel={t('activity.filterTitle')}
                     accessibilityState={{ selected: isFiltered }}
                     activeOpacity={0.7}
                     onPress={() => presentSheet(filterSheetRef)}
@@ -340,7 +341,7 @@ export default function HomeScreen() {
         {/* Sorts the عقارات list; picking one from another tab opens it */}
         <RadioSelectionSheet
           ref={sortSheetRef}
-          title="الترتيب حسب"
+          title={t('common.sortBy')}
           options={HOME_SORT_OPTIONS}
           selectedValue={sortBy}
           onSelect={(value) => {

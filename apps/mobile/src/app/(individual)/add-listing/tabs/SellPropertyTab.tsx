@@ -7,6 +7,7 @@ import PriceToggleField, {
   usePriceRequired,
 } from '@/shared/components/add-listing/PriceToggleField';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 
 export default function SellPropertyTab() {
@@ -17,10 +18,10 @@ export default function SellPropertyTab() {
 
   return (
     <View className="w-full" style={{ gap: 16 }}>
-      <SectionTitle>السعر والتفاصيل</SectionTitle>
+      <SectionTitle>{t('discover.addListing.priceDetails')}</SectionTitle>
 
       <PriceToggleField
-        label="السعر"
+        label={t('discover.price')}
         testID="toggle-price"
         showPrice={showPrice}
         onTogglePrice={(val) => updateField('showPrice', val)}
@@ -31,7 +32,7 @@ export default function SellPropertyTab() {
       />
 
       <PriceToggleField
-        label="مدخول العقار"
+        label={t('activity.favorites.income')}
         testID="toggle-income"
         showPrice={showIncome}
         onTogglePrice={(val) => updateField('showIncome', val)}
@@ -43,10 +44,10 @@ export default function SellPropertyTab() {
       <ContactToggles />
 
       <TextAreaField
-        label="تفاصيل الاعلان"
+        label={t('discover.addListing.details')}
         required
         testID="input-details"
-        placeholder="اكتب نبذة عن الاعلان لاقناع العملاء..."
+        placeholder={t('discover.addListing.detailsPlaceholder')}
         value={adDetails}
         onChangeText={(text) => updateField('adDetails', text)}
       />

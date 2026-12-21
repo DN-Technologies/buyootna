@@ -10,15 +10,16 @@ import {
   LocationIcon,
 } from '@/assets/icons/home/cards';
 import { BuildingOutlineIcon } from '@/assets/icons/office-home';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { openChatWith } from '@/shared/utils/openChat';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 
 const DEAL_TAGS: Record<string, string> = {
-  RENT: 'إيجار',
-  SALE: 'بيع',
-  EXCHANGE: 'بدل',
+  RENT: t('activity.alerts.operation.rent'),
+  SALE: t('activity.alerts.operation.sale'),
+  EXCHANGE: t('activity.alerts.operation.exchange'),
 };
 
 // إيجار / بيع / بدل for the deals it has live ads in, then "N خدمة"
@@ -26,7 +27,7 @@ export function officeTags(listingTypes: string[], servicesCount: number) {
   const tags = ['RENT', 'SALE', 'EXCHANGE']
     .filter((t) => listingTypes.includes(t))
     .map((t) => DEAL_TAGS[t]);
-  if (servicesCount > 0) tags.push(`${servicesCount} خدمة`);
+  if (servicesCount > 0) tags.push(t('discover.offices.services', { n: servicesCount }));
   return tags;
 }
 
@@ -74,12 +75,12 @@ export default function OfficeListCard({
 
   const handleCall = () => {
     if (!phone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح لهذا المكتب');
+      showAlert(t('common.notice'), t('discover.offices.noPhone'));
       return;
     }
     const cleanPhone = phone.replace(/[^0-9+]/g, '');
     openUrlThrottled(`tel:${cleanPhone}`).catch(() => {
-      showAlert('خطأ', 'تعذر إجراء المكالمة الهاتفية');
+      showAlert(t('common.error'), t('discover.callFailed'));
     });
   };
 
@@ -152,7 +153,7 @@ export default function OfficeListCard({
                 className="font-cairo-medium text-xs leading-[18px] text-[#6B6A6A]"
                 numberOfLines={1}
               >
-                {location || 'الكويت'}
+                {location || t('activity.alerts.kuwait')}
               </Text>
             </View>
           </View>
@@ -195,14 +196,14 @@ export default function OfficeListCard({
         <View className="flex-row items-center gap-1.5">
           <BuildingOutlineIcon color="#6B6A6A" size={16} />
           <Text className="font-cairo-medium leading-[20px] text-xs text-[#6B6A6A]">
-            {propertiesCount} عقار
+            {propertiesCount} {t('more.favorites.property')}
           </Text>
         </View>
 
         {/* Left in RTL: Rating & Reviews */}
         <View className="flex-row items-center gap-1">
           <Text className="font-cairo leading-[22px] text-xs text-[#8E8E93]">
-            {reviewsCount > 0 ? `( +${reviewsCount} تقييم )` : '( لا تقييمات )'}
+            {reviewsCount > 0 ? t('discover.offices.reviews', { n: reviewsCount }) : t('discover.offices.noReviews')}
           </Text>
           <Text className="font-cairo-bold leading-[22px] text-xs text-[#111111]">
             {rating}

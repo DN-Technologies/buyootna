@@ -390,6 +390,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-individual-activity",
     },
     {
+      id: "mobile-app-text-individual-discovery",
+      title: {
+        en: "App text in English: home, map, companies, adding an ad or alert, asking for a quote and property details",
+        ar: "نصوص التطبيق بالإنجليزية: الرئيسية والخريطة والشركات وإضافة إعلان أو تنبيه وطلب عرض سعر وتفاصيل العقار",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 3c, the last of the individual's screens. Home (tabs, search, filters, sort, the sliders), the map (tabs, chips, pins, preview cards, the empty card), the companies and offices lists, adding an ad and its preview, adding or editing an alert, asking for a quote, and the property details sheet now read from ar/en discover.json; Arabic reads exactly as before. What is sent stays as it was: the quote's price range still goes to the company as «100 - 200 د.ك». lint:i18n now treats all of app/(individual) and features/individual as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 3ج، آخر شاشات الفرد. الرئيسية (التبويبات والبحث والتصفية والترتيب والشرائط)، والخريطة (التبويبات والأزرار والدبابيس وبطاقات المعاينة وبطاقة لا نتائج)، وقوائم الشركات والمكاتب، وإضافة إعلان ومعاينته، وإضافة تنبيه أو تعديله، وطلب عرض سعر، ونافذة تفاصيل العقار صارت تقرأ من ar/en discover.json؛ والعربية كما كانت تماماً. وما يُرسل يبقى كما كان: نطاق السعر في الطلب يصل للشركة «100 - 200 د.ك». وصار lint:i18n يعدّ كل app/(individual) وfeatures/individual منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic home, the map, companies, adding an ad or alert, asking for a quote and property details read exactly as before.",
+          "In English the same screens are English, including filter and sort choices and the map's empty card.",
+          "A quote request sent from English reaches the company with the same price-range text as from Arabic.",
+          "CI runs lint:i18n and it passes, with no Arabic left in the individual's code.",
+        ],
+        ar: [
+          "في العربية تظهر الرئيسية والخريطة والشركات وإضافة إعلان أو تنبيه وطلب عرض السعر وتفاصيل العقار كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها خيارات التصفية والترتيب وبطاقة لا نتائج في الخريطة.",
+          "طلب عرض السعر المرسل من الإنجليزية يصل للشركة بنص نطاق السعر نفسه كما من العربية.",
+          "CI يشغّل lint:i18n وينجح، ولا يبقى نص عربي في كود الفرد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: home (all three tabs, filter, sort), the map (each tab, an empty area), شركات, add an ad to the preview, add an alert, ask a company for a quote, open a property.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the features/individual tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: الرئيسية (التبويبات الثلاثة والتصفية والترتيب)، والخريطة (كل تبويب ومنطقة فارغة)، والشركات، وأضف إعلاناً حتى المعاينة، وأضف تنبيهاً، واطلب عرض سعر من شركة، وافتح عقاراً.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات features/individual وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-individual-discovery",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

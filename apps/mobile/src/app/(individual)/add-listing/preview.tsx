@@ -12,6 +12,7 @@ import PreviewImageGallery from '@/shared/components/add-listing/PreviewImageGal
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
 import SuccessModal from '@/shared/components/add-listing/SuccessModal';
 import { useSubmitListing } from '@/shared/hooks/properties/useSubmitListing';
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export default function AdPreviewScreen() {
@@ -44,7 +45,7 @@ export default function AdPreviewScreen() {
           <View className="items-center rounded-2xl bg-white px-10 py-8 shadow-xl">
             <ActivityIndicator size="large" color="#15304D" />
             <Text className="mt-4 font-cairo-semibold text-[15px] text-[#15304D]">
-              جاري رفع الإعلان...
+              {t('discover.addListing.uploading')}
             </Text>
           </View>
         </View>
@@ -60,7 +61,7 @@ export default function AdPreviewScreen() {
           <Feather name={BACK_CHEVRON} size={22} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-lg text-[#111111]">
-          معاينة الاعلان
+          {t('discover.addListing.preview')}
         </Text>
         <View className="w-8" />
       </View>
@@ -76,7 +77,7 @@ export default function AdPreviewScreen() {
             className="mb-5 font-cairo-medium text-xs text-[#979797]"
             style={TEXT_DIR}
           >
-            هذه معاينة لكيف سيظهر إعلانك للمستخدمين
+            {t('discover.addListing.previewHint')}
           </Text>
 
           {/* --- 2. Details --- */}
@@ -105,7 +106,7 @@ export default function AdPreviewScreen() {
             }`}
           >
             <Text className="font-cairo-semibold text-sm text-white">
-              إضافة الاعلان
+              {t('discover.addListing.publish')}
             </Text>
           </TouchableOpacity>
 
@@ -121,7 +122,7 @@ export default function AdPreviewScreen() {
             }`}
           >
             <Text className="font-cairo-semibold text-sm text-[#111111]">
-              حفظ كمسودة
+              {t('discover.addListing.saveDraft')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -145,12 +146,12 @@ export default function AdPreviewScreen() {
         onBrowsePackages={() => router.push('/plans')}
         title={
           quotaSheetMode === 'featuredUnavailable'
-            ? 'ليس لديك باقة تشمل إعلانات مميزة'
+            ? t('discover.addListing.noFeaturedTitle')
             : undefined
         }
         description={
           quotaSheetMode === 'featuredUnavailable'
-            ? 'لتتمكن من نشر هذا الإعلان كإعلان مميز والحصول على أولوية الظهور، يرجى شراء باقة تشمل أيام إعلان مميز.'
+            ? t('discover.addListing.noFeaturedBody')
             : undefined
         }
       />

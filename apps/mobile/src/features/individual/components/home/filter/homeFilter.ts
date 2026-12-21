@@ -1,13 +1,14 @@
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 /** تصفية البحث's tabs (Figma 5550:138840 بيع, 5550:138765 ايجار, 5550:138675 بدل). */
 export type HomeFilterTab = 'sale' | 'rent' | 'exchange' | 'offices';
 
 export const HOME_FILTER_TABS: { id: HomeFilterTab; label: string }[] = [
-  { id: 'sale', label: 'بيع' },
-  { id: 'rent', label: 'ايجار' },
-  { id: 'exchange', label: 'بدل' },
-  { id: 'offices', label: 'مكاتب' },
+  { id: 'sale', label: t('activity.alerts.operation.sale') },
+  { id: 'rent', label: t('discover.deal.rent') },
+  { id: 'exchange', label: t('activity.alerts.operation.exchange') },
+  { id: 'offices', label: t('activity.favorites.tab.offices') },
 ];
 
 export interface HomeFilters {
@@ -50,22 +51,22 @@ export const EMPTY_FILTERS_BY_TAB: HomeFiltersByTab = {
  * is the INDUSTRIAL category (صناعي on the add form).
  */
 export const SALE_RENT_CATEGORIES = [
-  { id: 'CHALET', label: 'شاليه' },
-  { id: 'APARTMENT', label: 'شقة' },
-  { id: 'HOUSE', label: 'بيت' },
-  { id: 'COMMERCIAL', label: 'تجاري' },
-  { id: 'BUILDING', label: 'عمارة' },
-  { id: 'OFFICE', label: 'مكتب' },
-  { id: 'LAND', label: 'أرض' },
-  { id: 'JAKHOUR', label: 'جاخور' },
-  { id: 'FARM', label: 'مزرعة' },
-  { id: 'INDUSTRIAL', label: 'مصنع / مخزن' },
+  { id: 'CHALET', label: t('discover.category.chalet') },
+  { id: 'APARTMENT', label: t('discover.category.apartment') },
+  { id: 'HOUSE', label: t('discover.category.house') },
+  { id: 'COMMERCIAL', label: t('discover.category.commercial') },
+  { id: 'BUILDING', label: t('discover.category.building') },
+  { id: 'OFFICE', label: t('discover.category.office') },
+  { id: 'LAND', label: t('discover.category.land') },
+  { id: 'JAKHOUR', label: t('discover.category.jakhour') },
+  { id: 'FARM', label: t('discover.category.farm') },
+  { id: 'INDUSTRIAL', label: t('discover.category.industrial') },
 ];
 
 /** الحالة on بدل: a swap is a house or a plot (the add form offers those two). */
 export const EXCHANGE_CATEGORIES = [
-  { id: 'LAND' as const, label: 'أرض' },
-  { id: 'HOUSE' as const, label: 'مبنى' },
+  { id: 'LAND' as const, label: t('discover.category.land') },
+  { id: 'HOUSE' as const, label: t('discover.category.built') },
 ];
 
 const digits = (value: string) => value.replace(/[^\d]/g, '');

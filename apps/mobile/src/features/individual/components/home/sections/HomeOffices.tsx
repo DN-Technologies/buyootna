@@ -15,6 +15,7 @@ import { feedService } from '@/features/individual/services/feed.service';
 import OfficeListSkeleton from '@/shared/components/skeletons/OfficeListSkeleton';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { openChatWith } from '@/shared/utils/openChat';
@@ -97,10 +98,10 @@ export default forwardRef<FlashListRef<any>, HomeOfficesProps>(
     return (
       <View className="items-center justify-center py-20">
         <Text className="mb-2 font-cairo-bold text-lg text-[#111111]">
-          لا توجد مكاتب عقارية
+          {t('discover.offices.none')}
         </Text>
         <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-          عذراً، لا توجد مكاتب عقارية متاحة حالياً.
+          {t('discover.offices.noneHint')}
         </Text>
       </View>
     );
@@ -151,7 +152,7 @@ export default forwardRef<FlashListRef<any>, HomeOfficesProps>(
           // this the card fell back to opening the profile)
           onChatPress={() => {
             if (!token) {
-              showAlert('تنبيه', 'يجب تسجيل الدخول لمراسلة المكتب');
+              showAlert(t('common.notice'), t('discover.offices.loginToChat'));
               return;
             }
             openChatWith(router, { recipientId: item.id });

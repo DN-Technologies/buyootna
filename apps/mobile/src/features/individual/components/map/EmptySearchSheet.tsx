@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { MapPinType } from '@/features/individual/services/map.service';
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const ICONS: Record<MapPinType, number> = {
@@ -15,13 +17,13 @@ const ICONS: Record<MapPinType, number> = {
 export function emptyMessage(category: MapPinType, specialty?: string): string {
   switch (category) {
     case 'rent':
-      return 'لا توجد بيوت للايجار في هذه المنطقة حالياً.';
+      return t('discover.map.emptyRent');
     case 'exchange':
-      return 'لا توجد عقارات للبدل في هذه المنطقة حالياً.';
+      return t('discover.map.emptyExchange');
     case 'company':
-      return `لا توجد شركات${specialty ? ` ${specialty}` : ''} في هذه المنطقة حالياً.`;
+      return t('discover.map.emptyCompanies', { specialty: specialty ? ` ${serviceName(specialty)}` : '' });
     default:
-      return 'لا توجد عقارات للبيع في هذه المنطقة حالياً.';
+      return t('discover.map.emptySale');
   }
 }
 
@@ -70,10 +72,10 @@ export function EmptySearchSheet({
       </View>
       <View className="flex-row items-center" style={{ gap: 24 }}>
         <TouchableOpacity testID="map-empty-modify" activeOpacity={0.7} onPress={onModifyFilters}>
-          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#15304D]">تعديل الفلاتر</Text>
+          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#15304D]">{t('discover.map.editFilters')}</Text>
         </TouchableOpacity>
         <TouchableOpacity testID="map-empty-show-all" activeOpacity={0.7} onPress={onShowAll}>
-          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#111111]">عرض كل العقارات</Text>
+          <Text className="font-cairo-bold text-[13px] leading-[20px] text-[#111111]">{t('discover.map.showAll')}</Text>
         </TouchableOpacity>
       </View>
     </View>

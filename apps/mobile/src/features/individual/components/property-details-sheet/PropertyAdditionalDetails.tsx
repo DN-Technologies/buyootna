@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { IncomeIcon, LicenseIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -50,13 +51,13 @@ export default function PropertyAdditionalDetails({
         <View className="flex-row items-center gap-1.5">
           <IncomeIcon color="#15304D" size={18} />
           <Text className="font-cairo text-sm text-[#111111]">
-            مدخول العقار:
+            {t('discover.property.income')}
           </Text>
           <Text className="font-cairo-bold text-base text-[#018B1B]">
             {formatNumber(propertyIncome)}
           </Text>
           <Text className="font-cairo-semibold text-xs text-[#018B1B]">
-            د.ك
+            {t('more.kwd')}
           </Text>
         </View>
       )}
@@ -66,7 +67,7 @@ export default function PropertyAdditionalDetails({
         <View className="flex-row items-center gap-2">
           <LicenseIcon color="#15304D" size={18} />
           <Text className="font-cairo-medium text-sm text-[#111111]">
-            رقم الرخصة {licenseNumber}
+            {t('auth.business.licenseNumber')} {licenseNumber}
           </Text>
         </View>
       )}

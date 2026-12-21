@@ -13,6 +13,7 @@ import Animated, {
 
 import { POP_IN, POP_SPRING, SELECT_DIP, staggerDelay } from '@/features/individual/components/map/mapMotion';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 
 // Figma (Map filtter 5210:104348 and the selected states 211:51307,
 // 211:50938, 211:50645): a white price pill under a navy stem, «بدل» under
@@ -36,8 +37,9 @@ const PILL_SHADOW = {
 /** «150,000 د.ك» split into the number and its currency. */
 export function splitPrice(label?: string): { amount: string; currency: string } {
   const text = (label ?? '').trim();
+  // i18n-ok: the API's label carries the Arabic currency
   const currency = 'د.ك';
-  return { amount: text.replace(currency, '').trim(), currency };
+  return { amount: text.replace(currency, '').trim(), currency: t('more.kwd') };
 }
 
 /**
@@ -170,7 +172,7 @@ export function ExchangePin({ selected, onPress, testID }: PinProps) {
           className="font-cairo-semibold"
           style={{ fontSize: selected ? 16 : 13, lineHeight: selected ? 24 : 20, color: selected ? '#FFFFFF' : '#111111' }}
         >
-          بدل
+          {t('activity.alerts.operation.exchange')}
         </Text>
       </View>
     </TouchableOpacity>
@@ -248,7 +250,7 @@ export function ClusterPin({
           className="text-center font-cairo-semibold text-[12px] text-white"
           style={{ lineHeight: 16, includeFontPadding: false }}
         >
-          شركة
+          {t('auth.accountType.company')}
         </Text>
       ) : null}
     </TouchableOpacity>

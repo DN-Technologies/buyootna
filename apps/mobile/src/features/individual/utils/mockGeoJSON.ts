@@ -45,6 +45,7 @@ export const generateMockGeoJSON = (): GeoJSON.FeatureCollection => {
 
     if (type === 'sell' || type === 'rent') {
       const price = Math.floor(Math.random() * 850 + 50) * 1000; // 50,000 to 900,000
+      // i18n-ok: sample data in the API's format
       properties.priceLabel = `${formatNumber(price)} د.ك`;
     } else if (type === 'company') {
       const rating = (Math.random() * 2 + 3).toFixed(1); // 3.0 to 5.0 rating

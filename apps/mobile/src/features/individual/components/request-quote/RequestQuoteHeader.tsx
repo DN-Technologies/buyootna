@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 export interface RequestQuoteHeaderProps {
@@ -10,7 +11,7 @@ export interface RequestQuoteHeaderProps {
 
 export default function RequestQuoteHeader({
   onBack,
-  title = 'تقديم طلب سعر',
+  title = t('discover.quote.title'),
 }: RequestQuoteHeaderProps) {
   return (
     <View className="flex-row items-center justify-between px-5 py-4">

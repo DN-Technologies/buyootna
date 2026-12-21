@@ -34,6 +34,7 @@ import AlertPropertiesTab, {
 } from '@/shared/components/add-alert/AlertPropertiesTab';
 import AlertSuccessModal from '@/shared/components/add-alert/AlertSuccessModal';
 import { FEATURES } from '@/shared/config/features';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -70,7 +71,7 @@ export default function AddAlertScreen() {
     if (!isEdit || hydratedRef.current || isLoadingAlerts) return;
     if (!editingAlert) {
       hydratedRef.current = true;
-      showAlert('خطأ', 'التنبيه غير موجود أو تم حذفه');
+      showAlert(t('common.error'), t('discover.alert.notFound'));
       router.back();
       return;
     }
@@ -105,7 +106,7 @@ export default function AddAlertScreen() {
         : auctionsState.governorate;
 
     if (!governorate) {
-      showAlert('تنبيه', 'يرجى اختيار المحافظة أولاً');
+      showAlert(t('common.notice'), t('discover.alert.chooseGovernorateFirst'));
       return;
     }
 
@@ -128,10 +129,10 @@ export default function AddAlertScreen() {
       }
     } catch (err) {
       showAlert(
-        'خطأ',
+        t('common.error'),
         getApiErrorMessage(
           err,
-          isEdit ? 'فشل تعديل التنبيه' : 'فشل إنشاء التنبيه',
+          isEdit ? t('discover.alert.editFailed') : t('discover.alert.createFailed'),
         ),
       );
     } finally {
@@ -155,7 +156,7 @@ export default function AddAlertScreen() {
             <Feather name={BACK_CHEVRON} size={24} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-[#111111]">
-            {isEdit ? 'تعديل التنبيه' : 'إضافة تنبيه'}
+            {isEdit ? t('activity.alerts.edit') : t('discover.alert.add')}
           </Text>
           <View className="w-8" />
         </View>
@@ -180,7 +181,7 @@ export default function AddAlertScreen() {
                     : 'font-cairo text-[#6B6A6A]'
                 }
               >
-                عقارات
+                {t('activity.favorites.tab.properties')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -199,7 +200,7 @@ export default function AddAlertScreen() {
                     : 'font-cairo text-[#6B6A6A]'
                 }
               >
-                مزادات
+                {t('discover.alert.auctions')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -221,8 +222,8 @@ export default function AddAlertScreen() {
             style={TEXT_DIR}
           >
             {FEATURES.auctions
-              ? 'تابع العقارات والخدمات والمزادات التي تهمك ليصلك اشعار في حاله توافر الطلب.'
-              : 'تابع العقارات والخدمات التي تهمك ليصلك اشعار في حاله توافر الطلب.'}
+              ? t('discover.alert.introAuctions')
+              : t('discover.alert.intro')}
           </Text>
 
           {activeTab === 'properties' ? (
@@ -251,7 +252,7 @@ export default function AddAlertScreen() {
             className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-bold text-base text-white">
-              {isEdit ? 'حفظ التعديلات' : 'إنشاء تنبيه'}
+              {isEdit ? t('discover.alert.saveChanges') : t('discover.alert.create')}
             </Text>
           </TouchableOpacity>
         </View>

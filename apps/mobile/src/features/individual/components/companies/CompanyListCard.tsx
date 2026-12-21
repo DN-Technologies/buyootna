@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -92,7 +93,7 @@ export default function CompanyListCard({
                 className="rounded-full bg-[#FBF3E4] px-2 py-0.5"
               >
                 <Text className="font-cairo-semibold text-[11px] leading-[18px] text-[#B28648]">
-                  شركتك
+                  {t('discover.companies.yours')}
                 </Text>
               </View>
             )}
@@ -124,7 +125,7 @@ export default function CompanyListCard({
         {servicesCount !== undefined ? (
           <View className="flex-1 items-center">
             <Text className="font-cairo-medium text-[12px] text-[#111111]">
-              عدد الخدمات
+              {t('discover.companies.servicesCount')}
             </Text>
             <Text className="font-cairo text-[10px] text-[#6B6A6A]">
               {servicesCount}
@@ -133,7 +134,7 @@ export default function CompanyListCard({
         ) : (
           <View className="flex-1 items-center">
             <Text className="font-cairo-medium text-[12px] text-[#111111]">
-              اخر نشاط
+              {t('activity.favorites.lastActive')}
             </Text>
             <Text className="font-cairo text-[10px] text-[#6B6A6A]">
               {formatTimeAgo(lastActivityAt)}
@@ -148,7 +149,7 @@ export default function CompanyListCard({
             {projectsCount}+
           </Text>
           <Text className="font-cairo text-[10px] text-[#6B6A6A]">
-            مشاريع مكتملة
+            {t('activity.favorites.projects')}
           </Text>
         </View>
 
@@ -164,12 +165,12 @@ export default function CompanyListCard({
                 </Text>
               </View>
               <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-                {reviewsCount}+ تقييم
+                {reviewsCount}{t('discover.companies.rating')}
               </Text>
             </>
           ) : (
             <Text className="font-cairo-medium text-[10px] text-[#6B6A6A]">
-              لا تقييمات
+              {t('discover.companies.noRatings')}
             </Text>
           )}
         </View>
@@ -188,7 +189,7 @@ export default function CompanyListCard({
           }`}
         >
           <Text className="font-cairo-semibold leading-[22px] text-[14px] text-white">
-            طلب عرض سعر
+            {t('activity.favorites.requestQuote')}
           </Text>
         </TouchableOpacity>
 
