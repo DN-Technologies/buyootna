@@ -1009,5 +1009,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b7-early-access",
     },
+    {
+      id: "business-stories-investment",
+      title: {
+        en: "B8 «فرصة استثمارية»: a sale ad's story with its expected rent and yield, always marked as estimates",
+        ar: "B8 «فرصة استثمارية»: قصة إعلان بيع مع الإيجار المتوقع والعائد، مع وسمها دائماً بأنها تقديرية",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. Once one of your own live sale ads is linked to a new story, the composer shows the chip «فرصة استثمارية». It opens a sheet: the ad's price (not editable; «السعر غير معلن…» when the ad hides it), the expected rent (filled from the ad's «مدخول العقار» as a monthly figure, editable) with شهري / سنوي, and a preview of the rent a year and the yield, each marked «تقديري», with «الأرقام تقديرية وغير مضمونة». Above 30 % it asks «عائد مرتفع» first. Added, the chip reads «فرصة استثمارية · عائد 6%» with ✕. Viewers see a «فرصة استثمارية» panel over the ad card: «الإيجار السنوي المتوقع · تقديري», «العائد السنوي · تقديري» (no yield when the ad has no price) and the disclaimer; the details button reads «اطلب معلومات». The server stores only the rent a year: the price is the ad's own, read live, and the yield is worked out from both on every read.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. عند ربط قصة جديدة بأحد إعلانات البيع النشطة لديك تظهر في المحرر شريحة «فرصة استثمارية». تفتح نافذة: سعر الإعلان (لا يُعدَّل؛ «السعر غير معلن…» إن أخفاه الإعلان)، والإيجار المتوقع (يُملأ من «مدخول العقار» في الإعلان كرقم شهري ويمكن تعديله) مع شهري / سنوي، ومعاينة للإيجار السنوي والعائد، كل منهما بوسم «تقديري»، مع «الأرقام تقديرية وغير مضمونة». وفوق 30% تسأل «عائد مرتفع» أولاً. بعد الإضافة تصبح الشريحة «فرصة استثمارية · عائد 6%» مع ✕. ويرى المشاهدون لوحة «فرصة استثمارية» فوق بطاقة الإعلان: «الإيجار السنوي المتوقع · تقديري» و«العائد السنوي · تقديري» (بلا عائد إن لم يكن للإعلان سعر) والتنبيه؛ وزر التفاصيل يصبح «اطلب معلومات». لا يحفظ الخادم إلا الإيجار السنوي: السعر سعر الإعلان نفسه يُقرأ مباشرة، والعائد يُحسب منهما عند كل قراءة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no chip; `investment` in the publish or schedule body is refused (400 «هذه الميزة غير متاحة» / 404).",
+          "`investment` is `{ rent, period: MONTHLY | YEARLY }`, rent positive with at most 3 decimals and at most 100,000,000 a year; it needs one of the author's own live sale ads: none, a rent or exchange ad, or someone else's → 400 «اربط القصة بأحد إعلانات البيع النشطة…», before the file is checked. There is no percent in the body.",
+          "Stored: the rent a year only (500 monthly → 6,000). On every read the card's `investment` is `{ annualRent, yieldPct, isEstimate: true }`, `yieldPct` = rent a year ÷ the ad's price today, one decimal, rounded down (6,000 ÷ 85,000 → 7); null when the ad has no price.",
+          "The rent and the yield always show «تقديري» and the panel always ends with «الأرقام تقديرية وغير مضمونة». A sold, rented or expired ad shows no figures.",
+          "A scheduled story keeps the figures and checks the ad again at publish (failure «الإعلان المرتبط بها لم يعد إعلان بيع نشطاً»); an early-access copy (B7) has the same figures. «مجدولة» lists «فرصة استثمارية».",
+          "Linking another ad takes the figures off; above 30 % the author confirms («عائد مرتفع») before they are added.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا شريحة؛ و`investment` في جسم النشر أو الجدولة مرفوض (400 «هذه الميزة غير متاحة» / 404).",
+          "`investment` هو `{ rent, period: MONTHLY | YEARLY }`، الإيجار موجب بثلاث خانات عشرية على الأكثر ولا يتجاوز 100,000,000 في السنة؛ ويحتاج أحد إعلانات البيع النشطة للناشر نفسه: بلا إعلان أو إعلان إيجار أو بدل أو إعلان غيره ← 400 «اربط القصة بأحد إعلانات البيع النشطة…» قبل فحص الملف. ولا توجد نسبة في الجسم.",
+          "يُحفظ الإيجار السنوي فقط (500 شهرياً ← 6,000). وعند كل قراءة يكون `investment` في البطاقة `{ annualRent, yieldPct, isEstimate: true }`، و`yieldPct` = الإيجار السنوي ÷ سعر الإعلان اليوم، بخانة عشرية واحدة مقرّباً للأسفل (6,000 ÷ 85,000 ← 7)؛ وnull إن لم يكن للإعلان سعر.",
+          "يظهر «تقديري» دائماً على الإيجار والعائد، وتنتهي اللوحة دائماً بـ«الأرقام تقديرية وغير مضمونة». والإعلان المُباع أو المؤجَّر أو المنتهي لا تظهر معه أرقام.",
+          "القصة المجدولة تحتفظ بالأرقام ويُفحص إعلانها مجدداً عند النشر (سبب الفشل «الإعلان المرتبط بها لم يعد إعلان بيع نشطاً»)؛ ونسخة الوصول المبكر (B7) لها الأرقام نفسها. وتُدرج «مجدولة» عبارة «فرصة استثمارية».",
+          "ربط إعلان آخر يزيل الأرقام؛ وفوق 30% يؤكد الناشر («عائد مرتفع») قبل إضافتها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: investment.rules.spec.ts, stories.publish-business.spec.ts, story-listing-cards.service.spec.ts, scheduled-stories.service.spec.ts, story-scheduler.service.spec.ts, early-access.spec.ts, stories.controller.spec.ts (API); investment.spec.tsx, StoryComposer.spec.tsx (app).",
+          "Beta, flag on, as an office with a live sale ad (price 100,000, «مدخول العقار» 500): new story › link the ad › «فرصة استثمارية». The rent reads 500 (شهري); the preview shows 6,000 د.ك and 6%. «إضافة» › the chip reads «فرصة استثمارية · عائد 6%» › send.",
+          "From a second account: open the story. The panel shows «الإيجار السنوي المتوقع · تقديري 6,000 د.ك», «العائد السنوي · تقديري 6%» and «الأرقام تقديرية وغير مضمونة»; the button reads «اطلب معلومات» and sends the usual details request to the chat.",
+          "Change the ad's price to 120,000: the same story now shows 5% (worked out again). Hide the price on the ad: the yield disappears, the rent stays.",
+          "Type a rent of 3,000 monthly on a 100,000 ad: «عائد مرتفع» asks first. Link a rent ad instead: no chip. curl with `investment` on a rent ad: 400.",
+        ],
+        ar: [
+          "آلياً: investment.rules.spec.ts وstories.publish-business.spec.ts وstory-listing-cards.service.spec.ts وscheduled-stories.service.spec.ts وstory-scheduler.service.spec.ts وearly-access.spec.ts وstories.controller.spec.ts في الخادم؛ وinvestment.spec.tsx وStoryComposer.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب لديه إعلان بيع نشط (السعر 100,000 و«مدخول العقار» 500): قصة جديدة › اربط الإعلان › «فرصة استثمارية». يظهر الإيجار 500 (شهري)؛ والمعاينة 6,000 د.ك و6%. «إضافة» › تصبح الشريحة «فرصة استثمارية · عائد 6%» › أرسل.",
+          "من حساب آخر: افتح القصة. تظهر اللوحة «الإيجار السنوي المتوقع · تقديري 6,000 د.ك» و«العائد السنوي · تقديري 6%» و«الأرقام تقديرية وغير مضمونة»؛ والزر «اطلب معلومات» يرسل طلب التفاصيل المعتاد إلى المحادثة.",
+          "غيّر سعر الإعلان إلى 120,000: تعرض القصة نفسها الآن 5% (يُعاد الحساب). أخفِ السعر في الإعلان: يختفي العائد ويبقى الإيجار.",
+          "اكتب إيجاراً 3,000 شهرياً على إعلان بـ100,000: تسأل «عائد مرتفع» أولاً. اربط إعلان إيجار بدلاً منه: لا شريحة. وبـ curl مع `investment` على إعلان إيجار: 400.",
+        ],
+      },
+      updatedIn: "feat/bstories-b8-investment",
+    },
   ],
 };

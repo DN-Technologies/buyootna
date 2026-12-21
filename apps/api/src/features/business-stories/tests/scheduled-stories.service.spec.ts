@@ -87,7 +87,10 @@ function setup() {
       findMany: jest.fn().mockResolvedValue([]),
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
-    property: { findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }) },
+    property: {
+      findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }),
+      findFirst: jest.fn().mockResolvedValue({ id: 'p1' }),
+    },
   };
   const stories = {
     verifyUploadedMedia: jest
@@ -209,6 +212,46 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
       },
     });
     expect(out.status).toBe('SCHEDULED');
+  });
+
+  it('«فرصة استثمارية»: the rent a year is kept with the options (B8)', async () => {
+    const { tx, service } = setup();
+    await service.schedule(
+      biz,
+      STORY,
+      {
+        publishAt: IN_1H,
+        propertyId: 'p1',
+        investment: { rent: 1000, period: 'MONTHLY' },
+      },
+      NOW,
+    );
+    expect(
+      callArg<{ data: { options: object } }>(tx.storySchedule.create).data
+        .options,
+    ).toEqual({
+      propertyId: 'p1',
+      listingActive: true,
+      investment: { annualRent: 12000 },
+    });
+  });
+
+  it('figures on an ad that is not a live sale ad: refused now (B8)', async () => {
+    const { prisma, stories, service } = setup();
+    prisma.property.findFirst.mockResolvedValue(null);
+    await expect(
+      service.schedule(
+        biz,
+        STORY,
+        {
+          publishAt: IN_1H,
+          propertyId: 'p1',
+          investment: { rent: 1000, period: 'MONTHLY' },
+        },
+        NOW,
+      ),
+    ).rejects.toThrow(BadRequestException);
+    expect(stories.verifyUploadedMedia).not.toHaveBeenCalled();
   });
 
   it('a time in the past is refused before anything is read from S3', async () => {

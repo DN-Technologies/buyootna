@@ -527,6 +527,74 @@ describe('StoryComposer', () => {
     });
   });
 
+  // Business Stories B8 «فرصة استثمارية»
+  describe('investment figures', () => {
+    beforeEach(() => {
+      mockStoriesOn = true;
+      (userService.getUserProperties as jest.Mock).mockResolvedValue([
+        {
+          id: 'p1',
+          location: 'السالمية',
+          categoryLabel: 'عمارة',
+          listingType: 'SALE',
+          images: [],
+          price: 100000,
+          propertyIncome: 500,
+        },
+        { id: 'p2', location: 'حولي', categoryLabel: 'شقة', listingType: 'RENT', images: [], price: 350 },
+      ]);
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      useStoryUploadStore.getState().discard();
+    });
+    const link = async (screen: Awaited<ReturnType<typeof renderComposer>>, label: string) => {
+      await waitFor(() => expect(screen.getByText(label)).toBeTruthy());
+      await act(async () => {
+        await fireEvent.press(screen.getByText(label));
+      });
+    };
+
+    it('offered on a sale ad only; the rent goes with the story, the yield on the chip', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.queryByTestId('composer-investment-chip')).toBeNull();
+      await link(screen, 'شقة · حولي');
+      expect(screen.queryByTestId('composer-investment-chip')).toBeNull();
+      await link(screen, 'عمارة · السالمية');
+      expect(screen.getByTestId('composer-investment-chip')).toBeTruthy();
+      // Starts from the ad's «مدخول العقار», monthly
+      expect(screen.getByTestId('investment-rent').props.value).toBe('500');
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('investment-save'));
+      });
+      expect(screen.getByText('فرصة استثمارية · عائد 6%')).toBeTruthy();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({
+        propertyId: 'p1',
+        investment: { rent: 500, period: 'MONTHLY' },
+      });
+    });
+
+    it('linking another ad drops the figures', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await link(screen, 'عمارة · السالمية');
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('investment-save'));
+      });
+      await link(screen, 'شقة · حولي');
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({ propertyId: 'p2' });
+    });
+  });
+
   it('× on the preview goes back to choosing', async () => {
     const screen = await renderComposer();
     await pick(screen);

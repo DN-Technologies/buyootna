@@ -46,6 +46,8 @@ export interface EarlyAccessChoices {
   poll?: ScheduleOptions['poll'];
   questionsEnabled?: boolean;
   priceDrop?: boolean;
+  // B8: the rent a year (the copy shows the same figures)
+  investment?: { annualRent: number } | null;
 }
 
 /**
@@ -103,6 +105,7 @@ export async function addPublicCopy(
     ...(p.choices.poll ? { poll: p.choices.poll } : {}),
     ...(p.choices.questionsEnabled ? { questionsEnabled: true } : {}),
     ...(p.choices.priceDrop ? { priceDrop: true } : {}),
+    ...(p.choices.investment ? { investment: p.choices.investment } : {}),
   };
   await tx.story.create({
     data: {

@@ -22,6 +22,7 @@ import {
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
 import { assertEarlyAccess } from '../early-access/early-access';
+import { investmentOf } from '../investment/investment.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
   type RescheduleStoryDto,
@@ -148,6 +149,7 @@ export class ScheduledStoriesService {
     if (dto.priceDrop) {
       await requirePriceDrop(this.prisma, dto.propertyId, identityId, now);
     }
+    const investment = await investmentOf(this.prisma, dto, identityId);
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // Only to refuse an empty or foreign choice now; not kept: the people
@@ -165,6 +167,7 @@ export class ScheduledStoriesService {
       ...(dto.poll ? { poll: dto.poll } : {}),
       ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(dto.priceDrop ? { priceDrop: true } : {}),
+      ...(investment ? { investment } : {}),
       ...(dto.earlyAccessHours
         ? { earlyAccessHours: dto.earlyAccessHours }
         : {}),
@@ -399,6 +402,7 @@ export class ScheduledStoriesService {
       poll: !!options.poll,
       questions: !!options.questionsEnabled,
       priceDrop: !!options.priceDrop,
+      investment: !!options.investment,
       earlyAccess: !!options.earlyAccessHours,
       publicCopy: !!row.earlyAccessOfId,
       failure: waiting ? null : failureOf(row.failureReason),

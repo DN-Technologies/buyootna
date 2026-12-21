@@ -12,6 +12,7 @@ import {
 
 import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
 import { EARLY_ACCESS_HOURS } from '../../business-stories/early-access/early-access';
+import { StoryInvestmentDto } from '../../business-stories/investment/investment.dto';
 import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
@@ -76,4 +77,14 @@ export class PublishStoryDto {
     message: 'اختر مدة الوصول المبكر: 24 أو 48 أو 72 ساعة',
   })
   earlyAccessHours?: (typeof EARLY_ACCESS_HOURS)[number];
+
+  @ApiPropertyOptional({
+    type: StoryInvestmentDto,
+    description:
+      "Business Stories B8 «فرصة استثمارية»: the expected rent; needs one of the author's own active sale listings (its price is used). The yield is worked out by the server. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryInvestmentDto)
+  investment?: StoryInvestmentDto;
 }

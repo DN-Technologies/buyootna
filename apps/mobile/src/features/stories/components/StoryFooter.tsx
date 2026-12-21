@@ -5,6 +5,8 @@ import { SvgXml } from 'react-native-svg';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
 import { DETAILS_TEXT } from '@/features/business-stories/details/strings';
 import InterestButton from '@/features/business-stories/interest/InterestButton';
+import InvestmentFiguresPanel from '@/features/business-stories/investment/InvestmentFiguresPanel';
+import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 import { VIEWINGS_TEXT } from '@/features/business-stories/viewings/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -108,6 +110,8 @@ export default function StoryFooter({
           {story.caption}
         </Text>
       )}
+      {/* B8: the figures over the card, while the ad is on the market */}
+      {open && card.investment && <InvestmentFiguresPanel figures={card.investment} />}
       {card && <StoryPropertyCard property={card} onOpen={onOpenProperty} />}
       {(open && (onRequestDetails || onBookViewing)) || questions ? (
         <View className="flex-row flex-wrap gap-2">
@@ -115,7 +119,7 @@ export default function StoryFooter({
             <Pill
               testID="story-request-details"
               icon="help-circle"
-              label={DETAILS_TEXT.button}
+              label={card.investment ? INVESTMENT_TEXT.requestInfo : DETAILS_TEXT.button}
               onPress={onRequestDetails}
             />
           )}

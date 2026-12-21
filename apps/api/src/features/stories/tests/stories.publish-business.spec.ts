@@ -184,6 +184,54 @@ describe('StoriesService: publishing with Business Stories', () => {
       expect(prisma.storyPriceDrop.create).not.toHaveBeenCalled();
     });
 
+    it('«فرصة استثمارية»: the rent a year is written, nothing else (B8)', async () => {
+      prisma.property.findFirst.mockResolvedValue({ id: 'p' });
+      const propertyId = '33333333-3333-4333-8333-333333333333';
+      await service.publish(
+        STORY,
+        AUTHOR,
+        { propertyId, investment: { rent: 500, period: 'MONTHLY' } },
+        NOW,
+      );
+      expect(prisma.property.findFirst).toHaveBeenCalledWith({
+        where: {
+          id: propertyId,
+          identityId: AUTHOR,
+          status: 'ACTIVE',
+          type: 'SALE',
+        },
+        select: { id: true },
+      });
+      expect(prisma.storyInvestment.create).toHaveBeenCalledWith({
+        data: { storyId: STORY, annualRent: 6000 },
+      });
+    });
+
+    it('figures without a live sale ad: refused before the file is checked (B8)', async () => {
+      // Its own and live (a rent ad), but not for sale
+      prisma.property.findFirst
+        .mockResolvedValueOnce({ id: 'p' })
+        .mockResolvedValueOnce(null);
+      await expect(
+        service.publish(
+          STORY,
+          AUTHOR,
+          {
+            propertyId: '33333333-3333-4333-8333-333333333333',
+            investment: { rent: 6000, period: 'YEARLY' },
+          },
+          NOW,
+        ),
+      ).rejects.toThrow('إعلانات البيع النشطة');
+      expect(media.checkImage).not.toHaveBeenCalled();
+      expect(prisma.storyInvestment.create).not.toHaveBeenCalled();
+    });
+
+    it('no figures: none written (B8)', async () => {
+      await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
+      expect(prisma.storyInvestment.create).not.toHaveBeenCalled();
+    });
+
     it('no poll: none written', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyPoll.create).not.toHaveBeenCalled();

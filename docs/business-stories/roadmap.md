@@ -98,7 +98,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in B7: a custom length, a «أصبحت للجميع» notice, hiding the copy from the members
 
 ### 20 · B8 Investment stories
-- ☐ Overlay schema + server yield · ☐ editor + overlay · ☐ «تقديري» labels + disclaimer · ☐ tests · ☐ QA
+- ☑ `StoryInvestment` + server yield (from the card's live price) · ☑ editor sheet + figures panel · ☑ «تقديري» labels + disclaimer · ☑ «اطلب معلومات» (C2) · ☑ scheduled and early-access copies keep them · ☑ tests · ☑ QA (decisions 82–86)
+- Not in B8: net yield (costs), figures on a rent ad, a template picker (F4)
 
 ### 21 · B4 Video tours
 - ☐ Chapters validation · ☐ editor · ☐ chips + seek in viewer · ☐ tests · ☐ QA

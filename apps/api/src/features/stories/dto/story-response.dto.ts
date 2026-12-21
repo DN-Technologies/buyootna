@@ -35,6 +35,22 @@ export class StoryUploadSlotDto {
   poster?: StoryUploadTargetDto;
 }
 
+/** Business Stories B8 «فرصة استثمارية»: estimates, never guaranteed. */
+export class StoryInvestmentFiguresDto {
+  @ApiProperty({ description: "Expected rent a year, KWD (the author's)" })
+  annualRent: number;
+
+  @ApiProperty({
+    nullable: true,
+    description:
+      'Gross yearly yield in percent (one decimal, rounded down) from annualRent and the card price; null without a price',
+  })
+  yieldPct: number | null;
+
+  @ApiProperty({ description: 'Always true: shown as «تقديري»' })
+  isEstimate: true;
+}
+
 export class StoryPropertyLinkDto {
   @ApiProperty()
   id: string;
@@ -69,6 +85,10 @@ export class StoryPropertyLinkDto {
   // price before the drop, while today's is still no higher than then
   @ApiPropertyOptional({ description: 'KWD' })
   oldPrice?: number;
+
+  // Business Stories B8, flag on only: a «فرصة استثمارية» story's figures
+  @ApiPropertyOptional({ type: () => StoryInvestmentFiguresDto })
+  investment?: StoryInvestmentFiguresDto;
 
   // Business Stories B6, flag on only: the listing is no longer on the
   // market (sent without its price)

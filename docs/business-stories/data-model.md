@@ -179,9 +179,15 @@ No new table. A match is worked out when asked for from `ClientPreference` and t
 ### D3 Matching insights
 No new table. Counted when asked from `StoryAudienceMember.reason = "match"`, `StoryView` and `StoryEvent` (INTERESTED, VIEWING_REQUESTED) of the business's own stories of the last 30 days, and «suits now» from the same matching as D2.
 
-### B8 / B4 / F4
+### B8 Investment (built, migration `20261222140000_story_investment`)
 ```prisma
-// on Story: overlay Json?   // { template, title, priceTag, tags[], investment{ price, expectedRent, yieldPct, isEstimate } }
+model StoryInvestment { storyId String @id; annualRent Float; createdAt DateTime @default(now()) }
+// price: the linked ad's, live; yieldPct: worked out on every read (decision 82)
+```
+
+### B4 / F4
+```prisma
+// on Story: overlay Json?   // { template, title, priceTag, tags[] }
 // on Story: chapters Json?  // [{ atMs, label }] for video tours
 model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?; key String; name String; overlay Json; createdAt DateTime @default(now()) }
 // businessIdentityId null = built-in

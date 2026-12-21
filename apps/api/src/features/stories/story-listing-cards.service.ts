@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BUSINESS_STORIES_FLAG } from '../business-stories/business-stories.flag';
+import { investmentYield } from '../business-stories/investment/investment.rules';
 import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
 import type { StoryPropertyLinkDto } from './dto/story-response.dto';
 
@@ -53,7 +54,36 @@ export class StoryListingCardsService {
       link.baths = row?.baths ?? null;
     }
     await this.fillPriceDrops(answer, now);
+    await this.fillInvestments(answer);
     return answer;
+  }
+
+  /**
+   * B8 «فرصة استثمارية»: the expected rent, and the yield worked out from it
+   * and the price on the card (null without one), both estimates.
+   */
+  private async fillInvestments(answer: unknown): Promise<void> {
+    const stories = collectStories(answer).filter(
+      (s) =>
+        isPropertyLink(s.property) &&
+        !s.property.closed &&
+        s.property.type === 'SALE',
+    );
+    if (stories.length === 0) return;
+    const rows = await this.prisma.storyInvestment.findMany({
+      where: { storyId: { in: [...new Set(stories.map((s) => s.id))] } },
+      select: { storyId: true, annualRent: true },
+    });
+    const byStory = new Map(rows.map((r) => [r.storyId, r]));
+    for (const { id, property } of stories) {
+      const row = byStory.get(id);
+      if (!row || !property) continue;
+      property.investment = {
+        annualRent: row.annualRent,
+        yieldPct: investmentYield(row.annualRent, property.price),
+        isEstimate: true,
+      };
+    }
   }
 
   /** B5: the old price on «تخفيض السعر» stories, only while it's true. */

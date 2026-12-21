@@ -1,5 +1,7 @@
 // The Stories API's shapes (apps/api/src/features/stories/dto)
 
+import type { InvestmentFigures } from '@/features/business-stories/investment/investment';
+
 export type StoryAuthorType = 'COMPANY' | 'OFFICE';
 
 export interface StoryAuthor {
@@ -33,6 +35,8 @@ export interface StoryPropertyLink {
   baths?: number | null;
   // B5: on a live «تخفيض السعر» story, the price before the drop
   oldPrice?: number;
+  // B8 «فرصة استثمارية»: the expected rent and the server's yield (estimates)
+  investment?: InvestmentFigures;
   // B6: no longer on the market (sent without the fields above)
   closed?: 'SOLD' | 'RENTED' | 'EXCHANGED' | 'UNAVAILABLE';
 }

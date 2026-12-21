@@ -62,6 +62,7 @@ function setup() {
     story: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
     storyPoll: { create: jest.fn() },
     storyPriceDrop: { create: jest.fn() },
+    storyInvestment: { create: jest.fn() },
     storyAudienceMember: { createMany: jest.fn() },
   };
   const prisma = {
@@ -72,7 +73,10 @@ function setup() {
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     storySchedule: { update: jest.fn() },
-    property: { findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }) },
+    property: {
+      findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }),
+      findFirst: jest.fn().mockResolvedValue({ id: 'p1' }),
+    },
     session: { findMany: jest.fn().mockResolvedValue([{ pushToken: 'tok' }]) },
   };
   const stories = { deleteMediaNow: jest.fn() };
@@ -141,6 +145,28 @@ describe('StorySchedulerService.publishOne (F3)', () => {
     });
     // Like a story published now: nobody is notified
     expect(notifications.create).not.toHaveBeenCalled();
+  });
+
+  it('writes the investment figures it was scheduled with (B8)', async () => {
+    const { tx, prisma, service } = setup();
+    prisma.story.findUnique.mockResolvedValue(
+      due(
+        {},
+        {
+          propertyId: 'p1',
+          listingActive: true,
+          investment: { annualRent: 6000 },
+        },
+      ),
+    );
+    await expect(service.publishOne(claim, NOW)).resolves.toBe('published');
+    expect(prisma.property.findFirst).toHaveBeenCalledWith({
+      where: { id: 'p1', identityId: 'biz', status: 'ACTIVE', type: 'SALE' },
+      select: { id: true },
+    });
+    expect(tx.storyInvestment.create).toHaveBeenCalledWith({
+      data: { storyId: 'st1', annualRent: 6000 },
+    });
   });
 
   it('works out the audience at publish, not when it was scheduled', async () => {
@@ -267,6 +293,16 @@ describe('StorySchedulerService.publishOne (F3)', () => {
             .mockRejectedValue(new ConflictException()),
         'priceDrop',
         { propertyId: 'p1', listingActive: true, priceDrop: true },
+      ],
+      [
+        'ad no longer a live sale ad (B8 «فرصة استثمارية»)',
+        (s) => s.prisma.property.findFirst.mockResolvedValue(null),
+        'investment',
+        {
+          propertyId: 'p1',
+          listingActive: true,
+          investment: { annualRent: 6000 },
+        },
       ],
       [
         'audience now empty',
