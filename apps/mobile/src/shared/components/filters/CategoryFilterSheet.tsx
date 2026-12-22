@@ -10,6 +10,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CategoryOption {
@@ -18,28 +19,49 @@ export interface CategoryOption {
 }
 
 export const COMPANY_CATEGORY_OPTIONS: CategoryOption[] = [
-  { id: 'all', label: 'الكل' },
-  { id: 'تشطيب', label: 'تشطيب' },
-  { id: 'ادوات صحية', label: 'ادوات صحية' },
-  { id: 'شبكات نت', label: 'شبكات نت' },
-  { id: 'ديكورات', label: 'ديكورات' },
-  { id: 'مقاولين', label: 'مقاولين' },
-  { id: 'شركات مباني', label: 'شركات مباني' },
-  { id: 'الأثاث', label: 'الأثاث' },
-  { id: 'ملاحات كهربائية', label: 'ملاحات كهربائية' },
-  { id: 'التكييف والشفطات المركزية', label: 'التكييف & شفطات مركزية' },
-  { id: 'تصميم داخلي', label: 'تصميم داخلي' },
-  { id: 'معلم سيراميك ومحلات سيراميك', label: 'معلم سيراميك & محلات سيراميك' },
-  { id: 'مكاتب عقارية', label: 'مكاتب عقارية' },
-  { id: 'مكاتب هندسية', label: 'مكاتب هندسية' },
-  { id: 'حداد', label: 'حداد' },
-  { id: 'اصنصيرات', label: 'اصنصيرات' },
-  { id: 'سخانات', label: 'سخانات' },
-  { id: 'شركات أبواب ومعلم نجارة', label: 'شركات أبواب & معلم نجارة' },
-  { id: 'شركات المنيوم', label: 'شركات المنيوم' },
-  { id: 'شركات الاصباغ', label: 'شركات الاصباغ' },
-  { id: 'المساح والحدائق الخارجية', label: 'المساح & الحدائق الخارجية' },
-  { id: 'شركات البلاط', label: 'شركات البلاط' },
+  { id: 'all', label: t('common.all') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'تشطيب', label: t('sharedUi.specialty.finishing') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'ادوات صحية', label: t('sharedUi.specialty.plumbing') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شبكات نت', label: t('sharedUi.specialty.networks') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'ديكورات', label: t('sharedUi.specialty.decorations') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'مقاولين', label: t('sharedUi.specialty.contractors') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شركات مباني', label: t('sharedUi.specialty.builders') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'الأثاث', label: t('sharedUi.specialty.furniture') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'ملاحات كهربائية', label: t('sharedUi.specialty.electrical') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'التكييف والشفطات المركزية', label: t('sharedUi.specialty.airCon') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'تصميم داخلي', label: t('sharedUi.specialty.interiorDesign') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'معلم سيراميك ومحلات سيراميك', label: t('sharedUi.specialty.ceramics') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'مكاتب عقارية', label: t('sharedUi.specialty.realEstateOffices') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'مكاتب هندسية', label: t('sharedUi.specialty.engineeringOffices') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'حداد', label: t('sharedUi.specialty.blacksmith') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'اصنصيرات', label: t('sharedUi.specialty.elevators') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'سخانات', label: t('sharedUi.specialty.heaters') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شركات أبواب ومعلم نجارة', label: t('sharedUi.specialty.doors') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شركات المنيوم', label: t('sharedUi.specialty.aluminium') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شركات الاصباغ', label: t('sharedUi.specialty.paint') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'المساح والحدائق الخارجية', label: t('sharedUi.specialty.gardens') },
+  // i18n-ok: the saved specialty, sent as it is
+  { id: 'شركات البلاط', label: t('sharedUi.specialty.tiles') },
 ];
 
 interface CategoryFilterSheetProps {
@@ -108,7 +130,7 @@ const CategoryFilterSheet = forwardRef<
               className="h-12 flex-1 items-center justify-center rounded-full bg-[#15304D]"
             >
               <Text className="font-cairo-semibold text-sm leading-[22px] text-white">
-                عرض النتائج
+                {t('discover.filter.showResults')}
               </Text>
             </TouchableOpacity>
 
@@ -119,7 +141,7 @@ const CategoryFilterSheet = forwardRef<
               className="items-center justify-center px-4 py-3"
             >
               <Text className="font-cairo-semibold text-sm leading-[22px] text-[#15304D]">
-                إعادة التعيين
+                {t('discover.filter.reset')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -149,7 +171,7 @@ const CategoryFilterSheet = forwardRef<
         {/* --- Header --- */}
         <View className="flex-row items-center justify-between px-5 pb-4 pt-3">
           <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-            تصفية البحث
+            {t('activity.filterTitle')}
           </Text>
           <TouchableOpacity
             onPress={handleClose}

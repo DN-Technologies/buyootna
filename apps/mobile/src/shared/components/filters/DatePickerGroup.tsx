@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface DatePickerGroupProps {
@@ -29,7 +30,7 @@ export default function DatePickerGroup({
           className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
           style={TEXT_DIR}
         >
-          التاريخ من
+          {t('sharedUi.filters.dateFrom')}
           <RequirementMark optional={optional} />
         </Text>
         <TouchableOpacity
@@ -53,7 +54,7 @@ export default function DatePickerGroup({
           className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
           style={TEXT_DIR}
         >
-          التاريخ الى
+          {t('sharedUi.filters.dateTo')}
           <RequirementMark optional={optional} />
         </Text>
         <TouchableOpacity

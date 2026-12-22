@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import {
   categoryDetailEntries,
   CategoryDetailValues,
@@ -39,8 +40,8 @@ export default function PropertyCategoryFacts({
   // A building's income on a rent / exchange ad (a sale shows it with the price)
   if (fields.apartments && type !== 'SALE' && (propertyIncome ?? 0) > 0) {
     entries.push({
-      label: 'مدخول العقار',
-      value: `${formatNumber(propertyIncome!)} د.ك`,
+      label: t('activity.favorites.income'),
+      value: t('common.amountKwd', { amount: formatNumber(propertyIncome!) }),
     });
   }
 
@@ -81,7 +82,7 @@ export default function PropertyCategoryFacts({
             className="font-cairo-semibold text-xs text-[#15304D]"
             style={{ lineHeight: 22 }}
           >
-            المعلن هو المالك
+            {t('sharedUi.property.ownerListing')}
           </Text>
         </View>
       )}

@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ScrollView, Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { LAYOUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PreviewImageGalleryProps {
@@ -16,7 +17,7 @@ export default function PreviewImageGallery({
         className="pb-2 font-cairo-medium text-xs text-[#979797]"
         style={TEXT_DIR}
       >
-        الصور
+        {t('companyApp.photos')}
       </Text>
       {images.length > 0 ? (
         <Image

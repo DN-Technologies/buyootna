@@ -32,6 +32,7 @@ import arReport from './ar/report.json';
 import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
 import arSettings from './ar/settings.json';
+import arSharedUi from './ar/sharedUi.json';
 import arStories from './ar/stories.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
@@ -68,6 +69,7 @@ import enReport from './en/report.json';
 import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
 import enSettings from './en/settings.json';
+import enSharedUi from './en/sharedUi.json';
 import enStories from './en/stories.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
@@ -80,6 +82,7 @@ export const ar = {
   avatarPill: arAvatarPill,
   bstories: arBstories,
   stories: arStories,
+  sharedUi: arSharedUi,
   chat: arChat,
   checkout: arCheckout,
   common: arCommon,
@@ -119,6 +122,7 @@ export const en = {
   avatarPill: enAvatarPill,
   bstories: enBstories,
   stories: enStories,
+  sharedUi: enSharedUi,
   chat: enChat,
   checkout: enCheckout,
   common: enCommon,

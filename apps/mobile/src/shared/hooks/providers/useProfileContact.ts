@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Linking } from 'react-native';
 
 import { UserProfile } from '@/shared/components/profile/types';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { canUseWhatsapp } from '@/shared/utils/helpers/contact';
@@ -28,7 +29,7 @@ export function useProfileContact(userProfile?: UserProfile) {
 
   const handleWhatsapp = () => {
     if (!userProfile?.phone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح');
+      showAlert(t('common.notice'), t('sharedUi.noPhone'));
       return;
     }
     const cleaned = normalizeKuwaitPhone(userProfile.phone);
@@ -36,19 +37,19 @@ export function useProfileContact(userProfile?: UserProfile) {
 
     openUrlThrottled(url).catch(() => {
       Linking.openURL(`https://wa.me/${cleaned}`).catch(() => {
-        showAlert('خطأ', 'تعذر فتح تطبيق الواتساب');
+        showAlert(t('common.error'), t('sharedUi.whatsappFailed'));
       });
     });
   };
 
   const handleCall = () => {
     if (!userProfile?.phone) {
-      showAlert('تنبيه', 'لا يوجد رقم هاتف متاح');
+      showAlert(t('common.notice'), t('sharedUi.noPhone'));
       return;
     }
     const cleaned = userProfile.phone.replace(/[^0-9+]/g, '');
     openUrlThrottled(`tel:${cleaned}`).catch(() => {
-      showAlert('خطأ', 'تعذر إجراء المكالمة الهاتفية');
+      showAlert(t('common.error'), t('discover.callFailed'));
     });
   };
 

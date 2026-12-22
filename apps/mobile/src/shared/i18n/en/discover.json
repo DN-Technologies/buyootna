@@ -128,7 +128,10 @@
     "jakhour": "Jakhour",
     "farm": "Farm",
     "industrial": "Factory / warehouse",
-    "built": "Building"
+    "built": "Building",
+    "residential": "Residential",
+    "investment": "Investment",
+    "villa": "Villa"
   },
   "filter": {
     "showResults": "Show results",

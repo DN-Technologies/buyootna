@@ -44,6 +44,7 @@ export function useLanguageChoice() {
     choose,
     // The language it switches to, in that language, so it can be found by
     // someone who can't read the current one
+    // i18n-ok: the language's own name
     label: isEnglish ? 'العربية' : 'English',
   };
 }

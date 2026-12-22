@@ -1,5 +1,6 @@
 import { Text, TextInput, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { AddressDetails } from './types';
@@ -63,51 +64,51 @@ export function AddressDetailsForm({
     <View className="mb-3 gap-2.5">
       <Field
         testID="address-line-input"
-        label="العنوان"
+        label={t('sharedUi.map.address')}
         value={addressLine}
         onChange={onChangeAddressLine}
-        placeholder="المنطقة، المدينة"
+        placeholder={t('sharedUi.map.addressPlaceholder')}
       />
       <View className="flex-row gap-2">
         <Field
           testID="address-block-input"
-          label="القطعة"
+          label={t('sharedUi.map.block')}
           value={details.block}
           onChange={(v) => onChangeField('block', v)}
-          placeholder="مثال: 6"
+          placeholder={t('sharedUi.map.blockPlaceholder')}
           numeric
         />
         <Field
           testID="address-street-input"
-          label="الشارع"
+          label={t('sharedUi.map.street')}
           value={details.street}
           onChange={(v) => onChangeField('street', v)}
-          placeholder="اسم أو رقم الشارع"
+          placeholder={t('sharedUi.map.streetPlaceholder')}
         />
       </View>
       <View className="flex-row gap-2">
         <Field
           testID="address-avenue-input"
-          label="الجادة (اختياري)"
+          label={t('sharedUi.map.avenue')}
           value={details.avenue}
           onChange={(v) => onChangeField('avenue', v)}
-          placeholder="رقم الجادة"
+          placeholder={t('sharedUi.map.avenuePlaceholder')}
           numeric
         />
         <Field
           testID="address-building-input"
-          label="المنزل / المبنى"
+          label={t('sharedUi.map.building')}
           value={details.building}
           onChange={(v) => onChangeField('building', v)}
-          placeholder="رقم المنزل"
+          placeholder={t('sharedUi.map.buildingPlaceholder')}
         />
       </View>
       <Field
         testID="address-landmark-input"
-        label="علامة مميزة (اختياري)"
+        label={t('sharedUi.map.landmark')}
         value={details.landmark}
         onChange={(v) => onChangeField('landmark', v)}
-        placeholder="مثال: بجانب الجمعية"
+        placeholder={t('sharedUi.map.landmarkPlaceholder')}
       />
     </View>
   );

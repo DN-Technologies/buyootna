@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { isNetworkError } from '@/shared/utils/getApiErrorMessage';
 
 /** Why the ad couldn't be shown. */
@@ -22,18 +23,18 @@ const CONTENT: Record<
   // QA: offline showed «حدث خطأ ما» and «غير موجود أو تم حذفه»
   offline: {
     icon: 'wifi-off',
-    title: 'لا يوجد اتصال بالإنترنت',
-    body: 'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.',
+    title: t('sharedUi.property.offline'),
+    body: t('sharedUi.property.offlineBody'),
   },
   'not-found': {
     icon: 'alert-circle',
-    title: 'الإعلان غير متوفر',
-    body: 'عذراً، هذا العقار غير موجود أو تم حذفه',
+    title: t('sharedUi.property.unavailable'),
+    body: t('sharedUi.property.unavailableBody'),
   },
   failed: {
     icon: 'alert-circle',
-    title: 'تعذر تحميل الإعلان',
-    body: 'حدث خطأ أثناء تحميل الإعلان، يرجى المحاولة مرة أخرى.',
+    title: t('sharedUi.property.loadFailed'),
+    body: t('sharedUi.property.loadFailedBody'),
   },
 };
 
@@ -75,13 +76,13 @@ export default function PropertyErrorState({
           onPress={onRetry}
           className="mb-3 w-full items-center justify-center rounded-3xl bg-[#0B2239] py-4"
           accessibilityRole="button"
-          accessibilityLabel="إعادة المحاولة"
+          accessibilityLabel={t('common.retry')}
         >
           {isRetrying ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text className="font-cairo-bold text-lg text-white">
-              إعادة المحاولة
+              {t('common.retry')}
             </Text>
           )}
         </TouchableOpacity>
@@ -93,12 +94,12 @@ export default function PropertyErrorState({
           canRetry ? 'border border-[#E2E8F0] bg-white' : 'bg-[#0B2239]'
         }`}
         accessibilityRole="button"
-        accessibilityLabel="الرجوع للخلف"
+        accessibilityLabel={t('sharedUi.goBack')}
       >
         <Text
           className={`font-cairo-bold text-lg ${canRetry ? 'text-[#111111]' : 'text-white'}`}
         >
-          الرجوع للخلف
+          {t('sharedUi.goBack')}
         </Text>
       </TouchableOpacity>
     </View>

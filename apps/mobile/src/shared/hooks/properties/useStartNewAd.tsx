@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 
 import { plansService, type PublishOption } from '@/shared/api/plans.service';
 import PlanSlotPickerSheet from '@/shared/components/add-listing/PlanSlotPickerSheet';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
 import { presentSheet } from '@/shared/utils/presentSheet';
@@ -69,9 +70,9 @@ export function useStartNewAd({
       }
     } catch {
       showAlert(
-        'خطأ في الاتصال',
-        'فشل في التحقق من الإعلانات المتاحة. تأكد من اتصالك بالشبكة.',
-        [{ text: 'حسناً' }],
+        t('feedback.connectionError'),
+        t('sharedUi.listing.quotaCheckFailed'),
+        [{ text: t('common.ok') }],
       );
     } finally {
       setChecking(false);

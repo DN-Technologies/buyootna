@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 interface SelectionItem {
@@ -26,8 +27,8 @@ export default function PropertyLocationRow({
   return (
     <View className="w-full flex-row" style={{ gap: 8 }}>
       <DrawerTrigger
-        label="المحافظة"
-        placeholder="اختر المحافظة"
+        label={t('forms.governorate')}
+        placeholder={t('forms.chooseGovernorate')}
         value={governorate?.label}
         onPress={onPressGovernorate}
         required={true}
@@ -36,13 +37,13 @@ export default function PropertyLocationRow({
         locked={isEdit && !!governorate}
       />
       <DrawerTrigger
-        label="المنطقة"
-        placeholder="اختر المنطقة"
+        label={t('forms.area')}
+        placeholder={t('forms.chooseArea')}
         value={area?.label}
         onPress={() => {
           if (!governorate) {
-            showAlert('تنبيه', 'يرجى اختيار المحافظة أولاً', [
-              { text: 'حسناً' },
+            showAlert(t('common.notice'), t('discover.alert.chooseGovernorateFirst'), [
+              { text: t('common.ok') },
             ]);
             return;
           }

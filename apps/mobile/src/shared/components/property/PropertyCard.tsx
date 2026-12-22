@@ -7,6 +7,8 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import ExchangeYears, { hasExchangeYears } from './ExchangeYears';
 import PropertyCardImageCarousel from './property-card/PropertyCardImageCarousel';
 import PropertyCardIncomeRow from './property-card/PropertyCardIncomeRow';
@@ -43,12 +45,13 @@ export default function PropertyCard({
   images,
   price,
   isFeatured = false,
+  // i18n-ok: a category value, shown through categoryName
   type = 'سكني',
   categoryLabel,
   category,
   area,
   location,
-  timeAgo = 'منذ ساعتين',
+  timeAgo = t('sharedUi.property.twoHoursAgo'),
   propertyIncome,
   requestYear,
   requiredYear,
@@ -126,7 +129,7 @@ export default function PropertyCard({
           }
         />
         <PropertyCardInfoRow
-          categoryLabel={categoryLabel || category || type || 'عقار'}
+          categoryLabel={categoryLabel || category || type || t('property.fallbackName')}
           category={category}
           location={location}
           area={area}
