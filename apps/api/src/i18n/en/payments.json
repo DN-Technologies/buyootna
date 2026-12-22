@@ -1,0 +1,23 @@
+{
+  "methodUnavailable": "This payment method is not available",
+  "paymentDown": "Sorry, online payment is paused because of a fault at the payment gateway. Contact us on WhatsApp {{whatsapp}} and we'll help you.",
+  "incompleteOrder": "The order details are incomplete",
+  "invalidPurchaseType": "Invalid purchase type",
+  "cantFeatureAd": "You don't have permission to feature this ad",
+  "onlyPublishedFeatured": "Only published ads can be featured",
+  "featurePlanNotFound": "The featuring plan doesn't exist or isn't active",
+  "planNotFound": "The plan doesn't exist or isn't active",
+  "planOptionNotFound": "The plan option doesn't exist or isn't active",
+  "invalidAdCount": "Invalid number of ads",
+  "officesOnlyPlan": "This plan is for real estate offices",
+  "subscriptionsCompaniesOnly": "Subscriptions are for company accounts only",
+  "discount": {
+    "invalid": "The discount code is not valid",
+    "notStarted": "The discount code isn't available yet",
+    "expired": "The discount code has expired",
+    "usedUp": "The discount code has been fully used",
+    "usedByYou": "You've already used this discount code",
+    "notForThis": "The discount code doesn't apply to this purchase",
+    "minAmount": "The discount code needs a total of at least {{min}} KWD"
+  }
+}

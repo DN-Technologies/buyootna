@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { STORY_VIDEO_MAX_MS } from '../../storyPhoto';
 import {
   formatClock,
@@ -191,7 +193,7 @@ export default function VideoTrimBar({
         <TouchableOpacity
           testID="composer-sound"
           accessibilityRole="switch"
-          accessibilityLabel="الصوت"
+          accessibilityLabel={t('stories.video.sound')}
           accessibilityState={{ checked: !muted }}
           onPress={onToggleMuted}
           className="h-[24px] w-[32px] items-center justify-center rounded-full"

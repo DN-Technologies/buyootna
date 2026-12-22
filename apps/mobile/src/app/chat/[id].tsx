@@ -38,6 +38,7 @@ import { useChatSearch } from '@/shared/hooks/chat/useChatSearch';
 import { useStartConversation } from '@/shared/hooks/chat/useStartConversation';
 import { useTypingSignal } from '@/shared/hooks/chat/useTypingSignal';
 import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { quoteOf } from '@/shared/store/useChatStore';
 import { NEW_CHAT_ID } from '@/shared/utils/openChat';
@@ -141,7 +142,7 @@ export default function ChatDetailsScreen() {
     chat.otherUserId &&
     askToBlock(
       { identityId: chat.otherUserId },
-      chat.otherUserName || 'هذا المستخدم',
+      chat.otherUserName || t('chat.thisUser'),
       () => router.back(),
     );
 

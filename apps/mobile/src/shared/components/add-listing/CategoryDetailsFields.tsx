@@ -7,6 +7,7 @@ import FormField, {
 } from '@/shared/components/add-listing/FormField';
 import ToggleField from '@/shared/components/add-listing/ToggleField';
 import StepperInput from '@/shared/components/filters/StepperInput';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import {
   getCategoryFields,
@@ -82,7 +83,7 @@ function AmountInput({
         value={value}
         onChangeText={(text) => ((text) => onChangeText(text.replace(/[^\d.]/g, '')))(latinDigits(text))}
       />
-      <Text className="font-cairo text-sm text-[#6B6A6A]">د.ك</Text>
+      <Text className="font-cairo text-sm text-[#6B6A6A]">{t('more.kwd')}</Text>
     </View>
   );
 }
@@ -128,7 +129,7 @@ export default function CategoryDetailsFields() {
     <View testID="category-details" className="w-full" style={{ gap: 20 }}>
       {fields.floorNumber && (
         <StepperInput
-          title="رقم الدور"
+          title={t('property.floor')}
           value={floorNumber}
           onChange={(value) => updateField('floorNumber', value)}
           min={0}
@@ -141,7 +142,7 @@ export default function CategoryDetailsFields() {
       {fields.apartments && (
         <>
           <StepperInput
-            title="عدد الشقق"
+            title={t('property.apartmentsCount')}
             value={apartmentsCount}
             onChange={(value) => updateField('apartmentsCount', value)}
             min={0}
@@ -149,7 +150,7 @@ export default function CategoryDetailsFields() {
             size="lg"
             stacked
           />
-          <FormField label="حالة التأجير">
+          <FormField label={t('property.rentalStatus')}>
             <ChoiceChips
               testID="rental-status"
               options={RENTAL_STATUSES.map((label) => ({ id: label, label }))}
@@ -159,7 +160,7 @@ export default function CategoryDetailsFields() {
           </FormField>
           {/* A sale has its own مدخول العقار toggle in the price section */}
           {listingType !== 'sell' && (
-            <FormField label="مدخول العقار">
+            <FormField label={t('activity.favorites.income')}>
               <AmountInput
                 testID="input-building-income"
                 value={propertyIncome}
@@ -172,7 +173,7 @@ export default function CategoryDetailsFields() {
 
       {fields.landUse && (
         <>
-          <FormField label="نوع التخصيص">
+          <FormField label={t('property.landUse')}>
             <ChoiceChips
               testID="land-use"
               options={LAND_USES}
@@ -182,12 +183,12 @@ export default function CategoryDetailsFields() {
           </FormField>
           {/* An exchange ad asks for حالة التخصيص in its own section */}
           {listingType !== 'exchange' && (
-            <FormField label="حالة التخصيص">
+            <FormField label={t('property.allocationStatus')}>
               <View className={INPUT_BOX_CLASS}>
                 <TextInput
                   testID="input-land-allocation"
                   className={INPUT_TEXT_CLASS}
-                  placeholder="مثال: مخصصة، تحت التخصيص"
+                  placeholder={t('sharedUi.listing.allocationExample')}
                   placeholderTextColor={PLACEHOLDER_COLOR}
                   value={allocationState}
                   onChangeText={(value) => updateField('allocationState', value)}
@@ -201,7 +202,7 @@ export default function CategoryDetailsFields() {
       {fields.units && (
         <>
           <StepperInput
-            title="عدد الوحدات أو المحلات"
+            title={t('property.unitsCount')}
             value={unitsCount}
             onChange={(value) => updateField('unitsCount', value)}
             min={0}
@@ -209,7 +210,7 @@ export default function CategoryDetailsFields() {
             size="lg"
             stacked
           />
-          <FormField label="الدخل الشهري">
+          <FormField label={t('property.monthlyIncome')}>
             <AmountInput
               testID="input-monthly-income"
               value={monthlyIncome}
@@ -222,13 +223,13 @@ export default function CategoryDetailsFields() {
       {fields.farm && (
         <View className="w-full" style={{ gap: 8 }}>
           <ToggleField
-            label="مزروعة"
+            label={t('property.cultivated')}
             value={isCultivated}
             onToggle={(value) => updateField('isCultivated', value)}
             testID="toggle-cultivated"
           />
           <ToggleField
-            label="مبنية"
+            label={t('property.built')}
             value={isBuilt}
             onToggle={(value) => updateField('isBuilt', value)}
             testID="toggle-built"

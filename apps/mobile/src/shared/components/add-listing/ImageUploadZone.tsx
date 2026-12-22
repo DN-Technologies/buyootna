@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import SectionTitle from '@/shared/components/add-listing/SectionTitle';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { useAdImageLimit } from '@/shared/hooks/properties/useAdImageLimit';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { showAlert } from '@/shared/utils/alert';
 import { shrinkPhotos } from '@/shared/utils/pickImage';
@@ -16,8 +17,10 @@ export default function ImageUploadZone() {
   const { images, addImages, removeImage, adLevel } = useListingStore();
   // The ad type's package decides it: عادي 5, مميز 15 (was a flat 10, QA)
   const maxImages = useAdImageLimit(adLevel);
-  const levelLabel = adLevel === 'premium' ? 'الإعلان المميز' : 'الإعلان العادي';
-  const limitMessage = `${levelLabel} يسمح بـ ${maxImages} صور كحد أقصى.`;
+  const limitMessage =
+    adLevel === 'premium'
+      ? t('sharedUi.listing.imageLimitFeatured', { n: maxImages })
+      : t('sharedUi.listing.imageLimitRegular', { n: maxImages });
   const remainingSlots = Math.max(0, maxImages - images.length);
   const hasReachedLimit = remainingSlots === 0;
   // Switching to a type with a lower limit leaves photos to remove
@@ -25,7 +28,7 @@ export default function ImageUploadZone() {
 
   const handlePickImages = async () => {
     if (hasReachedLimit) {
-      showAlert('الحد الأقصى للصور', limitMessage, [{ text: 'حسناً' }]);
+      showAlert(t('sharedUi.listing.maxPhotosTitle'), limitMessage, [{ text: t('common.ok') }]);
       return;
     }
 
@@ -49,28 +52,28 @@ export default function ImageUploadZone() {
         addImages(selectedUris);
 
         if (result.assets.length > remainingSlots) {
-          showAlert('الحد الأقصى للصور', limitMessage, [{ text: 'حسناً' }]);
+          showAlert(t('sharedUi.listing.maxPhotosTitle'), limitMessage, [{ text: t('common.ok') }]);
         }
       }
     } catch (error) {
       console.error('Image picker error:', error);
-      showAlert('خطأ', 'حدث خطأ أثناء اختيار الصور. حاول مرة أخرى.', [
-        { text: 'حسناً' },
+      showAlert(t('common.error'), t('discover.quote.pickFailed'), [
+        { text: t('common.ok') },
       ]);
     }
   };
 
   return (
     <View className="w-full" style={{ gap: 16 }}>
-      <SectionTitle>الصور</SectionTitle>
+      <SectionTitle>{t('companyApp.photos')}</SectionTitle>
       <Text
         testID="image-limit"
         className={`font-cairo-medium text-[13px] ${overBy > 0 ? 'text-[#DC2626]' : 'text-[#6B6A6A]'}`}
         style={TEXT_DIR}
       >
         {overBy > 0
-          ? `${limitMessage} احذف ${overBy} ${overBy === 1 ? 'صورة' : 'صور'} للمتابعة.`
-          : `${images.length}/${maxImages} صور`}
+          ? `${limitMessage} ${t('sharedUi.listing.removeToContinue', { count: overBy })}`
+          : t('sharedUi.listing.photosOf', { n: images.length, max: maxImages })}
       </Text>
 
       {/* --- Selected Images Previews --- */}
@@ -123,8 +126,7 @@ export default function ImageUploadZone() {
             />
           </View>
           <Text className="text-center font-cairo-medium text-sm text-[#111111]">
-            <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text> لرفع
-            صورة
+            <Text className="font-cairo-bold text-[#15304D]">{t('officeApp.profile.tapHere')}</Text> {t('officeApp.profile.toUpload')}
           </Text>
           <Text className="text-center font-cairo-medium text-xs text-[#6B6A6A]" style={TEXT_DIR}>
             {uploadFormatsHint()}

@@ -7,6 +7,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface DiscardChangesSheetProps {
@@ -61,7 +62,7 @@ const DiscardChangesSheet = forwardRef<BottomSheetModal, DiscardChangesSheetProp
 
             {/* Title */}
             <Text className="font-cairo-bold text-lg text-[#111111] mb-2 text-center">
-              تجاهل التعديلات؟
+              {t('sharedUi.listing.discardTitle')}
             </Text>
 
             {/* Description */}
@@ -69,7 +70,7 @@ const DiscardChangesSheet = forwardRef<BottomSheetModal, DiscardChangesSheetProp
               className="font-cairo text-sm text-[#6B6A6A] leading-6 text-center px-4"
               style={TEXT_DIR}
             >
-              لقد قمت بإجراء بعض التغييرات على الإعلان. إذا غادرت الآن، ستفقد كل التعديلات غير المحفوظة.
+              {t('sharedUi.listing.discardBody')}
             </Text>
           </View>
 
@@ -82,7 +83,7 @@ const DiscardChangesSheet = forwardRef<BottomSheetModal, DiscardChangesSheetProp
               className="h-[48px] w-full items-center justify-center rounded-full bg-[#15304D]"
             >
               <Text className="font-cairo-semibold leading-[24px] text-[14px] text-white">
-                متابعة التعديل
+                {t('sharedUi.listing.keepEditing')}
               </Text>
             </TouchableOpacity>
 
@@ -93,7 +94,7 @@ const DiscardChangesSheet = forwardRef<BottomSheetModal, DiscardChangesSheetProp
               className="h-[48px] w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white"
             >
               <Text className="font-cairo-semibold text-[14px] leading-[24px] text-[#111111]">
-                خروج بدون حفظ
+                {t('sharedUi.listing.leaveWithoutSaving')}
               </Text>
             </TouchableOpacity>
           </View>

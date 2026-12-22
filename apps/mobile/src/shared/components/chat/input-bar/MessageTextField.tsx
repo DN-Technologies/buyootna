@@ -1,6 +1,7 @@
 import { RefObject } from 'react';
 import { TextInput, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 interface MessageTextFieldProps {
@@ -22,7 +23,7 @@ export default function MessageTextField({
       <TextInput
         ref={inputRef}
         className={`flex-1 py-2 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
-        placeholder="اكتب رسالتك.."
+        placeholder={t('chat.input.placeholder')}
         placeholderTextColor="#979797"
         multiline
         value={value}

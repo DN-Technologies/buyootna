@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import {
   formatTimeAgo,
   getArabicCategoryLabel,
@@ -52,7 +53,7 @@ export default function HomeConversationCard({
             style={TEXT_DIR}
             numberOfLines={1}
           >
-            {conversation.otherUser?.name || 'محادثة'}
+            {conversation.otherUser?.name || t('companyApp.chat')}
           </Text>
 
           <View className="h-[22px] w-full flex-row items-center justify-between">
@@ -62,7 +63,7 @@ export default function HomeConversationCard({
               numberOfLines={1}
               ellipsizeMode="tail"
             >
-              {conversation.lastMessage?.content || 'لا توجد رسائل'}
+              {conversation.lastMessage?.content || t('companyApp.noMessages')}
             </Text>
             {conversation.unreadCount > 0 && (
               <View className="mr-2 h-[22px] w-[22px] items-center justify-center rounded-full bg-[#9C1E28]">

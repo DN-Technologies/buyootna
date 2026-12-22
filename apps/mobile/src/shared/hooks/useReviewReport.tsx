@@ -1,5 +1,6 @@
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
 import { useContentReport } from '@/shared/hooks/useContentReport';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 
@@ -14,7 +15,7 @@ export function useReviewReport() {
 
   const reportReview = (reviewId: string) => {
     if (!isSignedIn) {
-      showAlert('تسجيل الدخول', 'سجّل الدخول للإبلاغ عن هذا التقييم');
+      showAlert(t('stories.signIn'), t('sharedUi.report.signInReview'));
       return;
     }
     openReport({ kind: 'review', id: reviewId });

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { t } from '@/shared/i18n';
+
 export type AlertButtonStyle = 'default' | 'cancel' | 'destructive';
 
 export interface AlertButton {
@@ -30,7 +32,7 @@ export const useAlertStore = create<AlertState>((set) => ({
       visible: true,
       title,
       message,
-      buttons: buttons && buttons.length > 0 ? buttons : [{ text: 'حسنًا', style: 'default' }],
+      buttons: buttons && buttons.length > 0 ? buttons : [{ text: t('companyApp.ok'), style: 'default' }],
     }),
 
   // Content is deliberately left in place — only `visible` flips — so the

@@ -5,9 +5,11 @@ import {
 import { forwardRef, useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
+
 import { type InvoiceSortOption, SORT_OPTIONS } from '../types';
 import SheetBackdrop from './SheetBackdrop';
-import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 
 interface SortSheetProps {
   selected: InvoiceSortOption;
@@ -32,7 +34,7 @@ const SortSheet = forwardRef<BottomSheetModal, SortSheetProps>(
         <SafeBottomSheetView className="px-5 pb-8 pt-1">
           <View className="mb-4 flex-row items-center justify-between">
             <Text className="font-cairo-semibold text-lg text-[#111111]">
-              الترتيب حسب
+              {t('common.sortBy')}
             </Text>
             <TouchableOpacity
               testID="sort-sheet-close"

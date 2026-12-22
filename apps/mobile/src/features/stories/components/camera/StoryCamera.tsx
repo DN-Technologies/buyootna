@@ -13,6 +13,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { STORY_ASPECT } from '@/features/stories/storyFrame';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CaptureButton from './CaptureButton';
@@ -25,9 +26,9 @@ const FLASH_ICON = {
 } as const;
 
 const FLASH_LABEL = {
-  off: 'الفلاش مطفأ',
-  auto: 'الفلاش تلقائي',
-  on: 'الفلاش يعمل',
+  off: t('stories.camera.flashOff'),
+  auto: t('stories.camera.flashAuto'),
+  on: t('stories.camera.flashOn'),
 } as const;
 
 interface StoryCameraProps {
@@ -134,8 +135,8 @@ export default function StoryCamera({
                 style={TEXT_DIR}
               >
                 {videoOnly
-                  ? 'اسمح للتطبيق باستخدام الكاميرا لإضافة فيديو'
-                  : 'اسمح للتطبيق باستخدام الكاميرا لإضافة قصة'}
+                  ? t('stories.camera.permVideo')
+                  : t('stories.camera.permStory')}
               </Text>
               <TouchableOpacity
                 testID="story-camera-settings"
@@ -143,7 +144,7 @@ export default function StoryCamera({
                 className="rounded-full bg-white px-6 py-3"
               >
                 <Text className="font-cairo-bold text-[14px] text-[#111111]">
-                  فتح الإعدادات
+                  {t('stories.camera.openSettings')}
                 </Text>
               </TouchableOpacity>
               <Text
@@ -151,8 +152,8 @@ export default function StoryCamera({
                 style={TEXT_DIR}
               >
                 {videoOnly
-                  ? 'أو اختر فيديو من المعرض'
-                  : 'أو اختر صورة أو فيديو من المعرض'}
+                  ? t('stories.camera.orPickVideo')
+                  : t('stories.camera.orPickMedia')}
               </Text>
             </>
           )}
@@ -169,7 +170,7 @@ export default function StoryCamera({
           testID="composer-close"
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel="إغلاق"
+          accessibilityLabel={t('common.close')}
           className="size-[44px] items-center justify-center rounded-full bg-black/30"
         >
           <MaterialIcons name="close" size={26} color="#FFFFFF" />
@@ -198,7 +199,7 @@ export default function StoryCamera({
           onPress={onPickLibrary}
           disabled={cam.recording || preparing}
           accessibilityRole="button"
-          accessibilityLabel="المعرض"
+          accessibilityLabel={t('stories.camera.gallery')}
           className="size-[48px] items-center justify-center rounded-[12px] border-2 border-white bg-black/30"
         >
           <MaterialIcons name="photo-library" size={24} color="#FFFFFF" />
@@ -229,7 +230,7 @@ export default function StoryCamera({
           onPress={cam.flip}
           disabled={cam.recording || !permission?.granted}
           accessibilityRole="button"
-          accessibilityLabel="تبديل الكاميرا"
+          accessibilityLabel={t('stories.camera.flip')}
           className="size-[48px] items-center justify-center rounded-full bg-black/30"
           style={{ opacity: permission?.granted ? 1 : 0 }}
         >

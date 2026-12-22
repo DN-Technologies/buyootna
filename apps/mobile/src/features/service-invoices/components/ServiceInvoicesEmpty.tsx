@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { InvoicesEmptyIcon } from '@/assets/icons/more';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { InvoicesMode } from '../types';
@@ -16,13 +17,13 @@ export default function ServiceInvoicesEmpty({
   isSearching,
 }: ServiceInvoicesEmptyProps) {
   const title = isSearching
-    ? 'لا توجد نتائج مطابقة'
-    : 'لا توجد فواتير للخدمات حتى الآن';
+    ? t('serviceInvoices.noMatches')
+    : t('serviceInvoices.empty');
   const body = isSearching
-    ? 'جرّب البحث باسم آخر أو رقم فاتورة مختلف.'
+    ? t('serviceInvoices.emptySearchHint')
     : mode === 'client'
-      ? 'ستظهر فواتير اشتراكاتك ومدفوعاتك هنا عند اصدارها.'
-      : 'ستظهر الفواتير التي تصدرها لعملائك هنا.';
+      ? t('serviceInvoices.emptyIndividual')
+      : t('serviceInvoices.emptyBusiness');
   return (
     <View
       testID="service-invoices-empty"

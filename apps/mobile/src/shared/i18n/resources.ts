@@ -4,9 +4,13 @@ import arAccount from './ar/account.json';
 import arActivity from './ar/activity.json';
 import arAuth from './ar/auth.json';
 import arAvatarPill from './ar/avatarPill.json';
+import arBstories from './ar/bstories.json';
 import arChat from './ar/chat.json';
+import arCheckout from './ar/checkout.json';
+import arClients from './ar/clients.json';
 import arCommon from './ar/common.json';
 import arCompany from './ar/company.json';
+import arCompanyApp from './ar/companyApp.json';
 import arDiscover from './ar/discover.json';
 import arEditListing from './ar/editListing.json';
 import arErrors from './ar/errors.json';
@@ -19,16 +23,21 @@ import arMedia from './ar/media.json';
 import arMore from './ar/more.json';
 import arOffice from './ar/office.json';
 import arOfficeApp from './ar/officeApp.json';
+import arPdf from './ar/pdf.json';
 import arPlans from './ar/plans.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
 import arPropertyCategories from './ar/propertyCategories.json';
+import arProviders from './ar/providers.json';
 import arPulse from './ar/pulse.json';
 import arQuoteRequest from './ar/quoteRequest.json';
 import arReport from './ar/report.json';
 import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
+import arServiceInvoices from './ar/serviceInvoices.json';
 import arSettings from './ar/settings.json';
+import arSharedUi from './ar/sharedUi.json';
+import arStories from './ar/stories.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -36,9 +45,13 @@ import enAccount from './en/account.json';
 import enActivity from './en/activity.json';
 import enAuth from './en/auth.json';
 import enAvatarPill from './en/avatarPill.json';
+import enBstories from './en/bstories.json';
 import enChat from './en/chat.json';
+import enCheckout from './en/checkout.json';
+import enClients from './en/clients.json';
 import enCommon from './en/common.json';
 import enCompany from './en/company.json';
+import enCompanyApp from './en/companyApp.json';
 import enDiscover from './en/discover.json';
 import enEditListing from './en/editListing.json';
 import enErrors from './en/errors.json';
@@ -51,16 +64,21 @@ import enMedia from './en/media.json';
 import enMore from './en/more.json';
 import enOffice from './en/office.json';
 import enOfficeApp from './en/officeApp.json';
+import enPdf from './en/pdf.json';
 import enPlans from './en/plans.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
 import enPropertyCategories from './en/propertyCategories.json';
+import enProviders from './en/providers.json';
 import enPulse from './en/pulse.json';
 import enQuoteRequest from './en/quoteRequest.json';
 import enReport from './en/report.json';
 import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
+import enServiceInvoices from './en/serviceInvoices.json';
 import enSettings from './en/settings.json';
+import enSharedUi from './en/sharedUi.json';
+import enStories from './en/stories.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -70,10 +88,19 @@ export const ar = {
   activity: arActivity,
   auth: arAuth,
   avatarPill: arAvatarPill,
+  bstories: arBstories,
+  stories: arStories,
+  sharedUi: arSharedUi,
+  clients: arClients,
+  serviceInvoices: arServiceInvoices,
+  providers: arProviders,
+  pdf: arPdf,
   chat: arChat,
+  checkout: arCheckout,
   common: arCommon,
   discover: arDiscover,
   company: arCompany,
+  companyApp: arCompanyApp,
   editListing: arEditListing,
   errors: arErrors,
   feedback: arFeedback,
@@ -105,10 +132,19 @@ export const en = {
   activity: enActivity,
   auth: enAuth,
   avatarPill: enAvatarPill,
+  bstories: enBstories,
+  stories: enStories,
+  sharedUi: enSharedUi,
+  clients: enClients,
+  serviceInvoices: enServiceInvoices,
+  providers: enProviders,
+  pdf: enPdf,
   chat: enChat,
+  checkout: enCheckout,
   common: enCommon,
   discover: enDiscover,
   company: enCompany,
+  companyApp: enCompanyApp,
   editListing: enEditListing,
   errors: enErrors,
   feedback: enFeedback,

@@ -72,10 +72,7 @@ describe('StoryFooter listing (Business Stories B1)', () => {
     mockFlagOn = true;
     const { onOpenProperty } = await renderFooter(card);
     expect(screen.queryByTestId('story-open-property')).toBeNull();
-    expect(screen.getByTestId('story-property-price').props.children).toEqual([
-      '85,000',
-      ' د.ك',
-    ]);
+    expect(screen.getByTestId('story-property-price').props.children).toBe('85,000 د.ك');
     expect(screen.getByText('شقة للبيع · حولي')).toBeTruthy();
     expect(screen.getByText('120 م² · 3 غرف · 1 حمام')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('story-property-card'));

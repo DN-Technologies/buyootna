@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { requireTermsAccepted } from '@/features/auth/terms';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -48,7 +49,7 @@ export interface ProviderTextFields {
 const isUnavailable = (error: unknown) =>
   (error as { response?: { status?: number } })?.response?.status === 404;
 
-const UNAVAILABLE = 'هذه الخدمة غير متاحة حالياً';
+const UNAVAILABLE = t('providers.unavailableService');
 
 /**
  * «مقدم خدمة فردي»: the sign-up's state and its calls. The profile is made
@@ -139,7 +140,7 @@ export function useProviderSignup() {
         }
       } catch (error) {
         if (isUnavailable(error)) setUnavailable(true);
-        else showAlert('خطأ', getApiErrorMessage(error, 'تعذر تحميل طلبك'));
+        else showAlert(t('common.error'), getApiErrorMessage(error, t('providers.loadFailed')));
       } finally {
         setLoading(false);
       }
@@ -149,10 +150,10 @@ export function useProviderSignup() {
   const fail = (error: unknown, fallback: string) => {
     if (isUnavailable(error)) {
       setUnavailable(true);
-      showAlert('غير متاح', UNAVAILABLE);
+      showAlert(t('bstories.closing.closedLabel.unavailable'), UNAVAILABLE);
       return;
     }
-    showAlert('خطأ', getApiErrorMessage(error, fallback));
+    showAlert(t('common.error'), getApiErrorMessage(error, fallback));
   };
 
   // The services of the chosen trades, in the catalog's order
@@ -184,7 +185,7 @@ export function useProviderSignup() {
     setExtraTrades((prev) => {
       if (prev.includes(id)) return prev.filter((t) => t !== id);
       if (prev.length >= EXTRA_TRADES_MAX) {
-        showAlert('التخصصات الإضافية', 'يمكن اختيار تخصصين إضافيين كحد أقصى');
+        showAlert(t('providers.fieldLabels.trades'), t('providers.extraTradesMax'));
         return prev;
       }
       return [...prev, id];
@@ -255,7 +256,7 @@ export function useProviderSignup() {
         }
         setProfile(next);
       } catch (error) {
-        fail(error, 'تعذر حفظ بياناتك');
+        fail(error, t('providers.saveFailed'));
         return;
       }
     }
@@ -265,7 +266,7 @@ export function useProviderSignup() {
   /** Makes the profile (the first time) and switches the account to it. */
   const saveTrades = () => withSaving(async () => {
     if (!mainTrade) {
-      setErrors({ mainTrade: 'اختر تخصصك الرئيسي' });
+      setErrors({ mainTrade: t('providers.chooseMainTrade') });
       return;
     }
     const extra = extraTrades.filter((t) => t !== mainTrade);
@@ -292,7 +293,7 @@ export function useProviderSignup() {
             setAvatar(null);
           } catch (error) {
             // The profile exists: the photo can be added again from step 1
-            showAlert('الصورة الشخصية', getApiErrorMessage(error, 'تعذر رفع الصورة'));
+            showAlert(t('providers.fieldLabels.avatarUrl'), getApiErrorMessage(error, t('providers.uploadFailed')));
           }
         }
         setProfile(next);
@@ -302,21 +303,21 @@ export function useProviderSignup() {
       setServices(keep);
       goNext();
     } catch (error) {
-      fail(error, 'تعذر حفظ التخصص');
+      fail(error, t('providers.tradeSaveFailed'));
     }
   });
 
   const saveServices = () => withSaving(async () => {
     const chosen = services.filter((s) => allowedServices.has(s));
     if (!chosen.length) {
-      setErrors({ services: 'اختر خدمة واحدة على الأقل' });
+      setErrors({ services: t('providers.servicesRequired') });
       return;
     }
     try {
       setProfile(await providersApi.update({ services: chosen }));
       goNext();
     } catch (error) {
-      fail(error, 'تعذر حفظ الخدمات');
+      fail(error, t('providers.servicesSaveFailed'));
     }
   });
 
@@ -324,9 +325,9 @@ export function useProviderSignup() {
     const { experience, bio } = getValues();
     clearErrors();
     const badExperience = typedProblem('experience', experienceProblem(experience));
-    const badBio = typedProblem('bio', bio.length > BIO_MAX ? 'النبذة طويلة جداً' : null);
+    const badBio = typedProblem('bio', bio.length > BIO_MAX ? t('providers.bioTooLong') : null);
     const problems: FieldErrors = {
-      areas: areas.length ? undefined : 'اختر منطقة خدمة واحدة على الأقل',
+      areas: areas.length ? undefined : t('providers.areasRequired'),
     };
     setErrors(problems);
     if (problems.areas || badExperience || badBio) return;
@@ -342,20 +343,20 @@ export function useProviderSignup() {
       );
       goNext();
     } catch (error) {
-      fail(error, 'تعذر حفظ تفاصيل العمل');
+      fail(error, t('providers.workSaveFailed'));
     }
   });
 
   const addPortfolio = (images: PickedImage[]) => withSaving(async () => {
     const room = PORTFOLIO_MAX - (profile?.portfolio.length ?? 0);
     if (room <= 0) {
-      showAlert('معرض الأعمال', `يمكن إضافة ${PORTFOLIO_MAX} صور كحد أقصى في معرض الأعمال`);
+      showAlert(t('providers.stepTitles.portfolio'), t('providers.portfolioMax', { n: PORTFOLIO_MAX }));
       return;
     }
     try {
       setProfile(await providersApi.addPortfolio(images.slice(0, room)));
     } catch (error) {
-      fail(error, 'تعذر رفع الصور');
+      fail(error, t('providers.photosUploadFailed'));
     }
   });
 
@@ -363,7 +364,7 @@ export function useProviderSignup() {
     try {
       setProfile(await providersApi.removePortfolio(url));
     } catch (error) {
-      fail(error, 'تعذر حذف الصورة');
+      fail(error, t('providers.photoDeleteFailed'));
     }
   });
 
@@ -379,13 +380,13 @@ export function useProviderSignup() {
     clearErrors();
     const badCivilId = typedProblem('civilId', civilIdProblem(civilId));
     const problems: FieldErrors = {
-      front: front ? undefined : 'صورة البطاقة (الوجه) مطلوبة',
-      back: back ? undefined : 'صورة البطاقة (الخلف) مطلوبة',
-      selfie: selfie ? undefined : 'صورة السلفي مطلوبة',
+      front: front ? undefined : t('providers.frontRequired'),
+      back: back ? undefined : t('providers.backRequired'),
+      selfie: selfie ? undefined : t('providers.selfieRequired'),
       civilIdExpiry: civilIdExpiryProblem(civilIdExpiry) ?? undefined,
       declaration: declaration
         ? undefined
-        : 'يجب الإقرار بأن إقامتك سارية وأنه يحق لك مزاولة هذا العمل',
+        : t('providers.declarationRequired'),
     };
     setErrors(problems);
     if (badCivilId || Object.values(problems).some(Boolean)) return;
@@ -404,7 +405,7 @@ export function useProviderSignup() {
       setValue('civilId', '');
       goNext();
     } catch (error) {
-      fail(error, 'تعذر رفع صور الهوية');
+      fail(error, t('providers.idUploadFailed'));
     }
   });
 
@@ -415,7 +416,7 @@ export function useProviderSignup() {
       await refreshProfile();
       setSent(true);
     } catch (error) {
-      fail(error, 'تعذر إرسال الطلب');
+      fail(error, t('companyApp.verify.sendFailed'));
     }
   });
 

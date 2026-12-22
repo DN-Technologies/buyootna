@@ -1,24 +1,18 @@
-/** «ساعة» / «ساعتين» / «5 ساعات» / «47 ساعة». */
-function hoursPhrase(h: number): string {
-  if (h === 1) return 'ساعة';
-  if (h === 2) return 'ساعتين';
-  if (h >= 3 && h <= 10) return `${h} ساعات`;
-  return `${h} ساعة`;
-}
+import { t } from '@/shared/i18n';
 
 /** Business Stories B7 «وصول مبكر» (Arabic only for now, kept for translation). */
 export const EARLY_ACCESS_TEXT = {
-  sheetTitle: 'وصول مبكر: الجمهور المختار أولاً، ثم نسخة للجميع',
-  none: 'لا',
-  hours: (h: number) => `${h} ساعة`,
+  sheetTitle: t('bstories.earlyAccess.sheetTitle'),
+  none: t('bstories.earlyAccess.none'),
+  hours: (h: number) => t('bstories.earlyAccess.hours', { h }),
   // Composer chip
-  chipOff: 'وصول مبكر: لا',
-  chipOn: (h: number) => `وصول مبكر · ${h} ساعة`,
-  remove: 'إلغاء الوصول المبكر',
+  chipOff: t('bstories.earlyAccess.chipOff'),
+  chipOn: (h: number) => t('bstories.earlyAccess.chipOn', { h }),
+  remove: t('bstories.earlyAccess.remove'),
   // Viewer
-  exclusive: 'حصري لك',
-  forEveryoneIn: (h: number) => `للجميع بعد ${hoursPhrase(h)}`,
+  exclusive: t('bstories.earlyAccess.exclusive'),
+  forEveryoneIn: (h: number) => t('bstories.earlyAccess.forEveryoneIn', { count: h }),
   // Studio «مجدولة»
-  withEarlyAccess: 'وصول مبكر',
-  publicCopy: 'نسخة للجميع (وصول مبكر)',
+  withEarlyAccess: t('bstories.earlyAccess.withEarlyAccess'),
+  publicCopy: t('bstories.earlyAccess.publicCopy'),
 };

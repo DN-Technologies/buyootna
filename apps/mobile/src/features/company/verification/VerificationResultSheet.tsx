@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { VerifiedSealIcon, ZoomDocumentIcon } from './icons';
@@ -18,14 +19,14 @@ import {
 const content = (variant: 'sent' | 'verified', isOffice: boolean) =>
   variant === 'sent'
     ? {
-        title: 'تم إرسال طلبك بنجاح',
-        description: `يقوم فريقنا حالياً بمراجعة بيانات ${isOffice ? 'المكتب' : 'الشركة'} والمستندات\nسيتم إشعارك فور تفعيل شارة التوثيق.`,
-        footer: 'تتم المراجعة  خلال 24 ساعة',
+        title: t('discover.quote.sentTitle'),
+        description: isOffice ? t('companyApp.verify.reviewingOffice') : t('companyApp.verify.reviewingCompany'),
+        footer: t('companyApp.verify.within24'),
       }
     : {
-        title: 'حسابك موثق بنجاح',
+        title: t('companyApp.verify.doneTitle'),
         description:
-          'تم التحقق من بيانات الرخصة واعتماد توثيق حسابك\nوحصولك على شارة التوثيق.',
+          t('companyApp.verify.doneBody'),
         footer: undefined,
       };
 
@@ -96,7 +97,7 @@ const VerificationResultSheet = forwardRef<BottomSheetModal, Props>(
               className="h-12 w-full items-center justify-center rounded-[24px] border border-[#15304D] bg-[#15304D]"
             >
               <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
-                حسنا
+                {t('companyApp.okPlain')}
               </Text>
             </TouchableOpacity>
             {text.footer ? (

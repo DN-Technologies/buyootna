@@ -86,7 +86,7 @@ describe('معرض الأعمال', () => {
     await findByText('فيلا المطلاع');
 
     await fireEvent.changeText(getByTestId('portfolio-search'), 'المطلاع');
-    expect(getByTestId('portfolio-results-count').props.children).toEqual([1, ' نتائج بحث']);
+    expect(getByTestId('portfolio-results-count').props.children).toBe('1 نتائج بحث');
     expect(queryByText('شقة السالمية')).toBeNull();
 
     await fireEvent.changeText(getByTestId('portfolio-search'), 'لا شيء');

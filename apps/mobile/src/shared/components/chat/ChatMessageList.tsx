@@ -11,6 +11,7 @@ import DateSeparator from '@/shared/components/chat/DateSeparator';
 import { ProposalAction } from '@/shared/components/chat/ProposalCard';
 import SwipeableMessage from '@/shared/components/chat/SwipeableMessage';
 import ChatMessagesSkeleton from '@/shared/components/skeletons/ChatMessagesSkeleton';
+import { t } from '@/shared/i18n';
 import { DisplayMessage } from '@/shared/utils/chatDate';
 
 import ChatMessageBubble from './message-list/ChatMessageBubble';
@@ -63,7 +64,7 @@ export default function ChatMessageList({
   onRetry,
   onReply,
   onLongPressMessage,
-  otherUserName = 'الطرف الآخر',
+  otherUserName = t('chat.otherParty'),
   onOpenPhotos,
   onOpenFile,
   onOpenVideo,

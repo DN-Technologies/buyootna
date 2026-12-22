@@ -5,6 +5,7 @@ import { formatDay, formatMoney } from '@/features/service-invoices/format';
 import type { CompanyClientDetails } from '@/shared/api/companyClients.service';
 import ProfilePhotoZoom from '@/shared/components/profile/ProfilePhotoZoom';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { FORWARD_MARK, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientStatusBadge from '../components/ClientStatusBadge';
@@ -28,13 +29,13 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
     <View className="gap-2 px-4">
       <View className="flex-row gap-2">
         <StatCard
-          label="إجمالي الطلبات"
+          label={t('clients.stats.requests')}
           value={String(client.requestsCount)}
           icon={require('@/assets/icons/clients/stat-requests.svg')}
           tint="#E6E2EE"
         />
         <StatCard
-          label="طلبات نشطة"
+          label={t('clients.stats.activeRequests')}
           value={String(client.activeRequests)}
           icon={require('@/assets/icons/clients/stat-pending.svg')}
           tint="#EBEEE2"
@@ -42,7 +43,7 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
       </View>
       <View className="flex-row gap-2">
         <StatCard
-          label="طلبات مكتملة"
+          label={t('clients.stats.completedRequests')}
           value={String(client.completedRequests)}
           icon={require('@/assets/icons/clients/stat-done.svg')}
           iconSize={12.8}
@@ -50,7 +51,7 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
         />
         {!isOffice && (
           <StatCard
-            label="إجمالي الفواتير"
+            label={t('clients.stats.invoices')}
             value={String(client.invoicesCount)}
             icon={require('@/assets/icons/clients/stat-receipt.svg')}
             iconSize={16}
@@ -113,19 +114,19 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
           </View>
         </View>
         <InfoBox>
-          <InfoRow label="الاسم الداخلي">{client.internalName || '—'}</InfoRow>
-          <InfoRow label="الحالة">
+          <InfoRow label={t('clients.nickname')}>{client.internalName || '—'}</InfoRow>
+          <InfoRow label={t('clients.status')}>
             <ClientStatusBadge status={client.status} />
           </InfoRow>
-          <InfoRow label="رقم الهاتف">{client.phone || '—'}</InfoRow>
-          <InfoRow label="البريد الالكتروني">{client.email || '—'}</InfoRow>
+          <InfoRow label={t('officeApp.phone')}>{client.phone || '—'}</InfoRow>
+          <InfoRow label={t('officeApp.profile.email')}>{client.email || '—'}</InfoRow>
         </InfoBox>
         <InfoBox>
-          <InfoRow label="نوع العميل">
-            {client.isExternal ? 'خارج التطبيق' : 'مسجل على بيوتنا'}
+          <InfoRow label={t('clients.type')}>
+            {client.isExternal ? t('companyApp.end.outside') : t('clients.onBuyootna')}
           </InfoRow>
-          <InfoRow label="تاريخ الإضافة">{formatDay(client.createdAt)}</InfoRow>
-          <InfoRow label="آخر تعامل">{formatDay(client.lastDealtAt)}</InfoRow>
+          <InfoRow label={t('clients.addedOn')}>{formatDay(client.createdAt)}</InfoRow>
+          <InfoRow label={t('clients.lastDealtLabel')}>{formatDay(client.lastDealtAt)}</InfoRow>
         </InfoBox>
         {onOpenLists && (
           <TouchableOpacity testID="client-lists-open" activeOpacity={0.8} onPress={onOpenLists}>
@@ -143,7 +144,7 @@ export default function ClientOverviewCard({ client, isOffice, onChat, onOpenLis
         )}
         {!isOffice && (
           <InfoBox>
-            <InfoRow label="إجمالي قيمة الفواتير">
+            <InfoRow label={t('clients.stats.totalValue')}>
               <Text
                 style={TEXT_DIR}
                 className="font-cairo-bold text-[14px] text-[#15A72B]"

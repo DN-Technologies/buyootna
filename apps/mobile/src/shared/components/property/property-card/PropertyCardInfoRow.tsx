@@ -3,7 +3,8 @@ import { Text, View } from 'react-native';
 import { LocationIcon } from '@/assets/icons/home/cards';
 import { AreaIcon } from '@/assets/icons/home/property';
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
-import { isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
+import { t } from '@/shared/i18n';
+import { categoryName,isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
 
 interface PropertyCardInfoRowProps {
   categoryLabel: string;
@@ -30,7 +31,7 @@ export default function PropertyCardInfoRow({
           <PropertiesTabIcon color="#15304D" size={13} />
         )}
         <Text className="font-cairo-semibold text-xs leading-[16px] text-[#15304D]">
-          {categoryLabel}
+          {categoryName(categoryLabel)}
         </Text>
       </View>
 
@@ -50,7 +51,7 @@ export default function PropertyCardInfoRow({
       <View className="flex-row items-center gap-1">
         <AreaIcon color="#6B6A6A" size={14} />
         <Text className="font-cairo-medium text-xs leading-[18px] text-[#111111]">
-          {area} م²
+          {area} {t('discover.unit.sqm')}
         </Text>
       </View>
     </View>

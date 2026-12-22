@@ -9,6 +9,7 @@ import SheetField from '@/features/company-clients/components/SheetField';
 import { STATUS_BADGE, STATUS_ORDER } from '@/features/company-clients/constants';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
 import type { SegmentCondition, SegmentField } from '@/shared/api/segments.service';
+import { t } from '@/shared/i18n';
 import { GOVERNORATES } from '@/shared/utils/data/locations';
 import { categoryOptionsFor } from '@/shared/utils/data/propertyCategories';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -133,7 +134,7 @@ const ConditionSheet = forwardRef<BottomSheetModal, Props>(({ editing, open, onA
           />
         ) : (
           <Text style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
-            لا توجد قوائم بعد
+            {t('bstories.audience.noLists')}
           </Text>
         );
       case 'budget':

@@ -22,6 +22,7 @@ import { SCHEDULE_MIN_LEAD_MS } from '@/features/business-stories/scheduling/sch
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -49,7 +50,7 @@ import {
 import type { CapturedStoryMedia } from '../camera/useStoryCamera';
 
 export const NO_LISTING = 'none';
-const SCHEDULE_TEXT_TOO_SOON = 'اقترب وقت الجدولة، اختر وقتاً بعد 5 دقائق على الأقل';
+const SCHEDULE_TEXT_TOO_SOON = t('stories.composer.scheduleTooSoon');
 const VIDEO_MAX_SECONDS = STORY_VIDEO_MAX_MS / 1000;
 
 export const sizeOf = async (uri: string, reported?: number | null) => {
@@ -83,11 +84,11 @@ export async function makePoster(
 }
 
 const VIDEO_PROBLEMS = {
-  type: 'نوع الفيديو غير مدعوم (MP4 أو MOV)',
-  size: 'حجم الفيديو يتجاوز 50 ميجابايت',
-  length: 'مدة الفيديو تتجاوز 60 ثانية',
+  type: t('stories.composer.videoType'),
+  size: t('stories.composer.videoSize'),
+  length: t('stories.composer.videoLength'),
 } as const;
-const PREPARE_FAILED = 'تعذر تجهيز الفيديو، اختر فيديو آخر';
+const PREPARE_FAILED = t('stories.composer.prepareFailed');
 
 type StoryVideo = Extract<StoryMedia, { kind: 'VIDEO' }>;
 
@@ -205,9 +206,9 @@ export function useStoryComposer() {
   });
   const listed = (listings.data ?? []).some((p) => p.id === announced.propertyId);
   const listingOptions = [
-    { value: NO_LISTING, label: 'بدون إعلان' },
+    { value: NO_LISTING, label: t('stories.composer.noAd') },
     ...(announced.propertyId && !listed
-      ? [{ value: announced.propertyId, label: announced.propertyLabel ?? 'إعلانك' }]
+      ? [{ value: announced.propertyId, label: announced.propertyLabel ?? t('stories.composer.yourAd') }]
       : []),
     ...(listings.data ?? []).map((p) => ({
       value: p.id,
@@ -238,17 +239,17 @@ export function useStoryComposer() {
     if (editor) {
       // Any size and up to 10 minutes: it's cut down before upload
       if (!type || !size) {
-        showAlert('تنبيه', VIDEO_PROBLEMS.type);
+        showAlert(t('common.notice'), VIDEO_PROBLEMS.type);
         return;
       }
       if (durationMs && durationMs > STORY_SOURCE_VIDEO_MAX_MS) {
-        showAlert('تنبيه', 'الفيديو طويل جداً، اختر فيديو أقصر من 10 دقائق');
+        showAlert(t('common.notice'), t('stories.composer.videoTooLong'));
         return;
       }
     } else {
       const problem = storyVideoProblem(type, size, durationMs);
       if (problem || !type || !size) {
-        showAlert('تنبيه', VIDEO_PROBLEMS[problem ?? 'type']);
+        showAlert(t('common.notice'), VIDEO_PROBLEMS[problem ?? 'type']);
         return;
       }
     }
@@ -256,7 +257,7 @@ export function useStoryComposer() {
     const poster = await makePoster(asset.uri);
     setPreparing(false);
     if (!poster) {
-      showAlert('تنبيه', PREPARE_FAILED);
+      showAlert(t('common.notice'), PREPARE_FAILED);
       return;
     }
     setTrim(initialTrim(durationMs));
@@ -281,10 +282,10 @@ export function useStoryComposer() {
     const problem = storyPhotoProblem(type, size);
     if (problem || !type || !size) {
       showAlert(
-        'تنبيه',
+        t('common.notice'),
         problem === 'size'
-          ? 'حجم الصورة يتجاوز 10 ميجابايت'
-          : 'نوع الصورة غير مدعوم (JPEG أو PNG أو WebP)',
+          ? t('stories.composer.imageSize')
+          : t('stories.composer.imageType'),
       );
       return;
     }
@@ -360,7 +361,7 @@ export function useStoryComposer() {
     try {
       return await encodeStoryVideo(editor, video, { trim, muted });
     } catch (error) {
-      showAlert('تنبيه', error instanceof StoryPrepareError ? error.message : PREPARE_FAILED);
+      showAlert(t('common.notice'), error instanceof StoryPrepareError ? error.message : PREPARE_FAILED);
       return null;
     }
   };
@@ -368,7 +369,7 @@ export function useStoryComposer() {
   const publish = async () => {
     if (!media || preparing) return;
     if (audienceOn && nothingChosen(audience)) {
-      showAlert('تنبيه', AUDIENCE_TEXT.nobodyChosen);
+      showAlert(t('common.notice'), AUDIENCE_TEXT.nobodyChosen);
       return;
     }
     // F3: a time that has come too close meanwhile is chosen again
@@ -377,11 +378,11 @@ export function useStoryComposer() {
       publishAt &&
       new Date(publishAt).getTime() < Date.now() + SCHEDULE_MIN_LEAD_MS
     ) {
-      showAlert('تنبيه', SCHEDULE_TEXT_TOO_SOON);
+      showAlert(t('common.notice'), SCHEDULE_TEXT_TOO_SOON);
       return;
     }
     if (storyPostBusy(useStoryUploadStore.getState().post)) {
-      showAlert('تنبيه', 'انتظر حتى تُنشر قصتك الحالية');
+      showAlert(t('common.notice'), t('stories.composer.waitCurrent'));
       return;
     }
     const details = {

@@ -55,6 +55,7 @@ model User {
   adminNotesAuthored   AdminNote[]              @relation("AdminNoteAuthor")
   adminNotesAbout      AdminNote[]              @relation("AdminNoteTarget")
   adminRoleAssignments AdminRoleAssignment[]    @relation("AdminRoleAssignmentUser")
+  adminTwoStep         AdminTwoStep?
   blocksMade           UserBlock[]              @relation("UserBlocksMade")
   blocksReceived       UserBlock[]              @relation("UserBlocksReceived")
 
@@ -90,6 +91,9 @@ model Session {
   // resumes it, and switching on one device leaves the others alone
   activeIdentityId String?
   activeIdentity   Identity? @relation(fields: [activeIdentityId], references: [id], onDelete: SetNull)
+  // The app language on this device ('ar' / 'en', X-App-Language), set when
+  // it registers its push token; null reads as Arabic. Its pushes use it.
+  language         String?
 
   @@unique([userId, deviceId])
   @@index([userId])

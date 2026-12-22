@@ -6,6 +6,7 @@ import ChatListSkeleton from '@/shared/components/skeletons/ChatSkeleton';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { useArchiveChat } from '@/shared/hooks/chat/useArchiveChat';
+import { t } from '@/shared/i18n';
 
 import InboxChatList from './inbox/InboxChatList';
 import InboxHeader from './inbox/InboxHeader';
@@ -20,7 +21,7 @@ export default function ArchivedChatsScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white">
       <ContentContainer className="flex-1">
-        <InboxHeader title="المؤرشفة" onBack={() => router.back()} />
+        <InboxHeader title={t('officeApp.ads.archived')} onBack={() => router.back()} />
         {inbox.isLoading && inbox.conversations.length === 0 ? (
           <ChatListSkeleton count={6} />
         ) : (
@@ -31,7 +32,7 @@ export default function ArchivedChatsScreen() {
             onOpen={(id) => router.push(`/chat/${id}`)}
             bottomPadding={40}
             action={{
-              label: 'إلغاء الأرشفة',
+              label: t('chat.archive.undo'),
               run: (chat) => unarchive(chat.id),
             }}
             empty={
@@ -39,7 +40,7 @@ export default function ArchivedChatsScreen() {
                 testID="archived-empty"
                 className="py-16 text-center font-cairo text-[14px] text-[#94A3B8]"
               >
-                لا توجد محادثات مؤرشفة
+                {t('chat.archive.none')}
               </Text>
             }
             refreshing={inbox.pullToRefresh.refreshing}

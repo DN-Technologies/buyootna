@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { LocalAttachment } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import {
   pickDocuments,
@@ -22,10 +23,10 @@ interface AttachmentPanelProps {
 }
 
 const OPTIONS = [
-  { key: 'photos', label: 'الصور', icon: 'image' as const, color: '#2563EB', pick: () => pickPhotos() },
-  { key: 'camera', label: 'الكاميرا', icon: 'camera' as const, color: '#DB2777', pick: takePhoto },
-  { key: 'video', label: 'فيديو', icon: 'video' as const, color: '#DC2626', pick: pickVideo },
-  { key: 'file', label: 'مستند', icon: 'file-text' as const, color: '#7C3AED', pick: pickDocuments },
+  { key: 'photos', label: t('companyApp.photos'), icon: 'image' as const, color: '#2563EB', pick: () => pickPhotos() },
+  { key: 'camera', label: t('companyApp.verify.camera'), icon: 'camera' as const, color: '#DB2777', pick: takePhoto },
+  { key: 'video', label: t('chat.attach.video'), icon: 'video' as const, color: '#DC2626', pick: pickVideo },
+  { key: 'file', label: t('chat.attach.document'), icon: 'file-text' as const, color: '#7C3AED', pick: pickDocuments },
 ];
 
 const COMPOSERS: {
@@ -34,10 +35,10 @@ const COMPOSERS: {
   icon: keyof typeof Feather.glyphMap;
   color: string;
 }[] = [
-  { key: 'property', label: 'عقار', icon: 'home', color: '#15304D' },
-  { key: 'location', label: 'الموقع', icon: 'map-pin', color: '#16A34A' },
-  { key: 'appointment', label: 'موعد معاينة', icon: 'calendar', color: '#EA580C' },
-  { key: 'offer', label: 'عرض سعر', icon: 'dollar-sign', color: '#0891B2' },
+  { key: 'property', label: t('more.favorites.property'), icon: 'home', color: '#15304D' },
+  { key: 'location', label: t('companyApp.requests.location'), icon: 'map-pin', color: '#16A34A' },
+  { key: 'appointment', label: t('chat.attach.viewing'), icon: 'calendar', color: '#EA580C' },
+  { key: 'offer', label: t('chat.attach.quote'), icon: 'dollar-sign', color: '#0891B2' },
 ];
 
 /**
@@ -57,7 +58,7 @@ export default function AttachmentPanel({
       if (files?.length) onPicked(files);
     } catch (error) {
       console.error('Attachment pick failed:', error);
-      showAlert('خطأ', 'تعذر فتح الملفات، تحقق من الأذونات وحاول مرة أخرى');
+      showAlert(t('common.error'), t('chat.attach.filesFailed'));
     }
   };
 

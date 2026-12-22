@@ -7,6 +7,7 @@ import {
   type AppNotification,
   notificationsService,
 } from '@/shared/api/notifications.service';
+import { t } from '@/shared/i18n';
 import { openAsPersona } from '@/shared/navigation/openAsPersona';
 import { useAlertStore } from '@/shared/store/useAlertStore';
 import { useAuthStore } from '@/shared/store/useAuthStore';
@@ -61,12 +62,12 @@ export function useAdminGrantPopup() {
         ...(route
           ? [
               {
-                text: 'عرض الرصيد',
+                text: t('sharedUi.viewBalance'),
                 onPress: () => void openAsPersona(route, popup.identityId),
               },
             ]
           : []),
-        { text: 'إغلاق', style: 'cancel' as const },
+        { text: t('common.close'), style: 'cancel' as const },
       ]);
     } catch {
       // Offline or signed out meanwhile: the next occasion tries again

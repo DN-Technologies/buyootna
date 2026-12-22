@@ -5,6 +5,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { ChatMessage } from '@/shared/api/chat.service';
 import MessageMeta from '@/shared/components/chat/MessageMeta';
+import { t } from '@/shared/i18n';
 import {
   documentStyle,
   formatDuration,
@@ -225,7 +226,7 @@ export default function AttachmentMessageBubble({
           >
             <ActivityIndicator size="small" color={onLight ? '#15304D' : '#FFFFFF'} />
             <Text className={`font-cairo text-[12px] ${onLight ? 'text-[#6B6A6A]' : 'text-white/80'}`}>
-              {`جاري الإرسال ${Math.round((message.uploadProgress ?? 0) * 100)}%`}
+              {t('chat.sending', { n: Math.round((message.uploadProgress ?? 0) * 100) })}
             </Text>
           </View>
         )}
@@ -237,7 +238,7 @@ export default function AttachmentMessageBubble({
           >
             <Feather name="rotate-cw" size={14} color="#DC2626" />
             <Text className="font-cairo-semibold text-[12px] text-[#DC2626]">
-              تعذر الإرسال · إعادة المحاولة
+              {t('chat.sendFailedRetry')}
             </Text>
           </TouchableOpacity>
         )}

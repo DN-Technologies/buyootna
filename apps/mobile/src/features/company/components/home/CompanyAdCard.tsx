@@ -9,6 +9,7 @@ import {
 } from '@/assets/icons/home/property';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
 import { type ActivityItem } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   getArabicCategoryLabel,
@@ -84,7 +85,7 @@ export default function CompanyAdCard({ ad }: CompanyAdCardProps) {
               borderBottomRightRadius: 10,
             }}
           >
-            <Text className="font-almarai text-[12px] text-[#111111]">مميز</Text>
+            <Text className="font-almarai text-[12px] text-[#111111]">{t('activity.ads.featured')}</Text>
           </LinearGradient>
         )}
       </View>
@@ -109,7 +110,7 @@ export default function CompanyAdCard({ ad }: CompanyAdCardProps) {
             {ad.price != null ? formatNumber(ad.price) : '—'}
           </Text>
           <Text className="ml-1 font-cairo text-[12px] leading-[18px] text-[#6B6A6A]">
-            د.ك
+            {t('more.kwd')}
           </Text>
         </View>
 
@@ -148,7 +149,7 @@ export default function CompanyAdCard({ ad }: CompanyAdCardProps) {
           onPress={() => router.push(`/property/${ad.id}`)}
         >
           <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#15304D]">
-            إدارة الإعلان
+            {t('officeApp.home.manageAd')}
           </Text>
         </TouchableOpacity>
       </View>

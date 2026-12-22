@@ -5,6 +5,7 @@ import FormField, {
   BoxTextInput,
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
+import { t } from '@/shared/i18n';
 import type { ListingType } from '@/shared/store/useListingStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -77,7 +78,7 @@ export default function PropertyAgeYearsRow({
     return (
       <View className="w-full flex-row" style={{ gap: 8 }}>
         <NumberField
-          label="سنة الطلب"
+          label={t('bstories.matching.criterionLabel.years')}
           required
           placeholder="2019"
           value={requestYear}
@@ -85,7 +86,7 @@ export default function PropertyAgeYearsRow({
           testID="input-request-year"
         />
         <NumberField
-          label="السنة المطلوبة"
+          label={t('discover.filter.requiredYear')}
           required
           placeholder="2025"
           value={requiredYear}
@@ -100,17 +101,17 @@ export default function PropertyAgeYearsRow({
     <View className="w-full flex-row" style={{ gap: 8 }}>
       {showPropertyAge && (
         <NumberField
-          label="عمر العقار"
+          label={t('sharedUi.listing.age')}
           // Optional (owner)
           required={false}
-          placeholder="السنين"
+          placeholder={t('sharedUi.listing.years')}
           value={propertyAge}
           onChange={onChangePropertyAge}
           testID="input-property-age"
         />
       )}
       <NumberField
-        label="الرقم الالي للعقار"
+        label={t('sharedUi.listing.paciNumber')}
         // Optional (owner)
         required={false}
         placeholder="768954093"

@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { RequestChatIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
 import type { RequestProviderInfo } from '@/features/company/components/requests/types';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -50,7 +51,7 @@ export default function ProviderSummary({
             style={TEXT_DIR}
             numberOfLines={1}
           >
-            {provider.specialty}
+            {serviceName(provider.specialty)}
           </Text>
         )}
       </View>

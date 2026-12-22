@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { BathIcon, BedIcon, LocationIcon } from '@/assets/icons/home/property';
 import MessageMeta from '@/shared/components/chat/MessageMeta';
+import { t } from '@/shared/i18n';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { getArabicTypeLabel } from '@/shared/utils/helpers/property';
@@ -55,7 +56,7 @@ export default function PropertyMessageBubble({
             <Text className="font-cairo-medium text-[13px] text-[#15304D]">
               {getArabicTypeLabel(property.type)}
               {property.type && property.area ? ' • ' : ''}
-              {property.area ? `${property.area} م` : ''}
+              {property.area ? t('chat.property.area', { n: property.area }) : ''}
             </Text>
           )}
 
@@ -137,7 +138,7 @@ export default function PropertyMessageBubble({
           {property.unavailable && (
             <View className="absolute left-0 right-0 top-0 h-48 items-center justify-center bg-black/50">
               <Text className="font-cairo-bold text-[15px] text-white">
-                الإعلان غير متاح
+                {t('chat.property.unavailable')}
               </Text>
             </View>
           )}
@@ -152,12 +153,13 @@ export default function PropertyMessageBubble({
                     {formatNumber(property.price)}
                   </Text>
                   <Text className="font-cairo text-sm text-[#6B6A6A]">
-                    د.ك
+                    {t('more.kwd')}
                   </Text>
                 </>
               ) : (
                 <Text className="font-cairo-bold text-lg text-[#15304D]">
-                  {property.type === 'EXCHANGE' || property.type === 'للبدل' ? 'للبدل' : 'السعر غير معلن'}
+                  {/* i18n-ok: an older chat saved the Arabic type */}
+                  {property.type === 'EXCHANGE' || property.type === 'للبدل' ? t('chat.property.forExchange') : t('discover.property.noPrice')}
                 </Text>
               )}
             </View>

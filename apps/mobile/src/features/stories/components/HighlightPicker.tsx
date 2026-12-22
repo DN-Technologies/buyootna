@@ -3,6 +3,8 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { useHighlightMutations, useMyHighlights } from '../hooks/useStoryHighlights';
 import SheetOptionRow from './SheetOptionRow';
 
@@ -49,7 +51,7 @@ export default function HighlightPicker({ storyIds, onAdded, onNew }: HighlightP
         testID="highlight-picker-new"
         icon="plus"
         color={GOLD}
-        title="مميزة جديدة"
+        title={t('chat.highlight.new')}
         onPress={onNew}
       />
       {(data?.highlights ?? []).map((h) => {
@@ -88,7 +90,9 @@ export default function HighlightPicker({ storyIds, onAdded, onNew }: HighlightP
                 {h.title}
               </Text>
               <Text className="font-cairo text-[12px] leading-[18px] text-[#6B6A6A]">
-                {already ? 'موجودة فيها' : `${ids.length} قصة`}
+                {already
+                  ? t('stories.highlight.alreadyIn')
+                  : t('stories.storiesCount', { count: ids.length })}
               </Text>
             </View>
             {addingTo === h.id ? (
@@ -101,7 +105,7 @@ export default function HighlightPicker({ storyIds, onAdded, onNew }: HighlightP
       })}
       {failed && (
         <Text className="px-5 pt-2 font-cairo text-[13px] text-[#BA0003]">
-          تعذرت الإضافة، حاول مرة أخرى
+          {t('stories.highlight.addFailed')}
         </Text>
       )}
     </View>

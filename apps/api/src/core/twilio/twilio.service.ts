@@ -9,6 +9,9 @@ import Twilio from 'twilio';
 import { getOtpRateLimitConfig } from '../otp-rate-limiter/otp-rate-limiter.config';
 import { OtpFeedService, OtpPurpose } from '../otp-feed/otp-feed.service';
 import { mayMessage } from '../environment/app-env';
+import type { AppLanguage } from '../i18n/app-language';
+import { textIn } from '../mail/email-language';
+import { currentRequestLanguage } from '../observability/request-context';
 
 const OTP_TTL_MS = () => getOtpRateLimitConfig().OTP_EXPIRY_MINUTES * 60 * 1000;
 
@@ -59,9 +62,18 @@ const smsSender = ():
     : { from: value };
 };
 
-/** The SMS a code goes out in (Arabic, like the app). */
-export const smsCodeBody = (code: string, minutes: number) =>
-  `رمز التحقق في بيوتنا: ${code}\nصالح لمدة ${minutes} دقائق. لا تشاركه مع أحد.`;
+/** The SMS a code goes out in: the app's language, Arabic by default. */
+export const smsCodeBody = (
+  code: string,
+  minutes: number,
+  lng: AppLanguage = currentRequestLanguage(),
+) =>
+  textIn(lng)(
+    `رمز التحقق في بيوتنا: ${code}\nصالح لمدة ${minutes} دقائق. لا تشاركه مع أحد.`,
+  );
+
+const englishLocale = (): { locale?: string } =>
+  currentRequestLanguage() === 'en' ? { locale: 'en' } : {};
 
 // Twilio's answer when custom codes aren't enabled for the account (or the
 // parameter is otherwise rejected): fall back to Verify's own code
@@ -269,6 +281,9 @@ export class TwilioService {
             to: formattedPhone,
             channel: 'sms',
             ...(customCode ? { customCode } : {}),
+            // Twilio's own wording in English for an English app; Arabic
+            // apps keep its default as before
+            ...englishLocale(),
           });
       } catch (error: unknown) {
         if (!customCode || !isCustomCodeRefused(error)) throw error;
@@ -278,7 +293,11 @@ export class TwilioService {
         code = null;
         verification = await this.twilioClient.verify.v2
           .services(this.serviceSid!)
-          .verifications.create({ to: formattedPhone, channel: 'sms' });
+          .verifications.create({
+            to: formattedPhone,
+            channel: 'sms',
+            ...englishLocale(),
+          });
       }
 
       const expiresAt = new Date(Date.now() + 10 * 60 * 1000);

@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChatLocation } from '@/shared/api/chat.service';
 import { MAPBOX_ACCESS_TOKEN } from '@/shared/components/map/picker/config';
+import { t } from '@/shared/i18n';
 import { RTL_TEXT } from '@/shared/utils/rtlText';
 
 interface LocationSheetProps {
@@ -70,7 +71,7 @@ export default function LocationSheet({
       onSend({
         latitude: coords.latitude,
         longitude: coords.longitude,
-        label: label ?? 'موقعي الحالي',
+        label: label ?? t('chat.location.current'),
       });
     } catch (error) {
       console.error('Current location failed:', error);
@@ -107,7 +108,7 @@ export default function LocationSheet({
         >
           <View className="mb-3 h-1 w-10 self-center rounded-full bg-[#CBD5E1]" />
           <Text className="mb-2 font-cairo-bold text-base text-[#111111]" style={RTL_TEXT}>
-            إرسال موقع
+            {t('chat.location.send')}
           </Text>
           <TouchableOpacity
             testID="location-current"
@@ -122,7 +123,7 @@ export default function LocationSheet({
                 <Feather name="navigation" size={18} color="#166534" />
               )}
             </View>
-            <Text className="font-cairo-semibold text-[15px] text-[#111111]">موقعي الحالي</Text>
+            <Text className="font-cairo-semibold text-[15px] text-[#111111]">{t('chat.location.current')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             testID="location-map"
@@ -133,14 +134,14 @@ export default function LocationSheet({
             <View className="h-9 w-9 items-center justify-center rounded-full bg-[#E0E7FF]">
               <Feather name="map" size={18} color="#3730A3" />
             </View>
-            <Text className="font-cairo-semibold text-[15px] text-[#111111]">اختر على الخريطة</Text>
+            <Text className="font-cairo-semibold text-[15px] text-[#111111]">{t('chat.location.pick')}</Text>
           </TouchableOpacity>
           {problem && (
             <View testID="location-problem" className="mt-2 rounded-2xl bg-[#FEF2F2] px-4 py-3">
               <Text className="font-cairo-medium text-[13px] text-[#B91C1C]" style={RTL_TEXT}>
                 {problem === 'denied'
-                  ? 'صلاحية الوصول للموقع غير مفعّلة. فعّلها من الإعدادات أو اختر الموقع على الخريطة.'
-                  : 'تعذر تحديد موقعك، حاول مرة أخرى أو اختر الموقع على الخريطة.'}
+                  ? t('chat.location.denied')
+                  : t('chat.location.failed')}
               </Text>
               {problem === 'denied' && (
                 <TouchableOpacity
@@ -148,7 +149,7 @@ export default function LocationSheet({
                   onPress={() => void Linking.openSettings()}
                   className="mt-2 self-start"
                 >
-                  <Text className="font-cairo-bold text-[13px] text-[#15304D]">فتح الإعدادات</Text>
+                  <Text className="font-cairo-bold text-[13px] text-[#15304D]">{t('chat.location.settings')}</Text>
                 </TouchableOpacity>
               )}
             </View>

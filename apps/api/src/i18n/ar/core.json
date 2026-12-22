@@ -1,0 +1,64 @@
+{
+  "workingHours": {
+    "invalid": "مواعيد العمل غير صالحة: {{detail}}",
+    "badFormat": "صيغة غير صحيحة",
+    "notWeekList": "يجب أن تكون قائمة بأيام الأسبوع",
+    "unknownDay": "يوم غير معروف",
+    "duplicateDay": "يوم مكرر",
+    "dayStatusRequired": "حالة اليوم مطلوبة",
+    "periods": "من فترة إلى {{max}} فترات لكل يوم مفتوح",
+    "badTime": "وقت غير صحيح",
+    "startBeforeEnd": "وقت البداية يجب أن يسبق النهاية",
+    "overlapping": "فترات متداخلة"
+  },
+  "address": {
+    "blockTooLong": "رقم القطعة طويل جداً",
+    "streetTooLong": "اسم الشارع طويل جداً",
+    "avenueTooLong": "رقم الجادة طويل جداً",
+    "houseTooLong": "رقم المنزل طويل جداً",
+    "landmarkTooLong": "العلامة المميزة طويلة جداً"
+  },
+  "access": {
+    "signInFirst": "يرجى تسجيل الدخول أولاً",
+    "onlyFor": "هذه الميزة متاحة فقط لـ: {{types}}"
+  },
+  "identityType": {
+    "individual": "فرد",
+    "company": "شركة",
+    "office": "مكتب",
+    "provider": "مزود خدمة"
+  },
+  "otp": {
+    "waitSeconds": "يرجى الانتظار {{seconds}} ثانية قبل طلب رمز تحقق جديد",
+    "dailyLimit": "تم تجاوز الحد الأقصى لطلبات رمز التحقق ({{max}} طلبات خلال 24 ساعة). يرجى المحاولة لاحقاً",
+    "tooManyAttempts": "تم تعطيل رمز التحقق بسبب محاولات كثيرة. يرجى طلب رمز جديد"
+  },
+  "storage": {
+    "uploadFailed": "فشل في رفع الملف",
+    "someImagesFailed": "فشل في رفع بعض الصور، يرجى المحاولة مرة أخرى"
+  },
+  "sms": {
+    "unavailable": "خدمة الرسائل النصية غير متاحة حالياً، يرجى المحاولة لاحقاً"
+  },
+  "account": {
+    "emailTaken": "البريد الإلكتروني مسجل بالفعل",
+    "phoneTaken": "رقم الهاتف مسجل بالفعل"
+  },
+  "validation": {
+    "kuwaitPhone": "رقم الهاتف يجب أن يكون رقم كويتي صالح",
+    "nameLetters": "الاسم يجب أن يحتوي على حروف عربية أو إنجليزية ومسافات فقط",
+    "nameLettersAlt": "الاسم يجب أن يحتوي على أحرف عربية أو إنجليزية ومسافات فقط",
+    "required": "هذا الحقل مطلوب",
+    "invalidEmail": "البريد الإلكتروني غير صالح"
+  },
+  "duration": {
+    "oneDay": "يوم واحد",
+    "twoDays": "يومين",
+    "days": "{{n}} أيام",
+    "daysMany": "{{n}} يوماً"
+  },
+  "media": {
+    "imageUploaded": "تم رفع الصورة بنجاح",
+    "imagesUploaded": "تم رفع الصور بنجاح"
+  }
+}

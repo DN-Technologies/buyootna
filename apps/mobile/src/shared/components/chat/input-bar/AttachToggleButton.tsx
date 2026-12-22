@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { TouchableOpacity, View } from 'react-native';
 
 import { AttachPlusIcon } from '@/assets/icons/chat';
+import { t } from '@/shared/i18n';
 
 interface AttachToggleButtonProps {
   panelOpen: boolean;
@@ -16,7 +17,7 @@ export default function AttachToggleButton({
   return (
     <TouchableOpacity
       testID="chat-attach-button"
-      accessibilityLabel={panelOpen ? 'لوحة المفاتيح' : 'إرفاق'}
+      accessibilityLabel={panelOpen ? t('chat.input.keyboard') : t('chat.input.attach')}
       className="h-8 w-8 items-center justify-center"
       onPress={onPress}
     >

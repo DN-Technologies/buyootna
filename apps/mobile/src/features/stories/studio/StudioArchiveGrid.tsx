@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { t } from '@/shared/i18n';
 
 import type { AuthorStory, ViewerStory } from '../types';
 import { GOLD, isLive, NAVY, postedDay, stillOf } from './studioMedia';
@@ -39,7 +40,7 @@ export default function StudioArchiveGrid({
       <View className="mx-4 items-center rounded-[18px] bg-[#F8FAFC] px-6 py-8">
         <Feather name="archive" size={22} color="#94A3B8" />
         <Text className="mt-2 text-center font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
-          تظهر هنا قصصك بعد انتهائها، لمدة 30 يوماً، لتضيفها إلى المميزة
+          {t('stories.studio.archiveEmpty')}
         </Text>
       </View>
     );
@@ -60,7 +61,7 @@ export default function StudioArchiveGrid({
             accessibilityRole={selecting ? 'checkbox' : 'button'}
             accessibilityState={selecting ? { checked: order > -1, disabled } : undefined}
             disabled={disabled}
-            accessibilityLabel={`قصة ${postedDay(story)}`}
+            accessibilityLabel={t('stories.studio.storyOn', { day: postedDay(story) })}
             activeOpacity={0.85}
             onPress={() =>
               selecting
@@ -87,7 +88,7 @@ export default function StudioArchiveGrid({
             )}
             <View className="absolute bottom-[5px] start-[5px] rounded-full bg-black/45 px-[6px]">
               <Text className="font-cairo-semibold text-[10px] leading-[16px] text-white">
-                {isLive(story) ? 'الآن' : postedDay(story)}
+                {isLive(story) ? t('stories.studio.live') : postedDay(story)}
               </Text>
             </View>
             {locked && (

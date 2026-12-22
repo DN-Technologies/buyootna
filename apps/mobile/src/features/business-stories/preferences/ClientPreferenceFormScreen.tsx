@@ -18,6 +18,7 @@ import type {
   ClientPreference,
   ClientPreferencePayload,
 } from '@/shared/api/preferences.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { GOVERNORATES } from '@/shared/utils/data/locations';
 import { categoryOptionsFor, PROPERTY_CATEGORIES } from '@/shared/utils/data/propertyCategories';
@@ -120,7 +121,7 @@ export default function ClientPreferenceFormScreen() {
       notes: notes.trim() || null,
     };
     if (payload.budgetMin && payload.budgetMax && payload.budgetMin > payload.budgetMax) {
-      showAlert('تنبيه', PREFS_TEXT.budgetOrder);
+      showAlert(t('common.notice'), PREFS_TEXT.budgetOrder);
       return;
     }
     await save.mutateAsync(payload).then(
@@ -131,9 +132,9 @@ export default function ClientPreferenceFormScreen() {
 
   const onClear = () =>
     showAlert(PREFS_TEXT.clear, PREFS_TEXT.clearConfirm, [
-      { text: 'تراجع', style: 'cancel' },
+      { text: t('bstories.scheduling.keep'), style: 'cancel' },
       {
-        text: 'مسح',
+        text: t('bstories.clear'),
         style: 'destructive',
         onPress: () =>
           void clear.mutateAsync().then(

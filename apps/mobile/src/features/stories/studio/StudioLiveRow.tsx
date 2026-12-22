@@ -6,6 +6,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { TrashOutlineIcon } from '@/assets/icons/activity';
 import { storiesService } from '@/shared/api/stories.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -32,10 +33,10 @@ export default function StudioLiveRow({
 
   // The trash on a card (owner): «حذف القصة؟», then it's gone everywhere
   const confirmDelete = (story: AuthorStory) =>
-    showAlert('حذف القصة؟', 'لن يتمكن أحد من مشاهدتها بعد الحذف.', [
-      { text: 'إلغاء', style: 'cancel' },
+    showAlert(t('stories.deleteTitle'), t('stories.deleteBodyLive'), [
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'حذف',
+        text: t('officeApp.delete'),
         style: 'destructive',
         onPress: async () => {
           try {
@@ -43,7 +44,7 @@ export default function StudioLiveRow({
             void queryClient.invalidateQueries({ queryKey: ['stories'] });
             onDeleted?.();
           } catch (error) {
-            showAlert('خطأ', getApiErrorMessage(error, 'تعذر حذف القصة'));
+            showAlert(t('common.error'), getApiErrorMessage(error, t('stories.deleteFailed')));
           }
         },
       },
@@ -57,7 +58,7 @@ export default function StudioLiveRow({
       <TouchableOpacity
         testID="studio-new-story"
         accessibilityRole="button"
-        accessibilityLabel="قصة جديدة"
+        accessibilityLabel={t('stories.newStory')}
         activeOpacity={0.8}
         onPress={() => router.push('/stories/new' as never)}
         className="h-[160px] w-[100px] items-center justify-center rounded-[18px]"
@@ -67,7 +68,7 @@ export default function StudioLiveRow({
           <Feather name="plus" size={22} color="#FFFFFF" />
         </View>
         <Text className="font-cairo-semibold text-[13px] leading-[20px] text-white">
-          قصة جديدة
+          {t('stories.newStory')}
         </Text>
       </TouchableOpacity>
 
@@ -82,7 +83,7 @@ export default function StudioLiveRow({
             key={story.id}
             testID={`studio-live-${story.id}`}
             accessibilityRole="button"
-            accessibilityLabel={`قصة، ${story.viewCount} مشاهدة`}
+            accessibilityLabel={t('stories.studio.liveLabel', { count: story.viewCount })}
             activeOpacity={0.85}
             onPress={() =>
               router.push({
@@ -106,13 +107,13 @@ export default function StudioLiveRow({
             )}
             <View className="absolute start-[6px] top-[6px] rounded-full bg-black/45 px-[7px] py-[1px]">
               <Text className="font-cairo-semibold text-[10px] leading-[16px] text-white">
-                {hours < 1 ? 'أقل من ساعة' : `${hours} س`}
+                {hours < 1 ? t('stories.studio.underHour') : t('stories.studio.hoursShort', { n: hours })}
               </Text>
             </View>
             <TouchableOpacity
               testID={`studio-live-delete-${story.id}`}
               accessibilityRole="button"
-              accessibilityLabel="حذف القصة"
+              accessibilityLabel={t('stories.delete')}
               hitSlop={8}
               activeOpacity={0.7}
               onPress={() => confirmDelete(story)}

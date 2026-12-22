@@ -9,6 +9,7 @@ import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { companyClientsService } from '@/shared/api/companyClients.service';
 import { preferencesService } from '@/shared/api/preferences.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -45,7 +46,7 @@ export default function SharedFromScreen() {
       refresh();
       router.replace(`/company-client/${client.id}` as never);
     },
-    onError: (e) => showAlert('تنبيه', getApiErrorMessage(e, 'تعذر إضافة العميل')),
+    onError: (e) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.preferences.addFailed'))),
   });
   const ignore = useMutation({
     mutationFn: () => preferencesService.dismiss(id),
@@ -53,7 +54,7 @@ export default function SharedFromScreen() {
       refresh();
       router.back();
     },
-    onError: (e) => showAlert('تنبيه', getApiErrorMessage(e, 'حدث خطأ، حاول مرة أخرى')),
+    onError: (e) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.genericError'))),
   });
   const busy = add.isPending || ignore.isPending;
 

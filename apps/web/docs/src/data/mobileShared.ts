@@ -468,6 +468,320 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-office",
     },
     {
+      id: "mobile-app-text-company-requests",
+      title: {
+        en: "App text in English: the company's requests, home and verification; counts read naturally in English",
+        ar: "نصوص التطبيق بالإنجليزية: طلبات الشركة ورئيسيتها والتوثيق؛ والأعداد تُقرأ طبيعية بالإنجليزية",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 5a. The company's requests (list, filter, details, reply, end), its home (banners, stats, latest chats), its balance, plans and plan history, the «إضافة جديد» sheet, the subscription prompt and the licence verification screens (submit, complete, details, result) now read from ar/en companyApp.json; Arabic reads exactly as before. Saved values stay Arabic: an office's activities (إدارة أملاك الغير…) and a company's specialty are still sent as before and shown through their English names. Also fixed from earlier slices: counts next to a word now use real plural keys, so English reads «3 rooms», «1 attachment», «2 of 5 ads left» instead of «3 room» or «Left 2 From 5 ads»; the Arabic is unchanged. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 5أ. طلبات الشركة (القائمة والتصفية والتفاصيل والرد والإنهاء)، ورئيسيتها (اللافتات والإحصاءات وأحدث المحادثات)، ورصيدها وباقاتها وسجل الباقات، ونافذة «إضافة جديد»، وتنبيه الاشتراك، وشاشات توثيق الرخصة (التقديم والاستكمال والتفاصيل والنتيجة) صارت تقرأ من ar/en companyApp.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: أنشطة المكتب (إدارة أملاك الغير…) وتخصص الشركة تُرسل كما كانت وتُعرض بأسمائها الإنجليزية. وأُصلح من الأجزاء السابقة: الأعداد بجانب كلمة صارت بصيغ جمع حقيقية، فتقرأ الإنجليزية «3 rooms» و«1 attachment» و«2 of 5 ads left» بدل «3 room» أو «Left 2 From 5 ads»؛ والعربية كما هي. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic the company's requests, home, balance, plans and verification screens read exactly as before.",
+          "In English the same screens are English, including the request statuses and the verification sheets.",
+          "An office's verification sent from English carries the same Arabic activities as from Arabic.",
+          "In English counts read naturally: «1 room», «3 rooms», «2 of 5 ads left».",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر طلبات الشركة ورئيسيتها ورصيدها وباقاتها وشاشات التوثيق كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها حالات الطلب ونوافذ التوثيق.",
+          "توثيق المكتب المرسل من الإنجليزية يحمل الأنشطة العربية نفسها كما من العربية.",
+          "في الإنجليزية تُقرأ الأعداد طبيعية: «1 room» و«3 rooms» و«2 of 5 ads left».",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company in Arabic, compare with the current version: home, الطلبات (filter, a request, reply, end), رصيد الحساب, الباقات, طلب توثيق.",
+          "As an office, send a verification with two activities and check the admin sees the same Arabic text as before.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the company tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "كشركة بالعربية قارن مع النسخة الحالية: الرئيسية، والطلبات (التصفية وطلب والرد والإنهاء)، ورصيد الحساب، والباقات، وطلب توثيق.",
+          "كمكتب أرسل توثيقاً بنشاطين وتأكد أن الإدارة ترى النص العربي نفسه كما كان.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات الشركة وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-company",
+    },
+    {
+      id: "mobile-app-text-company-work",
+      title: {
+        en: "App text in English: the company's invoices, portfolio, services, profile editor and balance cards",
+        ar: "نصوص التطبيق بالإنجليزية: فواتير الشركة ومعرض أعمالها وخدماتها وتعديل ملفها وبطاقات الرصيد",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 5b, the rest of the company's screens. Creating an invoice (client, items, discount, review, send options, success), the in-app receipt, the portfolio (add, edit, hide, delete, search), services and sub-services, the company profile editor and the balance and plan cards now read from ar/en companyApp.json; Arabic reads exactly as before. Saved values stay Arabic: a company's specialty and service areas are still saved as before and shown through their English names in the pickers and fields. English reads naturally where a number meets a word («3 search results», «Step 1 of 3», «2 messages left»). lint:i18n now treats all of features/company as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 5ب، باقي شاشات الشركة. إنشاء فاتورة (العميل والبنود والخصم والمراجعة وخيارات الإرسال والنجاح)، والإيصال داخل التطبيق، ومعرض الأعمال (الإضافة والتعديل والإخفاء والحذف والبحث)، والخدمات والخدمات الفرعية، وتعديل ملف الشركة، وبطاقات الرصيد والباقة صارت تقرأ من ar/en companyApp.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: تخصص الشركة ومناطق خدمتها تُحفظ كما كانت وتُعرض بأسمائها الإنجليزية في القوائم والحقول. وتُقرأ الإنجليزية طبيعية حين يلتقي رقم بكلمة («3 search results» و«Step 1 of 3» و«2 messages left»). وصار lint:i18n يعدّ كل features/company منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic invoices, portfolio, services, the profile editor and balance read exactly as before.",
+          "In English the same screens are English, including the invoice steps and the send options.",
+          "A specialty or service area picked in English is saved with the same Arabic value as in Arabic.",
+          "CI runs lint:i18n and it passes, with no Arabic left in the company's code.",
+        ],
+        ar: [
+          "في العربية تظهر الفواتير ومعرض الأعمال والخدمات وتعديل الملف والرصيد كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها خطوات الفاتورة وخيارات الإرسال.",
+          "التخصص أو منطقة الخدمة المختارة بالإنجليزية تُحفظ بالقيمة العربية نفسها كما بالعربية.",
+          "CI يشغّل lint:i18n وينجح، ولا يبقى نص عربي في كود الشركة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company in Arabic, compare with the current version: اصدار فاتورة to the end, معرض الأعمال (add, hide, delete), الخدمات (add a sub-service), تعديل الملف الشخصي, رصيد الحساب.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; change the service areas and check the API gets the same Arabic value.",
+          "Automated: the company tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "كشركة بالعربية قارن مع النسخة الحالية: اصدار فاتورة حتى النهاية، ومعرض الأعمال (إضافة وإخفاء وحذف)، والخدمات (إضافة خدمة فرعية)، وتعديل الملف الشخصي، ورصيد الحساب.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وغيّر مناطق الخدمة وتأكد أن الـAPI يستلم القيمة العربية نفسها.",
+          "آلياً: اختبارات الشركة وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-company-b",
+    },
+    {
+      id: "mobile-app-text-chat-checkout",
+      title: {
+        en: "App text in English: chat, checkout, the work hub and the app's own screens",
+        ar: "نصوص التطبيق بالإنجليزية: المحادثات والدفع ومركز العمل وشاشات التطبيق العامة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6a. Chat (inbox, archive, a conversation, attachments, location, voice, proposals, replies, quick starters), checkout and the payment result, the work hub, search results, a property's own page, another user's profile, the story highlight editor, the update and error screens now read from ar/en chat.json and the new checkout.json; Arabic reads exactly as before. Kept Arabic on purpose: the saved office service types, the sample search chips (listings are searched in Arabic) and the sample reviews. The quick chat starters are inserted in the app's language. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6أ. المحادثات (الوارد والأرشيف والمحادثة والمرفقات والموقع والصوت والعروض والردود وعبارات البدء)، والدفع ونتيجته، ومركز العمل، ونتائج البحث، وصفحة العقار، وملف مستخدم آخر، ومحرر القصص المميزة، وشاشتا التحديث والخطأ صارت تقرأ من ar/en chat.json وcheckout.json الجديد؛ والعربية كما كانت تماماً. وبقي بالعربية عمداً: أنواع خدمات المكتب المحفوظة، واقتراحات البحث النموذجية (البحث في الإعلانات بالعربية)، والتقييمات النموذجية. وعبارات بدء المحادثة تُكتب بلغة التطبيق. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic chat, checkout, the work hub and search read exactly as before.",
+          "In English the same screens are English, including proposals, voice messages and the payment result.",
+          "A payment from English still opens the same gateway and the result screen reads in English.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر المحادثات والدفع ومركز العمل والبحث كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها العروض والرسائل الصوتية ونتيجة الدفع.",
+          "الدفع من الإنجليزية يفتح البوابة نفسها، وتظهر شاشة النتيجة بالإنجليزية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: المحادثات (archive one, open one, send a photo, a location and a voice note, propose a viewing), a payment for a plan, مركز العمل.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the chat and checkout tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: المحادثات (أرشف واحدة وافتح واحدة وأرسل صورة وموقعاً وتسجيلاً صوتياً واقترح موعد معاينة)، ودفع باقة، ومركز العمل.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات المحادثات والدفع وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-chat",
+    },
+    {
+      id: "mobile-app-text-stories",
+      title: {
+        en: "App text in English: stories and business stories",
+        ar: "نصوص التطبيق بالإنجليزية: القصص وقصص الأعمال",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6b. Stories (viewer, camera, composer, upload, studio, highlights, viewers) and every business-stories feature (audience and segments, matching, insights, leads, questions, polls, viewings, scheduling, early access, price drop, investment, closing, preferences) now read from the new ar/en stories.json and bstories.json; Arabic reads as before, with its number forms kept (عميل واحد، عميلان، 5 عملاء، 12 عميلاً). Two small changes: the weekday Monday now reads «الإثنين» everywhere, and the archive's day labels follow the app's language. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6ب. القصص (العرض والكاميرا والإنشاء والرفع والاستوديو والمميزة والمشاهدون) وكل ميزات قصص الأعمال (الجمهور والشرائح والمطابقة والتحليلات والعملاء المحتملون والأسئلة والاستطلاعات والمعاينات والجدولة والوصول المبكر وتخفيض السعر والاستثمار والإغلاق والتفضيلات) صارت تقرأ من ar/en stories.json وbstories.json الجديدين؛ والعربية كما كانت، مع صيغ الأعداد نفسها (عميل واحد، عميلان، 5 عملاء، 12 عميلاً). وتغييران صغيران: يوم الاثنين يُكتب «الإثنين» في كل مكان، وتواريخ الأرشيف تتبع لغة التطبيق. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, stories and business stories read as before, including counts (clients, votes, hours, stories).",
+          "In English the same screens are English, with natural counts («1 client», «5 clients»).",
+          "Publishing, scheduling and sending a story to an audience work the same in both languages.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر القصص وقصص الأعمال كما كانت، ومنها الأعداد (العملاء والأصوات والساعات والقصص).",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، والأعداد طبيعية («1 client» و«5 clients»).",
+          "النشر والجدولة وإرسال قصة إلى جمهور تعمل كما هي في اللغتين.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version as a company: add a story with a poll, a linked ad and an audience, schedule one, open the studio and a highlight, open المطابقة, العملاء المحتملون, الأسئلة and الشرائح.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the stories and business-stories tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية بحساب شركة: أضف قصة فيها استطلاع وإعلان مرتبط وجمهور، وجدول قصة، وافتح الاستوديو ومميزة، وافتح المطابقة والعملاء المحتملين والأسئلة والشرائح.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات القصص وقصص الأعمال وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-stories",
+    },
+    {
+      id: "mobile-app-text-shared-ui",
+      title: {
+        en: "App text in English: filters, add listing, add alert, map, property pages and shared hooks",
+        ar: "نصوص التطبيق بالإنجليزية: التصفية وإضافة إعلان وإضافة تنبيه والخريطة وصفحات العقار والدوال المشتركة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6c. The search filters, adding and previewing a listing, adding an alert, the map picker, the property card and page, and the shared hooks' messages (blocking, reporting, chat, publishing, reviews) now read from the new ar/en sharedUi.json and existing keys; Arabic reads as before. Place names in pickers and filter summaries, and property types on cards, show through placeName / categoryName. Kept Arabic on purpose: the address the map builds and saves with a place, the maps app query, the saved specialty values of the company category filter, and the language's own name «العربية». lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6ج. التصفية في البحث، وإضافة إعلان ومعاينته، وإضافة تنبيه، واختيار الموقع على الخريطة، وبطاقة العقار وصفحته، ورسائل الدوال المشتركة (الحظر والبلاغ والمحادثة والنشر والتقييم) صارت تقرأ من ar/en sharedUi.json الجديد ومن مفاتيح موجودة؛ والعربية كما كانت. وأسماء المناطق في القوائم وملخص التصفية، ونوع العقار في البطاقات، تظهر عبر placeName / categoryName. وبقي بالعربية عمداً: العنوان الذي تبنيه الخريطة ويُحفظ مع الموقع، وبحث تطبيق الخرائط، وقيم التخصص المحفوظة في تصفية الشركات، واسم اللغة «العربية». وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, filters, add listing, add alert, the map and property pages read as before.",
+          "In English the same screens are English, including place names in pickers and the photo-limit messages.",
+          "A place picked on the map from English still saves its Arabic address; a listing or alert from English saves the same values as from Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر التصفية وإضافة إعلان وإضافة تنبيه والخريطة وصفحات العقار كما كانت.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها أسماء المناطق في القوائم ورسائل حد الصور.",
+          "الموقع المختار من الخريطة بالإنجليزية يُحفظ بعنوانه العربي، والإعلان أو التنبيه من الإنجليزية يحفظ القيم نفسها كما من العربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: open the search filters (sale, rent, exchange, companies), add a listing with photos and a map location to the preview, add an alert, open a property page.",
+          "Turn on english-language (TESTERS), switch to English and do the same; then open the saved listing and alert in Arabic and check the address, type and features read correctly.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: افتح التصفية في البحث (بيع وإيجار وبدل وشركات)، وأضف إعلاناً بصور وموقع على الخريطة حتى المعاينة، وأضف تنبيهاً، وافتح صفحة عقار.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية وكرر الخطوات؛ ثم افتح الإعلان والتنبيه المحفوظين بالعربية وتأكد أن العنوان والنوع والمزايا تظهر صحيحة.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-shared-ui",
+    },
+    {
+      id: "mobile-app-text-clients-invoices-providers",
+      title: {
+        en: "App text in English: clients, service invoices and individual providers",
+        ar: "نصوص التطبيق بالإنجليزية: العملاء وفواتير الخدمات ومزود الخدمة الفردي",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6d. The business's clients (list, profile, notes, lists, statuses), service invoices (list, details, delete, export) and the individual provider's sign-up and home now read from the new ar/en clients.json, serviceInvoices.json and providers.json; Arabic reads as before, with one grammar fix: the client picker says «2 فواتير» instead of «2 فاتورة». Dates use the shared month and weekday names. The provider's service areas are still saved in Arabic and shown through serviceAreaName. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6د. عملاء النشاط التجاري (القائمة والملف والملاحظات والقوائم والحالات)، وفواتير الخدمات (القائمة والتفاصيل والحذف والتصدير)، وتسجيل مزود الخدمة الفردي وصفحته الرئيسية صارت تقرأ من ar/en clients.json وserviceInvoices.json وproviders.json الجديدة؛ والعربية كما كانت، مع تصحيح واحد: اختيار العميل يقول «2 فواتير» بدل «2 فاتورة». والتواريخ تستخدم أسماء الأشهر والأيام المشتركة. ومناطق خدمة المزود ما زالت تُحفظ بالعربية وتظهر عبر serviceAreaName. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, clients, service invoices and the provider screens read as before (apart from «2 فواتير»).",
+          "In English the same screens are English, with natural counts and dates («3 requests · 1 invoice», «2 weeks ago»).",
+          "A provider who signs up from English saves the same Arabic service areas as from Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر شاشات العملاء وفواتير الخدمات والمزود كما كانت (عدا «2 فواتير»).",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، والأعداد والتواريخ طبيعية («3 requests · 1 invoice» و«2 weeks ago»).",
+          "المزود الذي يسجّل من الإنجليزية يحفظ مناطق الخدمة العربية نفسها كما من العربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version as a company: قائمة العملاء (add an outside client, open a profile, add a note, a list and a status), فواتير الخدمات (open, mark paid, export).",
+          "With individual-providers on, walk the provider sign-up to the review step.",
+          "Turn on english-language (TESTERS), switch to English and do the same; note any Arabic left.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية بحساب شركة: قائمة العملاء (أضف عميلاً خارجياً وافتح ملفاً وأضف ملاحظة وقائمة وحالة)، وفواتير الخدمات (افتح فاتورة وحدّدها مدفوعة وصدّرها).",
+          "مع تفعيل individual-providers مرّ على تسجيل المزود حتى خطوة المراجعة.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية وكرر الخطوات، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-clients",
+    },
+    {
+      id: "mobile-app-text-service-catalogue",
+      title: {
+        en: "App text in English: specialties and request types everywhere they show",
+        ar: "نصوص التطبيق بالإنجليزية: التخصصات وأنواع الطلبات أينما ظهرت",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6e. The services catalogue (33 specialties, about 290 request types) stays Arabic in shared/data, because those strings are what is saved, sent and matched; every one of them has its English in serviceCatalog.json. The screens that still showed the raw Arabic now show it through serviceName: a request's title and type (company requests, the reply sheet, the client's cards, my requests, the invoice's request link), the company's specialty (services, edit service, both invoice receipts, the provider summary on a request) and a company card's categories. Arabic reads exactly as before. lint:i18n also checks the chat components again. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6هـ. دليل الخدمات (33 تخصصاً ونحو 290 نوع طلب) يبقى بالعربية في shared/data، لأن هذه النصوص هي ما يُحفظ ويُرسل ويُطابق؛ ولكل منها إنجليزيته في serviceCatalog.json. والشاشات التي كانت تعرض العربية كما هي صارت تعرضها عبر serviceName: عنوان الطلب ونوعه (طلبات الشركة، ونافذة الرد، وبطاقات العميل، وطلباتي، وربط الفاتورة بطلب)، وتخصص الشركة (الخدمات، وتعديل الخدمة، وإيصالا الفاتورة، وملخص المزود في الطلب)، وتصنيفات بطاقة الشركة. والعربية كما كانت تماماً. وصار lint:i18n يفحص مكونات المحادثات من جديد. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, request titles, specialties and company cards read exactly as before.",
+          "In English they show in English, and a request sent from English still matches the same companies.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر عناوين الطلبات والتخصصات وبطاقات الشركات كما كانت تماماً.",
+          "في الإنجليزية تظهر بالإنجليزية، والطلب المرسل من الإنجليزية يطابق الشركات نفسها.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Turn on english-language (TESTERS) and switch to English: send a quote request (مجال التخصص + نوع الطلب), then as the company open its requests, reply, and link an invoice to the request.",
+          "Switch back to Arabic and check the same request reads as before.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية: أرسل طلب عرض سعر (مجال التخصص + نوع الطلب)، ثم بحساب الشركة افتح طلباتها وردّ عليه واربط فاتورة بالطلب.",
+          "ارجع إلى العربية وتأكد أن الطلب نفسه يظهر كما كان.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-data",
+    },
+    {
+      id: "mobile-pdf-language",
+      title: {
+        en: "Settings › Invoice language: PDF invoices and statements in Arabic or English",
+        ar: "الإعدادات › لغة الفواتير: الفواتير وكشوف الحساب PDF بالعربية أو الإنجليزية",
+      },
+      priority: "P2",
+      story: {
+        en: "Anyone can choose the language their PDF invoices and statements are made in (owner, 2026-12-21): Settings › «لغة الفواتير» offers the app's language (the default), Arabic or English. It covers a company's invoice to its client (save and share, and sharing right after issuing), the service-invoices statement and the subscription invoices and statement under More › Invoices. An English PDF is the same design mirrored left to right, with English labels, months, «KWD» after amounts, the warranty in months and the specialty or request type from the catalogue in English; the file name is English too. What people typed (names, items, project, location) is printed as typed. The choice takes effect on the next PDF, without a restart. The row is shown to everyone under Language, also while the english-language flag is off (owner, 2026-12-21); the app's own Language row still waits for the flag.",
+        ar: "يمكن لأي مستخدم أن يختار لغة فواتيره وكشوف حسابه بصيغة PDF (المالك، 2026-12-21): الإعدادات › «لغة الفواتير» تعرض لغة التطبيق (الافتراضي) أو العربية أو الإنجليزية. ويشمل ذلك فاتورة الشركة لعميلها (الحفظ والمشاركة، والمشاركة بعد الإصدار مباشرة)، وكشف فواتير الخدمات، وفواتير الاشتراكات وكشفها في المزيد › الفواتير. والـPDF الإنجليزي هو التصميم نفسه معكوساً من اليسار إلى اليمين، بعناوين وأشهر إنجليزية و«KWD» بعد المبالغ، ومدة الكفالة بالأشهر، والتخصص أو نوع الطلب من الدليل بالإنجليزية؛ واسم الملف بالإنجليزية كذلك. وما كتبه المستخدمون (الأسماء والبنود والمشروع والموقع) يُطبع كما كُتب. ويسري الاختيار على الـPDF التالي دون إعادة تشغيل. والصف ظاهر للجميع تحت اللغة، حتى والعلم english-language مطفأ (المالك، 2026-12-21)؛ أما صف لغة التطبيق نفسه فما زال خلف العلم.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the default (app language), an Arabic app makes exactly the PDFs it made before.",
+          "With English chosen, every PDF is English and left to right; with Arabic chosen, Arabic even when the app is in English.",
+          "The choice is kept after closing the app.",
+        ],
+        ar: [
+          "مع الافتراضي (لغة التطبيق) يُنشئ التطبيق العربي ملفات PDF نفسها التي كان يُنشئها تماماً.",
+          "باختيار الإنجليزية يكون كل PDF بالإنجليزية ومن اليسار إلى اليمين؛ وباختيار العربية يكون بالعربية حتى لو كان التطبيق بالإنجليزية.",
+          "يبقى الاختيار بعد إغلاق التطبيق.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "With english-language off, Settings shows لغة الفواتير (and no app Language row). Choose English; as a company, issue an invoice and share it, then save it from Clients › Invoices; as anyone, save an invoice and the statement from More › Invoices.",
+          "Turn on english-language (TESTERS), switch the app to English, choose العربية and repeat; then choose لغة التطبيق and check the PDFs follow the app.",
+          "Automated: invoicePdf.spec, pdfLanguage.spec and usePdfLanguageChoice.spec.",
+        ],
+        ar: [
+          "والعلم english-language مطفأ، تظهر في الإعدادات لغة الفواتير (دون صف لغة التطبيق). اختر English؛ بحساب شركة أصدر فاتورة وشاركها، ثم احفظها من العملاء › الفواتير؛ وبأي حساب احفظ فاتورة والكشف من المزيد › الفواتير.",
+          "فعّل english-language (TESTERS) وبدّل التطبيق إلى الإنجليزية واختر العربية وكرر ذلك؛ ثم اختر لغة التطبيق وتأكد أن الملفات تتبع التطبيق.",
+          "آلياً: invoicePdf.spec وpdfLanguage.spec وusePdfLanguageChoice.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-pdf-language",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

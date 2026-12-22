@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { VerifiedBadgeIcon } from '@/assets/icons/activity';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 import { FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -50,13 +51,13 @@ export default function ListerProfileSnippet({
               {name}
             </Text>
             {isVerified ? (
-              <View testID="lister-verified" accessibilityLabel="موثق">
+              <View testID="lister-verified" accessibilityLabel={t('profile.verified')}>
                 <VerifiedBadgeIcon size={16} />
               </View>
             ) : null}
           </View>
           <Text className="mt-1 font-cairo-medium text-xs text-[#6B6A6A]">
-            مضيف في بيوتنا منذ {joinedDate}
+            {t('sharedUi.property.hostSince', { date: joinedDate })}
           </Text>
         </View>
       </View>

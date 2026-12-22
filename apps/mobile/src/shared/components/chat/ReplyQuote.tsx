@@ -2,19 +2,20 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ReplyPreview } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One-line summary of a quoted message. */
 export function quoteText(reply: ReplyPreview): string {
-  if (reply.deleted) return 'رسالة محذوفة';
-  if (reply.type === 'IMAGE') return reply.content ? `📷 ${reply.content}` : '📷 صورة';
-  if (reply.type === 'FILE') return reply.content ? `📎 ${reply.content}` : '📎 ملف';
-  if (reply.type === 'VIDEO') return reply.content ? `🎥 ${reply.content}` : '🎥 فيديو';
-  if (reply.type === 'VOICE') return '🎤 رسالة صوتية';
-  if (reply.type === 'LOCATION') return '📍 موقع';
-  if (reply.type === 'APPOINTMENT') return '📅 موعد معاينة';
-  if (reply.type === 'OFFER') return '💰 عرض سعر';
-  if (reply.type === 'PROPERTY') return '🏠 عقار';
+  if (reply.deleted) return t('chat.quote.deleted');
+  if (reply.type === 'IMAGE') return reply.content ? `📷 ${reply.content}` : t('chat.quote.photo');
+  if (reply.type === 'FILE') return reply.content ? `📎 ${reply.content}` : t('chat.quote.file');
+  if (reply.type === 'VIDEO') return reply.content ? `🎥 ${reply.content}` : t('chat.quote.video');
+  if (reply.type === 'VOICE') return t('chat.quote.voice');
+  if (reply.type === 'LOCATION') return t('chat.quote.location');
+  if (reply.type === 'APPOINTMENT') return t('chat.proposal.viewingTitle');
+  if (reply.type === 'OFFER') return t('chat.proposal.priceTitle');
+  if (reply.type === 'PROPERTY') return t('chat.quote.property');
   return reply.content ?? '';
 }
 
@@ -36,7 +37,7 @@ export default function ReplyQuote({
   onDark = false,
   onPress,
 }: ReplyQuoteProps) {
-  const name = reply.isMine ? 'أنت' : otherName;
+  const name = reply.isMine ? t('chat.quote.you') : otherName;
   return (
     <TouchableOpacity
       testID="reply-quote"

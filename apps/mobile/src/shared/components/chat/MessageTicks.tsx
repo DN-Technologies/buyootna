@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import { DoubleTickIcon } from '@/assets/icons/chat';
+import { t } from '@/shared/i18n';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 
 interface MessageTicksProps {
@@ -31,7 +32,7 @@ export default function MessageTicks({ status, size = 14 }: MessageTicksProps) {
   return (
     <View
       testID={`ticks-${status}`}
-      accessibilityLabel={status === 'read' ? 'تمت القراءة' : 'تم التسليم'}
+      accessibilityLabel={status === 'read' ? t('chat.msg.read') : t('chat.msg.delivered')}
     >
       <DoubleTickIcon
         size={size + 6}

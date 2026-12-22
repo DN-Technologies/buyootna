@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { RequestReply } from '../types';
@@ -43,21 +44,21 @@ export default function RequestDetailsReplySection({
         className="mb-2 font-cairo-bold text-[16px] text-[#111111]"
         style={TEXT_DIR}
       >
-        تفاصيل الرد
+        {t('companyApp.requests.replyDetails')}
       </Text>
       <View className="gap-4 rounded-[12px] bg-[#F9FAFE] p-3.5">
         {!!reply.message && (
-          <Part label="العرض يشمل:" text={reply.message} testID="request-details-reply-includes" />
+          <Part label={t('companyApp.requests.includesColon')} text={reply.message} testID="request-details-reply-includes" />
         )}
         {!!reply.excludes && (
           <Part
-            label="العرض لا يشمل:"
+            label={t('companyApp.requests.excludesColon')}
             text={reply.excludes}
             testID="request-details-reply-excludes"
           />
         )}
         {!!reply.notes && (
-          <Part label="ملاحظات" text={reply.notes} testID="request-details-reply-notes" />
+          <Part label={t('companyApp.requests.notes')} text={reply.notes} testID="request-details-reply-notes" />
         )}
       </View>
     </View>

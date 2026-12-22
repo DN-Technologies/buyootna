@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 
 import { chatService } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 interface UseStartConversationParams {
@@ -43,8 +44,8 @@ export function useStartConversation({
         const backendMsg = error?.response?.data?.message;
         const msg = Array.isArray(backendMsg)
           ? backendMsg.join('\n')
-          : backendMsg || 'تعذر بدء المحادثة';
-        showAlert('تنبيه', msg);
+          : backendMsg || t('bstories.leads.chatFailed');
+        showAlert(t('common.notice'), msg);
         router.back();
       });
 

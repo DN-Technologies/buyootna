@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 
@@ -34,7 +35,7 @@ export async function openAsPersona(
     console.error('Failed to switch identity:', error);
     // The previous profile is back: so is its home
     resetToIdentityHome(previousType);
-    showAlert('تعذر تبديل الهوية', 'تحقق من الاتصال وحاول مرة أخرى');
+    showAlert(t('chat.persona.failed'), t('chat.checkConnection'));
     return;
   }
   router.push(route as never);

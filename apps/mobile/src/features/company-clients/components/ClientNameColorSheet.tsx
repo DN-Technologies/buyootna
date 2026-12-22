@@ -7,6 +7,7 @@ import {
   CLIENT_COLORS,
   type CompanyClient,
 } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientSheet, { SheetButton } from './ClientSheet';
@@ -39,16 +40,16 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
     return (
       <ClientSheet
         ref={ref}
-        title={mode === 'name' ? 'اضافة اسم داخلي' : 'تمييز العميل'}
+        title={mode === 'name' ? t('clients.actions.addNickname') : t('clients.actions.highlight')}
         testID="client-name-sheet"
       >
         <View className="gap-4 pt-4">
           <SheetField
             testID="client-internal-name"
-            label="الاسم الداخلي"
+            label={t('clients.nickname')}
             value={name}
             onChangeText={setName}
-            placeholder="اسم مميز للعميل"
+            placeholder={t('clients.nicknamePlaceholder')}
             maxLength={60}
           />
           {mode === 'mark' && (
@@ -57,7 +58,7 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
                 className="font-cairo-medium text-[14px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                لون مميز<Text
+                {t('clients.color')}<Text
                 style={TEXT_DIR} className="text-[#D12121]">*</Text>
               </Text>
               <TouchableOpacity
@@ -77,7 +78,7 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
                     className="font-cairo text-[14px]"
                     style={{ ...TEXT_DIR, color: color ? '#111111' : '#979797' }}
                   >
-                    {color ? 'تم اختيار اللون' : 'اختيار لون مميز'}
+                    {color ? t('clients.colorChosen') : t('clients.chooseColor')}
                   </Text>
                 </View>
                 <Image
@@ -116,7 +117,7 @@ const ClientNameColorSheet = forwardRef<BottomSheetModal, Props>(
           <View className="flex-row py-4">
             <SheetButton
               testID="client-name-save"
-              label="اضافة"
+              label={t('companyApp.add')}
               disabled={!ready}
               loading={saving}
               onPress={() =>

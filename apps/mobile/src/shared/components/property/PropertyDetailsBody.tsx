@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface PropertyDetailsBodyProps {
@@ -45,7 +46,7 @@ export default function PropertyDetailsBody({
     <View className="px-5">
       {/* --- 1. EXCHANGE SPECIFIC: Required Property --- */}
       {type === 'EXCHANGE' && exchangeRequirement && (
-        <Section title="المطلوب">
+        <Section title={t('sharedUi.property.wanted')}>
           <Text
             className="font-cairo-semibold text-sm leading-6 text-[#111111]"
             style={CONTENT_TEXT}
@@ -59,7 +60,7 @@ export default function PropertyDetailsBody({
       {features && features.length > 0 && (
         <Section
           title={
-            type === 'EXCHANGE' ? 'مزايا العقار / التخصيص' : 'مزايا العقار'
+            type === 'EXCHANGE' ? t('sharedUi.property.featuresAllocation') : t('activity.ads.features')
           }
         >
           <View className="flex-row flex-wrap items-center">
@@ -85,7 +86,7 @@ export default function PropertyDetailsBody({
       {type === 'RENT' && (
         <>
           {additionalCosts && (
-            <Section title="المصاريف الإضافية">
+            <Section title={t('sharedUi.property.extraCosts')}>
               <Text
                 className="font-cairo-medium text-sm leading-6 text-[#111111]"
                 style={CONTENT_TEXT}
@@ -96,7 +97,7 @@ export default function PropertyDetailsBody({
           )}
 
           {rentTerms && (
-            <Section title="شروط الإيجار">
+            <Section title={t('sharedUi.property.rentTerms')}>
               <Text
                 className="font-cairo-medium text-sm leading-6 text-[#111111]"
                 style={CONTENT_TEXT}
@@ -110,7 +111,7 @@ export default function PropertyDetailsBody({
 
       {/* --- 4. Main Description (الوصف) --- */}
       {type !== 'EXCHANGE' && (
-        <Section title="الوصف">
+        <Section title={t('activity.ads.description')}>
           <Text
             className="font-cairo-medium text-sm leading-7 text-[#111111]"
             style={CONTENT_TEXT}

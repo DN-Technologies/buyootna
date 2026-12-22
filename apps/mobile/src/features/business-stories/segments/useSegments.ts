@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 import { type SegmentRules, segmentsService } from '@/shared/api/segments.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -51,7 +52,7 @@ export function useSegmentCount(rules: SegmentRules) {
 export function useSegmentMutations() {
   const qc = useQueryClient();
   const done = () => qc.invalidateQueries({ queryKey: [SEGMENTS_KEY] });
-  const fail = (e: unknown) => showAlert('تنبيه', getApiErrorMessage(e, 'تعذر حفظ الشريحة'));
+  const fail = (e: unknown) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.segments.saveFailed')));
   const save = useMutation({
     mutationFn: (v: { id?: string; name: string; rules: SegmentRules }) =>
       v.id

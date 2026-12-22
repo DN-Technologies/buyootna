@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface InvoiceProgressBarProps {
@@ -23,7 +24,7 @@ export default function InvoiceProgressBar({
         className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
         style={TEXT_DIR}
       >
-        خطوة {totalSteps}/{step}
+        {t('companyApp.invoice.stepOf', { total: totalSteps, step })}
       </Text>
       <View className="h-1 w-full overflow-hidden rounded-[4px] bg-[#D7D7D7]">
         <View

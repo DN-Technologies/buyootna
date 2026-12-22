@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { LocationPinSmallIcon, WalletSmallIcon } from '../icons';
@@ -24,11 +25,11 @@ export function requestArea(location: string): string {
 }
 
 const offersLabel = (count: number) =>
-  count === 0 ? 'لا توجد عروض' : count === 1 ? 'عرض واحد' : `${count} عروض`;
+  t('companyApp.requests.offers', { count });
 
 export default function RequestDetailsInfoGrid({
   location,
-  priceRange = 'غير محدد',
+  priceRange = t('companyApp.unspecified'),
   publishTime = '',
   offersCount = 0,
 }: RequestDetailsInfoGridProps) {
@@ -48,7 +49,7 @@ export default function RequestDetailsInfoGrid({
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
               style={TEXT_DIR}
             >
-              الموقع
+              {t('companyApp.requests.location')}
             </Text>
             <Text
               testID="request-details-location-val"
@@ -71,7 +72,7 @@ export default function RequestDetailsInfoGrid({
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
               style={TEXT_DIR}
             >
-              الميزانية
+              {t('companyApp.requests.budget')}
             </Text>
             <Text
               testID="request-details-price-val"
@@ -100,7 +101,7 @@ export default function RequestDetailsInfoGrid({
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
               style={TEXT_DIR}
             >
-              تاريخ النشر
+              {t('companyApp.requests.published')}
             </Text>
             <Text
               testID="request-details-publish-time-val"
@@ -123,7 +124,7 @@ export default function RequestDetailsInfoGrid({
               className="font-cairo-semibold text-[12px] text-[#A0A0A0]"
               style={TEXT_DIR}
             >
-              العروض
+              {t('companyApp.requests.offersTitle')}
             </Text>
             <Text
               testID="request-details-offer-type-val"

@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 
 type Icon = 'archive' | 'check-circle' | 'user' | 'message-circle';
 
@@ -49,7 +50,7 @@ export default function ChatOptionsSheet({
             numberOfLines={1}
             className="mb-2 text-center font-cairo-bold text-[15px] text-[#111111]"
           >
-            {chat.otherUser?.name || 'مستخدم بيوتنا'}
+            {chat.otherUser?.name || t('chat.buyootnaUser')}
           </Text>
           {options.map((o) => (
             <TouchableOpacity

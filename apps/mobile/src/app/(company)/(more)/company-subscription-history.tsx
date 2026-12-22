@@ -8,6 +8,7 @@ import { SubscriptionHistoryRow } from '@/features/company/components/account-ba
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import { COMPANY_SUBSCRIPTION_HISTORY_KEY } from '@/features/company/hooks/useCompanyAccountBalance';
 import { companySubscriptionsService } from '@/shared/api/companySubscriptions.service';
+import { t } from '@/shared/i18n';
 
 /** سجل الباقات: every plan period the company has paid for. */
 export default function CompanySubscriptionHistoryScreen() {
@@ -22,7 +23,7 @@ export default function CompanySubscriptionHistoryScreen() {
       className="flex-1 bg-white"
       testID="company-subscription-history-screen"
     >
-      <CompanyFormHeader title="سجل الباقات" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('companyApp.plans.history')} onBack={() => router.back()} />
 
       {isLoading ? (
         <View
@@ -48,7 +49,7 @@ export default function CompanySubscriptionHistoryScreen() {
           }}
           ListEmptyComponent={
             <Text className="py-16 text-center font-cairo-medium text-sm text-[#6B6A6A]">
-              لا توجد باقات سابقة
+              {t('companyApp.plans.noHistory')}
             </Text>
           }
         />
