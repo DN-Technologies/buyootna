@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import { BookEditIcon, ClockBlueIcon, VerifyWhiteIcon } from './icons';
 import type { VerificationState } from './useCompanyVerification';
 
@@ -12,30 +14,30 @@ const LOOK: Record<
   VerificationState,
   { label: string; bg: string; color: string; size: number; icon?: ReactNode }
 > = {
-  none: { label: 'طلب توثيق', bg: '#D9E2EE', color: '#15304D', size: 14 },
+  none: { label: t('companyApp.verify.request'), bg: '#D9E2EE', color: '#15304D', size: 14 },
   pending: {
-    label: 'طلبك قيد المراجعة',
+    label: t('companyApp.verify.underReview'),
     bg: '#E0EAF9',
     color: '#1849A9',
     size: 13,
     icon: <ClockBlueIcon width={14} height={14} />,
   },
   'changes-requested': {
-    label: 'استكمال البيانات',
+    label: t('companyApp.verify.complete'),
     bg: '#FFF9DA',
     color: '#B97500',
     size: 14,
     icon: <BookEditIcon width={18} height={18} />,
   },
   verified: {
-    label: 'حساب موثق',
+    label: t('companyApp.verify.verified'),
     bg: '#A6A6A6',
     color: '#FFFFFF',
     size: 14,
     icon: <VerifyWhiteIcon width={13.263} height={14} />,
   },
   'renewal-due': {
-    label: 'تحديث البيانات',
+    label: t('companyApp.verify.update'),
     bg: '#FFF9DA',
     color: '#B97500',
     size: 14,

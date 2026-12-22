@@ -47,6 +47,7 @@ export function buildUsersWhere(filters: AdminUsersFilterDto): {
   const and: Prisma.UserWhereInput[] = [];
 
   if (role) and.push(hasAccountType(role));
+  if (filters.ids) and.push({ id: { in: filters.ids.split(',') } });
 
   if (status === 'active') {
     where.isDisabled = false;

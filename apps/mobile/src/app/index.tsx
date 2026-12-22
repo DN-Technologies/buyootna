@@ -15,6 +15,7 @@ import { LAUNCH_NAVY } from '@/shared/components/launch/LaunchAnimation';
 import { useLaunchOverlay } from '@/shared/components/launch/LaunchOverlay';
 import AppLogo from '@/shared/components/ui/AppLogo';
 import { finishLaunch } from '@/shared/hooks/notifications/usePushRegistration';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import {
@@ -142,8 +143,8 @@ function UpdateGate({ onDone }: { onDone: () => void }) {
           />
           <Text style={styles.updateText}>
             {isApplying
-              ? 'جاري تطبيق التحديث…'
-              : `جاري تحميل التحديث... ${Math.round((downloadProgress ?? 0) * 100)}%`}
+              ? t('chat.app.applying')
+              : t('chat.app.downloading', { n: Math.round((downloadProgress ?? 0) * 100) })}
           </Text>
         </>
       )}

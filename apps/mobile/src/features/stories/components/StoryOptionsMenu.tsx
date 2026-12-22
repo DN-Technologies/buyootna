@@ -1,6 +1,7 @@
 import { type ReactNode,useEffect, useRef } from 'react';
 import { Animated, BackHandler, Pressable, Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface StoryMenuItem {
@@ -54,7 +55,7 @@ export default function StoryOptionsMenu({
     <View className="absolute inset-0" testID="story-menu-layer">
       <Pressable
         testID="story-menu-backdrop"
-        accessibilityLabel="إغلاق القائمة"
+        accessibilityLabel={t('stories.closeMenu')}
         onPress={onClose}
         className="absolute inset-0 bg-black/30"
       />

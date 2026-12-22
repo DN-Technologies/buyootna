@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 
 import { devicesService } from '@/shared/api/devices.service';
+import { t } from '@/shared/i18n';
 import { openAsPersona } from '@/shared/navigation/openAsPersona';
 
 // Show pushes as a banner even while the app is open (e.g. a security alert)
@@ -25,7 +26,7 @@ export const CHAT_CHANNEL_ID = 'chat-messages';
 export const CHAT_SOUND = 'buyootna_message.wav';
 if (Platform.OS === 'android') {
   Notifications.setNotificationChannelAsync(CHAT_CHANNEL_ID, {
-    name: 'رسائل المحادثات',
+    name: t('sharedUi.chatChannel'),
     importance: Notifications.AndroidImportance.HIGH,
     sound: CHAT_SOUND,
     vibrationPattern: [0, 200, 100, 200],

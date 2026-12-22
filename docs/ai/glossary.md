@@ -63,6 +63,10 @@ named English keys (`t('settings.language.title')`), with the Arabic in
 | موثق | Verified |
 | محافظة / منطقة | Governorate / Area |
 | د.ك | KWD |
+| تسجيل الدخول | Log in |
+| رمز التحقق | Verification code |
+| الهوية (in messages) | Account type |
+| الرخصة | Licence |
 
 Kuwait's place names (`en/locations.json`): governorates as officially
 written in English (Capital, Hawalli, Al Ahmadi, Al Jahra, Al Farwaniyah,

@@ -9,6 +9,7 @@ import InvoiceDetailsSheet from '@/features/service-invoices/components/InvoiceD
 import { clientDisplayName, type ClientNote } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -102,13 +103,13 @@ export default function ClientProfileScreen() {
   const invoicesSection = (horizontal: boolean) => (
     <ClientSection
       testID="client-invoices"
-      title="فواتير الخدمات"
+      title={t('officeApp.more.serviceInvoices')}
       items={client.invoices}
       keyOf={(i) => i.id}
       renderItem={(i, width) => (
         <ClientInvoiceCard invoice={i} width={width} onPress={() => openInvoice(i)} />
       )}
-      emptyText="لا توجد فواتير"
+      emptyText={t('clients.noInvoices')}
       horizontal={horizontal}
       cardWidth={297}
       onSeeAll={() => setTab('invoices')}
@@ -117,11 +118,11 @@ export default function ClientProfileScreen() {
   const notesSection = (horizontal: boolean) => (
     <ClientSection
       testID="client-notes"
-      title="ملاحظات"
+      title={t('companyApp.requests.notes')}
       items={client.notes}
       keyOf={(n) => n.id}
       renderItem={(n, width) => <NoteCard note={n} width={width} onPress={() => openNote(n)} />}
-      emptyText="لا توجد ملاحظات"
+      emptyText={t('clients.noNotes')}
       horizontal={horizontal}
       cardWidth={297}
       onSeeAll={() => setTab('notes')}
@@ -136,7 +137,7 @@ export default function ClientProfileScreen() {
             style={TEXT_DIR}
             className="font-cairo-semibold text-[14px] text-[#15304D]"
           >
-            + اضافة ملاحظة
+            {t('clients.addNotePlus')}
           </Text>
         </TouchableOpacity>
       }
@@ -223,10 +224,10 @@ export default function ClientProfileScreen() {
             noteRef.current?.dismiss();
         }}
         onDelete={() =>
-          showAlert('حذف الملاحظة', 'سيتم حذف هذه الملاحظة نهائياً.', [
-            { text: 'تراجع', style: 'cancel' },
+          showAlert(t('clients.deleteNote'), t('clients.deleteNoteBody'), [
+            { text: t('bstories.scheduling.keep'), style: 'cancel' },
             {
-              text: 'حذف',
+              text: t('officeApp.delete'),
               style: 'destructive',
               onPress: () =>
                 void (async () => {

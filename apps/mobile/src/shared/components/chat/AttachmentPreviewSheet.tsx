@@ -14,6 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LocalAttachment } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import {
   attachmentsProblem,
   documentStyle,
@@ -58,13 +59,13 @@ export default function AttachmentPreviewSheet({
           <TouchableOpacity
             testID="attachment-preview-close"
             onPress={onClose}
-            accessibilityLabel="إلغاء"
+            accessibilityLabel={t('common.cancel')}
             className="p-1"
           >
             <Feather name="x" size={22} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-bold text-base text-[#111111]">
-            {items.length === 1 ? 'إرسال مرفق' : `إرسال ${items.length} مرفقات`}
+            {t('chat.sendAttachments', { count: items.length })}
           </Text>
           <View className="w-8" />
         </View>
@@ -117,7 +118,7 @@ export default function AttachmentPreviewSheet({
               <TouchableOpacity
                 testID={`attachment-preview-remove-${index}`}
                 onPress={() => setItems((prev) => prev.filter((_, i) => i !== index))}
-                accessibilityLabel="إزالة"
+                accessibilityLabel={t('checkout.remove')}
                 className="p-2"
               >
                 <Feather name="trash-2" size={18} color="#DC2626" />
@@ -143,7 +144,7 @@ export default function AttachmentPreviewSheet({
             testID="attachment-preview-caption"
             value={caption}
             onChangeText={setCaption}
-            placeholder="أضف تعليقاً (اختياري)..."
+            placeholder={t('chat.attach.caption')}
             placeholderTextColor="#979797"
             multiline
             className={`max-h-28 flex-1 rounded-2xl bg-[#F9FAFE] px-4 py-2 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
@@ -152,7 +153,7 @@ export default function AttachmentPreviewSheet({
             testID="attachment-preview-send"
             disabled={!canSend}
             onPress={() => onSend(items, caption)}
-            accessibilityLabel="إرسال"
+            accessibilityLabel={t('chat.send')}
             className={`h-11 w-11 items-center justify-center rounded-full ${
               canSend ? 'bg-[#15304D]' : 'bg-[#A0AEC0]'
             }`}

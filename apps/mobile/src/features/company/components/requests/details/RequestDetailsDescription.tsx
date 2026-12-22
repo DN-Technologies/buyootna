@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RequestDetailsDescriptionProps {
@@ -17,7 +18,7 @@ export default function RequestDetailsDescription({
         className="mb-2 font-cairo-bold text-[14px] text-[#111111]"
         style={TEXT_DIR}
       >
-        الوصف
+        {t('activity.ads.description')}
       </Text>
 
       {/* Body Text */}

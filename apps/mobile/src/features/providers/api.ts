@@ -65,14 +65,21 @@ export interface IdentityCheckInput {
 }
 
 /** Kuwait's governorates as the API takes them (providers.dto.ts). */
+// i18n-ok: saved as it is, shown through serviceAreaName
 export const ALL_AREAS = 'جميع المحافظات';
 export const SERVICE_AREAS = [
   ALL_AREAS,
+  // i18n-ok: saved as it is
   'العاصمة',
+  // i18n-ok: saved as it is
   'حولي',
+  // i18n-ok: saved as it is
   'الفروانية',
+  // i18n-ok: saved as it is
   'مبارك الكبير',
+  // i18n-ok: saved as it is
   'الأحمدي',
+  // i18n-ok: saved as it is
   'الجهراء',
 ];
 

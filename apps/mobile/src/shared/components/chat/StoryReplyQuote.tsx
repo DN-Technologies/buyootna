@@ -5,12 +5,13 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { providerStoriesHref } from '@/features/stories/hooks/useProviderStoryRing';
 import { StoryReplyPreview } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 /** One-line summary of a quoted story. */
 export function storyQuoteText(story: StoryReplyPreview): string {
-  if (story.unavailable) return 'قصة لم تعد متاحة';
-  return story.mediaType === 'VIDEO' ? '🎥 فيديو' : '📷 صورة';
+  if (story.unavailable) return t('chat.story.gone');
+  return story.mediaType === 'VIDEO' ? t('chat.quote.video') : t('chat.quote.photo');
 }
 
 interface StoryReplyQuoteProps {
@@ -65,7 +66,7 @@ export default function StoryReplyQuote({
           }`}
           style={TEXT_DIR}
         >
-          {isMine ? `قصة ${otherName}` : 'قصتك'}
+          {isMine ? t('chat.story.of', { name: otherName }) : t('chat.story.yours')}
         </Text>
         <Text
           numberOfLines={1}

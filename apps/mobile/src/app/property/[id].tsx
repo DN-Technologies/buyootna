@@ -27,6 +27,7 @@ import { renewProperty, useMyActivity } from '@/shared/hooks/properties/useMyAct
 import { usePropertyActions } from '@/shared/hooks/properties/usePropertyActions';
 import { usePropertyDetails } from '@/shared/hooks/properties/usePropertyDetails';
 import { useContentReport } from '@/shared/hooks/useContentReport';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -114,10 +115,10 @@ export default function PropertyDetailsScreen() {
       ]) {
         queryClient.invalidateQueries({ queryKey: [key] });
       }
-      showAlert('نجاح', 'تمت إعادة نشر الإعلان بنجاح');
+      showAlert(t('common.successTitle'), t('chat.ad.republished'));
       router.back();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في إعادة نشر الإعلان'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('chat.ad.republishFailed')));
     } finally {
       setIsRepublishing(false);
     }
@@ -128,10 +129,10 @@ export default function PropertyDetailsScreen() {
       setIsDeleting(true);
       await apiClient.delete(`/properties/${propertyId}`);
       queryClient.invalidateQueries({ queryKey: ['myActivity'] });
-      showAlert('نجاح', 'تم حذف الإعلان بنجاح');
+      showAlert(t('common.successTitle'), t('chat.ad.deleted'));
       router.back();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في حذف الإعلان'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('chat.ad.deleteFailed')));
     } finally {
       setIsDeleting(false);
     }
@@ -208,9 +209,9 @@ export default function PropertyDetailsScreen() {
       <DeleteConfirmationSheet
         ref={deleteSheetRef}
         onConfirm={handleConfirmDelete}
-        title="هل أنت متأكد من حذف هذا الإعلان؟"
-        description="سيتم حذف هذا الإعلان نهائياً ولن تتمكن من استعادته لاحقاً"
-        confirmLabel="حذف الإعلان"
+        title={t('chat.ad.deleteTitle')}
+        description={t('chat.ad.deleteBody')}
+        confirmLabel={t('chat.ad.delete')}
         skipReasonStep
       />
     </View>

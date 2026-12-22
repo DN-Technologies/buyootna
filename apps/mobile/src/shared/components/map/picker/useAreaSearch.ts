@@ -60,6 +60,7 @@ export async function locateArea(
   if (known) return [known[1], known[0]];
   const cached = centreCache.get(match.id);
   if (cached) return cached;
+  // i18n-ok: the address saved with the place
   const q = encodeURIComponent(`${match.area}، ${match.governorate}، الكويت`);
   const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${q}.json?access_token=${MAPBOX_ACCESS_TOKEN}&country=kw&language=ar&limit=1`;
   try {

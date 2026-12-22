@@ -1,3 +1,4 @@
+import { isEnglish } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 import type { ViewerStory } from '../types';
@@ -23,7 +24,7 @@ export function isLive(story: ViewerStory, now = Date.now()): boolean {
 
 /** «23 أكتوبر»: the day a story was posted. */
 export function postedDay(story: ViewerStory): string {
-  return latinDigits(new Date(story.publishedAt).toLocaleDateString('ar-KW-u-nu-latn', {
+  return latinDigits(new Date(story.publishedAt).toLocaleDateString(isEnglish ? 'en-GB' : 'ar-KW-u-nu-latn', {
     day: 'numeric',
     month: 'long',
   }));

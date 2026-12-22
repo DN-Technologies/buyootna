@@ -1,5 +1,6 @@
 import { Text, TextInput, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { DESCRIPTION_MAX_LENGTH } from './useAddService';
@@ -33,10 +34,10 @@ export default function ServiceDescriptionInput({
       )}
       <TextInput
         testID={testID}
-        accessibilityLabel={accessibilityLabel ?? `وصف ${name}`}
+        accessibilityLabel={accessibilityLabel ?? t('companyApp.descriptionOf', { name })}
         value={value}
         onChangeText={onChangeText}
-        placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+        placeholder={t('companyApp.describeForClients')}
         placeholderTextColor="#979797"
         multiline
         textAlignVertical="top"

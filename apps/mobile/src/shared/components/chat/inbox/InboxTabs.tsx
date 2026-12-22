@@ -1,10 +1,12 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import type { InboxTab } from './inboxRow';
 
 const TABS: { id: InboxTab; label: string; width: number }[] = [
-  { id: 'ALL', label: 'الكل', width: 86 },
-  { id: 'UNREAD', label: 'غير المقروء', width: 112 },
+  { id: 'ALL', label: t('common.all'), width: 86 },
+  { id: 'UNREAD', label: t('chat.inbox.unread'), width: 112 },
 ];
 
 /** The yellow الكل / غير المقروء pill (Figma 9191:31834). */

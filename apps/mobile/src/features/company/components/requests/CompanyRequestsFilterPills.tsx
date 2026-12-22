@@ -1,5 +1,6 @@
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { RequestListTab } from './types';
@@ -15,13 +16,13 @@ interface FilterOption {
 }
 
 const FILTER_OPTIONS: FilterOption[] = [
-  { key: 'all', label: 'الكل' },
-  { key: 'pending', label: 'قيد الانتظار' },
-  { key: 'accepted', label: 'مقبولة' },
-  { key: 'responded', label: 'تم الرد' },
-  { key: 'rejected', label: 'مرفوضة' },
+  { key: 'all', label: t('common.all') },
+  { key: 'pending', label: t('companyApp.status.pending') },
+  { key: 'accepted', label: t('companyApp.status.accepted') },
+  { key: 'responded', label: t('companyApp.status.replied') },
+  { key: 'rejected', label: t('companyApp.status.rejected') },
   // The requests this company saved from ⋮ › اضافة الى المفضلة
-  { key: 'saved', label: 'المفضلة' },
+  { key: 'saved', label: t('activity.favorites.title') },
 ];
 
 export default function CompanyRequestsFilterPills({

@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { RequestCloseIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface CompanySheetHeaderProps {
@@ -24,7 +25,7 @@ export default function CompanySheetHeader({
       </Text>
       <TouchableOpacity
         testID="company-sheet-close"
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         onPress={onClose}
         className="h-8 w-8 items-center justify-center rounded-full"
       >

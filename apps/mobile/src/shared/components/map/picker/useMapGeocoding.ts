@@ -7,6 +7,7 @@ import { type AddressDetails, MAPBOX_ACCESS_TOKEN } from './types';
 
 export function useMapGeocoding(initialLabel?: string) {
   const [addressLabel, setAddressLabel] = useState<string>(
+    // i18n-ok: the address label is saved with the place
     initialLabel || 'جاري تحميل الموقع...',
   );
   const [isLoadingAddress, setIsLoadingAddress] = useState(false);
@@ -55,11 +56,13 @@ export function useMapGeocoding(initialLabel?: string) {
               : nomData.display_name.split(',')[0],
           );
         } else {
+          // i18n-ok: the address label is saved with the place
           setAddressLabel(`موقع محدد (${lat.toFixed(4)}، ${lng.toFixed(4)})`);
         }
       }
     } catch (err) {
       console.warn('Reverse geocoding error:', err);
+      // i18n-ok: the address label is saved with the place
       setAddressLabel(`موقع محدد (${lat.toFixed(4)}، ${lng.toFixed(4)})`);
     } finally {
       setIsLoadingAddress(false);

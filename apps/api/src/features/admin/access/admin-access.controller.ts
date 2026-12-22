@@ -9,6 +9,7 @@ import { AdminAccessService } from './admin-access.service';
 import { AdminAuditFilterDto } from './dto/admin-audit-filter.dto';
 import { SetAdminRolesDto } from './dto/set-admin-roles.dto';
 import { AdminSelf, RequirePermission } from './require-permission.decorator';
+import { AllowedBeforeTwoStep } from './two-step/admin-portal';
 
 /** The admin team: who holds which role. Only an Owner assigns roles. */
 @AdminApi()
@@ -17,6 +18,7 @@ export class AdminAccessController {
 
   @Get('me')
   @AdminSelf()
+  @AllowedBeforeTwoStep()
   @ApiOperation({
     summary:
       "The signed-in admin's roles and permissions (the portal hides what they can't use)",

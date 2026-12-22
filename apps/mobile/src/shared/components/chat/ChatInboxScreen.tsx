@@ -10,6 +10,7 @@ import ContentContainer from '@/shared/components/ui/ContentContainer';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { useArchiveChat } from '@/shared/hooks/chat/useArchiveChat';
 import { useConversationSearch } from '@/shared/hooks/chat/useConversationSearch';
+import { t } from '@/shared/i18n';
 import { useChatStore } from '@/shared/store/useChatStore';
 
 import ArchiveChoiceSheet from './ArchiveChoiceSheet';
@@ -71,8 +72,8 @@ export default function ChatInboxScreen({
           {header}
           <GuestEmptyState
             icon="message-square"
-            title="ابدأ محادثاتك الان"
-            description="سجل حسابك للتواصل مع المكاتب العقارية والعملاء بسهولة ومتابعة الرسائل."
+            title={t('chat.inbox.guestTitle')}
+            description={t('chat.inbox.guestBody')}
           />
         </ContentContainer>
       </SafeAreaView>
@@ -119,7 +120,7 @@ export default function ChatInboxScreen({
                     testID="chat-search-empty"
                     className="py-8 text-center font-cairo text-[14px] text-[#94A3B8]"
                   >
-                    لا توجد نتائج
+                    {t('officeApp.noResults')}
                   </Text>
                 ) : null
               }
@@ -140,7 +141,7 @@ export default function ChatInboxScreen({
                 ) : null
               }
               action={
-                archived ? { label: 'أرشفة', run: startArchive } : undefined
+                archived ? { label: t('chat.archive.short'), run: startArchive } : undefined
               }
               empty={
                 // Every chat is in «المؤرشفة» (shown above): not «لا توجد
@@ -151,15 +152,15 @@ export default function ChatInboxScreen({
                     className="py-10 text-center font-cairo text-[14px] leading-[22px] text-[#94A3B8]"
                   >
                     {activeTab === 'UNREAD'
-                      ? 'لا توجد محادثات غير مقروءة'
-                      : 'كل محادثاتك في «المؤرشفة»'}
+                      ? t('chat.inbox.noUnread')
+                      : t('chat.inbox.allArchived')}
                   </Text>
                 ) : activeTab === 'UNREAD' && inbox.conversations.length > 0 ? (
                   <Text
                     testID="chat-unread-empty"
                     className="py-10 text-center font-cairo text-[14px] text-[#94A3B8]"
                   >
-                    لا توجد محادثات غير مقروءة
+                    {t('chat.inbox.noUnread')}
                   </Text>
                 ) : (
                   EmptyChatState

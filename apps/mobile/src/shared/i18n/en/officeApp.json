@@ -247,8 +247,7 @@
   "stats": {
     "sold": "Sold properties",
     "adBalance": "Ad balance",
-    "totalViews": "Total views",
-    "featured": "Featured properties"
+    "totalViews": "Total views"
   },
   "actionFailed": "Couldn't do that",
   "manageServiceAlt": "Manage the service",

@@ -9,6 +9,8 @@ import { forwardRef, useCallback, useState } from 'react';
 import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 import HighlightAdded from '../components/HighlightAdded';
 import HighlightPicker from '../components/HighlightPicker';
 
@@ -51,7 +53,7 @@ const HighlightPickerSheet = forwardRef<BottomSheetModal, HighlightPickerSheetPr
           ) : (
             <>
               <Text className="mb-1 px-5 pt-1 font-cairo-bold text-[16px] leading-[24px] text-[#111111]">
-                إضافة إلى المميزة ({storyIds.length})
+                {t('stories.highlight.addCount', { n: storyIds.length })}
               </Text>
               <HighlightPicker
                 storyIds={storyIds}

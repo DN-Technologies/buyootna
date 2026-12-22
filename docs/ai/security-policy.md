@@ -65,6 +65,47 @@ change. Flag it explicitly and be conservative about scope.
   For a lock-out only; turn it back off at once.
 - The portal hides what a role can't use; that's never the check.
 
+### Admin sign-in: 2-step and the portal session (since `feat/admin-two-step`)
+
+- The portal never keeps the app's 7-day token: after the password it calls
+  `POST /admin/session` and stores the 8-hour portal token it gets back
+  (`portal: 'admin'` and `twoStep` claims, same `sid`, so removing the
+  session from «الأجهزة» still ends it). `AdminGuard` refuses any other
+  token on `/admin` with 401 `ADMIN_SESSION_REQUIRED`; only the session
+  route (`@AdminPortalEntry()`) takes the app's token. App sign-ins keep
+  their 7 days.
+- 2-step is an authenticator app (TOTP, RFC 6238, `two-step/totp.ts`, no
+  library). The secret is AES-256-GCM encrypted with a key from
+  `ADMIN_TWO_STEP_KEY`, or derived from `JWT_SECRET` when that isn't set:
+  changing either makes every admin set 2-step up again. 10 backup codes,
+  stored as SHA-256 hashes, each usable once. 5 wrong codes lock it for 15
+  minutes; a code can't be reused.
+- Optional until `ADMIN_TWO_STEP_REQUIRED_FROM` (ISO date in the server's
+  `apps/api/.env`; unset = never required). From then on, a portal token
+  without 2-step only reaches the routes marked `@AllowedBeforeTwoStep()`
+  (set-up, status, `/admin/me`): 403 `ADMIN_TWO_STEP_REQUIRED` elsewhere.
+  Every admin, Owners included (owner, 2026-12-21).
+- Recovery: an Owner resets another admin's 2-step
+  (`DELETE /admin/team/:userId/two-step`, audited with the reason). If the
+  only Owner loses phone and codes:
+  `apps/api/prisma/manual-scripts/reset_admin_two_step.sql` on the server
+  (also writes a SYSTEM audit entry).
+- Emergency switch: `ADMIN_PORTAL_SESSION_REQUIRED=false` lets the app's
+  token open `/admin` again (and skips the 2-step requirement). For a
+  lock-out only; turn it back off at once.
+
+### Admin exports (since `feat/admin-safe-exports`)
+
+- Every CSV cell goes through `csvCell` (API:
+  `services/dashboard/csv-cell.ts`; portal: `apps/web/admin/src/lib/csv.ts`,
+  same rule): text starting with `= + - @`, tab or CR gets a leading `'`.
+  Don't build a CSV by joining strings.
+- Account data leaves the server only through `GET /admin/users/export`
+  (`users.export`, audited `USERS_EXPORTED` with filters and row count),
+  including the rows ticked in the table (`ids`). A synchronous export is at
+  most 5,000 rows (`EXPORT_MAX_ROWS`); more is refused with
+  `EXPORT_TOO_LARGE`, never cut short. List pages are at most 100 rows.
+
 ### The admin audit log (`AdminAuditEvent`)
 
 - Append-only: database triggers refuse UPDATE, DELETE and TRUNCATE, and

@@ -10,6 +10,7 @@ import {
   paymentsService,
   type PaymentStatusResponse,
 } from '@/shared/api/payments.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { openPaymentPage } from '@/shared/utils/openPaymentPage';
@@ -90,7 +91,7 @@ export function useCheckout(params: CheckoutParams) {
       queryClient.setQueryData(['checkoutQuote', params, priced.discountCode], priced);
       setAppliedCode(priced.discountCode);
     } catch (error) {
-      setCodeError(getApiErrorMessage(error, 'تعذر تطبيق كود الخصم'));
+      setCodeError(getApiErrorMessage(error, t('checkout.couponFailed')));
     } finally {
       setIsApplyingCode(false);
     }
@@ -169,7 +170,7 @@ export function useCheckout(params: CheckoutParams) {
         return;
       }
       if (!created.checkoutUrl) {
-        throw new Error('لم يتم استلام رابط الدفع من بوابة الدفع.');
+        throw new Error(t('checkout.noLink'));
       }
 
       const session = await openPaymentPage(
@@ -199,7 +200,7 @@ export function useCheckout(params: CheckoutParams) {
         });
         return;
       }
-      showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ أثناء معالجة الدفع.'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('checkout.processingFailed')));
     } finally {
       setIsPaying(false);
       checkoutSession.end();
@@ -210,7 +211,7 @@ export function useCheckout(params: CheckoutParams) {
     quote,
     isLoading: quoteQuery.isLoading,
     loadError: quoteQuery.isError
-      ? getApiErrorMessage(quoteQuery.error, 'تعذر تحميل تفاصيل الدفع')
+      ? getApiErrorMessage(quoteQuery.error, t('checkout.loadFailed'))
       : null,
     reload: quoteQuery.refetch,
     codeInput,

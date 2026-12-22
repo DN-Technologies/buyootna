@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface NewChatIntroProps {
@@ -45,7 +46,7 @@ export default function NewChatIntro({
         disabled={!onOpenProfile}
         onPress={onOpenProfile}
         accessibilityRole={onOpenProfile ? 'button' : undefined}
-        accessibilityLabel={onOpenProfile ? `عرض ملف ${name}` : name}
+        accessibilityLabel={onOpenProfile ? t('chat.viewProfileOf', { name }) : name}
         activeOpacity={0.8}
         className="items-center"
       >
@@ -60,13 +61,13 @@ export default function NewChatIntro({
         </Text>
         {onOpenProfile && (
           <Text className="mt-1 text-center font-cairo-medium text-[13px] leading-[20px] text-[#C5A36D] underline">
-            عرض الملف
+            {t('chat.inbox.viewProfile')}
           </Text>
         )}
       </TouchableOpacity>
 
       <Text className="mt-5 text-center font-cairo-medium text-[14px] leading-[22px] text-[#64748B]">
-        لا توجد رسائل بعد. ابدأ المحادثة برسالة من عندك أو اختر واحدة:
+        {t('chat.starters.intro')}
       </Text>
 
       {starters.length > 0 && (
@@ -80,7 +81,7 @@ export default function NewChatIntro({
               key={text}
               testID="new-chat-starter"
               accessibilityRole="button"
-              accessibilityHint="يضعها في خانة الرسالة لتعدّلها قبل الإرسال"
+              accessibilityHint={t('chat.starters.hint')}
               activeOpacity={0.7}
               onPress={() => onPickStarter(text)}
               className="min-h-[40px] justify-center rounded-full border-[0.5px] border-[#C5A36D] bg-[#FBEFCD]/40 px-4 py-2"
@@ -102,7 +103,7 @@ export default function NewChatIntro({
           className="shrink font-cairo text-[12px] leading-[19px] text-[#64748B]"
           style={TEXT_DIR}
         >
-          لا تحوّل أي مبلغ قبل معاينة العقار والتأكد من المعلن.
+          {t('chat.starters.safety')}
         </Text>
       </View>
     </ScrollView>

@@ -1,6 +1,7 @@
 import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ProjectImagesField from './ProjectImagesField';
@@ -32,11 +33,11 @@ export default function AddProjectForm({
     <View className="gap-5 px-4 pb-6 pt-5">
       {/* 1. Project title */}
       <View className="gap-1.5">
-        <FieldLabel text="عنوان المشروع" />
+        <FieldLabel text={t('companyApp.portfolio.title')} />
         <TextInput
           value={projectTitle}
           onChangeText={onProjectTitleChange}
-          placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+          placeholder={t('companyApp.describeForClients')}
           placeholderTextColor="#979797"
           className={inputClassName}
           style={CONTENT_TEXT}
@@ -45,11 +46,11 @@ export default function AddProjectForm({
 
       {/* 2. Description */}
       <View className="gap-1.5">
-        <FieldLabel text="الوصف" />
+        <FieldLabel text={t('activity.ads.description')} />
         <TextInput
           value={description}
           onChangeText={onDescriptionChange}
-          placeholder="اكتب نبذة عن الخدمة لاظهارها للعملاء..."
+          placeholder={t('companyApp.describeForClients')}
           placeholderTextColor="#979797"
           multiline
           textAlignVertical="top"
@@ -61,7 +62,7 @@ export default function AddProjectForm({
           className="mt-0.5 font-cairo-medium text-[12px] text-[#111111]"
           style={TEXT_DIR}
         >
-          يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
+          {t('companyApp.maxLength', { n: DESCRIPTION_MAX_LENGTH })}
         </Text>
       </View>
 

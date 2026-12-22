@@ -52,6 +52,7 @@ export interface AdminTeamMember {
   isAdmin: boolean
   roles: (AdminRoleRef & { grantedAt: string })[]
   lastSignInAt: string | null
+  twoStepEnabled: boolean
 }
 
 export interface AdminPermissionInfo {

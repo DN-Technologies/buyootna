@@ -5,6 +5,7 @@ import { Platform, Text, TouchableOpacity, View } from 'react-native';
 import { HeadsetIcon, PartyPopperIcon } from '@/assets/icons/company-home';
 import type { CompanyDashboardData } from '@/features/company/hooks/useCompanyHome';
 import { COMPANY_PLANS_ROUTE } from '@/features/company/utils/subscriptionRequired';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeBannerProps {
@@ -51,7 +52,7 @@ const Notice = ({ testID, icon, title, subtitle, onPressPlans }: NoticeProps) =>
         textBreakStrategy="simple"
         className="px-0.5 font-cairo-bold text-[14px] leading-[21px] text-[#15304D]"
       >
-        استعرض الباقات
+        {t('officeApp.manage.browsePlans')}
       </Text>
     </TouchableOpacity>
   </View>
@@ -78,7 +79,7 @@ const Promo = ({ testID, subtitle, actionLabel, onPress }: PromoProps) => (
           className="font-cairo-bold text-[16px] leading-[30px] text-[#111111]"
           style={TEXT_DIR}
         >
-          ابدأ بنشر خدماتك وتلقي العروض
+          {t('companyApp.home.bannerTitle')}
         </Text>
         <Text
           className="font-cairo-medium text-[12px] leading-[17px] text-[#111111]"
@@ -125,8 +126,8 @@ export default function HomeBanner({
       <Notice
         testID="home-banner-overdue"
         icon={<Text className="text-[26px] leading-[32px]">⚠️</Text>}
-        title="لديك فاتورة متأخرة السداد"
-        subtitle="يرجى سداد الفاتورة لتجنب إيقاف الخدمة."
+        title={t('companyApp.home.overdueTitle')}
+        subtitle={t('companyApp.home.overdueBody')}
         onPressPlans={openPlans}
       />
     );
@@ -135,8 +136,8 @@ export default function HomeBanner({
       <Notice
         testID="home-banner-trial"
         icon={<PartyPopperIcon />}
-        title="أنت تستخدم النسخة التجريبية"
-        subtitle={`يتبقى ${billing.trialDaysLeft} يومًا للاستمتاع بجميع المميزات.`}
+        title={t('companyApp.home.trialTitle')}
+        subtitle={t('companyApp.home.trialDaysLeft', { n: billing.trialDaysLeft })}
         onPressPlans={openPlans}
       />
     );
@@ -147,10 +148,10 @@ export default function HomeBanner({
         // No call to subscribe on iOS (App Store rules)
         subtitle={
           Platform.OS === 'ios'
-            ? 'أضف خدماتك لزيادة فرص ظهورك للعملاء واستقبال الطلبات.'
-            : 'قم بالاشتراك في باقة وأضف خدماتك لزيادة فرص ظهورك للعملاء واستقبال الطلبات.'
+            ? t('companyApp.home.addServicesBody')
+            : t('companyApp.home.subscribeBody')
         }
-        actionLabel="استعرض الباقات"
+        actionLabel={t('officeApp.manage.browsePlans')}
         onPress={openPlans}
       />
     );
@@ -158,8 +159,8 @@ export default function HomeBanner({
     content = (
       <Promo
         testID="home-banner-add-service"
-        subtitle="أكمل بيانات شركتك وأضف خدماتك لزيادة فرص ظهورك للعملاء واستقبال الطلبات."
-        actionLabel="اضافة خدمة"
+        subtitle={t('companyApp.home.completeBody')}
+        actionLabel={t('officeApp.addService')}
         onPress={() => router.push('/(company)/(more)/add-service')}
       />
     );

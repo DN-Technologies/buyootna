@@ -7,6 +7,8 @@ import { SmallBadge } from '@/features/company-clients/components/ClientCandidat
 import ClientSheet from '@/features/company-clients/components/ClientSheet';
 import { formatDay } from '@/features/service-invoices/format';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface Props {
@@ -72,18 +74,18 @@ const RequestLinkSheet = forwardRef<BottomSheetModal, Props>(
       if (ref && 'current' in ref) ref.current?.dismiss();
     };
     return (
-      <ClientSheet ref={ref} title="ربط بطلب خدمة" testID="request-link-sheet">
+      <ClientSheet ref={ref} title={t('companyApp.invoice.link')} testID="request-link-sheet">
         <View className="gap-2.5 py-4">
           {requests.map((r) => (
             <Row
               key={r.requestId}
               testID={`request-link-${r.requestId}`}
-              title={r.title}
+              title={serviceName(r.title)}
               sub={formatDay(r.completedAt ?? r.acceptedAt)}
               badge={
                 r.completedAt
-                  ? { label: 'مكتمل', bg: '#E1EFEC', fg: '#15A72B' }
-                  : { label: 'مقبول', bg: '#E8EDFF', fg: '#0027C3' }
+                  ? { label: t('companyApp.invoice.completed'), bg: '#E1EFEC', fg: '#15A72B' }
+                  : { label: t('companyApp.invoice.accepted'), bg: '#E8EDFF', fg: '#0027C3' }
               }
               on={r.requestId === selectedId}
               onPress={() => pick(r)}
@@ -91,8 +93,8 @@ const RequestLinkSheet = forwardRef<BottomSheetModal, Props>(
           ))}
           <Row
             testID="request-link-none"
-            title="بدون ربط بطلب خدمة"
-            sub="شغل اضافي أو أي حاجة"
+            title={t('companyApp.invoice.noLink')}
+            sub={t('companyApp.invoice.noLinkHint')}
             on={!selectedId}
             icon={false}
             onPress={() => pick(null)}

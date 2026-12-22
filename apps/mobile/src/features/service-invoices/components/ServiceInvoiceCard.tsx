@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 
 import { formatMoney, paymentLine } from '../format';
 import type { InvoicesMode } from '../types';
@@ -68,7 +69,7 @@ export default function ServiceInvoiceCard({
           hitSlop={8}
         >
           <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
-            تحميل
+            {t('more.invoices.download')}
           </Text>
           <Feather name="download" size={14} color="#15304D" />
         </TouchableOpacity>

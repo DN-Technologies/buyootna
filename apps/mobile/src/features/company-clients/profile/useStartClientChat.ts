@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { chatService } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -19,7 +20,7 @@ export function useStartClientChat(clientIdentityId: string | null | undefined) 
       router.push(`/chat/${conversation.id}` as never);
     } catch (e: any) {
       if (!handleSubscriptionRequired(e, router))
-        showAlert('تنبيه', getApiErrorMessage(e, 'تعذر بدء المحادثة مع العميل'));
+        showAlert(t('common.notice'), getApiErrorMessage(e, t('companyApp.chatFailed')));
     } finally {
       setOpening(false);
     }

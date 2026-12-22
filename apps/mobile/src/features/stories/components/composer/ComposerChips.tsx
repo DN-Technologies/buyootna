@@ -192,7 +192,7 @@ export default function ComposerChips({
           testID="composer-linked"
           icon="home"
           label={linkedLabel}
-          onRemove={{ testID: 'composer-unlink', label: 'إزالة الإعلان', onPress: onUnlink }}
+          onRemove={{ testID: 'composer-unlink', label: t('stories.composer.removeAd'), onPress: onUnlink }}
         />
       )}
     </>

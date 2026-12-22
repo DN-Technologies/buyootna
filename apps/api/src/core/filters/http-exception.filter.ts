@@ -7,6 +7,9 @@ import {
 import { Response, Request } from 'express';
 import { I18nService } from 'nestjs-i18n';
 
+import { apiText } from '../i18n/api-text';
+import { requestLanguage } from '../i18n/app-language';
+
 @Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {
   constructor(private readonly i18n: I18nService) {}
@@ -39,12 +42,18 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message = exception.message;
     }
 
-    // Determine target locale (from header 'accept-language' or default to 'ar')
-    const acceptLang = request.headers['accept-language'];
-    const lang = acceptLang ? acceptLang.split(',')[0] : 'ar';
+    // X-App-Language only, Arabic without it (never Accept-Language, which
+    // phones fill in themselves)
+    const lang = requestLanguage(request.headers);
 
     const translate = async (msg: string): Promise<string> => {
       const cleaned = msg.trim();
+
+      // The API's own Arabic messages, in English for an English app
+      if (lang === 'en') {
+        const english = apiText().toEnglish(cleaned);
+        if (english !== cleaned) return english;
+      }
 
       // Convert translation string to a key friendly format (e.g. "email must be an email" -> "email_must_be_an_email")
       const keySuffix = cleaned

@@ -8,6 +8,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { LocalAttachment } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { VOICE_MAX_MS } from '@/shared/utils/chatAttachments';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
@@ -72,7 +73,7 @@ export function useVoiceRecorder(onRecorded: (voice: LocalAttachment) => void) {
       setIsRecording(true);
     } catch (error) {
       console.error('Starting the recording failed:', error);
-      showAlert('خطأ', 'تعذر بدء التسجيل، حاول مرة أخرى');
+      showAlert(t('common.error'), t('sharedUi.chat.recordFailed'));
     } finally {
       starting.current = false;
     }

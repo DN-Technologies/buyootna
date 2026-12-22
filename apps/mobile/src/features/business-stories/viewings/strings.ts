@@ -1,38 +1,48 @@
+import { t } from '@/shared/i18n';
+
 /** Business Stories B3 «حجز معاينة» (Arabic only for now, kept for translation). */
 export const VIEWINGS_TEXT = {
   // Viewer
-  button: 'حجز معاينة',
-  sheetTitle: 'حجز معاينة',
-  pickDay: 'اختر اليوم',
-  pickTime: 'اختر الوقت',
-  kuwaitTime: 'بتوقيت الكويت',
-  confirm: (when: string) => `طلب معاينة ${when}`,
-  pickFirst: 'اختر موعداً',
-  requestHint: 'يصل طلبك إلى صاحب الإعلان في المحادثة ليقبله أو يقترح وقتاً آخر',
-  sent: 'تم إرسال طلب المعاينة',
-  failed: 'تعذر إرسال الطلب، حاول مرة أخرى',
-  noHours: 'لم يحدد صاحب الإعلان أوقات المعاينة بعد',
-  noSlots: 'لا توجد مواعيد متاحة خلال الأسبوعين القادمين',
-  chatInstead: 'تواصل لتحديد موعد',
-  loadFailed: 'تعذر تحميل المواعيد',
-  retry: 'إعادة المحاولة',
+  button: t('bstories.viewings.button'),
+  sheetTitle: t('bstories.viewings.sheetTitle'),
+  pickDay: t('bstories.viewings.pickDay'),
+  pickTime: t('bstories.viewings.pickTime'),
+  kuwaitTime: t('bstories.viewings.kuwaitTime'),
+  confirm: (when: string) => t('bstories.viewings.confirm', { when }),
+  pickFirst: t('bstories.viewings.pickFirst'),
+  requestHint: t('bstories.viewings.requestHint'),
+  sent: t('bstories.viewings.sent'),
+  failed: t('bstories.viewings.failed'),
+  noHours: t('bstories.viewings.noHours'),
+  noSlots: t('bstories.viewings.noSlots'),
+  chatInstead: t('bstories.viewings.chatInstead'),
+  loadFailed: t('bstories.viewings.loadFailed'),
+  retry: t('bstories.viewings.retry'),
   // Business settings
-  menu: 'أوقات المعاينة',
-  hoursTitle: 'أوقات المعاينة',
-  hoursHint: 'يختار العملاء موعداً متاحاً من هذه الأوقات، ويصلك الطلب في المحادثة لتقبله.',
-  slotLength: 'مدة المعاينة',
-  minutes: (n: number) => `${n} دقيقة`,
-  from: 'من',
-  to: 'إلى',
-  off: 'مغلق',
-  save: 'حفظ',
-  saved: 'تم حفظ أوقات المعاينة',
-  saveFailed: 'تعذر الحفظ',
-  endBeforeStart: 'وقت النهاية يجب أن يكون بعد البداية',
+  menu: t('bstories.viewings.menu'),
+  hoursTitle: t('bstories.viewings.hoursTitle'),
+  hoursHint: t('bstories.viewings.hoursHint'),
+  slotLength: t('bstories.viewings.slotLength'),
+  minutes: (n: number) => t('bstories.viewings.minutes', { n }),
+  from: t('bstories.viewings.from'),
+  to: t('bstories.viewings.to'),
+  off: t('bstories.viewings.off'),
+  save: t('bstories.viewings.save'),
+  saved: t('bstories.viewings.saved'),
+  saveFailed: t('bstories.viewings.saveFailed'),
+  endBeforeStart: t('bstories.viewings.endBeforeStart'),
 };
 
 /** Sunday first, like the API (0 = Sunday). */
-export const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+export const WEEKDAYS = [
+  t('time.weekday.sunday'),
+  t('time.weekday.monday'),
+  t('time.weekday.tuesday'),
+  t('time.weekday.wednesday'),
+  t('time.weekday.thursday'),
+  t('time.weekday.friday'),
+  t('time.weekday.saturday'),
+];
 
 export const SLOT_LENGTHS = [15, 30, 45, 60, 90, 120];
 

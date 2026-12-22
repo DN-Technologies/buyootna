@@ -18,6 +18,7 @@ import SubscribePromo from '@/features/company/components/account-balance/Subscr
 import SubscriptionHistorySection from '@/features/company/components/account-balance/SubscriptionHistory';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import { useCompanyAccountBalance } from '@/features/company/hooks/useCompanyAccountBalance';
+import { t } from '@/shared/i18n';
 
 /** رصيد الحساب for a company: its trial or plan, and the plans it has bought. */
 export default function CompanyAccountBalanceScreen() {
@@ -31,14 +32,14 @@ export default function CompanyAccountBalanceScreen() {
       className="flex-1 bg-white"
       testID="company-account-balance-screen"
     >
-      <CompanyFormHeader title="رصيد الحساب" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('officeApp.more.balance')} onBack={() => router.back()} />
 
       {balance.isLoading ? (
         <CompanyBalanceSkeleton />
       ) : balance.isError ? (
         <View className="flex-1 items-center justify-center" style={{ gap: 12 }}>
           <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-            تعذر تحميل رصيد الحساب
+            {t('companyApp.balance.loadFailed')}
           </Text>
           <TouchableOpacity
             testID="company-balance-retry"
@@ -46,7 +47,7 @@ export default function CompanyAccountBalanceScreen() {
             className="h-10 items-center justify-center rounded-full bg-[#15304D] px-6"
           >
             <Text className="font-cairo-semibold text-sm text-white">
-              إعادة المحاولة
+              {t('common.retry')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -63,7 +64,7 @@ export default function CompanyAccountBalanceScreen() {
         >
           <View className="w-full" style={{ gap: 20 }}>
             <Text className="text-center font-cairo text-sm text-[#111111]">
-              تابع رصيد إعلاناتك واستخدام الباقات الحالية.
+              {t('companyApp.balance.hint')}
             </Text>
 
             {view === 'trial' && (
@@ -77,14 +78,14 @@ export default function CompanyAccountBalanceScreen() {
             )}
             {balance.showAddFirstService && (
               <StatusLine testID="balance-add-service-notice" tone="success">
-                لديك رصيد متاح ابدأ باضافة أول خدماتك.
+                {t('companyApp.balance.hasCredit')}
               </StatusLine>
             )}
             {view === 'expired' && (
               <StatusLine testID="balance-expired-notice" tone="warning">
                 {canPurchaseInApp
-                  ? 'نفذت الباقة لديك. قم بشراء باقة لتتمكن من النشر.'
-                  : 'نفذت الباقة لديك.'}
+                  ? t('companyApp.balance.outBuy')
+                  : t('companyApp.balance.out')}
               </StatusLine>
             )}
 

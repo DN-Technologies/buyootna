@@ -21,6 +21,7 @@ import {
 import { plansService } from '@/shared/api/plans.service';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
 import { useStartNewAd } from '@/shared/hooks/properties/useStartNewAd';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export interface PlusActionsSheetProps {
@@ -95,7 +96,7 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
             {/* --- 1. Header --- */}
             <View className="flex-row items-center justify-between pb-6">
               <Text className="font-cairo-bold text-base text-[#111111]">
-                قم باختيار الاجراء المناسب
+                {t('sharedUi.listing.chooseAction')}
               </Text>
               <TouchableOpacity onPress={handleClose} className="p-2">
                 <Feather name="x" size={20} color="#111111" />
@@ -119,7 +120,7 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
                   )}
                 </View>
                 <Text className="font-cairo-bold text-base leading-[22px] text-white">
-                  اضافة اعلان
+                  {t('officeApp.addAd')}
                 </Text>
               </TouchableOpacity>
 
@@ -136,7 +137,7 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
                   <AlarmIcon size={20} color="#111111" />
                 </View>
                 <Text className="font-cairo-bold text-base leading-[22px] text-[#111111]">
-                  اضافة تنبيه
+                  {t('sharedUi.listing.addAlert')}
                 </Text>
               </TouchableOpacity>
 
@@ -153,7 +154,7 @@ const PlusActionsSheet = forwardRef<BottomSheetModal, PlusActionsSheetProps>(
                   <RequestPriceIcon size={16} color="#111111" />
                 </View>
                 <Text className="font-cairo-bold text-base leading-[22px] text-[#111111]">
-                  طلب عرض سعر
+                  {t('activity.favorites.requestQuote')}
                 </Text>
               </TouchableOpacity>
             </View>

@@ -24,6 +24,7 @@ interface MockPrismaService {
   };
   session: {
     findMany: jest.Mock;
+    findFirst: jest.Mock;
   };
 }
 
@@ -73,6 +74,8 @@ describe('AdminIdentityService', () => {
       },
       session: {
         findMany: jest.fn().mockResolvedValue([{ pushToken: 'expo-token-1' }]),
+        // userLanguage: no device language known, so Arabic
+        findFirst: jest.fn().mockResolvedValue(null),
       },
     };
     push = { sendToTokens: jest.fn().mockResolvedValue(undefined) };
@@ -460,6 +463,27 @@ describe('AdminIdentityService', () => {
       expect(mail.sendMail).toHaveBeenCalledWith(
         expect.objectContaining({ to: 'office@example.com' }),
       );
+    });
+
+    // userLanguage: the language of the user's last-used device
+    it('emails a user whose app is in English in English', async () => {
+      prisma.identity.findUnique.mockResolvedValue(officeIdentity);
+      prisma.session.findFirst.mockResolvedValue({ language: 'en' });
+
+      await service.requestIdentityEdit('identity-office-1', {
+        notes: 'يرجى رفع صورة رخصة أوضح',
+      });
+
+      const [mailArg] = mail.sendMail.mock.calls[0] as [
+        { subject: string; html: string },
+      ];
+      expect(mailArg.subject).toBe('Changes needed to your office details');
+      expect(mailArg.html).toContain('<html lang="en" dir="ltr">');
+      expect(mailArg.html).toContain(
+        'Please review and update your office details before verification can continue.',
+      );
+      // The admin's typed notes stay as written
+      expect(mailArg.html).toContain('يرجى رفع صورة رخصة أوضح');
     });
 
     it('throws BadRequestException for an individual identity', async () => {

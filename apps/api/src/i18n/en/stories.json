@@ -1,0 +1,156 @@
+{
+  "posterJpeg": "The cover image must be a JPEG",
+  "posterTooBig": "The cover image is larger than 1 MB",
+  "unsupportedType": "This story type is not supported",
+  "captionMax": "The caption must be at most 200 characters",
+  "earlyAccessHours": "Choose the early access time: 24, 48 or 72 hours",
+  "highlightTitleLength": "The highlight name must be 1 to {{max}} characters",
+  "chooseOneStory": "Choose at least one story",
+  "videoCheckFailed": "The video couldn't be checked right now, try again",
+  "featureUnavailable": "This feature is not available",
+  "uploadExpired": "The story upload timed out, please try again",
+  "videoNotUploaded": "The video hasn't finished uploading",
+  "imageNotUploaded": "The image hasn't finished uploading",
+  "stateChanged": "The story's status changed, please try again",
+  "invalidVideo": "The uploaded video is not valid, please choose another one",
+  "invalidImage": "The uploaded file is not valid, please choose another image",
+  "businessesOnly": "Posting stories is for companies and real estate offices only",
+  "limitReached": "You've reached the most stories allowed, try later",
+  "onlyActiveAds": "A story can only be linked to your active ads",
+  "highlightNotFound": "Highlight not found",
+  "highlightLimit": "You've reached the most highlights allowed",
+  "storiesUnavailable": "Some of the chosen stories are no longer available",
+  "highlightChanged": "The highlight changed, please try again",
+  "feedExpired": "This page expired, please refresh the stories",
+  "invalidPage": "Invalid page, please refresh",
+  "audience": {
+    "chooseMode": "Choose «All clients» or «Selected clients» to see the audience",
+    "businessOnly": "Only for companies and real estate offices",
+    "maxClients": "{{max}} clients at most",
+    "badClient": "Invalid client",
+    "maxLists": "{{max}} lists at most",
+    "badListing": "Invalid ad",
+    "pickOneClient": "Choose at least one client",
+    "badAudience": "Invalid audience",
+    "maxSegments": "{{max}} segments at most",
+    "badSegment": "Invalid segment",
+    "empty": "There are no clients in this audience",
+    "nothingChosen": "Choose clients or lists",
+    "clientNotFound": "Client not found",
+    "listNotFound": "List not found",
+    "segmentNotFound": "Segment not found",
+    "listingNotFound": "Ad not found",
+    "otherListing": "Clients matching an ad other than the story's ad"
+  },
+  "lists": {
+    "max": "You can create {{max}} lists at most",
+    "nameTaken": "A list with this name already exists",
+    "clientNotInClients": "This client is not in your client list",
+    "notFound": "List not found",
+    "nameRequired": "Enter the list name",
+    "nameTooLong": "The list name is too long (40 characters at most)",
+    "badKind": "Invalid list type",
+    "maxBulk": "{{max}} clients at most at a time"
+  },
+  "earlyAccess": {
+    "needsAudience": "Early access is for a private audience: choose the clients first"
+  },
+  "details": {
+    "pickTopic": "Choose what you want to know",
+    "badTopic": "Invalid topic",
+    "noteMax": "The note can be up to {{max}} characters",
+    "noListing": "No ad is linked to this story"
+  },
+  "interest": {
+    "tooMany": "Too many tries, try again shortly"
+  },
+  "investment": {
+    "badPeriod": "Choose monthly or yearly",
+    "needsListing": "Link the story to one of your active sale ads to show it as an investment opportunity",
+    "badRent": "The expected rent must be a number greater than zero",
+    "rentTooHigh": "The expected rent is too high"
+  },
+  "leads": {
+    "notFound": "Lead not found"
+  },
+  "listing": {
+    "closed": "This property is no longer available",
+    "badOutcome": "Invalid closing reason",
+    "closedNoViewing": "This ad was closed, and viewings are no longer available.",
+    "noPriceDrop": "There's no current price drop on this ad"
+  },
+  "polls": {
+    "notFound": "Poll not found",
+    "badOption": "Choose one of the options",
+    "questionRequired": "Enter the poll question",
+    "questionMax": "The question can be up to {{max}} characters",
+    "minOptions": "Add at least two options",
+    "maxOptions": "{{max}} options at most",
+    "uniqueOptions": "The options must be different",
+    "emptyOption": "Don't leave an option empty",
+    "optionMax": "An option can be up to {{max}} characters"
+  },
+  "preferences": {
+    "badIntent": "Invalid listing type",
+    "badCategory": "Invalid property type",
+    "notesTooLong": "The notes are too long",
+    "budgetOrder": "The minimum budget is higher than the maximum",
+    "noLongerShared": "The client no longer shares their preferences with you",
+    "noAlerts": "You have no active property alerts to share"
+  },
+  "questions": {
+    "notFound": "Question not found",
+    "answered": "This question has already been answered",
+    "tooLate": "The time to answer this question has passed",
+    "storyEnded": "The story has ended; you can only answer privately",
+    "required": "Enter your question",
+    "max": "The question can be up to {{max}} characters",
+    "answerRequired": "Enter the answer",
+    "answerMax": "The answer can be up to {{max}} characters",
+    "closed": "Questions are closed on this story",
+    "tooMany": "You sent many questions on this story, try again shortly"
+  },
+  "schedule": {
+    "badTime": "Invalid publishing time",
+    "tooSoon": "Choose a time at least 5 minutes from now",
+    "tooFar": "You can schedule up to 30 days ahead",
+    "tooMany": "You have 30 scheduled stories, which is the limit",
+    "notScheduled": "The story is not scheduled",
+    "publishing": "The story is being published now",
+    "published": "The story has already been published",
+    "failedTitle": "Your scheduled story couldn't be published",
+    "late": "Its publishing time passed more than 6 hours ago",
+    "unavailable": "Story scheduling isn't available for your account right now",
+    "account": "The account is suspended",
+    "approval": "The account isn't approved to publish",
+    "subscription": "Your company's subscription has ended",
+    "limit": "You reached the story limit at publishing time",
+    "listing": "Its linked ad is no longer available",
+    "priceDrop": "The ad no longer has a price drop",
+    "investment": "Its linked ad is no longer an active sale ad",
+    "audience": "No one in the chosen audience can see it anymore",
+    "original": "The original story was deleted before it went public",
+    "error": "Something went wrong while publishing"
+  },
+  "segments": {
+    "badRules": "Invalid segment rules",
+    "nameRequired": "The segment name is required",
+    "nameTooLong": "The segment name is too long",
+    "max": "You can create {{max}} segments at most",
+    "nameTaken": "A segment with this name already exists",
+    "notFound": "Segment not found"
+  },
+  "viewings": {
+    "noHours": "The ad's owner hasn't set viewing times yet",
+    "notASlot": "This time is not available",
+    "taken": "This time is no longer available",
+    "waiting": "You have a viewing request waiting for a reply"
+  },
+  "tour": {
+    "videoOnly": "A tour is for video stories only",
+    "tooMany": "12 stops at most",
+    "label": "A stop needs a name, 20 characters at most",
+    "time": "Invalid stop time",
+    "tooClose": "Stops must be at least a second apart"
+  }
+}

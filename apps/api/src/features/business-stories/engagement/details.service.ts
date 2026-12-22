@@ -20,15 +20,15 @@ export const DETAILS_REPEAT_MS = 60 * 1000;
 export const DETAILS_TEXT = {
   notFound: 'القصة غير موجودة',
   noListing: 'لا يوجد إعلان مرتبط بهذه القصة',
-  title: 'طلب تفاصيل',
-  wants: 'المطلوب',
-  note: 'ملاحظة',
-  phone: 'للتواصل',
+  title: 'طلب تفاصيل', // i18n-ok: the chat message's text
+  wants: 'المطلوب', // i18n-ok: the chat message's text
+  note: 'ملاحظة', // i18n-ok: the chat message's text
+  phone: 'للتواصل', // i18n-ok: the chat message's text
   topics: {
-    PRICE: 'السعر',
+    PRICE: 'السعر', // i18n-ok: the chat message's text
     LOCATION: 'الموقع',
-    VIEWING: 'المعاينة',
-    OTHER: 'أخرى',
+    VIEWING: 'المعاينة', // i18n-ok: the chat message's text
+    OTHER: 'أخرى', // i18n-ok: the chat message's text
   } satisfies Record<DetailsTopic, string>,
 };
 

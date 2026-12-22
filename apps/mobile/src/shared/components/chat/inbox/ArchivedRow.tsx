@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface ArchivedRowProps {
   // Archived chats with something unread
   unreadChats: number;
@@ -22,7 +24,7 @@ export default function ArchivedRow({ unreadChats, onPress }: ArchivedRowProps) 
           <Feather name="archive" size={18} color="#15304D" />
         </View>
         <Text className="font-cairo-semibold text-[14px] text-[#111111]">
-          المؤرشفة
+          {t('officeApp.ads.archived')}
         </Text>
       </View>
       {unreadChats > 0 && (

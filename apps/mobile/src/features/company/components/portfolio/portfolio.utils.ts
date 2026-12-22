@@ -1,12 +1,13 @@
 import type { MyCompanyProject } from '@/shared/api/company.service';
+import { t } from '@/shared/i18n';
 
 // «الترتيب حسب»: الكل keeps the server's order (newest first)
 export type PortfolioSort = 'ALL' | 'NEWEST' | 'OLDEST';
 
 export const PORTFOLIO_SORT_OPTIONS: { value: PortfolioSort; label: string }[] = [
-  { value: 'ALL', label: 'الكل' },
-  { value: 'NEWEST', label: 'الأحدث أولاً' },
-  { value: 'OLDEST', label: 'الأقدم أولاً' },
+  { value: 'ALL', label: t('common.all') },
+  { value: 'NEWEST', label: t('activity.sort.newest') },
+  { value: 'OLDEST', label: t('activity.sort.oldest') },
 ];
 
 /** The projects matching the search (title or description), in the sort picked. */
@@ -30,23 +31,23 @@ export function visibleProjects(
   );
 }
 
-const ARABIC_MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
+const MONTHS = [
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 
 /** «19 مايو 2025», for تاريخ الانشاء. */
 export function formatCreatedDate(iso: string): string {
   const d = new Date(iso);
-  return `${d.getDate()} ${ARABIC_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }

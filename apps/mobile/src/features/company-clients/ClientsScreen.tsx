@@ -17,6 +17,7 @@ import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_ALIGN, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -58,7 +59,7 @@ export default function ClientsScreen() {
 
   const added = (id: string, name: string) =>
     setToast({
-      message: `تم اضافة "${name}" الى قائمة عملائك بنجاح.`,
+      message: t('clients.addedToast', { name }),
       undo: () => void m.remove(id),
     });
 
@@ -73,7 +74,7 @@ export default function ClientsScreen() {
   const s = list.stats;
   return (
     <SafeAreaView className="flex-1 bg-[#F8F8F8]" edges={['top', 'left', 'right']}>
-      <ClientsHeader title="قائمة العملاء" onBack={() => router.back()} />
+      <ClientsHeader title={t('officeApp.more.clients')} onBack={() => router.back()} />
 
       <View className="h-[42px] flex-row items-center gap-2 px-4">
         <View className="h-[42px] flex-1 flex-row items-center gap-1.5 rounded-[64px] border-[0.5px] border-[#ECECEC] bg-white px-[14px]">
@@ -86,7 +87,7 @@ export default function ClientsScreen() {
             testID="clients-search"
             value={list.search}
             onChangeText={(t) => list.setSearch(latinDigits(t))}
-            placeholder="ابحث بالاسم، رقم الهاتف أو البريد..."
+            placeholder={t('clients.searchPlaceholder')}
             placeholderTextColor="#989898"
             autoCapitalize="none"
             textAlign={INPUT_ALIGN}
@@ -99,10 +100,10 @@ export default function ClientsScreen() {
             testID="clients-lists"
             activeOpacity={0.7}
             onPress={() => router.push('/client-lists' as never)}
-            accessibilityLabel="القوائم"
+            accessibilityLabel={t('clients.lists.title')}
             className="h-9 flex-row items-center justify-center rounded-full border-[0.5px] border-[#C5A36D] px-3"
           >
-            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">القوائم</Text>
+            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('clients.lists.title')}</Text>
           </TouchableOpacity>
         )}
         {/* Business Stories A2 «الشرائح الذكية» */}
@@ -111,10 +112,10 @@ export default function ClientsScreen() {
             testID="clients-segments"
             activeOpacity={0.7}
             onPress={() => router.push('/segments' as never)}
-            accessibilityLabel="الشرائح"
+            accessibilityLabel={t('bstories.segments.entry')}
             className="h-9 flex-row items-center justify-center rounded-full border-[0.5px] border-[#C5A36D] px-3"
           >
-            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">الشرائح</Text>
+            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('bstories.segments.entry')}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -152,14 +153,14 @@ export default function ClientsScreen() {
           <View className="flex-row gap-2">
             <StatCard
               testID="clients-stat-total"
-              label="إجمالي العملاء"
+              label={t('clients.stats.total')}
               value={String(s?.total ?? 0)}
               icon={require('@/assets/icons/clients/stat-total.svg')}
               tint="#E6E2EE"
             />
             <StatCard
               testID="clients-stat-new"
-              label="عملاء جدد هذا الشهر"
+              label={t('clients.stats.newThisMonth')}
               value={String(s?.newThisMonth ?? 0)}
               icon={require('@/assets/icons/clients/stat-new.svg')}
               tint="#EEE9E2"
@@ -168,7 +169,7 @@ export default function ClientsScreen() {
           <View className="flex-row gap-2">
             <StatCard
               testID="clients-stat-active"
-              label="لديهم طلبات نشطة"
+              label={t('clients.stats.withActive')}
               value={String(s?.withActiveRequests ?? 0)}
               icon={require('@/assets/icons/clients/stat-active.svg')}
               iconSize={12.8}
@@ -176,7 +177,7 @@ export default function ClientsScreen() {
             />
             <StatCard
               testID="clients-stat-external"
-              label="خارجيون"
+              label={t('clients.filter.external')}
               value={String(s?.external ?? 0)}
               icon={require('@/assets/icons/clients/stat-external.svg')}
               iconSize={16}
@@ -195,12 +196,12 @@ export default function ClientsScreen() {
             <View testID="clients-empty" className="items-center gap-1 py-10">
               <Text
                 style={TEXT_DIR} className="font-cairo-semibold text-[15px] text-[#111111]">
-                {list.isSearching ? 'لا توجد نتائج' : 'لا يوجد عملاء بعد'}
+                {list.isSearching ? t('officeApp.noResults') : t('clients.empty')}
               </Text>
               <Text className="text-center font-cairo text-[13px] text-[#6B6A6A]">
                 {list.isSearching
-                  ? 'جرّب كلمة بحث أو تصفية أخرى'
-                  : 'أضف من تعاملت معهم أو عميلاً من خارج التطبيق'}
+                  ? t('clients.emptySearchHint')
+                  : t('clients.emptyHint')}
               </Text>
             </View>
           ) : (
@@ -219,7 +220,7 @@ export default function ClientsScreen() {
       <BottomBar>
         <SheetButton
           testID="clients-add"
-          label="اضافة عميل"
+          label={t('clients.add')}
           onPress={() => {
             setAddOpen(true);
             addRef.current?.present();

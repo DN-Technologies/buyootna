@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
 import { hostProfileRoute } from '@/shared/hooks/properties/usePropertyActions';
+import { t } from '@/shared/i18n';
 import { useChatStore } from '@/shared/store/useChatStore';
 
 import ChatListItem from '../ChatListItem';
@@ -76,7 +77,7 @@ export default function InboxChatList({
     if ((chat.unreadCount ?? 0) > 0) {
       options.push({
         key: 'read',
-        label: 'تحديد كمقروءة',
+        label: t('chat.inbox.markRead'),
         icon: 'check-circle',
         onPress: () => void markRead(chat.id),
       });
@@ -84,14 +85,14 @@ export default function InboxChatList({
     if (profile) {
       options.push({
         key: 'profile',
-        label: 'عرض الملف',
+        label: t('chat.inbox.viewProfile'),
         icon: 'user',
         onPress: () => router.push(profile as never),
       });
     }
     options.push({
       key: 'open',
-      label: 'فتح المحادثة',
+      label: t('chat.inbox.open'),
       icon: 'message-circle',
       onPress: () => onOpen(chat.id),
     });

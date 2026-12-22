@@ -6,6 +6,7 @@ import {
   AppVersionTracker,
   clientBuildOf,
 } from './app-version-tracker.service';
+import { requestLanguage } from '../i18n/app-language';
 import { runWithRequestId } from './request-context';
 import { requestMetrics } from './request-metrics';
 
@@ -48,6 +49,7 @@ export class ObservabilityMiddleware implements NestMiddleware {
         typeof userAgent === 'string' ? userAgent.slice(0, 300) : undefined,
       // The app build, for the daily activity row (features/analytics)
       client: clientBuildOf(req.headers),
+      language: requestLanguage(req.headers),
     });
   }
 }

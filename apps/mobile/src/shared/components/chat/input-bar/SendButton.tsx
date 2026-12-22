@@ -1,6 +1,7 @@
 import { TouchableOpacity, View } from 'react-native';
 
 import { SendIcon } from '@/assets/icons/chat';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 interface SendButtonProps {
@@ -17,7 +18,7 @@ export default function SendButton({
   return (
     <TouchableOpacity
       testID="chat-send-button"
-      accessibilityLabel="إرسال"
+      accessibilityLabel={t('chat.send')}
       onPress={onPress}
       disabled={disabled}
       className="h-8 w-8 items-center justify-center"

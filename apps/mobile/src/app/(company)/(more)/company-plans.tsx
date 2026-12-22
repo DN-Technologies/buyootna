@@ -6,6 +6,7 @@ import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import CompanyPlanCard from '@/features/company/components/plans/CompanyPlanCard';
 import { useCompanyPlans } from '@/features/company/hooks/useCompanyPlans';
 import PlanCardSkeleton from '@/shared/components/skeletons/PlanCardSkeleton';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const formatDate = (iso: string) => {
@@ -31,7 +32,7 @@ function InAppPurchaseNotice({ endsAt }: { endsAt: string | null }) {
         className="font-cairo-medium leading-[22px] text-sm text-[#111111]"
         style={TEXT_DIR}
       >
-        لا يمكن الاشتراك أو تجديد الباقة من داخل التطبيق.
+        {t('companyApp.plans.notInApp')}
       </Text>
       {stillCovered && (
         <Text
@@ -39,7 +40,7 @@ function InAppPurchaseNotice({ endsAt }: { endsAt: string | null }) {
           className="font-cairo text-xs text-[#6B6A6A]"
           style={TEXT_DIR}
         >
-          اشتراكك الحالي سارٍ حتى {formatDate(endsAt)}.
+          {t('companyApp.plans.validUntil')} {formatDate(endsAt)}.
         </Text>
       )}
     </View>
@@ -62,7 +63,7 @@ export default function CompanyPlansScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" testID="company-plans-screen">
-      <CompanyFormHeader title="الباقات" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('officeApp.more.plans')} onBack={() => router.back()} />
 
       <ScrollView
         className="flex-1"
@@ -80,7 +81,7 @@ export default function CompanyPlansScreen() {
         ) : isError ? (
           <View className="items-center py-16" style={{ gap: 12 }}>
             <Text className="font-cairo-medium text-sm text-[#6B6A6A]">
-              تعذر تحميل الباقات
+              {t('companyApp.plans.loadFailed')}
             </Text>
             <TouchableOpacity
               testID="company-plans-retry"
@@ -88,7 +89,7 @@ export default function CompanyPlansScreen() {
               className="h-10 items-center justify-center rounded-full bg-[#15304D] px-6"
             >
               <Text className="font-cairo-semibold text-sm text-white">
-                إعادة المحاولة
+                {t('common.retry')}
               </Text>
             </TouchableOpacity>
           </View>

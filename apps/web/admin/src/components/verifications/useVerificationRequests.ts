@@ -16,6 +16,7 @@ import {
 } from '@/lib/admin-verifications'
 import { updateUserStatus } from '@/lib/admin-users'
 import { VerificationTableRow, VerificationTab } from './types'
+import { csvRow } from '@/lib/csv'
 
 const EMPTY_RESPONSE: AdminVerificationsResponse = {
   data: [],
@@ -294,19 +295,18 @@ export function useVerificationRequests() {
       selectedIds.length > 0
         ? rows.filter((r) => selectedIds.includes(r.id))
         : rows
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      ['الاسم,البريد الإلكتروني,نوع الحساب,الحالة,المرفقات,تاريخ الإرسال']
-        .concat(
-          selectedRows.map(
-            (r) =>
-              `"${r.name}","${r.email}","${r.accountType}","${r.status}","${r.attachmentsText}","${r.sentAt}"`,
-          ),
-        )
-        .join('\n')
-    const encodedUri = encodeURI(csvContent)
+    const csv = ['الاسم,البريد الإلكتروني,نوع الحساب,الحالة,المرفقات,تاريخ الإرسال']
+      .concat(
+        selectedRows.map((r) =>
+          csvRow([r.name, r.email, r.accountType, r.status, r.attachmentsText, r.sentAt]),
+        ),
+      )
+      .join('\n')
     const link = document.createElement('a')
-    link.setAttribute('href', encodedUri)
+    link.setAttribute(
+      'href',
+      URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' })),
+    )
     link.setAttribute('download', `verification_requests_${Date.now()}.csv`)
     document.body.appendChild(link)
     link.click()

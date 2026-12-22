@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { ViewingWindow } from '@/shared/api/viewings.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -104,7 +105,7 @@ export default function ViewingHoursScreen() {
       },
       {
         onSuccess: () => showAlert('', VIEWINGS_TEXT.saved),
-        onError: () => showAlert('تنبيه', VIEWINGS_TEXT.saveFailed),
+        onError: () => showAlert(t('common.notice'), VIEWINGS_TEXT.saveFailed),
       },
     );
   };

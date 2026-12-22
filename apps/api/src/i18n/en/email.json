@@ -1,0 +1,38 @@
+{
+  "login": {
+    "location": "Location",
+    "ip": "IP address",
+    "title": "New login to your account",
+    "intro": "Hello {{name}}, your account was just logged in to from a new device.",
+    "device": "Device",
+    "time": "Time",
+    "warning": "If this wasn't you, change your password now and remove this device from the active devices list in the app's settings.",
+    "footer": "If it was you, you can ignore this message.",
+    "subject": "New login to your Buyootna account"
+  },
+  "brand": "Buyootna",
+  "userFallback": "Buyootna user",
+  "identity": {
+    "editTitle": "Changes needed",
+    "editHeading": "Changes needed to your {{label}} details",
+    "editBody": "Please review and update your {{label}} details before verification can continue.",
+    "notes": "Review notes:",
+    "approvedTitle": "Your account type was approved",
+    "rejectedTitle": "Your account type was declined",
+    "approvedBody": "Your {{label}} account type request was approved, and you can now use it fully.",
+    "rejectedBody": "Unfortunately, your {{label}} account type request was declined. Please review your details and try again, or contact support.",
+    "reason": "Reason:"
+  },
+  "hello": "Hello {{name}},",
+  "footer": "Buyootna. All rights reserved.",
+  "label": {
+    "company": "company",
+    "office": "office"
+  },
+  "otp": {
+    "verifySubject": "Your email verification code - Buyootna",
+    "resetSubject": "Your password reset code - Buyootna",
+    "suspendSubject": "Your account deactivation code - Buyootna",
+    "changeSubject": "Your email verification code - Buyootna"
+  }
+}

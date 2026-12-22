@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { BACK_CHEVRON, FORWARD_CHEVRON } from '@/shared/utils/rtlText';
 
@@ -40,7 +41,7 @@ export default function StudioHighlightsRow({
   const manage = (highlight: StoryHighlight) =>
     showAlert(highlight.title, '', [
       {
-        text: 'تعديل',
+        text: t('stories.edit'),
         onPress: () =>
           router.push({
             pathname: '/stories/highlights/[id]',
@@ -48,23 +49,23 @@ export default function StudioHighlightsRow({
           } as never),
       },
       {
-        text: 'حذف المميزة',
+        text: t('stories.highlight.delete'),
         style: 'destructive',
         onPress: () =>
           showAlert(
-            'حذف المميزة؟',
-            'تبقى قصصها في الأرشيف ما دامت ضمن آخر 30 يوماً.',
+            t('chat.highlight.deleteTitle'),
+            t('chat.highlight.deleteBody'),
             [
-              { text: 'إلغاء', style: 'cancel' },
+              { text: t('common.cancel'), style: 'cancel' },
               {
-                text: 'حذف',
+                text: t('officeApp.delete'),
                 style: 'destructive',
                 onPress: () => remove.mutate(highlight.id),
               },
             ],
           ),
       },
-      { text: 'إلغاء', style: 'cancel' },
+      { text: t('common.cancel'), style: 'cancel' },
     ]);
 
   return (
@@ -77,7 +78,7 @@ export default function StudioHighlightsRow({
         <TouchableOpacity
           testID="studio-new-highlight"
           accessibilityRole="button"
-          accessibilityLabel="مميزة جديدة"
+          accessibilityLabel={t('chat.highlight.new')}
           activeOpacity={0.8}
           onPress={() => router.push('/stories/highlights/new' as never)}
           className="w-[72px] items-center"
@@ -90,7 +91,7 @@ export default function StudioHighlightsRow({
             <Feather name="plus" size={24} color={GOLD} />
           </View>
           <Text className="font-cairo-medium text-[12px] leading-[18px] text-[#111111]">
-            جديدة
+            {t('stories.highlight.newShort')}
           </Text>
         </TouchableOpacity>
       )}
@@ -115,8 +116,8 @@ export default function StudioHighlightsRow({
             <View className="flex-row" style={{ gap: 6 }}>
               {(
                 [
-                  [-1, BACK_CHEVRON, 'تقديم', i === 0],
-                  [1, FORWARD_CHEVRON, 'تأخير', i === highlights.length - 1],
+                  [-1, BACK_CHEVRON, t('stories.studio.moveEarlier'), i === 0],
+                  [1, FORWARD_CHEVRON, t('stories.studio.moveLater'), i === highlights.length - 1],
                 ] as const
               ).map(([by, icon, label, edge]) => (
                 <TouchableOpacity

@@ -79,7 +79,7 @@ export default function OwnerGovernorateCard({
           testID={`owner-governorate-${summary.governorateId}-count`}
           className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]"
         >
-          {summary.count} {t('activity.favorites.tab.properties')}
+          {t('common.count.properties', { count: summary.count })}
         </Text>
         <View className="flex-row items-center py-0.5" style={{ gap: 4 }}>
           <Image
@@ -87,7 +87,7 @@ export default function OwnerGovernorateCard({
             style={{ width: 8, height: 8 }}
           />
           <Text className="font-cairo-medium text-[13px] leading-[20px] text-[#111111]">
-            {summary.featuredCount} {t('officeApp.stats.featured')}
+            {t('common.count.featuredProperties', { count: summary.featuredCount })}
           </Text>
         </View>
       </View>
