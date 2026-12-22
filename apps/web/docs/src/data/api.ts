@@ -2950,5 +2950,246 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-api-errors",
     },
+    {
+      id: "api-messages-in-app-language-properties",
+      title: {
+        en: "API messages in the app's language: ads, favorites, alerts, reviews and reports",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الإعلانات والمفضلة والتنبيهات والتقييمات والبلاغات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5b, on top of 5a: an English app (X-App-Language: en) gets English errors, validation messages and success messages for posting, editing, renewing and archiving ads (including the Ministry of Commerce price rule and the plan's image limit), favorites, saved locations, alerts, reviews and their reactions, reports and blocking. Arabic is unchanged, and the coverage test now includes these folders.",
+        ar: "المرحلة 5، الجزء 5ب، فوق 5أ: يتلقى التطبيق الإنجليزي (X-App-Language: en) الأخطاء ورسائل التحقق ورسائل النجاح بالإنجليزية في نشر الإعلانات وتعديلها وتجديدها وأرشفتها (ومنها قاعدة وزارة التجارة للسعر وحد صور الباقة)، والمفضلة، والمواقع المحفوظة، والتنبيهات، والتقييمات وتفاعلاتها، والبلاغات، والحظر. والعربية كما هي، واختبار التغطية يشمل هذه المجلدات الآن.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: publishing an ad with «حد» in its price, or with more images than the plan allows, explains why in English, with the plan name and number.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: نشر إعلان فيه «حد» في السعر، أو بصور أكثر مما تسمح به الباقة، يشرح السبب بالإنجليزية مع اسم الباقة والعدد.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): add and remove a favorite, save an 11th location, delete an alert, report your own ad.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أضف مفضلة واحذفها، واحفظ موقعاً حادي عشر، واحذف تنبيهاً، وأبلغ عن إعلانك.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-2",
+    },
+    {
+      id: "api-messages-in-app-language-business",
+      title: {
+        en: "API messages in the app's language: companies, offices, providers, invoices and payments",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الشركات والمكاتب والمزودون والفواتير والدفع",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5c, on top of 5b: an English app gets English messages for quote requests and offers, company invoices, services and projects, office services, individual service providers (the identity check and its photos), service invoices, the client book, payments and discount codes, plans, subscriptions and notifications. A message listing what is missing («services, service areas») or naming a photo translates each part. The coverage test also finds messages kept in constant objects (DISCOUNT_ERRORS, …_TEXT). Arabic is unchanged.",
+        ar: "المرحلة 5، الجزء 5ج، فوق 5ب: يتلقى التطبيق الإنجليزي رسائل إنجليزية لطلبات عروض الأسعار والعروض، وفواتير الشركات وخدماتها ومشاريعها، وخدمات المكاتب، ومزودي الخدمة الأفراد (تحقق الهوية وصوره)، وفواتير الخدمات، وسجل العملاء، والدفع وأكواد الخصم، والباقات، والاشتراكات، والإشعارات. والرسالة التي تعدد ما ينقص («الخدمات، مناطق الخدمة») أو تسمي صورة تُترجم أجزاؤها. ويجد اختبار التغطية أيضاً الرسائل المحفوظة في كائنات ثابتة (DISCOUNT_ERRORS و…_TEXT). والعربية كما هي.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: an expired discount code, a provider sending an incomplete request, and an invoice whose due date is before its issue date each explain the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: كود خصم منتهٍ، ومزود يرسل طلباً ناقصاً، وفاتورة تاريخ استحقاقها قبل إصدارها، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): apply a wrong discount code at checkout; as a provider, send the request without service areas; as a company, issue an invoice with the due date before the issue date.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أدخل كود خصم خاطئاً عند الدفع؛ وبحساب مزود أرسل الطلب دون مناطق خدمة؛ وبحساب شركة أصدر فاتورة تاريخ استحقاقها قبل إصدارها.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-3",
+    },
+    {
+      id: "api-messages-in-app-language-stories-chat",
+      title: {
+        en: "API messages in the app's language: stories and chat",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: القصص والمحادثات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5d, on top of 5c: an English app gets English messages for posting stories and highlights (upload, limits, early access) and for chat (attachments and their limits, archiving, offers and viewing appointments). Arabic is unchanged. The one chat message sent over the live connection («تعذر إرسال الرسالة عبر الخادم») stays Arabic until the socket knows the app's language.",
+        ar: "المرحلة 5، الجزء 5د، فوق 5ج: يتلقى التطبيق الإنجليزي رسائل إنجليزية لنشر القصص والمميزة (الرفع والحدود والوصول المبكر) وللمحادثات (المرفقات وحدودها، والأرشفة، والعروض ومواعيد المعاينة). والعربية كما هي. وتبقى رسالة المحادثة الوحيدة المرسلة عبر الاتصال المباشر («تعذر إرسال الرسالة عبر الخادم») بالعربية حتى يعرف الاتصال لغة التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: sending 11 files, a file over the size limit, or an appointment in the past each explains the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: إرسال 11 ملفاً، أو ملف أكبر من الحد، أو موعد في الماضي، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): in a chat send too many files and propose a viewing in the past; as a company post a story with a 201-character caption.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): في محادثة أرسل ملفات أكثر من المسموح واقترح معاينة في الماضي؛ وبحساب شركة انشر قصة بوصف من 201 حرف.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-4",
+    },
+    {
+      id: "api-push-in-device-language",
+      title: {
+        en: "Pushes and the notifications list in each device's app language",
+        ar: "الإشعارات الفورية وقائمة الإشعارات بلغة التطبيق في كل جهاز",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5e. Each signed-in device now has its app language (Session.language, a new nullable column), saved when the app registers its push token, which it does on every start, so a language switch is picked up. A push goes to each device in its language: one account with an Arabic phone and an English phone gets the same notification in Arabic on one and English on the other. Covered: new quote requests and replies, service invoices (issued, paid, cancelled), verification and licence renewal, office ads about to expire, a login from a new device and the viewing reminder. Names, invoice numbers and typed text stay as they are; chat message pushes are not translated. The notifications list answers an English app in English; stored notifications stay Arabic. Devices that never sent a language, and older apps, get Arabic as before.",
+        ar: "المرحلة 5، الجزء 5هـ. صار لكل جهاز مسجل لغة تطبيقه (Session.language، عمود جديد يقبل الفراغ)، تُحفظ حين يسجل التطبيق رمز الإشعارات، وهو يفعل ذلك عند كل تشغيل، فيُلتقط تغيير اللغة. ويصل الإشعار إلى كل جهاز بلغته: الحساب الواحد على هاتف عربي وآخر إنجليزي يتلقى الإشعار نفسه بالعربية على الأول وبالإنجليزية على الثاني. ويشمل ذلك طلبات عروض الأسعار الجديدة والردود، وفواتير الخدمات (الإصدار والدفع والإلغاء)، والتوثيق وتجديد الرخصة، وإعلانات المكاتب التي تقترب من الانتهاء، والدخول من جهاز جديد، وتذكير المعاينة. والأسماء وأرقام الفواتير والنص المكتوب كما هي؛ ولا تُترجم إشعارات رسائل المحادثة. وقائمة الإشعارات تجيب التطبيق الإنجليزي بالإنجليزية؛ وتبقى الإشعارات المحفوظة بالعربية. والأجهزة التي لم ترسل لغة، والإصدارات الأقدم، تتلقى العربية كما كانت.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "One account on two phones, one in English and one in Arabic: a new login from a third device shows «Login from a new device» on the English phone and «تسجيل دخول من جهاز جديد» on the Arabic one.",
+          "Switching the app to English and back changes the next push's language.",
+          "The notifications list in the English app reads in English; in Arabic it reads as before.",
+        ],
+        ar: [
+          "حساب واحد على هاتفين، أحدهما بالإنجليزية والآخر بالعربية: الدخول من جهاز ثالث يظهر «Login from a new device» على الهاتف الإنجليزي و«تسجيل دخول من جهاز جديد» على العربي.",
+          "تبديل التطبيق إلى الإنجليزية ثم العودة يغيّر لغة الإشعار التالي.",
+          "قائمة الإشعارات في التطبيق الإنجليزي بالإنجليزية؛ وفي العربية كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: sign one account in on two phones, switch one to English, then log in from a third device and compare the pushes; as a company, issue an invoice to that account.",
+          "Automated: push.service.spec, devices.service.spec, notifications.controller.language.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: سجّل حساباً واحداً على هاتفين، وبدّل أحدهما إلى الإنجليزية، ثم ادخل من جهاز ثالث وقارن الإشعارات؛ وبحساب شركة أصدر فاتورة لذلك الحساب.",
+          "آلياً: push.service.spec وdevices.service.spec وnotifications.controller.language.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-push-language",
+    },
+    {
+      id: "api-email-sms-in-app-language",
+      title: {
+        en: "Emails and the code SMS in the app's language",
+        ar: "الرسائل البريدية ورسالة الرمز النصية بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5f. The verification-code SMS follows the language of the app that asked for it: an English app gets «Your Buyootna verification code: …», and Twilio Verify is asked for English too. The same goes for the email subjects of the verification, password-reset, deactivation and email-change codes; their bodies were already English and are unchanged. The new-device login email is fully in English, left to right, when that login was from an English app. The emails an admin's decision sends (verification approved or declined, changes needed) use the language of the user's last-used device, not the admin's. Names, places and an admin's typed notes stay as written. Arabic apps, and anything without a language, are unchanged.",
+        ar: "المرحلة 5، الجزء 5و. رسالة رمز التحقق النصية تتبع لغة التطبيق الذي طلبها: التطبيق الإنجليزي يتلقى «Your Buyootna verification code: …»، ويُطلب من Twilio Verify الإنجليزية كذلك. ومثلها عناوين رسائل رموز التحقق وإعادة تعيين كلمة المرور والتعطيل وتغيير البريد؛ أما نصوصها فكانت بالإنجليزية أصلاً ولم تتغير. ورسالة الدخول من جهاز جديد كاملة بالإنجليزية ومن اليسار إلى اليمين إذا كان الدخول من تطبيق إنجليزي. والرسائل التي يرسلها قرار المشرف (قبول التوثيق أو رفضه، وطلب التعديل) بلغة آخر جهاز استخدمه المستخدم، لا بلغة المشرف. والأسماء والأماكن وملاحظات المشرف المكتوبة كما هي. والتطبيقات العربية، وكل ما ليس له لغة، دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the app in English, asking for a login code sends the SMS in English; in Arabic it is as before.",
+          "Logging in from a new device with the app in English sends the new-device email in English, left to right.",
+          "A company whose app is in English gets the admin's «changes needed» email in English, with the admin's notes as typed.",
+        ],
+        ar: [
+          "والتطبيق بالإنجليزية، طلب رمز الدخول يرسل الرسالة النصية بالإنجليزية؛ وبالعربية كما كانت.",
+          "الدخول من جهاز جديد والتطبيق بالإنجليزية يرسل رسالة الجهاز الجديد بالإنجليزية ومن اليسار إلى اليمين.",
+          "الشركة التي تطبيقها بالإنجليزية تتلقى رسالة المشرف «مطلوب تعديل» بالإنجليزية، وملاحظات المشرف كما كتبها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS, a number on MESSAGING_ALLOWLIST: switch to English, log out, ask for a code; then log in on a second phone and read the email.",
+          "Admin portal: request changes on a test company whose app is in English, then check its email.",
+          "Automated: email-language.spec, admin-identity.service.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS، ورقم ضمن MESSAGING_ALLOWLIST: بدّل إلى الإنجليزية، واخرج، واطلب رمزاً؛ ثم ادخل من هاتف ثانٍ واقرأ البريد.",
+          "لوحة المشرف: اطلب تعديلاً على شركة تجريبية تطبيقها بالإنجليزية، ثم افحص بريدها.",
+          "آلياً: email-language.spec وadmin-identity.service.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-email-sms",
+    },
+    {
+      id: "api-plans-in-app-language",
+      title: {
+        en: "Plans in the app's language, with an English name set in admin",
+        ar: "الباقات بلغة التطبيق، مع اسم إنجليزي يُضبط من لوحة المشرف",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads plans in English: individual and office plans (GET /plans), company plans (GET /company-plans), the company's current plan and its plan history. Names, feature lines («Up to 15 property photos.», «17 regular ads.») and badges («Recommended», «Most popular») come from src/i18n plans.json. An admin can give a plan its own English name in «الباقات والأسعار» › edit › «اسم الباقة بالإنجليزية (اختياري)» (Plan.nameEn, a new nullable column); when it's empty, English apps get the English of the Arabic name, or the Arabic as written if it's a new name. Arabic apps are unchanged.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي الباقات بالإنجليزية: باقات الأفراد والمكاتب (GET /plans)، وباقات الشركات (GET /company-plans)، والباقة الحالية للشركة وسجل باقاتها. الأسماء وأسطر المزايا («Up to 15 property photos.»، «17 regular ads.») والشارات («Recommended»، «Most popular») من src/i18n plans.json. ويمكن للمشرف أن يضع للباقة اسماً إنجليزياً خاصاً في «الباقات والأسعار» › تعديل › «اسم الباقة بالإنجليزية (اختياري)» (Plan.nameEn، عمود جديد يقبل الفراغ)؛ وإن تُرك فارغاً يتلقى التطبيق الإنجليزي ترجمة الاسم العربي، أو الاسم العربي كما هو إن كان اسماً جديداً. والتطبيقات العربية دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, «Plans» shows Regular / Silver / Gold with English lines and badges; office and company plans too.",
+          "Setting «Silver Plus» as the English name in admin shows «Silver Plus» in the English app and «الفضية» in the Arabic one; clearing it shows «Silver» again.",
+          "Arabic apps read every plan as before.",
+        ],
+        ar: [
+          "بالإنجليزية تُظهر «الباقات» Regular / Silver / Gold بأسطر وشارات إنجليزية؛ وباقات المكاتب والشركات كذلك.",
+          "وضع «Silver Plus» اسماً إنجليزياً في لوحة المشرف يظهر «Silver Plus» في التطبيق الإنجليزي و«الفضية» في العربي؛ ومسحه يعيد «Silver».",
+          "التطبيقات العربية تقرأ كل باقة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: open the plans as an individual, an office and a company in English; then edit a plan's English name in the dev admin portal and reopen.",
+          "Automated: plan-language.spec (every seeded plan text and every line the admin editor builds has English).",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: افتح الباقات بحساب فرد ومكتب وشركة بالإنجليزية؛ ثم عدّل الاسم الإنجليزي لباقة في لوحة المشرف على خادم التطوير وأعد الفتح.",
+          "آلياً: plan-language.spec (لكل نص باقة مزروع ولكل سطر يبنيه محرر المشرف ترجمة إنجليزية).",
+        ],
+      },
+      updatedIn: "feat/i18n-admin-english",
+    },
+    {
+      id: "api-messages-in-app-language-business-stories",
+      title: {
+        en: "API messages in the app's language: business stories",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: قصص الأعمال",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, business stories. An English app (X-App-Language: en) gets the business-story errors and checks in English: audiences, client lists and segments, polls, questions and answers, scheduling (including why a scheduled story couldn't be published), viewings, investment and price-drop stories, and early access. Their pushes are sent in each device's language too: someone interested, new questions, an answer, shared preferences and an expired ad with an active story. Texts that become a chat message (a details request, a private answer) stay in Arabic as before. features/business-stories is now in the coverage check, so a new message there needs its English.",
+        ar: "المرحلة 5، قصص الأعمال. يتلقى التطبيق الإنجليزي (X-App-Language: en) أخطاء قصص الأعمال ورسائل التحقق فيها بالإنجليزية: الجماهير وقوائم العملاء والشرائح، والاستطلاعات، والأسئلة والأجوبة، والجدولة (ومنها سبب تعذر نشر قصة مجدولة)، والمعاينات، وقصص الاستثمار وتخفيض السعر، والوصول المبكر. وتصل إشعاراتها بلغة كل جهاز كذلك: مهتم جديد، وأسئلة جديدة، وجواب، ومشاركة التفضيلات، وإعلان منتهٍ له قصة نشطة. والنصوص التي تصير رسالة محادثة (طلب تفاصيل، جواب خاص) تبقى بالعربية كما كانت. وصار features/business-stories ضمن فحص التغطية، فكل رسالة جديدة فيه تحتاج ترجمتها الإنجليزية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: scheduling a story 2 minutes ahead says «Choose a time at least 5 minutes from now»; a poll with one option says «Add at least two options».",
+          "A business whose app is in English gets «New question» when a client asks on its story.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "بالإنجليزية: جدولة قصة بعد دقيقتين تقول «Choose a time at least 5 minutes from now»؛ واستطلاع بخيار واحد يقول «Add at least two options».",
+          "النشاط التجاري الذي تطبيقه بالإنجليزية يتلقى «New question» حين يسأل عميل على قصته.",
+          "بالعربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, business-stories and english-language on TESTERS: as a company in English, schedule a story too soon, make a one-option poll and create two lists with the same name; from a second account ask a question on its story.",
+          "Automated: api-text.coverage.spec (features/business-stories), api-text.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وbusiness-stories وenglish-language على TESTERS: بحساب شركة بالإنجليزية جدول قصة في وقت قريب جداً، وأنشئ استطلاعاً بخيار واحد، وقائمتين بالاسم نفسه؛ ومن حساب ثانٍ اسأل على قصتها.",
+          "آلياً: api-text.coverage.spec (features/business-stories) وapi-text.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-stories",
+    },
   ],
 };

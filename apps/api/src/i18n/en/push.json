@@ -1,0 +1,64 @@
+{
+  "quote": {
+    "newTitle": "New quote request",
+    "sentToYou": "{{client}} sent you a request: «{{request}}»",
+    "posted": "{{client}} posted a request: «{{request}}»",
+    "replyTitle": "New reply to your request",
+    "replied": "{{company}} replied to your request «{{request}}»",
+    "aClient": "A client"
+  },
+  "invoice": {
+    "issuedTitle": "New service invoice",
+    "paidTitle": "Invoice payment confirmed",
+    "cancelledTitle": "An invoice was cancelled",
+    "issued": "{{company}} issued invoice {{invoiceNo}}",
+    "paid": "{{company}} confirmed the payment of invoice {{invoiceNo}}",
+    "cancelled": "{{company}} cancelled invoice {{invoiceNo}}"
+  },
+  "verification": {
+    "reviewTitle": "Your {{own}} verification details need updating",
+    "reviewBodyReason": "After Buyootna's admins reviewed your request, some details need updating to finish verification.{{reason}}",
+    "reviewBody": "After Buyootna's admins reviewed your request, some details need updating to finish verification.",
+    "verifiedTitle": "Your account is verified",
+    "verifiedBody": "Your licence details were checked and your account approved."
+  },
+  "own": {
+    "office": "office",
+    "company": "company"
+  },
+  "renewal": {
+    "title": "Renew your {{own}}'s licence to stay verified",
+    "body": "The licence of your {{own}} registered on Buyootna expires soon. Please renew it and send the new copy before it expires to keep the Verified badge on your {{own}}'s profile."
+  },
+  "adExpiry": {
+    "oneTitle": "Your ad expires soon",
+    "oneBody": "One of your ads expires in 3 days. You can republish it from Archived after it expires.",
+    "manyTitle": "Your ads expire soon",
+    "manyBody": "Ads expiring in 3 days: {{count}}. You can republish them from Archived after they expire."
+  },
+  "login": {
+    "newDeviceTitle": "Login from a new device"
+  },
+  "viewing": {
+    "reminderTitle": "Viewing appointment reminder"
+  },
+  "stories": {
+    "interestTitle": "Interested in your story",
+    "interestOne": "{{name}} is interested in your story",
+    "interestManyTitle": "Interested in your stories",
+    "interestMany": "{{count}} new people interested in your stories",
+    "expiredListingTitle": "An ad with an active story expired",
+    "expiredListingBody": "Your ad expired but its story is still active. Republish the ad or delete the story.",
+    "preferencesTitle": "A client shared their preferences with you",
+    "preferencesShared": "{{name}} shared their saved searches with you",
+    "preferencesSharedNew": "{{name}} shared their saved searches with you. Look at them and decide whether to add them to your client list",
+    "questionTitle": "New question",
+    "questionBody": "You got a question on your story",
+    "questionsTitle": "New questions",
+    "questionsBody": "{{count}} new questions on your stories",
+    "answeredTitle": "Your question was answered",
+    "answeredBody": "{{business}} answered your question on their story",
+    "campaignStartedTitle": "Your campaign started",
+    "campaignEndedTitle": "Your campaign ended"
+  }
+}

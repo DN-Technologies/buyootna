@@ -1,0 +1,10 @@
+{
+  "cantReportSelf": "You can't report your own account",
+  "sent": "Your report was sent and the support team will review it",
+  "storyNotFound": "Story not found",
+  "videoNotFound": "Video not found",
+  "commentNotFound": "Comment not found",
+  "adNotFound": "Ad not found",
+  "cantReportOwnAd": "You can't report your own ad",
+  "cantReportOwnReview": "You can't report your own review"
+}

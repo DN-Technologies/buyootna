@@ -1,0 +1,10 @@
+{
+  "invalidTab": "Invalid favorites type",
+  "propertyNotFound": "The property doesn't exist or was deleted",
+  "propertyRemoved": "The property was removed from favorites",
+  "propertyAdded": "The property was added to favorites",
+  "cantFavoriteSelf": "You can't add your own account to favorites",
+  "businessNotFound": "Company or office not found",
+  "removed": "Removed from favorites",
+  "added": "Added to favorites"
+}

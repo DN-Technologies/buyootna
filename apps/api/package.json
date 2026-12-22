@@ -22,6 +22,7 @@
     "docs:set-password": "ts-node -r tsconfig-paths/register src/scripts/docs-set-password.ts",
     "testing:set-password": "ts-node -r tsconfig-paths/register src/scripts/testing-set-password.ts",
     "pulse:demo": "ts-node -r tsconfig-paths/register src/scripts/pulse-demo.ts",
+    "beta:demo": "ts-node -r tsconfig-paths/register src/scripts/beta-demo.ts",
     "reserved-names:report": "ts-node -r tsconfig-paths/register src/scripts/reserved-names-report.ts",
     "seed:draft": "ts-node prisma/seeds/seed-draft.ts",
     "db:push": "prisma db push --schema=prisma",

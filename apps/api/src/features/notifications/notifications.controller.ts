@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Headers,
   Param,
   Patch,
   UseGuards,
@@ -22,6 +23,9 @@ import {
   UnreadCountResponseDto,
 } from './dto/notification-response.dto';
 import { BadgeService } from '../../core/push/badge.service';
+import type { IncomingHttpHeaders } from 'http';
+import { apiText } from '../../core/i18n/api-text';
+import { requestLanguage } from '../../core/i18n/app-language';
 
 @ApiTags('Notifications')
 @ApiAuth()
@@ -37,8 +41,20 @@ export class NotificationsController {
   @ApiOperation({ summary: "List all of the current user's notifications" })
   @ApiResponse({ status: 200, type: [NotificationResponseDto] })
   @ApiCommonErrors()
-  async findAll(@CurrentUser() reqUser: RequestUser) {
-    return this.notificationsService.findAllForUser(reqUser.userId);
+  async findAll(
+    @CurrentUser() reqUser: RequestUser,
+    @Headers() headers: IncomingHttpHeaders,
+  ) {
+    const list = await this.notificationsService.findAllForUser(reqUser.userId);
+    if (requestLanguage(headers) !== 'en') return list;
+    // Stored in Arabic; an English app reads the API's own texts in English
+    // (names and typed text stay as they are)
+    const text = apiText();
+    return list.map((n) => ({
+      ...n,
+      title: text.toEnglish(n.title),
+      body: text.toEnglish(n.body),
+    }));
   }
 
   @Get('unread-count')

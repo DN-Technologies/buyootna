@@ -10,6 +10,12 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      beta_demo:
+        description: 'After the deploy: add (seed) or remove (clear) the Beta demo data (5 companies, 5 offices, 20 ads)'
+        type: choice
+        options: [none, seed, clear]
+        default: none
 
 # One deploy at a time; a newer merge waits for the running one
 concurrency:
@@ -52,11 +58,12 @@ jobs:
           # job; the server logs out right after pulling
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
+          BETA_DEMO: ${{ inputs.beta_demo || 'none' }}
         with:
           host: ${{ secrets.DEV_SSH_HOST }}
           username: ${{ secrets.DEV_SSH_USER }}
           key: ${{ secrets.DEV_SSH_KEY }}
-          envs: TAG,GHCR_TOKEN,GHCR_USER
+          envs: TAG,GHCR_TOKEN,GHCR_USER,BETA_DEMO
           command_timeout: 30m
           script: |
             set -eu
@@ -104,6 +111,10 @@ jobs:
             # on the server then uses the running images
             echo "TAG=$TAG" > .env
             echo "$(date -u +%FT%TZ) $TAG" >> deploys.log
+            # Optional Beta demo data (apps/api/src/scripts/beta-demo.ts)
+            case "${BETA_DEMO:-none}" in
+              seed|clear) docker compose run --rm api node dist/src/scripts/beta-demo.js "$BETA_DEMO" ;;
+            esac
             # Only Buyootna's own old images: the server is shared, so never
             # a global prune. Keeps the running and the previous tags.
             docker images --format '{{.Repository}}:{{.Tag}}' \

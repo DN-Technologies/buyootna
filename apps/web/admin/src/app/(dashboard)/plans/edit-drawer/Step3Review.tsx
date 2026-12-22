@@ -36,6 +36,11 @@ export default function Step3Review({ formState, plan }: Step3ReviewProps) {
         <h3 className="text-[18px] font-bold text-[#111111]">
           {formState.planName}
         </h3>
+        {formState.planNameEn.trim() && (
+          <span dir="ltr" className="text-[13px] font-medium text-[#6B6A6A]">
+            {formState.planNameEn.trim()}
+          </span>
+        )}
         <span className="text-[14px] font-bold text-[#6B6A6A]">
           {formState.planPrice}
         </span>
