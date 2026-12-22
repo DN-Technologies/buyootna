@@ -24,6 +24,8 @@ export class DevicesService {
     userId: string,
     sessionId: string | undefined,
     token: string | null,
+    // The app language on this device: its pushes are sent in it
+    language?: 'ar' | 'en',
   ): Promise<{ success: boolean }> {
     if (!sessionId) {
       // Tokens issued before sessions existed carry no sid to attach to
@@ -39,7 +41,7 @@ export class DevicesService {
     }
     const { count } = await this.prisma.session.updateMany({
       where: { id: sessionId, userId },
-      data: { pushToken: token },
+      data: { pushToken: token, ...(language ? { language } : {}) },
     });
     return { success: count > 0 };
   }

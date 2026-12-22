@@ -115,6 +115,13 @@ most screens are still Arabic only and the choice is behind the
   translated, never data. In a folder listed in
   `api-text.coverage.spec.ts`, a new Arabic message without its entry fails
   the API tests.
+- **Pushes and the notifications list** follow each device: the app's
+  `PATCH /devices/current/push-token` (on every start, so after a language
+  switch too) saves `Session.language`, and `PushService` sends an English
+  device the push's title and body through the same lookup. Stored
+  notifications stay Arabic; `GET /notifications` answers an English app in
+  English. Push texts live in `src/i18n/*/push.json`. Chat pushes (a name and
+  what was typed) are not translated.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
