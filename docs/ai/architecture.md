@@ -130,6 +130,11 @@ most screens are still Arabic only and the choice is behind the
   `userLanguage()` (core/i18n), from their last-used device. Templates keep
   their Arabic and wrap it in `textIn(lng)`; `emailLayout()` turns them left
   to right. Texts: `src/i18n/*/email.json`, `sms.json`.
+- **Plans** (`GET /plans`, `/company-plans`, `/company-subscriptions/me`
+  and history) go through `planInLanguage()` (core/i18n): an admin's
+  `Plan.nameEn` when set, else the lookup (`plans.json`) for names, feature
+  lines and badges. Feature lines come from the admin editor's fixed
+  patterns, so a new pattern needs its English in `plans.json`.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
