@@ -16,6 +16,10 @@ export interface JwtPayload {
   // Set only on special-purpose tokens signed with the same secret (the
   // reactivation ticket); those must never authenticate a request
   kind?: string;
+  // The admin portal's 8-hour token (POST /admin/session); twoStep: the
+  // admin passed 2-step when it was issued
+  portal?: 'admin';
+  twoStep?: boolean;
 }
 
 export interface RequestUser {
@@ -23,6 +27,8 @@ export interface RequestUser {
   identityId: string;
   identityType: IdentityType;
   sessionId?: string;
+  // Set only for the admin portal's token
+  adminPortal?: { twoStep: boolean };
   user: Omit<User, 'password'>;
   identity: Identity & {
     individualData?: {
@@ -155,6 +161,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       identityId: identity.id,
       identityType: identity.type,
       sessionId: payload.sid,
+      ...(payload.portal === 'admin' && user.isAdmin
+        ? { adminPortal: { twoStep: payload.twoStep === true } }
+        : {}),
       user: userWithoutPassword,
       identity,
     };

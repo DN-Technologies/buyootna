@@ -88,6 +88,7 @@ export class AdminAccessService {
         phone: true,
         isAdmin: true,
         createdAt: true,
+        adminTwoStep: { select: { enabledAt: true } },
         adminRoleAssignments: {
           select: {
             grantedAt: true,
@@ -122,6 +123,7 @@ export class AdminAccessService {
         .map((a) => ({ ...a.role, grantedAt: a.grantedAt.toISOString() }))
         .sort((a, b) => a.key.localeCompare(b.key)),
       lastSignInAt: lastSignIn.get(u.id) ?? null,
+      twoStepEnabled: !!u.adminTwoStep?.enabledAt,
     }));
   }
 

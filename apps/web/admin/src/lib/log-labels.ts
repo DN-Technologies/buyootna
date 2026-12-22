@@ -81,6 +81,12 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   ADMIN_ROLES_CHANGED: 'تغيير أدوار مشرف',
   USER_DELETED: 'حذف حساب',
   ADMIN_ROLES_SEEDED: 'إنشاء الأدوار (المالك لكل مشرف حالي)',
+  ADMIN_PORTAL_SESSION_STARTED: 'دخول لوحة التحكم',
+  ADMIN_TWO_STEP_ENABLED: 'تفعيل التحقق بخطوتين',
+  ADMIN_TWO_STEP_FAILED: 'رمز تحقق بخطوتين خاطئ',
+  ADMIN_TWO_STEP_RESET: 'إعادة ضبط التحقق بخطوتين',
+  ADMIN_BACKUP_CODE_USED: 'استخدام رمز احتياطي',
+  ADMIN_BACKUP_CODES_RENEWED: 'رموز احتياطية جديدة',
   DISCOUNT_CODE_CREATED: 'إضافة كود خصم',
   DISCOUNT_CODE_UPDATED: 'تعديل كود خصم',
 }

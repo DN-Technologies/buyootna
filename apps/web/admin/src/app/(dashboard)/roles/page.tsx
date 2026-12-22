@@ -12,6 +12,7 @@ import {
   fetchAdminTeam,
   setAdminRoles,
 } from '@/lib/admin-access'
+import { errorMessage, resetAdminTwoStep } from '@/lib/admin-two-step'
 
 const AREA_LABEL: Record<string, string> = {
   dashboard: 'لوحة التحكم',
@@ -101,9 +102,25 @@ export default function TeamPage() {
           <TeamTable
             team={team}
             canManage={canManage}
+            myId={me?.userId ?? null}
             onEdit={(member) => {
               setToast(null)
               setEditing(member)
+            }}
+            onResetTwoStep={async (member) => {
+              const name = member.name || member.email || member.phone || member.id
+              const reason = window.prompt(
+                `إعادة ضبط التحقق بخطوتين لـ “${name}”؟ سيُطلب منه إعداده من جديد عند دخوله التالي. اكتب السبب (يُحفظ في سجل العمليات):`,
+              )
+              if (reason === null) return
+              setToast(null)
+              try {
+                await resetAdminTwoStep(member.id, reason)
+                setToast(`تمت إعادة ضبط التحقق بخطوتين لـ “${name}”.`)
+                load()
+              } catch (err) {
+                setError(errorMessage(err, 'تعذرت إعادة ضبط التحقق بخطوتين.'))
+              }
             }}
           />
           <RolesList roles={roles} />
@@ -129,11 +146,15 @@ export default function TeamPage() {
 function TeamTable({
   team,
   canManage,
+  myId,
   onEdit,
+  onResetTwoStep,
 }: {
   team: AdminTeamMember[]
   canManage: boolean
+  myId: string | null
   onEdit: (member: AdminTeamMember) => void
+  onResetTwoStep: (member: AdminTeamMember) => void
 }) {
   if (team.length === 0) {
     return (
@@ -157,6 +178,7 @@ function TeamTable({
               <th className="p-4">المشرف</th>
               <th className="p-4">الأدوار</th>
               <th className="p-4">آخر دخول</th>
+              <th className="p-4">التحقق بخطوتين</th>
               {canManage && <th className="p-4" />}
             </tr>
           </thead>
@@ -193,6 +215,13 @@ function TeamTable({
                   )}
                 </td>
                 <td className="p-4 text-[#6B6A6A]">{formatDateTime(member.lastSignInAt)}</td>
+                <td className="p-4">
+                  {member.twoStepEnabled ? (
+                    <span className="text-[#067647] font-semibold">مفعّل</span>
+                  ) : (
+                    <span className="text-[#6B6A6A]">غير مفعّل</span>
+                  )}
+                </td>
                 {canManage && (
                   <td className="p-4">
                     {member.isAdmin && (
@@ -202,6 +231,15 @@ function TeamTable({
                         className="h-9 px-3 rounded-xl border border-[#ECECEC] text-[13px] font-semibold hover:bg-[#F8F9FA]"
                       >
                         تعديل الأدوار
+                      </button>
+                    )}
+                    {member.isAdmin && member.twoStepEnabled && member.id !== myId && (
+                      <button
+                        type="button"
+                        onClick={() => onResetTwoStep(member)}
+                        className="h-9 px-3 ms-2 rounded-xl border border-[#ECECEC] text-[13px] font-semibold text-[#B42318] hover:bg-red-50"
+                      >
+                        إعادة ضبط التحقق بخطوتين
                       </button>
                     )}
                   </td>

@@ -68,3 +68,22 @@ model AdminAuditEvent {
   @@index([targetUserId, at])
   @@index([targetType, targetId])
 }
+
+// An admin's 2-step sign-in (authenticator app, Super Admin plan P0-3).
+// enabledAt null: set-up started, not confirmed yet. The secret is
+// encrypted (two-step-crypto.ts); backup codes are stored as SHA-256 hashes,
+// and a used one is removed.
+model AdminTwoStep {
+  userId           String    @id
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  secret           String
+  enabledAt        DateTime?
+  backupCodeHashes String[]  @default([])
+  // The last 30-second step used, so one code can't be used twice
+  lastUsedStep     Int?
+  // 5 wrong codes in a row lock 2-step for 15 minutes
+  failedAttempts   Int       @default(0)
+  lockedUntil      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
