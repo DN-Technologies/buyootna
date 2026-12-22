@@ -3,6 +3,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { ActionSheetIOS, Platform } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { showPermissionDenied } from '@/shared/utils/permissionDenied';
 
@@ -13,12 +14,12 @@ export const MAX_LICENSE_BYTES = 10 * 1024 * 1024;
 export type LicenseSource = 'library' | 'camera' | 'files';
 
 const SOURCES: { id: LicenseSource; label: string }[] = [
-  { id: 'library', label: 'معرض الصور' },
-  { id: 'camera', label: 'الكاميرا' },
-  { id: 'files', label: 'الملفات (PDF)' },
+  { id: 'library', label: t('companyApp.verify.gallery') },
+  { id: 'camera', label: t('companyApp.verify.camera') },
+  { id: 'files', label: t('companyApp.verify.files') },
 ];
 
-const TOO_BIG = () => showAlert('تنبيه', 'حجم الملف أكبر من 10 ميجا');
+const TOO_BIG = () => showAlert(t('common.notice'), t('companyApp.verify.tooBig'));
 
 /**
  * Where the licence comes from (QA: iOS opened only the Files browser, so a
@@ -30,17 +31,17 @@ export function chooseLicenseSource(): Promise<LicenseSource | null> {
     if (Platform.OS === 'ios') {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          title: 'رفع الرخصة',
-          options: [...SOURCES.map((s) => s.label), 'إلغاء'],
+          title: t('companyApp.verify.upload'),
+          options: [...SOURCES.map((s) => s.label), t('common.cancel')],
           cancelButtonIndex: SOURCES.length,
         },
         (index) => resolve(SOURCES[index]?.id ?? null),
       );
       return;
     }
-    showAlert('رفع الرخصة', undefined, [
+    showAlert(t('companyApp.verify.upload'), undefined, [
       ...SOURCES.map((s) => ({ text: s.label, onPress: () => resolve(s.id) })),
-      { text: 'إلغاء', style: 'cancel' as const, onPress: () => resolve(null) },
+      { text: t('common.cancel'), style: 'cancel' as const, onPress: () => resolve(null) },
     ]);
   });
 }

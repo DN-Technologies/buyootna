@@ -6,6 +6,7 @@ import apiClient from '@/shared/api/api';
 import { plansService, type PublishOption } from '@/shared/api/plans.service';
 import PlanSlotPickerSheet from '@/shared/components/add-listing/PlanSlotPickerSheet';
 import QuotaExhaustedSheet from '@/shared/components/add-listing/QuotaExhaustedSheet';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { presentSheet } from '@/shared/utils/presentSheet';
@@ -42,7 +43,7 @@ export function useDraftPublish({ onPublished }: { onPublished: () => void }) {
       );
       onPublished();
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في نشر الإعلان'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('sharedUi.listing.publishFailed')));
     }
   };
 
@@ -70,10 +71,8 @@ export function useDraftPublish({ onPublished }: { onPublished: () => void }) {
       if (fitting.length === 0) {
         const most = Math.max(...ofLevel.map((o) => o.maxImagesPerAd));
         showAlert(
-          'عدد الصور أكثر من المسموح',
-          `باقاتك تسمح بـ ${most} صور كحد أقصى. عدّل الإعلان واحذف ${
-            photos - most
-          } من الصور ثم انشر.`,
+          t('sharedUi.listing.tooManyPhotos'),
+          t('sharedUi.listing.plansImageLimit', { most, extra: photos - most }),
         );
         return;
       }
@@ -85,7 +84,7 @@ export function useDraftPublish({ onPublished }: { onPublished: () => void }) {
       setOptions(fitting);
       presentSheet(slotPickerRef);
     } catch (err) {
-      showAlert('خطأ', getApiErrorMessage(err, 'فشل في التحقق من رصيد الإعلانات'));
+      showAlert(t('common.error'), getApiErrorMessage(err, t('sharedUi.listing.balanceCheckFailed')));
     } finally {
       busy.current = false;
     }
@@ -108,10 +107,10 @@ export function useDraftPublish({ onPublished }: { onPublished: () => void }) {
       <QuotaExhaustedSheet
         ref={quotaSheetRef}
         onBrowsePackages={() => router.push('/plans')}
-        title={noFeatured ? 'ليس لديك باقة تشمل إعلانات مميزة' : undefined}
+        title={noFeatured ? t('discover.addListing.noFeaturedTitle') : undefined}
         description={
           noFeatured
-            ? 'هذه المسودة إعلان مميز. اشترِ باقة تشمل الإعلانات المميزة، أو عدّلها إلى إعلان عادي ثم انشر.'
+            ? t('sharedUi.listing.draftFeaturedBody')
             : undefined
         }
       />

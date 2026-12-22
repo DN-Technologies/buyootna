@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
 import type { BusinessType } from './hubItems';
@@ -40,7 +41,7 @@ export function useHubShortcuts(type: BusinessType, close: () => void): HubShort
         void shareProfile({
           id: activeIdentity.id,
           type,
-          name: displayName || (type === 'OFFICE' ? 'مكتب' : 'شركة'),
+          name: displayName || (type === 'OFFICE' ? t('officeApp.more.office') : t('auth.accountType.company')),
         }).finally(close);
       },
     });

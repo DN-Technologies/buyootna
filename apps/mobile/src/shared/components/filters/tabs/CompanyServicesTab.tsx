@@ -5,22 +5,23 @@ import { Text, View } from 'react-native';
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import InlineDropdown from '@/shared/components/filters/InlineDropdown';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { useFilterStore } from '@/shared/store/useFilterStore';
-import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { AREAS, GOVERNORATES, placeName } from '@/shared/utils/data/locations';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Configuration Constants ---
 const SPECIALTY_OPTIONS = [
-  { id: 'finishing', label: 'تشطيب' },
-  { id: 'plumbing', label: 'ادوات صحية' },
-  { id: 'networks', label: 'شبكات نت' },
-  { id: 'interior_design', label: 'تصميم داخلي' },
-  { id: 'furniture', label: 'الاثاث' },
-  { id: 'engineering_office', label: 'مكاتب هندسية' },
-  { id: 'contractors', label: 'مقاولين & شركات مباني' },
-  { id: 'decorations', label: 'ديكورات' },
-  { id: 'tiles', label: 'شركات البلاط' },
-  { id: 'heaters', label: 'سخانات' },
+  { id: 'finishing', label: t('sharedUi.specialty.finishing') },
+  { id: 'plumbing', label: t('sharedUi.specialty.plumbing') },
+  { id: 'networks', label: t('company.sample.networks') },
+  { id: 'interior_design', label: t('sharedUi.specialty.interiorDesign') },
+  { id: 'furniture', label: t('sharedUi.specialty.furnitureAlt') },
+  { id: 'engineering_office', label: t('sharedUi.specialty.engineeringOffices') },
+  { id: 'contractors', label: t('sharedUi.specialty.contractorsBuilders') },
+  { id: 'decorations', label: t('sharedUi.specialty.decorations') },
+  { id: 'tiles', label: t('sharedUi.specialty.tiles') },
+  { id: 'heaters', label: t('sharedUi.specialty.heaters') },
 ];
 
 export default function CompanyServicesTab() {
@@ -48,18 +49,18 @@ export default function CompanyServicesTab() {
       baseAreas = Object.values(AREAS).flat();
     }
     // Prepend the "All" (الكل) option
-    return [{ id: 'all', label: 'الكل' }, ...baseAreas];
+    return [{ id: 'all', label: t('common.all') }, ...baseAreas];
   }, [tabState.govs]);
 
   // Format comma-separated labels for trigger buttons
   const formattedGovValue = useMemo(() => {
     if (!tabState.govs || tabState.govs.length === 0) return undefined;
-    return tabState.govs.map((g) => g.label).join('، ');
+    return tabState.govs.map((g) => placeName(g)).join('، ');
   }, [tabState.govs]);
 
   const formattedAreaValue = useMemo(() => {
     if (!tabState.areas || tabState.areas.length === 0) return undefined;
-    return tabState.areas.map((a) => a.label).join('، ');
+    return tabState.areas.map((a) => placeName(a)).join('، ');
   }, [tabState.areas]);
 
   return (
@@ -75,8 +76,8 @@ export default function CompanyServicesTab() {
       >
         {/* --- 1. Specialty Dropdown --- */}
         <InlineDropdown
-          title="مجال التخصص"
-          placeholder="مكتب هندسي، شركة مقاولات.."
+          title={t('discover.quote.specialty')}
+          placeholder={t('sharedUi.filters.specialtyPlaceholder')}
           options={SPECIALTY_OPTIONS}
           value={tabState.specialty}
           onChange={(value) => setField('specialty', value)}
@@ -88,12 +89,12 @@ export default function CompanyServicesTab() {
             className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
             style={TEXT_DIR}
           >
-            نوع الطلب
+            {t('discover.quote.requestType')}
           </Text>
           <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
             <BottomSheetTextInput
               className={`h-10 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] leading-[22px] text-[#111111]`}
-              placeholder="اكتب الخدمة التي تريدها.."
+              placeholder={t('sharedUi.filters.servicePlaceholder')}
               placeholderTextColor="#D1D5DB"
               value={tabState.requestType}
               onChangeText={(value) => setField('requestType', value)}
@@ -105,14 +106,14 @@ export default function CompanyServicesTab() {
         {/* --- 3. Location Selection (Governorate & Area) --- */}
         <View className="mb-2 w-full flex-row gap-3">
           <DrawerTrigger
-            label="المحافظة"
-            placeholder="اختر المحافظة"
+            label={t('forms.governorate')}
+            placeholder={t('forms.chooseGovernorate')}
             value={formattedGovValue}
             onPress={() => govDrawerRef.current?.present()}
           />
           <DrawerTrigger
-            label="المنطقة"
-            placeholder="اختر المنطقة"
+            label={t('forms.area')}
+            placeholder={t('forms.chooseArea')}
             value={formattedAreaValue}
             onPress={() => areaDrawerRef.current?.present()}
           />
@@ -122,7 +123,7 @@ export default function CompanyServicesTab() {
       {/* --- Modal Layout Drawers --- */}
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('forms.chooseGovernorate')}
         data={GOVERNORATES}
         multiSelect={true}
         selectedItems={tabState.govs}
@@ -141,7 +142,7 @@ export default function CompanyServicesTab() {
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('forms.chooseArea')}
         data={areasToDisplay}
         multiSelect={true}
         selectedItems={tabState.areas}

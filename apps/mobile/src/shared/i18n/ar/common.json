@@ -25,5 +25,17 @@
   "options": "خيارات",
   "to": "إلى",
   "save": "حفظ",
-  "optionalSuffix": " (اختياري)"
+  "optionalSuffix": " (اختياري)",
+  "count": {
+    "properties_other": "{{count}} عقارات",
+    "featuredProperties_other": "{{count}} عقارات مميزة",
+    "propertySingular_other": "{{count}} عقار",
+    "floors_other": "{{count}} دور",
+    "rooms_other": "{{count}} غرفة",
+    "baths_other": "{{count}} حمام",
+    "ratingsPlus_other": "+{{count}} تقييم",
+    "ratings_other": "{{count}} تقييم",
+    "attachments_other": "{{count}} مرفقات",
+    "pastOffers_other": "{{count}} عروض سابقة"
+  }
 }

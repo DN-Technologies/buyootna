@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SectionHeaderProps {
@@ -25,7 +26,7 @@ export default function SectionHeader({
         className="rounded-full px-2 py-1"
       >
         <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#15304D]">
-          عرض الكل
+          {t('more.balance.viewAll')}
         </Text>
       </TouchableOpacity>
     </View>

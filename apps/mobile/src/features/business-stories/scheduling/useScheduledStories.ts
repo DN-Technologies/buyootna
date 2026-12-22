@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { storyScheduleService } from '@/shared/api/storySchedule.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -31,7 +32,7 @@ export function useScheduledStories(enabled: boolean) {
   });
   const refresh = () => void queryClient.invalidateQueries({ queryKey: ['stories'] });
   const onError = (error: unknown) =>
-    showAlert('تنبيه', getApiErrorMessage(error, SCHEDULE_TEXT.failed));
+    showAlert(t('common.notice'), getApiErrorMessage(error, SCHEDULE_TEXT.failed));
   const reschedule = useMutation({
     mutationFn: ({ id, publishAt }: { id: string; publishAt: string }) =>
       storyScheduleService.reschedule(id, publishAt),

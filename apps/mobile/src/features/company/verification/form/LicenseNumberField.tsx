@@ -1,6 +1,7 @@
 import { Text, TextInput, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -9,7 +10,7 @@ import { INPUT } from './styles';
 
 /** «رقم الرخصة»: 5 to 10 digits, the error under it once left or sent. */
 export default function LicenseNumberField({
-  label = 'رقم الرخصة',
+  label = t('auth.business.licenseNumber'),
   required = true,
   value,
   onChange,

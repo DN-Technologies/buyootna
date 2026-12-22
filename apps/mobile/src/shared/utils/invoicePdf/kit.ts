@@ -1,9 +1,11 @@
+import type { Language } from '@/shared/i18n';
 import {
   CAIRO_400_TTF,
   CAIRO_700_TTF,
   LOGO_PNG,
   PATTERN_JPG,
 } from '@/shared/utils/invoicePdf/assets.generated';
+import { type PdfT,pdfT } from '@/shared/utils/invoicePdf/pdfText';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
@@ -32,26 +34,54 @@ export const esc = (value: unknown) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/** «600.000 د.ك»: three decimals (fils), Latin digits, as in the design. */
-export function money(value: number): string {
+/** «600.000 د.ك» / «600.000 KWD»: three decimals (fils), Latin digits, as in the design. */
+export function money(value: number, lng: Language = 'ar'): string {
   const n = Number.isFinite(value) ? value : 0;
-  return `${n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} د.ك`;
+  const t = pdfT(lng);
+  return t('pdf.kwd', {
+    amount: n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
+  });
 }
 
-const MONTHS = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+const months = (t: PdfT) => [
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 
 /**
  * «29 نوفمبر 2026» with Latin digits, as in the design. Built by hand: the
  * phone's engine ignores «-u-nu-latn» and printed ٢٩ (real PDF, iOS).
  */
-export function day(value: string | Date | null | undefined): string {
+export function day(value: string | Date | null | undefined, lng: Language = 'ar'): string {
   if (!value) return '';
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-  return `${String(date.getDate()).padStart(2, '0')} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  const month = months(pdfT(lng))[date.getMonth()];
+  return `${String(date.getDate()).padStart(2, '0')} ${month} ${date.getFullYear()}`;
+}
+
+/**
+ * The design is right-to-left; an English PDF is its mirror: «right» and
+ * «left» swap in the styles, so headers, columns and amounts keep their
+ * places from the reading side.
+ */
+export function mirrored(css: string, lng: Language): string {
+  if (lng === 'ar') return css;
+  return css
+    .replace(/\b(right|left)\b/g, (side) => (side === 'right' ? '@@L' : '@@R'))
+    .replace(/@@L/g, 'left')
+    .replace(/@@R/g, 'right')
+    .replace(/direction: rtl/g, 'direction: ltr');
 }
 
 const BASE_STYLE = `
@@ -90,10 +120,18 @@ interface DocumentOptions {
   // of Buyootna's
   logoUrl?: string | null;
   style?: string;
+  lng?: Language;
 }
 
 /** Printable pages in the design: fonts, logo, header block, pattern on each. */
-export function document({ size, brandBlock, pages, logoUrl, style = '' }: DocumentOptions): string {
+export function document({
+  size,
+  brandBlock,
+  pages,
+  logoUrl,
+  style = '',
+  lng = 'ar',
+}: DocumentOptions): string {
   const logo = logoUrl
     ? `<img class="logo own" src="${esc(logoUrl)}" />`
     : `<img class="logo" src="data:image/png;base64,${LOGO_PNG}" />`;
@@ -101,11 +139,11 @@ export function document({ size, brandBlock, pages, logoUrl, style = '' }: Docum
   // A hair under the page, so rounding never spills a blank page
   const pageStyle = `width: ${width}pt; height: ${height - 1}pt;`;
   return `<!DOCTYPE html>
-<html dir="rtl" lang="ar"><head><meta charset="utf-8" />
+<html dir="${lng === 'ar' ? 'rtl' : 'ltr'}" lang="${lng}"><head><meta charset="utf-8" />
 <style>
   @page { size: ${width}pt ${height}pt; margin: 0; }
-  ${BASE_STYLE}
-  ${style}
+  ${mirrored(BASE_STYLE, lng)}
+  ${mirrored(style, lng)}
 </style></head>
 <body>${pages
     .map(

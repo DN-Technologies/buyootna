@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { useServiceTypeSelection } from '@/features/company/components/add-service/useServiceTypeSelection';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyService, type MyCompanyService } from '@/shared/api/company.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { dismissSheet, presentSheet } from '@/shared/utils/presentSheet';
@@ -56,9 +57,9 @@ export function useAddSubService(specialty: string, existing: MyCompanyService[]
     } catch (error) {
       if (handleSubscriptionRequired(error, router)) return;
       showAlert(
-        'فشل إضافة الخدمة',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.services.addFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     } finally {
       setIsSubmitting(false);

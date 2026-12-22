@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChatMessage } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import { quoteText } from './ReplyQuote';
@@ -37,19 +38,19 @@ export default function MessageOptionsSheet({
   const options = [
     sent && {
       key: 'reply',
-      label: 'رد',
+      label: t('chat.msg.reply'),
       icon: 'corner-up-left' as const,
       onPress: run(onReply),
     },
     canCopy && {
       key: 'copy',
-      label: 'نسخ',
+      label: t('chat.msg.copy'),
       icon: 'copy' as const,
       onPress: run(onCopy),
     },
     sent && {
       key: 'hide',
-      label: 'حذف لدي',
+      label: t('chat.msg.deleteForMe'),
       icon: 'trash-2' as const,
       danger: true,
       onPress: run(onHide),

@@ -5,6 +5,7 @@ import {
   OfficeDetailsResponse,
   officeService,
 } from '@/shared/api/office.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export function useOfficeDetails(id?: string) {
@@ -21,7 +22,7 @@ export function useOfficeDetails(id?: string) {
 
   useEffect(() => {
     if (isError) {
-      showAlert('خطأ', 'تعذر تحميل بيانات المكتب');
+      showAlert(t('common.error'), t('officeApp.profileLoadFailed'));
     }
   }, [isError]);
 

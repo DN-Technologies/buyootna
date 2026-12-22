@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { reviewsService } from '@/shared/api/reviews.service';
 import { ReviewItem, ReviewSummary } from '@/shared/components/profile/types';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export const DEFAULT_COMPANY_REVIEW_SUMMARY: ReviewSummary = {
@@ -56,11 +57,11 @@ export function useCompanyReviews(targetUserId?: string, enabled = true) {
       if (!targetUserId) return;
       try {
         await reviewsService.addReview(targetUserId, rating, comment);
-        showAlert('تم بنجاح', 'تم إضافة تقييمك بنجاح');
+        showAlert(t('common.success'), t('sharedUi.review.addedAlt'));
         refetchReviews();
       } catch (error: any) {
-        const msg = error.response?.data?.message || 'تعذر إضافة التقييم';
-        showAlert('خطأ', msg);
+        const msg = error.response?.data?.message || t('sharedUi.review.addFailedAlt');
+        showAlert(t('common.error'), msg);
       }
     },
     [refetchReviews, targetUserId],

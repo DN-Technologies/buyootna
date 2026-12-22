@@ -35,8 +35,6 @@
     "logoutAllTitle": "تسجيل الخروج من جميع الأجهزة ؟"
   },
   "invoices": {
-    "number": "فاتورة رقم {{number}}",
-    "fileName": "فاتورة-{{number}}.pdf",
     "paidOn": "تم الدفع في: {{date}}",
     "dueOn": "تاريخ الاستحقاق: {{date}}",
     "overdue_other": "متأخرة منذ {{count}} أيام!",

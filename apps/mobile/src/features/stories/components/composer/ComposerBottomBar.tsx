@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, MIRROR_IN_RTL } from '@/shared/utils/rtlText';
 
 import { STORY_CAPTION_MAX } from '../../storyPhoto';
@@ -93,7 +94,7 @@ export default function ComposerBottomBar({
       {onAudience && (
         <GlassButton
           testID="composer-audience"
-          label="الجمهور"
+          label={t('bstories.audience.title')}
           onPress={onAudience}
           disabled={busy}
           set={audienceSet}
@@ -114,11 +115,11 @@ export default function ComposerBottomBar({
         </GlassButton>
       )}
       {onPoll && (
-        <GlassButton testID="composer-poll" label="استطلاع" onPress={onPoll} disabled={busy} set={pollSet}>
+        <GlassButton testID="composer-poll" label={t('bstories.polls.button')} onPress={onPoll} disabled={busy} set={pollSet}>
           <GlassIcon name="bar-chart-2" />
         </GlassButton>
       )}
-      <GlassButton testID="composer-listing" label="ربط بإعلان" onPress={onLink} disabled={busy} set={linked}>
+      <GlassButton testID="composer-listing" label={t('stories.composer.linkAd')} onPress={onLink} disabled={busy} set={linked}>
         <Image
           source={require('@/assets/icons/stories/image-plus.svg')}
           style={{ width: 20.5, height: 20.5 }}
@@ -132,7 +133,7 @@ export default function ComposerBottomBar({
           value={caption}
           onChangeText={onCaption}
           editable={!busy}
-          placeholder="اضافة شرح توضيحي...."
+          placeholder={t('stories.composer.captionPlaceholder')}
           placeholderTextColor="rgba(255,255,255,0.85)"
           maxLength={STORY_CAPTION_MAX}
           multiline

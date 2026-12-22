@@ -2,6 +2,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useCallback, useRef, useState } from 'react';
 
 import { reportsService } from '@/shared/api/reports.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export type ReportableContent = { kind: 'property' | 'review'; id: string };
@@ -30,12 +31,12 @@ export function useContentReport() {
           await reportsService.reportReview(target.id, reason, description);
         }
         showAlert(
-          'تم الإرسال',
-          'تم إرسال البلاغ بنجاح وسيقوم فريق الدعم بمراجعته خلال 24 ساعة.',
+          t('sharedUi.sent'),
+          t('sharedUi.report.sent24h'),
         );
       } catch (error: any) {
-        const msg = error?.response?.data?.message || 'تعذر إرسال البلاغ';
-        showAlert('خطأ', msg);
+        const msg = error?.response?.data?.message || t('stories.reportFailed');
+        showAlert(t('common.error'), msg);
       }
     },
     [target],

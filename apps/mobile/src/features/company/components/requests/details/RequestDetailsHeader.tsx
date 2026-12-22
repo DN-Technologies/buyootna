@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { BackChevronIcon, ThreeDotsMenuIcon } from './icons';
@@ -11,7 +12,7 @@ export interface RequestDetailsHeaderProps {
 }
 
 export default function RequestDetailsHeader({
-  title = 'تفاصيل الطلب',
+  title = t('companyApp.requests.details'),
   onBackPress,
   onOptionsPress,
 }: RequestDetailsHeaderProps) {
@@ -25,7 +26,7 @@ export default function RequestDetailsHeader({
           onPress={onBackPress}
           activeOpacity={0.7}
           className="size-[36px] items-center justify-center rounded-full"
-          accessibilityLabel="الرجوع"
+          accessibilityLabel={t('companyApp.back')}
         >
           <View style={MIRROR_IN_LTR}>
             <BackChevronIcon size={22} color="#111111" />
@@ -49,7 +50,7 @@ export default function RequestDetailsHeader({
             onPress={onOptionsPress}
             activeOpacity={0.7}
             className="size-[36px] items-center justify-center rounded-full"
-            accessibilityLabel="خيارات إضافية"
+            accessibilityLabel={t('companyApp.moreOptions')}
           >
             <ThreeDotsMenuIcon size={18} color="#111111" />
           </TouchableOpacity>

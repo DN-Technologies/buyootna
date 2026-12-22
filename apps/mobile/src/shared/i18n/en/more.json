@@ -35,8 +35,6 @@
     "logoutAllTitle": "Log out of all devices?"
   },
   "invoices": {
-    "number": "Invoice no. {{number}}",
-    "fileName": "invoice-{{number}}.pdf",
     "paidOn": "Paid on: {{date}}",
     "dueOn": "Due on: {{date}}",
     "overdue_other": "{{count}} days overdue!",

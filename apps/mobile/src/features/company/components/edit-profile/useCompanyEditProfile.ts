@@ -21,6 +21,7 @@ import {
   useEmailVerification,
 } from '@/shared/hooks/verification/useEmailVerification';
 import { localPhone } from '@/shared/hooks/verification/usePhoneVerification';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -64,7 +65,7 @@ export const EMPTY_IDENTITY_FIELDS: CompanyIdentityFields = {
   specialty: '',
 };
 
-export const PHONE_REQUIRED_MESSAGE = 'رقم الهاتف مطلوب للتواصل معك.';
+export const PHONE_REQUIRED_MESSAGE = t('officeApp.profile.needPhone');
 
 const stripKuwaitPrefix = (val?: string | null) =>
   (val ?? '').replace(/^(?:\+?965)/, '');
@@ -206,7 +207,7 @@ export function useCompanyEditProfile() {
 
   const save = async (data: ProfileFormData) => {
     if (!activeIdentity?.id) {
-      showAlert('تنبيه', 'لا يمكن حفظ التغييرات حالياً');
+      showAlert(t('common.notice'), t('companyApp.profile.cantSave'));
       return;
     }
     setIsSubmitting(true);
@@ -244,11 +245,11 @@ export function useCompanyEditProfile() {
       }
 
       await refreshProfile();
-      showAlert('نجاح', 'تم تحديث الملف الشخصي بنجاح', [
-        { text: 'موافق', onPress: () => router.back() },
+      showAlert(t('common.successTitle'), t('officeApp.profile.updated'), [
+        { text: t('officeApp.ok'), onPress: () => router.back() },
       ]);
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ أثناء تحديث البيانات'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('officeApp.profile.updateFailed')));
     } finally {
       setIsSubmitting(false);
     }
@@ -256,7 +257,7 @@ export function useCompanyEditProfile() {
 
   const onSubmit = async (data: ProfileFormData) => {
     if (!data.name.trim()) {
-      showAlert('تنبيه', 'يرجى إدخال اسم الشركة');
+      showAlert(t('common.notice'), t('companyApp.profile.needName'));
       return;
     }
     // The address signs the account in unless the method is phone only
@@ -267,15 +268,15 @@ export function useCompanyEditProfile() {
       loginMethod !== 'PHONE'
     ) {
       showAlert(
-        'تنبيه',
-        'البريد الإلكتروني مستخدم لتسجيل الدخول ولا يمكن حذفه. غيّر طريقة تسجيل الدخول إلى رقم الهاتف أولاً.',
+        t('common.notice'),
+        t('companyApp.profile.emailIsLogin'),
       );
       return;
     }
     if (isEmailUnverified(data.email)) {
       showAlert(
-        'تنبيه',
-        'يرجى التحقق من البريد الإلكتروني قبل حفظ التغييرات.',
+        t('common.notice'),
+        t('companyApp.profile.verifyEmailFirst'),
       );
       return;
     }
@@ -284,7 +285,7 @@ export function useCompanyEditProfile() {
     // API accepts that too. A partial number never gets here: the field's
     // own rule (8 digits) stops the submit
     if (phoneRequired && localPhone(data.phone) === '') {
-      showAlert('تنبيه', PHONE_REQUIRED_MESSAGE);
+      showAlert(t('common.notice'), PHONE_REQUIRED_MESSAGE);
       return;
     }
     // «يرجى التحقق من رقم الهاتف قبل حفظ التغييرات.»

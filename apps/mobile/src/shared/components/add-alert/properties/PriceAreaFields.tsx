@@ -1,5 +1,7 @@
 import { View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import type { AlertPropertiesState } from './constants';
 import LabeledNumberInput from './LabeledNumberInput';
 import type { AlertPropertiesChange } from './types';
@@ -16,16 +18,16 @@ export default function PriceAreaFields({ value, onChange }: PriceAreaFieldsProp
   return (
     <View className="mb-6 w-full flex-row gap-3">
       <LabeledNumberInput
-        label={isRent ? 'قيمة الايجار' : 'السعر'}
+        label={isRent ? t('sharedUi.alert.rentValue') : t('bstories.details.topics.price')}
         optional
-        placeholder="200,000 د.ك"
+        placeholder={t('discover.filter.pricePlaceholder')}
         value={isRent ? value.rentValue : value.price}
         onChangeText={(text) => onChange(isRent ? 'rentValue' : 'price', text)}
       />
       <LabeledNumberInput
-        label="المساحة"
+        label={t('bstories.matching.criterionLabel.areaSize')}
         optional
-        placeholder="300 م2"
+        placeholder={t('sharedUi.listing.areaPlaceholder')}
         value={value.areaSize}
         onChangeText={(text) => onChange('areaSize', text)}
       />

@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChatProposal, OfferPeriod, ProposalInput } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { formatMessageTime } from '@/shared/utils/chatDate';
 import { formatDayShort, OFFER_PERIOD_LABELS } from '@/shared/utils/chatProposals';
 import { formatNumber } from '@/shared/utils/formatNumber';
@@ -107,11 +108,11 @@ export default function ProposalSheet({
 
   const title = counterOf
     ? isAppointment
-      ? 'اقتراح موعد آخر'
-      : 'عرض مقابل'
+      ? t('chat.proposal.suggestTime')
+      : t('chat.proposal.counter')
     : isAppointment
-      ? 'موعد معاينة'
-      : 'عرض سعر';
+      ? t('chat.attach.viewing')
+      : t('chat.attach.quote');
 
   return (
     <Modal visible animationType="slide" onRequestClose={onClose}>
@@ -131,7 +132,7 @@ export default function ProposalSheet({
         <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} keyboardShouldPersistTaps="handled">
           {isAppointment ? (
             <>
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>اليوم</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>{t('time.today')}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                 {days.map((d, i) => {
                   const active = d.getTime() === day.getTime();
@@ -146,14 +147,14 @@ export default function ProposalSheet({
                       className={`rounded-xl border px-3 py-2 ${active ? 'border-[#15304D] bg-[#15304D]' : 'border-gray-200'}`}
                     >
                       <Text className={`font-cairo-semibold text-[13px] ${active ? 'text-white' : 'text-[#111111]'}`}>
-                        {i === 0 ? 'اليوم' : i === 1 ? 'غداً' : formatDayShort(d)}
+                        {i === 0 ? t('time.today') : i === 1 ? t('chat.proposal.tomorrow') : formatDayShort(d)}
                       </Text>
                     </TouchableOpacity>
                   );
                 })}
               </ScrollView>
 
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>الوقت</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>{t('chat.proposal.time')}</Text>
               <View className="flex-row flex-wrap gap-2">
                 {slots.map((s) => {
                   const active = s.minutes === slot;
@@ -181,13 +182,13 @@ export default function ProposalSheet({
             </>
           ) : (
             <>
-              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>المبلغ (د.ك)</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#111111]" style={TEXT_DIR}>{t('chat.proposal.amount')}</Text>
               <TextInput
                 testID="proposal-amount"
                 value={amount ? formatNumber(amount) : amountText}
                 onChangeText={(text) => (setAmountText)(latinDigits(text))}
                 keyboardType="numeric"
-                placeholder="مثال: 250,000"
+                placeholder={t('chat.proposal.amountPlaceholder')}
                 placeholderTextColor="#979797"
                 className={`rounded-xl border border-gray-200 px-4 py-3 ${INPUT_ALIGN_CLASS} font-cairo-bold text-[18px] text-[#111111]`}
               />
@@ -214,7 +215,7 @@ export default function ProposalSheet({
             testID="proposal-note"
             value={note}
             onChangeText={setNote}
-            placeholder="ملاحظة (اختياري)"
+            placeholder={t('chat.proposal.note')}
             placeholderTextColor="#979797"
             multiline
             maxLength={500}
@@ -229,7 +230,7 @@ export default function ProposalSheet({
             onPress={submit}
             className={`items-center rounded-xl py-3.5 ${canSend ? 'bg-[#15304D]' : 'bg-[#A0AEC0]'}`}
           >
-            <Text className="font-cairo-bold text-[15px] text-white">إرسال</Text>
+            <Text className="font-cairo-bold text-[15px] text-white">{t('chat.send')}</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>

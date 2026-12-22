@@ -4,7 +4,8 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import { AreaIcon, LocationIcon, ShareIcon } from '@/assets/icons/home/property';
 import { HomeIcon, PropertiesTabIcon } from '@/assets/icons/tab';
 import { SafeLinearGradient } from '@/shared/components/ui/SafeLinearGradient';
-import { isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
+import { t } from '@/shared/i18n';
+import { categoryName,isHouseOrVilla as isHouseCategory } from '@/shared/utils/data/propertyCategories';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -52,6 +53,7 @@ export default function PropertyListItem({
   onShowDetails,
   cardWidth,
 }: PropertyListItemProps) {
+  // i18n-ok: a category value, shown through categoryName
   const displayCategory = categoryLabel || category || type || 'عمارة';
   const isHouseOrVilla = isHouseCategory(category, displayCategory);
 
@@ -85,7 +87,7 @@ export default function PropertyListItem({
                 {formattedPrice}
               </Text>
               <Text className="font-cairo-bold text-[12px] leading-[30px] text-[#15304D]">
-                د.ك
+                {t('more.kwd')}
               </Text>
             </View>
           ) : hasYears ? (
@@ -98,7 +100,7 @@ export default function PropertyListItem({
               className="font-cairo-semibold text-[18px] leading-[30px] text-[#15304D]"
               style={TEXT_DIR}
             >
-              السعر غير معلن
+              {t('stories.card.noPrice')}
             </Text>
           )}
 
@@ -109,7 +111,7 @@ export default function PropertyListItem({
               end={{ x: 1, y: 0 }}
               className="h-5 w-[57px] items-center justify-center rounded-br-[10px] rounded-tl-[4px] rounded-tr-[10px]"
             >
-              <Text className="font-almarai text-[12px] text-[#111111]">مميز</Text>
+              <Text className="font-almarai text-[12px] text-[#111111]">{t('activity.ads.featured')}</Text>
             </SafeLinearGradient>
           )}
         </View>
@@ -126,7 +128,7 @@ export default function PropertyListItem({
               className="font-cairo-semibold text-[14px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              {displayCategory}
+              {categoryName(displayCategory)}
             </Text>
           </View>
 
@@ -149,7 +151,7 @@ export default function PropertyListItem({
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              {`${formatNumber(area ?? 200)} م²`}
+              {t('stories.card.area', { n: formatNumber(area ?? 200) })}
             </Text>
           </View>
         </View>
@@ -161,14 +163,14 @@ export default function PropertyListItem({
               className="font-cairo text-[14px] leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              مدخول العقار
+              {t('activity.favorites.income')}
             </Text>
             <View className="flex-row items-baseline gap-1">
               <Text className="font-cairo-bold text-[16px] leading-[22px] text-[#018B1B]">
                 {formatNumber(propertyIncome)}
               </Text>
               <Text className="font-cairo-semibold text-[12px] leading-[22px] text-[#018B1B]">
-                د.ك
+                {t('more.kwd')}
               </Text>
             </View>
           </View>
@@ -193,13 +195,13 @@ export default function PropertyListItem({
           className="h-9 flex-1 items-center justify-center rounded-[14px] bg-[#F9FAFE] px-4"
         >
           <Text className="font-cairo-semibold text-[14px] leading-[22px] text-[#15304D]">
-            عرض تفاصيل
+            {t('activity.favorites.details')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onShare}
-          accessibilityLabel="مشاركة"
+          accessibilityLabel={t('stories.share')}
           className="h-8 w-8 items-center justify-center rounded-[8px]"
         >
           <ShareIcon color="#111111" size={18} />
@@ -207,7 +209,7 @@ export default function PropertyListItem({
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onFavorite}
-          accessibilityLabel={isFavorited ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+          accessibilityLabel={isFavorited ? t('officeApp.market.unfavorite') : t('officeApp.market.favorite')}
           className="h-8 w-8 items-center justify-center"
         >
           <HeartIcon

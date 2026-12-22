@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { BACK_CHEVRON, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
@@ -79,7 +80,7 @@ export default function HighlightForm({
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'left', 'right']}>
       <View className="flex-row items-center justify-between border-b border-gray-50 px-4 py-3">
-        <TouchableOpacity accessibilityLabel="رجوع" onPress={() => router.back()} className="w-[60px]">
+        <TouchableOpacity accessibilityLabel={t('common.back')} onPress={() => router.back()} className="w-[60px]">
           <Feather name={BACK_CHEVRON} size={24} color="#111111" />
         </TouchableOpacity>
         <Text className="font-cairo-semibold text-[17px] leading-[26px] text-[#111111]">
@@ -101,7 +102,7 @@ export default function HighlightForm({
               className="font-cairo-bold text-[15px] leading-[24px]"
               style={{ color: canSave ? NAVY : '#94A3B8' }}
             >
-              حفظ
+              {t('common.save')}
             </Text>
           )}
         </TouchableOpacity>
@@ -134,7 +135,7 @@ export default function HighlightForm({
             testID="highlight-title"
             value={title}
             onChangeText={(t) => setTitle(t.slice(0, TITLE_MAX))}
-            placeholder="اسم المميزة، مثل: مشاريعنا"
+            placeholder={t('stories.highlight.namePlaceholder')}
             placeholderTextColor="#94A3B8"
             maxLength={TITLE_MAX}
             className={`h-[48px] flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[15px] text-[#111111]`}
@@ -147,7 +148,7 @@ export default function HighlightForm({
         {picked.length > 1 && (
           <View className="mt-5">
             <Text className="mb-2 px-4 font-cairo-semibold text-[14px] text-[#111111]">
-              الغلاف
+              {t('stories.highlight.cover')}
             </Text>
             <ScrollView
               horizontal
@@ -183,7 +184,7 @@ export default function HighlightForm({
         )}
 
         <Text className="mb-2 mt-5 px-4 font-cairo-semibold text-[14px] text-[#111111]">
-          القصص ({selected.length})
+          {t('stories.highlight.storiesCount', { n: selected.length })}
         </Text>
         <StudioArchiveGrid
           stories={choices}
@@ -201,7 +202,7 @@ export default function HighlightForm({
             className="mx-4 mt-8 h-[48px] items-center justify-center rounded-full border border-[#BA0003]"
           >
             <Text className="font-cairo-semibold text-[15px] text-[#BA0003]">
-              حذف المميزة
+              {t('stories.highlight.delete')}
             </Text>
           </TouchableOpacity>
         )}

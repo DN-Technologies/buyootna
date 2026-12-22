@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { CompanySubscriptionHistoryItem } from '@/shared/api/companySubscriptions.service';
+import { t } from '@/shared/i18n';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -34,7 +35,7 @@ export function SubscriptionHistoryRow({
             className="font-cairo-medium text-xs text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            تاريخ الانتهاء: {formatArabicDate(item.endsAt)}
+            {t('companyApp.plans.expiryColon')} {formatArabicDate(item.endsAt)}
           </Text>
         </View>
       </View>
@@ -59,7 +60,7 @@ export default function SubscriptionHistorySection({
     <View testID="balance-history" className="w-full" style={{ gap: 10 }}>
       <View className="flex-row items-center justify-between">
         <Text className="font-cairo-bold text-base text-[#111111]">
-          سجل الباقات
+          {t('companyApp.plans.history')}
         </Text>
         <TouchableOpacity
           testID="balance-history-all"
@@ -71,7 +72,7 @@ export default function SubscriptionHistorySection({
             className="font-cairo-semibold text-sm text-[#15304D]"
             style={{ letterSpacing: 0.28 }}
           >
-            عرض الكل
+            {t('more.balance.viewAll')}
           </Text>
         </TouchableOpacity>
       </View>

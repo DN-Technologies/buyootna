@@ -6,5 +6,12 @@
     "change": "Change language",
     "restartNotice": "The app will restart to change the language.",
     "confirm": "Change"
+  },
+  "pdfLanguage": {
+    "title": "Invoice language",
+    "row": "Invoice language: {{choice}}",
+    "app": "App language",
+    "notice": "PDF invoices and statements are made in this language.",
+    "failed": "Couldn't save the invoice language"
   }
 }

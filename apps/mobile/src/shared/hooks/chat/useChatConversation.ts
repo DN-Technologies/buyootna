@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { ChatMessage, StoryReplyTarget } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { socketService } from '@/shared/services/socket.service';
 import { findChat } from '@/shared/store/chat/chatLists';
 import { useChatStore } from '@/shared/store/useChatStore';
@@ -88,7 +89,7 @@ export function useChatConversation({
   );
 
   const isHeaderLoading = !conversation;
-  const otherUserName = conversation?.otherUser.name || 'مستخدم بيوتنا';
+  const otherUserName = conversation?.otherUser.name || t('chat.buyootnaUser');
   // No photo: null, and Avatar draws the person icon
   const otherUserAvatar = conversation?.otherUser.avatarUrl || null;
   const otherUserId = conversation?.otherUser.id;
@@ -156,7 +157,7 @@ export function useChatConversation({
       const unsubscribeError = socketService.onMessageError((data) => {
         if (data.conversationId !== conversationId) return;
         messageFailed(conversationId, data.tempId);
-        showAlert('خطأ', data.message || 'تعذر إرسال الرسالة');
+        showAlert(t('common.error'), data.message || t('sharedUi.chat.sendFailed'));
       });
 
       return () => {
@@ -187,7 +188,7 @@ export function useChatConversation({
     });
     if (!sent) {
       // No socket exists at all -- keep the user's text in the input
-      showAlert('خطأ', 'تعذر إرسال الرسالة، تحقق من اتصالك بالإنترنت');
+      showAlert(t('common.error'), t('sharedUi.chat.sendFailedOffline'));
       return;
     }
     setInputText('');
@@ -210,7 +211,7 @@ export function useChatConversation({
   const copyMessage = useCallback(async (message: ChatMessage) => {
     if (!message.content) return;
     await Clipboard.setStringAsync(message.content);
-    showAlert('تم النسخ', 'تم نسخ الرسالة');
+    showAlert(t('sharedUi.chat.copied'), t('sharedUi.chat.copiedBody'));
   }, []);
 
   /** حذف لدي: gone here at once; back with an error if the server refuses. */
@@ -221,7 +222,7 @@ export function useChatConversation({
       try {
         await useChatStore.getState().hideMessage(conversationId, message.id);
       } catch {
-        showAlert('خطأ', 'تعذر حذف الرسالة، حاول مرة أخرى');
+        showAlert(t('common.error'), t('sharedUi.chat.deleteFailed'));
       }
     },
     [conversationId, replyTarget, setReplyTarget],

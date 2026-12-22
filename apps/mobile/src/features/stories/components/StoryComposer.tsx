@@ -31,6 +31,7 @@ import { whenLabel } from '@/features/business-stories/scheduling/schedule';
 import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
+import { t } from '@/shared/i18n';
 
 import { STORY_VIDEO_BITRATE } from '../storyPhoto';
 import StoryCamera from './camera/StoryCamera';
@@ -61,10 +62,10 @@ export default function StoryComposer() {
       <View className="flex-1 items-center justify-center gap-4 bg-black px-8">
         <StatusBar style="light" />
         <Text className="text-center font-cairo-semibold text-[16px] text-white">
-          نشر القصص متاح للشركات والمكاتب فقط
+          {t('stories.publisherOnly')}
         </Text>
         <TouchableOpacity testID="composer-close" onPress={c.close}>
-          <Text className="font-cairo-semibold text-[14px] text-[#FFD084]">رجوع</Text>
+          <Text className="font-cairo-semibold text-[14px] text-[#FFD084]">{t('common.back')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -167,7 +168,7 @@ export default function StoryComposer() {
 
       <RadioSelectionSheet
         ref={listingSheet}
-        title="ربط بإعلان"
+        title={t('stories.composer.linkAd')}
         options={c.listingOptions}
         selectedValue={c.propertyId}
         onSelect={c.setPropertyId}

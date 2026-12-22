@@ -2,6 +2,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useCallback, useRef } from 'react';
 
 import { reportsService } from '@/shared/api/reports.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export function useOfficeReport(targetUserId?: string) {
@@ -17,12 +18,12 @@ export function useOfficeReport(targetUserId?: string) {
       try {
         await reportsService.submitReport(targetUserId, reason, description);
         showAlert(
-          'تم الإرسال',
-          'تم إرسال البلاغ بنجاح وسيقوم فريق الدعم بمراجعته.',
+          t('sharedUi.sent'),
+          t('sharedUi.report.sent'),
         );
       } catch (error: any) {
-        const msg = error.response?.data?.message || 'تعذر إرسال البلاغ';
-        showAlert('خطأ', msg);
+        const msg = error.response?.data?.message || t('stories.reportFailed');
+        showAlert(t('common.error'), msg);
       }
     },
     [targetUserId],

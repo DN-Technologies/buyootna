@@ -1,6 +1,7 @@
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { TextInput, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_DIR } from '@/shared/utils/rtlText';
 
 interface ServiceInvoicesSearchBarProps {
@@ -22,7 +23,7 @@ export default function ServiceInvoicesSearchBar({
           testID="service-invoices-search"
           value={value}
           onChangeText={onChange}
-          placeholder="بحث باسم أو رقم الفاتورة..."
+          placeholder={t('serviceInvoices.searchPlaceholder')}
           placeholderTextColor="#A6A6A6"
           returnKeyType="search"
           className="flex-1 font-cairo text-[13px] text-[#111111]"

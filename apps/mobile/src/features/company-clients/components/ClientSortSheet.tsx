@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { ClientSort } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { SORT_OPTIONS } from '../constants';
@@ -62,7 +63,7 @@ interface Props {
 // «الترتيب حسب» (frame 11068-151247): picking one closes it
 const ClientSortSheet = forwardRef<BottomSheetModal, Props>(
   ({ selected, onSelect }, ref) => (
-    <ClientSheet ref={ref} title="الترتيب حسب" testID="client-sort-sheet">
+    <ClientSheet ref={ref} title={t('common.sortBy')} testID="client-sort-sheet">
       <View className="gap-2.5 pt-4">
         {SORT_OPTIONS.map((o) => (
           <RadioRow

@@ -48,6 +48,19 @@ describe('JwtStrategy', () => {
 
   const identity = { id: 'identity-1', userId: 'user-1', type: 'INDIVIDUAL' };
 
+  it("marks the admin portal's token, and only for an admin", async () => {
+    identityFindFirst.mockResolvedValue(identity);
+    userFindUnique.mockResolvedValue({ ...user, isAdmin: true });
+    const portal = { ...basePayload, portal: 'admin' as const, twoStep: true };
+    expect((await strategy.validate(portal)).adminPortal).toEqual({
+      twoStep: true,
+    });
+    expect((await strategy.validate(basePayload)).adminPortal).toBeUndefined();
+
+    userFindUnique.mockResolvedValue(user);
+    expect((await strategy.validate(portal)).adminPortal).toBeUndefined();
+  });
+
   it('validates a legacy token without an sid claim and never touches the session table', async () => {
     userFindUnique.mockResolvedValue(user);
     identityFindFirst.mockResolvedValue(identity);

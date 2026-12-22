@@ -5,6 +5,7 @@ import { Text, TouchableOpacity } from 'react-native';
 import FormField, {
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyMapFieldProps {
@@ -23,7 +24,7 @@ export default function PropertyMapField({
   const hasLocation = !!(mapLocationLabel || mapLocation);
 
   return (
-    <FormField label="الموقع على الخريطة" required>
+    <FormField label={t('companyApp.requests.onMap')} required>
       <TouchableOpacity
         testID="map-field"
         activeOpacity={0.8}
@@ -35,7 +36,7 @@ export default function PropertyMapField({
           style={TEXT_DIR}
           numberOfLines={1}
         >
-          {mapLocationLabel || mapLocation || 'حدد الموقع على الخريطة'}
+          {mapLocationLabel || mapLocation || t('sharedUi.listing.pickOnMap')}
         </Text>
 
         {hasLocation ? (

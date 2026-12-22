@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 import type { StoryMedia } from '../../publishStory';
 import {
   estimateStoryVideoBytes,
@@ -85,7 +87,7 @@ export default function ComposerPreview({
   onPublish,
   onDiscard,
   maxMs,
-  publishLabel = 'نشر القصة',
+  publishLabel = t('stories.composer.publish'),
   compress,
   onAudience,
   audienceLabel = null,

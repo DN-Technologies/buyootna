@@ -3,10 +3,11 @@ import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import MessageTicks from '@/shared/components/chat/MessageTicks';
+import { t } from '@/shared/i18n';
 import { MessageStatus } from '@/shared/utils/chatReceipts';
 import { nameInitials } from '@/shared/utils/nameInitials';
-import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 import { isRealPhoto } from '@/shared/utils/realPhoto';
+import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface ChatItemProps {
   id: string;
@@ -127,7 +128,7 @@ export default function ChatListItem({
                 testID="chat-archived-tag"
                 className="rounded-[4px] bg-[#F3F5FB] px-[6px] font-cairo text-[11px] leading-[18px] text-[#6B6A6A]"
               >
-                مؤرشفة
+                {t('chat.archivedTag')}
               </Text>
             )}
             <Text className="font-cairo text-[12px] leading-[15px] text-[#A4A4A4]">
@@ -162,7 +163,7 @@ export default function ChatListItem({
             numberOfLines={1}
             style={{ ...CONTENT_TEXT, letterSpacing: -0.408 }}
           >
-            {isTyping ? 'يكتب الان...' : lastMessage}
+            {isTyping ? t('chat.typing') : lastMessage}
           </Text>
           <View className="h-5 min-w-[20px] items-center justify-center">
             {unread ? (

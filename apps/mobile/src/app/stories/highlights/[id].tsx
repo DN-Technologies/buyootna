@@ -6,6 +6,7 @@ import {
   useMyHighlights,
 } from '@/features/stories/hooks/useStoryHighlights';
 import HighlightForm from '@/features/stories/studio/HighlightForm';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /** Editing one of the profile's highlights: name, stories, cover; or deleting it. */
@@ -26,7 +27,7 @@ export default function EditHighlightRoute() {
 
   return (
     <HighlightForm
-      heading="تعديل المميزة"
+      heading={t('chat.highlight.edit')}
       initial={highlight}
       saving={update.isPending || remove.isPending}
       onSave={async (value) => {
@@ -34,14 +35,14 @@ export default function EditHighlightRoute() {
           await update.mutateAsync({ id: highlight.id, input: value });
           router.back();
         } catch {
-          showAlert('تعذر الحفظ', 'حاول مرة أخرى');
+          showAlert(t('companyApp.saveFailed'), t('chat.tryAgain'));
         }
       }}
       onDelete={() =>
-        showAlert('حذف المميزة؟', 'تبقى قصصها في الأرشيف ما دامت ضمن آخر 30 يوماً.', [
-          { text: 'إلغاء', style: 'cancel' },
+        showAlert(t('chat.highlight.deleteTitle'), t('chat.highlight.deleteBody'), [
+          { text: t('common.cancel'), style: 'cancel' },
           {
-            text: 'حذف',
+            text: t('officeApp.delete'),
             style: 'destructive',
             onPress: () =>
               remove.mutate(highlight.id, { onSuccess: () => router.back() }),

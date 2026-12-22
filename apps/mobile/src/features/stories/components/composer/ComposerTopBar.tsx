@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
+import { t } from '@/shared/i18n';
 
 import type { StoryMedia } from '../../publishStory';
 import type { TrimRange } from '../../videoEditor';
@@ -63,7 +64,7 @@ export default function ComposerTopBar({
           onPress={onDiscard}
           disabled={busy}
           accessibilityRole="button"
-          accessibilityLabel="إلغاء"
+          accessibilityLabel={t('common.cancel')}
           className="size-[40px] items-center justify-center rounded-full"
           style={STORY_GLASS}
         >

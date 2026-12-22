@@ -7,6 +7,7 @@ import ClientSheet, { SheetButton } from '@/features/company-clients/components/
 import { preferencesService } from '@/shared/api/preferences.service';
 import type { ProfileOption } from '@/shared/components/profile/ProfileOptionsButton';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -55,9 +56,9 @@ export function useSharePreferences(business: Business | null | undefined) {
   const done = (message: string) => {
     void qc.invalidateQueries({ queryKey: [SHARES_KEY] });
     ref.current?.dismiss();
-    showAlert('تم', message);
+    showAlert(t('common.done'), message);
   };
-  const fail = (e: unknown) => showAlert('تنبيه', getApiErrorMessage(e, 'حدث خطأ، حاول مرة أخرى'));
+  const fail = (e: unknown) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.genericError')));
   const share = useMutation({
     mutationFn: () => preferencesService.share(business!.id),
     onSuccess: () => done(PREFS_TEXT.sharedToast),

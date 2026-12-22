@@ -8,6 +8,7 @@ import FormField, {
 import SelectionDrawer, {
   type SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface PropertyFeaturesFieldProps {
@@ -28,7 +29,7 @@ export default function PropertyFeaturesField({
   const selectedItems = options.filter((o) => selected.includes(o.label));
 
   return (
-    <FormField label="المزايا">
+    <FormField label={t('activity.alerts.amenities')}>
       <TouchableOpacity
         testID="features-field"
         activeOpacity={0.8}
@@ -40,7 +41,7 @@ export default function PropertyFeaturesField({
           style={TEXT_DIR}
           numberOfLines={1}
         >
-          {selected.length ? selected.join('، ') : 'ما يميز عقارك'}
+          {selected.length ? selected.join('، ') : t('sharedUi.listing.featuresPlaceholder')}
         </Text>
         <Image
           source={require('@/assets/icons/add-listing/chevron-down.svg')}
@@ -51,7 +52,7 @@ export default function PropertyFeaturesField({
 
       <SelectionDrawer
         ref={drawerRef}
-        title="المزايا"
+        title={t('activity.alerts.amenities')}
         data={options}
         multiSelect
         selectedItems={selectedItems}

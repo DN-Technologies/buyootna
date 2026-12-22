@@ -13,6 +13,8 @@ interface SelectionModalProps {
   visible: boolean;
   title: string;
   options: string[];
+  /** How an option reads (saved values stay Arabic). */
+  optionLabel?: (option: string) => string;
   selectedValue: string;
   onSelect: (val: string) => void;
   onClose: () => void;
@@ -22,6 +24,7 @@ export default function SelectionModal({
   visible,
   title,
   options,
+  optionLabel,
   selectedValue,
   onSelect,
   onClose,
@@ -68,7 +71,7 @@ export default function SelectionModal({
                       }`}
                       style={TEXT_DIR}
                     >
-                      {item}
+                      {optionLabel ? optionLabel(item) : item}
                     </Text>
                   </TouchableOpacity>
                 ))}

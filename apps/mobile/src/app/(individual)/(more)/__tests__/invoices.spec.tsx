@@ -65,7 +65,7 @@ describe('InvoicesScreen: تحميل on every invoice', () => {
     await fireEvent.press(await findByTestId('invoice-download-i1'));
     expect(exportInvoicesToPdf).toHaveBeenCalledWith(
       [expect.objectContaining({ id: 'i1' })],
-      expect.objectContaining({ fileName: 'فاتورة-INV-1.pdf' }),
+      { single: true },
     );
   });
 });

@@ -11,6 +11,7 @@ import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { chatService } from '@/shared/api/chat.service';
 import type { LeadActivity, LeadDetail, ManualLeadStatus } from '@/shared/api/leads.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { formatTimeAgo } from '@/shared/utils/helpers/property';
@@ -46,7 +47,7 @@ export default function LeadDetailScreen() {
       router.push(`/chat/${conversation.id}` as never);
     } catch (e) {
       if (!handleSubscriptionRequired(e, router))
-        showAlert('تنبيه', getApiErrorMessage(e, LEADS_TEXT.chatFailed));
+        showAlert(t('common.notice'), getApiErrorMessage(e, LEADS_TEXT.chatFailed));
     } finally {
       setOpening(false);
     }
@@ -57,7 +58,7 @@ export default function LeadDetailScreen() {
       await m.addToClients.mutateAsync();
       showAlert('', LEADS_TEXT.added);
     } catch (e) {
-      showAlert('تنبيه', getApiErrorMessage(e, LEADS_TEXT.addFailed));
+      showAlert(t('common.notice'), getApiErrorMessage(e, LEADS_TEXT.addFailed));
     }
   };
 
@@ -66,7 +67,7 @@ export default function LeadDetailScreen() {
       await m.setStatus.mutateAsync({ status, note: note || undefined });
       statusRef.current?.dismiss();
     } catch (e) {
-      showAlert('تنبيه', getApiErrorMessage(e, LEADS_TEXT.statusFailed));
+      showAlert(t('common.notice'), getApiErrorMessage(e, LEADS_TEXT.statusFailed));
     }
   };
 
