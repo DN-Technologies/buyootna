@@ -87,6 +87,7 @@ const mockApi = {
   update: jest.fn(),
   remove: jest.fn(),
   act: jest.fn(),
+  stats: jest.fn(),
 };
 jest.mock('@/shared/api/campaigns.service', () => ({
   campaignsService: new Proxy(
@@ -327,6 +328,92 @@ describe('campaign states (E3)', () => {
     expect(screen.queryByTestId('campaign-save')).toBeNull();
     expect(screen.queryByTestId('campaign-add-story')).toBeNull();
     expect(screen.queryByTestId('campaign-action-start')).toBeNull();
+  });
+});
+
+describe('«الأداء» (E2)', () => {
+  const stats = {
+    reach: 1234,
+    views: 2000,
+    engaged: 250,
+    engagementRate: 0.2026,
+    interested: 12,
+    inquiries: 7,
+    votes: 3,
+    viewings: 2,
+    leads: 9,
+    qualified: 4,
+    converted: 1,
+    stories: [
+      {
+        storyId: 's1',
+        mediaType: 'IMAGE',
+        publishedAt: '2026-12-23T08:00:00.000Z',
+        state: 'LIVE',
+        caption: 'شقة البحر',
+        views: 1500,
+        interested: 10,
+        inquiries: 5,
+        votes: 0,
+        viewings: 2,
+      },
+      {
+        storyId: 'gone',
+        mediaType: 'VIDEO',
+        publishedAt: '2026-11-20T08:00:00.000Z',
+        state: 'GONE',
+        caption: null,
+        views: 500,
+        interested: 2,
+        inquiries: 2,
+        votes: 3,
+        viewings: 0,
+      },
+    ],
+  };
+  const open = async () => {
+    mockParams = { id: 'cmp1' };
+    mockApi.get.mockResolvedValue({ ...campaign({ status: 'ACTIVE', actions: ['pause', 'complete'] }), stories: [] });
+    await wrap(<CampaignEditorScreen />);
+    await screen.findByTestId('campaign-tab-stats');
+  };
+
+  it('fetched only when opened; real counts, per story as cards', async () => {
+    mockApi.stats.mockResolvedValue(stats);
+    await open();
+    expect(mockApi.stats).not.toHaveBeenCalled();
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('campaign-tab-stats'));
+    });
+    await screen.findByTestId('campaign-stats');
+    expect(mockApi.stats).toHaveBeenCalledWith('cmp1');
+    expect(screen.getByText('1,234')).toBeTruthy();
+    expect(screen.getByText('20%')).toBeTruthy();
+    expect(screen.queryByText(/تقديري/)).toBeNull();
+    expect(screen.getByTestId('campaign-stats-story-s1')).toBeTruthy();
+    expect(screen.getByText('شقة البحر')).toBeTruthy();
+    expect(screen.getByText(/محفوظة الأرقام/)).toBeTruthy();
+    // No «حفظ» on this tab
+    expect(screen.queryByTestId('campaign-save')).toBeNull();
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('campaign-tab-details'));
+    });
+    expect(screen.getByTestId('campaign-save')).toBeTruthy();
+  });
+
+  it('nothing yet: says so', async () => {
+    mockApi.stats.mockResolvedValueOnce({ ...stats, stories: [] });
+    await open();
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('campaign-tab-stats'));
+    });
+    expect(await screen.findByTestId('campaign-stats-none')).toBeTruthy();
+  });
+
+  it('a new campaign has no tabs', async () => {
+    mockParams = { id: 'new' };
+    await wrap(<CampaignEditorScreen />);
+    expect(screen.queryByTestId('campaign-tab-stats')).toBeNull();
   });
 });
 

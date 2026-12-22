@@ -13,6 +13,7 @@ import {
 } from '../../company-clients/company-clients.view';
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
+import { noteCampaignAction } from '../campaigns/campaign-stats';
 
 export const POLL_TEXT = {
   notFound: 'الاستطلاع غير موجود',
@@ -141,6 +142,7 @@ export class PollsService {
           },
         }),
       ]);
+      await noteCampaignAction(this.prisma, storyId, actor.identityId, now);
     } catch (error) {
       // Already voted: the vote stays as it was
       if (!(

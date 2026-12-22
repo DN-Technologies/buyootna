@@ -40,6 +40,8 @@ const persona = (id: string, name: string) => ({
 function setup() {
   const prisma = {
     $transaction: jest.fn().mockResolvedValue([]),
+    // E2: campaign engagement and lead attribution
+    $executeRaw: jest.fn().mockResolvedValue(0),
     storyPoll: {
       findMany: jest.fn().mockResolvedValue([poll()]),
       findFirst: jest.fn().mockResolvedValue(poll()),
@@ -180,6 +182,8 @@ describe('PollsService.vote (B2)', () => {
       },
     });
     expect(prisma.$transaction).toHaveBeenCalledWith(['vote-op', 'event-op']);
+    // E2: a vote is engagement with its campaign
+    expect(prisma.$executeRaw).toHaveBeenCalledTimes(2);
     expect(view).toMatchObject({ myVote: 1, counts: [3, 0, 1] });
   });
 

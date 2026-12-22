@@ -39,6 +39,7 @@ import {
   pickedOf,
   startOfDay,
 } from './campaign';
+import CampaignStatsTab from './CampaignStatsTab';
 import CampaignStatusPanel from './CampaignStatusPanel';
 import CampaignStoriesRow from './CampaignStoriesRow';
 import { useCampaign, useCampaignMutations } from './useCampaigns';
@@ -135,6 +136,8 @@ export default function CampaignEditorScreen() {
   const [endDay, setEndDay] = useState<string | null>(null);
   const [picking, setPicking] = useState<'start' | 'end' | null>(null);
   const [loaded, setLoaded] = useState(isNew);
+  // E2: «التفاصيل» / «الأداء» (a saved campaign only)
+  const [tab, setTab] = useState<'details' | 'stats'>('details');
   const audienceSheet = useRef<BottomSheetModal>(null);
 
   // Fill in once with the saved campaign
@@ -213,6 +216,27 @@ export default function CampaignEditorScreen() {
         title={isNew ? t('storyCampaigns.newTitle') : t('storyCampaigns.editTitle')}
         onBack={() => router.back()}
       />
+      {!isNew && existing.data && (
+        <View className="mx-4 mt-2 flex-row gap-1 rounded-full bg-[#ECEFF3] p-1">
+          {(['details', 'stats'] as const).map((id) => (
+            <TouchableOpacity
+              key={id}
+              testID={`campaign-tab-${id}`}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: tab === id }}
+              activeOpacity={0.8}
+              onPress={() => setTab(id)}
+              className={`h-8 flex-1 items-center justify-center rounded-full ${tab === id ? 'bg-[#15304D]' : ''}`}
+            >
+              <Text
+                className={`font-cairo-semibold text-[13px] ${tab === id ? 'text-white' : 'text-[#15304D]'}`}
+              >
+                {id === 'details' ? t('storyCampaigns.tabs.details') : t('storyCampaigns.tabs.stats')}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
       {existing.isError ? (
         <Text
           testID="campaign-load-failed"
@@ -223,6 +247,10 @@ export default function CampaignEditorScreen() {
         </Text>
       ) : !loaded ? (
         <ActivityIndicator className="mt-10" color="#15304D" />
+      ) : tab === 'stats' && existing.data ? (
+        <ScrollView className="flex-1" contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>
+          <CampaignStatsTab id={id} stories={existing.data.stories} />
+        </ScrollView>
       ) : (
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView
@@ -368,6 +396,7 @@ export default function CampaignEditorScreen() {
         </KeyboardAvoidingView>
       )}
 
+      {tab === 'details' && (
       <BottomBar>
         {!readOnly && (
           <SheetButton
@@ -388,6 +417,7 @@ export default function CampaignEditorScreen() {
           />
         )}
       </BottomBar>
+      )}
 
       <AudienceSheet ref={audienceSheet} value={audience} onChange={setAudience} />
       {picking && (

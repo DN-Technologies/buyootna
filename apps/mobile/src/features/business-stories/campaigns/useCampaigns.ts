@@ -31,6 +31,16 @@ export function useCampaign(id: string | undefined) {
   });
 }
 
+/** E2: the «الأداء» tab's numbers, fetched when the tab opens. */
+export function useCampaignStats(id: string | undefined, enabled: boolean) {
+  const identityId = useAuthStore((s) => s.activeIdentity?.id);
+  return useQuery({
+    queryKey: [CAMPAIGNS_KEY, identityId, id, 'stats'],
+    queryFn: () => campaignsService.stats(id!),
+    enabled: enabled && !!id && !!identityId,
+  });
+}
+
 export function useCampaignMutations() {
   const qc = useQueryClient();
   const done = () => qc.invalidateQueries({ queryKey: [CAMPAIGNS_KEY] });

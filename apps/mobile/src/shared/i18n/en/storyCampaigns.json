@@ -80,5 +80,36 @@
   },
   "pausedBanner": "The campaign is paused: its stories are hidden from customers until you resume it.",
   "archivedBanner": "The campaign is archived and read only.",
-  "completedBanner": "The campaign has ended and takes no new stories."
+  "completedBanner": "The campaign has ended and takes no new stories.",
+  "tabs": {
+    "details": "Details",
+    "stats": "Performance"
+  },
+  "stats": {
+    "reach": "Reach",
+    "reachHint": "People who saw at least one of its stories",
+    "views": "Views",
+    "engagement": "Engagement",
+    "engagementHint": "Of the reach, acted at least once",
+    "interested": "Interested",
+    "inquiries": "Inquiries",
+    "viewings": "Viewing requests",
+    "votes": "Votes",
+    "leads": "Leads",
+    "qualified": "Qualified",
+    "converted": "Converted",
+    "stories": "Stories",
+    "none": "No numbers yet: they show here once customers see the campaign's stories.",
+    "failed": "Couldn't load the performance",
+    "retry": "Try again",
+    "state": {
+      "live": "Live",
+      "ended": "Ended",
+      "deleted": "Deleted",
+      "gone": "Ended (numbers kept)"
+    },
+    "story": "Story",
+    "video": "Video",
+    "note": "Actual counts, from what customers did with the campaign's stories."
+  }
 }

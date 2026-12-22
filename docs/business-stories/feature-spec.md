@@ -381,7 +381,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Stories carry their campaign; campaign shows them.
 16. L · 17. Low.
 
-### E2 · Campaign analytics
+### E2 · Campaign analytics · ✅ Done (decisions 101–105)
 1. E2 · 2. Campaign analytics
 3. Know what a campaign achieved.
 4. As a biz I see reach, views, unique viewers, engagement, inquiries, viewing requests, qualified leads and attributed conversions.

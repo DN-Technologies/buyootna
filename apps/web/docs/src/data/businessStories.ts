@@ -1150,5 +1150,50 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-e3-campaign-states",
     },
+    {
+      id: "business-stories-campaign-analytics",
+      title: {
+        en: "E2 campaign analytics: the «الأداء» tab shows a campaign's reach, views, engagement, inquiries and leads, and each story's numbers",
+        ar: "E2 أداء الحملة: تبويب «الأداء» يعرض وصول الحملة ومشاهداتها وتفاعلها واستفساراتها وعملاءها المحتملين، وأرقام كل قصة",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. A saved campaign's screen has two tabs, «التفاصيل» and «الأداء». «الأداء» shows real counts (never «تقديري»): «الوصول» (people who saw at least one of its stories, each once), «المشاهدات», «التفاعل» (of the reach, the share who acted at least once), «مهتم», «استفسارات» («تفاصيل» requests and questions), «طلبات معاينة», «عملاء محتملون» (leads its stories opened), «مؤهلون» and «تمّت الصفقة». Below, each story is a card with its picture, date, state and numbers. A story whose row is gone (about a month after publishing) keeps its numbers, shown «انتهت (محفوظة الأرقام)».",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. لشاشة الحملة المحفوظة تبويبان: «التفاصيل» و«الأداء». يعرض «الأداء» أرقاماً فعلية (لا «تقديري» أبداً): «الوصول» (من شاهد قصة منها على الأقل، كلٌّ مرة واحدة) و«المشاهدات» و«التفاعل» (نسبة من تفاعل مرة على الأقل من الوصول) و«مهتم» و«استفسارات» (طلبات «تفاصيل» والأسئلة) و«طلبات معاينة» و«عملاء محتملون» (من فتحتهم قصصها) و«مؤهلون» و«تمّت الصفقة». وتحتها كل قصة في بطاقة بصورتها وتاريخها وحالتها وأرقامها. والقصة التي حُذف سجلها (بعد نحو شهر من نشرها) تبقى أرقامها، وتظهر «انتهت (محفوظة الأرقام)».",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: `GET /business-stories/campaigns/:id/stats` is 404; viewing and acting on stories in no campaign write nothing new.",
+          "Another business's campaign: 404. A new campaign: all zero, no stories.",
+          "Reach counts a person once however many of its stories they saw; engagement = those who acted / reach; a person who acts without a recorded view still counts in both.",
+          "Totals equal the sum of the story cards. Leads: only those opened by one of its stories; qualified = QUALIFIED + CONVERTED; converted = CONVERTED.",
+          "The cleanup saves a campaign story's numbers before deleting its row; afterwards the card stays (no picture) with the same numbers, and the totals don't change. Deleting the campaign deletes its saved numbers and viewers; its leads stay, without a campaign.",
+          "«الأداء» loads only when opened; no «حفظ» on it; a failed load shows «تعذّر تحميل الأداء» with «إعادة المحاولة».",
+        ],
+        ar: [
+          "المفتاح مُطفأ: `GET /business-stories/campaigns/:id/stats` يعيد 404؛ ومشاهدة القصص التي ليست في حملة والتفاعل معها لا يكتبان شيئاً جديداً.",
+          "حملة نشاط آخر: 404. وحملة جديدة: كلها أصفار بلا قصص.",
+          "يُحسب الشخص في الوصول مرة واحدة مهما شاهد من قصصها؛ والتفاعل = من تفاعلوا / الوصول؛ ومن تفاعل بلا مشاهدة مسجلة يُحسب في الاثنين.",
+          "المجاميع = مجموع بطاقات القصص. والعملاء المحتملون: من فتحتهم قصة منها فقط؛ المؤهلون = QUALIFIED + CONVERTED؛ وتمّت الصفقة = CONVERTED.",
+          "يحفظ التنظيف أرقام قصة الحملة قبل حذف سجلها؛ وبعده تبقى البطاقة (بلا صورة) بالأرقام نفسها ولا تتغير المجاميع. وحذف الحملة يحذف أرقامها المحفوظة ومشاهديها؛ ويبقى عملاؤها المحتملون بلا حملة.",
+          "يُحمَّل «الأداء» عند فتحه فقط؛ بلا «حفظ»؛ وعند الفشل «تعذّر تحميل الأداء» مع «إعادة المحاولة».",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: campaign-stats.spec.ts (numbers, totals, saved stories, recording), interest / polls / details / viewings / questions specs, stories-cleanup.service.spec.ts, stories.views.spec.ts (API); campaigns.spec.tsx «الأداء» (app).",
+          "Beta, flag on: an office runs a campaign with two stories. From customer A watch both; from customer B watch one and tap «مهتم». «الأداء»: reach 2, views 3, engagement 50%, مهتم 1, عملاء محتملون 1.",
+          "B asks a question and requests a viewing: استفسارات 1, طلبات معاينة 1; the lead card in «العملاء المحتملون» moves on; mark it converted: تمّت الصفقة 1.",
+          "On the dev database, set one story's `expiresAt` to more than 31 days ago and wait for the hourly cleanup: its card shows «انتهت (محفوظة الأرقام)» and the totals are unchanged.",
+        ],
+        ar: [
+          "آلياً: campaign-stats.spec.ts (الأرقام والمجاميع والقصص المحفوظة والتسجيل) واختبارات الاهتمام والتصويت والتفاصيل والمعاينة والأسئلة وstories-cleanup.service.spec.ts وstories.views.spec.ts في الخادم؛ و«الأداء» في campaigns.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل: مكتب لديه حملة بقصتين. من العميل أ شاهد القصتين؛ ومن العميل ب شاهد واحدة واضغط «مهتم». «الأداء»: الوصول 2، المشاهدات 3، التفاعل 50%، مهتم 1، عملاء محتملون 1.",
+          "يسأل ب سؤالاً ويطلب معاينة: استفسارات 1، طلبات معاينة 1؛ وتتقدم بطاقته في «العملاء المحتملون»؛ وعند تعليمها صفقة: تمّت الصفقة 1.",
+          "في قاعدة بيانات التطوير اجعل `expiresAt` لقصة أقدم من 31 يوماً وانتظر التنظيف كل ساعة: تظهر بطاقتها «انتهت (محفوظة الأرقام)» ولا تتغير المجاميع.",
+        ],
+      },
+      updatedIn: "feat/bstories-e2-campaign-analytics",
+    },
   ],
 };

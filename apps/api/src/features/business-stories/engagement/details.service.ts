@@ -13,6 +13,7 @@ import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { advanceLead } from '../leads/lead-progress';
 import { assertListingOpen } from '../listings/listing-state';
 import type { DetailsTopic, RequestDetailsDto } from './details.dto';
+import { noteCampaignAction } from '../campaigns/campaign-stats';
 
 /** The same request again within this time only opens the chat again. */
 export const DETAILS_REPEAT_MS = 60 * 1000;
@@ -159,6 +160,7 @@ export class DetailsService {
         to: 'CONVERSATION',
         sourceEventId: event.id,
       });
+      await noteCampaignAction(tx, storyId, actor.identityId, now);
     });
     return { conversationId: conversation.id, sent: true };
   }

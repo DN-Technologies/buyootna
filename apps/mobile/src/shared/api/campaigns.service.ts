@@ -8,6 +8,36 @@ export type CampaignStatus = 'DRAFT' | 'SCHEDULED' | 'ACTIVE' | 'PAUSED' | 'COMP
 // E3: what a business can do to a campaign
 export type CampaignAction = 'start' | 'pause' | 'resume' | 'complete' | 'archive';
 
+// E2: a story's numbers in the «الأداء» tab. GONE: the story's row is
+// gone (about a month after it was published), its numbers were kept
+export interface CampaignStoryStats {
+  storyId: string;
+  mediaType: 'IMAGE' | 'VIDEO';
+  publishedAt: string | null;
+  state: 'LIVE' | 'ENDED' | 'DELETED' | 'GONE';
+  caption: string | null;
+  views: number;
+  interested: number;
+  inquiries: number;
+  votes: number;
+  viewings: number;
+}
+
+export interface CampaignStats {
+  reach: number;
+  views: number;
+  engaged: number;
+  engagementRate: number;
+  interested: number;
+  inquiries: number;
+  votes: number;
+  viewings: number;
+  leads: number;
+  qualified: number;
+  converted: number;
+  stories: CampaignStoryStats[];
+}
+
 export interface CampaignListing {
   id: string;
   type: string;
@@ -69,6 +99,7 @@ export const campaignsService = {
     (await apiClient.post<CampaignDetail>(BASE, input)).data,
   update: async (id: string, input: CampaignInput) =>
     (await apiClient.patch<CampaignDetail>(`${BASE}/${id}`, input)).data,
+  stats: async (id: string) => (await apiClient.get<CampaignStats>(`${BASE}/${id}/stats`)).data,
   act: async (id: string, action: CampaignAction) =>
     (await apiClient.post<CampaignDetail>(`${BASE}/${id}/status`, { action })).data,
   remove: async (id: string) => {

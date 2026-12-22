@@ -116,7 +116,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in E3: going back from SCHEDULED to DRAFT, a «تمت إعادة النشر» notice for stories held while paused
 
 ### 25 · E2 Campaign analytics
-- ☐ Daily rollup cron · ☐ campaign stats API · ☐ performance tab · ☐ tests · ☐ QA
+- ☑ Numbers that outlive stories: `CampaignViewer` (reach, engagement, written as it happens) and `CampaignStoryResult` (saved by the cleanup before a row goes), instead of a daily rollup (decision 101) · ☑ `Lead.campaignId` · ☑ `GET …/campaigns/:id/stats` · ☑ «الأداء» tab · ☑ tests · ☑ QA (decisions 101–105)
 
 ### 26 · F5 Collections
 - ☐ Collection + atomic batch publish · ☐ collection composer · ☐ aggregate stats · ☐ tests · ☐ QA

@@ -89,6 +89,7 @@ export function setupStoriesService() {
     storyInvestment: { create: jest.fn() },
     // Business Stories E1
     campaign: { findFirst: jest.fn() },
+    campaignViewer: { createMany: jest.fn() },
     providerFavorite: { findUnique: jest.fn() },
     property: { findFirst: jest.fn() },
     storyHighlight: {
