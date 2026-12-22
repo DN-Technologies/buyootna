@@ -9,6 +9,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { MinusIcon, PlusIcon } from '@/assets/icons/company-add';
 import CompanySheetHeader from '@/features/company/components/CompanySheetHeader';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -56,8 +57,8 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
     const handleAdd = () => {
       const parsedPrice = parseFloat(price);
       if (!name.trim() || !parsedPrice || parsedPrice <= 0) {
-        showAlert('بيانات ناقصة', 'يرجى إدخال اسم البند والسعر بشكل صحيح.', [
-          { text: 'حسناً' },
+        showAlert(t('companyApp.invoice.missing'), t('companyApp.invoice.itemInvalid'), [
+          { text: t('common.ok') },
         ]);
         return;
       }
@@ -90,7 +91,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
         <SafeBottomSheetView>
           <View className="gap-4 bg-white pb-6 pt-1">
             <CompanySheetHeader
-              title="اضافة بند"
+              title={t('companyApp.invoice.addItem')}
               onClose={() => {
                 // @ts-ignore
                 ref.current?.dismiss();
@@ -99,12 +100,12 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
 
             <View className="gap-4 px-4 pt-2">
               <View className="gap-1.5">
-                <FieldLabel text="اسم البند" />
+                <FieldLabel text={t('companyApp.invoice.itemName')} />
                 <BottomSheetTextInput
                   value={name}
                   onChangeText={(text) => setName(latinDigits(text))}
                   testID="invoice-item-name"
-                  placeholder="اكتب اسم الخدمة او الخامة"
+                  placeholder={t('companyApp.invoice.itemPlaceholder')}
                   placeholderTextColor="#979797"
                   className={inputClassName}
                   style={CONTENT_TEXT}
@@ -112,12 +113,12 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
               </View>
 
               <View className="gap-1.5">
-                <FieldLabel text="السعر" />
+                <FieldLabel text={t('discover.price')} />
                 <BottomSheetTextInput
                   value={price}
                   onChangeText={(text) => (setPrice)(latinDigits(text))}
                   testID="invoice-item-price"
-                  placeholder="اكتب السعر بالدينار الكويتي"
+                  placeholder={t('companyApp.invoice.pricePlaceholder')}
                   placeholderTextColor="#979797"
                   keyboardType="decimal-pad"
                   className={inputClassName}
@@ -126,12 +127,12 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
               </View>
 
               <View className="gap-1.5">
-                <FieldLabel text="الكمية" required={false} />
+                <FieldLabel text={t('companyApp.invoice.qty')} required={false} />
                 {/* More on the right, less on the left */}
                 <View className="h-[46px] w-full flex-row items-center justify-between rounded-[6px] border border-[#ECECEC] bg-white px-3">
                   <TouchableOpacity
                     testID="invoice-item-qty-plus"
-                    accessibilityLabel="زيادة الكمية"
+                    accessibilityLabel={t('companyApp.invoice.qtyUp')}
                     onPress={() => setQty((q) => q + 1)}
                     className="h-8 w-8 items-center justify-center"
                   >
@@ -145,7 +146,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                   </Text>
                   <TouchableOpacity
                     testID="invoice-item-qty-minus"
-                    accessibilityLabel="تقليل الكمية"
+                    accessibilityLabel={t('companyApp.invoice.qtyDown')}
                     onPress={() => setQty((q) => Math.max(1, q - 1))}
                     className="h-8 w-8 items-center justify-center"
                   >
@@ -155,7 +156,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
               </View>
 
               <View className="gap-1.5">
-                <FieldLabel text="الاجمالي" />
+                <FieldLabel text={t('companyApp.invoice.total')} />
                 <View className={`${inputClassName} justify-center`}>
                   <Text
                     testID="invoice-item-total"
@@ -163,8 +164,8 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                     style={TEXT_DIR}
                   >
                     {total > 0
-                      ? `${formatNumber(total)} د.ك`
-                      : 'السعر الاجمالي للبند'}
+                      ? t('common.amountKwd', { amount: formatNumber(total) })
+                      : t('companyApp.invoice.itemTotal')}
                   </Text>
                 </View>
               </View>
@@ -179,7 +180,7 @@ const AddItemSheet = forwardRef<BottomSheetModal, AddItemSheetProps>(
                   className="font-cairo-semibold text-[14px] leading-[21px] text-white"
                   style={{ letterSpacing: 0.28 }}
                 >
-                  اضافة
+                  {t('companyApp.add')}
                 </Text>
               </TouchableOpacity>
             </View>

@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMyCompanyProjects } from '@/features/company/hooks/useMyCompanyProjects';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ProjectDetailsView from '@/shared/components/company/ProjectDetailsView';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -37,7 +38,7 @@ export default function ProjectDetailsScreen() {
     try {
       await updateProject(project.id, { isHidden: !project.isHidden });
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('companyApp.errorTryAgain')));
     } finally {
       setBusy(false);
     }
@@ -49,20 +50,20 @@ export default function ProjectDetailsScreen() {
       await deleteProject(project.id);
       router.back();
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('companyApp.errorTryAgain')));
     }
   };
 
   return (
     <SafeAreaView className="flex-1 bg-white" testID="project-details-screen">
-      <CompanyFormHeader title="تفاصيل العمل" onBack={() => router.back()} />
+      <CompanyFormHeader title={t('companyApp.project.details')} onBack={() => router.back()} />
 
       {isLoading && !project ? (
         <ActivityIndicator className="mt-10" color="#15304D" />
       ) : !project ? (
         <View className="flex-1 items-center justify-center px-6" testID="project-details-missing">
           <Text className="text-center font-cairo-medium text-sm text-[#6B6A6A]">
-            لم يعد هذا العمل متاحاً
+            {t('companyApp.project.gone')}
           </Text>
         </View>
       ) : (
@@ -82,7 +83,7 @@ export default function ProjectDetailsScreen() {
                     className="font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]"
                     style={TEXT_DIR}
                   >
-                    مخفي — لا يظهر للعملاء في ملف الشركة
+                    {t('companyApp.portfolio.hiddenHint')}
                   </Text>
                 </View>
               ) : null
@@ -97,7 +98,7 @@ export default function ProjectDetailsScreen() {
               onPress={() => router.push(`/edit-project/${project.id}` as never)}
               className="h-12 items-center justify-center rounded-full bg-[#15304D]"
             >
-              <Text className="font-cairo-semibold text-[14px] text-white">تعديل</Text>
+              <Text className="font-cairo-semibold text-[14px] text-white">{t('officeApp.edit')}</Text>
             </TouchableOpacity>
             <View className="flex-row gap-2">
               <TouchableOpacity
@@ -108,7 +109,7 @@ export default function ProjectDetailsScreen() {
                 className="h-11 flex-1 items-center justify-center rounded-full bg-[#F5F7F9]"
               >
                 <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                  {project.isHidden ? 'إظهار للعملاء' : 'إخفاء'}
+                  {project.isHidden ? t('companyApp.portfolio.showToClients') : t('officeApp.hide')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -117,7 +118,7 @@ export default function ProjectDetailsScreen() {
                 onPress={() => deleteSheetRef.current?.present()}
                 className="h-11 flex-1 items-center justify-center rounded-full border border-[#D12121]"
               >
-                <Text className="font-cairo-semibold text-[14px] text-[#D12121]">حذف</Text>
+                <Text className="font-cairo-semibold text-[14px] text-[#D12121]">{t('officeApp.delete')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -127,9 +128,9 @@ export default function ProjectDetailsScreen() {
       <ConfirmActionSheet
         ref={deleteSheetRef}
         variant="danger"
-        title="هل أنت متأكد من حذف هذا المشروع؟"
-        description="سيتم حذف جميع الصور الخاصة به ولن يظهر بعد الآن في معرض الأعمال."
-        confirmLabel="حذف المشروع"
+        title={t('companyApp.portfolio.deleteTitle')}
+        description={t('companyApp.portfolio.deleteBody')}
+        confirmLabel={t('companyApp.portfolio.delete')}
         iconBackground="#FFEBEB"
         icon={
           <Image

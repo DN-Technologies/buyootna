@@ -511,6 +511,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-company",
     },
     {
+      id: "mobile-app-text-company-work",
+      title: {
+        en: "App text in English: the company's invoices, portfolio, services, profile editor and balance cards",
+        ar: "نصوص التطبيق بالإنجليزية: فواتير الشركة ومعرض أعمالها وخدماتها وتعديل ملفها وبطاقات الرصيد",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 5b, the rest of the company's screens. Creating an invoice (client, items, discount, review, send options, success), the in-app receipt, the portfolio (add, edit, hide, delete, search), services and sub-services, the company profile editor and the balance and plan cards now read from ar/en companyApp.json; Arabic reads exactly as before. Saved values stay Arabic: a company's specialty and service areas are still saved as before and shown through their English names in the pickers and fields. English reads naturally where a number meets a word («3 search results», «Step 1 of 3», «2 messages left»). lint:i18n now treats all of features/company as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 5ب، باقي شاشات الشركة. إنشاء فاتورة (العميل والبنود والخصم والمراجعة وخيارات الإرسال والنجاح)، والإيصال داخل التطبيق، ومعرض الأعمال (الإضافة والتعديل والإخفاء والحذف والبحث)، والخدمات والخدمات الفرعية، وتعديل ملف الشركة، وبطاقات الرصيد والباقة صارت تقرأ من ar/en companyApp.json؛ والعربية كما كانت تماماً. وما يُحفظ يبقى بالعربية: تخصص الشركة ومناطق خدمتها تُحفظ كما كانت وتُعرض بأسمائها الإنجليزية في القوائم والحقول. وتُقرأ الإنجليزية طبيعية حين يلتقي رقم بكلمة («3 search results» و«Step 1 of 3» و«2 messages left»). وصار lint:i18n يعدّ كل features/company منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic invoices, portfolio, services, the profile editor and balance read exactly as before.",
+          "In English the same screens are English, including the invoice steps and the send options.",
+          "A specialty or service area picked in English is saved with the same Arabic value as in Arabic.",
+          "CI runs lint:i18n and it passes, with no Arabic left in the company's code.",
+        ],
+        ar: [
+          "في العربية تظهر الفواتير ومعرض الأعمال والخدمات وتعديل الملف والرصيد كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها خطوات الفاتورة وخيارات الإرسال.",
+          "التخصص أو منطقة الخدمة المختارة بالإنجليزية تُحفظ بالقيمة العربية نفسها كما بالعربية.",
+          "CI يشغّل lint:i18n وينجح، ولا يبقى نص عربي في كود الشركة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company in Arabic, compare with the current version: اصدار فاتورة to the end, معرض الأعمال (add, hide, delete), الخدمات (add a sub-service), تعديل الملف الشخصي, رصيد الحساب.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; change the service areas and check the API gets the same Arabic value.",
+          "Automated: the company tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "كشركة بالعربية قارن مع النسخة الحالية: اصدار فاتورة حتى النهاية، ومعرض الأعمال (إضافة وإخفاء وحذف)، والخدمات (إضافة خدمة فرعية)، وتعديل الملف الشخصي، ورصيد الحساب.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وغيّر مناطق الخدمة وتأكد أن الـAPI يستلم القيمة العربية نفسها.",
+          "آلياً: اختبارات الشركة وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-company-b",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

@@ -5,6 +5,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import type { SubscribedPlan } from '@/shared/api/companySubscriptions.service';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -64,7 +65,7 @@ export default function CurrentPlanCard({
         <View className="flex-1 items-start">
           {!expired && (
             <Text className="font-cairo-medium text-xs leading-[17px] text-[#111111]">
-              الباقة الحالية
+              {t('companyApp.plans.current')}
             </Text>
           )}
           <Text
@@ -78,7 +79,7 @@ export default function CurrentPlanCard({
               className="font-cairo-medium text-xs leading-[17px] text-[#111111]"
               style={TEXT_DIR}
             >
-              تاريخ الانتهاء: {formatArabicDate(endsAt)}
+              {t('companyApp.plans.expiryColon')} {formatArabicDate(endsAt)}
             </Text>
           )}
         </View>
@@ -87,11 +88,11 @@ export default function CurrentPlanCard({
             testID="balance-plan-expired-tag"
             className="h-5 items-center justify-center rounded-bl-lg rounded-tl-lg rounded-tr-lg bg-[#FFEBEB] px-2"
           >
-            <Text className="font-cairo text-xs text-[#9C1E28]">منتهية</Text>
+            <Text className="font-cairo text-xs text-[#9C1E28]">{t('companyApp.plans.expired')}</Text>
           </View>
         ) : (
           <Text className="font-cairo-bold text-lg text-[#15304D]">
-            {plan.price} د.ك
+            {plan.price} {t('more.kwd')}
           </Text>
         )}
       </View>
@@ -108,7 +109,7 @@ export default function CurrentPlanCard({
               className="font-cairo-semibold text-sm text-white"
               style={{ letterSpacing: 0.28 }}
             >
-              استعرض الباقات
+              {t('officeApp.manage.browsePlans')}
             </Text>
           </TouchableOpacity>
           {canPurchase && (
@@ -126,7 +127,7 @@ export default function CurrentPlanCard({
                   className="font-cairo-semibold text-sm text-[#15304D]"
                   style={{ letterSpacing: 0.28 }}
                 >
-                  تجديد الباقة
+                  {t('companyApp.plans.renew')}
                 </Text>
               )}
             </TouchableOpacity>
@@ -171,7 +172,7 @@ export default function CurrentPlanCard({
             style={{ gap: 4 }}
           >
             <Text className="font-cairo-bold text-sm text-[#111111]">
-              تفاصيل
+              {t('officeApp.market.details')}
             </Text>
             <Feather
               name={open ? 'chevron-up' : 'chevron-down'}

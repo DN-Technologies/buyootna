@@ -1,6 +1,8 @@
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
 import AddServiceForm from './AddServiceForm';
@@ -15,7 +17,7 @@ export default function AddServiceScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
       >
-        <CompanyFormHeader onBack={service.goBack} title="إضافة خدمة" />
+        <CompanyFormHeader onBack={service.goBack} title={t('companyApp.services.add')} />
 
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -28,7 +30,7 @@ export default function AddServiceScreen() {
         {/* --- Fixed bottom CTA --- */}
         <View className="px-4 pb-8 pt-3">
           <CompanySubmitButton
-            label="إضافة الخدمة"
+            label={t('companyApp.services.addConfirm')}
             disabled={!service.isValid || service.isSubmitting}
             onPress={service.submit}
           />

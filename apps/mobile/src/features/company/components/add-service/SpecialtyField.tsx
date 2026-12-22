@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { serviceName,SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import DropdownField from './DropdownField';
@@ -25,9 +26,9 @@ export default function SpecialtyField({
   return (
     <DropdownField
       testID="service-specialty"
-      label="التخصص"
-      placeholder="اختر التخصص"
-      value={value}
+      label={t('companyApp.specialty')}
+      placeholder={t('companyApp.filter.chooseSpecialty')}
+      value={value ? serviceName(value) : value}
       isOpen={isOpen}
       onToggle={onToggleOpen}
       locked={locked}
@@ -52,7 +53,7 @@ export default function SpecialtyField({
               style={TEXT_DIR}
               numberOfLines={1}
             >
-              {specialty}
+              {serviceName(specialty)}
             </Text>
           </TouchableOpacity>
         ))}

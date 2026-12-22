@@ -18,6 +18,7 @@ import {
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
@@ -46,7 +47,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
               className="pt-10 text-center font-cairo-semibold text-[14px] text-[#6B6A6A]"
               style={TEXT_DIR}
             >
-              المشروع غير موجود
+              {t('companyApp.portfolio.notFound')}
             </Text>
           )}
         </View>
@@ -69,13 +70,13 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                     className="font-cairo-semibold text-[14px] text-[#111111]"
                     style={TEXT_DIR}
                   >
-                    حالة ظهور المشروع
+                    {t('companyApp.portfolio.visibility')}
                   </Text>
                   <Text
                     className="font-cairo-medium text-[12px] text-[#6B6A6A]"
                     style={TEXT_DIR}
                   >
-                    إطفاء الزر يخفي المشروع مؤقتاً دون حذفه
+                    {t('companyApp.portfolio.visibilityHint')}
                   </Text>
                 </View>
                 <Switch
@@ -89,7 +90,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
               </View>
 
               <View className="gap-1.5">
-                <FieldLabel text="عنوان المشروع" />
+                <FieldLabel text={t('companyApp.portfolio.title')} />
                 <TextInput
                   testID="edit-project-title"
                   value={edit.title}
@@ -103,7 +104,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
 
               <View className="gap-1">
                 <View className="gap-1.5">
-                  <FieldLabel text="الوصف" />
+                  <FieldLabel text={t('activity.ads.description')} />
                   <TextInput
                     testID="edit-project-description"
                     value={edit.description}
@@ -119,7 +120,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                   className="font-cairo-medium text-[11px] text-[#111111]"
                   style={TEXT_DIR}
                 >
-                  يجب أن لا يتخطى الوصف {DESCRIPTION_MAX_LENGTH} حرف.
+                  {t('companyApp.maxLength', { n: DESCRIPTION_MAX_LENGTH })}
                 </Text>
               </View>
 
@@ -130,7 +131,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                     className="font-cairo-medium text-[14px] text-black"
                     style={TEXT_DIR}
                   >
-                    الصور
+                    {t('companyApp.photos')}
                   </Text>
                   <View className="flex-row gap-2">
                     {edit.images.map((uri, index) => (
@@ -147,7 +148,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                         <View className="absolute inset-0 flex-row items-center justify-center gap-3 bg-black/40">
                           <TouchableOpacity
                             testID={`edit-project-image-remove-${index}`}
-                            accessibilityLabel="حذف الصورة"
+                            accessibilityLabel={t('companyApp.portfolio.deletePhoto')}
                             onPress={() => edit.removeImage(index)}
                           >
                             <Image
@@ -158,7 +159,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                           </TouchableOpacity>
                           <TouchableOpacity
                             testID={`edit-project-image-replace-${index}`}
-                            accessibilityLabel="تغيير الصورة"
+                            accessibilityLabel={t('companyApp.portfolio.changePhoto')}
                             onPress={() => void edit.replaceImage(index)}
                           >
                             <Image
@@ -180,7 +181,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
                     className="h-10 w-full items-center justify-center rounded-[20px] border border-[#E2E8F0] bg-white"
                   >
                     <Text className="font-cairo-bold text-[14px] text-[#111111]">
-                      اضافة صورة
+                      {t('companyApp.portfolio.addPhoto')}
                     </Text>
                   </TouchableOpacity>
                 )}
@@ -191,7 +192,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
               className="font-cairo-medium text-[13px] text-[#6B6A6A]"
               style={TEXT_DIR}
             >
-              تاريخ الانشاء: {formatCreatedDate(project.createdAt)}
+              {t('companyApp.createdOnColon')} {formatCreatedDate(project.createdAt)}
             </Text>
 
             <TouchableOpacity
@@ -201,7 +202,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
               className="h-12 w-full items-center justify-center rounded-[24px] border border-[#9C1E28]"
             >
               <Text className="font-cairo-bold text-[14px] tracking-[0.28px] text-[#9C1E28]">
-                حذف المشروع نهائيا
+                {t('companyApp.portfolio.deleteForGood')}
               </Text>
             </TouchableOpacity>
           </ScrollView>
@@ -217,7 +218,7 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
             }}
           >
             <CompanySubmitButton
-              label="حفظ التغييرات"
+              label={t('officeApp.saveChanges')}
               disabled={!edit.canSave}
               onPress={() => void edit.save()}
             />
@@ -228,9 +229,9 @@ export default function EditProjectScreen({ projectId }: { projectId: string }) 
       <ConfirmActionSheet
         ref={edit.deleteSheetRef}
         variant="danger"
-        title="هل أنت متأكد من حذف هذا المشروع؟"
-        description="سيتم حذف جميع الصور الخاصة به ولن يظهر بعد الآن في معرض الأعمال."
-        confirmLabel="حذف المشروع"
+        title={t('companyApp.portfolio.deleteTitle')}
+        description={t('companyApp.portfolio.deleteBody')}
+        confirmLabel={t('companyApp.portfolio.delete')}
         iconBackground="#FFEBEB"
         icon={
           <Image

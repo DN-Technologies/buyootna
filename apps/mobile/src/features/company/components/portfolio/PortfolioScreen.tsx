@@ -18,6 +18,7 @@ import ConfirmActionSheet from '@/features/individual/components/activity/offers
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import UndoToast from '@/shared/components/ui/UndoToast';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -36,8 +37,8 @@ import { usePortfolioActions } from './usePortfolioActions';
 import { usePortfolioToast, visibilityToastMessage } from './usePortfolioToast';
 
 const failed = (title: string) => (error: unknown) =>
-  showAlert(title, getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'), [
-    { text: 'حسناً' },
+  showAlert(title, getApiErrorMessage(error, t('companyApp.errorTryAgain')), [
+    { text: t('common.ok') },
   ]);
 
 /**
@@ -75,18 +76,18 @@ export default function PortfolioScreen() {
       await setAllHidden(hide);
       showToast(visibilityToastMessage(hide, true), () => setAllHidden(!hide));
     } catch (error) {
-      failed('تعذر تحديث المشاريع')(error);
+      failed(t('companyApp.portfolio.updateFailed'))(error);
     }
   };
 
   const confirmDeleteAll = () => {
-    deleteAll().catch(failed('فشل حذف المشاريع'));
+    deleteAll().catch(failed(t('companyApp.portfolio.deleteManyFailed')));
   };
 
   const undoToast = () => {
     const undo = toast?.undo;
     clearToast();
-    undo?.().catch(failed('تعذر التراجع'));
+    undo?.().catch(failed(t('companyApp.undoFailed')));
   };
 
   const refresh = async () => {
@@ -101,12 +102,12 @@ export default function PortfolioScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white">
       <CompanyFormHeader
-        title="معرض الأعمال"
+        title={t('officeApp.more.portfolio')}
         onBack={() => router.back()}
         trailing={
           <TouchableOpacity
             testID="portfolio-options"
-            accessibilityLabel="خيارات"
+            accessibilityLabel={t('common.options')}
             activeOpacity={0.7}
             onPress={() => setMenuOpen(true)}
             disabled={projects.length === 0}
@@ -130,7 +131,7 @@ export default function PortfolioScreen() {
             testID="portfolio-search"
             value={search}
             onChangeText={setSearch}
-            placeholder="ابحث عن مشروع..."
+            placeholder={t('companyApp.portfolio.search')}
             placeholderTextColor="#989898"
             returnKeyType="search"
             className={`h-full flex-1 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
@@ -139,7 +140,7 @@ export default function PortfolioScreen() {
         </View>
         <TouchableOpacity
           testID="portfolio-sort"
-          accessibilityLabel="الترتيب حسب"
+          accessibilityLabel={t('common.sortBy')}
           activeOpacity={0.7}
           onPress={() => sortSheetRef.current?.present()}
           className="h-[42px] w-[42px] items-center justify-center rounded-full border border-[#ECECEC] bg-[#F9FAFE]"
@@ -180,7 +181,7 @@ export default function PortfolioScreen() {
                 className="font-cairo-medium text-[12px] text-[#6B6A6A]"
                 style={TEXT_DIR}
               >
-                {shown.length} نتائج بحث
+                {t('companyApp.portfolio.resultsCount', { count: shown.length })}
               </Text>
             </View>
           ) : (
@@ -212,7 +213,7 @@ export default function PortfolioScreen() {
           }}
         >
           <CompanySubmitButton
-            label="اضافة مشروع"
+            label={t('companyApp.portfolio.addShort')}
             disabled={false}
             onPress={addProject}
           />
@@ -239,7 +240,7 @@ export default function PortfolioScreen() {
 
       <RadioSelectionSheet
         ref={sortSheetRef}
-        title="الترتيب حسب"
+        title={t('common.sortBy')}
         options={PORTFOLIO_SORT_OPTIONS}
         selectedValue={sort}
         onSelect={(value) => setSort(value as PortfolioSort)}
@@ -247,9 +248,9 @@ export default function PortfolioScreen() {
 
       <ConfirmActionSheet
         ref={hideAllRef}
-        title="اخفاء جميع المشاريع مؤقتا؟"
-        description="سيتم إخفاء جميع الأعمال من صفحتك ولن يتمكن العملاء من رؤيتها حالياً. يمكنك إعادة تفعيلها في أي وقت بنقرة واحدة."
-        confirmLabel="اخفاء المشاريع"
+        title={t('companyApp.portfolio.hideAllTitle')}
+        description={t('companyApp.portfolio.hideAllBody')}
+        confirmLabel={t('companyApp.portfolio.hide')}
         icon={
           <Image
             source={require('@/assets/icons/portfolio/hide-eye.svg')}
@@ -263,9 +264,9 @@ export default function PortfolioScreen() {
       <ConfirmActionSheet
         ref={deleteAllRef}
         variant="danger"
-        title="هل ترغب في حذف جميع المشاريع نهائيا؟"
-        description="هل أنت متأكد من رغبتك في حذف جميع مشاريعك ؟ سيتم إزالتهم تماماً من ملفك ولن يتمكن العملاء من رؤيتها مجدداً."
-        confirmLabel="حذف المشاريع"
+        title={t('companyApp.portfolio.deleteAllTitle')}
+        description={t('companyApp.portfolio.deleteAllBody')}
+        confirmLabel={t('companyApp.portfolio.deleteAll')}
         iconBackground="#FFEBEB"
         icon={
           <Image

@@ -15,6 +15,7 @@ import { BackChevronIcon } from '@/assets/icons/activity';
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
 import { useScrollFieldAboveKeyboard } from '@/shared/hooks/useScrollFieldAboveKeyboard';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SubServicePickerSheetProps {
@@ -96,7 +97,7 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
                 <Text className="font-cairo-semibold text-[14px] text-white">
-                  اضافة
+                  {t('companyApp.add')}
                 </Text>
               )}
             </TouchableOpacity>
@@ -121,7 +122,7 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
         <View className="flex-row items-center gap-2 px-[10px] pb-2 pt-4">
           <TouchableOpacity
             testID="sub-service-picker-back"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             onPress={close}
             className="h-8 w-8 items-center justify-center"
           >
@@ -130,7 +131,7 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
             </View>
           </TouchableOpacity>
           <Text className="flex-1 text-center font-cairo-semibold text-[18px] text-[#111111]">
-            اختر الخدمة الفرعية
+            {t('companyApp.services.pickSub')}
           </Text>
           <View className="h-8 w-8" />
         </View>
@@ -188,14 +189,14 @@ const SubServicePickerSheet = forwardRef<BottomSheetModal, SubServicePickerSheet
               ended (QA) */}
           {needsTitle && (
             <View className="gap-1.5 pt-2" onLayout={titleField.onLayout}>
-              <FieldLabel text="عنوان الخدمة" />
+              <FieldLabel text={t('companyApp.services.titleField')} />
               <BottomSheetTextInput
                 testID="sub-service-picker-title"
                 value={title}
                 onChangeText={onTitleChange}
                 onFocus={titleField.onFocus}
                 maxLength={100}
-                placeholder="اكتب اسم الخدمة..."
+                placeholder={t('companyApp.services.namePlaceholder')}
                 placeholderTextColor="#979797"
                 className={`h-[48px] w-full rounded-[8px] border border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
                 style={CONTENT_TEXT}

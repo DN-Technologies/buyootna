@@ -8,6 +8,7 @@ import { handleSubscriptionRequired } from '@/features/company/utils/subscriptio
 import { companyService } from '@/shared/api/company.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -25,9 +26,9 @@ export { deliveryNote } from './invoiceSuccess';
 type WizardStep = 1 | 2 | 3;
 
 const STEP_CTA: Record<WizardStep, string> = {
-  1: 'متابعة للبنود',
-  2: 'مراجعة وارسال',
-  3: 'ارسال الفاتورة',
+  1: t('companyApp.invoice.toItems'),
+  2: t('companyApp.invoice.reviewSend'),
+  3: t('companyApp.invoice.send'),
 };
 
 /**
@@ -99,9 +100,9 @@ export function useCreateInvoice() {
       setIsSubmitting(false);
       if (handleSubscriptionRequired(error, router)) return;
       showAlert(
-        'فشل انشاء الفاتورة',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.invoice.createFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     }
   };
@@ -123,9 +124,9 @@ export function useCreateInvoice() {
     if (!issued || isSharing) return;
     setIsSharing(true);
     try {
-      await sharePdf(clientInvoiceHtml(issued), `فاتورة-${issued.invoiceNo}.pdf`, PAGE.short);
+      await sharePdf(clientInvoiceHtml(issued), t('companyApp.invoice.fileName', { n: issued.invoiceNo }), PAGE.short);
     } catch {
-      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('companyApp.invoice.shareFailed'));
     } finally {
       setIsSharing(false);
     }
@@ -150,7 +151,7 @@ export function useCreateInvoice() {
   return {
     // Wizard navigation
     step,
-    headerTitle: step === 3 ? 'مراجعة الفاتورة' : 'اصدار فاتورة',
+    headerTitle: step === 3 ? t('companyApp.invoice.review') : t('companyApp.issueInvoice'),
     ctaLabel: STEP_CTA[step],
     isCtaDisabled,
     goBack: () => router.back(),
