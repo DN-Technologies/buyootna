@@ -153,7 +153,7 @@ export async function updatePlan(id: string, data: UpdatePlanInput) {
 /**
  * The feature lines the app shows under a plan, built from its numbers so
  * the text never disagrees with what the plan actually gives.
- * English apps read them through the API's apps/api/src/i18n/*/plans.json:
+ * English apps read them through the API's plans.json (apps/api/src/i18n):
  * a new or reworded line needs its English there (plan-language.spec).
  */
 export function buildPlanFeatures(
