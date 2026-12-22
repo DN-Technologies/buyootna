@@ -1912,5 +1912,48 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-safe-exports",
     },
+    {
+      id: "admin-conversations",
+      title: {
+        en: "«المحادثات»: conversations by source, messages, offers and appointments, and how fast businesses reply; never message text",
+        ar: "«المحادثات»: المحادثات حسب مكان بدايتها، والرسائل، والعروض والمواعيد، وسرعة رد الشركات والمكاتب؛ بلا أي نص من المحادثات",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P2-4, behind the admin flag admin-v2-conversations, under ادارة المنصة › المحادثات (permission growth.analytics.view; the conversation list also needs users.view). Metadata only: no message text, caption, file, location or proposal note is read or shown anywhere on the page or in its API. For 7, 30 or 90 days against the same number of days before: conversations started (Kuwait days) by where they began (from a listing, from a company request, as a reply to a story, or direct), messages (and how many were media), offers and appointments made and accepted, and a daily chart by source. «سرعة رد الشركات والمكاتب»: for each company, office or provider that received conversations in the range (that it didn't start), how many, the share answered within 24 hours of the first message, the median time to the first reply and how many got no reply at all, worst first; each name opens the business's page. «أحدث المحادثات»: participants (names and type only, no phone or email), where it began, when it was made, the last message time, and the counts of messages, files and proposals. Admin, App Store review and test accounts are left out of the numbers. GET /admin/analytics/conversations?from&to (at most 92 days) and GET /admin/conversations?page&limit&identityId.",
+        ar: "خطة الإدارة العليا P2-4، خلف مفتاح المشرف admin-v2-conversations، في ادارة المنصة › المحادثات (الصلاحية growth.analytics.view؛ وقائمة المحادثات تحتاج users.view أيضاً). بيانات وصفية فقط: لا يُقرأ ولا يُعرض أي نص رسالة أو تعليق أو ملف أو موقع أو ملاحظة عرض في الصفحة ولا في الـAPI الخاص بها. لـ7 أو 30 أو 90 يوماً مقارنة بالمدة نفسها قبلها: المحادثات التي بدأت (بتوقيت الكويت) حسب مكان بدايتها (من إعلان، أو من طلب شركة، أو رداً على قصة، أو مباشرة)، والرسائل (وكم منها وسائط)، والعروض والمواعيد المرسلة والمقبولة، ورسم يومي حسب المكان. و«سرعة رد الشركات والمكاتب»: لكل شركة أو مكتب أو مزود خدمة وصلته محادثات في المدة (لم يبدأها هو): عددها، ونسبة ما رد عليه خلال 24 ساعة من أول رسالة، ووسيط زمن أول رد، وكم لم يرد عليه أبداً، الأسوأ أولاً؛ وكل اسم يفتح صفحة النشاط. و«أحدث المحادثات»: الأطراف (الاسم والنوع فقط، بلا هاتف أو بريد)، ومكان البداية، ووقت الإنشاء، ووقت آخر رسالة، وعدد الرسائل والملفات والعروض. وحسابات المشرفين ومراجعة App Store والاختبار مستبعدة من الأرقام. GET /admin/analytics/conversations?from&to (92 يوماً على الأكثر) وGET /admin/conversations?page&limit&identityId.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-conversations off for you: no «المحادثات» in the menu, and /conversations says it isn't enabled.",
+          "Nowhere on the page, and nowhere in either API response, is there any message text, file name, location or offer note (check the network tab).",
+          "On Beta, start a chat from a listing, one from a story reply and one from a profile: each counts under its source on that Kuwait day.",
+          "Send a message as an individual to an office; the office replies after a few minutes: the office's row shows 100% within 24 h and its median first reply in hours; a second chat it never answers drops it to 50% and «بلا رد» 1.",
+          "A chat the business started itself doesn't count for it.",
+          "An offer and an appointment sent in a chat show under «عروض» and «مواعيد»; accepting the offer raises «قُبل».",
+          "An admin with growth.analytics.view but not users.view sees the numbers but not «أحدث المحادثات»; support (no growth.analytics.view) doesn't see the page.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-conversations مطفأ لك: لا تظهر «المحادثات» في القائمة، وتقول /conversations إنها غير مفعّلة.",
+          "لا يوجد في الصفحة ولا في أي من ردّي الـAPI أي نص رسالة أو اسم ملف أو موقع أو ملاحظة عرض (راجع تبويب الشبكة).",
+          "على Beta ابدأ محادثة من إعلان، وأخرى رداً على قصة، وثالثة من ملف شخصي: كل واحدة تُحسب تحت مكانها في ذلك اليوم بتوقيت الكويت.",
+          "أرسل رسالة كفرد إلى مكتب، ويرد المكتب بعد دقائق: يظهر صف المكتب 100% خلال 24 ساعة ووسيط أول رد بالساعات؛ ومحادثة ثانية لا يرد عليها تنزله إلى 50% و«بلا رد» 1.",
+          "المحادثة التي بدأها النشاط بنفسه لا تُحسب له.",
+          "العرض والموعد المرسلان في محادثة يظهران تحت «عروض» و«مواعيد»؛ وقبول العرض يرفع «قُبل».",
+          "المشرف الذي لديه growth.analytics.view دون users.view يرى الأرقام دون «أحدث المحادثات»؛ والدعم (بلا growth.analytics.view) لا يرى الصفحة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on for you, compare the numbers with a few test chats made on Beta that day.",
+          "Automated: verify-conversations.db.spec.ts on a throwaway Postgres (VERIFY_CONVERSATIONS_DB): hand-counted conversations of every source, replies on time and late, an unanswered chat, an admin's chat left out, offers and appointments; and every message, request and offer note carries a secret text that must not appear in any response (nor emails or phones).",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك، قارن الأرقام بمحادثات اختبار أُجريت على Beta في اليوم نفسه.",
+          "آلياً: verify-conversations.db.spec.ts على Postgres مؤقت (VERIFY_CONVERSATIONS_DB): محادثات محسوبة يدوياً من كل مصدر، وردود في الوقت ومتأخرة، ومحادثة بلا رد، ومحادثة مشرف مستبعدة، وعروض ومواعيد؛ وكل رسالة وطلب وملاحظة عرض تحمل نصاً سرياً يجب ألا يظهر في أي رد (ولا البريد ولا الهاتف).",
+        ],
+      },
+      updatedIn: "feat/admin-conversations",
+    },
   ],
 };

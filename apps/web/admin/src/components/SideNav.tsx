@@ -23,6 +23,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  MessagesSquare as ConversationsNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -81,6 +82,12 @@ const navGroups: NavGroup[] = [
         title: 'البلاغات',
         href: '/reports',
         icon: ReportsNavIcon,
+      },
+      {
+        title: 'المحادثات',
+        href: '/conversations',
+        icon: ConversationsNavIcon,
+        flag: 'admin-v2-conversations',
       },
       { title: 'سجل العمليات', href: '/logs', icon: LogsNavIcon },
       {
