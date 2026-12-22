@@ -1,0 +1,43 @@
+{
+  "company": {
+    "quarterly": "ثلاث شهور",
+    "halfYear": "6 شهور",
+    "annual": "السنوية"
+  },
+  "feature": {
+    "privateRequests": "استقبال الطلبات الخاصة.",
+    "addServices": "إضافة خدمات.",
+    "publicRequests": "الرد على الطلبات العامة.",
+    "portfolio": "عرض المشاريع في معرض الأعمال.",
+    "invoices": "اصدار الفواتير.",
+    "adDays": "مدة الاعلان {{days}} يوم.",
+    "validTwoMonths": "صلاحية انتهاء الباقة شهرين.",
+    "validMonths": "صلاحية انتهاء الباقة {{n}} شهور.",
+    "regularAds": "{{count}} اعلان عادي.",
+    "featuredAds": "{{count}} اعلانات مميزة.",
+    "topOfSearch": "ظهور في أعلى نتائج البحث.",
+    "featuredSearch": "ظهور في نتائج البحث المميزة.",
+    "mapPriority": "اولوية الظهور في البحث الجغرافي.",
+    "inSearch": "ظهور في نتائج البحث.",
+    "directContact": "تواصل مباشر مع المهتمين.",
+    "oneActiveAd": "اعلان واحد نشط.",
+    "publishDays": "مدة النشر {{days}} يوم.",
+    "highlight": "تمييز الاعلانات.",
+    "photos": "حتى {{count}} صورة للعقار.",
+    "pinDays": "تثبيت {{days}} ايام في نتائج البحث.",
+    "stories": "نشر القصص وإضافتها إلى المميزة.",
+    "activeAds": "{{count}} اعلانات نشطة في نفس الوقت."
+  },
+  "badge": {
+    "mostRequested": "الأكثر طلبا",
+    "recommended": "موصى به"
+  },
+  "name": {
+    "featuredAd": "اعلان مميز",
+    "basic": "الاساسية",
+    "regular": "العادية",
+    "silver": "الفضية",
+    "gold": "الذهبية"
+  },
+  "fallbackName": "باقة"
+}

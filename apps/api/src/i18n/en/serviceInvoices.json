@@ -1,0 +1,13 @@
+{
+  "invalidSort": "Invalid sort order",
+  "notFound": "Invoice not found",
+  "removedFromHistory": "The invoice was removed from your history",
+  "onlyAcceptedRequest": "An invoice can only be issued for a request your company accepted",
+  "clientNotInList": "The client isn't in your clients list",
+  "onlyKnownClient": "An invoice can only be issued to a client you've worked with",
+  "clientNotFound": "Client not found",
+  "requestNotClients": "The request doesn't belong to this client",
+  "cantLinkOutsideClient": "A request can't be linked to a client from outside the app",
+  "dueBeforeIssue": "The due date can't be before the issue date",
+  "cantDeletePaid": "A paid invoice can't be deleted"
+}

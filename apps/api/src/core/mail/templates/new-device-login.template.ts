@@ -1,9 +1,14 @@
+import type { AppLanguage } from '../../i18n/app-language';
+import { emailLayout, textIn } from '../email-language';
+
 export interface NewDeviceLoginTemplateParams {
   userName: string;
   deviceName: string;
   loginTime: string;
   location?: string | null;
   ipAddress?: string | null;
+  // The recipient's app language; Arabic when not given
+  lng?: AppLanguage;
 }
 
 // Device name and IP come from request headers -- never trust them as HTML
@@ -22,20 +27,23 @@ export function newDeviceLoginTemplate({
   loginTime,
   location,
   ipAddress,
+  lng = 'ar',
 }: NewDeviceLoginTemplateParams): string {
+  const tx = textIn(lng);
   const locationRow = location
-    ? `<tr><td class="label">الموقع</td><td class="value">${escapeHtml(location)}</td></tr>`
+    ? `<tr><td class="label">${tx('الموقع')}</td><td class="value">${escapeHtml(location)}</td></tr>`
     : '';
   const ipRow = ipAddress
-    ? `<tr><td class="label">عنوان IP</td><td class="value">${escapeHtml(ipAddress)}</td></tr>`
+    ? `<tr><td class="label">${tx('عنوان IP')}</td><td class="value">${escapeHtml(ipAddress)}</td></tr>`
     : '';
 
-  return `<!doctype html>
+  return emailLayout(
+    `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تسجيل دخول جديد إلى حسابك - Buyootna</title>
+<title>${tx('تسجيل دخول جديد إلى حسابك')} - Buyootna</title>
 <style>
   body {
     font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -90,22 +98,24 @@ export function newDeviceLoginTemplate({
   <div class="container">
     <div class="header">
       <div class="icon">🔐</div>
-      <p class="brand">بيوتنا</p>
-      <p class="title">تسجيل دخول جديد إلى حسابك</p>
+      <p class="brand">${tx('بيوتنا')}</p>
+      <p class="title">${tx('تسجيل دخول جديد إلى حسابك')}</p>
     </div>
-    <p class="content">مرحباً ${escapeHtml(userName)}، تم تسجيل الدخول إلى حسابك من جهاز جديد.</p>
+    <p class="content">${tx(`مرحباً ${escapeHtml(userName)}، تم تسجيل الدخول إلى حسابك من جهاز جديد.`)}</p>
     <table class="details">
-      <tr><td class="label">الجهاز</td><td class="value">${escapeHtml(deviceName)}</td></tr>
-      <tr><td class="label">الوقت</td><td class="value">${escapeHtml(loginTime)}</td></tr>
+      <tr><td class="label">${tx('الجهاز')}</td><td class="value">${escapeHtml(deviceName)}</td></tr>
+      <tr><td class="label">${tx('الوقت')}</td><td class="value">${escapeHtml(loginTime)}</td></tr>
       ${locationRow}
       ${ipRow}
     </table>
     <div class="warning">
-      إذا لم تكن أنت، غيّر كلمة المرور فوراً وأزل هذا الجهاز من قائمة الأجهزة النشطة في إعدادات التطبيق.
+      ${tx('إذا لم تكن أنت، غيّر كلمة المرور فوراً وأزل هذا الجهاز من قائمة الأجهزة النشطة في إعدادات التطبيق.')}
     </div>
-    <p class="footer">إذا كنت أنت من سجّل الدخول، يمكنك تجاهل هذه الرسالة.</p>
+    <p class="footer">${tx('إذا كنت أنت من سجّل الدخول، يمكنك تجاهل هذه الرسالة.')}</p>
   </div>
 </div>
 </body>
-</html>`;
+</html>`,
+    lng,
+  );
 }

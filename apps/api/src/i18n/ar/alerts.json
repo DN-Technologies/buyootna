@@ -1,0 +1,16 @@
+{
+  "deleted": "تم حذف التنبيه بنجاح",
+  "notFound": "التنبيه غير موجود أو تم حذفه",
+  "invalidType": "نوع التنبيه غير صالح",
+  "governorateRequired": "المحافظة مطلوبة",
+  "invalidListingType": "نوع العملية غير صالح",
+  "rentNumber": "قيمة الإيجار يجب أن تكون رقماً",
+  "roomsInteger": "عدد الغرف يجب أن يكون رقماً صحيحاً",
+  "bathroomsInteger": "عدد الحمامات يجب أن يكون رقماً صحيحاً",
+  "floorsInteger": "عدد الطوابق يجب أن يكون رقماً صحيحاً",
+  "amenitiesList": "يجب أن تكون المرافق في شكل قائمة",
+  "amenityText": "يجب أن يكون اسم المرفق نصاً",
+  "invalidStartDate": "تاريخ البدء غير صالح",
+  "invalidEndDate": "تاريخ الانتهاء غير صالح",
+  "activeBoolean": "حالة التنبيه يجب أن تكون true أو false"
+}

@@ -18,6 +18,7 @@ import {
 export interface PlanItem {
   id: string
   name: string
+  nameEn?: string
   price: string
   title: string
   isGold?: boolean
@@ -41,6 +42,7 @@ function toPlanItem(plan: AdminCatalogPlan): PlanItem {
   return {
     id: plan.id,
     name: `الباقة ${plan.name}`,
+    nameEn: plan.nameEn ?? '',
     price: `${plan.price} د.ك`,
     title: `باقة الإعلانات ${plan.name}`,
     isGold: plan.slug === 'gold',
@@ -138,6 +140,8 @@ export default function PlansPage() {
     try {
       await updatePlan(current.id, {
         name: updated.name.replace(/^الباقة\s+/, '').trim() || current.name,
+        // Empty clears it: English apps then read the Arabic name's English
+        nameEn: updated.nameEn?.trim() || null,
         price: /\d/.test(updated.price) ? digits(updated.price) : current.price,
         isActive: updated.isActive !== false,
         ...numbers,
