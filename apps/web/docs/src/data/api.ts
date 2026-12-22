@@ -3016,5 +3016,38 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-api-errors-3",
     },
+    {
+      id: "api-messages-in-app-language-stories-chat",
+      title: {
+        en: "API messages in the app's language: stories and chat",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: القصص والمحادثات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5d, on top of 5c: an English app gets English messages for posting stories and highlights (upload, limits, early access) and for chat (attachments and their limits, archiving, offers and viewing appointments). Arabic is unchanged. The one chat message sent over the live connection («تعذر إرسال الرسالة عبر الخادم») stays Arabic until the socket knows the app's language.",
+        ar: "المرحلة 5، الجزء 5د، فوق 5ج: يتلقى التطبيق الإنجليزي رسائل إنجليزية لنشر القصص والمميزة (الرفع والحدود والوصول المبكر) وللمحادثات (المرفقات وحدودها، والأرشفة، والعروض ومواعيد المعاينة). والعربية كما هي. وتبقى رسالة المحادثة الوحيدة المرسلة عبر الاتصال المباشر («تعذر إرسال الرسالة عبر الخادم») بالعربية حتى يعرف الاتصال لغة التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: sending 11 files, a file over the size limit, or an appointment in the past each explains the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: إرسال 11 ملفاً، أو ملف أكبر من الحد، أو موعد في الماضي، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): in a chat send too many files and propose a viewing in the past; as a company post a story with a 201-character caption.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): في محادثة أرسل ملفات أكثر من المسموح واقترح معاينة في الماضي؛ وبحساب شركة انشر قصة بوصف من 201 حرف.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-4",
+    },
   ],
 };
