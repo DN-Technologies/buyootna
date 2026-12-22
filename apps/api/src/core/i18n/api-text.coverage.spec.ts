@@ -48,6 +48,9 @@ const FINISHED = [
   'features/plans',
   'features/providers',
   'features/service-invoices',
+  // 5d
+  'features/chat',
+  'features/stories',
 ];
 
 const SRC = path.join(__dirname, '..', '..');
