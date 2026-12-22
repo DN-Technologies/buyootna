@@ -19,5 +19,9 @@
     "usedByYou": "You've already used this discount code",
     "notForThis": "The discount code doesn't apply to this purchase",
     "minAmount": "The discount code needs a total of at least {{min}} KWD"
+  },
+  "invoice": {
+    "featuredAd": "Featured ad",
+    "companySubscription": "Company subscription"
   }
 }
