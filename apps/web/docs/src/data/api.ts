@@ -2950,5 +2950,40 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-api-errors",
     },
+    {
+      id: "api-push-in-device-language",
+      title: {
+        en: "Pushes and the notifications list in each device's app language",
+        ar: "الإشعارات الفورية وقائمة الإشعارات بلغة التطبيق في كل جهاز",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5e. Each signed-in device now has its app language (Session.language, a new nullable column), saved when the app registers its push token, which it does on every start, so a language switch is picked up. A push goes to each device in its language: one account with an Arabic phone and an English phone gets the same notification in Arabic on one and English on the other. Covered: new quote requests and replies, service invoices (issued, paid, cancelled), verification and licence renewal, office ads about to expire, a login from a new device and the viewing reminder. Names, invoice numbers and typed text stay as they are; chat message pushes are not translated. The notifications list answers an English app in English; stored notifications stay Arabic. Devices that never sent a language, and older apps, get Arabic as before.",
+        ar: "المرحلة 5، الجزء 5هـ. صار لكل جهاز مسجل لغة تطبيقه (Session.language، عمود جديد يقبل الفراغ)، تُحفظ حين يسجل التطبيق رمز الإشعارات، وهو يفعل ذلك عند كل تشغيل، فيُلتقط تغيير اللغة. ويصل الإشعار إلى كل جهاز بلغته: الحساب الواحد على هاتف عربي وآخر إنجليزي يتلقى الإشعار نفسه بالعربية على الأول وبالإنجليزية على الثاني. ويشمل ذلك طلبات عروض الأسعار الجديدة والردود، وفواتير الخدمات (الإصدار والدفع والإلغاء)، والتوثيق وتجديد الرخصة، وإعلانات المكاتب التي تقترب من الانتهاء، والدخول من جهاز جديد، وتذكير المعاينة. والأسماء وأرقام الفواتير والنص المكتوب كما هي؛ ولا تُترجم إشعارات رسائل المحادثة. وقائمة الإشعارات تجيب التطبيق الإنجليزي بالإنجليزية؛ وتبقى الإشعارات المحفوظة بالعربية. والأجهزة التي لم ترسل لغة، والإصدارات الأقدم، تتلقى العربية كما كانت.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "One account on two phones, one in English and one in Arabic: a new login from a third device shows «Login from a new device» on the English phone and «تسجيل دخول من جهاز جديد» on the Arabic one.",
+          "Switching the app to English and back changes the next push's language.",
+          "The notifications list in the English app reads in English; in Arabic it reads as before.",
+        ],
+        ar: [
+          "حساب واحد على هاتفين، أحدهما بالإنجليزية والآخر بالعربية: الدخول من جهاز ثالث يظهر «Login from a new device» على الهاتف الإنجليزي و«تسجيل دخول من جهاز جديد» على العربي.",
+          "تبديل التطبيق إلى الإنجليزية ثم العودة يغيّر لغة الإشعار التالي.",
+          "قائمة الإشعارات في التطبيق الإنجليزي بالإنجليزية؛ وفي العربية كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: sign one account in on two phones, switch one to English, then log in from a third device and compare the pushes; as a company, issue an invoice to that account.",
+          "Automated: push.service.spec, devices.service.spec, notifications.controller.language.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: سجّل حساباً واحداً على هاتفين، وبدّل أحدهما إلى الإنجليزية، ثم ادخل من جهاز ثالث وقارن الإشعارات؛ وبحساب شركة أصدر فاتورة لذلك الحساب.",
+          "آلياً: push.service.spec وdevices.service.spec وnotifications.controller.language.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-push-language",
+    },
   ],
 };
