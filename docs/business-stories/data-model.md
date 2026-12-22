@@ -224,6 +224,8 @@ model StoryCollection { id String @id @default(uuid()); businessIdentityId Strin
 // on Story: campaignId String?, collectionId String?
 ```
 
+Built in E1 (migration `20261223120000_story_campaigns`): `Campaign` as above, with the `business` relation (`onDelete: Cascade`) and `stories`; `Story.campaignId` with `onDelete: SetNull` and an index. `audienceSpec` keeps `StoryAudienceDto`'s shape without `match`. `StoryCollection` and `Story.collectionId` wait for F5.
+
 ### F1 / F2 Team and approvals
 ```prisma
 enum BusinessRole { OWNER MANAGER EDITOR }

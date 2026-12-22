@@ -301,3 +301,37 @@ model StorySchedule {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 }
+
+// Business Stories E1 «الحملات»: a marketing effort grouping a business's
+// stories and listings (name, description, the audience its stories start
+// from, dates). Only DRAFT is set by E1; E3 moves it through the rest.
+// Deleting one leaves its stories running, unlinked (Story.campaignId).
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+model Campaign {
+  id                 String         @id @default(uuid())
+  businessIdentityId String
+  business           Identity       @relation("Campaigns", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String         @db.VarChar(60)
+  description        String?        @db.VarChar(500)
+  // The audience its stories start from (StoryAudienceDto's shape); the
+  // composer fills it in, publish resolves it like any other choice
+  audienceSpec       Json?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  status             CampaignStatus @default(DRAFT)
+  // The business's own listings in it; one that closes is shown flagged
+  propertyIds        String[]
+  stories            Story[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([businessIdentityId, status])
+}

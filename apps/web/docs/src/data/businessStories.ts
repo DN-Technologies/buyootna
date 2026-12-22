@@ -1056,5 +1056,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b8-investment",
     },
+    {
+      id: "business-stories-campaigns",
+      title: {
+        en: "E1 «الحملات»: campaigns that group a business's listings and stories, and «ضمن حملة» in the composer",
+        ar: "E1 «الحملات»: حملات تجمع إعلانات النشاط وقصصه، و«ضمن حملة» في محرر القصة",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. The studio gets a «الحملات» row: each campaign as a card (name, status pill «مسودة», dates, «قصتان · إعلانان», and «إعلان مغلق» when one of its listings has closed) and «حملة جديدة»; «عرض الكل» opens the list. A campaign has a name, a description, listings (from your active ones), the audience its stories start with (the same sheet as a story's) and optional dates (Kuwait days). It is saved as a draft («مسودة»; pausing, ending and archiving come with E3). Saved, it shows «القصص» (waiting ones first, each «مجدولة», «منشورة» or «انتهت») and «قصة جديدة في الحملة», which opens the composer already in it. Once the business has a campaign, the composer shows the chip «ضمن حملة: —»; picking one makes it «ضمن حملة: عروض الشتاء» with ✕, and a story still for «الجميع» starts with the campaign's audience. Deleting a campaign leaves its stories running, unlinked.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. يظهر في الاستوديو صف «الحملات»: كل حملة كبطاقة (الاسم، وحالة «مسودة»، والتواريخ، و«قصتان · إعلانان»، و«إعلان مغلق» إذا أُغلق أحد إعلاناتها) ثم «حملة جديدة»؛ و«عرض الكل» يفتح القائمة. للحملة اسم ووصف وإعلانات (من إعلاناتك النشطة) والجمهور الذي تبدأ به قصصها (النافذة نفسها في القصة) وتواريخ اختيارية (أيام بتوقيت الكويت). تُحفظ كمسودة («مسودة»؛ الإيقاف والإنهاء والأرشفة تأتي مع E3). بعد الحفظ تعرض «القصص» (المجدولة أولاً، وكل منها «مجدولة» أو «منشورة» أو «انتهت») و«قصة جديدة في الحملة» الذي يفتح المحرر وهي ضمنها. وما دام لدى النشاط حملة، يعرض المحرر شريحة «ضمن حملة: —»؛ واختيار حملة يجعلها «ضمن حملة: عروض الشتاء» مع ✕، والقصة التي ما زالت لـ«الجميع» تبدأ بجمهور الحملة. وحذف الحملة يُبقي قصصها منشورة بلا حملة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: no «الحملات» row and no chip; `/business-stories/campaigns` is 404 and `campaignId` in the publish or schedule body is refused (400 «هذه الميزة غير متاحة» / 404). Story answers are unchanged either way (nothing new is read for them).",
+          "`POST /business-stories/campaigns` `{ name (1–60), description? (≤500), propertyIds? (≤20), audience?, startsAt?, endsAt? }` makes a DRAFT. New listings must be the business's own active ads (400 «أحد الإعلانات المختارة غير متاح…»); the end must be after the start (400); at most 50 not archived. `PATCH` changes only what is sent; null clears description, audience and dates; a listing already in it may stay after it closes.",
+          "`GET` lists the business's campaigns, newest first, with `listings` (`active: false` for a closed one; a deleted ad is left out) and `storyCount` (live, ended and waiting stories). `GET /:id` adds `stories` (state LIVE / ENDED / SCHEDULED, an hourly still). Another business's campaign is 404 for every route.",
+          "`campaignId` on publish or schedule: one of the author's own campaigns (404 otherwise), not archived (400), checked before the file is read. A scheduled story is in the campaign from then; an early-access copy (B7) is in its original's campaign.",
+          "`DELETE /:id`: 204; the campaign goes, its stories keep running with no campaign.",
+          "Composer: the chip shows only once the business has a campaign that isn't archived; the composer opened from a campaign starts in it; picking one sets the story's audience to the campaign's only while it is still «الجميع»; ✕ sends no `campaignId`.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: لا صف «الحملات» ولا شريحة؛ و`/business-stories/campaigns` يعيد 404، و`campaignId` في جسم النشر أو الجدولة مرفوض (400 «هذه الميزة غير متاحة» / 404). ولا تتغير ردود القصص في الحالتين (لا يُقرأ لها شيء جديد).",
+          "`POST /business-stories/campaigns` `{ name (1–60)، description? (≤500)، propertyIds? (≤20)، audience?، startsAt?، endsAt? }` ينشئ مسودة DRAFT. الإعلانات الجديدة يجب أن تكون إعلانات نشطة للنشاط نفسه (400 «أحد الإعلانات المختارة غير متاح…»)؛ والنهاية بعد البداية (400)؛ و50 حملة غير مؤرشفة على الأكثر. و`PATCH` يغيّر ما يُرسل فقط؛ وnull يمسح الوصف والجمهور والتواريخ؛ والإعلان الموجود في الحملة يبقى بعد إغلاقه.",
+          "`GET` يعرض حملات النشاط، الأحدث أولاً، مع `listings` (`active: false` للمغلق؛ والإعلان المحذوف لا يظهر) و`storyCount` (القصص المنشورة والمنتهية والمجدولة). و`GET /:id` يضيف `stories` (الحالة LIVE / ENDED / SCHEDULED، وصورة برابط لساعة). حملة نشاط آخر 404 في كل المسارات.",
+          "`campaignId` عند النشر أو الجدولة: إحدى حملات الناشر نفسه (404 وإلا)، غير مؤرشفة (400)، ويُفحص قبل قراءة الملف. القصة المجدولة تكون ضمن الحملة من وقتها؛ ونسخة الوصول المبكر (B7) ضمن حملة أصلها.",
+          "`DELETE /:id`: 204؛ تُحذف الحملة وتبقى قصصها منشورة بلا حملة.",
+          "المحرر: تظهر الشريحة فقط إن كان لدى النشاط حملة غير مؤرشفة؛ والمحرر المفتوح من حملة يبدأ وهي ضمنها؛ واختيار حملة يضع جمهورها للقصة فقط ما دامت لـ«الجميع»؛ و✕ لا يرسل `campaignId`.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: campaigns.service.spec.ts, stories.publish-business.spec.ts, scheduled-stories.service.spec.ts, early-access.spec.ts, stories.controller.spec.ts (API); campaigns.spec.tsx, StoryComposer.spec.tsx (app).",
+          "Beta, flag on, as an office with two live ads: «الاستوديو» › «الحملات» › «حملة جديدة». Name «عروض الشتاء», tick one ad, «الجمهور» › كل العملاء, from tomorrow to the 15th › «حفظ». The campaign opens with «لا توجد قصص في هذه الحملة بعد»; the studio card reads «مسودة», the dates and «لا قصص · إعلان واحد».",
+          "«قصة جديدة في الحملة» › pick a photo: the chips read «ضمن حملة: عروض الشتاء» and «الجمهور: كل العملاء» › send. Back on the campaign the story shows «منشورة», the card «قصة واحدة · إعلان واحد».",
+          "New story from the studio: «ضمن حملة: —» › choose «عروض الشتاء» › schedule it for later › send. The campaign lists it first as «مجدولة» with its time.",
+          "Close the campaign's ad (تم البيع): the card shows «إعلان مغلق» and the editor lists it as «مغلق». Delete the campaign: the stories are still in the viewer and the archive; curl a publish with the deleted `campaignId`: 404.",
+        ],
+        ar: [
+          "آلياً: campaigns.service.spec.ts وstories.publish-business.spec.ts وscheduled-stories.service.spec.ts وearly-access.spec.ts وstories.controller.spec.ts في الخادم؛ وcampaigns.spec.tsx وStoryComposer.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب لديه إعلانان نشطان: «الاستوديو» › «الحملات» › «حملة جديدة». الاسم «عروض الشتاء»، اختر إعلاناً واحداً، «الجمهور» › كل العملاء، من الغد إلى يوم 15 › «حفظ». تُفتح الحملة مع «لا توجد قصص في هذه الحملة بعد»؛ وبطاقتها في الاستوديو «مسودة» والتواريخ و«لا قصص · إعلان واحد».",
+          "«قصة جديدة في الحملة» › اختر صورة: تظهر «ضمن حملة: عروض الشتاء» و«الجمهور: كل العملاء» › أرسل. في الحملة تظهر القصة «منشورة»، والبطاقة «قصة واحدة · إعلان واحد».",
+          "قصة جديدة من الاستوديو: «ضمن حملة: —» › اختر «عروض الشتاء» › جدولها لوقت لاحق › أرسل. تظهر في الحملة أولاً «مجدولة» مع وقتها.",
+          "أغلق إعلان الحملة (تم البيع): تظهر في البطاقة «إعلان مغلق» وفي المحرر «مغلق». احذف الحملة: تبقى القصص في العارض والأرشيف؛ وبـ curl نشر مع `campaignId` المحذوف: 404.",
+        ],
+      },
+      updatedIn: "feat/bstories-e1-campaigns",
+    },
   ],
 };

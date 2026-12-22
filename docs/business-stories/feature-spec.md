@@ -364,7 +364,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 
 ## Module E — Campaigns
 
-### E1 · Story campaigns
+### E1 · Story campaigns · ✅ Done (decisions 91–95)
 1. E1 · 2. Campaigns (حملات)
 3. Group stories and listings under one marketing effort.
 4. As a biz I create «عروض الشتاء» with listings, audience and dates, and add stories to it.

@@ -32,6 +32,8 @@ export interface ComposerChipsProps {
   earlyAccess?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
   // B8: «فرصة استثمارية» on a linked sale ad; opens the rent, ✕ = none
   investment?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
+  // E1 «ضمن حملة: …» once the business has a campaign; ✕ = none
+  campaign?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
 }
 
 /**
@@ -39,7 +41,7 @@ export interface ComposerChipsProps {
  * scheduled (F3), a private
  * audience (A1), questions open (C3), the poll (B2), a price drop (B5), the
  * clients the linked listing suits (D2), investment figures (B8), the
- * linked listing.
+ * campaign (E1), the linked listing.
  */
 export default function ComposerChips({
   busy,
@@ -56,6 +58,7 @@ export default function ComposerChips({
   schedule,
   earlyAccess,
   investment,
+  campaign,
 }: ComposerChipsProps) {
   return (
     <>
@@ -161,6 +164,24 @@ export default function ComposerChips({
                   testID: 'composer-investment-clear',
                   label: INVESTMENT_TEXT.remove,
                   onPress: investment.onClear,
+                },
+              }
+            : {})}
+        />
+      )}
+      {campaign && (
+        <ComposerChip
+          testID="composer-campaign-chip"
+          icon="flag"
+          label={campaign.label}
+          onPress={campaign.onPress}
+          disabled={busy}
+          {...(campaign.on
+            ? {
+                onRemove: {
+                  testID: 'composer-campaign-clear',
+                  label: t('storyCampaigns.removeChip'),
+                  onPress: campaign.onClear,
                 },
               }
             : {})}
