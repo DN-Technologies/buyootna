@@ -51,6 +51,8 @@ const FINISHED = [
   // 5d
   'features/chat',
   'features/stories',
+  // Business stories (new messages there need their English too)
+  'features/business-stories',
 ];
 
 const SRC = path.join(__dirname, '..', '..');

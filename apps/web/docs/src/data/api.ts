@@ -3156,5 +3156,40 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-admin-english",
     },
+    {
+      id: "api-messages-in-app-language-business-stories",
+      title: {
+        en: "API messages in the app's language: business stories",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: قصص الأعمال",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, business stories. An English app (X-App-Language: en) gets the business-story errors and checks in English: audiences, client lists and segments, polls, questions and answers, scheduling (including why a scheduled story couldn't be published), viewings, investment and price-drop stories, and early access. Their pushes are sent in each device's language too: someone interested, new questions, an answer, shared preferences and an expired ad with an active story. Texts that become a chat message (a details request, a private answer) stay in Arabic as before. features/business-stories is now in the coverage check, so a new message there needs its English.",
+        ar: "المرحلة 5، قصص الأعمال. يتلقى التطبيق الإنجليزي (X-App-Language: en) أخطاء قصص الأعمال ورسائل التحقق فيها بالإنجليزية: الجماهير وقوائم العملاء والشرائح، والاستطلاعات، والأسئلة والأجوبة، والجدولة (ومنها سبب تعذر نشر قصة مجدولة)، والمعاينات، وقصص الاستثمار وتخفيض السعر، والوصول المبكر. وتصل إشعاراتها بلغة كل جهاز كذلك: مهتم جديد، وأسئلة جديدة، وجواب، ومشاركة التفضيلات، وإعلان منتهٍ له قصة نشطة. والنصوص التي تصير رسالة محادثة (طلب تفاصيل، جواب خاص) تبقى بالعربية كما كانت. وصار features/business-stories ضمن فحص التغطية، فكل رسالة جديدة فيه تحتاج ترجمتها الإنجليزية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: scheduling a story 2 minutes ahead says «Choose a time at least 5 minutes from now»; a poll with one option says «Add at least two options».",
+          "A business whose app is in English gets «New question» when a client asks on its story.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "بالإنجليزية: جدولة قصة بعد دقيقتين تقول «Choose a time at least 5 minutes from now»؛ واستطلاع بخيار واحد يقول «Add at least two options».",
+          "النشاط التجاري الذي تطبيقه بالإنجليزية يتلقى «New question» حين يسأل عميل على قصته.",
+          "بالعربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, business-stories and english-language on TESTERS: as a company in English, schedule a story too soon, make a one-option poll and create two lists with the same name; from a second account ask a question on its story.",
+          "Automated: api-text.coverage.spec (features/business-stories), api-text.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وbusiness-stories وenglish-language على TESTERS: بحساب شركة بالإنجليزية جدول قصة في وقت قريب جداً، وأنشئ استطلاعاً بخيار واحد، وقائمتين بالاسم نفسه؛ ومن حساب ثانٍ اسأل على قصتها.",
+          "آلياً: api-text.coverage.spec (features/business-stories) وapi-text.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-stories",
+    },
   ],
 };
