@@ -22,6 +22,7 @@ import ProfileHomeSkeleton from '@/shared/components/skeletons/ProfileHomeSkelet
 import ContentContainer from '@/shared/components/ui/ContentContainer';
 import FadeLayer from '@/shared/components/ui/FadeLayer';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
 
@@ -144,13 +145,13 @@ export default function CompanyHomeScreen() {
                 />
 
                 <HomeRequestsSection
-                  title="طلبات خاصة بالشركة"
+                  title={t('companyApp.home.privateRequests')}
                   variant="company"
                   requests={privateRequests}
                 />
 
                 <HomeRequestsSection
-                  title="طلبات عامة"
+                  title={t('companyApp.home.publicRequests')}
                   variant="public"
                   requests={openPublicRequests}
                 />

@@ -1,5 +1,7 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Text, View } from 'react-native';
+
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -35,7 +37,7 @@ export default function RangeInputGroup({
           <BottomSheetTextInput
             className="h-10 flex-1 font-cairo leading-[24px] text-[#111111]"
             style={CONTENT_TEXT}
-            placeholder="الحد الأقصى"
+            placeholder={t('sharedUi.filters.max')}
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"
             value={maxValue}
@@ -51,7 +53,7 @@ export default function RangeInputGroup({
           <BottomSheetTextInput
             className="h-10 flex-1 font-cairo leading-[24px] text-[#111111]"
             style={CONTENT_TEXT}
-            placeholder="الحد الأدنى"
+            placeholder={t('sharedUi.filters.min')}
             placeholderTextColor="#D1D5DB"
             keyboardType="numeric"
             value={minValue}

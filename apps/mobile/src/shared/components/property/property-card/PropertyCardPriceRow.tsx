@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 interface PropertyCardPriceRowProps {
@@ -29,14 +30,14 @@ export default function PropertyCardPriceRow({
             {formattedPrice}
           </Text>
           <Text className="font-cairo text-sm text-[#6B6A6A]">
-            د.ك
+            {t('more.kwd')}
           </Text>
         </View>
       ) : noPriceContent ? (
         <View className="min-w-0 flex-1">{noPriceContent}</View>
       ) : (
         <Text className="font-cairo-semibold text-lg leading-[22px] text-[#15304D]">
-          السعر غير معلن
+          {t('stories.card.noPrice')}
         </Text>
       )}
 

@@ -22,6 +22,7 @@ import { useUserProfile } from '@/shared/hooks/auth/useUserProfile';
 import { useBlockFlow, useBlockStatus } from '@/shared/hooks/blocks/useBlocks';
 import { useOfficeReport } from '@/shared/hooks/providers/useOfficeReport';
 import { useProfileContact } from '@/shared/hooks/providers/useProfileContact';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export default function UserProfileScreen() {
@@ -70,14 +71,14 @@ export default function UserProfileScreen() {
   const handleShowOptions = () => {
     if (!userProfile) return;
     const { id: userId, name } = userProfile;
-    showAlert('خيارات', '', [
+    showAlert(t('common.options'), '', [
       {
-        text: 'إبلاغ عن المستخدم',
+        text: t('chat.profile.report'),
         style: 'destructive',
         onPress: () => guardAction(handleOpenReport),
       },
       {
-        text: blockedByMe ? 'إلغاء حظر المستخدم' : 'حظر المستخدم',
+        text: blockedByMe ? t('chat.profile.unblock') : t('chat.profile.block'),
         style: blockedByMe ? 'default' : 'destructive',
         onPress: () =>
           guardAction(() =>
@@ -86,7 +87,7 @@ export default function UserProfileScreen() {
               : askToBlock({ userId, identityId: idStr }, name),
           ),
       },
-      { text: 'إلغاء', style: 'cancel' },
+      { text: t('common.cancel'), style: 'cancel' },
     ]);
   };
 

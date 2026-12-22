@@ -4,6 +4,7 @@ import { Text, TextInput, View } from 'react-native';
 import ClientCandidatesList from '@/features/company-clients/components/ClientCandidatesList';
 import { useClientCandidates } from '@/features/company-clients/hooks/useCompanyClients';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_ALIGN_CLASS, INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -34,7 +35,7 @@ export default function InvoiceClientField({
 
   return (
     <View className="gap-3">
-      <FieldLabel text="العميل" />
+      <FieldLabel text={t('companyApp.invoice.client')} />
       <TextInput
         testID="invoice-client-field"
         value={open ? query : (selectedName ?? '')}
@@ -43,7 +44,7 @@ export default function InvoiceClientField({
           setOpen(true);
         }}
         onChangeText={(t) => setQuery(latinDigits(t))}
-        placeholder={selectedName ?? 'اختر العميل'}
+        placeholder={selectedName ?? t('companyApp.invoice.pickClient')}
         placeholderTextColor="#979797"
         autoCapitalize="none"
         className={`h-[46px] w-full rounded-[8px] border-[0.5px] border-[#ECECEC] bg-white px-3 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
@@ -74,7 +75,7 @@ export default function InvoiceClientField({
               setOpen(false);
               onExternal();
             }}
-            emptyText={query ? 'لا توجد نتائج' : 'لا يوجد عملاء تعاملت معهم بعد'}
+            emptyText={query ? t('officeApp.noResults') : t('companyApp.invoice.noClients')}
           />
           <Text
                 style={TEXT_DIR}
@@ -82,7 +83,7 @@ export default function InvoiceClientField({
             onPress={() => setOpen(false)}
             className="pt-2 text-center font-cairo-semibold text-[13px] text-[#15304D]"
           >
-            اغلاق
+            {t('companyApp.close')}
           </Text>
         </View>
       )}

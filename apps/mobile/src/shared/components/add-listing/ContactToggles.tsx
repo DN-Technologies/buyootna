@@ -1,5 +1,6 @@
 import PhoneInputField from '@/shared/components/add-listing/PhoneInputField';
 import ToggleField from '@/shared/components/add-listing/ToggleField';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 
 /**
@@ -16,7 +17,7 @@ export default function ContactToggles() {
   return (
     <>
       <ToggleField
-        label="رقم الهاتف"
+        label={t('officeApp.phone')}
         value={showPhone}
         onToggle={(value) => updateField('showPhone', value)}
         required
@@ -30,7 +31,7 @@ export default function ContactToggles() {
       </ToggleField>
 
       <ToggleField
-        label="رقم الواتساب"
+        label={t('more.contact.whatsappNumber')}
         value={showWhatsapp}
         onToggle={(value) => updateField('showWhatsapp', value)}
         required

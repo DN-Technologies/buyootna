@@ -11,18 +11,19 @@ import InlineDropdown from '@/shared/components/filters/InlineDropdown';
 import SelectionDrawer, {
   SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 const CATEGORY_OPTIONS: SelectionItem[] = [
-  { id: 'residential', label: 'سكني' },
-  { id: 'commercial', label: 'تجاري' },
-  { id: 'investment', label: 'استثماري' },
-  { id: 'apartment', label: 'شقة' },
-  { id: 'house', label: 'بيت' },
-  { id: 'villa', label: 'فيلا' },
-  { id: 'land', label: 'أرض' },
-  { id: 'building', label: 'عمارة' },
-  { id: 'chalet', label: 'شاليه' },
+  { id: 'residential', label: t('discover.category.residential') },
+  { id: 'commercial', label: t('discover.category.commercial') },
+  { id: 'investment', label: t('discover.category.investment') },
+  { id: 'apartment', label: t('discover.category.apartment') },
+  { id: 'house', label: t('discover.category.house') },
+  { id: 'villa', label: t('discover.category.villa') },
+  { id: 'land', label: t('discover.category.land') },
+  { id: 'building', label: t('discover.category.building') },
+  { id: 'chalet', label: t('discover.category.chalet') },
 ];
 
 const formatDate = (date: Date) =>
@@ -91,16 +92,16 @@ export default function AlertAuctionsTab({
       {/* --- المحافظة / المنطقة --- */}
       <View className="mb-2 w-full flex-row gap-3">
         <DrawerTrigger
-          label="المحافظة"
+          label={t('forms.governorate')}
           required
-          placeholder="اختر المحافظة"
+          placeholder={t('forms.chooseGovernorate')}
           value={value.governorate?.label}
           onPress={() => govDrawerRef.current?.present()}
         />
         <DrawerTrigger
-          label="المنطقة"
+          label={t('forms.area')}
           optional
-          placeholder="اختر المنطقة"
+          placeholder={t('forms.chooseArea')}
           value={value.area?.label}
           onPress={() => {
             if (!value.governorate) return;
@@ -111,9 +112,9 @@ export default function AlertAuctionsTab({
 
       {/* --- فئة العقار --- */}
       <InlineDropdown
-        title="فئة العقار"
+        title={t('activity.alerts.category')}
         optional
-        placeholder="اختر نوع عقارك"
+        placeholder={t('sharedUi.listing.chooseCategory')}
         options={CATEGORY_OPTIONS.map((c) => ({ id: c.id, label: c.label }))}
         value={value.category?.id || ''}
         onChange={(id) =>
@@ -149,7 +150,7 @@ export default function AlertAuctionsTab({
       {/* --- Drawers --- */}
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('forms.chooseGovernorate')}
         data={GOVERNORATES}
         onSelect={(item) => {
           onChange('governorate', item);
@@ -158,7 +159,7 @@ export default function AlertAuctionsTab({
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('forms.chooseArea')}
         data={filteredAreas}
         onSelect={(item) => onChange('area', item)}
       />

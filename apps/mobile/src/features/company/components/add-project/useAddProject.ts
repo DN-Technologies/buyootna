@@ -8,6 +8,7 @@ import { Keyboard } from 'react-native';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyService } from '@/shared/api/company.service';
 import { propertiesService } from '@/shared/api/properties.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -85,9 +86,9 @@ export function useAddProject() {
       setIsSubmitting(false);
       if (handleSubscriptionRequired(error, router)) return;
       showAlert(
-        'فشل نشر المشروع',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.portfolio.publishFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     }
   };

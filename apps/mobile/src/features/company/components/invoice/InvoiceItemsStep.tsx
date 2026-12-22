@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { EditIcon, PlusIcon, TrashIcon } from '@/assets/icons/company-add';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -52,7 +53,7 @@ export default function InvoiceItemsStep({
     <>
       <View className="gap-[14px]">
         <Text className={SECTION_TITLE} style={TEXT_DIR}>
-          بنود الفاتورة
+          {t('companyApp.invoice.items')}
         </Text>
 
         <View className="gap-3">
@@ -62,13 +63,13 @@ export default function InvoiceItemsStep({
               className={`${ROW} border-transparent bg-[#F9FAFE] py-[14px]`}
             >
               <Text className={HEAD} style={NAME_STYLE}>
-                البند
+                {t('companyApp.invoice.item')}
               </Text>
-              <Text className={HEAD} style={NUMBER_STYLE}>السعر</Text>
-              <Text className={HEAD} style={NUMBER_STYLE}>الكمية</Text>
-              <Text className={HEAD} style={NUMBER_STYLE}>الاجمالي</Text>
+              <Text className={HEAD} style={NUMBER_STYLE}>{t('discover.price')}</Text>
+              <Text className={HEAD} style={NUMBER_STYLE}>{t('companyApp.invoice.qty')}</Text>
+              <Text className={HEAD} style={NUMBER_STYLE}>{t('companyApp.invoice.total')}</Text>
               <View testID="invoice-items-head-action" style={ACTION_STYLE}>
-                <Text className={HEAD}>اجراء</Text>
+                <Text className={HEAD}>{t('companyApp.invoice.action')}</Text>
               </View>
             </View>
 
@@ -99,7 +100,7 @@ export default function InvoiceItemsStep({
                 <View style={ACTION_STYLE}>
                   <TouchableOpacity
                     testID={`invoice-item-remove-${index}`}
-                    accessibilityLabel="حذف البند"
+                    accessibilityLabel={t('companyApp.invoice.deleteItem')}
                     onPress={() => onRemoveItem(index)}
                     hitSlop={8}
                     className="h-[22px] w-[22px] items-center justify-center"
@@ -122,7 +123,7 @@ export default function InvoiceItemsStep({
               className="font-cairo-semibold text-[14px] leading-[21px] text-[#15304D]"
               style={{ letterSpacing: 0.28 }}
             >
-              اضافة بند
+              {t('companyApp.invoice.addItem')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -130,7 +131,7 @@ export default function InvoiceItemsStep({
 
       <View className="gap-[14px]">
         <Text className={SECTION_TITLE} style={TEXT_DIR}>
-          اجمالي الفاتورة
+          {t('companyApp.invoice.invoiceTotal')}
         </Text>
 
         {/* Labels on the right, amounts on the left */}
@@ -140,13 +141,13 @@ export default function InvoiceItemsStep({
               className="flex-1 font-cairo text-[14px] leading-[21px] text-[#111111]"
               style={TEXT_DIR}
             >
-              الاجمالي
+              {t('companyApp.invoice.total')}
             </Text>
             <Text
               testID="invoice-subtotal"
               className="font-cairo-semibold text-[16px] leading-[24px] text-[#111111]"
             >
-              {formatNumber(subtotal)} د.ك
+              {formatNumber(subtotal)} {t('more.kwd')}
             </Text>
           </View>
 
@@ -155,11 +156,11 @@ export default function InvoiceItemsStep({
               className="flex-1 font-cairo text-[14px] leading-[21px] text-[#111111]"
               style={TEXT_DIR}
             >
-              خصم <Text className="text-[12px] text-[#A0A0A0]">(اختياري)</Text>
+              {t('companyApp.invoice.discount')} <Text className="text-[12px] text-[#A0A0A0]">{t('common.optional')}</Text>
             </Text>
             <TouchableOpacity
               testID="invoice-discount"
-              accessibilityLabel="تعديل الخصم"
+              accessibilityLabel={t('companyApp.invoice.editDiscount')}
               activeOpacity={0.7}
               onPress={onOpenDiscountSheet}
               hitSlop={8}
@@ -179,13 +180,13 @@ export default function InvoiceItemsStep({
               className="flex-1 font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
               style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
             >
-              الاجمالي النهائي
+              {t('companyApp.invoice.grandTotal')}
             </Text>
             <Text
               testID="invoice-total"
               className="font-cairo-semibold text-[16px] leading-[24px] text-[#111111]"
             >
-              {formatNumber(total)} د.ك
+              {formatNumber(total)} {t('more.kwd')}
             </Text>
           </View>
         </View>

@@ -2,6 +2,8 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { useState } from 'react';
 import { Modal, Platform, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface Props {
   // Where the wheel starts: the date picked last, else today
   initial?: Date | null;
@@ -43,7 +45,7 @@ export default function ExpiryDatePicker({ initial, onChange, onClose }: Props) 
     <Modal transparent animationType="fade" visible onRequestClose={onClose}>
       <Pressable
         testID="expiry-picker-backdrop"
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         onPress={onClose}
         className="flex-1 justify-end bg-black/40"
       >
@@ -53,7 +55,7 @@ export default function ExpiryDatePicker({ initial, onChange, onClose }: Props) 
           className="w-full items-center rounded-t-[16px] bg-white px-4 pb-8 pt-3"
         >
           <Text className="mb-1 font-cairo-semibold text-[16px] text-[#111111]">
-            تاريخ الانتهاء
+            {t('companyApp.verify.expiry')}
           </Text>
           <DateTimePicker
             value={date}
@@ -76,7 +78,7 @@ export default function ExpiryDatePicker({ initial, onChange, onClose }: Props) 
             }}
             className="mt-1 h-[44px] w-full items-center justify-center rounded-[24px] bg-primary"
           >
-            <Text className="font-cairo-semibold text-[14px] text-white">تم</Text>
+            <Text className="font-cairo-semibold text-[14px] text-white">{t('common.done')}</Text>
           </TouchableOpacity>
         </View>
       </Pressable>

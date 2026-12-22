@@ -5,6 +5,7 @@ import {
   type ServiceInvoice,
   serviceInvoicesService,
 } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { confirmPdfSaved } from '@/shared/utils/savePdfToDevice';
@@ -34,9 +35,10 @@ export function useInvoiceActions() {
     setIsExporting(true);
     try {
       if ((await exportServiceInvoicePdf(invoice)) === 'saved')
+        // i18n-ok: which file, not shown
         confirmPdfSaved('الفاتورة');
     } catch {
-      showAlert('خطأ', 'حدث خطأ أثناء تصدير الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('serviceInvoices.exportFailed'));
     } finally {
       setIsExporting(false);
     }
@@ -48,7 +50,7 @@ export function useInvoiceActions() {
     try {
       await shareServiceInvoicePdf(invoice);
     } catch {
-      showAlert('خطأ', 'تعذر مشاركة الفاتورة. يرجى المحاولة لاحقاً');
+      showAlert(t('common.error'), t('companyApp.invoice.shareFailed'));
     } finally {
       setIsExporting(false);
     }
@@ -61,7 +63,7 @@ export function useInvoiceActions() {
       refresh();
       return paid;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, 'تعذر تأكيد الدفع'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.markPaidFailed')));
       return null;
     } finally {
       setIsMarkingPaid(false);
@@ -70,12 +72,12 @@ export function useInvoiceActions() {
 
   const cancel = (invoice: ServiceInvoice, onCancelled?: (inv: ServiceInvoice) => void) =>
     showAlert(
-      'حذف الفاتورة',
-      `سيتم إلغاء الفاتورة ${invoice.invoiceNo} وإشعار العميل بذلك، ولا يمكن التراجع عن ذلك.`,
+      t('serviceInvoices.delete'),
+      t('serviceInvoices.cancelBody', { no: invoice.invoiceNo }),
       [
-        { text: 'تراجع', style: 'cancel' },
+        { text: t('bstories.scheduling.keep'), style: 'cancel' },
         {
-          text: 'حذف',
+          text: t('officeApp.delete'),
           style: 'destructive',
           onPress: () => {
             void (async () => {
@@ -85,7 +87,7 @@ export function useInvoiceActions() {
                 refresh();
                 onCancelled?.(cancelled);
               } catch (e) {
-                showAlert('خطأ', getApiErrorMessage(e, 'تعذر حذف الفاتورة'));
+                showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.deleteFailed')));
               } finally {
                 setIsCancelling(false);
               }

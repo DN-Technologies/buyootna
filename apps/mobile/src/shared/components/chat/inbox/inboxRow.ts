@@ -1,4 +1,5 @@
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { lastMessagePreview } from '@/shared/utils/chatAttachments';
 import { formatMessageTime } from '@/shared/utils/chatDate';
 import { messageStatus } from '@/shared/utils/chatReceipts';
@@ -10,7 +11,7 @@ export type InboxTab = 'ALL' | 'UNREAD';
 
 /** What a chat is about, for its row: a quote request, or the ad. */
 export function contextTag(conversation: ConversationSummary) {
-  if (conversation.requestContext) return 'طلب عرض سعر';
+  if (conversation.requestContext) return t('activity.favorites.requestQuote');
   const property = conversation.propertyContext;
   if (!property) return undefined;
   return [getArabicCategoryLabel(property.category), property.location]
@@ -38,7 +39,7 @@ export function rowProps(
       ? messageStatus(item.lastMessage, item.otherReceipt)
       : null,
     user: {
-      name: item.otherUser?.name || 'محادثة',
+      name: item.otherUser?.name || t('companyApp.chat'),
       avatarUrl: item.otherUser?.avatarUrl,
       isOnline: live.isOnline,
     },

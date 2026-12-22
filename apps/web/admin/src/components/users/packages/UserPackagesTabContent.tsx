@@ -4,17 +4,18 @@ import { useCallback, useEffect, useState } from 'react'
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import UpgradePackageDialog from './UpgradePackageDialog'
 import { AdminUserWallet, fetchUserWallet } from '@/lib/admin-plans'
+import { csvRow } from '@/lib/csv'
 
 function exportHistoryCsv(wallet: AdminUserWallet) {
   const header = 'الباقة,رقم المعرف,الحالة,رصيد الاعلانات,التاريخ'
   const rows = wallet.history.map((item) =>
-    [
+    csvRow([
       item.planName,
       item.displayId,
       item.status,
       item.adsRemaining,
       item.dateText,
-    ].join(','),
+    ]),
   )
   const csv = [header, ...rows].join('\n')
   const blob = new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8' })

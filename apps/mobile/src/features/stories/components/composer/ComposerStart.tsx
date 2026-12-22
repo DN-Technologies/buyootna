@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ComposerStartProps {
@@ -30,7 +31,7 @@ export default function ComposerStart({
         testID="composer-close"
         onPress={onClose}
         accessibilityRole="button"
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         className="absolute z-10 size-[40px] items-center justify-center rounded-full"
         // The app's RTL swaps left and right: this is Figma's right 16
         style={{ top: insets.top + 16, left: 16 }}
@@ -72,14 +73,14 @@ export default function ComposerStart({
             </View>
             <View className="w-full items-center" style={{ gap: 8 }}>
               <Text className="text-center font-cairo-bold text-[16px] text-white">
-                اضف قصة جديدة
+                {t('stories.composer.addNew')}
               </Text>
               <Text
                 className="w-[293px] text-center font-cairo-semibold text-[14px] leading-[21px] text-[#A0A0A0]"
                 style={TEXT_DIR}
               >
-                صورة أو فيديو حتى 60 ثانية{' '}
-                <Text className="font-cairo">ستظل ظاهرة لمدة 24 ساعة.</Text>
+                {t('stories.composer.mediaHint')}{' '}
+                <Text className="font-cairo">{t('stories.composer.staysHint')}</Text>
               </Text>
             </View>
           </View>
@@ -102,7 +103,7 @@ export default function ComposerStart({
               contentFit="contain"
             />
             <Text className="font-cairo-bold text-[14px] leading-[21px] text-[#111111]">
-              اختر من المعرض
+              {t('stories.composer.pickGallery')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -119,7 +120,7 @@ export default function ComposerStart({
               contentFit="contain"
             />
             <Text className="font-cairo-bold text-[14px] leading-[21px] text-white">
-              الكاميرا
+              {t('companyApp.verify.camera')}
             </Text>
           </TouchableOpacity>
         </View>

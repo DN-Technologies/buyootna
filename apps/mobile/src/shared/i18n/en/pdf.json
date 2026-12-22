@@ -1,0 +1,61 @@
+{
+  "kwd": "{{amount}} KWD",
+  "brand": "Buyootna",
+  "invoice": {
+    "number": "Invoice no.",
+    "issueDate": "Issue date",
+    "dueDate": "Due date",
+    "status": "Invoice status",
+    "clientName": "Client name",
+    "clientType": "Client type",
+    "location": "Location",
+    "clientNo": "Client no.",
+    "mainService": "Main service",
+    "project": "Project",
+    "warranty": "Service warranty",
+    "description": "Service description",
+    "qty": "Qty",
+    "amount": "Amount",
+    "discount": "Discount",
+    "totalDue": "Total due",
+    "tagline": "One platform for property, services and opportunities.",
+    "issuedVia": "Issued through Buyootna",
+    "fileName": "invoice-{{number}}.pdf",
+    "months_one": "1 month",
+    "months_other": "{{count}} months"
+  },
+  "status": {
+    "paid": "Paid",
+    "overdue": "Overdue",
+    "pending": "Awaiting payment",
+    "cancelled": "Cancelled"
+  },
+  "planStatus": {
+    "paid": "Paid",
+    "expired": "Expired",
+    "cancelled": "Cancelled",
+    "pending": "Pending"
+  },
+  "statement": {
+    "reportDate": "Report date",
+    "period": "Period",
+    "reportNo": "Report no.",
+    "foot": "This report was generated automatically by the Buyootna app • All rights reserved",
+    "platform": "Buyootna property platform",
+    "totalInvoices": "Total invoices",
+    "paidInvoices": "Paid invoices",
+    "totalAmount": "Total amount",
+    "billingTitle": "Detailed statement of all invoices and subscriptions",
+    "invoiceTitle": "Invoice no. {{number}}",
+    "billingFile": "invoices-statement.pdf",
+    "plan": "Package",
+    "details": "Details",
+    "date": "Date",
+    "status": "Status",
+    "service": "Service",
+    "company": "Company",
+    "client": "Client",
+    "servicesTitle": "Service invoices statement",
+    "servicesFile": "service-invoices.pdf"
+  }
+}

@@ -2,10 +2,11 @@ import { Text } from 'react-native';
 
 import AdLevelSelector from '@/shared/components/add-listing/AdLevelSelector';
 import { useAdLevelChoice } from '@/shared/hooks/properties/useAdLevelChoice';
+import { t } from '@/shared/i18n';
 import { useListingStore } from '@/shared/store/useListingStore';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-export const AD_LEVEL_REQUIRED_MESSAGE = 'يرجى اختيار نوع الإعلان';
+export const AD_LEVEL_REQUIRED_MESSAGE = t('sharedUi.listing.adTypeRequired');
 
 /**
  * The normal/featured choice, shown once the user has package ads. With only

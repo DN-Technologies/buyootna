@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -86,10 +87,10 @@ export default function PendingStoryPreview() {
 
   const { retry, discard, cancel } = useStoryUploadStore.getState();
   const status = preparing
-    ? 'جاري التجهيز…'
+    ? t('stories.upload.preparing')
     : uploading
-      ? `جاري النشر… ${percent}%`
-      : 'تعذر النشر';
+      ? t('stories.upload.publishingPercent', { percent })
+      : t('stories.upload.failed');
 
   return (
     <View testID="pending-story" className="flex-1 bg-black">
@@ -121,7 +122,7 @@ export default function PendingStoryPreview() {
           </View>
           <TouchableOpacity
             testID="pending-story-close"
-            accessibilityLabel="إغلاق"
+            accessibilityLabel={t('common.close')}
             activeOpacity={0.7}
             onPress={() => router.back()}
             className="size-10 items-center justify-center rounded-full bg-black/45"
@@ -154,7 +155,7 @@ export default function PendingStoryPreview() {
             className="h-12 items-center justify-center rounded-[24px] border border-white/70 bg-black/45"
           >
             <Text className="font-cairo-bold text-[14px] text-white">
-              إلغاء النشر
+              {t('stories.upload.cancel')}
             </Text>
           </TouchableOpacity>
         ) : null}
@@ -177,7 +178,7 @@ export default function PendingStoryPreview() {
                 className="h-12 flex-1 items-center justify-center rounded-[24px] bg-white"
               >
                 <Text className="font-cairo-bold text-[14px] text-[#15304D]">
-                  إعادة المحاولة
+                  {t('common.retry')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -189,7 +190,7 @@ export default function PendingStoryPreview() {
                 }}
                 className="h-12 flex-1 items-center justify-center rounded-[24px] border border-[#FF6B6B]"
               >
-                <Text className="font-cairo-bold text-[14px] text-[#FF6B6B]">حذف</Text>
+                <Text className="font-cairo-bold text-[14px] text-[#FF6B6B]">{t('officeApp.delete')}</Text>
               </TouchableOpacity>
             </View>
           </View>

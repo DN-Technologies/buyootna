@@ -6,6 +6,7 @@ import FormField, {
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
 import ToggleField from '@/shared/components/add-listing/ToggleField';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -34,12 +35,12 @@ interface PriceToggleFieldProps {
 }
 
 export default function PriceToggleField({
-  label = 'السعر',
+  label = t('bstories.details.topics.price'),
   showPrice,
   onTogglePrice,
   price,
   onChangePrice,
-  placeholder = 'بالدينار الكويتي',
+  placeholder = t('officeApp.inKwd'),
   required = false,
   testID,
   locked = false,

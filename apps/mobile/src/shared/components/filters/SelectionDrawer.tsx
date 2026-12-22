@@ -11,6 +11,8 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
+import { placeName } from '@/shared/utils/data/locations';
 import { BACK_CHEVRON, TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface SelectionItem {
@@ -102,7 +104,9 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
     // --- Search Filter Logic ---
     const filteredData = useMemo(() => {
       if (!searchText.trim()) return data;
-      return data.filter((item) => item.label.includes(searchText));
+      return data.filter(
+        (item) => item.label.includes(searchText) || placeName(item.label).includes(searchText),
+      );
     }, [searchText, data]);
 
     const renderCheckbox = (isSelected: boolean) => {
@@ -158,7 +162,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                           className="flex-row items-center gap-1.5 rounded-full border border-[#15304D]/10 bg-[#15304D]/5 px-3.5 py-1.5"
                         >
                           <Text className="font-cairo text-xs leading-[18px] text-[#15304D]">
-                            {item.label}
+                            {placeName(item.label)}
                           </Text>
                           <Feather name="x" size={14} color="#15304D" />
                         </TouchableOpacity>
@@ -201,7 +205,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                               }`}
                               style={TEXT_DIR}
                             >
-                              {item.label}
+                              {placeName(item.label)}
                             </Text>
                           </>
                         ) : (
@@ -213,7 +217,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                             }`}
                             style={TEXT_DIR}
                           >
-                            {item.label}
+                            {placeName(item.label)}
                           </Text>
                         )}
                       </TouchableOpacity>
@@ -222,7 +226,7 @@ const SelectionDrawer = forwardRef<any, SelectionDrawerProps>(
                   ListEmptyComponent={
                     <View className="items-center justify-center pt-10">
                       <Text className="font-cairo-medium text-[#94A3B8]">
-                        لا توجد نتائج مطابقة لبحثك
+                        {t('search.empty.title')}
                       </Text>
                     </View>
                   }

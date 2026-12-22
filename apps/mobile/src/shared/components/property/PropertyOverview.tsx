@@ -11,6 +11,7 @@ import {
   RequestIcon,
 } from '@/assets/icons/home/property';
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 export interface PropertyOverviewProps {
@@ -69,12 +70,12 @@ export default function PropertyOverview({
                 >
                   {formatNumber(price)}{' '}
                   <Text className="font-cairo text-sm text-[#6B6A6A]">
-                    د.ك {type === 'RENT' && '/ شهرياً'}
+                    {t('more.kwd')} {type === 'RENT' && t('sharedUi.property.perMonth')}
                   </Text>
                 </Text>
               ) : (
                 <Text className="font-cairo-bold text-xl leading-[30px] text-[#15304D]">
-                  السعر غير معلن
+                  {t('stories.card.noPrice')}
                 </Text>
               )}
             </View>
@@ -85,7 +86,7 @@ export default function PropertyOverview({
             <View className="mt-1 flex-row items-center gap-1.5">
               <LicenseIcon color="#15304D" size={16} />
               <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
-                رقم الرخصة {licenseNumber}
+                {t('auth.business.licenseNumber')} {licenseNumber}
               </Text>
             </View>
           )}
@@ -111,7 +112,7 @@ export default function PropertyOverview({
                 }}
               >
                 <Text className="font-almarai text-[12px] leading-[14.4px] text-[#111111]">
-                  مميز
+                  {t('activity.ads.featured')}
                 </Text>
               </LinearGradient>
             )}
@@ -142,7 +143,7 @@ export default function PropertyOverview({
             <View className="flex-row items-center gap-1.5">
               <RequestIcon color="#15304D" size={16} />
               <Text className="font-cairo-semibold text-sm leading-[20px] text-[#111111]">
-                سنة الطلب {requestYear}
+                {t('bstories.matching.criterionLabel.years')} {requestYear}
               </Text>
             </View>
 
@@ -151,7 +152,7 @@ export default function PropertyOverview({
             <View className="flex-row items-center gap-1.5">
               <RequestIcon color="#15304D" size={16} />
               <Text className="font-cairo-semibold text-sm leading-[20px] text-[#111111]">
-                السنة المطلوبة {requiredYear}
+                {t('discover.filter.requiredYear')} {requiredYear}
               </Text>
             </View>
           </>
@@ -163,7 +164,7 @@ export default function PropertyOverview({
                 <View className="flex-row items-center gap-1.5">
                   <FloorIcon color="#15304D" size={16} />
                   <Text className="font-cairo-semibold text-sm leading-[20px] text-[#111111]">
-                    {floor} دور
+                    {t('sharedUi.property.floors', { count: Number(floor) })}
                   </Text>
                 </View>
                 <View className="mx-4 h-4 w-[1px] bg-gray-300" />
@@ -175,7 +176,7 @@ export default function PropertyOverview({
                 <View className="flex-row items-center gap-1.5">
                   <BedIcon color="#15304D" size={18} />
                   <Text className="font-cairo-semibold text-sm leading-[20px] text-[#111111]">
-                    {beds} غرف
+                    {t('sharedUi.property.beds', { count: Number(beds) })}
                   </Text>
                 </View>
                 <View className="mx-4 h-4 w-[1px] bg-gray-300" />
@@ -186,7 +187,7 @@ export default function PropertyOverview({
               <View className="flex-row items-center gap-1.5">
                 <BathIcon color="#15304D" size={16} />
                 <Text className="font-cairo-semibold text-sm leading-[20px] text-[#111111]">
-                  {baths} حمام
+                  {t('sharedUi.property.baths', { count: Number(baths) })}
                 </Text>
               </View>
             )}
@@ -200,7 +201,7 @@ export default function PropertyOverview({
           <View className="flex-row items-center gap-1.5">
             <AreaIcon color="#15304D" size={16} />
             <Text className="font-cairo-semibold text-sm text-[#111111]">
-              مساحة {area} م²
+              {t('sharedUi.property.areaSize', { n: area })}
             </Text>
           </View>
         ) : null}

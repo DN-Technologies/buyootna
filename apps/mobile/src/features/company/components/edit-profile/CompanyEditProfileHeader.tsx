@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface CompanyEditProfileHeaderProps {
@@ -10,7 +11,7 @@ interface CompanyEditProfileHeaderProps {
 
 export default function CompanyEditProfileHeader({
   onBack,
-  title = 'تعديل الملف الشخصي',
+  title = t('officeApp.profile.edit'),
 }: CompanyEditProfileHeaderProps) {
   return (
     <View className="flex-row items-center justify-between px-5 py-3">

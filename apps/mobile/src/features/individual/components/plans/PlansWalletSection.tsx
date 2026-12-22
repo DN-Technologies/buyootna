@@ -67,7 +67,7 @@ export default function PlansWalletSection({
             </View>
           </View>
           <Text className="font-cairo-bold text-sm text-[#15304D]">
-            {t('plans.wallet.remaining')} {tier.adsRemaining} {t('common.from')} {tier.totalAds} {t('plans.wallet.ads')}
+            {t('plans.wallet.remainingOf', { left: tier.adsRemaining, total: tier.totalAds })}
           </Text>
         </View>
       ))}

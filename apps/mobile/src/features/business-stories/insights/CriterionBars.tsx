@@ -2,12 +2,13 @@ import { Text, View } from 'react-native';
 
 import { CRITERION_LABEL } from '@/features/business-stories/matching/strings';
 import type { CriterionCount } from '@/shared/api/matchingInsights.service';
+import { t } from '@/shared/i18n';
 
 import { INSIGHTS_TEXT } from './strings';
 
 const LABEL: Record<CriterionCount['key'], string> = {
   ...CRITERION_LABEL,
-  startDate: 'التاريخ',
+  startDate: t('bstories.insights.startDate'),
 };
 
 /** One bar per criterion: of those who asked for it, how many the ad meets. */

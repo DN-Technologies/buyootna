@@ -1,4 +1,5 @@
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 
 export interface PlanPackage {
   id: string;
@@ -130,9 +131,7 @@ export function groupPublishOptions(options: PublishOption[]): PublishOption[] {
     groups.set(key, {
       ...seen,
       adsRemaining,
-      subtitle: `متبقي لديك ${adsRemaining} إعلان في هذه الباقة${
-        until ? ` · ${until}` : ''
-      }`,
+      subtitle: `${t('plans.wallet.leftInPlan', { n: adsRemaining })}${until ? ` · ${until}` : ''}`,
     });
   }
   return [...groups.values()];

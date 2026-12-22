@@ -27,6 +27,7 @@ import { useBlockFlow, useBlockStatus } from '@/shared/hooks/blocks/useBlocks';
 import { useCompanyDetails } from '@/shared/hooks/providers/useCompanyDetails';
 import { useCompanyReport } from '@/shared/hooks/providers/useCompanyReport';
 import { useCompanyReviews } from '@/shared/hooks/providers/useCompanyReviews';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
@@ -136,7 +137,7 @@ export default function CompanyProfileScreen() {
         ) : !company ? (
           <View className="flex-1 items-center justify-center p-5">
             <Text className="font-cairo-bold text-base text-[#111111]">
-              لم يتم العثور على الشركة
+              {t('companyApp.notFound')}
             </Text>
           </View>
         ) : (

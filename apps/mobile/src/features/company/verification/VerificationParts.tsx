@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CloseIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatFileMeta, isPdf } from './format';
@@ -49,7 +50,7 @@ export function SheetHeader({
       </Text>
       <TouchableOpacity
         testID="verification-sheet-close"
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         onPress={onClose}
         className="h-8 w-8 items-center justify-center rounded-full"
       >

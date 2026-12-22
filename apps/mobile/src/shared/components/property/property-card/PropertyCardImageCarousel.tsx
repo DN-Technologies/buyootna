@@ -12,6 +12,7 @@ import {
 
 import { HeartIcon } from '@/assets/icons/home/cards';
 import { ShareIcon } from '@/assets/icons/home/property';
+import { t } from '@/shared/i18n';
 
 interface PropertyCardImageCarouselProps {
   images: (string | number)[];
@@ -76,7 +77,7 @@ export default function PropertyCardImageCarousel({
         <View className="absolute right-3 top-3">
           <View className="w-16 items-center justify-center rounded-r-lg rounded-tl-lg bg-[#FFA800] px-3 py-1 shadow-sm">
             <Text className="font-cairo-bold text-xs leading-[18px] text-[#111111]">
-              مميز
+              {t('activity.ads.featured')}
             </Text>
           </View>
         </View>

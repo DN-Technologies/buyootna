@@ -10,6 +10,7 @@ import {
 import { useMyCompanyProjects } from '@/features/company/hooks/useMyCompanyProjects';
 import type { ProjectUpdate } from '@/shared/api/company.service';
 import { propertiesService } from '@/shared/api/properties.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { shrinkPhotos } from '@/shared/utils/pickImage';
@@ -130,9 +131,9 @@ export function useEditProject(projectId: string) {
       router.back();
     } catch (error) {
       showAlert(
-        'فشل حفظ التغييرات',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.saveChangesFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     } finally {
       setIsSaving(false);
@@ -146,9 +147,9 @@ export function useEditProject(projectId: string) {
       router.back();
     } catch (error) {
       showAlert(
-        'فشل حذف المشروع',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.portfolio.deleteFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     }
   };

@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { GestureResponderEvent, Pressable } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface VoiceButtonProps {
   isRecording: boolean;
   locked: boolean;
@@ -25,7 +27,7 @@ export default function VoiceButton({
   return (
     <Pressable
       testID="chat-voice-button"
-      accessibilityLabel={locked ? 'إرسال الرسالة الصوتية' : 'تسجيل رسالة صوتية'}
+      accessibilityLabel={locked ? t('chat.input.sendVoice') : t('chat.input.recordVoice')}
       disabled={disabled}
       onPressIn={onPressIn}
       onTouchMove={onTouchMove}

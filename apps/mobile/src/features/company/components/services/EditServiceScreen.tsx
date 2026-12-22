@@ -12,6 +12,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ServiceDescriptionInput from '@/features/company/components/add-service/ServiceDescriptionInput';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { serviceName as catalogName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanyFormHeader from '../CompanyFormHeader';
@@ -33,7 +35,7 @@ export default function EditServiceScreen() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white">
-      <CompanyFormHeader title="تعديل الخدمة" onBack={edit.goBack} />
+      <CompanyFormHeader title={t('officeApp.services.edit')} onBack={edit.goBack} />
 
       {edit.isLoading ? (
         <View className="px-4 pt-4">
@@ -59,13 +61,13 @@ export default function EditServiceScreen() {
                   className="font-cairo-semibold text-[15px] text-[#111111]"
                   style={TEXT_DIR}
                 >
-                  {edit.specialty}
+                  {edit.specialty ? catalogName(edit.specialty) : edit.specialty}
                 </Text>
                 <Text
                   className="font-cairo-medium text-[13px] text-[#6B6A6A]"
                   style={TEXT_DIR}
                 >
-                  إطفاء الزر يخفي الخدمة مؤقتاً دون حذفها
+                  {t('officeApp.services.visibilityHint')}
                 </Text>
               </View>
               <ServiceSwitch
@@ -88,7 +90,7 @@ export default function EditServiceScreen() {
                     className="font-cairo-bold text-[14px] text-[#111111]"
                     style={TEXT_DIR}
                   >
-                    الخدمات الفرعية
+                    {t('companyApp.services.subs')}
                   </Text>
                   {!edit.isExpanded && (
                     <Text
@@ -143,7 +145,7 @@ export default function EditServiceScreen() {
                           />
                           <TouchableOpacity
                             testID={`edit-service-delete-${service.id}`}
-                            accessibilityLabel={`حذف ${serviceName(service)}`}
+                            accessibilityLabel={t('companyApp.deleteNamed', { name: serviceName(service) })}
                             onPress={() => edit.askToDelete(service)}
                             className="h-6 w-6 items-center justify-center rounded-full bg-[#FFEBEB]"
                           >
@@ -157,7 +159,7 @@ export default function EditServiceScreen() {
                         {/* Its own «الوصف», not one for them all (owner) */}
                         <ServiceDescriptionInput
                           testID={`edit-service-description-${service.id}`}
-                          accessibilityLabel={`وصف ${serviceName(service)}`}
+                          accessibilityLabel={t('companyApp.descriptionOf', { name: serviceName(service) })}
                           value={edit.descriptions[service.id] ?? ''}
                           onChangeText={(value) =>
                             edit.setDescription(service.id, value)
@@ -173,7 +175,7 @@ export default function EditServiceScreen() {
                     className="h-10 flex-row items-center justify-center gap-1 rounded-[24px] border border-[#15304D] bg-white"
                   >
                     <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                      اضافة خدمة فرعية
+                      {t('companyApp.services.addSub')}
                     </Text>
                     <Image
                       source={require('@/assets/icons/services/plus.svg')}
@@ -190,14 +192,14 @@ export default function EditServiceScreen() {
                 className="font-cairo-medium text-[13px] text-[#6B6A6A]"
                 style={TEXT_DIR}
               >
-                تاريخ الانشاء: {formatCreatedDate(edit.createdAt)}
+                {t('companyApp.createdOnColon')} {formatCreatedDate(edit.createdAt)}
               </Text>
             )}
           </ScrollView>
 
           <View className="bg-white px-4 pb-8 pt-3">
             <CompanySubmitButton
-              label="حفظ التغييرات"
+              label={t('officeApp.saveChanges')}
               disabled={!edit.canSave}
               onPress={() => void edit.save()}
             />
@@ -208,11 +210,9 @@ export default function EditServiceScreen() {
       <ConfirmActionSheet
         ref={edit.deleteSheetRef}
         variant="danger"
-        title={`حذف خدمة ${edit.toDelete ? serviceName(edit.toDelete) : ''} ؟`}
-        description={`هل أنت متأكد من حذف خدمة “${
-          edit.toDelete ? serviceName(edit.toDelete) : ''
-        }” ؟ سيتم إزالتها تماماً من حسابك ولن تظهر للعملاء مجدداً.`}
-        confirmLabel="حذف الخدمة"
+        title={t('companyApp.services.deleteTitle', { name: edit.toDelete ? serviceName(edit.toDelete) : '' })}
+        description={t('companyApp.services.deleteBodyQuoted', { name: edit.toDelete ? serviceName(edit.toDelete) : '' })}
+        confirmLabel={t('officeApp.services.deleteOne')}
         iconBackground="#FFEBEB"
         icon={
           <Image

@@ -6,6 +6,7 @@ import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import SelectionDrawer, {
   SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
@@ -33,21 +34,21 @@ export default function LocationPickers({
     <>
       <View className="mb-2 w-full flex-row gap-3">
         <DrawerTrigger
-          label="المحافظة"
+          label={t('forms.governorate')}
           required
-          placeholder="اختر المحافظة"
+          placeholder={t('forms.chooseGovernorate')}
           value={governorate?.label}
           onPress={() => govDrawerRef.current?.present()}
         />
         <DrawerTrigger
-          label="المنطقة"
+          label={t('forms.area')}
           optional
-          placeholder="اختر المنطقة"
+          placeholder={t('forms.chooseArea')}
           value={area?.label}
           onPress={() => {
             if (!governorate) {
-              showAlert('تنبيه', 'يرجى اختيار المحافظة أولاً', [
-                { text: 'حسناً' },
+              showAlert(t('common.notice'), t('discover.alert.chooseGovernorateFirst'), [
+                { text: t('common.ok') },
               ]);
               return;
             }
@@ -58,13 +59,13 @@ export default function LocationPickers({
 
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('forms.chooseGovernorate')}
         data={GOVERNORATES}
         onSelect={onGovernorateChange}
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('forms.chooseArea')}
         data={filteredAreas}
         onSelect={onAreaChange}
       />

@@ -8,6 +8,7 @@ import type {
   ScheduledStory,
   storyScheduleService as StoryScheduleService,
 } from '@/shared/api/storySchedule.service';
+import { t } from '@/shared/i18n';
 
 import type {
   AuthorStory,
@@ -177,24 +178,24 @@ export function storyPublishErrorMessage(error: unknown): string {
   if (error instanceof StoryPrepareError) return error.message;
   if (error instanceof StoryUploadError) {
     return error.kind === 'VIDEO'
-      ? 'تعذر رفع الفيديو، تحقق من الاتصال وحاول مرة أخرى'
-      : 'تعذر رفع الصورة، تحقق من الاتصال وحاول مرة أخرى';
+      ? t('stories.publish.videoUpload')
+      : t('stories.publish.imageUpload');
   }
   switch (errorCode(error)) {
     case 'STORY_LIMIT':
-      return 'وصلت للحد الأقصى من القصص، حاول لاحقاً';
+      return t('stories.publish.limit');
     case 'STORY_PUBLISHER_ONLY':
-      return 'نشر القصص متاح للشركات والمكاتب فقط';
+      return t('stories.publisherOnly');
     case 'STORY_MEDIA_INVALID':
       // The server says why (e.g. a video over 60 s)
-      return serverMessage(error) ?? 'الصورة غير صالحة، اختر صورة أخرى';
+      return serverMessage(error) ?? t('stories.publish.invalidImage');
     case 'STORY_UPLOAD_EXPIRED':
-      return 'انتهت مهلة الرفع، حاول مرة أخرى';
+      return t('stories.publish.expired');
     case 'STORY_PROPERTY_INVALID':
-      return 'يمكن ربط القصة بإعلاناتك النشطة فقط';
+      return t('stories.publish.propertyInvalid');
     case 'STORY_SCHEDULE_LIMIT':
-      return 'لديك 30 قصة مجدولة، وهو الحد الأقصى';
+      return t('stories.publish.scheduleLimit');
     default:
-      return serverMessage(error) ?? 'تعذر نشر القصة، حاول مرة أخرى';
+      return serverMessage(error) ?? t('stories.publish.failed');
   }
 }

@@ -14,8 +14,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ArrowBackIcon } from '@/assets/icons/home/property';
 import { useTermsAgreement } from '@/features/auth/terms';
+import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { PROVIDER_STEPS, STEP_TITLES } from '../steps';
 import { useProviderSignup } from '../useProviderSignup';
@@ -29,7 +31,6 @@ import {
   TradesStep,
   WorkStep,
 } from './ProviderSignupSteps';
-import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const RTL = TEXT_DIR;
 
@@ -113,9 +114,9 @@ export default function ProviderSignupScreen() {
         <Message
           testID="provider-signup-unavailable"
           icon="clock"
-          title="غير متاح حالياً"
-          text="التسجيل كمقدم خدمة فردي غير متاح حالياً، سنعلن عنه قريباً."
-          button="العودة"
+          title={t('more.loginMethod.unavailable')}
+          text={t('providers.signupUnavailable')}
+          button={t('sharedUi.back')}
           onPress={leave}
         />
       </SafeAreaView>
@@ -128,9 +129,9 @@ export default function ProviderSignupScreen() {
         <Message
           testID="provider-signup-sent"
           icon="check-circle"
-          title="تم إرسال طلبك للمراجعة"
-          text="سيتم مراجعة طلبك خلال 24 ساعة، وسنرسل لك إشعاراً عند تفعيل حسابك."
-          button="العودة الى الرئيسية"
+          title={t('providers.sentTitle')}
+          text={t('providers.sentBody')}
+          button={t('auth.signup.backHome')}
           onPress={() => resetToIdentityHome('PROVIDER')}
         />
       </SafeAreaView>
@@ -150,14 +151,14 @@ export default function ProviderSignupScreen() {
         <View className="flex-row items-center justify-between px-6 pb-2 pt-2">
           <TouchableOpacity
             testID="provider-signup-close"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={t('common.back')}
             onPress={() => (s.stepIndex > 0 ? s.goBack() : leave())}
             className="h-10 w-10 items-center justify-center rounded-full"
           >
             <ArrowBackIcon size={16} color="#111111" />
           </TouchableOpacity>
           <Text className="font-cairo-semibold text-lg text-charcoal">
-            التسجيل كمقدم خدمة
+            {t('providers.signupTitle')}
           </Text>
           <View className="w-10" />
         </View>
@@ -198,10 +199,10 @@ export default function ProviderSignupScreen() {
                 ) : (
                   <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
                     {last
-                      ? 'إرسال الطلب'
+                      ? t('bstories.details.send')
                       : s.step === 'portfolio' && !(s.profile?.portfolio.length)
-                        ? 'تخطي'
-                        : 'التالي'}
+                        ? t('providers.skip')
+                        : t('auth.signup.next')}
                   </Text>
                 )}
               </TouchableOpacity>
@@ -213,7 +214,7 @@ export default function ProviderSignupScreen() {
                   className="h-[46px] w-[91px] items-center justify-center rounded-3xl"
                 >
                   <Text className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]">
-                    السابق
+                    {t('auth.signup.previous')}
                   </Text>
                 </TouchableOpacity>
               )}

@@ -16,6 +16,7 @@ import GoldSegment, {
   type GoldSegmentOption,
 } from '@/shared/components/ui/GoldSegment';
 import { useTabBarHeight } from '@/shared/hooks/device/useTabBarHeight';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { useStoriesFeed } from '../hooks/useStoriesQueries';
@@ -26,9 +27,9 @@ type Segment = 'all' | StoryAuthorType;
 
 // In reading order: «الكل» on the right
 const SEGMENTS: GoldSegmentOption<Segment>[] = [
-  { id: 'all', label: 'الكل' },
-  { id: 'OFFICE', label: 'مكاتب عقارية' },
-  { id: 'COMPANY', label: 'شركات' },
+  { id: 'all', label: t('common.all') },
+  { id: 'OFFICE', label: t('stories.filter.offices') },
+  { id: 'COMPANY', label: t('stories.filter.companies') },
 ];
 
 interface StoriesListProps {
@@ -83,7 +84,7 @@ export default function StoriesList({ authSheetRef }: StoriesListProps) {
         {header}
         <View className="flex-1 items-center justify-center" style={{ gap: 12 }}>
           <Text className="font-cairo text-[14px] text-[#6B6A6A]">
-            سجل الدخول لمشاهدة القصص
+            {t('stories.signInToView')}
           </Text>
           <TouchableOpacity
             testID="stories-sign-in"
@@ -92,7 +93,7 @@ export default function StoriesList({ authSheetRef }: StoriesListProps) {
             className="h-[40px] items-center justify-center rounded-full bg-[#15304D] px-[24px]"
           >
             <Text className="font-cairo-semibold text-[14px] text-white">
-              تسجيل الدخول
+              {t('stories.signIn')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -115,7 +116,7 @@ export default function StoriesList({ authSheetRef }: StoriesListProps) {
   ) : feed.isError ? (
     <View className="items-center pt-[64px]" style={{ gap: 12 }}>
       <Text className="font-cairo text-[14px] text-[#6B6A6A]">
-        تعذر تحميل القصص
+        {t('stories.loadFailed')}
       </Text>
       <TouchableOpacity
         testID="stories-retry"
@@ -124,14 +125,14 @@ export default function StoriesList({ authSheetRef }: StoriesListProps) {
         className="h-[40px] items-center justify-center rounded-full border border-[#15304D] px-[24px]"
       >
         <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-          إعادة المحاولة
+          {t('common.retry')}
         </Text>
       </TouchableOpacity>
     </View>
   ) : (
     <View className="items-center pt-[64px]">
       <Text className="font-cairo text-[14px] text-[#6B6A6A]">
-        لا توجد قصص حالياً
+        {t('stories.empty')}
       </Text>
     </View>
   );

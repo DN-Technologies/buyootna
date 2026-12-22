@@ -52,12 +52,17 @@ export default function SearchScreen() {
 
   // Mock State (We will hook this to Zustand/AsyncStorage later)
   const [recentSearches, setRecentSearches] = useState([
+    // i18n-ok: sample searches; listings are searched in Arabic
     'فيلا للإيجار',
+    // i18n-ok: sample searches; listings are searched in Arabic
     'شقة 3 غرف وصالة',
+    // i18n-ok: sample searches; listings are searched in Arabic
     'شقق للبيع في السالمية',
+    // i18n-ok: sample searches; listings are searched in Arabic
     'عقارات في حولي',
   ]);
 
+  // i18n-ok: sample searches; listings are searched in Arabic
   const popularSearches = ['شركات تشطيب', 'السالمية', 'سكني', 'شقق للإيجار'];
 
   // Trigger search when debounced text changes

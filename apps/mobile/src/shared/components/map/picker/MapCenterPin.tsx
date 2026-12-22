@@ -8,6 +8,8 @@ import {
   View,
 } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface MapCenterPinProps {
   isLoadingAddress: boolean;
 }
@@ -24,7 +26,7 @@ export function MapCenterPin({ isLoadingAddress }: MapCenterPinProps) {
           {/* Floating Badge above pin */}
           <View className="mb-1 rounded-full bg-[#15304D] px-3 py-1 shadow-md">
             <Text className="font-cairo-semibold text-xs leading-[20px] text-white">
-              اسحب الخريطة أو اضغط لتحديد الموقع
+              {t('sharedUi.map.dragHint')}
             </Text>
           </View>
 

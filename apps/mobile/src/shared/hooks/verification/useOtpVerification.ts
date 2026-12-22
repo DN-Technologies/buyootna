@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Keyboard, TextInput } from 'react-native';
 
 import { useOtpResendTimer } from '@/shared/hooks/verification/useOtpResendTimer';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -49,7 +50,7 @@ export function useOtpVerification(
       setTimeout(() => otpInputRef.current?.focus(), 600);
       return true;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, 'فشل إرسال رمز التحقق.'));
+      showAlert(t('common.error'), getApiErrorMessage(e, t('sharedUi.otp.sendFailed')));
       return false;
     }
   };
@@ -62,7 +63,7 @@ export function useOtpVerification(
       timer.handleResendResult({ success: true });
     } catch (e: any) {
       const code = e?.response?.data?.code;
-      const message = getApiErrorMessage(e, 'فشل إعادة إرسال الرمز.');
+      const message = getApiErrorMessage(e, t('more.password.resendFailed'));
       timer.handleResendResult({
         success: false,
         code,
@@ -70,7 +71,7 @@ export function useOtpVerification(
         message,
       });
       if (code !== 'OTP_COOLDOWN' && code !== 'OTP_DAILY_LIMIT') {
-        showAlert('خطأ', message);
+        showAlert(t('common.error'), message);
       }
     }
   };
@@ -84,7 +85,7 @@ export function useOtpVerification(
       onVerified(target);
     } catch (e) {
       setOtpError(
-        getApiErrorMessage(e, 'رمز التحقق غير صحيح أو منتهي الصلاحية'),
+        getApiErrorMessage(e, t('more.password.codeInvalid')),
       );
       // Let them retype straight away
       setOtpState('');

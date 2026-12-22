@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { t } from '@/shared/i18n';
+
 /**
  * The «تم اخفاء المشروع بنجاح» / «أصبح المشروع ظاهر للعملاء» message with its
  * «تراجع». Set by the edit screen (or the ⋮ hide-all) and shown on the
@@ -20,8 +22,8 @@ export const usePortfolioToast = create<PortfolioToastState>((set) => ({
 export const visibilityToastMessage = (hidden: boolean, all = false) =>
   hidden
     ? all
-      ? 'تم اخفاء جميع المشاريع بنجاح.'
-      : 'تم اخفاء المشروع بنجاح.'
+      ? t('companyApp.portfolio.allHidden')
+      : t('companyApp.portfolio.oneHidden')
     : all
-      ? 'أصبحت جميع المشاريع ظاهرة للعملاء.'
-      : 'أصبح المشروع ظاهر للعملاء.';
+      ? t('companyApp.portfolio.allShown')
+      : t('companyApp.portfolio.oneShown');

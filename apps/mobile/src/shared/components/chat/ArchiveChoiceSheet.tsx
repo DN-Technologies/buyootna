@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ConversationSummary } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ArchiveChoiceSheetProps {
@@ -25,21 +26,21 @@ export default function ArchiveChoiceSheet({
   const insets = useSafeAreaInsets();
   if (!chat) return null;
 
-  const about = chat.requestContext ? 'الطلب' : 'الإعلان';
+  const isRequest = Boolean(chat.requestContext);
   const options = [
     {
       key: 'this-ad',
       onlyThisAd: true,
       icon: 'tag' as const,
-      title: `أرشفة لهذا ${about} فقط`,
-      detail: 'تعود المحادثة مع إشعار إذا راسلك العميل عن شيء آخر',
+      title: isRequest ? t('chat.archive.forRequest') : t('chat.archive.forAd'),
+      detail: t('chat.archive.forThisHint'),
     },
     {
       key: 'whole',
       onlyThisAd: false,
       icon: 'archive' as const,
-      title: 'أرشفة المحادثة كاملة',
-      detail: 'تبقى مؤرشفة بدون إشعارات حتى تلغي الأرشفة',
+      title: t('chat.archive.whole'),
+      detail: t('chat.archive.wholeHint'),
     },
   ];
 

@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { useHighlightMutations } from '@/features/stories/hooks/useStoryHighlights';
 import HighlightForm from '@/features/stories/studio/HighlightForm';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 /** A new highlight; /stories/highlights/new?storyIds=a,b starts with those. */
@@ -12,7 +13,7 @@ export default function NewHighlightRoute() {
 
   return (
     <HighlightForm
-      heading="مميزة جديدة"
+      heading={t('chat.highlight.new')}
       preselected={storyIds ? storyIds.split(',').filter(Boolean) : []}
       saving={create.isPending || update.isPending}
       onSave={async ({ title, storyIds: ids, coverStoryId }) => {
@@ -24,7 +25,7 @@ export default function NewHighlightRoute() {
           }
           router.back();
         } catch {
-          showAlert('تعذر الحفظ', 'تحقق من الاسم والقصص وحاول مرة أخرى');
+          showAlert(t('companyApp.saveFailed'), t('chat.highlight.checkAndRetry'));
         }
       }}
     />

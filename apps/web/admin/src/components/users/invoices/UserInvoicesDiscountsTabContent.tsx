@@ -17,11 +17,8 @@ import { formatArabicDate } from '@/lib/property-labels'
 import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
 import InvoicePrint from '@/components/users/requests/InvoicePrint'
 import AddCouponModal from '@/components/users/AddCouponModal'
+import { csvCell } from '@/lib/csv'
 
-function csvCell(value: string | number): string {
-  const text = String(value)
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
-}
 
 function exportInvoicesCsv(invoices: AdminInvoiceRow[]) {
   const header = [

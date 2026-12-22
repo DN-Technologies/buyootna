@@ -1,4 +1,5 @@
 import type { ClientRequest } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 
 import { RequestCard } from '../components/ClientCards';
 import Pills from '../components/Pills';
@@ -6,10 +7,10 @@ import ClientSection from './ClientSection';
 
 export type RequestPill = 'PENDING' | 'RESPONDED' | 'ACCEPTED' | 'REJECTED';
 const REQUEST_PILLS: { key: RequestPill; label: string }[] = [
-  { key: 'PENDING', label: 'قيد الانتظار' },
-  { key: 'RESPONDED', label: 'تم الرد' },
-  { key: 'ACCEPTED', label: 'مقبولة' },
-  { key: 'REJECTED', label: 'مرفوضة' },
+  { key: 'PENDING', label: t('companyApp.status.pending') },
+  { key: 'RESPONDED', label: t('companyApp.status.replied') },
+  { key: 'ACCEPTED', label: t('companyApp.status.accepted') },
+  { key: 'REJECTED', label: t('companyApp.status.rejected') },
 ];
 
 /** «الطلبات», filtered by the pills (kept when switching tabs). */
@@ -31,13 +32,13 @@ export default function ClientRequestsSection({
   return (
     <ClientSection
       testID="client-requests"
-      title="الطلبات"
+      title={t('companyApp.requests.title')}
       items={requests.filter((r) => r.status === pill)}
       keyOf={(r) => r.id}
       renderItem={(r, width) => (
         <RequestCard request={r} width={width} onPress={() => onOpen(r.id)} />
       )}
-      emptyText="لا توجد طلبات"
+      emptyText={t('clients.noRequests')}
       horizontal={horizontal}
       cardWidth={285}
       onSeeAll={onSeeAll}

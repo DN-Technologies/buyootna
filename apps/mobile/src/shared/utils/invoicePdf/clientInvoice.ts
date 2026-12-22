@@ -1,6 +1,9 @@
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import type { Language } from '@/shared/i18n';
+import { pdfLanguage } from '@/shared/i18n/pdfLanguage';
 import { BAND_FOOT_JPG, BAND_HEAD_JPG } from '@/shared/utils/invoicePdf/assets.generated';
 import { day, document, esc, GOLD, money, NAVY } from '@/shared/utils/invoicePdf/kit';
+import { paymentStatusText, pdfServiceName, type PdfT,pdfT } from '@/shared/utils/invoicePdf/pdfText';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 /**
@@ -8,13 +11,6 @@ import { latinDigits } from '@/shared/utils/latinDigits';
  * right, the invoice and the client side by side, the service, then the
  * items between the navy-and-gold bands.
  */
-
-const STATUS = {
-  PAID: 'مدفوعة',
-  OVERDUE: 'متأخرة',
-  PENDING: 'بانتظار الدفع',
-  CANCELLED: 'ملغاة',
-} as const;
 
 const STYLE = `
   .brand-block .name { font-size: 8.5pt; }
@@ -31,7 +27,7 @@ const STYLE = `
   table.items tbody tr:nth-child(odd) td { background: #FAFAFA; }
   table.items tbody tr:nth-child(even) td { background: #E6E9ED; }
   table.items .qty { text-align: right; width: 28%; }
-  /* «4,500.000 د.ك»: the number, then د.ك (owner) */
+  /* The amount: the number, then the currency (owner) */
   table.items .amount { text-align: left; font-weight: 700; color: #1F3550; width: 24%; }
   table.items th.amount { color: #FFFFFF; text-align: left; }
   .totals { background: url(data:image/jpeg;base64,${BAND_FOOT_JPG}) center / 100% 100% no-repeat ${NAVY}; color: #FFFFFF; font-weight: 700; font-size: 10pt; line-height: 1.55; padding: 8pt 16pt; display: flex; flex-direction: row; justify-content: space-between; }
@@ -47,27 +43,29 @@ const line = (label: string, value: string | null | undefined) =>
 const serviceLine = (label: string, value: string | null | undefined) =>
   value ? `<div>${esc(label)}: <b>${esc(value)}</b></div>` : '';
 
-/** «3 أشهر» from the stored months («3»); other text as typed. */
-function warranty(value: string | null): string | null {
+/** «3 أشهر» / «3 months» from the stored months («3»); other text as typed. */
+function warranty(t: PdfT, value: string | null): string | null {
   const text = latinDigits(value?.trim() ?? '');
   if (!text) return null;
   const n = Number(text);
   if (!Number.isFinite(n)) return text;
-  if (n === 1) return 'شهر واحد';
-  if (n === 2) return 'شهران';
-  return n >= 3 && n <= 10 ? `${n} أشهر` : `${n} شهراً`;
+  return t('pdf.invoice.months', { count: n });
 }
 
-export function clientInvoiceHtml(invoice: ServiceInvoice): string {
-  const status =
-    STATUS[invoice.paymentStatus ?? (invoice.paidAt ? 'PAID' : 'PENDING')];
+/** The invoice in the PDF language (Settings › «لغة الفواتير»). */
+export function clientInvoiceHtml(invoice: ServiceInvoice, lng: Language = pdfLanguage()): string {
+  const t = pdfT(lng);
+  const status = paymentStatusText(
+    t,
+    invoice.paymentStatus ?? (invoice.paidAt ? 'PAID' : 'PENDING'),
+  );
 
   const rows = invoice.items
     .map(
       (item) => `<tr>
         <td class="desc">${esc(item.name)}</td>
         <td class="qty">${esc(String(item.qty).padStart(2, '0'))}</td>
-        <td class="amount">${esc(money(item.price * item.qty))}</td>
+        <td class="amount">${esc(money(item.price * item.qty, lng))}</td>
       </tr>`,
     )
     .join('');
@@ -75,33 +73,33 @@ export function clientInvoiceHtml(invoice: ServiceInvoice): string {
   const body = `
     <div class="parties">
       <div>
-        ${line('رقم الفاتورة', invoice.invoiceNo)}
-        ${line('تاريخ الإصدار', day(invoice.issueDate))}
-        ${line('تاريخ الاستحقاق', day(invoice.dueDate))}
-        ${line('حالة الفاتورة', status)}
+        ${line(t('pdf.invoice.number'), invoice.invoiceNo)}
+        ${line(t('pdf.invoice.issueDate'), day(invoice.issueDate, lng))}
+        ${line(t('pdf.invoice.dueDate'), day(invoice.dueDate, lng))}
+        ${line(t('pdf.invoice.status'), status)}
       </div>
       <div>
-        ${line('اسم العميل', invoice.clientName)}
-        ${line('نوع العميل', invoice.clientType)}
-        ${line('الموقع', invoice.clientLocation)}
-        ${line('رقم العميل', invoice.clientNo)}
+        ${line(t('pdf.invoice.clientName'), invoice.clientName)}
+        ${line(t('pdf.invoice.clientType'), invoice.clientType)}
+        ${line(t('pdf.invoice.location'), invoice.clientLocation)}
+        ${line(t('pdf.invoice.clientNo'), invoice.clientNo)}
       </div>
     </div>
     <div class="service">
-      ${serviceLine('الخدمة الرئيسية', invoice.title)}
-      ${serviceLine('المشروع', invoice.project)}
-      ${serviceLine('مدة كفالة الخدمة', warranty(invoice.warrantyMonths))}
+      ${serviceLine(t('pdf.invoice.mainService'), pdfServiceName(t, invoice.title))}
+      ${serviceLine(t('pdf.invoice.project'), invoice.project)}
+      ${serviceLine(t('pdf.invoice.warranty'), warranty(t, invoice.warrantyMonths))}
     </div>
     <!-- The header is its own table so its band is one image, not one per cell -->
-    <table class="items head"><tr><th class="desc">وصف الخدمة</th><th class="qty">الكمية</th><th class="amount">المبلغ</th></tr></table>
+    <table class="items head"><tr><th class="desc">${esc(t('pdf.invoice.description'))}</th><th class="qty">${esc(t('pdf.invoice.qty'))}</th><th class="amount">${esc(t('pdf.invoice.amount'))}</th></tr></table>
     <table class="items"><tbody>${rows}</tbody></table>
     <div class="totals">
-      <div>${invoice.discount > 0 ? '<div>الخصم</div>' : ''}<div>الإجمالي المستحق</div></div>
-      <div class="values">${invoice.discount > 0 ? `<div>${esc(money(invoice.discount))}</div>` : ''}<div>${esc(money(invoice.total))}</div></div>
+      <div>${invoice.discount > 0 ? `<div>${esc(t('pdf.invoice.discount'))}</div>` : ''}<div>${esc(t('pdf.invoice.totalDue'))}</div></div>
+      <div class="values">${invoice.discount > 0 ? `<div>${esc(money(invoice.discount, lng))}</div>` : ''}<div>${esc(money(invoice.total, lng))}</div></div>
     </div>
     <div class="sign">
-      <div class="name">بيوتنا | Buyootna</div>
-      <div>منصة تجمع العقار والخدمات والفرص في مكان واحد.</div>
+      <div class="name">${esc(t('pdf.brand'))}</div>
+      <div>${esc(t('pdf.invoice.tagline'))}</div>
     </div>
   `;
 
@@ -110,11 +108,12 @@ export function clientInvoiceHtml(invoice: ServiceInvoice): string {
     size: 'short',
     brandBlock: `
       <div class="name">${esc(company.name)}</div>
-      ${company.specialty ? `<div class="name">${esc(company.specialty)}</div>` : ''}
-      <div class="via">تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna</div>`,
+      ${company.specialty ? `<div class="name">${esc(pdfServiceName(t, company.specialty))}</div>` : ''}
+      <div class="via">${esc(t('pdf.invoice.issuedVia'))}</div>`,
     pages: [body],
     // The company's own logo (owner); Buyootna's when it has none
     logoUrl: company.logoUrl,
     style: STYLE,
+    lng,
   });
 }

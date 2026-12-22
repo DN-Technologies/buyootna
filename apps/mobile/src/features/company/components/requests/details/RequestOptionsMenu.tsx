@@ -1,6 +1,7 @@
 import { Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RequestOptionsMenuProps {
@@ -67,14 +68,14 @@ export default function RequestOptionsMenu({
           }}
         >
           {item(
-            isSaved ? 'إزالة من المفضلة' : 'اضافة الى المفضلة',
+            isSaved ? t('officeApp.market.unfavorite') : t('companyApp.favorite'),
             onToggleSave,
             'request-options-save',
             '#111111',
           )}
           {onReport &&
             item(
-              'الإبلاغ عن المستخدم',
+              t('companyApp.reportUser'),
               onReport,
               'request-options-report',
               '#9C1E28',

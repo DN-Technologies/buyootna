@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 import type { IdentityType } from '@/shared/store/useAuthStore';
 
 export interface ChatStarterContext {
@@ -17,35 +18,35 @@ export function chatStarters({ me, about }: ChatStarterContext): string[] {
   if (about === 'property') {
     return business
       ? [
-          'مرحباً، شكراً لاهتمامك بالعقار',
-          'العقار ما زال متاحاً، كيف أقدر أساعدك؟',
-          'متى يناسبك موعد المعاينة؟',
+          t('chat.starters.ownerThanks'),
+          t('chat.starters.ownerAvailable'),
+          t('chat.starters.ownerWhen'),
         ]
       : [
-          'هل العقار ما زال متاحاً؟',
-          'هل السعر قابل للتفاوض؟',
-          'متى يمكنني معاينة العقار؟',
-          'أريد تفاصيل أكثر عن الموقع',
+          t('chat.starters.stillAvailable'),
+          t('chat.starters.negotiable'),
+          t('chat.starters.whenView'),
+          t('chat.starters.moreLocation'),
         ];
   }
   if (about === 'request') {
     return business
       ? [
-          'مرحباً، اطلعت على طلبك ويسعدنا مساعدتك',
-          'متى يناسبك أن نتواصل؟',
-          'أحتاج بعض التفاصيل لأرسل لك عرضاً',
+          t('chat.starters.companySaw'),
+          t('chat.starters.companyWhen'),
+          t('chat.starters.companyDetails'),
         ]
       : [
-          'مرحباً، هل اطلعت على طلبي؟',
-          'متى يمكنكم البدء؟',
-          'كم التكلفة التقريبية؟',
+          t('chat.starters.clientSeen'),
+          t('chat.starters.clientStart'),
+          t('chat.starters.clientCost'),
         ];
   }
   return business
-    ? ['مرحباً، كيف أقدر أساعدك؟', 'شكراً لتواصلك معنا']
+    ? [t('chat.starters.howHelp'), t('chat.starters.thanks')]
     : [
-        'مرحباً، أريد الاستفسار عن عقار',
-        'ما الخدمات التي تقدمونها؟',
-        'متى يمكنني زيارتكم؟',
+        t('chat.starters.askProperty'),
+        t('chat.starters.services'),
+        t('chat.starters.visit'),
       ];
 }

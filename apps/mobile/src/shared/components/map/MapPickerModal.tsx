@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Keyboard, Modal, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import { cleanDetails } from './picker/addressParsing';
@@ -145,10 +146,11 @@ export default function MapPickerModal({
   const handleSelectArea = async (match: AreaMatch) => {
     setShowSearchResults(false);
     Keyboard.dismiss();
+    // i18n-ok: the search text, matched against Arabic area names
     setSearchQuery(match.block ? `${match.area} قطعة ${match.block}` : match.area);
     const centre = await locateArea(match);
     if (!centre) {
-      Alert.alert('تعذر تحديد المنطقة', 'جرّب البحث باسم مكان قريب أو حرّك الخريطة.');
+      Alert.alert(t('sharedUi.map.areaNotFound'), t('sharedUi.map.areaNotFoundBody'));
       return;
     }
     draft.clearForNewSpot();
@@ -187,9 +189,9 @@ export default function MapPickerModal({
         longitude: centerCoords[0],
         details: cleanDetails(draft.details),
       });
-      Alert.alert('تم الحفظ', 'ستجد الموقع ضمن المحفوظة عند البحث.');
+      Alert.alert(t('sharedUi.saved'), t('sharedUi.map.savedBody'));
     } catch (e) {
-      Alert.alert('خطأ', getApiErrorMessage(e, 'تعذر حفظ الموقع'));
+      Alert.alert(t('common.error'), getApiErrorMessage(e, t('sharedUi.map.saveFailed')));
       throw e;
     }
   };
@@ -198,7 +200,7 @@ export default function MapPickerModal({
     try {
       await savedPlaces.remove(id);
     } catch (e) {
-      Alert.alert('خطأ', getApiErrorMessage(e, 'تعذر حذف الموقع'));
+      Alert.alert(t('common.error'), getApiErrorMessage(e, t('sharedUi.map.deleteFailed')));
     }
   };
 
@@ -228,8 +230,8 @@ export default function MapPickerModal({
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
         Alert.alert(
-          'الإذن مطلوب',
-          'يرجى تفعيل صلاحية الوصول للموقع الجغرافي لاستخدام هذه الميزة.',
+          t('errors.permission.title'),
+          t('sharedUi.map.permissionBody'),
         );
         setIsLocatingGps(false);
         return;
@@ -254,7 +256,7 @@ export default function MapPickerModal({
       reverseGeocode(latitude, longitude);
     } catch (err) {
       console.warn('GPS location error:', err);
-      Alert.alert('خطأ', 'تعذر الحصول على موقعك الحالي، يرجى المحاولة لاحقاً');
+      Alert.alert(t('common.error'), t('sharedUi.map.currentFailed'));
     } finally {
       setIsLocatingGps(false);
     }

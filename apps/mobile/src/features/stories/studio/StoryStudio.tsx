@@ -19,6 +19,7 @@ import { useScheduledStories } from '@/features/business-stories/scheduling/useS
 import ReelsStudioSection from '@/features/reels/components/ReelsStudioSection';
 import type { ScheduledStory } from '@/shared/api/storySchedule.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 import { useMyStories } from '../hooks/useStoriesQueries';
@@ -115,7 +116,7 @@ export default function StoryStudio() {
           />
         }
       >
-        <StudioSection title="الآن" hint="قصصك المنشورة، تختفي بعد 24 ساعة">
+        <StudioSection title={t('stories.studio.live')} hint={t('stories.studio.liveHint')}>
           <StudioLiveRow
             stories={live.data?.stories ?? []}
             identityId={identityId}
@@ -141,12 +142,12 @@ export default function StoryStudio() {
         <ReelsStudioSection identityId={identityId} />
 
         <StudioSection
-          title="المميزة"
-          hint={order ? 'حرّكها بالأسهم ثم اضغط تم' : 'تبقى ظاهرة في ملفك لكل الزوار'}
+          title={t('stories.studio.highlights')}
+          hint={order ? t('stories.studio.reorderHint') : t('stories.studio.highlightsHint')}
           action={
             savedHighlights.length > 1
               ? {
-                  label: order ? 'تم' : 'ترتيب',
+                  label: order ? t('common.done') : t('stories.studio.reorder'),
                   onPress: order
                     ? finishOrder
                     : () => setOrder(savedHighlights.map((h) => h.id)),
@@ -164,12 +165,12 @@ export default function StoryStudio() {
         </StudioSection>
 
         <StudioSection
-          title="الأرشيف"
-          hint="آخر 30 يوماً، تراه أنت فقط"
+          title={t('stories.studio.archive')}
+          hint={t('stories.studio.archiveHint')}
           action={
             archive.stories.length
               ? {
-                  label: selecting ? 'إلغاء' : 'تحديد',
+                  label: selecting ? t('common.cancel') : t('stories.studio.select'),
                   onPress: selecting ? stopSelecting : () => setSelecting(true),
                   testID: 'studio-select',
                 }
@@ -193,7 +194,7 @@ export default function StoryStudio() {
                 <ActivityIndicator color={NAVY} />
               ) : (
                 <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-                  عرض المزيد
+                  {t('stories.studio.showMore')}
                 </Text>
               )}
             </TouchableOpacity>
@@ -215,7 +216,7 @@ export default function StoryStudio() {
             style={{ backgroundColor: NAVY }}
           >
             <Text className="font-cairo-bold text-[15px] leading-[24px] text-white">
-              إضافة إلى المميزة ({selected.length})
+              {t('stories.highlight.addCount', { n: selected.length })}
             </Text>
           </TouchableOpacity>
         </View>

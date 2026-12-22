@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import { t } from '@/shared/i18n';
+
 import type { TrimRange } from '../../videoEditor';
 import { playArrowXml } from './storyIconXml';
 
@@ -69,7 +71,7 @@ export default function PreviewVideo({
   return (
     <Pressable
       testID="composer-preview"
-      accessibilityLabel={playing ? 'إيقاف' : 'تشغيل'}
+      accessibilityLabel={playing ? t('stories.video.pause') : t('stories.video.play')}
       onPress={toggle}
       style={StyleSheet.absoluteFill}
     >

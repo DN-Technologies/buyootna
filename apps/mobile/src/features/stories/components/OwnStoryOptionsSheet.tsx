@@ -10,6 +10,7 @@ import { forwardRef, useCallback, useRef, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 import HighlightAdded from './HighlightAdded';
@@ -82,15 +83,15 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
           ) : step === 'menu' ? (
             <View className="pt-1">
               <Text className="mb-1 px-5 font-cairo-bold text-[16px] leading-[24px] text-[#111111]">
-                قصتك
+                {t('stories.yourStory')}
               </Text>
               {inHighlight ? (
                 <SheetOptionRow
                   testID="own-story-remove-highlight"
                   icon="minus-circle"
                   color={NAVY}
-                  title="إزالة من المميزة"
-                  subtitle="تبقى في الأرشيف ما دامت ضمن آخر 30 يوماً"
+                  title={t('stories.highlight.remove')}
+                  subtitle={t('stories.highlight.removeHint')}
                   onPress={() => {
                     onRemoveFromHighlight();
                     dismiss();
@@ -101,8 +102,8 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
                   testID="own-story-add-highlight"
                   icon="star"
                   color={GOLD}
-                  title="إضافة إلى المميزة"
-                  subtitle="تبقى ظاهرة في ملفك بعد 24 ساعة"
+                  title={t('stories.highlight.add')}
+                  subtitle={t('stories.highlight.addHint')}
                   onPress={() => setStep('pick')}
                 />
               )}
@@ -110,8 +111,8 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
                 testID="own-story-delete"
                 icon="trash-2"
                 color={SHEET_RED}
-                title="حذف القصة"
-                subtitle="تختفي من حسابك ومن كل المميزة"
+                title={t('stories.delete')}
+                subtitle={t('stories.deleteHint')}
                 onPress={() => {
                   deleteNext.current = true;
                   dismiss();
@@ -121,11 +122,11 @@ const OwnStoryOptionsSheet = forwardRef<BottomSheetModal, OwnStoryOptionsSheetPr
           ) : (
             <View className="pt-1">
               <View className="mb-1 flex-row items-center px-5" style={{ gap: 8 }}>
-                <TouchableOpacity accessibilityLabel="رجوع" hitSlop={10} onPress={() => setStep('menu')}>
+                <TouchableOpacity accessibilityLabel={t('common.back')} hitSlop={10} onPress={() => setStep('menu')}>
                   <Feather name={BACK_CHEVRON} size={22} color="#111111" />
                 </TouchableOpacity>
                 <Text className="font-cairo-bold text-[16px] leading-[24px] text-[#111111]">
-                  إضافة إلى المميزة
+                  {t('stories.highlight.add')}
                 </Text>
               </View>
               <HighlightPicker

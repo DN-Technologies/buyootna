@@ -10,6 +10,7 @@ import ServiceInvoicesView from './ServiceInvoicesView'
 import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
 import type { AdminServiceInvoice } from '@/lib/admin-requests'
 import { invoiceDay } from './InvoicePrint'
+import { csvCell } from '@/lib/csv'
 
 export interface IndividualRequestsViewProps {
   requests: RequestItem[]
@@ -32,10 +33,6 @@ function requestDate(req: RequestItem): string {
   return req.date
 }
 
-function csvCell(value: string | number): string {
-  const text = String(value)
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
-}
 
 function downloadCsv(name: string, header: string[], rows: (string | number)[][]) {
   const csv = [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\n')

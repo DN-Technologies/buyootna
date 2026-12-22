@@ -7,6 +7,7 @@ import apiClient, {
   setAuthToken,
   setOnUnauthorized,
 } from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { socketService } from '@/shared/services/socket.service';
 import type { WorkingDay } from '@/shared/utils/workingHours';
 
@@ -402,19 +403,19 @@ export const useAuthStore = create<AuthState>((set, get) => {
 
 // Helper hook for identity-related utilities
 export function getIdentityDisplayName(identity: Identity | null): string {
-  if (!identity) return 'مستخدم';
+  if (!identity) return t('discover.property.user');
 
   switch (identity.type) {
     case 'INDIVIDUAL':
-      return identity.individualData?.name || 'مستخدم';
+      return identity.individualData?.name || t('discover.property.user');
     case 'COMPANY':
-      return identity.companyData?.name || 'شركة';
+      return identity.companyData?.name || t('auth.accountType.company');
     case 'OFFICE':
-      return identity.officeData?.name || 'مكتب';
+      return identity.officeData?.name || t('officeApp.more.office');
     case 'PROVIDER':
-      return identity.providerData?.name || 'مقدم خدمة';
+      return identity.providerData?.name || t('chat.provider');
     default:
-      return 'مستخدم';
+      return t('discover.property.user');
   }
 }
 

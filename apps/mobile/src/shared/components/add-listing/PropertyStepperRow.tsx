@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import StepperInput from '@/shared/components/filters/StepperInput';
+import { t } from '@/shared/i18n';
 import type { CategoryFields } from '@/shared/utils/data/propertyCategories';
 
 interface PropertyStepperRowProps {
@@ -31,7 +32,7 @@ export default function PropertyStepperRow({
     <View testID="stepper-row" className="w-full flex-row" style={{ gap: 8 }}>
       {fields.rooms && (
         <StepperInput
-          title="عدد الغرف"
+          title={t('bstories.segments.fieldLabel.rooms')}
           value={rooms}
           onChange={onChangeRooms}
           min={0}
@@ -41,7 +42,7 @@ export default function PropertyStepperRow({
       )}
       {fields.baths && (
         <StepperInput
-          title="عدد الحمامات"
+          title={t('sharedUi.listing.baths')}
           value={baths}
           onChange={onChangeBaths}
           min={0}
@@ -51,7 +52,7 @@ export default function PropertyStepperRow({
       )}
       {fields.floors && (
         <StepperInput
-          title="عدد الادوار"
+          title={t('sharedUi.listing.floors')}
           value={floors}
           onChange={onChangeFloors}
           min={0}

@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 
 import { isPartlyWatched } from '../storyRingState';
@@ -23,7 +24,7 @@ export default function StoryListRow({ item, onPress }: StoryListRowProps) {
       <TouchableOpacity
         testID={testID}
         accessibilityRole="button"
-        accessibilityLabel={`قصص ${author.name}`}
+        accessibilityLabel={t('stories.storiesOf', { name: author.name })}
         activeOpacity={0.8}
         onPress={onPress}
         className="flex-1 flex-row items-center"

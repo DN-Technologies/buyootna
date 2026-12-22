@@ -7,6 +7,7 @@ import {
   companyClientsService,
   type UpdateClientPayload,
 } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -28,7 +29,7 @@ export function useClientMutations() {
       void refresh();
       return result;
     } catch (e) {
-      showAlert('خطأ', getApiErrorMessage(e, fallback));
+      showAlert(t('common.error'), getApiErrorMessage(e, fallback));
       return null;
     } finally {
       setBusy(false);
@@ -39,31 +40,31 @@ export function useClientMutations() {
     busy,
     refresh,
     update: (id: string, data: UpdateClientPayload) =>
-      run(() => companyClientsService.update(id, data), 'تعذر حفظ التغييرات'),
+      run(() => companyClientsService.update(id, data), t('clients.saveFailed')),
     remove: (id: string) =>
       run(
         async () => {
           await companyClientsService.remove(id);
           return true;
         },
-        'تعذر حذف العميل',
+        t('clients.deleteFailed'),
       ),
     addUser: (identityId: string) =>
       run<CompanyClient>(
         () => companyClientsService.addUser(identityId),
-        'تعذر اضافة العميل',
+        t('clients.addFailed'),
       ),
     addExternal: (data: { name: string; phone?: string; email?: string }) =>
       run<CompanyClient>(
         () => companyClientsService.addExternal(data),
-        'تعذر اضافة العميل',
+        t('clients.addFailed'),
       ),
     addNote: (id: string, data: ClientNotePayload) =>
-      run(() => companyClientsService.addNote(id, data), 'تعذر حفظ الملاحظة'),
+      run(() => companyClientsService.addNote(id, data), t('clients.noteSaveFailed')),
     updateNote: (id: string, noteId: string, data: Partial<ClientNotePayload>) =>
       run(
         () => companyClientsService.updateNote(id, noteId, data),
-        'تعذر حفظ الملاحظة',
+        t('clients.noteSaveFailed'),
       ),
     removeNote: (id: string, noteId: string) =>
       run(
@@ -71,7 +72,7 @@ export function useClientMutations() {
           await companyClientsService.removeNote(id, noteId);
           return true;
         },
-        'تعذر حذف الملاحظة',
+        t('clients.noteDeleteFailed'),
       ),
   };
 }

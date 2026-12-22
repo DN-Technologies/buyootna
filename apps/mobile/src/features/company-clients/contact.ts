@@ -1,3 +1,4 @@
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
 // The API's rules (core/utils/user.utils.ts): a Kuwait mobile, or an email
@@ -13,13 +14,13 @@ export function parseContact(raw: string):
   | { email: string; phone?: undefined }
   | { error: string } {
   const value = latinDigits(raw).trim();
-  if (!value) return { error: 'أدخل رقم الهاتف أو البريد الالكتروني' };
+  if (!value) return { error: t('clients.contact.required') };
   if (value.includes('@')) {
     const email = value.toLowerCase();
     return EMAIL.test(email)
       ? { email }
-      : { error: 'البريد الالكتروني غير صحيح' };
+      : { error: t('clients.contact.badEmail') };
   }
   const phone = value.replace(/[\s\-()]/g, '');
-  return PHONE.test(phone) ? { phone } : { error: 'رقم الهاتف غير صحيح' };
+  return PHONE.test(phone) ? { phone } : { error: t('clients.contact.badPhone') };
 }

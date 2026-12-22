@@ -15,6 +15,7 @@ import {
   UserPageCategoryConfig,
 } from './constants'
 import { UserModalsState, UserModalsHandlers } from './UserModalsContainer'
+import { exportErrorMessage } from '@/lib/csv'
 
 export function useUsersPage() {
   const router = useRouter()
@@ -207,18 +208,9 @@ export function useUsersPage() {
     try {
       const selectedUsers = data.data.filter((u) => selectedIds.includes(u.id))
       if (selectedUsers.length === 0) return
-      const headers = ['المعرف', 'الاسم', 'البريد الإلكتروني', 'الباقة', 'الحالة', 'تاريخ التسجيل']
-      const rows = selectedUsers.map((u) => [
-        u.id,
-        u.name,
-        u.email,
-        u.subscriptionPlan,
-        u.accountStatus,
-        u.registrationDate,
-      ])
-      const csvContent =
-        '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n')
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+      // Through the server's export: needs users.export, and it's audited
+      const csv = await exportUsersCsv({ ids: selectedUsers.map((u) => u.id) })
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
@@ -229,7 +221,7 @@ export function useUsersPage() {
       showToast(`تم تصدير ${selectedUsers.length} مستخدمين بنجاح`)
     } catch (err) {
       console.error('Bulk export failed:', err)
-      showToast('حدث خطأ أثناء تصدير البيانات')
+      showToast(await exportErrorMessage(err, 'حدث خطأ أثناء تصدير البيانات'))
     }
   }
 
@@ -439,7 +431,7 @@ export function useUsersPage() {
       showToast('تم تصدير ملف البيانات بنجاح')
     } catch (err) {
       console.error('Export failed:', err)
-      alert('حدث خطأ أثناء تصدير البيانات')
+      alert(await exportErrorMessage(err, 'حدث خطأ أثناء تصدير البيانات'))
     } finally {
       setExporting(false)
     }

@@ -11,6 +11,7 @@ import RequestLinkSheet from '@/features/company/components/invoice/RequestLinkS
 import SendOptionsSheet from '@/features/company/components/invoice/SendOptionsSheet';
 import ExternalClientSheet from '@/features/company-clients/components/ExternalClientSheet';
 import UndoToast from '@/shared/components/ui/UndoToast';
+import { t } from '@/shared/i18n';
 
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -142,11 +143,11 @@ export default function CreateInvoiceScreen() {
         title={wizard.successTitle}
         description={wizard.successDescription}
         note={wizard.successNote}
-        primaryLabel="عرض الفواتير"
+        primaryLabel={t('companyApp.invoice.viewAll')}
         onPrimary={wizard.viewInvoices}
-        secondaryLabel="انشاء فاتورة جديدة"
+        secondaryLabel={t('companyApp.invoice.createAnother')}
         onSecondary={wizard.resetAndDismiss}
-        tertiaryLabel={wizard.canShare ? 'مشاركة الفاتورة' : undefined}
+        tertiaryLabel={wizard.canShare ? t('companyApp.invoice.share') : undefined}
         onTertiary={wizard.shareIssued}
         tertiaryLoading={wizard.isSharing}
       />

@@ -6,6 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { Radio } from '@/features/company-clients/components/ClientSortSheet';
 import { companyClientsService } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export type SendChoice = 'email' | 'sms' | 'both' | 'none';
@@ -33,33 +34,33 @@ const SendOptionsSheet = forwardRef<BottomSheetModal, Props>(
     const left = allowance.data?.remaining ?? 0;
     const smsReady = !!phone && !!allowance.data?.available && left > 0;
     const smsWhy = !phone
-      ? 'لا يوجد رقم هاتف للعميل'
+      ? t('companyApp.invoice.noPhone')
       : allowance.isLoading
         ? '...'
         : !allowance.data?.available
-          ? 'الرسائل النصية غير متاحة حالياً'
+          ? t('companyApp.invoice.smsUnavailable')
           : left > 0
-            ? `متبقي ${left} رسالة`
-            : 'لا يوجد رصيد رسائل في باقتك الحالية';
+            ? t('companyApp.invoice.smsLeft', { count: left })
+            : t('companyApp.invoice.noSmsLeft');
 
     const options: { key: SendChoice; title: string; sub: string; enabled: boolean }[] = [
       {
         key: 'email',
-        title: 'البريد الالكتروني',
-        sub: email ?? 'لا يوجد بريد الكتروني للعميل',
+        title: t('officeApp.profile.email'),
+        sub: email ?? t('companyApp.invoice.noEmail'),
         enabled: !!email,
       },
-      { key: 'sms', title: 'رسالة نصية SMS', sub: smsWhy, enabled: smsReady },
+      { key: 'sms', title: t('companyApp.invoice.smsTitle'), sub: smsWhy, enabled: smsReady },
       {
         key: 'both',
-        title: 'البريد والرسالة النصية',
-        sub: 'يصل الرابط بالطريقتين',
+        title: t('companyApp.invoice.both'),
+        sub: t('companyApp.invoice.bothHint'),
         enabled: !!email && smsReady,
       },
       {
         key: 'none',
-        title: 'إنشاء فقط',
-        sub: 'بدون ارسال، يمكنك مشاركتها لاحقاً',
+        title: t('companyApp.invoice.createOnly'),
+        sub: t('companyApp.invoice.createOnlyHint'),
         enabled: true,
       },
     ];
@@ -72,11 +73,11 @@ const SendOptionsSheet = forwardRef<BottomSheetModal, Props>(
     }, [open, email, smsReady]);
 
     return (
-      <ClientSheet ref={ref} title="ارسال الفاتورة" testID="send-options-sheet">
+      <ClientSheet ref={ref} title={t('companyApp.invoice.send')} testID="send-options-sheet">
         <View className="gap-3 pt-2">
           <Text
                 style={TEXT_DIR} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
-            يصل للعميل رابط خاص لعرض الفاتورة وتحميلها.
+            {t('companyApp.invoice.linkHint')}
           </Text>
           {options.map((o) => {
             const on = choice === o.key;
@@ -108,7 +109,7 @@ const SendOptionsSheet = forwardRef<BottomSheetModal, Props>(
           <View className="flex-row py-3">
             <SheetButton
               testID="send-options-submit"
-              label={choice === 'none' ? 'إنشاء الفاتورة' : 'ارسال الفاتورة'}
+              label={choice === 'none' ? t('companyApp.invoice.create') : t('companyApp.invoice.send')}
               loading={sending}
               onPress={() =>
                 onSend({

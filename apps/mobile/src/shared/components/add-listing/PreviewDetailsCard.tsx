@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import type { ListingStateData } from '@/shared/store/useListingStore';
 import { categoryDetailEntries } from '@/shared/utils/categoryDetails';
 import { getCategoryFields } from '@/shared/utils/data/propertyCategories';
@@ -22,34 +23,34 @@ const PreviewItem = ({ label, value }: PreviewEntry) => (
   </View>
 );
 
-const LISTING_TYPE_LABELS = { sell: 'بيع', rent: 'إيجار', exchange: 'بدل' };
+const LISTING_TYPE_LABELS = { sell: t('property.dealTab.sale'), rent: t('editListing.rent'), exchange: t('property.dealTab.exchange') };
 
 /** The two-per-row facts of the ad; a field the category lacks is left out. */
 function pairedEntries(draft: ListingStateData): PreviewEntry[] {
   const fields = getCategoryFields(draft.propertyCategory?.id);
   const entries: PreviewEntry[] = [
-    { label: 'فئة العقار', value: draft.propertyCategory?.label ?? '' },
-    { label: 'المساحة', value: draft.areaSize ? `${draft.areaSize} م²` : '' },
+    { label: t('activity.alerts.category'), value: draft.propertyCategory?.label ?? '' },
+    { label: t('bstories.matching.criterionLabel.areaSize'), value: draft.areaSize ? t('stories.card.area', { n: draft.areaSize }) : '' },
   ];
 
   if (draft.listingType === 'exchange') {
     entries.push(
-      { label: 'سنة الطلب', value: draft.requestYear },
-      { label: 'السنة المطلوبة', value: draft.requiredYear },
+      { label: t('bstories.matching.criterionLabel.years'), value: draft.requestYear },
+      { label: t('discover.filter.requiredYear'), value: draft.requiredYear },
     );
   } else {
     if (fields.propertyAge) {
       entries.push({
-        label: 'عمر العقار',
-        value: draft.propertyAge ? `${draft.propertyAge} سنوات` : '',
+        label: t('sharedUi.listing.age'),
+        value: draft.propertyAge ? t('sharedUi.listing.ageYears', { n: draft.propertyAge }) : '',
       });
     }
-    entries.push({ label: 'الرقم الالي للعقار', value: draft.automatedNumber });
+    entries.push({ label: t('sharedUi.listing.paciNumber'), value: draft.automatedNumber });
   }
 
-  if (fields.baths) entries.push({ label: 'عدد الحمامات', value: draft.baths });
-  if (fields.rooms) entries.push({ label: 'عدد الغرف', value: draft.rooms });
-  if (fields.floors) entries.push({ label: 'عدد الادوار', value: draft.floors });
+  if (fields.baths) entries.push({ label: t('sharedUi.listing.baths'), value: draft.baths });
+  if (fields.rooms) entries.push({ label: t('bstories.segments.fieldLabel.rooms'), value: draft.rooms });
+  if (fields.floors) entries.push({ label: t('sharedUi.listing.floors'), value: draft.floors });
   // What the category adds (requirements doc)
   entries.push(
     ...categoryDetailEntries(fields, {
@@ -59,29 +60,29 @@ function pairedEntries(draft: ListingStateData): PreviewEntry[] {
   );
   // مدخول العقار of a building on a rent / exchange ad (a sale's is below)
   if (fields.apartments && draft.listingType !== 'sell' && draft.propertyIncome) {
-    entries.push({ label: 'مدخول العقار', value: `${draft.propertyIncome} د.ك` });
+    entries.push({ label: t('activity.favorites.income'), value: t('common.amountKwd', { amount: draft.propertyIncome }) });
   }
 
-  entries.push({ label: 'المزايا', value: draft.features?.join('، ') ?? '' });
+  entries.push({ label: t('activity.alerts.amenities'), value: draft.features?.join('، ') ?? '' });
   if (draft.showPhone) {
-    entries.push({ label: 'رقم الهاتف', value: draft.phoneNumber });
+    entries.push({ label: t('officeApp.phone'), value: draft.phoneNumber });
   }
   if (draft.showWhatsapp) {
-    entries.push({ label: 'رقم الواتساب', value: draft.whatsappNumber });
+    entries.push({ label: t('more.contact.whatsappNumber'), value: draft.whatsappNumber });
   }
 
   const isRent = draft.listingType === 'rent';
   const price = isRent ? draft.monthlyRent : draft.price;
   if (draft.showPrice && price) {
     entries.push({
-      label: isRent ? 'الايجار الشهري' : 'السعر',
-      value: `${price} د.ك`,
+      label: isRent ? t('discover.addListing.monthlyRent') : t('bstories.details.topics.price'),
+      value: t('common.amountKwd', { amount: price }),
     });
   }
   if (draft.listingType === 'sell' && draft.showIncome && draft.propertyIncome) {
     entries.push({
-      label: 'مدخول العقار',
-      value: `${draft.propertyIncome} د.ك`,
+      label: t('activity.favorites.income'),
+      value: t('common.amountKwd', { amount: draft.propertyIncome }),
     });
   }
   return entries;
@@ -92,7 +93,7 @@ function wideEntries(draft: ListingStateData): PreviewEntry[] {
   const fields = getCategoryFields(draft.propertyCategory?.id);
   const entries: PreviewEntry[] = [
     {
-      label: 'الموقع',
+      label: t('bstories.details.topics.location'),
       value:
         draft.mapLocationLabel ||
         [draft.governorate?.label, draft.area?.label]
@@ -103,12 +104,12 @@ function wideEntries(draft: ListingStateData): PreviewEntry[] {
   if (draft.listingType === 'rent') {
     if (draft.additionalExpenses) {
       entries.push({
-        label: 'المصاريف الاضافية',
+        label: t('discover.addListing.extraCosts'),
         value: draft.additionalExpenses,
       });
     }
     if (draft.rentConditions) {
-      entries.push({ label: 'شروط الايجار', value: draft.rentConditions });
+      entries.push({ label: t('discover.addListing.rentTerms'), value: draft.rentConditions });
     }
   }
   // Land shows its حالة التخصيص with the category's facts above
@@ -117,13 +118,13 @@ function wideEntries(draft: ListingStateData): PreviewEntry[] {
     draft.allocationState &&
     !fields.landUse
   ) {
-    entries.push({ label: 'حالة التخصيص', value: draft.allocationState });
+    entries.push({ label: t('property.allocationStatus'), value: draft.allocationState });
   }
   entries.push(
-    { label: 'تفاصيل الاعلان', value: draft.adDetails || 'لا يوجد تفاصيل.' },
+    { label: t('discover.addListing.details'), value: draft.adDetails || t('sharedUi.listing.noDetails') },
     {
-      label: 'نوع الاعلان',
-      value: draft.adLevel === 'premium' ? 'اعلان مميز' : 'اعلان عادي',
+      label: t('sharedUi.listing.adType'),
+      value: draft.adLevel === 'premium' ? t('sharedUi.listing.featuredAd') : t('sharedUi.listing.regularAd'),
     },
   );
   return entries;
@@ -144,7 +145,7 @@ export default function PreviewDetailsCard({
     <View className="mb-5 w-full" style={{ gap: 20 }}>
       <View className="flex-row">
         <PreviewItem
-          label="نوع الاعلان"
+          label={t('sharedUi.listing.adType')}
           value={LISTING_TYPE_LABELS[draftData.listingType]}
         />
       </View>

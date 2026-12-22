@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -52,10 +53,10 @@ export function useSubmitVerification() {
 
   // What's missing, in the order the fields are shown
   const missing = (): string | null => {
-    if (renew) return expiry ? null : 'اختر تاريخ الانتهاء الجديد';
-    if (isOffice && activities.length === 0) return 'اختر نشاط المكتب';
-    if (!licenseNumber.trim()) return 'رقم الرخصة مطلوب';
-    if (!file) return 'صورة الرخصة مطلوبة';
+    if (renew) return expiry ? null : t('companyApp.verify.pickNewExpiry');
+    if (isOffice && activities.length === 0) return t('companyApp.verify.chooseActivity');
+    if (!licenseNumber.trim()) return t('companyApp.verify.numberRequired');
+    if (!file) return t('companyApp.verify.photoRequired');
     return null;
   };
 
@@ -67,7 +68,7 @@ export function useSubmitVerification() {
     }
     const why = missing();
     if (why) {
-      showAlert('تنبيه', why);
+      showAlert(t('common.notice'), why);
       return;
     }
     setSending(true);
@@ -97,7 +98,7 @@ export function useSubmitVerification() {
       markVerificationSent();
       router.back();
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر إرسال الطلب'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('companyApp.verify.sendFailed')));
     } finally {
       setSending(false);
     }
