@@ -15,6 +15,7 @@ import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { clientInvoiceHtml } from '@/shared/utils/invoicePdf/clientInvoice';
 import { PAGE } from '@/shared/utils/invoicePdf/kit';
 import { sharePdf } from '@/shared/utils/savePdfToDevice';
+import { invoiceFileName } from '@/shared/utils/serviceInvoicePdf';
 
 import { type SendResult, successCopy } from './invoiceSuccess';
 import { type InvoiceClientParams, useInvoiceClient } from './useInvoiceClient';
@@ -124,7 +125,7 @@ export function useCreateInvoice() {
     if (!issued || isSharing) return;
     setIsSharing(true);
     try {
-      await sharePdf(clientInvoiceHtml(issued), t('companyApp.invoice.fileName', { n: issued.invoiceNo }), PAGE.short);
+      await sharePdf(clientInvoiceHtml(issued), invoiceFileName(issued.invoiceNo), PAGE.short);
     } catch {
       showAlert(t('common.error'), t('companyApp.invoice.shareFailed'));
     } finally {

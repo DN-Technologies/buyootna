@@ -183,3 +183,81 @@ describe('client invoice', () => {
     expect(html).toContain('500.000 د.ك');
   });
 });
+
+// Settings › «لغة الفواتير» (owner, 2026-12-21)
+describe('a PDF in English', () => {
+  const invoice = {
+    id: '1',
+    invoiceNo: 'INV-9',
+    // A request type from the catalogue: named in the PDF's language
+    title: 'تصميم الواجهات',
+    clientName: 'Khalid',
+    linkedToClient: true,
+    warrantyMonths: '3',
+    issueDate: '2026-11-04T09:00:00Z',
+    dueDate: null,
+    project: null,
+    clientLocation: null,
+    clientType: null,
+    clientNo: null,
+    paymentStatus: 'PAID',
+    items: [{ name: 'Plans', price: 600, qty: 1 }],
+    subtotal: 600,
+    discount: 0,
+    total: 600,
+    paidAt: '2026-11-05T09:00:00Z',
+    createdAt: '2026-11-04T09:00:00Z',
+    company: { name: 'Al Madar', logoUrl: null, specialty: null },
+  } as unknown as ServiceInvoice;
+
+  it('writes the client invoice left to right, in English', () => {
+    const html = clientInvoiceHtml(invoice, 'en');
+    expect(html).toContain('<html dir="ltr" lang="en">');
+    expect(html).toContain('direction: ltr');
+    for (const text of ['Invoice no.', 'Issue date', 'Paid', '3 months', '600.000 KWD', 'Total due', 'Issued through Buyootna', 'Facade design']) {
+      expect(html).toContain(text);
+    }
+    expect(html).not.toMatch(/[\u0621-\u064A]/);
+  });
+
+  // One table row per item, and the striped rows' style
+  it('keeps the items in table rows', () => {
+    const two = { ...invoice, items: [...invoice.items, { name: 'Facade', price: 400, qty: 2 }] };
+    for (const lng of ['ar', 'en'] as const) {
+      const html = clientInvoiceHtml(two, lng);
+      expect(html.match(/<tr>/g)).toHaveLength(3);
+      expect(html).toContain('table.items tbody tr:nth-child(odd) td');
+      const statement = serviceInvoicesStatementHtml([invoice, invoice], new Date(2026, 10, 30), lng);
+      expect(statement.match(/<tr>/g)).toHaveLength(3);
+    }
+  });
+
+  it('mirrors the design: what sat right sits left', () => {
+    expect(clientInvoiceHtml(invoice, 'ar')).toContain('.parties > div { flex: 1; text-align: right; }');
+    expect(clientInvoiceHtml(invoice, 'en')).toContain('.parties > div { flex: 1; text-align: left; }');
+  });
+
+  it('writes amounts, dates and the warranty in English', () => {
+    expect(money(1400, 'en')).toBe('1,400.000 KWD');
+    expect(day(new Date(2026, 10, 4), 'en')).toBe('04 November 2026');
+    expect(clientInvoiceHtml({ ...invoice, warrantyMonths: '1' }, 'en')).toContain('1 month');
+    expect(clientInvoiceHtml({ ...invoice, warrantyMonths: '1' }, 'ar')).toContain('شهر واحد');
+    expect(clientInvoiceHtml({ ...invoice, warrantyMonths: '2' }, 'ar')).toContain('شهران');
+  });
+
+  it('writes the statements in English, with one title', () => {
+    const billing = invoicesStatementHtml(
+      [{ id: '1', invoiceNo: 'INV-1', planName: 'Gold', planDetails: null, amount: 10, status: 'OVERDUE', createdAt: '2026-11-01T10:00:00Z' }] as InvoiceResponse[],
+      { single: true, lng: 'en' },
+    );
+    expect(billing).toContain('Invoice no. INV-1');
+    expect(billing).toContain('Expired');
+    expect(billing).toContain('10 KWD');
+    expect(billing).not.toContain('<div class="en">');
+    expect(billing).not.toMatch(/[\u0621-\u064A]/);
+    const services = serviceInvoicesStatementHtml([invoice], new Date(2026, 10, 30), 'en');
+    expect(services).toContain('Service invoices statement');
+    expect(services).toContain('Total amount');
+    expect(services).not.toMatch(/[\u0621-\u064A]/);
+  });
+});

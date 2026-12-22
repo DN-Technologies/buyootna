@@ -274,7 +274,6 @@
     "canShare": "يمكنك مشاركة فاتورة {{title}} مع “{{name}}”",
     "sentTo": "تم ارسال فاتورة {{title}} الى “{{name}}”",
     "viaAnd": " و",
-    "fileName": "فاتورة-{{n}}.pdf",
     "clientAdded": "تم اضافة \"{{name}}\" الى قائمة عملائك بنجاح.",
     "months_other": "{{count}} شهور",
     "lastInvoice": "آخر فاتورة: {{date}}",
