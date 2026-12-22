@@ -1951,5 +1951,54 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-overview-v2",
     },
+    {
+      id: "admin-marketplace",
+      title: {
+        en: "«السوق»: supply and demand from existing data (ads, closings, price drops, favorites, alerts, company requests, places)",
+        ar: "«السوق»: العرض والطلب من البيانات الموجودة (الإعلانات والإغلاقات وخفض الأسعار والمفضلة والتنبيهات وطلبات الشركات والمناطق)",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-3, behind the admin flag admin-v2-analytics (needs growth.analytics.view). A new menu group السوق › العرض والطلب (/marketplace) reads GET /admin/analytics/marketplace for 7, 30 or 90 days, each number against the same number of days before («جديد» when there was none). Supply: ads live now, by type and by category; ads published; closings by reason (sold, rented, exchanged, closed without a deal); median days from publishing to a deal; price drops (raises don't count). It also has a daily chart of published and closed ads, and a chart of ads live at the end of each day, from the nightly snapshot added in P1-1 (no point for today or before the snapshot started). Demand: favorites, new search alerts, active alerts, alert matches, and company offers sent. Searches show «قريباً» because they aren't recorded until P2-2. Company requests: created → got an offer → an offer accepted → finished, with the step-to-step share and the median hours to the first offer. Places: a table per governorate or per area (the 100 busiest) with ads live now, ads published, the views of those ads (a lifetime counter, said in the ⓘ), chats started on ads there and closings. Ads of admin, App Store review and QA-number accounts are left out. The nightly snapshot now also stores the live count by listing type and by governorate, for later trend charts; the dashboard keeps reading only the total.",
+        ar: "خطة الإدارة العليا P1-3، خلف مفتاح المشرف admin-v2-analytics (تحتاج growth.analytics.view). مجموعة جديدة في القائمة: السوق › العرض والطلب (/marketplace)، تقرأ GET /admin/analytics/marketplace لمدة 7 أو 30 أو 90 يوماً، وكل رقم مقارن بالعدد نفسه من الأيام قبلها («جديد» إذا لم يكن قبلها شيء). العرض: المنشور الآن حسب النوع والفئة؛ وما نُشر؛ والإغلاقات حسب السبب (بيع، تأجير، تبديل، بلا صفقة)؛ ووسيط الأيام من النشر إلى الصفقة؛ ومرات خفض السعر (الرفع لا يُعدّ). وفيها مخطط يومي للنشر والإغلاق، ومخطط للمنشور في نهاية كل يوم من اللقطة الليلية التي أضافتها P1-1 (لا نقطة لليوم الحالي ولا قبل بدء اللقطة). الطلب: المفضلة، وتنبيهات البحث الجديدة والمفعّلة والتطابقات، وعروض الشركات. وتظهر عمليات البحث «قريباً» لأنها لا تُسجَّل قبل P2-2. طلبات الشركات: أُنشئ ← وصله عرض ← قُبل عرض ← أُنهي، مع نسبة كل خطوة من التي قبلها ووسيط الساعات حتى أول عرض. المناطق: جدول لكل محافظة أو لكل منطقة (أنشط 100) فيه المنشور الآن وما نُشر ومشاهداته (عدّاد تراكمي، كما يقول ⓘ) والمحادثات على إعلانات فيها والإغلاقات. وإعلانات حسابات المشرفين ومراجعة App Store وأرقام الاختبار مستبعدة. وصارت اللقطة الليلية تحفظ أيضاً عدد المنشور حسب النوع والمحافظة لمخططات لاحقة؛ وتبقى لوحة التحكم تقرأ المجموع فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no السوق group in the menu, and /marketplace says «هذه الصفحة غير مفعّلة بعد». Without growth.analytics.view: hidden, and the API answers 403.",
+          "Publish an ad on Beta: «منشور الآن» +1, «نُشر في المدة» +1, today's point on the chart +1, and its governorate row +1 in both columns.",
+          "Close it as «تم البيع»: «أُغلق بصفقة» +1 and «تم البيع» +1; close another «بلا صفقة»: only the closings total and «أُغلق بلا صفقة» grow.",
+          "Lower an ad's price: «خفض السعر» +1; raise it: no change.",
+          "Favorite an ad and create a search alert: +1 each. «عمليات البحث» shows «قريباً».",
+          "Send a company request, answer it from a company and accept it: the funnel shows 1 → 1 → 1, and the hours to the first offer.",
+          "An ad published at 23:30 Kuwait time counts on that day.",
+          "An admin's own ad, favorite or request changes no number.",
+          "The dashboard's «إعلانات منشورة» card is unchanged by the new split rows in the snapshot.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا تظهر مجموعة السوق، و/marketplace تقول «هذه الصفحة غير مفعّلة بعد». وبدون growth.analytics.view: مخفية، والـ API يعيد 403.",
+          "انشر إعلاناً على Beta: «منشور الآن» +1، و«نُشر في المدة» +1، ونقطة اليوم في المخطط +1، وصف محافظته +1 في العمودين.",
+          "أغلقه «تم البيع»: «أُغلق بصفقة» +1 و«تم البيع» +1؛ وأغلق آخر «بلا صفقة»: يزيد مجموع الإغلاقات و«أُغلق بلا صفقة» فقط.",
+          "اخفض سعر إعلان: «خفض السعر» +1؛ وارفعه: لا تغيير.",
+          "احفظ إعلاناً في المفضلة وأنشئ تنبيه بحث: +1 لكل منهما. و«عمليات البحث» تعرض «قريباً».",
+          "أرسل طلباً لشركة، وردّ عليه من الشركة واقبله: يعرض القمع 1 ← 1 ← 1، والساعات حتى أول عرض.",
+          "الإعلان المنشور الساعة 23:30 بتوقيت الكويت يُعدّ في ذلك اليوم.",
+          "إعلان المشرف أو مفضلته أو طلبه لا يغيّر أي رقم.",
+          "بطاقة «إعلانات منشورة» في لوحة التحكم لا تتغير بسبب صفوف التقسيم الجديدة في اللقطة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: turn admin-v2-analytics on (TESTERS) for your admin account, open السوق › العرض والطلب, switch 7 / 30 / 90 days and المحافظات / المناطق.",
+          "On Buyootna Beta with a test account: publish, lower the price, favorite, close as sold; reload after each step.",
+          "Automated: admin-marketplace.service.spec.ts (range and math) and verify-marketplace.db.spec.ts on a throwaway Postgres (VERIFY_MARKETPLACE_DB) with hand-counted numbers; metric-rollup.service.spec.ts for the split snapshot.",
+        ],
+        ar: [
+          "على admin.dev: شغّل admin-v2-analytics (TESTERS) لحساب المشرف الخاص بك، وافتح السوق › العرض والطلب، وبدّل 7 / 30 / 90 يوماً والمحافظات / المناطق.",
+          "على Buyootna Beta بحساب اختبار: انشر، واخفض السعر، واحفظ في المفضلة، وأغلق «تم البيع»؛ وأعد التحميل بعد كل خطوة.",
+          "آلياً: admin-marketplace.service.spec.ts (المدة والحساب) وverify-marketplace.db.spec.ts على Postgres مؤقت (VERIFY_MARKETPLACE_DB) بأرقام محسوبة يدوياً؛ وmetric-rollup.service.spec.ts للقطة المقسّمة.",
+        ],
+      },
+      updatedIn: "feat/admin-marketplace",
+    },
   ],
 };

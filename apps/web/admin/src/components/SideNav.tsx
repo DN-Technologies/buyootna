@@ -20,6 +20,7 @@ import {
 import {
   Activity as ActivityNavIcon,
   History as LogsNavIcon,
+  Store as MarketplaceNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
@@ -60,6 +61,17 @@ const navGroups: NavGroup[] = [
         icon: OfficesIcon,
       },
       { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
+    ],
+  },
+  {
+    label: 'السوق',
+    items: [
+      {
+        title: 'العرض والطلب',
+        href: '/marketplace',
+        icon: MarketplaceNavIcon,
+        flag: 'admin-v2-analytics',
+      },
     ],
   },
   {

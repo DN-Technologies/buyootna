@@ -10,6 +10,7 @@ import {
 import { internalAccountsWhere } from '../../services/dashboard/dashboard-metrics.rules';
 import {
   BACKFILL_DAYS,
+  listingsLiveRows,
   MAU_WINDOW_DAYS,
   METRIC,
   RECOMPUTE_DAYS,
@@ -280,17 +281,27 @@ export class MetricRollupService implements OnApplicationBootstrap {
     if (exists) return;
     // Taken more than a day late, it would describe a later day: skip it
     if (daysBetween(day, kuwaitDay(new Date())) > 1) return;
-    const live = await this.prisma.$queryRaw<{ value: bigint }[]>(Prisma.sql`
-      SELECT count(*) AS "value" FROM "Property" pr
+    // The total, and the same split by listing type and by governorate
+    // (dimKey '' / 'type' / 'governorate'), all in one write
+    const live = await this.prisma.$queryRaw<
+      { type: string; governorate: string | null; value: bigint }[]
+    >(Prisma.sql`
+      SELECT pr."type"::text AS "type", pr."governorateId" AS "governorate",
+             count(*) AS "value"
+      FROM "Property" pr
       LEFT JOIN "Identity" o ON o."id" = pr."identityId"
       WHERE pr."status" = 'ACTIVE' AND pr."isHidden" = false
-        AND (o."userId" IS NULL OR o."userId" <> ALL(${internalIds}::text[]))`);
-    await this.prisma.metricDaily.create({
-      data: {
-        metric: METRIC.listingsLive,
-        day: date,
-        value: Number(live[0]?.value ?? 0),
-      },
+        AND (COALESCE(o."userId", pr."userId") IS NULL
+             OR COALESCE(o."userId", pr."userId") <> ALL(${internalIds}::text[]))
+      GROUP BY 1, 2`);
+    await this.prisma.metricDaily.createMany({
+      data: listingsLiveRows(
+        live.map((r) => ({
+          type: r.type,
+          governorate: r.governorate,
+          value: Number(r.value),
+        })),
+      ).map((r) => ({ metric: METRIC.listingsLive, day: date, ...r })),
     });
   }
 }

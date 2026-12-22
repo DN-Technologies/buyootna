@@ -162,6 +162,9 @@ export class AdminOverviewService {
         where: {
           metric: { in: Object.values(METRIC) },
           day: { gte: asDate(readFrom), lte: asDate(to) },
+          // The live-ads snapshot also has rows split by type and
+          // governorate; the cards read only its total
+          OR: [{ metric: { not: METRIC.listingsLive } }, { dimKey: '' }],
         },
         select: { metric: true, day: true, dimValue: true, value: true },
       }),

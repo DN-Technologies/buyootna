@@ -4,12 +4,23 @@ import { AdminActivityService } from './admin-activity.service';
 import { AdminOverviewController } from './overview/admin-overview.controller';
 import { AdminOverviewService } from './overview/admin-overview.service';
 import { MetricRollupService } from './overview/metric-rollup.service';
+import { AdminMarketplaceController } from './marketplace/admin-marketplace.controller';
+import { AdminMarketplaceService } from './marketplace/admin-marketplace.service';
 
 // Read-only usage numbers for the admin (super-admin plan, C2
 // admin/analytics/). Every controller here uses AdminApi(), so it gets the
 // admin guard (and the permission guard once that is added inside it).
 @Module({
-  controllers: [AdminActivityController, AdminOverviewController],
-  providers: [AdminActivityService, AdminOverviewService, MetricRollupService],
+  controllers: [
+    AdminActivityController,
+    AdminOverviewController,
+    AdminMarketplaceController,
+  ],
+  providers: [
+    AdminActivityService,
+    AdminOverviewService,
+    MetricRollupService,
+    AdminMarketplaceService,
+  ],
 })
 export class AdminAnalyticsModule {}
