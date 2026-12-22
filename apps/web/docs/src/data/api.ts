@@ -3084,5 +3084,42 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-push-language",
     },
+    {
+      id: "api-email-sms-in-app-language",
+      title: {
+        en: "Emails and the code SMS in the app's language",
+        ar: "الرسائل البريدية ورسالة الرمز النصية بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5f. The verification-code SMS follows the language of the app that asked for it: an English app gets «Your Buyootna verification code: …», and Twilio Verify is asked for English too. The same goes for the email subjects of the verification, password-reset, deactivation and email-change codes; their bodies were already English and are unchanged. The new-device login email is fully in English, left to right, when that login was from an English app. The emails an admin's decision sends (verification approved or declined, changes needed) use the language of the user's last-used device, not the admin's. Names, places and an admin's typed notes stay as written. Arabic apps, and anything without a language, are unchanged.",
+        ar: "المرحلة 5، الجزء 5و. رسالة رمز التحقق النصية تتبع لغة التطبيق الذي طلبها: التطبيق الإنجليزي يتلقى «Your Buyootna verification code: …»، ويُطلب من Twilio Verify الإنجليزية كذلك. ومثلها عناوين رسائل رموز التحقق وإعادة تعيين كلمة المرور والتعطيل وتغيير البريد؛ أما نصوصها فكانت بالإنجليزية أصلاً ولم تتغير. ورسالة الدخول من جهاز جديد كاملة بالإنجليزية ومن اليسار إلى اليمين إذا كان الدخول من تطبيق إنجليزي. والرسائل التي يرسلها قرار المشرف (قبول التوثيق أو رفضه، وطلب التعديل) بلغة آخر جهاز استخدمه المستخدم، لا بلغة المشرف. والأسماء والأماكن وملاحظات المشرف المكتوبة كما هي. والتطبيقات العربية، وكل ما ليس له لغة، دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the app in English, asking for a login code sends the SMS in English; in Arabic it is as before.",
+          "Logging in from a new device with the app in English sends the new-device email in English, left to right.",
+          "A company whose app is in English gets the admin's «changes needed» email in English, with the admin's notes as typed.",
+        ],
+        ar: [
+          "والتطبيق بالإنجليزية، طلب رمز الدخول يرسل الرسالة النصية بالإنجليزية؛ وبالعربية كما كانت.",
+          "الدخول من جهاز جديد والتطبيق بالإنجليزية يرسل رسالة الجهاز الجديد بالإنجليزية ومن اليسار إلى اليمين.",
+          "الشركة التي تطبيقها بالإنجليزية تتلقى رسالة المشرف «مطلوب تعديل» بالإنجليزية، وملاحظات المشرف كما كتبها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS, a number on MESSAGING_ALLOWLIST: switch to English, log out, ask for a code; then log in on a second phone and read the email.",
+          "Admin portal: request changes on a test company whose app is in English, then check its email.",
+          "Automated: email-language.spec, admin-identity.service.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS، ورقم ضمن MESSAGING_ALLOWLIST: بدّل إلى الإنجليزية، واخرج، واطلب رمزاً؛ ثم ادخل من هاتف ثانٍ واقرأ البريد.",
+          "لوحة المشرف: اطلب تعديلاً على شركة تجريبية تطبيقها بالإنجليزية، ثم افحص بريدها.",
+          "آلياً: email-language.spec وadmin-identity.service.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-email-sms",
+    },
   ],
 };
