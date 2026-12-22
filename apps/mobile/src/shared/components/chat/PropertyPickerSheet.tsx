@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { favoritesService } from '@/shared/api/favorites.service';
 import { useMyActivity } from '@/shared/hooks/properties/useMyActivity';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   getArabicCategoryLabel,
@@ -95,15 +96,15 @@ export default function PropertyPickerSheet({ onClose, onPick }: PropertyPickerS
           <TouchableOpacity testID="property-picker-close" onPress={onClose} className="p-1">
             <Feather name="x" size={22} color="#111111" />
           </TouchableOpacity>
-          <Text className="font-cairo-bold text-base text-[#111111]">مشاركة عقار</Text>
+          <Text className="font-cairo-bold text-base text-[#111111]">{t('chat.property.share')}</Text>
           <View className="w-8" />
         </View>
 
         <View className="flex-row border-b border-gray-100 px-4">
           {(
             [
-              ['MINE', 'إعلاناتي'],
-              ['FAVORITES', 'المفضلة'],
+              ['MINE', t('chat.property.mine')],
+              ['FAVORITES', t('activity.favorites.title')],
             ] as const
           ).map(([key, label]) => (
             <TouchableOpacity
@@ -125,7 +126,7 @@ export default function PropertyPickerSheet({ onClose, onPick }: PropertyPickerS
             testID="property-picker-search"
             value={q}
             onChangeText={setQ}
-            placeholder="ابحث بالنوع أو المنطقة..."
+            placeholder={t('chat.property.search')}
             placeholderTextColor="#94A3B8"
             className={`flex-1 px-2 py-2.5 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
           />
@@ -140,7 +141,7 @@ export default function PropertyPickerSheet({ onClose, onPick }: PropertyPickerS
             contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}
             ListEmptyComponent={
               <Text className="py-10 text-center font-cairo text-[14px] text-[#94A3B8]">
-                {tab === 'MINE' ? 'لا توجد إعلانات نشطة' : 'لا توجد عقارات في المفضلة'}
+                {tab === 'MINE' ? t('chat.property.noActive') : t('chat.property.noFavorites')}
               </Text>
             }
             renderItem={({ item }) => (
@@ -166,7 +167,7 @@ export default function PropertyPickerSheet({ onClose, onPick }: PropertyPickerS
                   </Text>
                   {!!item.price && (
                     <Text className="font-cairo-semibold text-[13px] text-[#15304D]" style={RTL_TEXT}>
-                      {formatNumber(item.price)} د.ك
+                      {formatNumber(item.price)} {t('more.kwd')}
                     </Text>
                   )}
                   {!!item.location && (

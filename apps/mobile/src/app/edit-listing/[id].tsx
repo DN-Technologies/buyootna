@@ -20,6 +20,7 @@ import EditListingHeader from '@/shared/components/edit-listing/EditListingHeade
 import LockedAdTypeSection from '@/shared/components/edit-listing/LockedAdTypeSection';
 import SaveLoadingOverlay from '@/shared/components/edit-listing/SaveLoadingOverlay';
 import { useEditListing } from '@/shared/hooks/properties/useEditListing';
+import { t } from '@/shared/i18n';
 
 /** Edit an ad. The flow lives in useEditListing; this lays the form out. */
 export default function EditListingScreen() {
@@ -32,7 +33,7 @@ export default function EditListingScreen() {
       <SafeAreaView className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator size="large" color="#15304D" />
         <Text className="mt-4 font-cairo text-sm text-gray-500">
-          جاري تحميل بيانات الإعلان...
+          {t('chat.ad.loading')}
         </Text>
       </SafeAreaView>
     );

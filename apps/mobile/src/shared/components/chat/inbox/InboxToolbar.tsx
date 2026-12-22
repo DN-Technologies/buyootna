@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Keyboard, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 import type { InboxTab } from './inboxRow';
@@ -41,7 +42,7 @@ export default function InboxToolbar({
     >
       <TouchableOpacity
         testID="chat-inbox-search-open"
-        accessibilityLabel="بحث"
+        accessibilityLabel={t('chat.inbox.search')}
         onPress={() => onSearchingChange(true)}
         className="h-10 w-10 items-center justify-center rounded-[14px]"
       >
@@ -57,7 +58,7 @@ export default function InboxToolbar({
             testID="chat-inbox-search"
             autoFocus
             className={`h-11 flex-1 py-0 ${INPUT_ALIGN_CLASS} font-cairo text-[13px] text-[#111111]`}
-            placeholder="ابحث باسم المستخدم..."
+            placeholder={t('chat.inbox.searchPlaceholder')}
             placeholderTextColor="#989898"
             value={query}
             onChangeText={onQueryChange}
@@ -70,7 +71,7 @@ export default function InboxToolbar({
 
       <TouchableOpacity
         testID={isSearching ? 'chat-inbox-search-clear' : 'chat-inbox-plus'}
-        accessibilityLabel={isSearching ? 'إلغاء البحث' : 'بحث'}
+        accessibilityLabel={isSearching ? t('chat.inbox.cancelSearch') : t('chat.inbox.search')}
         onPress={isSearching ? close : () => onSearchingChange(true)}
         className="h-10 w-10 items-center justify-center rounded-[14px]"
       >

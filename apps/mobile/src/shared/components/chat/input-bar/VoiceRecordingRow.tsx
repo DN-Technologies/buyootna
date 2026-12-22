@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { formatDuration } from '@/shared/utils/chatAttachments';
 
 interface VoiceRecordingRowProps {
@@ -35,7 +36,7 @@ export default function VoiceRecordingRow({
       {locked ? (
         <TouchableOpacity
           testID="voice-cancel"
-          accessibilityLabel="حذف التسجيل"
+          accessibilityLabel={t('chat.input.deleteRecording')}
           onPress={onDelete}
           className="p-1"
         >
@@ -43,7 +44,7 @@ export default function VoiceRecordingRow({
         </TouchableOpacity>
       ) : (
         <Text className="font-cairo text-[12px] text-[#6B6A6A]">
-          {cancelling ? 'ارفع إصبعك للإلغاء' : 'اسحب للإلغاء'}
+          {cancelling ? t('chat.input.releaseToCancel') : t('chat.input.slideToCancel')}
         </Text>
       )}
     </View>

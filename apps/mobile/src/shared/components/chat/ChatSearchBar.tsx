@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
 
 interface ChatSearchBarProps {
@@ -38,7 +39,7 @@ export default function ChatSearchBar({
           autoFocus
           value={query}
           onChangeText={onChangeQuery}
-          placeholder="ابحث في المحادثة..."
+          placeholder={t('chat.searchPlaceholder')}
           placeholderTextColor="#94A3B8"
           returnKeyType="search"
           className={`flex-1 px-2 py-2 ${INPUT_ALIGN_CLASS} font-cairo text-[14px] text-[#111111]`}
@@ -48,14 +49,14 @@ export default function ChatSearchBar({
         ) : (
           hasQuery && (
             <Text testID="chat-search-count" className="font-cairo text-[12px] text-[#6B6A6A]">
-              {total ? `${position} / ${total}` : 'لا نتائج'}
+              {total ? `${position} / ${total}` : t('chat.noResults')}
             </Text>
           )
         )}
       </View>
       <TouchableOpacity
         testID="chat-search-older"
-        accessibilityLabel="الأقدم"
+        accessibilityLabel={t('chat.older')}
         disabled={!total || position >= total}
         onPress={onOlder}
         className="p-1"
@@ -64,14 +65,14 @@ export default function ChatSearchBar({
       </TouchableOpacity>
       <TouchableOpacity
         testID="chat-search-newer"
-        accessibilityLabel="الأحدث"
+        accessibilityLabel={t('chat.newer')}
         disabled={position <= 1}
         onPress={onNewer}
         className="p-1"
       >
         <Feather name="chevron-down" size={22} color={position > 1 ? '#15304D' : '#CBD5E1'} />
       </TouchableOpacity>
-      <TouchableOpacity testID="chat-search-close" accessibilityLabel="إغلاق البحث" onPress={onClose} className="p-1">
+      <TouchableOpacity testID="chat-search-close" accessibilityLabel={t('chat.closeSearch')} onPress={onClose} className="p-1">
         <Feather name="x" size={20} color="#64748B" />
       </TouchableOpacity>
     </View>

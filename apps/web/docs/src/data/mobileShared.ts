@@ -550,6 +550,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-company-b",
     },
     {
+      id: "mobile-app-text-chat-checkout",
+      title: {
+        en: "App text in English: chat, checkout, the work hub and the app's own screens",
+        ar: "نصوص التطبيق بالإنجليزية: المحادثات والدفع ومركز العمل وشاشات التطبيق العامة",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6a. Chat (inbox, archive, a conversation, attachments, location, voice, proposals, replies, quick starters), checkout and the payment result, the work hub, search results, a property's own page, another user's profile, the story highlight editor, the update and error screens now read from ar/en chat.json and the new checkout.json; Arabic reads exactly as before. Kept Arabic on purpose: the saved office service types, the sample search chips (listings are searched in Arabic) and the sample reviews. The quick chat starters are inserted in the app's language. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6أ. المحادثات (الوارد والأرشيف والمحادثة والمرفقات والموقع والصوت والعروض والردود وعبارات البدء)، والدفع ونتيجته، ومركز العمل، ونتائج البحث، وصفحة العقار، وملف مستخدم آخر، ومحرر القصص المميزة، وشاشتا التحديث والخطأ صارت تقرأ من ar/en chat.json وcheckout.json الجديد؛ والعربية كما كانت تماماً. وبقي بالعربية عمداً: أنواع خدمات المكتب المحفوظة، واقتراحات البحث النموذجية (البحث في الإعلانات بالعربية)، والتقييمات النموذجية. وعبارات بدء المحادثة تُكتب بلغة التطبيق. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic chat, checkout, the work hub and search read exactly as before.",
+          "In English the same screens are English, including proposals, voice messages and the payment result.",
+          "A payment from English still opens the same gateway and the result screen reads in English.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر المحادثات والدفع ومركز العمل والبحث كما كانت تماماً.",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، ومنها العروض والرسائل الصوتية ونتيجة الدفع.",
+          "الدفع من الإنجليزية يفتح البوابة نفسها، وتظهر شاشة النتيجة بالإنجليزية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version: المحادثات (archive one, open one, send a photo, a location and a voice note, propose a viewing), a payment for a plan, مركز العمل.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the chat and checkout tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية: المحادثات (أرشف واحدة وافتح واحدة وأرسل صورة وموقعاً وتسجيلاً صوتياً واقترح موعد معاينة)، ودفع باقة، ومركز العمل.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات المحادثات والدفع وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-chat",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

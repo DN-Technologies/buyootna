@@ -1,5 +1,6 @@
 import { PropertyContext, RequestContext } from '@/shared/api/chat.service';
 import ChatPinnedContext from '@/shared/components/chat/ChatPinnedContext';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   getArabicCategoryLabel,
@@ -50,15 +51,16 @@ export default function ChatPinnedPropertyBar({
 
   if (!propertyContext) return null;
 
-  const category = getArabicCategoryLabel(propertyContext.category) || 'عقار';
+  const category = getArabicCategoryLabel(propertyContext.category) || t('more.favorites.property');
   const type = getArabicTypeLabel(propertyContext.type);
 
   const price =
     propertyContext.price && propertyContext.price > 0
-      ? `${formatNumber(propertyContext.price)} د.ك`
-      : propertyContext.type === 'EXCHANGE' || propertyContext.type === 'للبدل'
-        ? 'للبدل'
-        : 'السعر غير معلن';
+      ? t('common.amountKwd', { amount: formatNumber(propertyContext.price) })
+      : // i18n-ok: an older chat saved the Arabic type
+        propertyContext.type === 'EXCHANGE' || propertyContext.type === 'للبدل'
+        ? t('chat.property.forExchange')
+        : t('discover.property.noPrice');
 
   return (
     <ChatPinnedContext

@@ -42,6 +42,7 @@ import {
   usePushRegistration,
 } from '@/shared/hooks/notifications/usePushRegistration';
 import { FAVORITE_IDS_QUERY_KEY } from '@/shared/hooks/properties/useFavorites';
+import { t } from '@/shared/i18n';
 import {
   installNavigationDebounce,
   onNavigationStateChange,
@@ -122,7 +123,7 @@ class RootErrorBoundary extends Component<
           }}
         >
           <Text style={{ fontSize: 16, textAlign: 'center' }}>
-            حدث خطأ غير متوقع. يرجى إعادة تشغيل التطبيق.
+            {t('chat.app.crashed')}
           </Text>
         </View>
       );
