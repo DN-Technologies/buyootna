@@ -1,9 +1,10 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { type CampaignStatus, Prisma } from '@prisma/client';
 
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { CompanyClientsService } from '../../company-clients/company-clients.service';
@@ -14,6 +15,12 @@ import {
   CAMPAIGN_LIMITS,
   CAMPAIGN_TEXT,
 } from './campaign.rules';
+import {
+  ACTIONS_OF,
+  type CampaignAction,
+  nextStatus,
+  STATE_TEXT,
+} from './campaign-states';
 import type {
   CampaignFieldsDto,
   CreateCampaignDto,
@@ -73,7 +80,9 @@ export interface CampaignView {
   id: string;
   name: string;
   description: string | null;
-  status: string;
+  status: CampaignStatus;
+  // E3: what the business can do now («تشغيل»، «إيقاف مؤقت»…)
+  actions: CampaignAction[];
   audience: StoryAudienceDto | null;
   startsAt: string | null;
   endsAt: string | null;
@@ -236,6 +245,9 @@ export class CampaignsService {
     dto: UpdateCampaignDto,
   ): Promise<CampaignDetailView> {
     const current = await this.ownCampaign(businessId, id);
+    if (current.status === 'ARCHIVED') {
+      throw new BadRequestException(STATE_TEXT.archived);
+    }
     const startsAt = dateOf(dto.startsAt);
     const endsAt = dateOf(dto.endsAt);
     assertCampaignDates(
@@ -268,10 +280,41 @@ export class CampaignsService {
     return this.get(businessId, id);
   }
 
-  /** Deletes the campaign only: its stories keep running, unlinked. */
+  /**
+   * Deletes the campaign only: its stories keep running, unlinked (a
+   * paused one's are shown again first).
+   */
   async remove(businessId: string, id: string): Promise<void> {
     await this.ownCampaign(businessId, id);
-    await this.prisma.campaign.delete({ where: { id } });
+    await this.prisma.$transaction(async (tx) => {
+      await tx.story.updateMany({
+        where: { campaignId: id, campaignPausedAt: { not: null } },
+        data: { campaignPausedAt: null },
+      });
+      await tx.campaign.delete({ where: { id } });
+    });
+  }
+
+  /**
+   * E3: «تشغيل»، «إيقاف مؤقت»، «استئناف»، «إنهاء»، «أرشفة». 400 when its
+   * state doesn't offer it; 409 when it changed meanwhile (the cron, or
+   * another device).
+   */
+  async act(
+    businessId: string,
+    id: string,
+    action: CampaignAction,
+    now = new Date(),
+  ): Promise<CampaignDetailView> {
+    const current = await this.ownCampaign(businessId, id);
+    const to = nextStatus(action, current, now);
+    const moved = await moveCampaign(this.prisma, id, current.status, to, now);
+    if (!moved) {
+      throw new ConflictException(
+        'تغيّرت حالة الحملة، حدّث الصفحة وحاول مجدداً',
+      );
+    }
+    return this.get(businessId, id, now);
   }
 
   private audienceData(dto: CampaignFieldsDto) {
@@ -284,7 +327,13 @@ export class CampaignsService {
     await this.clients.companyOf(businessId);
     const row = await this.prisma.campaign.findFirst({
       where: { id, businessIdentityId: businessId },
-      select: { id: true, startsAt: true, endsAt: true, propertyIds: true },
+      select: {
+        id: true,
+        status: true,
+        startsAt: true,
+        endsAt: true,
+        propertyIds: true,
+      },
     });
     if (!row) throw new NotFoundException(CAMPAIGN_TEXT.notFound);
     return row;
@@ -335,6 +384,7 @@ export class CampaignsService {
       name: row.name,
       description: row.description,
       status: row.status,
+      actions: ACTIONS_OF[row.status],
       audience: (row.audienceSpec as StoryAudienceDto | null) ?? null,
       startsAt: row.startsAt?.toISOString() ?? null,
       endsAt: row.endsAt?.toISOString() ?? null,
@@ -388,4 +438,38 @@ export class CampaignsService {
       publishAt: waiting ? (row.publishAt?.toISOString() ?? null) : null,
     };
   }
+}
+
+/**
+ * E3: moves a campaign from one state to another, only if it is still in
+ * `from`; pausing hides its stories from everyone but its author and holds
+ * its scheduled ones, leaving PAUSED shows them again. True when it moved.
+ * Used by the business's actions and by the cron.
+ */
+export async function moveCampaign(
+  prisma: PrismaService,
+  id: string,
+  from: CampaignStatus,
+  to: CampaignStatus,
+  now: Date,
+): Promise<boolean> {
+  return prisma.$transaction(async (tx) => {
+    const moved = await tx.campaign.updateMany({
+      where: { id, status: from },
+      data: { status: to },
+    });
+    if (moved.count === 0) return false;
+    if (to === 'PAUSED') {
+      await tx.story.updateMany({
+        where: { campaignId: id, campaignPausedAt: null },
+        data: { campaignPausedAt: now },
+      });
+    } else if (from === 'PAUSED') {
+      await tx.story.updateMany({
+        where: { campaignId: id, campaignPausedAt: { not: null } },
+        data: { campaignPausedAt: null },
+      });
+    }
+    return true;
+  });
 }

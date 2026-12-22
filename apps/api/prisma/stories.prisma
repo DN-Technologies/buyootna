@@ -108,6 +108,9 @@ model Story {
   // deleted)
   campaignId       String?
   campaign         Campaign?             @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  // Business Stories E3: set while its campaign is paused. Only its author
+  // sees it then (stories.visibility.ts), and the scheduler holds it
+  campaignPausedAt DateTime?
 
   // Feed + cleanup
   @@index([status, expiresAt])

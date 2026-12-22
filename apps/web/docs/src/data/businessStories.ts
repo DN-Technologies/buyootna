@@ -1103,5 +1103,52 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-e1-campaigns",
     },
+    {
+      id: "business-stories-campaign-states",
+      title: {
+        en: "E3 campaign states: start, schedule, pause, resume, end and archive a campaign; a paused one's stories are hidden",
+        ar: "E3 حالات الحملة: تشغيل وجدولة وإيقاف مؤقت واستئناف وإنهاء وأرشفة؛ وقصص الحملة المتوقفة مخفية",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. The campaign screen shows «حالة الحملة» with its pill and the actions its state offers: a draft has «تشغيل الحملة» (or «جدولة الحملة» when its start date is later) and «أرشفة»; a scheduled one «إنهاء الحملة»; a running one «إيقاف مؤقت» and «إنهاء الحملة»; a paused one «استئناف» and «إنهاء الحملة»; an ended one «أرشفة». Pausing, ending and archiving ask first. While paused a banner says its stories are hidden from customers: only the business still sees them, its scheduled stories wait, and no new story can go into it now. A scheduled campaign starts on its start date and a running or paused one ends on its end date by itself, with a notice «بدأت حملتك» / «انتهت حملتك» that opens it. An archived campaign is read only.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. تعرض شاشة الحملة «حالة الحملة» مع شارتها والإجراءات التي تتيحها حالتها: المسودة «تشغيل الحملة» (أو «جدولة الحملة» إن كان تاريخ بدايتها لاحقاً) و«أرشفة»؛ والمجدولة «إنهاء الحملة»؛ والنشطة «إيقاف مؤقت» و«إنهاء الحملة»؛ والمتوقفة «استئناف» و«إنهاء الحملة»؛ والمنتهية «أرشفة». الإيقاف والإنهاء والأرشفة تسأل أولاً. وأثناء الإيقاف يقول شريط إن قصصها مخفية عن العملاء: لا يراها إلا النشاط نفسه، وتنتظر قصصها المجدولة، ولا تُضاف إليها قصة تُنشر الآن. وتبدأ الحملة المجدولة في تاريخ بدايتها، وتنتهي النشطة أو المتوقفة في تاريخ نهايتها وحدها، مع إشعار «بدأت حملتك» / «انتهت حملتك» يفتحها. والحملة المؤرشفة للقراءة فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: `/business-stories/campaigns/:id/status` is 404. Stories in no campaign are shown exactly as before (`campaignPausedAt` is null for them).",
+          "`POST …/:id/status { action }` follows the table: DRAFT start → ACTIVE (no start date, or it has passed) or SCHEDULED (later), refused once the end date has passed; ACTIVE pause → PAUSED; PAUSED resume → ACTIVE, or COMPLETED after the end date; SCHEDULED / ACTIVE / PAUSED complete → COMPLETED; DRAFT / COMPLETED archive → ARCHIVED. Any other action: 400. Changed meanwhile: 409. Another business's campaign: 404. The answer's `actions` lists exactly the allowed ones.",
+          "Paused: the campaign's stories leave the feed, rings, the author's profile stories, highlights, views, replies and every engagement action for everyone but the author; resumed (or ended), they are back. Its scheduled stories are not published while paused; on resume they go out, or fail as «فات موعد نشرها» when more than 6 hours late.",
+          "Publishing now into a paused campaign: 400 «الحملة متوقفة مؤقتاً…»; scheduling into it is accepted and held. A completed or archived campaign takes no story (400). The composer offers draft, scheduled and running campaigns only.",
+          "The cron starts SCHEDULED campaigns at `startsAt` and ends ACTIVE / PAUSED ones at `endsAt`, once each across instances, and sends one `CAMPAIGN_UPDATE` per move (in-app and push, opens `/campaign/:id` as the business) only while the flag is on for it.",
+          "Archived: PATCH 400 «الحملة مؤرشفة، لا يمكن تعديلها»; the screen shows its fields greyed, no «حفظ», no actions, no «قصة جديدة في الحملة». Deleting a paused campaign shows its stories again.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: `/business-stories/campaigns/:id/status` يعيد 404. والقصص التي ليست في حملة تظهر تماماً كما كانت (`campaignPausedAt` فارغ لها).",
+          "`POST …/:id/status { action }` يتبع الجدول: المسودة start ← ACTIVE (بلا تاريخ بداية أو مضى) أو SCHEDULED (لاحق)، ومرفوض إن مضى تاريخ النهاية؛ ACTIVE pause ← PAUSED؛ PAUSED resume ← ACTIVE، أو COMPLETED بعد تاريخ النهاية؛ SCHEDULED / ACTIVE / PAUSED complete ← COMPLETED؛ DRAFT / COMPLETED archive ← ARCHIVED. أي إجراء آخر: 400. تغيّرت في الأثناء: 409. حملة نشاط آخر: 404. و`actions` في الرد تذكر المسموح بها فقط.",
+          "المتوقفة: تخرج قصص الحملة من الصفحة الرئيسية والدوائر وقصص الملف والمميزة والمشاهدات والردود وكل تفاعل، للجميع عدا الناشر؛ وتعود عند الاستئناف (أو الإنهاء). ولا تُنشر قصصها المجدولة أثناء الإيقاف؛ وعند الاستئناف تُنشر، أو تفشل بـ«فات موعد نشرها» إن تأخرت أكثر من 6 ساعات.",
+          "النشر الآن في حملة متوقفة: 400 «الحملة متوقفة مؤقتاً…»؛ والجدولة فيها مقبولة وتنتظر. والحملة المنتهية أو المؤرشفة لا تقبل قصة (400). ولا يعرض المحرر إلا الحملات المسودة والمجدولة والنشطة.",
+          "يبدأ المجدول الحملات المجدولة عند `startsAt` وينهي النشطة / المتوقفة عند `endsAt`، مرة واحدة عبر الخوادم، ويرسل `CAMPAIGN_UPDATE` واحداً لكل انتقال (داخل التطبيق وإشعار، يفتح `/campaign/:id` باسم النشاط) فقط والمفتاح مفعّل له.",
+          "المؤرشفة: PATCH يعيد 400 «الحملة مؤرشفة، لا يمكن تعديلها»؛ وتظهر حقولها باهتة بلا «حفظ» ولا إجراءات ولا «قصة جديدة في الحملة». وحذف حملة متوقفة يعيد إظهار قصصها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: campaign-states.spec.ts (transition table, moves, cron), campaigns.service.spec.ts, stories.visibility.spec.ts, stories.publish-business.spec.ts, scheduled-stories.service.spec.ts, story-scheduler.service.spec.ts (API); campaigns.spec.tsx, StoryComposer.spec.tsx, notificationRoute.spec.ts (app).",
+          "Beta, flag on, as an office: open a draft campaign with one live story › «تشغيل الحملة» › the pill reads «نشطة». From a second account the story is in the feed.",
+          "«إيقاف مؤقت» › confirm. The banner shows; the second account no longer sees the story (feed, the office's profile, a highlight with it); the office still does. A new story with «ضمن حملة» can't pick it; curl a publish with its `campaignId`: 400.",
+          "While paused, schedule a story into it for 10 minutes later (curl `campaignId`): after 15 minutes it is still waiting. «استئناف»: within a minute the held story goes out and the first one is visible again.",
+          "Give a draft a start date tomorrow › «جدولة الحملة» › «مجدولة» with «تبدأ تلقائياً في …». Set its start to now (edit the dates, or wait): within a minute «نشطة» and a notice «بدأت حملتك» that opens it. Set an end date that passes: «منتهية» and «انتهت حملتك». «أرشفة»: read only.",
+        ],
+        ar: [
+          "آلياً: campaign-states.spec.ts (جدول الانتقالات والانتقال والمجدول) وcampaigns.service.spec.ts وstories.visibility.spec.ts وstories.publish-business.spec.ts وscheduled-stories.service.spec.ts وstory-scheduler.service.spec.ts في الخادم؛ وcampaigns.spec.tsx وStoryComposer.spec.tsx وnotificationRoute.spec.ts في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب: افتح حملة مسودة فيها قصة منشورة › «تشغيل الحملة» › تصبح الشارة «نشطة». ومن حساب آخر تظهر القصة في الصفحة الرئيسية.",
+          "«إيقاف مؤقت» › تأكيد. يظهر الشريط؛ ولا يرى الحساب الآخر القصة (الرئيسية وملف المكتب والمميزة التي فيها)؛ ويراها المكتب. ولا يمكن اختيارها في «ضمن حملة» لقصة جديدة؛ وبـ curl نشر مع `campaignId` لها: 400.",
+          "أثناء الإيقاف، جدول قصة فيها بعد 10 دقائق (curl مع `campaignId`): بعد 15 دقيقة ما زالت تنتظر. «استئناف»: خلال دقيقة تُنشر القصة المنتظرة وتعود الأولى ظاهرة.",
+          "اجعل لمسودة تاريخ بداية غداً › «جدولة الحملة» › «مجدولة» مع «تبدأ تلقائياً في …». اجعل البداية الآن (عدّل التواريخ أو انتظر): خلال دقيقة «نشطة» وإشعار «بدأت حملتك» يفتحها. واجعل تاريخ نهاية يمضي: «منتهية» و«انتهت حملتك». «أرشفة»: للقراءة فقط.",
+        ],
+      },
+      updatedIn: "feat/bstories-e3-campaign-states",
+    },
   ],
 };

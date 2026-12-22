@@ -1,6 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { type CampaignInput, campaignsService } from '@/shared/api/campaigns.service';
+import {
+  type CampaignAction,
+  type CampaignInput,
+  campaignsService,
+} from '@/shared/api/campaigns.service';
 import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -43,5 +47,11 @@ export function useCampaignMutations() {
     onSuccess: done,
     onError: fail,
   });
-  return { save, remove };
+  // E3: «تشغيل»، «إيقاف مؤقت»…
+  const act = useMutation({
+    mutationFn: (v: { id: string; action: CampaignAction }) => campaignsService.act(v.id, v.action),
+    onSuccess: done,
+    onError: fail,
+  });
+  return { save, remove, act };
 }

@@ -86,6 +86,7 @@ const mockApi = {
   create: jest.fn(),
   update: jest.fn(),
   remove: jest.fn(),
+  act: jest.fn(),
 };
 jest.mock('@/shared/api/campaigns.service', () => ({
   campaignsService: new Proxy(
@@ -101,6 +102,7 @@ const campaign = (over: Record<string, unknown> = {}) => ({
   name: 'عروض الشتاء',
   description: 'خصومات',
   status: 'DRAFT',
+  actions: ['start', 'archive'],
   audience: null,
   startsAt: '2026-12-24T21:00:00.000Z',
   endsAt: '2027-01-15T20:59:59.999Z',
@@ -275,3 +277,56 @@ describe('CampaignEditorScreen', () => {
     expect(await screen.findByTestId('campaign-load-failed')).toBeTruthy();
   });
 });
+
+describe('campaign states (E3)', () => {
+  const open = async (over: Record<string, unknown>) => {
+    mockParams = { id: 'cmp1' };
+    mockApi.get.mockResolvedValue({ ...campaign(over), stories: [] });
+    mockApi.act.mockResolvedValue({ ...campaign(), stories: [] });
+    await wrap(<CampaignEditorScreen />);
+    await screen.findByTestId('campaign-status-panel');
+  };
+
+  it('a draft: «جدولة الحملة» when it starts later; done at once', async () => {
+    await open({ startsAt: '2099-01-01T21:00:00.000Z', endsAt: null });
+    expect(screen.getByText('جدولة الحملة')).toBeTruthy();
+    expect(screen.getByText('أرشفة')).toBeTruthy();
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('campaign-action-start'));
+    });
+    await waitFor(() => expect(mockApi.act).toHaveBeenCalledWith('cmp1', 'start'));
+    expect(showAlert).not.toHaveBeenCalled();
+  });
+
+  it('running: pausing asks first, saying its stories are hidden; ends on its own', async () => {
+    await open({ status: 'ACTIVE', actions: ['pause', 'complete'] });
+    expect(screen.getByTestId('campaign-auto').props.children).toBe('تنتهي تلقائياً في 15/1/2027');
+    await fireEvent.press(screen.getByTestId('campaign-action-pause'));
+    const [title, message, buttons] = (showAlert as jest.Mock).mock.calls[0];
+    expect(title).toBe('إيقاف مؤقت');
+    expect(message).toContain('تختفي قصصها عن العملاء');
+    expect(mockApi.act).not.toHaveBeenCalled();
+    await act(async () => {
+      buttons[1].onPress();
+    });
+    await waitFor(() => expect(mockApi.act).toHaveBeenCalledWith('cmp1', 'pause'));
+  });
+
+  it('paused: the banner, «استئناف», and no new story into it', async () => {
+    await open({ status: 'PAUSED', actions: ['resume', 'complete'] });
+    expect(screen.getByTestId('campaign-banner-PAUSED')).toBeTruthy();
+    expect(screen.getByText('استئناف')).toBeTruthy();
+    expect(screen.queryByTestId('campaign-add-story')).toBeNull();
+    // Still editable
+    expect(screen.getByTestId('campaign-save')).toBeTruthy();
+  });
+
+  it('archived: read only, no actions, no save', async () => {
+    await open({ status: 'ARCHIVED', actions: [] });
+    expect(screen.getByTestId('campaign-banner-ARCHIVED')).toBeTruthy();
+    expect(screen.queryByTestId('campaign-save')).toBeNull();
+    expect(screen.queryByTestId('campaign-add-story')).toBeNull();
+    expect(screen.queryByTestId('campaign-action-start')).toBeNull();
+  });
+});
+

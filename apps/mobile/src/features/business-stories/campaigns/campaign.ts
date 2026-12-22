@@ -1,4 +1,9 @@
-import type { Campaign, CampaignStatus, CampaignStory } from '@/shared/api/campaigns.service';
+import type {
+  Campaign,
+  CampaignAction,
+  CampaignStatus,
+  CampaignStory,
+} from '@/shared/api/campaigns.service';
 import { t } from '@/shared/i18n';
 
 import { kuwaitTime } from '../scheduling/schedule';
@@ -86,9 +91,51 @@ export function storyStateLabel(state: CampaignStory['state']): string {
   }
 }
 
-/** Campaigns a story may still join (not archived). */
+/** Campaigns the studio shows (not archived). */
 export const openCampaigns = (campaigns: Campaign[]) =>
   campaigns.filter((c) => c.status !== 'ARCHIVED');
+
+/**
+ * Campaigns a story can go into now (E3): not paused, completed or
+ * archived (the server refuses those for a story published now).
+ */
+export const joinableCampaigns = (campaigns: Campaign[]) =>
+  campaigns.filter((c) => c.status === 'DRAFT' || c.status === 'SCHEDULED' || c.status === 'ACTIVE');
+
+export const canJoin = (c: Pick<Campaign, 'status'>) =>
+  c.status === 'DRAFT' || c.status === 'SCHEDULED' || c.status === 'ACTIVE';
+
+/** The button for an action; «تشغيل» reads «جدولة» when it starts later. */
+export function actionLabel(action: CampaignAction, c: Pick<Campaign, 'startsAt'>, now = Date.now()): string {
+  switch (action) {
+    case 'start':
+      return c.startsAt && new Date(c.startsAt).getTime() > now
+        ? t('storyCampaigns.actions.schedule')
+        : t('storyCampaigns.actions.start');
+    case 'pause':
+      return t('storyCampaigns.actions.pause');
+    case 'resume':
+      return t('storyCampaigns.actions.resume');
+    case 'complete':
+      return t('storyCampaigns.actions.complete');
+    case 'archive':
+      return t('storyCampaigns.actions.archive');
+  }
+}
+
+/** Asked before it's done: pausing, ending and archiving. */
+export function actionConfirm(action: CampaignAction): string | null {
+  switch (action) {
+    case 'pause':
+      return t('storyCampaigns.actions.pauseConfirm');
+    case 'complete':
+      return t('storyCampaigns.actions.completeConfirm');
+    case 'archive':
+      return t('storyCampaigns.actions.archiveConfirm');
+    default:
+      return null;
+  }
+}
 
 export const closedListingsOf = (c: Pick<Campaign, 'listings'>) =>
   c.listings.filter((l) => !l.active).length;

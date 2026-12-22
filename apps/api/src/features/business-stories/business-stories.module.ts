@@ -10,6 +10,7 @@ import { StoriesModule } from '../stories/stories.module';
 import { AudiencePreviewController } from './audience/audience-preview.controller';
 import { AudiencePreviewService } from './audience/audience-preview.service';
 import { BusinessStoriesGuard } from './business-stories.guard';
+import { CampaignSchedulerService } from './campaigns/campaign-scheduler.service';
 import { CampaignsController } from './campaigns/campaigns.controller';
 import { CampaignsService } from './campaigns/campaigns.service';
 import { ClientListsController } from './client-lists/client-lists.controller';
@@ -88,6 +89,7 @@ import { ViewingsService } from './viewings/viewings.service';
   providers: [
     ClientListsService,
     CampaignsService,
+    CampaignSchedulerService,
     AudiencePreviewService,
     InterestService,
     InterestNotifier,

@@ -5,6 +5,9 @@ import apiClient from '@/shared/api/api';
 
 export type CampaignStatus = 'DRAFT' | 'SCHEDULED' | 'ACTIVE' | 'PAUSED' | 'COMPLETED' | 'ARCHIVED';
 
+// E3: what a business can do to a campaign
+export type CampaignAction = 'start' | 'pause' | 'resume' | 'complete' | 'archive';
+
 export interface CampaignListing {
   id: string;
   type: string;
@@ -20,6 +23,8 @@ export interface Campaign {
   name: string;
   description: string | null;
   status: CampaignStatus;
+  // E3: what can be done now (the screen's buttons)
+  actions: CampaignAction[];
   // Who its stories start with; null = everyone
   audience: StoryAudienceChoice | null;
   startsAt: string | null;
@@ -64,6 +69,8 @@ export const campaignsService = {
     (await apiClient.post<CampaignDetail>(BASE, input)).data,
   update: async (id: string, input: CampaignInput) =>
     (await apiClient.patch<CampaignDetail>(`${BASE}/${id}`, input)).data,
+  act: async (id: string, action: CampaignAction) =>
+    (await apiClient.post<CampaignDetail>(`${BASE}/${id}/status`, { action })).data,
   remove: async (id: string) => {
     await apiClient.delete(`${BASE}/${id}`);
   },

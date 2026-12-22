@@ -3,6 +3,7 @@ import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
+  IsIn,
   IsISO8601,
   IsOptional,
   IsString,
@@ -15,6 +16,7 @@ import {
 import { trim } from '../../../../core/validators/trim.transform';
 import { StoryAudienceDto } from '../../audience/story-audience.dto';
 import { CAMPAIGN_LIMITS } from '../campaign.rules';
+import { CAMPAIGN_ACTIONS, type CampaignAction } from '../campaign-states';
 
 /**
  * Business Stories E1: a campaign's name, description, listings, the
@@ -90,4 +92,11 @@ export class UpdateCampaignDto extends CampaignFieldsDto {
     message: `اسم الحملة طويل (${CAMPAIGN_LIMITS.nameMax} حرفاً على الأكثر)`,
   })
   name?: string;
+}
+
+/** E3: what to do to the campaign. */
+export class CampaignActionDto {
+  @ApiProperty({ enum: CAMPAIGN_ACTIONS })
+  @IsIn(CAMPAIGN_ACTIONS, { message: 'إجراء غير صالح' })
+  action!: CampaignAction;
 }

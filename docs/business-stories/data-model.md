@@ -226,6 +226,8 @@ model StoryCollection { id String @id @default(uuid()); businessIdentityId Strin
 
 Built in E1 (migration `20261223120000_story_campaigns`): `Campaign` as above, with the `business` relation (`onDelete: Cascade`) and `stories`; `Story.campaignId` with `onDelete: SetNull` and an index. `audienceSpec` keeps `StoryAudienceDto`'s shape without `match`. `StoryCollection` and `Story.collectionId` wait for F5.
 
+Built in E3 (migration `20261223140000_campaign_states`): `Story.campaignPausedAt DateTime?` (set while its campaign is paused; read by the visibility rule), `@@index([status, startsAt])` and `@@index([status, endsAt])` on `Campaign` for the cron, and `NotificationType.CAMPAIGN_UPDATE`.
+
 ### F1 / F2 Team and approvals
 ```prisma
 enum BusinessRole { OWNER MANAGER EDITOR }

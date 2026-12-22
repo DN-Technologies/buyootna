@@ -62,5 +62,23 @@
   "chipNone": "In campaign: —",
   "pickerTitle": "In a campaign",
   "none": "No campaign",
-  "removeChip": "Remove the campaign"
+  "removeChip": "Remove the campaign",
+  "actions": {
+    "title": "Campaign status",
+    "start": "Start campaign",
+    "schedule": "Schedule campaign",
+    "pause": "Pause",
+    "resume": "Resume",
+    "complete": "End campaign",
+    "archive": "Archive",
+    "pauseConfirm": "Its stories are hidden from customers until you resume it, and its scheduled stories wait.",
+    "completeConfirm": "The campaign won't take new stories once it has ended.",
+    "archiveConfirm": "The campaign becomes read only.",
+    "confirm": "Confirm",
+    "startsOn": "Starts on its own on {{date}}",
+    "endsOn": "Ends on its own on {{date}}"
+  },
+  "pausedBanner": "The campaign is paused: its stories are hidden from customers until you resume it.",
+  "archivedBanner": "The campaign is archived and read only.",
+  "completedBanner": "The campaign has ended and takes no new stories."
 }

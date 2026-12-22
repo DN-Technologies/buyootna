@@ -304,7 +304,7 @@ model StorySchedule {
 
 // Business Stories E1 «الحملات»: a marketing effort grouping a business's
 // stories and listings (name, description, the audience its stories start
-// from, dates). Only DRAFT is set by E1; E3 moves it through the rest.
+// from, dates). E3 moves it through the states (campaign-states.ts).
 // Deleting one leaves its stories running, unlinked (Story.campaignId).
 enum CampaignStatus {
   DRAFT
@@ -334,4 +334,7 @@ model Campaign {
   updatedAt          DateTime       @updatedAt
 
   @@index([businessIdentityId, status])
+  // E3: the cron's starts and ends
+  @@index([status, startsAt])
+  @@index([status, endsAt])
 }

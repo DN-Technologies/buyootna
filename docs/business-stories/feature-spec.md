@@ -398,7 +398,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Totals match the sum of stories' numbers; conversions only from leads marked CONVERTED with this campaign.
 16. L · 17. Query cost (rollups).
 
-### E3 · Campaign management
+### E3 · Campaign management · ✅ Done (decisions 96–100)
 1. E3 · 2. Campaign states
 3. Run campaigns over time.
 4. As a biz I schedule, pause, resume, complete and archive.

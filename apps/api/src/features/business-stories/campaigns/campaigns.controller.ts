@@ -19,7 +19,11 @@ import { ApiCommonErrors } from '../../../core/swagger/api-common-errors.decorat
 import type { RequestUser } from '../../auth/strategies/jwt.strategy';
 import { BusinessStoriesGuard } from '../business-stories.guard';
 import { CampaignsService } from './campaigns.service';
-import { CreateCampaignDto, UpdateCampaignDto } from './dto/campaigns.dto';
+import {
+  CampaignActionDto,
+  CreateCampaignDto,
+  UpdateCampaignDto,
+} from './dto/campaigns.dto';
 
 /**
  * Business Stories E1 «الحملات»: the current company's or office's
@@ -70,6 +74,21 @@ export class CampaignsController {
     @Body() dto: UpdateCampaignDto,
   ) {
     return this.campaigns.update(u.identityId, id, dto);
+  }
+
+  @Post(':id/status')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      'E3: start (or schedule), pause, resume, complete or archive; pausing hides its stories from customers',
+  })
+  @ApiCommonErrors()
+  act(
+    @CurrentUser() u: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: CampaignActionDto,
+  ) {
+    return this.campaigns.act(u.identityId, id, dto.action);
   }
 
   @Delete(':id')

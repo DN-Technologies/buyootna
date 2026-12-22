@@ -62,6 +62,7 @@ function setup() {
       findMany: jest.fn().mockResolvedValue([row()]),
       findFirst: jest.fn().mockResolvedValue({
         id: 'cmp1',
+        status: 'DRAFT',
         startsAt: null,
         endsAt: null,
         propertyIds: ['p1', 'p2'],
@@ -71,6 +72,7 @@ function setup() {
       create: jest.fn().mockResolvedValue({ id: 'cmp1' }),
       update: jest.fn().mockResolvedValue({ id: 'cmp1' }),
       delete: jest.fn().mockResolvedValue({ id: 'cmp1' }),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     property: {
       findMany: jest
@@ -78,8 +80,15 @@ function setup() {
         .mockResolvedValue([listing('p1'), listing('p2', 'CLOSED')]),
       count: jest.fn().mockResolvedValue(0),
     },
-    story: { findMany: jest.fn().mockResolvedValue([]) },
+    story: {
+      findMany: jest.fn().mockResolvedValue([]),
+      updateMany: jest.fn().mockResolvedValue({ count: 0 }),
+    },
+    $transaction: jest.fn(),
   };
+  prisma.$transaction.mockImplementation((fn: (t: typeof prisma) => unknown) =>
+    fn(prisma),
+  );
   const companyOf = jest.fn().mockResolvedValue({ id: 'biz', type: 'OFFICE' });
   const media = {
     linksFor: jest.fn().mockResolvedValue({
@@ -332,12 +341,82 @@ describe('CampaignsService (Business Stories E1)', () => {
     });
   });
 
-  it('delete removes the campaign only (its stories are unlinked by the database)', async () => {
+  it('delete removes the campaign only (its stories are unlinked by the database), shown again if paused', async () => {
     const { prisma, service } = setup();
     await service.remove('biz', 'cmp1');
+    expect(prisma.story.updateMany).toHaveBeenCalledWith({
+      where: { campaignId: 'cmp1', campaignPausedAt: { not: null } },
+      data: { campaignPausedAt: null },
+    });
     expect(prisma.campaign.delete).toHaveBeenCalledWith({
       where: { id: 'cmp1' },
     });
+  });
+});
+
+describe('E3: actions and states', () => {
+  it('the view lists what can be done now', async () => {
+    const { prisma, service } = setup();
+    prisma.campaign.findUniqueOrThrow.mockResolvedValue(
+      row({ status: 'ACTIVE' }),
+    );
+    const view = await service.get('biz', 'cmp1', NOW);
+    expect(view.actions).toEqual(['pause', 'complete']);
+  });
+
+  it('«إيقاف مؤقت»: moved only from the state read, its stories hidden', async () => {
+    const { prisma, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'ACTIVE',
+      startsAt: null,
+      endsAt: null,
+      propertyIds: [],
+    });
+    await service.act('biz', 'cmp1', 'pause', NOW);
+    expect(prisma.campaign.updateMany).toHaveBeenCalledWith({
+      where: { id: 'cmp1', status: 'ACTIVE' },
+      data: { status: 'PAUSED' },
+    });
+    expect(prisma.story.updateMany).toHaveBeenCalledWith({
+      where: { campaignId: 'cmp1', campaignPausedAt: null },
+      data: { campaignPausedAt: NOW },
+    });
+  });
+
+  it('an action its state does not offer: 400; changed meanwhile: 409', async () => {
+    const { prisma, service } = setup();
+    await expect(service.act('biz', 'cmp1', 'pause', NOW)).rejects.toThrow(
+      BadRequestException,
+    );
+    prisma.campaign.updateMany.mockResolvedValue({ count: 0 });
+    await expect(service.act('biz', 'cmp1', 'start', NOW)).rejects.toThrow(
+      'تغيّرت حالة الحملة',
+    );
+  });
+
+  it("another business's campaign: 404, nothing moves", async () => {
+    const { prisma, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue(null);
+    await expect(service.act('biz', 'cmp1', 'start', NOW)).rejects.toThrow(
+      NotFoundException,
+    );
+    expect(prisma.campaign.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('an archived campaign is read only', async () => {
+    const { prisma, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'ARCHIVED',
+      startsAt: null,
+      endsAt: null,
+      propertyIds: [],
+    });
+    await expect(service.update('biz', 'cmp1', { name: 'x' })).rejects.toThrow(
+      'مؤرشفة',
+    );
+    expect(prisma.campaign.update).not.toHaveBeenCalled();
   });
 });
 
@@ -358,7 +437,10 @@ describe('campaign rules (E1)', () => {
           .mockResolvedValue({ id: 'cmp1', status: 'ACTIVE' }),
       },
     };
-    await expect(campaignFor(db as never, 'cmp1', 'biz')).resolves.toBe('cmp1');
+    await expect(campaignFor(db as never, 'cmp1', 'biz')).resolves.toEqual({
+      id: 'cmp1',
+      paused: false,
+    });
     db.campaign.findFirst.mockResolvedValue({ id: 'cmp1', status: 'ARCHIVED' });
     await expect(campaignFor(db as never, 'cmp1', 'biz')).rejects.toThrow(
       BadRequestException,
@@ -367,6 +449,26 @@ describe('campaign rules (E1)', () => {
     await expect(campaignFor(db as never, 'cmp1', 'biz')).rejects.toThrow(
       NotFoundException,
     );
+  });
+
+  it('campaignFor (E3): a completed one takes no story; a paused one only a scheduled one, held', async () => {
+    const db = {
+      campaign: {
+        findFirst: jest
+          .fn()
+          .mockResolvedValue({ id: 'cmp1', status: 'COMPLETED' }),
+      },
+    };
+    await expect(
+      campaignFor(db as never, 'cmp1', 'biz', 'scheduled'),
+    ).rejects.toThrow('انتهت هذه الحملة');
+    db.campaign.findFirst.mockResolvedValue({ id: 'cmp1', status: 'PAUSED' });
+    await expect(campaignFor(db as never, 'cmp1', 'biz')).rejects.toThrow(
+      'متوقفة مؤقتاً',
+    );
+    await expect(
+      campaignFor(db as never, 'cmp1', 'biz', 'scheduled'),
+    ).resolves.toEqual({ id: 'cmp1', paused: true });
   });
 
   it('dates: the end after the start, either may be missing', () => {

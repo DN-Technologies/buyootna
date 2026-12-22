@@ -260,6 +260,23 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
     ).toEqual({});
   });
 
+  it('a paused campaign takes it, held until it resumes (E3)', async () => {
+    const { prisma, tx, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'PAUSED',
+    });
+    await service.schedule(
+      biz,
+      STORY,
+      { publishAt: IN_1H, campaignId: 'cmp1' },
+      NOW,
+    );
+    expect(
+      callArg<{ data: Record<string, unknown> }>(tx.story.updateMany).data,
+    ).toMatchObject({ campaignId: 'cmp1', campaignPausedAt: NOW });
+  });
+
   it('an archived campaign: refused before anything is read from S3 (E1)', async () => {
     const { prisma, stories, service } = setup();
     prisma.campaign.findFirst.mockResolvedValue({

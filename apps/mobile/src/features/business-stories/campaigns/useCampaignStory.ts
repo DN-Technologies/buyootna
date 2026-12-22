@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import { t } from '@/shared/i18n';
 
 import type { StoryAudienceChoice } from '../audience/audience';
-import { openCampaigns } from './campaign';
+import { joinableCampaigns } from './campaign';
 import { useCampaigns } from './useCampaigns';
 
 export const NO_CAMPAIGN = 'none';
 
 /**
  * The composer's «ضمن حملة» (E1): which of the business's campaigns (not
- * archived) the story goes into; opened from a campaign, that one. Picking
+ * paused, completed or archived, E3) the story goes into; opened from a campaign, that one. Picking
  * one whose campaign has an audience starts the story with it, unless an
  * audience was chosen already (it can still be changed for this story).
  */
@@ -26,7 +26,7 @@ export function useCampaignStory({
   setAudience: (choice: StoryAudienceChoice) => void;
 }) {
   const campaigns = useCampaigns(enabled);
-  const open = openCampaigns(campaigns.data ?? []);
+  const open = joinableCampaigns(campaigns.data ?? []);
   const [campaignId, setCampaignId] = useState<string | null>(initialId ?? null);
   const [applied, setApplied] = useState(!initialId);
 

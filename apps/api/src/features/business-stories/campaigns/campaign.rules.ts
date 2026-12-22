@@ -1,6 +1,8 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { Prisma, PrismaClient } from '@prisma/client';
 
+import { STATE_TEXT } from './campaign-states';
+
 type Db = PrismaClient | Prisma.TransactionClient;
 
 /** Business Stories E1 «الحملات». */
@@ -23,15 +25,17 @@ export const CAMPAIGN_TEXT = {
 };
 
 /**
- * The campaign a story is published into: one of the author's own, not
- * archived (404 for another business's, 400 for an archived one). Null
- * without one.
+ * The campaign a story goes into: one of the author's own (404 for another
+ * business's), not archived or completed (400). A paused one (E3) takes a
+ * scheduled story, held until it resumes, but not one published now.
+ * Null without one.
  */
 export async function campaignFor(
   db: Db,
   campaignId: string | null | undefined,
   identityId: string,
-): Promise<string | null> {
+  when: 'now' | 'scheduled' = 'now',
+): Promise<{ id: string; paused: boolean } | null> {
   if (!campaignId) return null;
   const campaign = await db.campaign.findFirst({
     where: { id: campaignId, businessIdentityId: identityId },
@@ -41,7 +45,14 @@ export async function campaignFor(
   if (campaign.status === 'ARCHIVED') {
     throw new BadRequestException(CAMPAIGN_TEXT.archived);
   }
-  return campaign.id;
+  if (campaign.status === 'COMPLETED') {
+    throw new BadRequestException(STATE_TEXT.completed);
+  }
+  const paused = campaign.status === 'PAUSED';
+  if (paused && when === 'now') {
+    throw new BadRequestException(STATE_TEXT.paused);
+  }
+  return { id: campaign.id, paused };
 }
 
 /** The dates in order, when both are set (400 otherwise). */

@@ -620,6 +620,8 @@ describe('StoryComposer', () => {
       mockCampaigns.list.mockResolvedValue([
         campaign(),
         campaign({ id: 'old', name: 'حملة قديمة', status: 'ARCHIVED' }),
+        campaign({ id: 'paused', name: 'حملة متوقفة', status: 'PAUSED' }),
+        campaign({ id: 'done', name: 'حملة منتهية', status: 'COMPLETED' }),
       ]);
     });
     afterEach(() => {
@@ -634,6 +636,9 @@ describe('StoryComposer', () => {
       await waitFor(() => expect(screen.getByText('ضمن حملة: —')).toBeTruthy());
       // An archived one isn't offered
       expect(screen.queryByText('حملة قديمة')).toBeNull();
+      // Nor a paused or completed one (E3)
+      expect(screen.queryByText('حملة متوقفة')).toBeNull();
+      expect(screen.queryByText('حملة منتهية')).toBeNull();
       await act(async () => {
         await fireEvent.press(screen.getByText('عروض الشتاء'));
       });

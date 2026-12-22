@@ -31,6 +31,7 @@ import AudienceSheet from '../audience/AudienceSheet';
 import { AUDIENCE_TEXT } from '../audience/strings';
 import { listingSubject } from '../leads/LeadParts';
 import {
+  canJoin,
   dayLabel,
   dayOfPicked,
   endOfDay,
@@ -38,7 +39,7 @@ import {
   pickedOf,
   startOfDay,
 } from './campaign';
-import { CampaignStatusPill } from './CampaignCard';
+import CampaignStatusPanel from './CampaignStatusPanel';
 import CampaignStoriesRow from './CampaignStoriesRow';
 import { useCampaign, useCampaignMutations } from './useCampaigns';
 
@@ -117,7 +118,7 @@ export default function CampaignEditorScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const isNew = !id || id === NEW;
   const existing = useCampaign(isNew ? undefined : id);
-  const { save, remove } = useCampaignMutations();
+  const { save, remove, act } = useCampaignMutations();
   const identityId = useAuthStore((s) => s.activeIdentity?.id ?? '');
   // The composer's own list of the business's active ads (same cache)
   const listings = useQuery({
@@ -202,7 +203,10 @@ export default function CampaignEditorScreen() {
       },
     ]);
 
-  const busy = save.isPending || remove.isPending;
+  const busy = save.isPending || remove.isPending || act.isPending;
+  // E3: an archived campaign is read only; a story joins only an open one
+  const readOnly = existing.data?.status === 'ARCHIVED';
+  const joinable = !!existing.data && canJoin(existing.data);
   return (
     <SafeAreaView className="flex-1 bg-[#F8F8F8]" edges={['top', 'left', 'right']}>
       <ClientsHeader
@@ -227,11 +231,18 @@ export default function CampaignEditorScreen() {
             contentContainerStyle={{ padding: 16, paddingBottom: 150, gap: 18 }}
           >
             {existing.data && (
-              <View className="flex-row items-center justify-between">
-                <CampaignStatusPill status={existing.data.status} />
-              </View>
+              <CampaignStatusPanel
+                campaign={existing.data}
+                busy={act.isPending}
+                onAction={(action) => act.mutate({ id, action })}
+              />
             )}
 
+            <View
+              className="gap-[18px]"
+              pointerEvents={readOnly ? 'none' : 'auto'}
+              style={readOnly ? { opacity: 0.6 } : undefined}
+            >
             <View className="gap-2">
               <Label>{t('storyCampaigns.name')}</Label>
               <TextInput
@@ -265,6 +276,7 @@ export default function CampaignEditorScreen() {
               <View className="gap-2">
                 <Label>{t('storyCampaigns.stories')}</Label>
                 <CampaignStoriesRow stories={existing.data.stories} />
+                {joinable && (
                 <TouchableOpacity
                   testID="campaign-add-story"
                   activeOpacity={0.8}
@@ -279,6 +291,7 @@ export default function CampaignEditorScreen() {
                     {t('storyCampaigns.addStory')}
                   </Text>
                 </TouchableOpacity>
+                )}
               </View>
             )}
 
@@ -350,18 +363,21 @@ export default function CampaignEditorScreen() {
                 />
               </View>
             </View>
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       )}
 
       <BottomBar>
-        <SheetButton
-          testID="campaign-save"
-          label={t('storyCampaigns.save')}
-          loading={save.isPending}
-          disabled={!loaded || busy}
-          onPress={onSave}
-        />
+        {!readOnly && (
+          <SheetButton
+            testID="campaign-save"
+            label={t('storyCampaigns.save')}
+            loading={save.isPending}
+            disabled={!loaded || busy}
+            onPress={onSave}
+          />
+        )}
         {!isNew && (
           <SheetButton
             testID="campaign-remove"

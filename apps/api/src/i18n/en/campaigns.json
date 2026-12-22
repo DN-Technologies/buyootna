@@ -11,5 +11,12 @@
   "invalidListing": "Invalid listing",
   "invalidStart": "Invalid campaign start date",
   "invalidEnd": "Invalid campaign end date",
-  "invalidCampaign": "Invalid campaign"
+  "invalidCampaign": "Invalid campaign",
+  "notAllowed": "This can't be done to the campaign in its current state",
+  "ended": "The campaign's end date has passed, change it first",
+  "readOnly": "The campaign is archived and can't be changed",
+  "completed": "This campaign has ended, choose another one",
+  "paused": "The campaign is paused: resume it first, or schedule the story",
+  "changed": "The campaign's state changed, refresh and try again",
+  "invalidAction": "Invalid action"
 }

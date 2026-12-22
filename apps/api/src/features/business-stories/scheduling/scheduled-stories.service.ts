@@ -151,11 +151,13 @@ export class ScheduledStoriesService {
       await requirePriceDrop(this.prisma, dto.propertyId, identityId, now);
     }
     const investment = await investmentOf(this.prisma, dto, identityId);
-    // E1: kept on the story now; it goes live in the campaign
-    const campaignId = await campaignFor(
+    // E1: kept on the story now; it goes live in the campaign. A paused
+    // campaign (E3) holds it until it resumes
+    const campaign = await campaignFor(
       this.prisma,
       dto.campaignId,
       identityId,
+      'scheduled',
     );
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
@@ -203,7 +205,12 @@ export class ScheduledStoriesService {
           height: check.height,
           durationMs: check.durationMs,
           caption: dto.caption?.trim() || null,
-          ...(campaignId ? { campaignId } : {}),
+          ...(campaign
+            ? {
+                campaignId: campaign.id,
+                ...(campaign.paused ? { campaignPausedAt: now } : {}),
+              }
+            : {}),
         },
       });
       if (result.count === 0) return 0;

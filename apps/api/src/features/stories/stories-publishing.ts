@@ -211,11 +211,8 @@ export class StoriesPublishing {
     // B8: the price is the ad's own; only the rent is the author's
     const investment = await investmentOf(this.prisma, dto, identityId);
     // E1: one of its own campaigns, not archived
-    const campaignId = await campaignFor(
-      this.prisma,
-      dto.campaignId,
-      identityId,
-    );
+    const campaignId =
+      (await campaignFor(this.prisma, dto.campaignId, identityId))?.id ?? null;
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
@@ -437,6 +434,13 @@ export async function activateStory(
     },
   });
   if (result.count === 0) return 0;
+  // E3: its campaign was paused meanwhile: held with the rest of it
+  if (p.campaignId) {
+    await tx.story.updateMany({
+      where: { id, campaign: { status: 'PAUSED' } },
+      data: { campaignPausedAt: now },
+    });
+  }
   if (p.poll) {
     await tx.storyPoll.create({
       data: {
