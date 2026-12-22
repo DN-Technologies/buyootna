@@ -227,6 +227,94 @@ describe('StoriesService: publishing with Business Stories', () => {
       expect(prisma.storyInvestment.create).not.toHaveBeenCalled();
     });
 
+    describe('«جولة فيديو» (B4)', () => {
+      const video = () => {
+        prisma.story.findUnique.mockResolvedValue(
+          pending({
+            mediaType: 'VIDEO',
+            mediaContentType: 'video/mp4',
+            posterKey: 'p.jpg',
+          }),
+        );
+        media.checkVideo.mockResolvedValue({
+          ok: true,
+          width: 1080,
+          height: 1920,
+          durationMs: 30_000,
+        });
+      };
+
+      it('writes the rooms sorted and trimmed, and drops the ones past the end', async () => {
+        video();
+        await service.publish(
+          STORY,
+          AUTHOR,
+          {
+            tour: {
+              chapters: [
+                { atMs: 20_000, label: ' المطبخ ' },
+                { atMs: 5_000, label: 'الصالة' },
+                { atMs: 45_000, label: 'السطح' },
+              ],
+            },
+          },
+          NOW,
+        );
+        expect(prisma.storyTour.create).toHaveBeenCalledWith({
+          data: {
+            storyId: STORY,
+            chapters: [
+              { atMs: 5_000, label: 'الصالة' },
+              { atMs: 20_000, label: 'المطبخ' },
+            ],
+          },
+        });
+      });
+
+      it('all past the end: no tour', async () => {
+        video();
+        await service.publish(
+          STORY,
+          AUTHOR,
+          { tour: { chapters: [{ atMs: 40_000, label: 'السطح' }] } },
+          NOW,
+        );
+        expect(prisma.storyTour.create).not.toHaveBeenCalled();
+      });
+
+      it('a photo story: refused before the file is checked', async () => {
+        await expect(
+          service.publish(
+            STORY,
+            AUTHOR,
+            { tour: { chapters: [{ atMs: 0, label: 'الصالة' }] } },
+            NOW,
+          ),
+        ).rejects.toThrow('الجولة متاحة لقصص الفيديو فقط');
+        expect(media.checkImage).not.toHaveBeenCalled();
+      });
+
+      it('two rooms less than a second apart: refused', async () => {
+        video();
+        await expect(
+          service.publish(
+            STORY,
+            AUTHOR,
+            {
+              tour: {
+                chapters: [
+                  { atMs: 1000, label: 'أ' },
+                  { atMs: 1500, label: 'ب' },
+                ],
+              },
+            },
+            NOW,
+          ),
+        ).rejects.toThrow(BadRequestException);
+        expect(media.checkVideo).not.toHaveBeenCalled();
+      });
+    });
+
     it('no figures: none written (B8)', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyInvestment.create).not.toHaveBeenCalled();

@@ -63,6 +63,7 @@ function setup() {
     storyPoll: { create: jest.fn() },
     storyPriceDrop: { create: jest.fn() },
     storyInvestment: { create: jest.fn() },
+    storyTour: { create: jest.fn() },
     storyAudienceMember: { createMany: jest.fn() },
   };
   const prisma = {
@@ -166,6 +167,19 @@ describe('StorySchedulerService.publishOne (F3)', () => {
     });
     expect(tx.storyInvestment.create).toHaveBeenCalledWith({
       data: { storyId: 'st1', annualRent: 6000 },
+    });
+  });
+
+  it('writes the tour it was scheduled with (B4)', async () => {
+    const { tx, prisma, service } = setup();
+    const tour = [
+      { atMs: 0, label: 'المدخل' },
+      { atMs: 5000, label: 'الصالة' },
+    ];
+    prisma.story.findUnique.mockResolvedValue(due({}, { tour }));
+    await expect(service.publishOne(claim, NOW)).resolves.toBe('published');
+    expect(tx.storyTour.create).toHaveBeenCalledWith({
+      data: { storyId: 'st1', chapters: tour },
     });
   });
 

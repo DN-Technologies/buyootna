@@ -148,7 +148,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. A request appears in chat and leads; accepting blocks the slot for others.
 16. L · 17. Availability model: weekly hours per business, the business accepts each booking (owner, decisions 30–31).
 
-### B4 · Property video tours
+### B4 · Property video tours · ✅ Done (decisions 87–90 replace points 5, 8 and 9 where they differ)
 1. B4 · 2. Video tour (جولة فيديو)
 3. Richer video with room chapters.
 4. As a biz I mark «الصالة 0:05، المطبخ 0:20»; as a customer I jump between rooms.

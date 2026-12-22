@@ -37,6 +37,8 @@ export interface ScheduleOptions {
   // B8: the rent a year, worked out when scheduled (the ad is checked again
   // at publish: still the author's live sale ad)
   investment?: { annualRent: number };
+  // B4: the video's rooms, inside its length
+  tour?: { atMs: number; label: string }[];
   // B7: when it goes live, a public copy is added for this many hours later
   earlyAccessHours?: PublishStoryDto['earlyAccessHours'];
 }
@@ -60,6 +62,8 @@ export interface ScheduledStoryDto {
   priceDrop: boolean;
   // B8: it has «فرصة استثمارية» figures
   investment: boolean;
+  // B4: it has «جولة فيديو» chapters
+  tour: boolean;
   // B7: it goes live with «وصول مبكر» (a copy for everyone follows)
   earlyAccess: boolean;
   // B7: it is the public copy of an early-access story

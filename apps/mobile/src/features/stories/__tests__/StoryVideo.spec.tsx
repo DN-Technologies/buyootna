@@ -130,4 +130,14 @@ describe('StoryVideo', () => {
     await screen.unmount();
     expect(mockPlayer.listeners).toHaveLength(0);
   });
+
+  // Business Stories B4: a tour's room
+  it('a jump moves the video there, only when asked', async () => {
+    const screen = await render(<StoryVideo {...props} seek={{ ms: 0, key: 0 }} />);
+    mockPlayer.currentTime = 5;
+    await screen.rerender(<StoryVideo {...props} seek={{ ms: 0, key: 0 }} />);
+    expect(mockPlayer.currentTime).toBe(5);
+    await screen.rerender(<StoryVideo {...props} seek={{ ms: 12_000, key: 1 }} />);
+    expect(mockPlayer.currentTime).toBe(12);
+  });
 });

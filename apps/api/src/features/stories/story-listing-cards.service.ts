@@ -3,8 +3,12 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BUSINESS_STORIES_FLAG } from '../business-stories/business-stories.flag';
 import { investmentYield } from '../business-stories/investment/investment.rules';
+import { chaptersOf } from '../business-stories/tours/tour.rules';
 import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
-import type { StoryPropertyLinkDto } from './dto/story-response.dto';
+import type {
+  StoryPropertyLinkDto,
+  StoryTourViewDto,
+} from './dto/story-response.dto';
 
 /**
  * Business Stories B1: the listing card on a story (price, size, rooms),
@@ -32,6 +36,7 @@ export class StoryListingCardsService {
       return answer;
     }
     await this.fillClosed(answer);
+    await this.fillTours(answer);
     const links = collectPropertyLinks(answer).filter((link) => !link.closed);
     if (links.length === 0) return answer;
 
@@ -56,6 +61,25 @@ export class StoryListingCardsService {
     await this.fillPriceDrops(answer, now);
     await this.fillInvestments(answer);
     return answer;
+  }
+
+  /** B4 «جولة فيديو»: a video story's rooms, one query for the answer. */
+  private async fillTours(answer: unknown): Promise<void> {
+    const stories = collectStories(answer).filter(
+      (s) => s.mediaType === 'VIDEO',
+    );
+    if (stories.length === 0) return;
+    const rows = await this.prisma.storyTour.findMany({
+      where: { storyId: { in: [...new Set(stories.map((s) => s.id))] } },
+      select: { storyId: true, chapters: true },
+    });
+    const byStory = new Map(
+      rows.map((r) => [r.storyId, chaptersOf(r.chapters)]),
+    );
+    for (const story of stories) {
+      const chapters = byStory.get(story.id);
+      if (chapters?.length) story.tour = { chapters };
+    }
   }
 
   /**
@@ -161,7 +185,9 @@ export class StoryListingCardsService {
 interface StoryNode {
   id: string;
   expiresAt: string;
+  mediaType?: 'IMAGE' | 'VIDEO';
   property: StoryPropertyLinkDto | null;
+  tour?: StoryTourViewDto;
 }
 
 /** Every story in an answer, whatever its nesting. */

@@ -185,10 +185,14 @@ model StoryInvestment { storyId String @id; annualRent Float; createdAt DateTime
 // price: the linked ad's, live; yieldPct: worked out on every read (decision 82)
 ```
 
-### B4 / F4
+### B4 (built, migration `20261222200000_story_tour`)
+```prisma
+model StoryTour { storyId String @id; chapters Json /* [{ atMs, label }] sorted */; createdAt DateTime @default(now()) }
+```
+
+### F4
 ```prisma
 // on Story: overlay Json?   // { template, title, priceTag, tags[] }
-// on Story: chapters Json?  // [{ atMs, label }] for video tours
 model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?; key String; name String; overlay Json; createdAt DateTime @default(now()) }
 // businessIdentityId null = built-in
 ```

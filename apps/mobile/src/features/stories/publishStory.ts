@@ -98,6 +98,8 @@ export async function publishStory(
     earlyAccessHours?: number;
     // Business Stories B8 «فرصة استثمارية»: the expected rent (a sale ad)
     investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
+    // Business Stories B4 «جولة فيديو»: times in the uploaded video
+    tour?: { chapters: { atMs: number; label: string }[] };
     // Business Stories F3 «جدولة»: uploaded now, published then (ISO)
     publishAt?: string;
   },
@@ -115,6 +117,7 @@ export async function publishStory(
     ...(details.priceDrop ? { priceDrop: true } : {}),
     ...(details.earlyAccessHours ? { earlyAccessHours: details.earlyAccessHours } : {}),
     ...(details.investment ? { investment: details.investment } : {}),
+    ...(details.tour?.chapters.length ? { tour: details.tour } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];

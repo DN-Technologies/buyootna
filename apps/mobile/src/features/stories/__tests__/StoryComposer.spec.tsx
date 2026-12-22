@@ -579,6 +579,12 @@ describe('StoryComposer', () => {
       });
     });
 
+    it('a photo has no tour (B4)', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.queryByTestId('composer-tour-chip')).toBeNull();
+    });
+
     it('linking another ad drops the figures', async () => {
       const screen = await renderComposer();
       await pick(screen);
@@ -718,6 +724,70 @@ describe('StoryComposer', () => {
       const screen = await renderComposer();
       await pick(screen);
       expect(screen.getByTestId('composer-video-size')).toHaveTextContent('8.0 MB');
+    });
+
+    // Business Stories B4 «جولة فيديو»
+    describe('a tour', () => {
+      afterEach(() => {
+        mockStoriesOn = false;
+        useStoryUploadStore.getState().discard();
+      });
+
+      it('offered on a video with the flag on; its stops go with the story', async () => {
+        mockStoriesOn = true;
+        const screen = await renderComposer();
+        await pick(screen);
+        expect(screen.getByTestId('composer-tour-chip')).toBeTruthy();
+        expect(screen.getByText('جولة')).toBeTruthy();
+        await act(async () => {
+          fireEvent.changeText(screen.getByTestId('tour-editor-name'), 'الصالة');
+        });
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('tour-editor-add'));
+        });
+        expect(screen.getByTestId('tour-editor-row-0')).toBeTruthy();
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('tour-editor-save'));
+        });
+        expect(screen.getByText('جولة: محطة واحدة')).toBeTruthy();
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('composer-publish'));
+        });
+        await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+        expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({
+          tour: { chapters: [{ atMs: 0, label: 'الصالة' }] },
+        });
+      });
+
+      it('✕ on the chip takes the tour off', async () => {
+        mockStoriesOn = true;
+        const screen = await renderComposer();
+        await pick(screen);
+        await act(async () => {
+          fireEvent.changeText(screen.getByTestId('tour-editor-name'), 'المطبخ');
+        });
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('tour-editor-add'));
+        });
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('tour-editor-save'));
+        });
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('composer-tour-clear'));
+        });
+        await act(async () => {
+          await fireEvent.press(screen.getByTestId('composer-publish'));
+        });
+        await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+        expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({});
+      });
+
+      it('not offered with the flag off', async () => {
+        const screen = await renderComposer();
+        await pick(screen);
+        expect(screen.queryByTestId('composer-tour-chip')).toBeNull();
+        expect(screen.queryByTestId('tour-editor')).toBeNull();
+      });
     });
 
     it('publishes the video with its poster', async () => {

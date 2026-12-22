@@ -12,6 +12,8 @@ interface StoryMediaProps {
   // The story clock is running: a video plays
   playing: boolean;
   restartKey: number;
+  // Business Stories B4: a jump to a tour's room
+  seek?: { ms: number; key: number } | null;
   loaded: boolean;
   failed: boolean;
   onReady: () => void;
@@ -24,6 +26,7 @@ export default function StoryMedia({
   story,
   playing,
   restartKey,
+  seek,
   loaded,
   failed,
   onReady,
@@ -43,6 +46,7 @@ export default function StoryMedia({
           posterUrl={story.posterUrl}
           playing={playing}
           restartKey={restartKey}
+          seek={seek}
           onReady={() => {
             void rememberStoryFiles(story);
             onReady();

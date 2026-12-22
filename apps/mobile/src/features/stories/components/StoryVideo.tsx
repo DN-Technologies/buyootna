@@ -15,6 +15,8 @@ interface StoryVideoProps {
   playing: boolean;
   // Bumped when the same story starts over
   restartKey: number;
+  // Business Stories B4: a jump to a tour's room (a new key each time)
+  seek?: { ms: number; key: number } | null;
   onReady: () => void;
   // Waiting for the network: the clock stops until it is ready again
   onWaiting: () => void;
@@ -33,6 +35,7 @@ export default function StoryVideo({
   posterUrl,
   playing,
   restartKey,
+  seek,
   onReady,
   onWaiting,
   onError,
@@ -108,6 +111,18 @@ export default function StoryVideo({
       // Released while the story closes
     }
   }, [player, restartKey]);
+
+  const seekKey = seek?.key ?? 0;
+  const firstSeek = useRef(seekKey);
+  useEffect(() => {
+    if (!seek || seekKey === firstSeek.current) return;
+    try {
+      player.currentTime = seek.ms / 1000;
+    } catch {
+      // Released while the story closes
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new jump
+  }, [player, seekKey]);
 
   return (
     <>

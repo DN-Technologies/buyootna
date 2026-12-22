@@ -7,6 +7,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import StoryPollSticker from '@/features/business-stories/polls/StoryPollSticker';
+import TourChapterChips from '@/features/business-stories/tours/TourChapterChips';
 import { useBlockFlow } from '@/shared/hooks/blocks/useBlocks';
 import { shareProfile } from '@/shared/utils/helpers/shareProfile';
 
@@ -22,6 +23,7 @@ import {
 } from '../hooks/useStoryViewerSource';
 import { purgeExpiredStoryFiles } from '../storyCache';
 import { releasePreloadedStoryVideo } from '../storyVideoPreload';
+import { STORY_VIDEO_FALLBACK_MS } from '../storyViewerConstants';
 import type { StoryAuthorType } from '../types';
 import StoryFooter from './StoryFooter';
 import StoryMedia from './StoryMedia';
@@ -197,6 +199,7 @@ export default function StoryViewer({
             story={current}
             playing={playback.running}
             restartKey={playback.restart}
+            seek={playback.seek}
             loaded={playback.loaded}
             failed={playback.failed}
             onReady={playback.onMediaReady}
@@ -220,6 +223,18 @@ export default function StoryViewer({
             onMenuTop={chrome.setMenuTop}
           />
 
+          {/* Business Stories B4: a video tour's rooms, under the header */}
+          {current.mediaType === 'VIDEO' && !!current.tour?.chapters.length && (
+            <View className="pt-2" pointerEvents="box-none">
+              <TourChapterChips
+                key={current.id}
+                chapters={current.tour.chapters}
+                progress={progress}
+                durationMs={current.durationMs ?? STORY_VIDEO_FALLBACK_MS}
+                onSeek={playback.seekTo}
+              />
+            </View>
+          )}
           {/* Business Stories B2: the story's poll, over the story's middle */}
           <View className="flex-1 justify-center px-8" pointerEvents="box-none">
             {poll && (

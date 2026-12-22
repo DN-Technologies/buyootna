@@ -103,6 +103,16 @@ describe('StoriesController', () => {
     expect(stories.publish).not.toHaveBeenCalled();
   });
 
+  it('a video tour needs the business-stories flag for the account (B4)', async () => {
+    flags.isEnabled.mockResolvedValue(false);
+    await expect(
+      controller.publish(reqUser, 'story-1', {
+        tour: { chapters: [{ atMs: 0, label: 'الصالة' }] },
+      }),
+    ).rejects.toThrow(BadRequestException);
+    expect(stories.publish).not.toHaveBeenCalled();
+  });
+
   it('investment figures need the business-stories flag for the account (B8)', async () => {
     flags.isEnabled.mockResolvedValue(false);
     await expect(

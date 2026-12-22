@@ -11,11 +11,14 @@ export function useStoryTimer({
   running,
   resetKey,
   onDone,
+  seek,
 }: {
   durationMs: number;
   running: boolean;
   resetKey: string;
   onDone: () => void;
+  // Business Stories B4: jump to `ms` (a new `key` each time)
+  seek?: { ms: number; key: number } | null;
 }): Animated.Value {
   const progress = useRef(new Animated.Value(0)).current;
   const elapsed = useRef(0);
@@ -30,6 +33,20 @@ export function useStoryTimer({
     progress.stopAnimation();
     progress.setValue(0);
   }, [resetKey, progress]);
+
+  // A jump (a tour's room): the clock goes on from there. Declared before
+  // the running effect, so it starts again from the new time
+  const seekKey = seek?.key ?? 0;
+  const firstSeek = useRef(seekKey);
+  useEffect(() => {
+    if (!seek || seekKey === firstSeek.current) return;
+    const ms = Math.min(Math.max(0, seek.ms), durationMs);
+    elapsed.current = ms;
+    startedAt.current = null;
+    progress.stopAnimation();
+    progress.setValue(durationMs > 0 ? ms / durationMs : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new jump
+  }, [seekKey]);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -50,7 +67,7 @@ export function useStoryTimer({
         startedAt.current = null;
       }
     };
-  }, [running, durationMs, resetKey, progress]);
+  }, [running, durationMs, resetKey, progress, seekKey]);
 
   return progress;
 }

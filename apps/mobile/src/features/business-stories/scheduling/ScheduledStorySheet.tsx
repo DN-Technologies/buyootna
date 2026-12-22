@@ -7,6 +7,7 @@ import { EARLY_ACCESS_TEXT } from '@/features/business-stories/earlyAccess/strin
 import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings';
 import ClientSheet, { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import type { ScheduledStory } from '@/shared/api/storySchedule.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -34,6 +35,7 @@ function extras(story: ScheduledStory): string | null {
     story.questions && SCHEDULE_TEXT.withQuestions,
     story.priceDrop && SCHEDULE_TEXT.withPriceDrop,
     story.investment && INVESTMENT_TEXT.withInvestment,
+    story.tour && t('storyTour.withTour'),
   ].filter(Boolean);
   return parts.length ? parts.join(' · ') : null;
 }

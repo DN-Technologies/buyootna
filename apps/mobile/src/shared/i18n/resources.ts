@@ -29,6 +29,7 @@ import arReport from './ar/report.json';
 import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
 import arSettings from './ar/settings.json';
+import arStoryTour from './ar/storyTour.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -61,6 +62,7 @@ import enReport from './en/report.json';
 import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
 import enSettings from './en/settings.json';
+import enStoryTour from './en/storyTour.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -71,6 +73,7 @@ export const ar = {
   auth: arAuth,
   avatarPill: arAvatarPill,
   chat: arChat,
+  storyTour: arStoryTour,
   common: arCommon,
   discover: arDiscover,
   company: arCompany,
@@ -106,6 +109,7 @@ export const en = {
   auth: enAuth,
   avatarPill: enAvatarPill,
   chat: enChat,
+  storyTour: enStoryTour,
   common: enCommon,
   discover: enDiscover,
   company: enCompany,

@@ -23,6 +23,7 @@ import {
 } from '../audience/story-audience.resolver';
 import { assertEarlyAccess } from '../early-access/early-access';
 import { investmentOf } from '../investment/investment.rules';
+import { forVideoMs, normalizeChapters } from '../tours/tour.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
   type RescheduleStoryDto,
@@ -128,10 +129,12 @@ export class ScheduledStoriesService {
     }
     if (story.expiresAt <= now) throw uploadExpired();
     const publishAt = checkPublishAt(dto.publishAt, now);
+    const chapters = normalizeChapters(dto.tour?.chapters, story.mediaType);
     assertCleanContent(
       dto.caption,
       dto.poll?.question,
       ...(dto.poll?.options ?? []),
+      ...(chapters ?? []).map((c) => c.label),
     );
 
     // Everything publish would refuse, refused now (and checked again at
@@ -159,6 +162,7 @@ export class ScheduledStoriesService {
     }
 
     const check = await this.stories.verifyUploadedMedia(story, now);
+    const tour = forVideoMs(chapters, check.durationMs);
     const options: ScheduleOptions = {
       ...(dto.propertyId ? { propertyId: dto.propertyId, listingActive } : {}),
       ...(dto.audience && dto.audience.mode !== 'EVERYONE'
@@ -168,6 +172,7 @@ export class ScheduledStoriesService {
       ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(dto.priceDrop ? { priceDrop: true } : {}),
       ...(investment ? { investment } : {}),
+      ...(tour ? { tour } : {}),
       ...(dto.earlyAccessHours
         ? { earlyAccessHours: dto.earlyAccessHours }
         : {}),
@@ -403,6 +408,7 @@ export class ScheduledStoriesService {
       questions: !!options.questionsEnabled,
       priceDrop: !!options.priceDrop,
       investment: !!options.investment,
+      tour: !!options.tour?.length,
       earlyAccess: !!options.earlyAccessHours,
       publicCopy: !!row.earlyAccessOfId,
       failure: waiting ? null : failureOf(row.failureReason),

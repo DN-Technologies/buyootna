@@ -69,6 +69,8 @@ export function useStoryPlayback({
 
   const [position, setPosition] = useState<StoryPosition | null>(null);
   const [restart, setRestart] = useState(0);
+  // Business Stories B4: a jump to a tour's room (the clock and the video)
+  const [seek, setSeek] = useState<{ ms: number; key: number } | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [retried, setRetried] = useState(false);
@@ -166,6 +168,7 @@ export function useStoryPlayback({
     running,
     resetKey: `${current?.id ?? ''}:${restart}`,
     onDone: () => position && go(nextStory(position, counts)),
+    seek,
   });
 
   // Counts as viewed after a second on screen (a video: a second played)
@@ -243,6 +246,8 @@ export function useStoryPlayback({
     failed,
     running,
     progress,
+    seek,
+    seekTo: (ms: number) => setSeek((s) => ({ ms, key: (s?.key ?? 0) + 1 })),
     onMediaReady: () => setLoaded(true),
     onMediaWaiting: () => setLoaded(false),
     onMediaError,

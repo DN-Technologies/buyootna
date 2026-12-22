@@ -1,6 +1,7 @@
 // The Stories API's shapes (apps/api/src/features/stories/dto)
 
 import type { InvestmentFigures } from '@/features/business-stories/investment/investment';
+import type { TourChapter } from '@/features/business-stories/tours/tour';
 
 export type StoryAuthorType = 'COMPANY' | 'OFFICE';
 
@@ -43,6 +44,8 @@ export interface StoryPropertyLink {
 
 export interface ViewerStory {
   id: string;
+  // Business Stories B4 «جولة فيديو»: a video's rooms, sorted by time
+  tour?: { chapters: TourChapter[] };
   mediaType: 'IMAGE' | 'VIDEO';
   // Signed, short-lived (15 minutes at most)
   mediaUrl: string;

@@ -1,0 +1,18 @@
+{
+  "chip": "Tour",
+  "chipOn_one": "Tour: 1 stop",
+  "chipOn_other": "Tour: {{count}} stops",
+  "remove": "Remove the tour",
+  "title": "Video tour",
+  "hint": "Drag along the bar to where each room starts, type its name, then add it. Viewers see the stops and jump between them.",
+  "nameLabel": "Stop name",
+  "namePlaceholder": "For example: Living room",
+  "add": "Add a stop at {{at}}",
+  "save": "Save the tour",
+  "empty": "No stops added yet",
+  "removeChapter": "Delete {{label}}",
+  "tooMany": "You can add 12 stops at most",
+  "tooClose": "There's a stop at this time; move the bar at least a second",
+  "withTour": "Video tour",
+  "jumpTo": "Go to {{label}}"
+}
