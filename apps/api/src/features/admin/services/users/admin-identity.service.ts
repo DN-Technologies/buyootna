@@ -13,6 +13,8 @@ import { AdminUpdateIdentityStatusDto } from '../../dto/admin-update-identity-st
 import { AdminRequestIdentityEditDto } from '../../dto/admin-request-identity-edit.dto';
 import { identityVerificationDecisionTemplate } from '../../../../core/mail/templates/identity-verification-decision.template';
 import { identityEditRequestedTemplate } from '../../../../core/mail/templates/identity-edit-requested.template';
+import { textIn } from '../../../../core/mail/email-language';
+import { userLanguage } from '../../../../core/i18n/user-language';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 import { grantTrialIfNew } from '../../../company-subscriptions/company-subscription.rules';
 import { VerificationReviewService } from '../../../identities/verification/verification-review.service';
@@ -167,12 +169,16 @@ export class AdminIdentityService {
     }
 
     if (dto.notifyEmail !== false && identity.user.email) {
+      // In the language of the user's app, not the admin's
+      const lng = await userLanguage(this.prisma, identity.userId);
+      const tx = textIn(lng);
       await this.sendMailBestEffort({
         to: identity.user.email,
-        subject: title,
+        subject: tx(title),
         html: identityVerificationDecisionTemplate({
-          userName: identity.user.name || 'مستخدم بيوتنا',
+          userName: identity.user.name || tx('مستخدم بيوتنا'),
           identityLabel,
+          lng,
           approved: dto.status === 'APPROVED',
           reason: dto.status === 'REJECTED' ? dto.reason : undefined,
         }),
@@ -270,13 +276,16 @@ export class AdminIdentityService {
     }
 
     if (dto.notifyEmail !== false && identity.user.email) {
+      const lng = await userLanguage(this.prisma, identity.userId);
+      const tx = textIn(lng);
       await this.sendMailBestEffort({
         to: identity.user.email,
-        subject: `مطلوب تعديل على بيانات ${identityLabel}`,
+        subject: tx(`مطلوب تعديل على بيانات ${identityLabel}`),
         html: identityEditRequestedTemplate({
-          userName: identity.user.name || 'مستخدم بيوتنا',
+          userName: identity.user.name || tx('مستخدم بيوتنا'),
           identityLabel,
           notes,
+          lng,
         }),
       });
     }

@@ -122,6 +122,14 @@ most screens are still Arabic only and the choice is behind the
   notifications stay Arabic; `GET /notifications` answers an English app in
   English. Push texts live in `src/i18n/*/push.json`. Chat pushes (a name and
   what was typed) are not translated.
+- **Emails and the code SMS**: the request's language is also in the
+  request context (`currentRequestLanguage()`, core/observability), so an
+  OTP subject, the code SMS (`smsCodeBody`, and Twilio Verify's `locale`) and
+  the new-device email follow the app that asked. What an admin's action
+  sends (the verification emails) uses the recipient's language instead:
+  `userLanguage()` (core/i18n), from their last-used device. Templates keep
+  their Arabic and wrap it in `textIn(lng)`; `emailLayout()` turns them left
+  to right. Texts: `src/i18n/*/email.json`, `sms.json`.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
