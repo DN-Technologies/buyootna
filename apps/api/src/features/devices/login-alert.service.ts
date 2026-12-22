@@ -2,6 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Session } from '@prisma/client';
 import { MailService } from '../../core/mail/mail.service';
 import { newDeviceLoginTemplate } from '../../core/mail/templates/new-device-login.template';
+import { textIn } from '../../core/mail/email-language';
+import { currentRequestLanguage } from '../../core/observability/request-context';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PushService } from '../../core/push/push.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -81,13 +83,20 @@ export class LoginAlertService {
     );
 
     if (user.email) {
+      // In the language of the app that just logged in
+      const lng = currentRequestLanguage();
+      const tx = textIn(lng);
       await this.mailService.sendMail({
         to: user.email,
-        subject: 'تسجيل دخول جديد إلى حسابك في بيوتنا',
+        subject: tx('تسجيل دخول جديد إلى حسابك في بيوتنا'),
         html: newDeviceLoginTemplate({
-          userName: user.name || 'مستخدم بيوتنا',
+          userName: user.name || tx('مستخدم بيوتنا'),
           deviceName: newSession.deviceName,
-          loginTime,
+          loginTime:
+            lng === 'en'
+              ? newSession.createdAt.toLocaleString('en-GB', LOGIN_TIME_FORMAT)
+              : loginTime,
+          lng,
           location: newSession.location,
           ipAddress: newSession.ipAddress,
         }),

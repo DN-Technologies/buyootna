@@ -10,6 +10,10 @@ model Plan {
   discountText   String?
   badge          String?
   features       String[] // Postgres array
+  // The name in English for an English app (admin-edited); empty: the
+  // Arabic through the src/i18n lookup, else as written. Feature lines are
+  // built from the numbers, so the lookup covers them (plans.json)
+  nameEn         String?
   color          String         @default("#15304D")
   sortOrder      Int            @default(0)
   isActive       Boolean        @default(true)

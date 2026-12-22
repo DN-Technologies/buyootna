@@ -1,0 +1,16 @@
+{
+  "deleted": "The alert was deleted",
+  "notFound": "The alert doesn't exist or was deleted",
+  "invalidType": "Invalid alert type",
+  "governorateRequired": "The governorate is required",
+  "invalidListingType": "Invalid ad type",
+  "rentNumber": "The rent must be a number",
+  "roomsInteger": "The number of rooms must be a whole number",
+  "bathroomsInteger": "The number of bathrooms must be a whole number",
+  "floorsInteger": "The number of floors must be a whole number",
+  "amenitiesList": "The amenities must be a list",
+  "amenityText": "Each amenity must be text",
+  "invalidStartDate": "Invalid start date",
+  "invalidEndDate": "Invalid end date",
+  "activeBoolean": "The alert status must be true or false"
+}

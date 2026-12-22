@@ -6598,5 +6598,40 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "feat/official-reserved-names",
     },
+    {
+      id: "mobile-dropdown-android-all-options",
+      title: {
+        en: "Dropdowns show every option on Android",
+        ar: "القوائم المنسدلة تُظهر كل الخيارات على أندرويد",
+      },
+      priority: "P1",
+      story: {
+        en: "QA (Android): in «تقديم طلب سعر» the «مجال التخصص» list showed only its first 5 options and didn't scroll; the same in the companies screens. Android sends no touches to a view drawn outside its parent, and the list hung below its field. On Android the open list now sits in the page with every option, pushing the fields after it down, and the screen or sheet scrolls it. iOS is unchanged: the list still opens over the next fields. The fix is in the shared dropdown (InlineDropdown), so the request form, the quote request sheet, the company filter, the area pickers and the alert forms all get it.",
+        ar: "ملاحظة الجودة (أندرويد): في «تقديم طلب سعر» كانت قائمة «مجال التخصص» تُظهر أول 5 خيارات فقط ولا تتمرر؛ وكذلك في شاشات الشركات. أندرويد لا يرسل اللمس إلى عنصر مرسوم خارج حدود العنصر الذي يحتويه، والقائمة كانت معلقة تحت حقلها. صارت القائمة المفتوحة على أندرويد داخل الصفحة بكل خياراتها، فتدفع الحقول التي بعدها إلى الأسفل، وتتمرر الشاشة أو اللوحة بها. ولا تغيير على iOS: ما زالت القائمة تُفتح فوق الحقول التالية. والإصلاح في القائمة المنسدلة المشتركة (InlineDropdown)، فيشمل نموذج الطلب ولوحة طلب عرض السعر وفلتر الشركات ومنتقيات المناطق ونماذج التنبيهات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Android: «مجال التخصص» in «تقديم طلب سعر» shows every specialty, the last one included, and each can be chosen.",
+          "Android: the same in a company's «طلب عرض سعر» sheet and the companies filter, and in the area list.",
+          "iOS: the lists open over the next fields as before.",
+        ],
+        ar: [
+          "أندرويد: «مجال التخصص» في «تقديم طلب سعر» يُظهر كل التخصصات حتى آخرها، ويمكن اختيار كل منها.",
+          "أندرويد: وكذلك في لوحة «طلب عرض سعر» لشركة وفلتر الشركات وقائمة المناطق.",
+          "iOS: تُفتح القوائم فوق الحقول التالية كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Android phone: open «تقديم طلب سعر», open «مجال التخصص», scroll to the last option and choose it; then open a company, «طلب عرض سعر», and do the same; then the companies filter.",
+          "Automated: InlineDropdown.spec.",
+        ],
+        ar: [
+          "هاتف أندرويد: افتح «تقديم طلب سعر» ثم «مجال التخصص»، وتمرر إلى آخر خيار واختره؛ ثم افتح شركة و«طلب عرض سعر» وكرر ذلك؛ ثم فلتر الشركات.",
+          "آلياً: InlineDropdown.spec.",
+        ],
+      },
+      updatedIn: "hotfix/request-picker-scroll",
+    },
   ],
 };

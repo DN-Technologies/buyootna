@@ -7,6 +7,7 @@ import {
 } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { isSlotUsable, slotBenefits } from './plan-slots.rules';
+import { planInLanguage } from '../../core/i18n/plan-language';
 
 export interface PublishOption {
   type: string;
@@ -37,7 +38,7 @@ export class PlansService {
    * «اعلان مميز» plan only carries featured ads' benefits.
    */
   async findAll(audience: PlanAudience = PlanAudience.INDIVIDUAL) {
-    return this.prisma.plan.findMany({
+    const plans = await this.prisma.plan.findMany({
       where: {
         isActive: true,
         audience,
@@ -60,6 +61,8 @@ export class PlansService {
         },
       },
     });
+    // In the app's language (admin English, else src/i18n plans.json)
+    return plans.map((plan) => planInLanguage(plan));
   }
 
   /**

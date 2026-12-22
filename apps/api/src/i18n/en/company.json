@@ -1,0 +1,58 @@
+{
+  "requests": {
+    "notFound": "Request not found",
+    "takenByOther": "Another company has already handled this request",
+    "cantFinish": "This request can't be finished",
+    "closed": "This request is closed",
+    "writeOffer": "Write the offer details or notes for the client",
+    "targetNotFound": "The company or office you chose was not found",
+    "targetUnavailable": "This company or office isn't taking requests right now",
+    "cantSendToSelf": "You can't send a request to yourself",
+    "cantSendToTarget": "You can't send a request to this company or office",
+    "noOfferToAccept": "There's no offer from a company to accept",
+    "actionNotAllowed": "This action can't be done on this request",
+    "offerNotFound": "Offer not found",
+    "chooseOffer": "Choose the offer"
+  },
+  "updateAppToSignUp": "Please update the app to finish signing up: signing up now needs a verification code sent to your email.",
+  "invoice": {
+    "itemNameRequired": "The item name is required",
+    "itemNameMax": "The item name must be at most 100 characters",
+    "invalidPrice": "Invalid price",
+    "pricePositive": "The price must be more than zero",
+    "invalidQty": "Invalid quantity",
+    "qtyMin": "The quantity must be at least 1",
+    "invalidRequest": "Invalid request",
+    "invalidClient": "Invalid client",
+    "clientNameRequired": "The client's name is required",
+    "clientNameMax": "The client's name must be at most 100 characters",
+    "titleRequired": "The invoice title is required",
+    "titleMax": "The invoice title must be at most 100 characters",
+    "warrantyMax": "The service warranty must be at most 50 characters",
+    "invalidIssueDate": "Invalid issue date",
+    "invalidDueDate": "Invalid due date",
+    "projectMax": "The project name must be at most 100 characters",
+    "locationMax": "The client's location must be at most 100 characters",
+    "itemsMin": "Add at least one item",
+    "invalidDiscount": "Invalid discount",
+    "discountPositive": "The discount must be more than zero"
+  },
+  "services": {
+    "invalidType": "Invalid service type",
+    "typeMax": "The service type must be at most 60 characters",
+    "descriptionMax": "The description must be at most 100 characters",
+    "specialtyMax": "The specialty must be at most 60 characters",
+    "typesMin": "Choose at least one service type",
+    "typesMax": "Too many service types",
+    "typesUnique": "A service type can't be repeated",
+    "titleMax": "The service title must be at most 100 characters",
+    "visibleBoolean": "The visibility must be true or false"
+  },
+  "projects": {
+    "titleRequired": "The project title is required",
+    "titleMax": "The project title must be at most 100 characters",
+    "imagesMin": "Add at least one image",
+    "imagesMax": "You can add up to 3 images",
+    "invalidImageUrl": "Invalid image link"
+  }
+}

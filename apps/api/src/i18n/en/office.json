@@ -1,0 +1,12 @@
+{
+  "services": {
+    "titleRequired": "The service title is required",
+    "titleLength": "The service title must be 1 to 60 characters",
+    "descriptionRequired": "The service description is required",
+    "descriptionLength": "The service description must be 1 to {{max}} characters"
+  },
+  "officesOnlyPage": "This page is for real estate office accounts only",
+  "profileNotFound": "The office's profile was not found",
+  "servicesOfficesOnly": "Adding services is for real estate office accounts only",
+  "serviceAlreadyAdded": "This service is already added"
+}
