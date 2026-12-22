@@ -45,7 +45,7 @@ describe('AdminExportService', () => {
           registrationDate: '10/01/2026',
         },
       ],
-      meta: { total: 1, currentPage: 1, limit: 10000, totalPages: 1 },
+      meta: { total: 1, currentPage: 1, limit: 5000, totalPages: 1 },
       stats: { total: 1, active: 1, blocked: 0, suspended: 0 },
       counts: { all: 1, individual: 1, office: 0, company: 0 },
     };
@@ -58,7 +58,7 @@ describe('AdminExportService', () => {
       expect(adminUsersService.getUsers).toHaveBeenCalledWith({
         role: Role.INDIVIDUAL,
         page: 1,
-        limit: 10000,
+        limit: 5000,
       });
       expect(csv.startsWith('\uFEFF')).toBe(true);
       expect(csv).toContain('معرف الفرد');
@@ -78,7 +78,7 @@ describe('AdminExportService', () => {
       expect(customGetUsers).toHaveBeenCalledWith({
         role: Role.INDIVIDUAL,
         page: 1,
-        limit: 10000,
+        limit: 5000,
       });
       expect(adminUsersService.getUsers).not.toHaveBeenCalled();
       expect(csv.startsWith('\uFEFF')).toBe(true);
@@ -100,7 +100,7 @@ describe('AdminExportService', () => {
             registrationDate: '15/02/2026',
           },
         ],
-        meta: { total: 1, currentPage: 1, limit: 10000, totalPages: 1 },
+        meta: { total: 1, currentPage: 1, limit: 5000, totalPages: 1 },
         stats: { total: 1, active: 1, blocked: 0, suspended: 0 },
         counts: { all: 1, individual: 0, office: 0, company: 1 },
       });
@@ -109,6 +109,47 @@ describe('AdminExportService', () => {
 
       expect(csv).toContain('"شركة ""النور"" العقارية"');
       expect(csv).toContain('""'); // null email or phone escaped
+    });
+
+    it('opens a name like =HYPERLINK(...) as text, not a formula; phones stay as they are', async () => {
+      adminUsersService.getUsers.mockResolvedValue({
+        ...mockUsersData,
+        data: [
+          {
+            ...mockUsersData.data[0],
+            name: '=HYPERLINK("http://evil","اضغط")',
+            email: '@SUM(1+1)',
+            phone: '+96599993333',
+          },
+        ],
+      });
+
+      const csv = await service.exportUsersCsv({});
+
+      expect(csv).toContain(`"'=HYPERLINK(""http://evil"",""اضغط"")"`);
+      expect(csv).toContain(`"'@SUM(1+1)"`);
+      expect(csv).toContain('"+96599993333"');
+    });
+
+    it('refuses more than 5,000 accounts instead of cutting the file short', async () => {
+      adminUsersService.getUsers.mockResolvedValue({
+        ...mockUsersData,
+        meta: { total: 5001, currentPage: 1, limit: 5000, totalPages: 2 },
+      });
+
+      await expect(service.buildUsersCsv({})).rejects.toMatchObject({
+        response: { code: 'EXPORT_TOO_LARGE', total: 5001, max: 5000 },
+      });
+    });
+
+    it('exports exactly 5,000', async () => {
+      adminUsersService.getUsers.mockResolvedValue({
+        ...mockUsersData,
+        meta: { total: 5000, currentPage: 1, limit: 5000, totalPages: 1 },
+      });
+      await expect(service.buildUsersCsv({})).resolves.toMatchObject({
+        rowCount: 1,
+      });
     });
   });
 });

@@ -94,6 +94,18 @@ change. Flag it explicitly and be conservative about scope.
   token open `/admin` again (and skips the 2-step requirement). For a
   lock-out only; turn it back off at once.
 
+### Admin exports (since `feat/admin-safe-exports`)
+
+- Every CSV cell goes through `csvCell` (API:
+  `services/dashboard/csv-cell.ts`; portal: `apps/web/admin/src/lib/csv.ts`,
+  same rule): text starting with `= + - @`, tab or CR gets a leading `'`.
+  Don't build a CSV by joining strings.
+- Account data leaves the server only through `GET /admin/users/export`
+  (`users.export`, audited `USERS_EXPORTED` with filters and row count),
+  including the rows ticked in the table (`ids`). A synchronous export is at
+  most 5,000 rows (`EXPORT_MAX_ROWS`); more is refused with
+  `EXPORT_TOO_LARGE`, never cut short. List pages are at most 100 rows.
+
 ### The admin audit log (`AdminAuditEvent`)
 
 - Append-only: database triggers refuse UPDATE, DELETE and TRUNCATE, and

@@ -1869,5 +1869,48 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-two-step",
     },
+    {
+      id: "admin-safe-exports",
+      title: {
+        en: "Admin exports: formula-safe CSV, at most 5,000 rows, and ticked users exported through the audited export",
+        ar: "تصدير لوحة التحكم: ملفات CSV آمنة من الصيغ، و5,000 صف كحد أقصى، وتصدير المحددين عبر التصدير المسجَّل",
+      },
+      priority: "P0",
+      story: {
+        en: "Super Admin plan P0-6. Every CSV the admin downloads (users, verification requests, a user's invoices, requests and package history) is safe to open in Excel or Google Sheets: a cell starting with = + - @ opens as text with a leading ', so a name like =HYPERLINK(...) can't run. Phone numbers like +965… stay as they are. The users export (GET /admin/users/export, users.export permission, audited as USERS_EXPORTED with the filters and row count) refuses more than 5,000 matching accounts with «النتائج N حساباً، والحد للتصدير 5,000. ضيّق التصفية ثم صدّر.» rather than cutting the file short. «تصدير المحدد» in the users table used to build the file in the browser, with no permission check and no audit entry. It now goes through the same export with the ticked ids, so it needs users.export and is in سجل العمليات. The users list (GET /admin/users) returns at most 100 rows a page; a bigger list is an export.",
+        ar: "خطة الإدارة العليا P0-6. كل ملف CSV ينزّله المشرف (الحسابات، وطلبات التوثيق، وفواتير المستخدم وطلباته وسجل باقاته) آمن للفتح في Excel أو Google Sheets: الخلية التي تبدأ بـ = + - @ تُفتح نصاً مع ' في أولها، فلا يعمل اسم مثل =HYPERLINK(...). وأرقام الهواتف مثل +965… تبقى كما هي. وتصدير الحسابات (GET /admin/users/export، صلاحية users.export، ويُسجَّل USERS_EXPORTED مع التصفية وعدد الصفوف) يرفض أكثر من 5,000 حساب مطابق برسالة «النتائج N حساباً، والحد للتصدير 5,000. ضيّق التصفية ثم صدّر.» بدل أن يقطع الملف. و«تصدير المحدد» في جدول الحسابات كان يبني الملف في المتصفح بلا فحص صلاحية ولا قيد في السجل. والآن يمر بالتصدير نفسه مع المعرّفات المحددة، فيحتاج users.export ويظهر في سجل العمليات. وقائمة الحسابات (GET /admin/users) تعيد 100 صف كحد أقصى في الصفحة؛ والقائمة الأكبر تصدير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "A test user named =1+1 exports as '=1+1 and Excel shows the text, not 2.",
+          "Phone numbers in the export read +965… without a '.",
+          "An export of more than 5,000 accounts shows the «ضيّق التصفية» message and downloads nothing.",
+          "Tick two users › «تصدير المحدد»: the file has those two, and سجل العمليات shows «تصدير الحسابات» with their ids and 2 rows.",
+          "An admin without users.export can't use «تصدير المحدد» (403).",
+          "GET /admin/users?limit=101 answers 400; the users table (10 a page) works as before.",
+        ],
+        ar: [
+          "مستخدم تجريبي اسمه =1+1 يُصدَّر '=1+1 ويعرض Excel النص لا 2.",
+          "أرقام الهواتف في الملف تظهر +965… بلا '.",
+          "تصدير أكثر من 5,000 حساب يعرض رسالة «ضيّق التصفية» ولا ينزّل شيئاً.",
+          "حدد مستخدمَين ← «تصدير المحدد»: الملف فيه الاثنان، وسجل العمليات يعرض «تصدير الحسابات» بمعرّفاتهما و2 صف.",
+          "المشرف بلا صلاحية users.export لا يستطيع «تصدير المحدد» (403).",
+          "GET /admin/users?limit=101 يعيد 400؛ وجدول الحسابات (10 في الصفحة) يعمل كما كان.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: rename a test user to =1+1, export the users and open the file in Excel or Google Sheets.",
+          "Tick two users and export them; check سجل العمليات.",
+          "Automated: pnpm --filter api test -- admin (csv-cell, export cap, filter DTO).",
+        ],
+        ar: [
+          "على admin.dev: غيّر اسم مستخدم تجريبي إلى =1+1، وصدّر الحسابات وافتح الملف في Excel أو Google Sheets.",
+          "حدد مستخدمَين وصدّرهما؛ وراجع سجل العمليات.",
+          "آلياً: pnpm --filter api test -- admin (csv-cell وحد التصدير وDTO التصفية).",
+        ],
+      },
+      updatedIn: "feat/admin-safe-exports",
+    },
   ],
 };
