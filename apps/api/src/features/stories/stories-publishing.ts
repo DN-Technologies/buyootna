@@ -11,6 +11,11 @@ import {
   assertEarlyAccess,
 } from '../business-stories/early-access/early-access';
 import { investmentOf } from '../business-stories/investment/investment.rules';
+import {
+  forVideoMs,
+  normalizeChapters,
+  type TourChapter,
+} from '../business-stories/tours/tour.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
   assertMatchForListing,
@@ -191,10 +196,13 @@ export class StoriesPublishing {
       throw invalidMedia(story.failureReason, story.mediaType);
     }
     if (story.expiresAt <= now) throw uploadExpired();
+    // B4: a video's rooms, checked before the file is read
+    const chapters = normalizeChapters(dto.tour?.chapters, story.mediaType);
     assertCleanContent(
       dto.caption,
       dto.poll?.question,
       ...(dto.poll?.options ?? []),
+      ...(chapters ?? []).map((c) => c.label),
     );
 
     await assertCanPublish(this.prisma, identityId);
@@ -218,6 +226,8 @@ export class StoriesPublishing {
       : null;
 
     const check = await this.verifyUploadedMedia(story, now);
+    // Past the video's end: dropped (spec point 12)
+    const tour = forVideoMs(chapters, check.durationMs);
 
     const count = await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
@@ -233,6 +243,7 @@ export class StoriesPublishing {
         questionsEnabled: dto.questionsEnabled,
         drop,
         investment,
+        tour,
         audience,
         now,
       });
@@ -241,7 +252,7 @@ export class StoriesPublishing {
         await addPublicCopy(tx, this.media, {
           originalId: id,
           hours: dto.earlyAccessHours,
-          choices: { ...dto, investment },
+          choices: { ...dto, investment, tour },
           now,
         });
       }
@@ -399,6 +410,7 @@ export async function activateStory(
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
     investment?: { annualRent: number } | null;
+    tour?: TourChapter[] | null;
     audience: ResolvedAudience | null;
     now: Date;
   },
@@ -444,6 +456,14 @@ export async function activateStory(
   if (p.investment) {
     await tx.storyInvestment.create({
       data: { storyId: id, annualRent: p.investment.annualRent },
+    });
+  }
+  if (p.tour && p.tour.length > 0) {
+    await tx.storyTour.create({
+      data: {
+        storyId: id,
+        chapters: p.tour as unknown as Prisma.InputJsonValue,
+      },
     });
   }
   if (audience) {

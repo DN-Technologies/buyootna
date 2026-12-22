@@ -32,6 +32,8 @@ export interface ComposerChipsProps {
   earlyAccess?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
   // B8: «فرصة استثمارية» on a linked sale ad; opens the rent, ✕ = none
   investment?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
+  // B4: «جولة» on a video; opens the rooms, ✕ = none
+  tour?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
 }
 
 /**
@@ -56,6 +58,7 @@ export default function ComposerChips({
   schedule,
   earlyAccess,
   investment,
+  tour,
 }: ComposerChipsProps) {
   return (
     <>
@@ -161,6 +164,24 @@ export default function ComposerChips({
                   testID: 'composer-investment-clear',
                   label: INVESTMENT_TEXT.remove,
                   onPress: investment.onClear,
+                },
+              }
+            : {})}
+        />
+      )}
+      {tour && (
+        <ComposerChip
+          testID="composer-tour-chip"
+          icon="film"
+          label={tour.label}
+          onPress={tour.onPress}
+          disabled={busy}
+          {...(tour.on
+            ? {
+                onRemove: {
+                  testID: 'composer-tour-clear',
+                  label: t('storyTour.remove'),
+                  onPress: tour.onClear,
                 },
               }
             : {})}

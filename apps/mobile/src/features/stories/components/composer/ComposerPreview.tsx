@@ -62,6 +62,7 @@ export interface ComposerPreviewProps {
   schedule?: ComposerChipsProps['schedule'];
   earlyAccess?: ComposerChipsProps['earlyAccess'];
   investment?: ComposerChipsProps['investment'];
+  tour?: ComposerChipsProps['tour'];
 }
 
 /**
@@ -101,6 +102,7 @@ export default function ComposerPreview({
   schedule,
   earlyAccess,
   investment,
+  tour,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -169,6 +171,7 @@ export default function ComposerPreview({
           schedule={schedule}
           earlyAccess={earlyAccess}
           investment={investment}
+          tour={tour}
         />
         <ComposerBottomBar
           busy={busy}

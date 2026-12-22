@@ -63,6 +63,40 @@ describe('StoryViewer: video stories', () => {
       expect(screen.getByTestId('story-caption')).toHaveTextContent('caption s2');
     }, 30_000);
 
+    // Business Stories B4 «جولة فيديو»
+    it('a tour shows its rooms; a tap jumps the video and the clock there', async () => {
+      mockState.authors = [
+        author('a1', [
+          clip('v1', {
+            durationMs: 10_000,
+            tour: {
+              chapters: [
+                { atMs: 0, label: 'المدخل' },
+                { atMs: 8_000, label: 'السطح' },
+              ],
+            },
+          }),
+          story('s2'),
+        ]),
+      ];
+      const screen = await render(<StoryViewer authorId="a1" source="feed" />);
+      await ready();
+      expect(screen.getByTestId('story-tour-chips')).toBeTruthy();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('story-tour-chip-1'));
+      });
+      expect(mockState.video?.seek).toMatchObject({ ms: 8_000 });
+      // 2 s were left from 8 s: the next story comes after them
+      await act(() => jest.advanceTimersByTimeAsync(2_500));
+      expect(screen.getByTestId('story-caption')).toHaveTextContent('caption s2');
+    }, 30_000);
+
+    it('no tour, no rooms', async () => {
+      const screen = await render(<StoryViewer authorId="a1" source="feed" />);
+      await ready();
+      expect(screen.queryByTestId('story-tour-chips')).toBeNull();
+    });
+
     it('holding pauses the video with the clock', async () => {
       const screen = await render(<StoryViewer authorId="a1" source="feed" />);
       await ready();

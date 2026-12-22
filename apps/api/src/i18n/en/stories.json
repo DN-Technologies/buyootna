@@ -145,5 +145,12 @@
     "notASlot": "This time is not available",
     "taken": "This time is no longer available",
     "waiting": "You have a viewing request waiting for a reply"
+  },
+  "tour": {
+    "videoOnly": "A tour is for video stories only",
+    "tooMany": "12 stops at most",
+    "label": "A stop needs a name, 20 characters at most",
+    "time": "Invalid stop time",
+    "tooClose": "Stops must be at least a second apart"
   }
 }

@@ -121,6 +121,20 @@ export class StoryAuthorDto {
   subtitle: string | null;
 }
 
+/** Business Stories B4 «جولة فيديو»: one room on the video. */
+export class StoryTourChapterDto {
+  @ApiProperty({ description: 'Where the room starts, ms from the start' })
+  atMs: number;
+
+  @ApiProperty({ example: 'الصالة' })
+  label: string;
+}
+
+export class StoryTourViewDto {
+  @ApiProperty({ type: [StoryTourChapterDto], description: 'Sorted by time' })
+  chapters: StoryTourChapterDto[];
+}
+
 export class ViewerStoryDto {
   @ApiProperty()
   id: string;
@@ -166,6 +180,10 @@ export class ViewerStoryDto {
       'Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up for everyone at this time',
   })
   publicAt?: string;
+
+  // Business Stories B4, flag on only: a video's room chapters
+  @ApiPropertyOptional({ type: () => StoryTourViewDto })
+  tour?: StoryTourViewDto;
 }
 
 export class AuthorStoryDto extends ViewerStoryDto {

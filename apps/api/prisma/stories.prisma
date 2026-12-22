@@ -87,6 +87,8 @@ model Story {
   priceDrop        StoryPriceDrop?
   // Business Stories B8
   investment       StoryInvestment?
+  // Business Stories B4
+  tour             StoryTour?
   // Business Stories B7 «وصول مبكر». On a private original: when its
   // public copy goes up (the members see «حصري لك» until then). On the copy:
   // the original it was made from (SCHEDULED until publicAt, then a story
@@ -176,4 +178,13 @@ model StoryInvestment {
   story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
   annualRent Float
   createdAt  DateTime @default(now())
+}
+
+// Business Stories B4 «جولة فيديو»: a video story's room chapters,
+// [{ atMs, label }] sorted by time, at most 12, all inside the video
+model StoryTour {
+  storyId   String   @id
+  story     Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  chapters  Json
+  createdAt DateTime @default(now())
 }

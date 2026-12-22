@@ -43,12 +43,14 @@ function setup(enabled: boolean) {
   const findStories = jest.fn().mockResolvedValue([]);
   const findDrops = jest.fn().mockResolvedValue([]);
   const findInvestments = jest.fn().mockResolvedValue([]);
+  const findTours = jest.fn().mockResolvedValue([]);
   const service = new StoryListingCardsService(
     {
       property: { findMany },
       story: { findMany: findStories },
       storyPriceDrop: { findMany: findDrops },
       storyInvestment: { findMany: findInvestments },
+      storyTour: { findMany: findTours },
     } as unknown as PrismaService,
     { isEnabled } as unknown as FeatureFlagsService,
   );
@@ -58,6 +60,7 @@ function setup(enabled: boolean) {
     findStories,
     findDrops,
     findInvestments,
+    findTours,
     isEnabled,
   };
 }
@@ -272,5 +275,50 @@ describe('the figures on a «فرصة استثمارية» story (Business Stori
     const { service, findInvestments } = setup(false);
     await service.fill('u', { stories: [story('s1')] }, NOW);
     expect(findInvestments).not.toHaveBeenCalled();
+  });
+});
+
+describe('the rooms of a «جولة فيديو» (Business Stories B4)', () => {
+  const NOW = new Date('2026-12-22T10:00:00.000Z');
+  const story = (id: string, mediaType: 'IMAGE' | 'VIDEO' = 'VIDEO') => ({
+    id,
+    mediaType,
+    mediaUrl: 'x',
+    expiresAt: '2026-12-23T09:00:00.000Z',
+    property: null,
+  });
+  const chapters = [
+    { atMs: 0, label: 'المدخل' },
+    { atMs: 5000, label: 'الصالة' },
+  ];
+
+  it('adds them to its video, even with no ad linked', async () => {
+    const { service, findTours } = setup(true);
+    findTours.mockResolvedValue([{ storyId: 's1', chapters }]);
+    const out = await service.fill(
+      'u',
+      { stories: [story('s1'), story('s2')] },
+      NOW,
+    );
+    expect(findTours).toHaveBeenCalledWith({
+      where: { storyId: { in: ['s1', 's2'] } },
+      select: { storyId: true, chapters: true },
+    });
+    expect((out.stories[0] as { tour?: unknown }).tour).toEqual({ chapters });
+    expect((out.stories[1] as { tour?: unknown }).tour).toBeUndefined();
+  });
+
+  it('photos are not looked up', async () => {
+    const { service, findTours } = setup(true);
+    await service.fill('u', { stories: [story('s1', 'IMAGE')] }, NOW);
+    expect(findTours).not.toHaveBeenCalled();
+  });
+
+  it('flag off: not looked up, the answer unchanged', async () => {
+    const { service, findTours } = setup(false);
+    const answer = { stories: [story('s1')] };
+    const out = await service.fill('u', answer, NOW);
+    expect(findTours).not.toHaveBeenCalled();
+    expect(out).toEqual({ stories: [story('s1')] });
   });
 });

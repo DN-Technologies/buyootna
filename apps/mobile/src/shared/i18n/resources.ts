@@ -38,6 +38,7 @@ import arServiceInvoices from './ar/serviceInvoices.json';
 import arSettings from './ar/settings.json';
 import arSharedUi from './ar/sharedUi.json';
 import arStories from './ar/stories.json';
+import arStoryTour from './ar/storyTour.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -79,6 +80,7 @@ import enServiceInvoices from './en/serviceInvoices.json';
 import enSettings from './en/settings.json';
 import enSharedUi from './en/sharedUi.json';
 import enStories from './en/stories.json';
+import enStoryTour from './en/storyTour.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -97,6 +99,7 @@ export const ar = {
   pdf: arPdf,
   chat: arChat,
   checkout: arCheckout,
+  storyTour: arStoryTour,
   common: arCommon,
   discover: arDiscover,
   company: arCompany,
@@ -141,6 +144,7 @@ export const en = {
   pdf: enPdf,
   chat: enChat,
   checkout: enCheckout,
+  storyTour: enStoryTour,
   common: enCommon,
   discover: enDiscover,
   company: enCompany,

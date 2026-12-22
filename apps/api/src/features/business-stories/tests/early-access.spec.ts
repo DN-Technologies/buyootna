@@ -184,6 +184,7 @@ describe('B7: the scheduler and early access', () => {
       storyPoll: { create: jest.fn() },
       storyPriceDrop: { create: jest.fn() },
       storyInvestment: { create: jest.fn() },
+      storyTour: { create: jest.fn() },
       storyAudienceMember: { createMany: jest.fn() },
     };
     const prisma = {

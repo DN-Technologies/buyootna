@@ -29,6 +29,8 @@ type Details = {
   earlyAccessHours?: number;
   // Business Stories B8 «فرصة استثمارية»
   investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
+  // Business Stories B4 «جولة فيديو»
+  tour?: { chapters: { atMs: number; label: string }[] };
   // Business Stories F3 «جدولة»: published then by the server (ISO)
   publishAt?: string;
 };

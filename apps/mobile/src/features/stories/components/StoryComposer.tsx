@@ -30,6 +30,7 @@ import { POLL_TEXT } from '@/features/business-stories/polls/strings';
 import { whenLabel } from '@/features/business-stories/scheduling/schedule';
 import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
+import TourEditorSheet from '@/features/business-stories/tours/TourEditorSheet';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 import { t } from '@/shared/i18n';
 
@@ -55,6 +56,7 @@ export default function StoryComposer() {
   const scheduleSheet = useRef<BottomSheetModal>(null);
   const earlyAccessSheet = useRef<BottomSheetModal>(null);
   const investmentSheet = useRef<BottomSheetModal>(null);
+  const tourSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -146,6 +148,17 @@ export default function StoryComposer() {
                       onClear: () => c.setInvestment(null),
                     }
                   : null,
+                // B4: offered on a video
+                tour: c.tourOffer
+                  ? {
+                      label: c.tour.length
+                        ? t('storyTour.chipOn', { count: c.tour.length })
+                        : t('storyTour.chip'),
+                      on: c.tour.length > 0,
+                      onPress: () => tourSheet.current?.present(),
+                      onClear: () => c.setTour([]),
+                    }
+                  : null,
               }
             : {})}
         />
@@ -194,6 +207,17 @@ export default function StoryComposer() {
           onChange={c.setInvestment}
           price={c.investmentOffer.price}
           suggestedRent={c.investmentOffer.suggestedRent}
+        />
+      )}
+      {c.tourOffer && c.media?.kind === 'VIDEO' && (
+        <TourEditorSheet
+          // Starts again for each picked video
+          key={c.media.uri}
+          ref={tourSheet}
+          uri={c.media.uri}
+          trim={c.trim}
+          value={c.tour}
+          onChange={c.setTour}
         />
       )}
       {c.audienceOn && (

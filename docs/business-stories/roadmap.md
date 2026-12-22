@@ -102,7 +102,7 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - Not in B8: net yield (costs), figures on a rent ad, a template picker (F4)
 
 ### 21 · B4 Video tours
-- ☐ Chapters validation · ☐ editor · ☐ chips + seek in viewer · ☐ tests · ☐ QA
+- ☑ Chapters validation · ☑ editor · ☑ chips + seek in viewer · ☑ tests · ☑ QA (decisions 87–90)
 
 ### 22 · F4 Templates
 - ☐ Template table + built-ins · ☐ gallery · ☐ auto-fill from listing · ☐ save custom · ☐ tests · ☐ QA · ☐ owner: template list

@@ -3,7 +3,7 @@ import { getInfoAsync } from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as VideoThumbnails from 'expo-video-thumbnails';
-import { useState } from 'react';
+import { useEffect,useState } from 'react';
 
 import {
   EVERYONE,
@@ -19,6 +19,7 @@ import { useMatchStory } from '@/features/business-stories/matching/useMatchStor
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
 import { SCHEDULE_MIN_LEAD_MS } from '@/features/business-stories/scheduling/schedule';
+import { keptChapters, type TourChapter } from '@/features/business-stories/tours/tour';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -147,6 +148,10 @@ export function useStoryComposer() {
   const editor = getVideoEditor();
 
   const [media, setMedia] = useState<StoryMedia | null>(null);
+  // Business Stories B4 «جولة فيديو»: rooms on the picked video's own clock
+  // (a new trim keeps them in place); a new pick starts with none
+  const [tour, setTour] = useState<TourChapter[]>([]);
+  useEffect(() => setTour([]), [media?.uri]);
   const [preparing, setPreparing] = useState(false);
   const queryClient = useQueryClient();
   const [caption, setCaption] = useState('');
@@ -215,6 +220,8 @@ export function useStoryComposer() {
       label: [p.categoryLabel ?? p.type, p.location].filter(Boolean).join(' · '),
     })),
   ];
+  // B4: a tour is offered on a video
+  const tourOffer = audienceOn && media?.kind === 'VIDEO';
   // B8: offered on one of the author's own sale ads (its price is used)
   const linkedListing = (listings.data ?? []).find((p) => p.id === propertyId);
   const investmentOffer =
@@ -393,6 +400,9 @@ export function useStoryComposer() {
       ...(audienceOn && questionsOn ? { questionsEnabled: true } : {}),
       ...(priceDrop.percent ? { priceDrop: true } : {}),
       ...(investmentOffer && investment ? { investment } : {}),
+      ...(tourOffer && keptChapters(tour, trim).length > 0
+        ? { tour: { chapters: keptChapters(tour, trim) } }
+        : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
       // Only for a private story (a story for everyone has no one to be early for)
       ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
@@ -458,6 +468,9 @@ export function useStoryComposer() {
     investmentOffer,
     investment: investmentOffer ? investment : null,
     setInvestment,
+    tourOffer,
+    tour: tourOffer ? tour : [],
+    setTour,
     matches,
     trim,
     setTrim,

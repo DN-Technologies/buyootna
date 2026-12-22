@@ -1056,5 +1056,46 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-b8-investment",
     },
+    {
+      id: "business-stories-video-tours",
+      title: {
+        en: "B4 «جولة فيديو»: room stops on a story video, and jumping between them",
+        ar: "B4 «جولة فيديو»: محطات الغرف على فيديو القصة والانتقال بينها",
+      },
+      priority: "P2",
+      story: {
+        en: "A company or office posting a video story taps «جولة», drags along the video to where each room starts (its frame shows), names it («الصالة», «المطبخ») and adds it: up to 12 stops of up to 20 letters, a second apart. Viewers see the stops as chips under the story's header; the one playing is highlighted, and a tap jumps the video there, with the story's progress bar following. The stops are on the trimmed video: retrimming keeps them on the same frames, and the ones cut off go. A scheduled story and an early-access copy keep its tour. Photos have no tour; the 60-second limit is unchanged. Behind business-stories.",
+        ar: "عند نشر قصة فيديو تضغط الشركة أو المكتب «جولة»، وتسحب على الفيديو إلى بداية كل غرفة (يظهر إطارها)، وتكتب اسمها («الصالة»، «المطبخ») وتضيفها: حتى 12 محطة بأسماء حتى 20 حرفاً، بين كل محطتين ثانية على الأقل. ويرى المشاهدون المحطات أزراراً تحت رأس القصة؛ تتميز المحطة الجارية، والضغط على محطة ينقل الفيديو إليها ويتبعه شريط تقدم القصة. والمحطات على الفيديو بعد القص: إعادة القص تُبقيها على الإطارات نفسها، وما قُصّ منها يُحذف. والقصة المجدولة ونسخة الوصول المبكر تحتفظان بالجولة. لا جولة للصور، وحد الـ60 ثانية كما هو. خلف business-stories.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With the flag off: no «جولة» chip, and a tour in the request is refused.",
+          "A photo story with a tour is refused before its file is checked.",
+          "Viewers see the stops; a tap jumps the video and the progress bar there, and the next story follows the rest of the video.",
+          "Stops past the video's end are dropped.",
+        ],
+        ar: [
+          "والعلم مطفأ: لا زر «جولة»، ويُرفض طلب فيه جولة.",
+          "قصة الصورة التي فيها جولة تُرفض قبل فحص ملفها.",
+          "يرى المشاهدون المحطات؛ والضغط ينقل الفيديو وشريط التقدم إليها، والقصة التالية تأتي بعد بقية الفيديو.",
+          "المحطات بعد نهاية الفيديو تُحذف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "As a company (business-stories on TESTERS): pick a 30-second video, trim it, add «المدخل» at 0:00, «الصالة» at 0:08 and «المطبخ» at 0:20, publish; as a customer, open it and tap each chip.",
+          "Schedule a video story with a tour: «مجدولة» shows «جولة فيديو», and the published story has the stops.",
+          "Check on iPhone and Android that a tap lands on the right frame.",
+          "Automated: tour.rules.spec, stories.publish-business.spec, story-listing-cards.service.spec, tour.spec, StoryComposer.spec, StoryViewer.video.spec.",
+        ],
+        ar: [
+          "بحساب شركة (business-stories على TESTERS): اختر فيديو 30 ثانية، وقصّه، وأضف «المدخل» عند 0:00 و«الصالة» عند 0:08 و«المطبخ» عند 0:20، وانشر؛ وبحساب عميل افتحها واضغط كل محطة.",
+          "جدول قصة فيديو فيها جولة: تظهر «جولة فيديو» في «مجدولة»، والقصة المنشورة فيها المحطات.",
+          "تأكد على آيفون وأندرويد أن الضغط يصل إلى الإطار الصحيح.",
+          "آلياً: tour.rules.spec وstories.publish-business.spec وstory-listing-cards.service.spec وtour.spec وStoryComposer.spec وStoryViewer.video.spec.",
+        ],
+      },
+      updatedIn: "feat/bstories-b4-video-tours",
+    },
   ],
 };

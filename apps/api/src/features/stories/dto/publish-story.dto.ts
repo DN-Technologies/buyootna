@@ -13,6 +13,7 @@ import {
 import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
 import { EARLY_ACCESS_HOURS } from '../../business-stories/early-access/early-access';
 import { StoryInvestmentDto } from '../../business-stories/investment/investment.dto';
+import { StoryTourDto } from '../../business-stories/tours/tour.dto';
 import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
@@ -87,4 +88,14 @@ export class PublishStoryDto {
   @ValidateNested()
   @Type(() => StoryInvestmentDto)
   investment?: StoryInvestmentDto;
+
+  @ApiPropertyOptional({
+    type: StoryTourDto,
+    description:
+      "Business Stories B4 «جولة فيديو»: room chapters on a video story (at most 12, labels up to 20 characters, at least a second apart); ones past the video's end are dropped. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryTourDto)
+  tour?: StoryTourDto;
 }

@@ -48,6 +48,8 @@ export interface EarlyAccessChoices {
   priceDrop?: boolean;
   // B8: the rent a year (the copy shows the same figures)
   investment?: { annualRent: number } | null;
+  // B4: the video's rooms (the copy is the same video)
+  tour?: { atMs: number; label: string }[] | null;
 }
 
 /**
@@ -106,6 +108,7 @@ export async function addPublicCopy(
     ...(p.choices.questionsEnabled ? { questionsEnabled: true } : {}),
     ...(p.choices.priceDrop ? { priceDrop: true } : {}),
     ...(p.choices.investment ? { investment: p.choices.investment } : {}),
+    ...(p.choices.tour?.length ? { tour: p.choices.tour } : {}),
   };
   await tx.story.create({
     data: {

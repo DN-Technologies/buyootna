@@ -23,6 +23,8 @@ export interface ScheduledStory {
   priceDrop: boolean;
   // B8 «فرصة استثمارية»
   investment?: boolean;
+  // B4 «جولة فيديو»
+  tour?: boolean;
   // B7: goes live with «وصول مبكر» / is the copy for everyone of one
   earlyAccess?: boolean;
   publicCopy?: boolean;
