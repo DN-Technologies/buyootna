@@ -1,0 +1,12 @@
+{
+  "services": {
+    "titleRequired": "عنوان الخدمة مطلوب",
+    "titleLength": "عنوان الخدمة بين 1 و60 حرفاً",
+    "descriptionRequired": "وصف الخدمة مطلوب",
+    "descriptionLength": "وصف الخدمة بين 1 و{{max}} حرف"
+  },
+  "officesOnlyPage": "هذه الصفحة متاحة لحسابات المكاتب فقط",
+  "profileNotFound": "الملف الشخصي للمكتب غير موجود",
+  "servicesOfficesOnly": "إضافة الخدمات متاحة لحسابات المكاتب فقط",
+  "serviceAlreadyAdded": "هذه الخدمة مضافة مسبقاً"
+}

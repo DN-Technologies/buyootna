@@ -2983,5 +2983,38 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-api-errors-2",
     },
+    {
+      id: "api-messages-in-app-language-business",
+      title: {
+        en: "API messages in the app's language: companies, offices, providers, invoices and payments",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الشركات والمكاتب والمزودون والفواتير والدفع",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5c, on top of 5b: an English app gets English messages for quote requests and offers, company invoices, services and projects, office services, individual service providers (the identity check and its photos), service invoices, the client book, payments and discount codes, plans, subscriptions and notifications. A message listing what is missing («services, service areas») or naming a photo translates each part. The coverage test also finds messages kept in constant objects (DISCOUNT_ERRORS, …_TEXT). Arabic is unchanged.",
+        ar: "المرحلة 5، الجزء 5ج، فوق 5ب: يتلقى التطبيق الإنجليزي رسائل إنجليزية لطلبات عروض الأسعار والعروض، وفواتير الشركات وخدماتها ومشاريعها، وخدمات المكاتب، ومزودي الخدمة الأفراد (تحقق الهوية وصوره)، وفواتير الخدمات، وسجل العملاء، والدفع وأكواد الخصم، والباقات، والاشتراكات، والإشعارات. والرسالة التي تعدد ما ينقص («الخدمات، مناطق الخدمة») أو تسمي صورة تُترجم أجزاؤها. ويجد اختبار التغطية أيضاً الرسائل المحفوظة في كائنات ثابتة (DISCOUNT_ERRORS و…_TEXT). والعربية كما هي.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: an expired discount code, a provider sending an incomplete request, and an invoice whose due date is before its issue date each explain the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: كود خصم منتهٍ، ومزود يرسل طلباً ناقصاً، وفاتورة تاريخ استحقاقها قبل إصدارها، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): apply a wrong discount code at checkout; as a provider, send the request without service areas; as a company, issue an invoice with the due date before the issue date.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أدخل كود خصم خاطئاً عند الدفع؛ وبحساب مزود أرسل الطلب دون مناطق خدمة؛ وبحساب شركة أصدر فاتورة تاريخ استحقاقها قبل إصدارها.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-3",
+    },
   ],
 };

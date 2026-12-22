@@ -1,0 +1,18 @@
+{
+  "invalidRequestForClient": "The request is not valid for this client",
+  "cantAddOwnCompany": "You can't add your own company as a client",
+  "onlyKnownClients": "You can only add clients you've worked with",
+  "alreadyInList": "The client is already in your clients list",
+  "noteNotFound": "Note not found",
+  "enterPhoneOrEmail": "Enter a phone number or email",
+  "invalidPhone": "The phone number is incorrect",
+  "invalidEmail": "The email is incorrect",
+  "invalidFilter": "Invalid filter",
+  "invalidList": "Invalid list",
+  "internalNameMax": "The internal name must be at most 60 characters",
+  "invalidColor": "Invalid color",
+  "invalidStatus": "Invalid status",
+  "titleMax": "The title must be at most 80 characters",
+  "detailsRequired": "The details are required",
+  "detailsMax": "The details must be at most 2000 characters"
+}
