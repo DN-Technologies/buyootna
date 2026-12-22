@@ -2950,5 +2950,38 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-api-errors",
     },
+    {
+      id: "api-messages-in-app-language-properties",
+      title: {
+        en: "API messages in the app's language: ads, favorites, alerts, reviews and reports",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الإعلانات والمفضلة والتنبيهات والتقييمات والبلاغات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5b, on top of 5a: an English app (X-App-Language: en) gets English errors, validation messages and success messages for posting, editing, renewing and archiving ads (including the Ministry of Commerce price rule and the plan's image limit), favorites, saved locations, alerts, reviews and their reactions, reports and blocking. Arabic is unchanged, and the coverage test now includes these folders.",
+        ar: "المرحلة 5، الجزء 5ب، فوق 5أ: يتلقى التطبيق الإنجليزي (X-App-Language: en) الأخطاء ورسائل التحقق ورسائل النجاح بالإنجليزية في نشر الإعلانات وتعديلها وتجديدها وأرشفتها (ومنها قاعدة وزارة التجارة للسعر وحد صور الباقة)، والمفضلة، والمواقع المحفوظة، والتنبيهات، والتقييمات وتفاعلاتها، والبلاغات، والحظر. والعربية كما هي، واختبار التغطية يشمل هذه المجلدات الآن.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: publishing an ad with «حد» in its price, or with more images than the plan allows, explains why in English, with the plan name and number.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: نشر إعلان فيه «حد» في السعر، أو بصور أكثر مما تسمح به الباقة، يشرح السبب بالإنجليزية مع اسم الباقة والعدد.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): add and remove a favorite, save an 11th location, delete an alert, report your own ad.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أضف مفضلة واحذفها، واحفظ موقعاً حادي عشر، واحذف تنبيهاً، وأبلغ عن إعلانك.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-2",
+    },
   ],
 };

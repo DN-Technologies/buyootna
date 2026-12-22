@@ -1,0 +1,9 @@
+{
+  "invalidLabel": "Invalid location type",
+  "nameTooLong": "The location name is too long",
+  "addressRequired": "The address is required",
+  "invalidCoordinates": "Invalid coordinates",
+  "limit": "You can save at most {{max}} locations. Delete one to add a new one",
+  "notFound": "Location not found",
+  "nameRequired": "Write a name for the location"
+}

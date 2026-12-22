@@ -28,6 +28,16 @@ const FINISHED = [
   'features/identities',
   'features/recovery',
   'features/users',
+  // 5b
+  'features/alerts',
+  'features/blocks',
+  'features/favorites',
+  'features/map',
+  'features/properties',
+  'features/reports',
+  'features/reviews',
+  'features/saved-locations',
+  'features/search',
 ];
 
 const SRC = path.join(__dirname, '..', '..');

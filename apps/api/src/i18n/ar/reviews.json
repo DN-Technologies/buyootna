@@ -1,0 +1,10 @@
+{
+  "cantReviewSelf": "لا يمكنك تقييم حسابك الشخصي",
+  "added": "تم إضافة التقييم بنجاح",
+  "notFound": "التقييم غير موجود",
+  "reactionRemoved": "تم إلغاء التفاعل",
+  "reactionUpdated": "تم تحديث التفاعل",
+  "reactionAdded": "تم إضافة التفاعل",
+  "cantDeleteOthers": "لا يمكنك حذف تقييم مستخدم آخر",
+  "deleted": "تم حذف التقييم بنجاح"
+}
