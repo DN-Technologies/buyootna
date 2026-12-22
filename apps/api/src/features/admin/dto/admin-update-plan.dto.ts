@@ -26,6 +26,16 @@ export class AdminUpdatePlanDto {
   @Length(1, 40)
   name?: string;
 
+  // Shown to English apps; empty clears it (the Arabic name's English then)
+  @ApiPropertyOptional({ example: 'Silver', nullable: true })
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() || null : value,
+  )
+  @IsString()
+  @Length(1, 40)
+  nameEn?: string | null;
+
   @ApiPropertyOptional({ example: 5 })
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 3 })
