@@ -1,0 +1,10 @@
+{
+  "cantReviewSelf": "You can't review your own account",
+  "added": "The review was added",
+  "notFound": "Review not found",
+  "reactionRemoved": "Reaction removed",
+  "reactionUpdated": "Reaction updated",
+  "reactionAdded": "Reaction added",
+  "cantDeleteOthers": "You can't delete another user's review",
+  "deleted": "The review was deleted"
+}
