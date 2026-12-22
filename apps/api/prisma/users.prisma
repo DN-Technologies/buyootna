@@ -55,6 +55,7 @@ model User {
   adminNotesAuthored   AdminNote[]              @relation("AdminNoteAuthor")
   adminNotesAbout      AdminNote[]              @relation("AdminNoteTarget")
   adminRoleAssignments AdminRoleAssignment[]    @relation("AdminRoleAssignmentUser")
+  adminTwoStep         AdminTwoStep?
   blocksMade           UserBlock[]              @relation("UserBlocksMade")
   blocksReceived       UserBlock[]              @relation("UserBlocksReceived")
 
