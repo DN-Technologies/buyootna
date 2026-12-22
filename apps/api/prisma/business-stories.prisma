@@ -338,6 +338,7 @@ model Campaign {
   viewers            CampaignViewer[]
   results            CampaignStoryResult[]
   leads              Lead[]
+  collections        StoryCollection[]
   createdAt          DateTime              @default(now())
   updatedAt          DateTime              @updatedAt
 
@@ -379,4 +380,21 @@ model CampaignStoryResult {
   savedAt     DateTime       @default(now())
 
   @@id([campaignId, storyId])
+}
+
+// Business Stories F5 «مجموعة قصص»: one story per listing, uploaded
+// together and published together (all or none). A draft (publishedAt
+// null) holds its pending uploads; the title is given on publish.
+model StoryCollection {
+  id                 String    @id @default(uuid())
+  businessIdentityId String
+  business           Identity  @relation("StoryCollections", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  campaignId         String?
+  campaign           Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  title              String?   @db.VarChar(60)
+  publishedAt        DateTime?
+  stories            Story[]
+  createdAt          DateTime  @default(now())
+
+  @@index([businessIdentityId, publishedAt])
 }

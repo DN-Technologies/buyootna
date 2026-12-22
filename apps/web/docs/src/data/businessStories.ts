@@ -1195,5 +1195,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-e2-campaign-analytics",
     },
+    {
+      id: "business-stories-collections",
+      title: {
+        en: "F5 story collections: publish one story per listing for 2–10 listings at once, all or none, with combined numbers",
+        ar: "F5 مجموعة قصص: نشر قصة لكل إعلان لإعلانين إلى 10 معاً، كلها أو لا شيء، بأرقام مجتمعة",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. In the story studio, «المجموعات» has «مجموعة قصص». The business writes a title, picks 2 to 10 of its active listings (numbered in the order picked), each with the listing's first photo or one picked with «تغيير الصورة», and optionally an audience and a campaign. The total upload size shows before anything is sent. «نشر المجموعة» uploads all of them and publishes them together: either every story goes live, in the order picked, or none does and the message says so. The studio lists the published collections with their combined views and «مهتم».",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. في استوديو القصص، فيه «المجموعات» زر «مجموعة قصص». يكتب النشاط عنواناً ويختار من إعلانين إلى 10 من إعلاناته النشطة (مرقّمة بترتيب الاختيار)، لكلٍّ صورة الإعلان الأولى أو صورة يختارها بـ«تغيير الصورة»، ويختار إن شاء جمهوراً وحملة. ويظهر الحجم الإجمالي للرفع قبل إرسال أي شيء. «نشر المجموعة» يرفعها كلها وينشرها معاً: إما أن تُنشر كل القصص بترتيب الاختيار، أو لا تُنشر أي منها وتقول الرسالة ذلك. ويعرض الاستوديو المجموعات المنشورة بمشاهداتها و«مهتم» مجتمعة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: `/business-stories/collections` (list, uploads, publish) is 404, and the studio has no «المجموعات». Single stories work exactly as before (one pending upload; the same limits).",
+          "`POST …/collections/uploads` with 2–10 files: one slot each, in order. More than fit the limits (20 live, 30 in 24 hours, counting all of them): 429 before any slot. A new single upload or collection replaces a pending one.",
+          "`POST …/:id/publish`: all stories go live together in the order given, each linked to its listing, sharing the audience and campaign; or none does: a refused file, a story replaced or expired, a listing that isn't the business's, the same listing twice, a paused, completed or archived campaign, or an audience fitting one listing only. Repeating it returns the published collection. Another business's collection: 404.",
+          "The app: «نشر المجموعة» is disabled until there is a title and at least 2 listings with their photos ready; listings without a photo aren't offered; the total size shows before publishing; at most 10 listings.",
+          "A failure says «تعذّر نشر المجموعة، لم تُنشر أي قصة» with the reason; nothing is published.",
+          "«المجموعات»: newest first, each with its number of stories and combined views and «مهتم» (the sum of its stories').",
+        ],
+        ar: [
+          "المفتاح مُطفأ: `/business-stories/collections` (القائمة والرفع والنشر) يعيد 404، ولا «المجموعات» في الاستوديو. والقصة المفردة كما كانت تماماً (رفع معلّق واحد، والحدود نفسها).",
+          "`POST …/collections/uploads` بملفين إلى 10: رابط رفع لكل منها بالترتيب. وإن تجاوزت الحدود (20 منشورة، 30 في 24 ساعة، محسوبة كلها): 429 قبل أي رابط. ورفع قصة مفردة أو مجموعة جديدة يحل محل المعلّق.",
+          "`POST …/:id/publish`: تُنشر القصص كلها معاً بالترتيب المرسل، كلٌّ مرتبطة بإعلانها، بالجمهور والحملة نفسيهما؛ أو لا تُنشر أي منها: ملف مرفوض، أو قصة استُبدلت أو انتهت مهلتها، أو إعلان ليس للنشاط، أو الإعلان نفسه مرتين، أو حملة متوقفة أو منتهية أو مؤرشفة، أو جمهور يناسب إعلاناً واحداً. وتكرار الطلب يعيد المجموعة المنشورة. ومجموعة نشاط آخر: 404.",
+          "في التطبيق: «نشر المجموعة» معطّل حتى يوجد عنوان وإعلانان على الأقل بصورهما جاهزة؛ ولا تُعرض الإعلانات بلا صورة؛ ويظهر الحجم الإجمالي قبل النشر؛ و10 إعلانات على الأكثر.",
+          "عند الفشل تقول الرسالة «تعذّر نشر المجموعة، لم تُنشر أي قصة» مع السبب؛ ولا يُنشر شيء.",
+          "«المجموعات»: الأحدث أولاً، لكلٍّ عدد قصصها ومشاهداتها و«مهتم» مجتمعة (مجموع أرقام قصصها).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: collections.service.spec.ts, stories.limits.spec.ts and the stories suites (API); collections.spec.tsx and StoryStudio.spec.tsx (app).",
+          "Beta, flag on, as an office with 3 active listings with photos: studio › «مجموعة قصص» › title «شقق البحر», pick listing 2 then 1 › the size shows › «نشر المجموعة». Two stories appear on the office's ring in that order, each with its listing card; «المجموعات» lists «شقق البحر · قصتان».",
+          "Pick a listing, «تغيير الصورة» to a gallery photo: that story shows the picked photo.",
+          "With 19 live stories, try a collection of 2: refused with «وصلت للحد الأقصى من القصص» before anything uploads; nothing is published.",
+          "Turn on airplane mode after the upload starts: the message says no story went out; the ring has no new story. Turn it off and publish again: both go out.",
+          "From a second account, view both stories and tap «مهتم» on one: «المجموعات» shows 2 views · 1 مهتم.",
+        ],
+        ar: [
+          "آلياً: collections.service.spec.ts وstories.limits.spec.ts واختبارات القصص في الخادم؛ وcollections.spec.tsx وStoryStudio.spec.tsx في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب له 3 إعلانات نشطة بصور: الاستوديو › «مجموعة قصص» › العنوان «شقق البحر»، اختر الإعلان 2 ثم 1 › يظهر الحجم › «نشر المجموعة». تظهر قصتان في دائرة المكتب بهذا الترتيب، كلٌّ ببطاقة إعلانها؛ و«المجموعات» فيها «شقق البحر · قصتان».",
+          "اختر إعلاناً ثم «تغيير الصورة» إلى صورة من المعرض: تظهر قصته بالصورة المختارة.",
+          "ولديك 19 قصة منشورة، جرّب مجموعة من قصتين: تُرفض بـ«وصلت للحد الأقصى من القصص» قبل أي رفع؛ ولا يُنشر شيء.",
+          "فعّل وضع الطيران بعد بدء الرفع: تقول الرسالة إنه لم تُنشر أي قصة؛ ولا قصة جديدة في الدائرة. أطفئه وانشر مجدداً: تُنشر الاثنتان.",
+          "من حساب آخر شاهد القصتين واضغط «مهتم» على واحدة: تعرض «المجموعات» مشاهدتين · 1 مهتم.",
+        ],
+      },
+      updatedIn: "feat/bstories-f5-collections",
+    },
   ],
 };

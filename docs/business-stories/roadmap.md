@@ -119,7 +119,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☑ Numbers that outlive stories: `CampaignViewer` (reach, engagement, written as it happens) and `CampaignStoryResult` (saved by the cleanup before a row goes), instead of a daily rollup (decision 101) · ☑ `Lead.campaignId` · ☑ `GET …/campaigns/:id/stats` · ☑ «الأداء» tab · ☑ tests · ☑ QA (decisions 101–105)
 
 ### 26 · F5 Collections
-- ☐ Collection + atomic batch publish · ☐ collection composer · ☐ aggregate stats · ☐ tests · ☐ QA
+- ☑ `StoryCollection` + `Story.collectionId`, slots for all files at once, publish all or none · ☑ «مجموعة قصص» screen (listing photos, total size first) · ☑ combined numbers in the studio · ☑ tests · ☑ QA (decisions 106–110)
+- Not in F5: scheduling a collection, videos in a collection, a caption per story in the app (the API takes one)
 
 ### 27 · F1 Team stories
 - ☐ Membership + invites · ☐ acting as business (auth) · ☐ role checks everywhere · ☐ team screens · ☐ creator/publisher tracking · ☐ security review · ☐ sub-flag `bstories-team` · ☐ tests · ☐ QA

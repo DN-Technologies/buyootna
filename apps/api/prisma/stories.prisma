@@ -111,6 +111,9 @@ model Story {
   // Business Stories E3: set while its campaign is paused. Only its author
   // sees it then (stories.visibility.ts), and the scheduler holds it
   campaignPausedAt DateTime?
+  // Business Stories F5: the «مجموعة» it was published in
+  collectionId     String?
+  collection       StoryCollection?      @relation(fields: [collectionId], references: [id], onDelete: SetNull)
 
   // Feed + cleanup
   @@index([status, expiresAt])
@@ -120,6 +123,7 @@ model Story {
   @@index([status, publishAt])
   // E1: a campaign's stories
   @@index([campaignId])
+  @@index([collectionId])
 }
 
 // One view per viewer profile and story; the first one is kept

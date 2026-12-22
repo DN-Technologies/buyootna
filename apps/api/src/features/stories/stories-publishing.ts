@@ -70,83 +70,112 @@ export class StoriesPublishing {
     dto: CreateStoryUploadDto,
     now: Date,
   ): Promise<StoryUploadSlotDto> {
+    const [slot] = await this.createSlots(identityId, [dto], now);
+    return slot;
+  }
+
+  /**
+   * One upload slot per file (one for a story; several for a collection,
+   * F5, with `collection` making its draft under the same lock). They
+   * replace the profile's older pending slots, so a profile has at most
+   * one pending story or one pending collection; all of them must fit the
+   * limits. `collection.create` runs in the transaction first and returns
+   * the collection id the new stories are tagged with.
+   */
+  async createSlots(
+    identityId: string,
+    dtos: CreateStoryUploadDto[],
+    now: Date,
+    collection?: {
+      create: (tx: Prisma.TransactionClient) => Promise<string>;
+    },
+  ): Promise<StoryUploadSlotDto[]> {
     await assertCanPublish(this.prisma, identityId);
     // Cheap early answer; repeated under the lock below
-    await assertWithinLimits(this.prisma, identityId, now);
+    await assertWithinLimits(this.prisma, identityId, now, dtos.length);
 
-    const storyId = randomUUID();
-    const mediaKey = this.media.mediaKeyFor(
-      identityId,
-      storyId,
-      dto.contentType,
-    );
-    const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
-    const posterKey = poster
-      ? this.media.posterKeyFor(identityId, storyId)
-      : null;
     const publishBefore = new Date(now.getTime() + STORY_UPLOAD_WINDOW_MS);
     // The stories bucket (UAE) when configured; the row remembers it
     const target = this.media.uploadTarget();
+    const slots = dtos.map((dto) => {
+      const storyId = randomUUID();
+      const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
+      return {
+        dto,
+        storyId,
+        poster,
+        mediaKey: this.media.mediaKeyFor(identityId, storyId, dto.contentType),
+        posterKey: poster ? this.media.posterKeyFor(identityId, storyId) : null,
+      };
+    });
 
     await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
-      await assertWithinLimits(tx, identityId, now);
+      await assertWithinLimits(tx, identityId, now, dtos.length);
       await tx.story.updateMany({
         where: { identityId, status: 'PENDING' },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
       });
-      await tx.story.create({
-        data: {
-          id: storyId,
-          identityId,
-          status: 'PENDING',
-          mediaType: dto.mediaType,
-          mediaKey,
-          mediaContentType: dto.contentType,
-          mediaSizeBytes: dto.sizeBytes,
-          posterKey,
-          posterSizeBytes: poster?.sizeBytes ?? null,
-          expiresAt: publishBefore,
-          ...(target ?? {}),
-        },
-      });
+      const collectionId = collection ? await collection.create(tx) : null;
+      for (const slot of slots) {
+        await tx.story.create({
+          data: {
+            id: slot.storyId,
+            identityId,
+            status: 'PENDING',
+            mediaType: slot.dto.mediaType,
+            mediaKey: slot.mediaKey,
+            mediaContentType: slot.dto.contentType,
+            mediaSizeBytes: slot.dto.sizeBytes,
+            posterKey: slot.posterKey,
+            posterSizeBytes: slot.poster?.sizeBytes ?? null,
+            expiresAt: publishBefore,
+            ...(collectionId ? { collectionId } : {}),
+            ...(target ?? {}),
+          },
+        });
+      }
     });
 
-    const [put, posterPut] = await Promise.all([
-      this.media.presignUpload(
-        storyId,
-        mediaKey,
-        dto.contentType,
-        dto.sizeBytes,
-        target,
-      ),
-      poster && posterKey
-        ? this.media.presignUpload(
+    return Promise.all(
+      slots.map(async ({ dto, storyId, poster, mediaKey, posterKey }) => {
+        const [put, posterPut] = await Promise.all([
+          this.media.presignUpload(
             storyId,
-            posterKey,
-            poster.contentType,
-            poster.sizeBytes,
+            mediaKey,
+            dto.contentType,
+            dto.sizeBytes,
             target,
-          )
-        : Promise.resolve(null),
-    ]);
-    return {
-      storyId,
-      uploadUrlExpiresAt: new Date(
-        now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
-      ).toISOString(),
-      publishBefore: publishBefore.toISOString(),
-      media: { method: 'PUT', url: put.url, headers: put.headers },
-      ...(posterPut
-        ? {
-            poster: {
-              method: 'PUT' as const,
-              url: posterPut.url,
-              headers: posterPut.headers,
-            },
-          }
-        : {}),
-    };
+          ),
+          poster && posterKey
+            ? this.media.presignUpload(
+                storyId,
+                posterKey,
+                poster.contentType,
+                poster.sizeBytes,
+                target,
+              )
+            : Promise.resolve(null),
+        ]);
+        return {
+          storyId,
+          uploadUrlExpiresAt: new Date(
+            now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
+          ).toISOString(),
+          publishBefore: publishBefore.toISOString(),
+          media: { method: 'PUT' as const, url: put.url, headers: put.headers },
+          ...(posterPut
+            ? {
+                poster: {
+                  method: 'PUT' as const,
+                  url: posterPut.url,
+                  headers: posterPut.headers,
+                },
+              }
+            : {}),
+        };
+      }),
+    );
   }
 
   /**

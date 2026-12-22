@@ -11,6 +11,8 @@ import { AudiencePreviewController } from './audience/audience-preview.controlle
 import { AudiencePreviewService } from './audience/audience-preview.service';
 import { BusinessStoriesGuard } from './business-stories.guard';
 import { CampaignStatsService } from './campaigns/campaign-stats';
+import { CollectionsController } from './collections/collections.controller';
+import { CollectionsService } from './collections/collections.service';
 import { CampaignSchedulerService } from './campaigns/campaign-scheduler.service';
 import { CampaignsController } from './campaigns/campaigns.controller';
 import { CampaignsService } from './campaigns/campaigns.service';
@@ -71,6 +73,7 @@ import { ViewingsService } from './viewings/viewings.service';
   controllers: [
     ClientListsController,
     CampaignsController,
+    CollectionsController,
     AudiencePreviewController,
     InterestController,
     LeadsController,
@@ -92,6 +95,7 @@ import { ViewingsService } from './viewings/viewings.service';
     CampaignsService,
     CampaignSchedulerService,
     CampaignStatsService,
+    CollectionsService,
     AudiencePreviewService,
     InterestService,
     InterestNotifier,

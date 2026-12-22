@@ -80,6 +80,7 @@ model Identity {
   // Business Stories E1
   campaigns            Campaign[]                @relation("Campaigns")
   campaignViews        CampaignViewer[]          @relation("CampaignViewers")
+  storyCollections     StoryCollection[]         @relation("StoryCollections")
   storyAudiences       StoryAudienceMember[]     @relation("StoryAudienceMemberships")
   storyEvents          StoryEvent[]              @relation("StoryEventActor")
   storyPollVotes       StoryPollVote[]           @relation("StoryPollVotes")

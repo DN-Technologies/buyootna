@@ -88,6 +88,15 @@ jest.mock('@/features/business-stories/campaigns/useCampaigns', () => ({
     refetch: jest.fn(),
   }),
 }));
+// Business Stories F5 «المجموعات»
+let mockCollections: unknown[] = [];
+jest.mock('@/features/business-stories/collections/useCollections', () => ({
+  useCollections: (enabled: boolean) => ({
+    data: enabled ? mockCollections : undefined,
+    isSuccess: enabled,
+    refetch: jest.fn(),
+  }),
+}));
 let mockSheetStory: { id: string } | null = null;
 jest.mock('@/features/business-stories/scheduling/ScheduledStorySheet', () => {
   const { forwardRef } = jest.requireActual('react');
@@ -142,6 +151,33 @@ describe('StoryStudio', () => {
     expect(mockPush).toHaveBeenCalledWith('/campaign/new');
     await fireEvent.press(screen.getByTestId('studio-campaigns-all'));
     expect(mockPush).toHaveBeenCalledWith('/campaigns');
+  });
+
+  it('«المجموعات» (F5): hidden with the flag off; with it on, «مجموعة قصص» and the combined numbers', async () => {
+    mockCollections = [
+      {
+        id: 'col1',
+        title: 'شقق البحر',
+        publishedAt: '2026-12-23T10:00:00.000Z',
+        campaignId: null,
+        views: 1200,
+        interested: 4,
+        inquiries: 1,
+        viewings: 0,
+        stories: [{}, {}, {}],
+      },
+    ];
+    const off = await render(<StoryStudio />);
+    expect(off.queryByText('المجموعات')).toBeNull();
+    await off.unmount();
+
+    mockFlagOn = true;
+    const screen = await render(<StoryStudio />);
+    expect(screen.getByText('المجموعات')).toBeTruthy();
+    expect(screen.getByText('شقق البحر')).toBeTruthy();
+    expect(screen.getByText('3 قصص · 1,200 مشاهدة · 4 مهتم')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('studio-collection-new'));
+    expect(mockPush).toHaveBeenCalledWith('/stories/collection');
   });
 
   it('«مجدولة» (F3): hidden with the flag off or nothing waiting; listed with it on', async () => {

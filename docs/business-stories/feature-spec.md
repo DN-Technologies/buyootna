@@ -487,7 +487,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Picking a template with a listing produces a story whose overlay shows the listing's live data.
 16. M · 17. Template wording — **confirm list with owner**.
 
-### F5 · Multi-property story collections
+### F5 · Multi-property story collections · ✅ Done (decisions 106–110)
 1. F5 · 2. Collections (مجموعة قصص)
 3. Publish several property stories as one set.
 4. As a biz I pick 5 listings, the app makes one story per listing in order, and I see the set's combined numbers.
