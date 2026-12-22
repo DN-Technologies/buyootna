@@ -124,6 +124,7 @@ const PAGE_PERMISSIONS: { prefix: string; exact?: boolean; permission: AdminPerm
   { prefix: '/reports', permission: 'reports.view' },
   { prefix: '/logs', permission: 'audit.view' },
   { prefix: '/feature-flags', permission: 'flags.view' },
+  { prefix: '/system', permission: 'flags.view' },
   { prefix: '/roles', permission: 'team.view' },
 ]
 

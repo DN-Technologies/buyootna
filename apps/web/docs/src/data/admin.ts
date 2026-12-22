@@ -1912,5 +1912,50 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-safe-exports",
     },
+    {
+      id: "admin-system-health",
+      title: {
+        en: "«صحة النظام»: checks, every scheduled job's runs (a failure shows within a minute), and stored request minutes",
+        ar: "«صحة النظام»: الفحوص، وتشغيلات كل مهمة مجدولة (يظهر الفشل خلال دقيقة)، والطلبات المحفوظة بالدقيقة",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-6, behind the admin flag admin-v2-system, under ادارة المنصة › صحة النظام (permission flags.view for now). The page refreshes every 30 seconds. It shows: the testing portal's checks (database, migrations, storage, email, SMS, the API process, web apps) with the build and start time; every scheduled job with its state (succeeded, failed, running, stuck for more than 6 hours, never run), its last run time and duration, its runs and failures in 24 hours and its last failure with the error, plus a red banner while any job's last run failed; clicking a job opens its last 50 runs. Requests over 1 hour, 24 hours or 7 days: totals, 5xx and 4xx, the exact p50/p95 of the last hour, a chart with 5xx in red, and the slowest and failing routes. Behind it: every @Cron run is now written to the new table JobRun (start, end, duration, status, the number it returned, the error) by one wrapper around @nestjs/schedule, with no job file changed; writing a run can never stop or fail the job. Each finished minute of request metrics goes to the new table RequestMetricMinute (per route plus a total), so the history survives restarts. Both are pruned after 30 days at 04:30 Kuwait. GET /admin/system/health, /jobs, /jobs/:job/runs, /traffic?hours.",
+        ar: "خطة الإدارة العليا P1-6، خلف مفتاح المشرف admin-v2-system، في ادارة المنصة › صحة النظام (الصلاحية flags.view حالياً). تتحدث الصفحة كل 30 ثانية. وتعرض: فحوص بوابة الاختبار (قاعدة البيانات، الترحيلات، التخزين، البريد، الرسائل، الخادم، تطبيقات الويب) مع النسخة ووقت التشغيل؛ وكل مهمة مجدولة بحالتها (نجح، فشل، يعمل الآن، عالق أكثر من 6 ساعات، لم يعمل بعد)، ووقت آخر تشغيل ومدته، وتشغيلاتها وإخفاقاتها في 24 ساعة، وآخر فشل مع الخطأ، وشريطاً أحمر ما دام آخر تشغيل لأي مهمة قد فشل؛ والضغط على مهمة يفتح آخر 50 تشغيلاً لها. والطلبات في ساعة أو 24 ساعة أو 7 أيام: المجاميع وأخطاء 5xx و4xx، وp50/p95 الدقيقة لآخر ساعة، ورسماً بأخطاء 5xx بالأحمر، وأبطأ المسارات والتي فيها أخطاء. وفي الخلفية: كل تشغيل لمهمة @Cron يُكتب الآن في الجدول الجديد JobRun (البداية والنهاية والمدة والحالة والرقم الذي أعادته والخطأ) عبر غلاف واحد حول @nestjs/schedule دون تغيير أي ملف مهمة؛ ولا يمكن لكتابة التشغيل أن توقف المهمة أو تفشلها. وكل دقيقة منتهية من مقاييس الطلبات تُحفظ في الجدول الجديد RequestMetricMinute (لكل مسار مع المجموع)، فيبقى السجل بعد إعادة التشغيل. ويُحذف الاثنان بعد 30 يوماً الساعة 04:30 بتوقيت الكويت. GET /admin/system/health و/jobs و/jobs/:job/runs و/traffic?hours.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-system off for you: no «صحة النظام» in the menu, and /system says it isn't enabled.",
+          "On dev, every scheduled job is listed; the every-minute ones (e.g. StorySchedulerService, SystemMetricsService.flushMinutes) show a run less than a minute old.",
+          "A job that throws shows «فشل آخر تشغيل» with its error, and the red banner, within one minute of the run ending (no reload needed); its next good run turns it back to «نجح» and keeps «آخر فشل».",
+          "After a few minutes of use the request chart has points, and they are still there after the API restarts.",
+          "The check cards match the testing portal's «الحالة» page.",
+          "An admin without flags.view (e.g. support) doesn't see the page, and the API answers 403.",
+          "No job behaves differently: same schedule, same results, same logs.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-system مطفأ لك: لا تظهر «صحة النظام» في القائمة، وتقول /system إنها غير مفعّلة.",
+          "على dev تظهر كل المهام المجدولة؛ والتي تعمل كل دقيقة (مثل StorySchedulerService وSystemMetricsService.flushMinutes) يظهر لها تشغيل عمره أقل من دقيقة.",
+          "المهمة التي ترمي خطأ تظهر «فشل آخر تشغيل» مع خطئها، ويظهر الشريط الأحمر، خلال دقيقة من انتهاء التشغيل (دون إعادة تحميل)؛ وتشغيلها الناجح التالي يعيدها إلى «نجح» ويبقي «آخر فشل».",
+          "بعد دقائق من الاستخدام يظهر في رسم الطلبات نقاط، وتبقى بعد إعادة تشغيل الـAPI.",
+          "بطاقات الفحص تطابق صفحة «الحالة» في بوابة الاختبار.",
+          "المشرف بلا flags.view (مثل الدعم) لا يرى الصفحة، ويرد الـAPI بـ403.",
+          "لا تتغير أي مهمة: الجدول نفسه والنتائج نفسها والسجلات نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on for you: open «صحة النظام», wait a minute, and see the every-minute jobs' runs move.",
+          "Stop the dev database for a moment (or point a test at a broken job): the failing job turns red within a minute, then green again after recovery.",
+          "Automated: job-run.hook.spec.ts (a real Nest app with ScheduleModule: a cron that returns a number and one that throws, intervals left alone, recording failures never break a job), request-metrics.minutes.spec.ts, and verify-system.db.spec.ts on a throwaway Postgres (VERIFY_SYSTEM_DB).",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك: افتح «صحة النظام»، وانتظر دقيقة، وشاهد تشغيلات المهام التي تعمل كل دقيقة تتحرك.",
+          "أوقف قاعدة dev لحظة (أو جرّب مهمة معطلة في اختبار): تصبح المهمة الفاشلة حمراء خلال دقيقة، ثم خضراء بعد التعافي.",
+          "آلياً: job-run.hook.spec.ts (تطبيق Nest حقيقي مع ScheduleModule: مهمة تعيد رقماً وأخرى ترمي خطأ، والمهام الدورية لا تُمس، وفشل التسجيل لا يكسر المهمة)، وrequest-metrics.minutes.spec.ts، وverify-system.db.spec.ts على Postgres مؤقت (VERIFY_SYSTEM_DB).",
+        ],
+      },
+      updatedIn: "feat/admin-system-health-v1",
+    },
   ],
 };
