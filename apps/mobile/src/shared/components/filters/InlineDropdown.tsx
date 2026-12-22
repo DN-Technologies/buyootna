@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { useState } from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import RequirementMark from '@/shared/components/ui/RequirementMark';
 
@@ -22,6 +22,17 @@ export interface InlineDropdownProps {
   disabled?: boolean;
   testID?: string;
 }
+
+// Android sends no touches to a child drawn outside its parent's bounds, so
+// a list hanging below the trigger (absolute) could be seen but not
+// scrolled or tapped there (QA: «مجال التخصص» showed 5 of its options). So
+// on Android the list sits in the flow with every option, and the screen or
+// sheet around it scrolls (an inner scroll fights a bottom sheet's gestures)
+const inFlow = () => Platform.OS === 'android';
+const listPosition = () =>
+  inFlow()
+    ? ({ marginTop: 4 } as const)
+    : ({ position: 'absolute', top: 50, left: 0, right: 0 } as const);
 
 export default function InlineDropdown({
   title,
@@ -89,17 +100,16 @@ export default function InlineDropdown({
         />
       </TouchableOpacity>
 
-      {/* Expanded Options List: over the next fields, just under the trigger */}
+      {/* Expanded Options List: over the next fields, just under the trigger
+          (iOS); on Android in the flow, pushing them down */}
       {open && (
         // The shadow sits on an outer view: overflow-hidden (needed for the
         // rounded corners) would clip it on iOS
         <View
+          testID={testID ? `${testID}-list` : undefined}
           className="rounded-md bg-white"
           style={{
-            position: 'absolute',
-            top: 50,
-            left: 0,
-            right: 0,
+            ...listPosition(),
             shadowColor: '#0F172A',
             shadowOpacity: 0.12,
             shadowRadius: 12,
@@ -108,8 +118,16 @@ export default function InlineDropdown({
           }}
         >
           {/* Taller list (QA): more of a long list shows before it scrolls */}
-          <View className="max-h-80 overflow-hidden rounded-md border border-gray-200 bg-white">
-            <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={true}>
+          <View
+            className={`overflow-hidden rounded-md border border-gray-200 bg-white ${
+              inFlow() ? '' : 'max-h-80'
+            }`}
+          >
+            <ScrollView
+              nestedScrollEnabled
+              scrollEnabled={!inFlow()}
+              showsVerticalScrollIndicator={!inFlow()}
+            >
             {options.map((option, index) => (
               <TouchableOpacity
                 key={option.id}
