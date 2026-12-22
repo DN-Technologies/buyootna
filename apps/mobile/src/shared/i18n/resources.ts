@@ -7,6 +7,7 @@ import arAvatarPill from './ar/avatarPill.json';
 import arBstories from './ar/bstories.json';
 import arChat from './ar/chat.json';
 import arCheckout from './ar/checkout.json';
+import arClients from './ar/clients.json';
 import arCommon from './ar/common.json';
 import arCompany from './ar/company.json';
 import arCompanyApp from './ar/companyApp.json';
@@ -26,11 +27,13 @@ import arPlans from './ar/plans.json';
 import arProfile from './ar/profile.json';
 import arProperty from './ar/property.json';
 import arPropertyCategories from './ar/propertyCategories.json';
+import arProviders from './ar/providers.json';
 import arPulse from './ar/pulse.json';
 import arQuoteRequest from './ar/quoteRequest.json';
 import arReport from './ar/report.json';
 import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
+import arServiceInvoices from './ar/serviceInvoices.json';
 import arSettings from './ar/settings.json';
 import arSharedUi from './ar/sharedUi.json';
 import arStories from './ar/stories.json';
@@ -44,6 +47,7 @@ import enAvatarPill from './en/avatarPill.json';
 import enBstories from './en/bstories.json';
 import enChat from './en/chat.json';
 import enCheckout from './en/checkout.json';
+import enClients from './en/clients.json';
 import enCommon from './en/common.json';
 import enCompany from './en/company.json';
 import enCompanyApp from './en/companyApp.json';
@@ -63,11 +67,13 @@ import enPlans from './en/plans.json';
 import enProfile from './en/profile.json';
 import enProperty from './en/property.json';
 import enPropertyCategories from './en/propertyCategories.json';
+import enProviders from './en/providers.json';
 import enPulse from './en/pulse.json';
 import enQuoteRequest from './en/quoteRequest.json';
 import enReport from './en/report.json';
 import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
+import enServiceInvoices from './en/serviceInvoices.json';
 import enSettings from './en/settings.json';
 import enSharedUi from './en/sharedUi.json';
 import enStories from './en/stories.json';
@@ -83,6 +89,9 @@ export const ar = {
   bstories: arBstories,
   stories: arStories,
   sharedUi: arSharedUi,
+  clients: arClients,
+  serviceInvoices: arServiceInvoices,
+  providers: arProviders,
   chat: arChat,
   checkout: arCheckout,
   common: arCommon,
@@ -123,6 +132,9 @@ export const en = {
   bstories: enBstories,
   stories: enStories,
   sharedUi: enSharedUi,
+  clients: enClients,
+  serviceInvoices: enServiceInvoices,
+  providers: enProviders,
   chat: enChat,
   checkout: enCheckout,
   common: enCommon,

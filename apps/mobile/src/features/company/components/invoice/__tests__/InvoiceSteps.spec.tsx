@@ -182,7 +182,7 @@ describe('InvoiceGeneralDataStep', () => {
     await fireEvent(s.getByTestId('invoice-client-field'), 'focus');
     expect(s.getByText('قائمة العملاء')).toBeTruthy();
     expect(s.getByText('طلب خدمة')).toBeTruthy();
-    expect(s.getByText('2 فاتورة · 3 طلبات')).toBeTruthy();
+    expect(s.getByText('2 فواتير · 3 طلبات')).toBeTruthy();
 
     await fireEvent.press(s.getByTestId('candidate-add-p-2'));
     expect(onAddCandidate).toHaveBeenCalledWith(expect.objectContaining({ identityId: 'p-2' }));

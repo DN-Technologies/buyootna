@@ -14,13 +14,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProfileBottomSheet from '@/features/auth/components/ProfileBottomSheet';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { presentSheet } from '@/shared/utils/presentSheet';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { providersApi } from '../api';
 import { reviewIssuesOf } from '../steps';
 import { GOLD, NAVY } from './parts';
-import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const RTL = TEXT_DIR;
 
@@ -124,16 +125,16 @@ export default function ProviderHomeScreen() {
         return (
           <Card testID="provider-status-pending">
             <Badge icon="clock" />
-            <Title text="طلبك قيد المراجعة" />
-            <Body text="سيتم مراجعة طلبك خلال 24 ساعة، وسنرسل لك إشعاراً عند تفعيل حسابك." />
+            <Title text={t('companyApp.verify.underReview')} />
+            <Body text={t('providers.sentBody')} />
           </Card>
         );
       case 'CHANGES_REQUESTED':
         return (
           <Card testID="provider-status-changes">
             <Badge icon="edit-3" tone={GOLD} />
-            <Title text="مطلوب تعديل على طلبك" />
-            <Body text="راجع فريق بيوتنا طلبك ويحتاج إلى بعض التعديلات قبل تفعيل حسابك:" />
+            <Title text={t('providers.home.changesTitle')} />
+            <Body text={t('providers.home.changesBody')} />
             {issues.length > 0 && (
               <View className="mt-4 w-full" style={{ gap: 8 }}>
                 {issues.map((issue) => (
@@ -150,7 +151,7 @@ export default function ProviderHomeScreen() {
             )}
             <Button
               testID="provider-status-fix"
-              text="تعديل الطلب"
+              text={t('providers.home.edit')}
               onPress={() => router.push(SIGNUP as never)}
             />
           </Card>
@@ -159,8 +160,8 @@ export default function ProviderHomeScreen() {
         return (
           <Card testID="provider-status-rejected">
             <Badge icon="x-circle" tone="#D12121" />
-            <Title text="تعذر قبول طلبك" />
-            <Body text="نأسف، لم تتم الموافقة على طلبك للتسجيل كمقدم خدمة. يمكنك متابعة استخدام بيوتنا بحسابك الآخر." />
+            <Title text={t('providers.home.rejectedTitle')} />
+            <Body text={t('providers.home.rejectedBody')} />
             {issues.map((issue) => (
               <Text
                 key={issue.field}
@@ -172,7 +173,7 @@ export default function ProviderHomeScreen() {
             ))}
             <Button
               testID="provider-status-switch"
-              text="التبديل إلى حساب آخر"
+              text={t('providers.home.switchOther')}
               onPress={() => presentSheet(profileSheetRef)}
             />
           </Card>
@@ -181,19 +182,19 @@ export default function ProviderHomeScreen() {
         return (
           <Card testID="provider-home-approved">
             <Badge icon="check-circle" tone="#00A447" />
-            <Title text="تم تفعيل حسابك" />
-            <Body text="أصبح ملفك ظاهراً للعملاء. الصفحة الرئيسية الكاملة لمقدمي الخدمة (الطلبات والعروض والمواعيد) قادمة في تحديث لاحق." />
+            <Title text={t('providers.home.activeTitle')} />
+            <Body text={t('providers.home.activeBody')} />
           </Card>
         );
       case 'DRAFT':
         return (
           <Card testID="provider-status-draft">
             <Badge icon="file-text" />
-            <Title text="لم يكتمل طلبك" />
-            <Body text="أكمل بياناتك وأرسل طلبك للمراجعة." />
+            <Title text={t('providers.home.incompleteTitle')} />
+            <Body text={t('providers.home.incompleteBody')} />
             <Button
               testID="provider-status-continue"
-              text="إكمال الطلب"
+              text={t('providers.home.complete')}
               onPress={() => router.push(SIGNUP as never)}
             />
           </Card>
@@ -202,9 +203,9 @@ export default function ProviderHomeScreen() {
         return (
           <Card testID="provider-status-unknown">
             <Badge icon="alert-circle" />
-            <Title text="تعذر تحميل طلبك" />
-            <Body text="تحقق من الاتصال وحاول مرة أخرى." />
-            <Button text="إعادة المحاولة" onPress={() => void refetch()} />
+            <Title text={t('providers.loadFailed')} />
+            <Body text={t('providers.home.offlineBody')} />
+            <Button text={t('common.retry')} onPress={() => void refetch()} />
           </Card>
         );
     }
@@ -215,21 +216,21 @@ export default function ProviderHomeScreen() {
       <View className="flex-row items-center justify-between px-6 pb-3 pt-2">
         <View className="flex-1">
           <Text className="font-cairo-bold text-[18px] text-[#111111]" style={RTL} numberOfLines={1}>
-            {name ? `مرحباً، ${name}` : 'مرحباً'}
+            {name ? t('providers.home.hello', { name }) : t('providers.home.helloPlain')}
           </Text>
           <Text className="font-cairo-medium text-[12px] text-[#6B6A6A]" style={RTL}>
-            مقدم خدمة فردي
+            {t('auth.accountType.provider')}
           </Text>
         </View>
         <TouchableOpacity
           testID="provider-home-switch"
-          accessibilityLabel="تبديل الحساب"
+          accessibilityLabel={t('providers.home.switch')}
           onPress={() => presentSheet(profileSheetRef)}
           className="h-10 flex-row items-center rounded-full border border-[#ECECEC] bg-white px-3"
           style={{ gap: 6 }}
         >
           <Feather name="repeat" size={16} color={NAVY} />
-          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">تبديل الحساب</Text>
+          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('providers.home.switch')}</Text>
         </TouchableOpacity>
       </View>
 

@@ -16,6 +16,7 @@ import {
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
 import ConnectionErrorModal from '@/shared/components/feedback/ConnectionErrorModal';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { t } from '@/shared/i18n';
 
 import DeleteInvoiceSheet from './components/DeleteInvoiceSheet';
 import InvoiceDetailsSheet from './components/InvoiceDetailsSheet';
@@ -143,7 +144,7 @@ export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) 
             className="h-12 items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-semibold text-[14px] text-white">
-              + فاتورة جديدة
+              {t('serviceInvoices.newPlus')}
             </Text>
           </TouchableOpacity>
         </View>

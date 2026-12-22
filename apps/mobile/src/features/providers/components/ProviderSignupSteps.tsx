@@ -2,10 +2,13 @@ import { Feather } from '@expo/vector-icons';
 import { Switch, Text, TouchableOpacity, View } from 'react-native';
 
 import { TermsAgreement } from '@/features/auth/components/TermsAgreement';
+import { serviceAreaName } from '@/features/auth/utils/signupOptions';
 import WorkingHoursField from '@/shared/components/profile/WorkingHoursField';
 import FormInput from '@/shared/components/ui/FormInput';
 import { SafeImage as Image } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 import { pickSquareImage } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { summarizeWeek } from '@/shared/utils/workingHours';
 
 import {
@@ -30,12 +33,11 @@ import {
   NAVY,
   PhotoSlot,
 } from './parts';
-import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 const RTL = TEXT_DIR;
 
 export const DECLARATION =
-  'أقر بأن إقامتي سارية وأنه يحق لي مزاولة هذا العمل';
+  t('providers.declaration');
 
 type Props = { s: ProviderSignup };
 
@@ -64,7 +66,7 @@ export function PersonalStep({ s }: Props) {
           )}
         </TouchableOpacity>
         <Text className="mt-2 font-cairo-semibold text-[13px] text-[#15304D]">
-          {photo ? 'تغيير الصورة الشخصية' : 'إضافة صورة شخصية'}
+          {photo ? t('providers.changeAvatar') : t('providers.addAvatar')}
         </Text>
       </View>
 
@@ -72,16 +74,16 @@ export function PersonalStep({ s }: Props) {
         variant="new"
         control={s.form.control}
         name="name"
-        label="الاسم الكامل (كما في البطاقة المدنية)"
-        placeholder="الاسم الكامل"
+        label={t('providers.nameLabel')}
+        placeholder={t('providers.fieldLabels.name')}
         testID="provider-name"
         maxLength={80}
       />
 
       <DateField
         testID="provider-birth-date"
-        label="تاريخ الميلاد"
-        placeholder="اختر تاريخ ميلادك"
+        label={t('providers.fieldLabels.dateOfBirth')}
+        placeholder={t('providers.pickBirthDate')}
         value={s.birthDate}
         onChange={s.setBirthDate}
         maximumDate={latest}
@@ -95,7 +97,7 @@ export function PersonalStep({ s }: Props) {
 export function TradesStep({ s }: Props) {
   return (
     <View className="w-full">
-      <Label text="التخصص الرئيسي" required />
+      <Label text={t('providers.fieldLabels.mainTrade')} required />
       <ChipRow>
         {s.trades.map((t) => (
           <Chip
@@ -110,8 +112,8 @@ export function TradesStep({ s }: Props) {
       <ErrorText message={s.errors.mainTrade} />
 
       <View className="mt-6">
-        <Label text={`تخصصات إضافية (حتى ${EXTRA_TRADES_MAX})`} />
-        <Hint text="اختياري: إن كنت تعمل في أكثر من مجال" />
+        <Label text={t('providers.extraTrades', { n: EXTRA_TRADES_MAX })} />
+        <Hint text={t('providers.extraTradesHint')} />
         <ChipRow>
           {s.trades
             .filter((t) => t.id !== s.mainTrade)
@@ -142,7 +144,7 @@ export function TradesStep({ s }: Props) {
 export function ServicesStep({ s }: Props) {
   return (
     <View className="w-full">
-      <Hint text="اختر الخدمات التي تقدمها، ستظهر للعملاء في ملفك" />
+      <Hint text={t('providers.servicesHint')} />
       {s.serviceGroups.map((trade) => (
         <View key={trade.id} className="mb-5">
           <Label text={trade.label} />
@@ -168,13 +170,13 @@ export function ServicesStep({ s }: Props) {
 export function WorkStep({ s }: Props) {
   return (
     <View className="w-full">
-      <Label text="مناطق الخدمة" required />
+      <Label text={t('providers.fieldLabels.serviceAreas')} required />
       <ChipRow>
         {SERVICE_AREAS.map((area) => (
           <Chip
             key={area}
             testID={`provider-area-${area}`}
-            label={area}
+            label={serviceAreaName(area)}
             selected={s.areas.includes(area)}
             onPress={() => s.toggleArea(area, ALL_AREAS)}
           />
@@ -187,8 +189,8 @@ export function WorkStep({ s }: Props) {
           variant="new"
           control={s.form.control}
           name="experience"
-          label="سنوات الخبرة"
-          placeholder="مثال: 5"
+          label={t('providers.fieldLabels.experienceYears')}
+          placeholder={t('providers.experiencePlaceholder')}
           keyboardType="number-pad"
           maxLength={2}
           isRequired={false}
@@ -198,8 +200,8 @@ export function WorkStep({ s }: Props) {
           variant="new"
           control={s.form.control}
           name="bio"
-          label="نبذة عنك"
-          placeholder="عرّف العملاء بخبرتك وأعمالك..."
+          label={t('providers.bioLabel')}
+          placeholder={t('providers.bioPlaceholder')}
           multiline
           maxLength={BIO_MAX}
           isRequired={false}
@@ -214,10 +216,10 @@ export function WorkStep({ s }: Props) {
       <View className="flex-row items-center justify-between rounded-lg border border-[#ECECEC] px-3 py-3">
         <View className="flex-1">
           <Text className="font-cairo-semibold text-[14px] text-[#111111]" style={RTL}>
-            استقبال طلبات
+            {t('providers.accepting')}
           </Text>
           <Text className="font-cairo-medium text-[12px] text-[#6B6A6A]" style={RTL}>
-            عند الإيقاف لن تصلك طلبات جديدة
+            {t('providers.acceptingHint')}
           </Text>
         </View>
         <Switch
@@ -237,14 +239,14 @@ export function PortfolioStep({ s }: Props) {
   const full = photos.length >= PORTFOLIO_MAX;
   return (
     <View className="w-full">
-      <Hint text={`اختياري: أضف حتى ${PORTFOLIO_MAX} صور لأعمال سابقة (${photos.length}/${PORTFOLIO_MAX})`} />
+      <Hint text={t('providers.portfolioHint', { max: PORTFOLIO_MAX, n: photos.length })} />
       <View className="flex-row flex-wrap" style={{ gap: 8 }}>
         {photos.map((url) => (
           <View key={url} className="h-[96px] w-[96px] overflow-hidden rounded-lg">
             <Image source={{ uri: url }} style={{ width: 96, height: 96 }} contentFit="cover" />
             <TouchableOpacity
               testID="provider-portfolio-remove"
-              accessibilityLabel="حذف الصورة"
+              accessibilityLabel={t('companyApp.portfolio.deletePhoto')}
               onPress={() => void s.removePortfolio(url)}
               className="absolute left-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-black/60"
             >
@@ -261,7 +263,7 @@ export function PortfolioStep({ s }: Props) {
             className="h-[96px] w-[96px] items-center justify-center rounded-lg border border-dashed border-[#D7D7D7] bg-white"
           >
             <Feather name="plus" size={24} color={NAVY} />
-            <Text className="font-cairo-medium text-[12px] text-[#6B6A6A]">إضافة صورة</Text>
+            <Text className="font-cairo-medium text-[12px] text-[#6B6A6A]">{t('providers.addPhoto')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -282,19 +284,18 @@ export function IdentityStep({ s }: Props) {
           className="flex-1 font-cairo-medium text-[12px] leading-[19px] text-[#111111]"
           style={RTL}
         >
-          تُستخدم هذه الصور للتحقق من هويتك فقط، ولا تظهر لأي مستخدم. يراها فريق
-          المراجعة في بيوتنا وتُحذف بعد 90 يوماً من قرار المراجعة.
+          {t('providers.idPrivacy')}
         </Text>
       </View>
 
       {saved && (
-        <Hint text="تم رفع صور هويتك. يمكنك استبدالها بإضافة صور جديدة." />
+        <Hint text={t('providers.idUploaded')} />
       )}
 
       <View className="mb-4 flex-row" style={{ gap: 8 }}>
         <PhotoSlot
           testID="provider-id-front"
-          label="البطاقة المدنية (الوجه)"
+          label={t('providers.idFront')}
           image={s.front}
           saved={saved}
           error={s.errors.front}
@@ -302,7 +303,7 @@ export function IdentityStep({ s }: Props) {
         />
         <PhotoSlot
           testID="provider-id-back"
-          label="البطاقة المدنية (الخلف)"
+          label={t('providers.idBack')}
           image={s.back}
           saved={saved}
           error={s.errors.back}
@@ -310,7 +311,7 @@ export function IdentityStep({ s }: Props) {
         />
         <PhotoSlot
           testID="provider-id-selfie"
-          label="صورة سلفي"
+          label={t('providers.selfie')}
           icon="user"
           image={s.selfie}
           saved={saved}
@@ -323,8 +324,8 @@ export function IdentityStep({ s }: Props) {
         variant="new"
         control={s.form.control}
         name="civilId"
-        label="الرقم المدني"
-        placeholder="12 رقماً"
+        label={t('providers.fieldLabels.civilIdNumber')}
+        placeholder={t('providers.civilIdPlaceholder')}
         keyboardType="number-pad"
         maxLength={12}
         isRequired={!saved}
@@ -333,8 +334,8 @@ export function IdentityStep({ s }: Props) {
 
       <DateField
         testID="provider-civil-id-expiry"
-        label="تاريخ انتهاء البطاقة المدنية"
-        placeholder="اختر تاريخ الانتهاء"
+        label={t('providers.expiryLabel')}
+        placeholder={t('companyApp.verify.pickExpiry')}
         value={s.civilIdExpiry}
         onChange={s.setCivilIdExpiry}
         minimumDate={tomorrow}
@@ -370,7 +371,7 @@ function ReviewSection({
           {title}
         </Text>
         <TouchableOpacity testID={`provider-review-edit-${step}`} onPress={() => s.go(step)}>
-          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">تعديل</Text>
+          <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('officeApp.edit')}</Text>
         </TouchableOpacity>
       </View>
       {children}
@@ -398,32 +399,32 @@ export function ReviewStep({ s }: Props) {
     <View className="w-full">
       <ReviewSection title={STEP_TITLES.personal} step="personal" s={s}>
         <Line text={name} />
-        <Line text={`تاريخ الميلاد: ${formatDate(s.birthDate) || '—'}`} />
-        <Line text={p?.avatarUrl ? 'الصورة الشخصية: مضافة' : 'الصورة الشخصية: غير مضافة'} />
+        <Line text={t('providers.review.birthDate', { value: formatDate(s.birthDate) || '—' })} />
+        <Line text={p?.avatarUrl ? t('providers.review.avatarAdded') : t('providers.review.avatarMissing')} />
       </ReviewSection>
       <ReviewSection title={STEP_TITLES.trades} step="trades" s={s}>
-        <Line text={`الرئيسي: ${s.mainTrade ? label(s.mainTrade) : '—'}`} />
+        <Line text={t('providers.review.mainTrade', { value: s.mainTrade ? label(s.mainTrade) : '—' })} />
         {s.extraTrades.length > 0 && (
-          <Line text={`الإضافية: ${s.extraTrades.map(label).join('، ')}`} />
+          <Line text={t('providers.review.extraTrades', { value: s.extraTrades.map(label).join(t('bstories.listSeparator')) })} />
         )}
       </ReviewSection>
       <ReviewSection title={STEP_TITLES.services} step="services" s={s}>
-        <Line text={s.services.map(serviceLabel).join('، ') || '—'} />
+        <Line text={s.services.map(serviceLabel).join(t('bstories.listSeparator')) || '—'} />
       </ReviewSection>
       <ReviewSection title={STEP_TITLES.work} step="work" s={s}>
-        <Line text={`مناطق الخدمة: ${s.areas.join('، ') || '—'}`} />
-        <Line text={`سنوات الخبرة: ${experience || '—'}`} />
+        <Line text={t('providers.review.areas', { value: s.areas.map(serviceAreaName).join(t('bstories.listSeparator')) || '—' })} />
+        <Line text={t('providers.review.experience', { value: experience || '—' })} />
         {!!bio && <Line text={bio} />}
         {week.map((w) => (
           <Line key={w.days} text={`${w.days}: ${w.hours}`} />
         ))}
-        <Line text={`استقبال طلبات: ${s.accepting ? 'نعم' : 'لا'}`} />
+        <Line text={t('providers.review.accepting', { value: s.accepting ? t('common.yes') : t('common.no') })} />
       </ReviewSection>
       <ReviewSection title={STEP_TITLES.portfolio} step="portfolio" s={s}>
-        <Line text={`${p?.portfolio.length ?? 0} صور`} />
+        <Line text={t('providers.review.photos', { n: p?.portfolio.length ?? 0 })} />
       </ReviewSection>
       <ReviewSection title={STEP_TITLES.identity} step="identity" s={s}>
-        <Line text={s.checkSaved ? 'تم رفع صور البطاقة المدنية والسلفي' : 'لم يكتمل بعد'} />
+        <Line text={s.checkSaved ? t('providers.review.idUploaded') : t('providers.review.notDone')} />
       </ReviewSection>
     </View>
   );

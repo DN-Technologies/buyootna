@@ -7,13 +7,24 @@ import type {
   ClientRequest,
 } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { timeAgo } from '../constants';
 
 const MONTHS = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 // «12 نوفمبر»
 const dayMonth = (v: string) => {
@@ -94,7 +105,7 @@ export function RequestCard({
         {request.attachmentsCount > 0 ? (
           <IconLine
             icon={require('@/assets/icons/clients/attach.svg')}
-            text={`${request.attachmentsCount} ${request.attachmentsCount === 1 ? 'مرفق' : 'مرفقات'}`}
+            text={t('clients.count.attachments', { count: request.attachmentsCount })}
           />
         ) : null}
       </View>
@@ -102,7 +113,7 @@ export function RequestCard({
         {request.priceRange ? (
           <IconLine
             icon={require('@/assets/icons/clients/wallet.svg')}
-            text={`${request.priceRange} د.ك`}
+            text={t('common.amountKwd', { amount: request.priceRange })}
             color="#15A72B"
             bold
           />
@@ -127,10 +138,10 @@ export function ClientInvoiceCard({
 }) {
   const cancelled = !!invoice.cancelledAt;
   const line = cancelled
-    ? 'ملغاة'
+    ? t('serviceInvoices.cancelled')
     : invoice.paidAt
-      ? `تم الدفع في: ${formatDay(invoice.paidAt)}`
-      : 'بانتظار الدفع';
+      ? t('serviceInvoices.paidOn', { date: formatDay(invoice.paidAt) })
+      : t('serviceInvoices.awaitingPayment');
   return (
     <TouchableOpacity
       testID={`client-invoice-${invoice.id}`}
@@ -253,7 +264,7 @@ export function SectionHeader({
         >
           <Text
                 style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#15304D]">
-            عرض الكل
+            {t('more.balance.viewAll')}
           </Text>
         </TouchableOpacity>
       )}

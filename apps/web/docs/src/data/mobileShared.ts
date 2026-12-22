@@ -667,6 +667,47 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-shared-ui",
     },
     {
+      id: "mobile-app-text-clients-invoices-providers",
+      title: {
+        en: "App text in English: clients, service invoices and individual providers",
+        ar: "نصوص التطبيق بالإنجليزية: العملاء وفواتير الخدمات ومزود الخدمة الفردي",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6d. The business's clients (list, profile, notes, lists, statuses), service invoices (list, details, delete, export) and the individual provider's sign-up and home now read from the new ar/en clients.json, serviceInvoices.json and providers.json; Arabic reads as before, with one grammar fix: the client picker says «2 فواتير» instead of «2 فاتورة». Dates use the shared month and weekday names. The provider's service areas are still saved in Arabic and shown through serviceAreaName. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6د. عملاء النشاط التجاري (القائمة والملف والملاحظات والقوائم والحالات)، وفواتير الخدمات (القائمة والتفاصيل والحذف والتصدير)، وتسجيل مزود الخدمة الفردي وصفحته الرئيسية صارت تقرأ من ar/en clients.json وserviceInvoices.json وproviders.json الجديدة؛ والعربية كما كانت، مع تصحيح واحد: اختيار العميل يقول «2 فواتير» بدل «2 فاتورة». والتواريخ تستخدم أسماء الأشهر والأيام المشتركة. ومناطق خدمة المزود ما زالت تُحفظ بالعربية وتظهر عبر serviceAreaName. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, clients, service invoices and the provider screens read as before (apart from «2 فواتير»).",
+          "In English the same screens are English, with natural counts and dates («3 requests · 1 invoice», «2 weeks ago»).",
+          "A provider who signs up from English saves the same Arabic service areas as from Arabic.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر شاشات العملاء وفواتير الخدمات والمزود كما كانت (عدا «2 فواتير»).",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، والأعداد والتواريخ طبيعية («3 requests · 1 invoice» و«2 weeks ago»).",
+          "المزود الذي يسجّل من الإنجليزية يحفظ مناطق الخدمة العربية نفسها كما من العربية.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version as a company: قائمة العملاء (add an outside client, open a profile, add a note, a list and a status), فواتير الخدمات (open, mark paid, export).",
+          "With individual-providers on, walk the provider sign-up to the review step.",
+          "Turn on english-language (TESTERS), switch to English and do the same; note any Arabic left.",
+          "Automated: the mobile tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية بحساب شركة: قائمة العملاء (أضف عميلاً خارجياً وافتح ملفاً وأضف ملاحظة وقائمة وحالة)، وفواتير الخدمات (افتح فاتورة وحدّدها مدفوعة وصدّرها).",
+          "مع تفعيل individual-providers مرّ على تسجيل المزود حتى خطوة المراجعة.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية وكرر الخطوات، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات التطبيق وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-clients",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

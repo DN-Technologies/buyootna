@@ -3,6 +3,7 @@ import { forwardRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 
 import { useClientCandidates } from '../hooks/useCompanyClients';
 import ClientCandidatesList from './ClientCandidatesList';
@@ -25,7 +26,7 @@ const AddClientSheet = forwardRef<BottomSheetModal, Props>(
     return (
       <ClientSheet
         ref={ref}
-        title="اضافة عميل"
+        title={t('clients.add')}
         testID="add-client-sheet"
         onDismiss={() => setSearch('')}
       >
@@ -35,7 +36,7 @@ const AddClientSheet = forwardRef<BottomSheetModal, Props>(
             required={false}
             value={search}
             onChangeText={setSearch}
-            placeholder="ابحث بالاسم، رقم الهاتف أو البريد..."
+            placeholder={t('clients.searchPlaceholder')}
           />
           {/* A plain scroll view: the sheet's own one measured 0 high in this
               content-sized sheet */}
@@ -46,7 +47,7 @@ const AddClientSheet = forwardRef<BottomSheetModal, Props>(
               onAdd={onAdd}
               addingId={addingId}
               onExternal={onExternal}
-              emptyText="كل من تعاملت معهم في قائمتك"
+              emptyText={t('clients.allAdded')}
             />
           </ScrollView>
         </View>

@@ -5,6 +5,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 
 import type { InvoicesMode } from '../types';
 import InvoiceReceipt from './InvoiceReceipt';
@@ -112,7 +113,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
       >
         <View className="flex-row items-center justify-between px-5 pb-3">
           <Text className="font-cairo-semibold text-lg text-[#111111]">
-            تفاصيل الفاتورة
+            {t('serviceInvoices.details')}
           </Text>
           <TouchableOpacity
             testID="invoice-details-close"
@@ -137,7 +138,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
                 >
                   <Feather name="slash" size={14} color="#9C1E28" />
                   <Text className="font-cairo-semibold text-[13px] text-[#9C1E28]">
-                    ملغاة
+                    {t('serviceInvoices.cancelled')}
                   </Text>
                 </View>
               )}
@@ -156,7 +157,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
                   <View className="flex-row">
                     <ActionButton
                       testID="invoice-details-mark-paid"
-                      label="تحديد كمدفوعة"
+                      label={t('serviceInvoices.markPaid')}
                       icon="check-circle"
                       variant="outline"
                       loading={isMarkingPaid}
@@ -168,7 +169,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
               <View className="flex-row gap-2">
                 <ActionButton
                   testID="invoice-details-download"
-                  label="تحميل"
+                  label={t('more.invoices.download')}
                   icon="download"
                   variant="primary"
                   loading={isExporting}
@@ -176,7 +177,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
                 />
                 <ActionButton
                   testID="invoice-details-share"
-                  label="مشاركة"
+                  label={t('officeApp.market.share')}
                   icon="share-2"
                   variant="outline"
                   disabled={isExporting}
@@ -185,7 +186,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
                 {mode === 'client' && onDelete && (
                   <ActionButton
                     testID="invoice-details-delete"
-                    label="حذف"
+                    label={t('officeApp.delete')}
                     icon="trash-2"
                     variant="danger"
                     onPress={() => onDelete(invoice)}
@@ -197,7 +198,7 @@ const InvoiceDetailsSheet = forwardRef<BottomSheetModal, InvoiceDetailsSheetProp
                   !invoice.cancelledAt && (
                     <ActionButton
                       testID="invoice-details-cancel"
-                      label="حذف"
+                      label={t('officeApp.delete')}
                       icon="trash-2"
                       variant="danger"
                       loading={isCancelling}
