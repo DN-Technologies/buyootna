@@ -115,6 +115,26 @@ most screens are still Arabic only and the choice is behind the
   translated, never data. In a folder listed in
   `api-text.coverage.spec.ts`, a new Arabic message without its entry fails
   the API tests.
+- **Pushes and the notifications list** follow each device: the app's
+  `PATCH /devices/current/push-token` (on every start, so after a language
+  switch too) saves `Session.language`, and `PushService` sends an English
+  device the push's title and body through the same lookup. Stored
+  notifications stay Arabic; `GET /notifications` answers an English app in
+  English. Push texts live in `src/i18n/*/push.json`. Chat pushes (a name and
+  what was typed) are not translated.
+- **Emails and the code SMS**: the request's language is also in the
+  request context (`currentRequestLanguage()`, core/observability), so an
+  OTP subject, the code SMS (`smsCodeBody`, and Twilio Verify's `locale`) and
+  the new-device email follow the app that asked. What an admin's action
+  sends (the verification emails) uses the recipient's language instead:
+  `userLanguage()` (core/i18n), from their last-used device. Templates keep
+  their Arabic and wrap it in `textIn(lng)`; `emailLayout()` turns them left
+  to right. Texts: `src/i18n/*/email.json`, `sms.json`.
+- **Plans** (`GET /plans`, `/company-plans`, `/company-subscriptions/me`
+  and history) go through `planInLanguage()` (core/i18n): an admin's
+  `Plan.nameEn` when set, else the lookup (`plans.json`) for names, feature
+  lines and badges. Feature lines come from the admin editor's fixed
+  patterns, so a new pattern needs its English in `plans.json`.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),

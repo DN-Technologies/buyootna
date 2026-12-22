@@ -1,0 +1,62 @@
+{
+  "quote": {
+    "newTitle": "طلب عرض سعر جديد",
+    "sentToYou": "أرسل لك {{client}} طلب «{{request}}»",
+    "posted": "{{client}} نشر طلب «{{request}}»",
+    "replyTitle": "رد جديد على طلبك",
+    "replied": "ردّت {{company}} على طلبك «{{request}}»",
+    "aClient": "عميل"
+  },
+  "invoice": {
+    "issuedTitle": "فاتورة خدمة جديدة",
+    "paidTitle": "تم تأكيد دفع الفاتورة",
+    "cancelledTitle": "تم إلغاء فاتورة",
+    "issued": "أصدرت {{company}} الفاتورة {{invoiceNo}}",
+    "paid": "أكدت {{company}} استلام دفع الفاتورة {{invoiceNo}}",
+    "cancelled": "ألغت {{company}} الفاتورة {{invoiceNo}}"
+  },
+  "verification": {
+    "reviewTitle": "طلب مراجعة بيانات توثيق {{own}}",
+    "reviewBodyReason": "بعد مراجعة طلبك من ادارة بيوتنا، تحتاج إلى تحديث بعض البيانات لاستكمال عملية التوثيق.{{reason}}",
+    "reviewBody": "بعد مراجعة طلبك من ادارة بيوتنا، تحتاج إلى تحديث بعض البيانات لاستكمال عملية التوثيق.",
+    "verifiedTitle": "حسابك موثق بنجاح",
+    "verifiedBody": "تم التحقق من بيانات الرخصة واعتماد حسابك."
+  },
+  "own": {
+    "office": "مكتبك",
+    "company": "شركتك"
+  },
+  "renewal": {
+    "title": "جدّد رخصة {{own}} للحفاظ على التوثيق",
+    "body": "اقترب موعد انتهاء رخصة {{own}} المسجلة على بيوتنا. يرجى تجديد الرخصة وإرسال النسخة الجديدة قبل تاريخ الانتهاء للحفاظ على شارة التوثيق في ملف {{own}}."
+  },
+  "adExpiry": {
+    "oneTitle": "إعلانك يقترب من الانتهاء",
+    "oneBody": "ينتهي أحد إعلاناتك خلال 3 أيام. يمكنك إعادة نشره من المؤرشفة بعد انتهائه.",
+    "manyTitle": "إعلاناتك تقترب من الانتهاء",
+    "manyBody": "عدد الإعلانات التي تنتهي خلال 3 أيام: {{count}}. يمكنك إعادة نشرها من المؤرشفة بعد انتهائها."
+  },
+  "login": {
+    "newDeviceTitle": "تسجيل دخول من جهاز جديد"
+  },
+  "viewing": {
+    "reminderTitle": "تذكير بموعد المعاينة"
+  },
+  "stories": {
+    "interestTitle": "مهتم بقصتك",
+    "interestOne": "{{name}} مهتم بقصتك",
+    "interestManyTitle": "مهتمون بقصصك",
+    "interestMany": "{{count}} مهتمين جدد بقصصك",
+    "expiredListingTitle": "انتهى إعلان له قصة نشطة",
+    "expiredListingBody": "انتهت مدة إعلانك وما زالت قصته نشطة. أعد نشر الإعلان أو احذف القصة.",
+    "preferencesTitle": "شارك عميل تفضيلاته معك",
+    "preferencesShared": "{{name}} شارك معك عمليات البحث المحفوظة لديه",
+    "preferencesSharedNew": "{{name}} شارك معك عمليات البحث المحفوظة لديه. اطلع عليها وقرر إضافته إلى قائمة العملاء",
+    "questionTitle": "سؤال جديد",
+    "questionBody": "وصلك سؤال على قصتك",
+    "questionsTitle": "أسئلة جديدة",
+    "questionsBody": "{{count}} أسئلة جديدة على قصصك",
+    "answeredTitle": "تمت الإجابة على سؤالك",
+    "answeredBody": "أجاب {{business}} على سؤالك في قصته"
+  }
+}

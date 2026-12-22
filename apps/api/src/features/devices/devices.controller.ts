@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Headers,
   Param,
   Patch,
   UseGuards,
@@ -12,6 +13,8 @@ import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { DevicesService } from './devices.service';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import type { Session } from '@prisma/client';
+import type { IncomingHttpHeaders } from 'http';
+import { requestLanguage } from '../../core/i18n/app-language';
 import type { RequestUser } from '../auth/strategies/jwt.strategy';
 import { ApiAuth } from '../../core/swagger/api-auth.decorator';
 import { ApiCommonErrors } from '../../core/swagger/api-common-errors.decorator';
@@ -49,11 +52,15 @@ export class DevicesController {
   async setPushToken(
     @CurrentUser() reqUser: RequestUser,
     @Body() dto: UpdatePushTokenDto,
+    @Headers() headers: IncomingHttpHeaders,
   ): Promise<{ success: boolean }> {
+    // The app registers its token on every start, and a language change
+    // restarts it: this keeps the session's language current
     return this.devicesService.setPushToken(
       reqUser.userId,
       reqUser.sessionId,
       dto.token,
+      requestLanguage(headers),
     );
   }
 

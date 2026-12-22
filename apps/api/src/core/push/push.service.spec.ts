@@ -25,7 +25,7 @@ describe('PushService', () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     fetchMock = jest.fn();
-    global.fetch = fetchMock as unknown as typeof fetch;
+    global.fetch = fetchMock;
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -175,5 +175,55 @@ describe('PushService', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)[0]).not.toHaveProperty(
       'badge',
     );
+  });
+
+  // Session.language, set from X-App-Language with the push token
+  it('sends each device the push in its app language', async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ data: [] }),
+    });
+    prisma.session.findMany.mockResolvedValueOnce([
+      {
+        pushToken: 'ExponentPushToken[ar]',
+        userId: 'u1',
+        activeIdentityId: null,
+        language: 'ar',
+      },
+      {
+        pushToken: 'ExponentPushToken[en]',
+        userId: 'u1',
+        activeIdentityId: null,
+        language: 'en',
+      },
+      {
+        pushToken: 'ExponentPushToken[old]',
+        userId: 'u1',
+        activeIdentityId: null,
+        language: null,
+      },
+    ]);
+    badges.countFor.mockResolvedValue({ count: 0 });
+
+    await service.sendToTokens(
+      [
+        'ExponentPushToken[ar]',
+        'ExponentPushToken[en]',
+        'ExponentPushToken[old]',
+      ],
+      { title: 'تسجيل دخول من جهاز جديد', body: 'آيفون خالد' },
+    );
+
+    const [, init] = fetchMock.mock.calls[0] as [string, { body: string }];
+    const sent = JSON.parse(init.body) as {
+      to: string;
+      title: string;
+      body: string;
+    }[];
+    expect(sent.map((m) => [m.to, m.title, m.body])).toEqual([
+      ['ExponentPushToken[ar]', 'تسجيل دخول من جهاز جديد', 'آيفون خالد'],
+      ['ExponentPushToken[en]', 'Login from a new device', 'آيفون خالد'],
+      ['ExponentPushToken[old]', 'تسجيل دخول من جهاز جديد', 'آيفون خالد'],
+    ]);
   });
 });

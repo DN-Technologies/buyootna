@@ -1,0 +1,43 @@
+{
+  "company": {
+    "quarterly": "3 months",
+    "halfYear": "6 months",
+    "annual": "Annual"
+  },
+  "feature": {
+    "privateRequests": "Receive private requests.",
+    "addServices": "Add services.",
+    "publicRequests": "Reply to public requests.",
+    "portfolio": "Show projects in the portfolio.",
+    "invoices": "Issue invoices.",
+    "adDays": "Ads run for {{days}} days.",
+    "validTwoMonths": "The plan is valid for two months.",
+    "validMonths": "The plan is valid for {{n}} months.",
+    "regularAds": "{{count}} regular ads.",
+    "featuredAds": "{{count}} featured ads.",
+    "topOfSearch": "Shown at the top of search results.",
+    "featuredSearch": "Shown in featured search results.",
+    "mapPriority": "Priority on the map search.",
+    "inSearch": "Shown in search results.",
+    "directContact": "Direct contact with interested buyers.",
+    "oneActiveAd": "One active ad.",
+    "publishDays": "Published for {{days}} days.",
+    "highlight": "Highlighted ads.",
+    "photos": "Up to {{count}} property photos.",
+    "pinDays": "Pinned for {{days}} days in search results.",
+    "stories": "Post stories and add them to Highlights.",
+    "activeAds": "{{count}} active ads at a time."
+  },
+  "badge": {
+    "mostRequested": "Most popular",
+    "recommended": "Recommended"
+  },
+  "name": {
+    "featuredAd": "Featured ad",
+    "basic": "Basic",
+    "regular": "Regular",
+    "silver": "Silver",
+    "gold": "Gold"
+  },
+  "fallbackName": "Plan"
+}
