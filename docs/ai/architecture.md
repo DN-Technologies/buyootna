@@ -101,7 +101,20 @@ most screens are still Arabic only and the choice is behind the
 - **English needs a 1.9+ binary** (`ENGLISH_MIN_RUNTIME`): older iOS builds
   force RTL on every cold launch.
 - **The API** is told by `X-App-Language`, never by `Accept-Language`, which
-  phones fill in themselves.
+  phones fill in themselves; without it (older apps, admin) it answers in
+  Arabic (`core/i18n/app-language.ts`).
+- **API messages stay Arabic in the code.** Each has a named key in
+  `apps/api/src/i18n/ar/<feature>.json`, byte for byte, with its English
+  under the same key in `en/`. For an English request the exception filter
+  (errors and validation) and `MessageLanguageInterceptor` (a success
+  answer's top-level `message`) look the key up from the Arabic
+  (`core/i18n/api-text.ts`). A message with values is written once with
+  `{{names}}`; the values are read back out of the Arabic, and a value that
+  is itself a known text («3 أيام», «شركة») is translated too. `{{n}}`,
+  `{{count}}`, `{{max}}` and the like only match digits. Only `message` is
+  translated, never data. In a folder listed in
+  `api-text.coverage.spec.ts`, a new Arabic message without its entry fails
+  the API tests.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
