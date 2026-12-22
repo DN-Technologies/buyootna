@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ServiceDescriptionInput from '@/features/company/components/add-service/ServiceDescriptionInput';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
+import { serviceName as catalogName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -60,7 +61,7 @@ export default function EditServiceScreen() {
                   className="font-cairo-semibold text-[15px] text-[#111111]"
                   style={TEXT_DIR}
                 >
-                  {edit.specialty}
+                  {edit.specialty ? catalogName(edit.specialty) : edit.specialty}
                 </Text>
                 <Text
                   className="font-cairo-medium text-[13px] text-[#6B6A6A]"

@@ -7,6 +7,7 @@ import type {
   ClientRequest,
 } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -88,7 +89,7 @@ export function RequestCard({
           className="flex-1 font-cairo-bold text-[14px] text-[#111111]"
           numberOfLines={1}
         >
-          {request.title}
+          {serviceName(request.title)}
         </Text>
         <Text
                 style={TEXT_DIR} className="font-cairo-medium text-[12px] text-[#6B6A6A]">

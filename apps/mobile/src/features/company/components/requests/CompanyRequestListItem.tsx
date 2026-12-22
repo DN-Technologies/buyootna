@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 import { TrashIcon } from '@/assets/icons/company-add';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { areaOfLocation } from '@/shared/utils/location';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -93,7 +94,7 @@ export default function CompanyRequestListItem({
               style={TEXT_DIR}
               numberOfLines={1}
             >
-              {request.title}
+              {serviceName(request.title)}
             </Text>
             <Text
               className="mt-0.5 font-cairo-medium text-[12px] text-[#111111]"

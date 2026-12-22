@@ -144,7 +144,7 @@ export default function ServicesScreen() {
                 className="flex-1 font-cairo-bold text-[16px] leading-[22px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                {specialty}
+                {specialty ? catalogName(specialty) : specialty}
               </Text>
               {servicesHidden && (
                 <View testID="services-hidden-badge" className="rounded-[8px] bg-[#F5F7F9] px-2 py-[2px]">
