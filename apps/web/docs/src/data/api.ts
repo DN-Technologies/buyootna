@@ -3122,6 +3122,41 @@ export const api: DocSection = {
       updatedIn: "feat/i18n-email-sms",
     },
     {
+      id: "api-plans-in-app-language",
+      title: {
+        en: "Plans in the app's language, with an English name set in admin",
+        ar: "الباقات بلغة التطبيق، مع اسم إنجليزي يُضبط من لوحة المشرف",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads plans in English: individual and office plans (GET /plans), company plans (GET /company-plans), the company's current plan and its plan history. Names, feature lines («Up to 15 property photos.», «17 regular ads.») and badges («Recommended», «Most popular») come from src/i18n plans.json. An admin can give a plan its own English name in «الباقات والأسعار» › edit › «اسم الباقة بالإنجليزية (اختياري)» (Plan.nameEn, a new nullable column); when it's empty, English apps get the English of the Arabic name, or the Arabic as written if it's a new name. Arabic apps are unchanged.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي الباقات بالإنجليزية: باقات الأفراد والمكاتب (GET /plans)، وباقات الشركات (GET /company-plans)، والباقة الحالية للشركة وسجل باقاتها. الأسماء وأسطر المزايا («Up to 15 property photos.»، «17 regular ads.») والشارات («Recommended»، «Most popular») من src/i18n plans.json. ويمكن للمشرف أن يضع للباقة اسماً إنجليزياً خاصاً في «الباقات والأسعار» › تعديل › «اسم الباقة بالإنجليزية (اختياري)» (Plan.nameEn، عمود جديد يقبل الفراغ)؛ وإن تُرك فارغاً يتلقى التطبيق الإنجليزي ترجمة الاسم العربي، أو الاسم العربي كما هو إن كان اسماً جديداً. والتطبيقات العربية دون تغيير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, «Plans» shows Regular / Silver / Gold with English lines and badges; office and company plans too.",
+          "Setting «Silver Plus» as the English name in admin shows «Silver Plus» in the English app and «الفضية» in the Arabic one; clearing it shows «Silver» again.",
+          "Arabic apps read every plan as before.",
+        ],
+        ar: [
+          "بالإنجليزية تُظهر «الباقات» Regular / Silver / Gold بأسطر وشارات إنجليزية؛ وباقات المكاتب والشركات كذلك.",
+          "وضع «Silver Plus» اسماً إنجليزياً في لوحة المشرف يظهر «Silver Plus» في التطبيق الإنجليزي و«الفضية» في العربي؛ ومسحه يعيد «Silver».",
+          "التطبيقات العربية تقرأ كل باقة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: open the plans as an individual, an office and a company in English; then edit a plan's English name in the dev admin portal and reopen.",
+          "Automated: plan-language.spec (every seeded plan text and every line the admin editor builds has English).",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: افتح الباقات بحساب فرد ومكتب وشركة بالإنجليزية؛ ثم عدّل الاسم الإنجليزي لباقة في لوحة المشرف على خادم التطوير وأعد الفتح.",
+          "آلياً: plan-language.spec (لكل نص باقة مزروع ولكل سطر يبنيه محرر المشرف ترجمة إنجليزية).",
+        ],
+      },
+      updatedIn: "feat/i18n-admin-english",
+    },
+    {
       id: "api-messages-in-app-language-business-stories",
       title: {
         en: "API messages in the app's language: business stories",

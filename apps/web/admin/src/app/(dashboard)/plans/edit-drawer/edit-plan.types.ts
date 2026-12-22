@@ -1,6 +1,8 @@
 export interface EditPlanDrawerItem {
   id: string
   name: string
+  // The name English apps show (optional)
+  nameEn?: string
   price: string
   title: string
   isGold?: boolean
@@ -22,6 +24,7 @@ export interface EditPlanDrawerItem {
 export interface EditPlanFormState {
   status: 'active' | 'hidden'
   planName: string
+  planNameEn: string
   planPrice: string
   validityDuration: string
   adsCount: string

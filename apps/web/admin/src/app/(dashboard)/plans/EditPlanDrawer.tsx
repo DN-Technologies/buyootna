@@ -28,6 +28,7 @@ export default function EditPlanDrawer({
   const [formState, setFormState] = useState<EditPlanFormState>({
     status: 'active',
     planName: '',
+    planNameEn: '',
     planPrice: '',
     validityDuration: '10 ايام',
     adsCount: '1',
@@ -48,6 +49,7 @@ export default function EditPlanDrawer({
       setFormState({
         status: plan.isActive === false ? 'hidden' : 'active',
         planName: plan.name || '',
+        planNameEn: plan.nameEn || '',
         planPrice: plan.price || '',
         validityDuration: plan.durationText || '10 ايام',
         adsCount: plan.activeAdsCount || (plan.isGold ? '4' : '1'),
@@ -101,6 +103,7 @@ export default function EditPlanDrawer({
       ...plan,
       isActive: formState.status === 'active',
       name: formState.planName,
+      nameEn: formState.planNameEn.trim(),
       price: formState.planPrice,
       activeAdsCount: formState.adsCount,
       durationText: `${formState.durationDays} يوم`,
