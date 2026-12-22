@@ -589,6 +589,45 @@ export const mobileShared: DocSection = {
       updatedIn: "feat/i18n-app-text-chat",
     },
     {
+      id: "mobile-app-text-stories",
+      title: {
+        en: "App text in English: stories and business stories",
+        ar: "نصوص التطبيق بالإنجليزية: القصص وقصص الأعمال",
+      },
+      priority: "P1",
+      story: {
+        en: "Phase 4 of Arabic + English, slice 6b. Stories (viewer, camera, composer, upload, studio, highlights, viewers) and every business-stories feature (audience and segments, matching, insights, leads, questions, polls, viewings, scheduling, early access, price drop, investment, closing, preferences) now read from the new ar/en stories.json and bstories.json; Arabic reads as before, with its number forms kept (عميل واحد، عميلان، 5 عملاء، 12 عميلاً). Two small changes: the weekday Monday now reads «الإثنين» everywhere, and the archive's day labels follow the app's language. lint:i18n treats these paths as finished. The switch stays behind the english-language flag.",
+        ar: "المرحلة 4 من العربية + الإنجليزية، الجزء 6ب. القصص (العرض والكاميرا والإنشاء والرفع والاستوديو والمميزة والمشاهدون) وكل ميزات قصص الأعمال (الجمهور والشرائح والمطابقة والتحليلات والعملاء المحتملون والأسئلة والاستطلاعات والمعاينات والجدولة والوصول المبكر وتخفيض السعر والاستثمار والإغلاق والتفضيلات) صارت تقرأ من ar/en stories.json وbstories.json الجديدين؛ والعربية كما كانت، مع صيغ الأعداد نفسها (عميل واحد، عميلان، 5 عملاء، 12 عميلاً). وتغييران صغيران: يوم الاثنين يُكتب «الإثنين» في كل مكان، وتواريخ الأرشيف تتبع لغة التطبيق. وصار lint:i18n يعدّ هذه المسارات منتهية. والتبديل ما زال خلف علم english-language.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In Arabic, stories and business stories read as before, including counts (clients, votes, hours, stories).",
+          "In English the same screens are English, with natural counts («1 client», «5 clients»).",
+          "Publishing, scheduling and sending a story to an audience work the same in both languages.",
+          "CI runs lint:i18n and it passes.",
+        ],
+        ar: [
+          "في العربية تظهر القصص وقصص الأعمال كما كانت، ومنها الأعداد (العملاء والأصوات والساعات والقصص).",
+          "في الإنجليزية الشاشات نفسها بالإنجليزية، والأعداد طبيعية («1 client» و«5 clients»).",
+          "النشر والجدولة وإرسال قصة إلى جمهور تعمل كما هي في اللغتين.",
+          "CI يشغّل lint:i18n وينجح.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "In Arabic, compare with the current version as a company: add a story with a poll, a linked ad and an audience, schedule one, open the studio and a highlight, open المطابقة, العملاء المحتملون, الأسئلة and الشرائح.",
+          "Turn on english-language (TESTERS), switch to English and walk the same screens; note any Arabic left.",
+          "Automated: the stories and business-stories tests and pnpm --filter buyootna lint:i18n.",
+        ],
+        ar: [
+          "بالعربية قارن مع النسخة الحالية بحساب شركة: أضف قصة فيها استطلاع وإعلان مرتبط وجمهور، وجدول قصة، وافتح الاستوديو ومميزة، وافتح المطابقة والعملاء المحتملين والأسئلة والشرائح.",
+          "فعّل english-language (TESTERS) وبدّل إلى الإنجليزية ومرّ على الشاشات نفسها، وسجّل أي نص عربي باقٍ.",
+          "آلياً: اختبارات القصص وقصص الأعمال وpnpm --filter buyootna lint:i18n.",
+        ],
+      },
+      updatedIn: "feat/i18n-app-text-stories",
+    },
+    {
       id: "mobile-rtl-text-alignment",
       title: {
         en: "Text that should start from the right does (RTL alignment fixed app-wide, and checked in CI)",

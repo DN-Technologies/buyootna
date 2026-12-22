@@ -6,6 +6,7 @@ import BottomBar from '@/features/company-clients/components/BottomBar';
 import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { describeCondition } from './describe';
@@ -72,7 +73,7 @@ export default function SegmentsScreen() {
                 >
                   {(s.rules?.conditions ?? [])
                     .map((c) => describeCondition(c, listName))
-                    .join(s.rules?.op === 'ANY' ? ' أو ' : ' · ')}
+                    .join(s.rules?.op === 'ANY' ? t('bstories.segments.or') : ' · ')}
                 </Text>
               </TouchableOpacity>
             ))

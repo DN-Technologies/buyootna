@@ -47,6 +47,8 @@ const FINISHED = [
   'src/app/(company)',
   'src/app/company',
   'src/features/company',
+  'src/features/stories',
+  'src/features/business-stories',
   // Phase 4, slice 6a: chat, checkout, the work hub and the app's own screens
   'src/shared/components/chat',
   'src/shared/components/business-hub',

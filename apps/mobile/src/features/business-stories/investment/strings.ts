@@ -1,38 +1,41 @@
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 
 /** Business Stories B8 «فرصة استثمارية» (Arabic only for now, kept for translation). */
 export const INVESTMENT_TEXT = {
-  title: 'فرصة استثمارية',
+  title: t('bstories.investment.title'),
   // Composer chip
-  chipOff: 'فرصة استثمارية',
+  chipOff: t('bstories.investment.chipOff'),
   chipOn: (yieldPct: number | null) =>
-    yieldPct === null ? 'فرصة استثمارية' : `فرصة استثمارية · عائد ${yieldPct}%`,
-  remove: 'إزالة الأرقام الاستثمارية',
+    yieldPct === null
+      ? t('bstories.investment.title')
+      : t('bstories.investment.chipOn', { pct: yieldPct }),
+  remove: t('bstories.investment.remove'),
   // The editor
-  hint: 'السعر من إعلانك. اكتب الإيجار المتوقع ونحسب العائد.',
-  price: 'السعر',
-  noPrice: 'السعر غير معلن في الإعلان، فيظهر الإيجار فقط بدون عائد',
-  rent: 'الإيجار المتوقع (د.ك)',
-  rentPlaceholder: 'مثال: 1500',
-  monthly: 'شهري',
-  yearly: 'سنوي',
-  fromListing: 'من «مدخول العقار» في إعلانك (شهري)، عدّله إن لزم',
-  save: 'إضافة',
-  clear: 'بدون أرقام',
-  highYieldTitle: 'عائد مرتفع',
+  hint: t('bstories.investment.hint'),
+  price: t('bstories.investment.price'),
+  noPrice: t('bstories.investment.noPrice'),
+  rent: t('bstories.investment.rent'),
+  rentPlaceholder: t('bstories.investment.rentPlaceholder'),
+  monthly: t('bstories.investment.monthly'),
+  yearly: t('bstories.investment.yearly'),
+  fromListing: t('bstories.investment.fromListing'),
+  save: t('bstories.investment.save'),
+  clear: t('bstories.investment.clear'),
+  highYieldTitle: t('bstories.investment.highYieldTitle'),
   highYield: (pct: number) =>
-    `العائد ${pct}% أعلى بكثير من المعتاد. تأكد من السعر والإيجار قبل النشر.`,
-  confirm: 'الأرقام صحيحة',
-  review: 'مراجعة',
+    t('bstories.investment.highYield', { pct }),
+  confirm: t('bstories.investment.confirm'),
+  review: t('bstories.investment.review'),
   // The figures, wherever they show
-  annualRent: 'الإيجار السنوي المتوقع',
-  yield: 'العائد السنوي',
-  estimate: 'تقديري',
-  disclaimer: 'الأرقام تقديرية وغير مضمونة',
-  amount: (kwd: number) => `${formatNumber(kwd)} د.ك`,
+  annualRent: t('bstories.investment.annualRent'),
+  yield: t('bstories.investment.yield'),
+  estimate: t('bstories.investment.estimate'),
+  disclaimer: t('bstories.investment.disclaimer'),
+  amount: (kwd: number) => t('common.amountKwd', { amount: formatNumber(kwd) }),
   percent: (pct: number) => `${pct}%`,
   // C2 under an investment story
-  requestInfo: 'اطلب معلومات',
+  requestInfo: t('bstories.investment.requestInfo'),
   // Studio «مجدولة»
-  withInvestment: 'فرصة استثمارية',
+  withInvestment: t('bstories.investment.withInvestment'),
 };

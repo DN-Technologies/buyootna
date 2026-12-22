@@ -6,6 +6,7 @@ import PublicAnswersSheet from '@/features/business-stories/questions/PublicAnsw
 import ViewingSheet from '@/features/business-stories/viewings/ViewingSheet';
 import ConfirmActionSheet from '@/features/individual/components/activity/offers/ConfirmActionSheet';
 import { BLOCK_CONSEQUENCES } from '@/shared/hooks/blocks/useBlocks';
+import { t } from '@/shared/i18n';
 
 import type { StoryViewerBusiness } from '../hooks/useStoryViewerBusiness';
 import type { StoryViewerChrome } from '../hooks/useStoryViewerChrome';
@@ -130,9 +131,9 @@ export default function StoryViewerOverlays({
           variant="danger"
           icon={<WarningTriangleIcon color="#15304D" />}
           iconBackground="#F9FAFE"
-          title={`حظر ${author.author.name}؟`}
+          title={t('stories.block.title', { name: author.author.name })}
           description={BLOCK_CONSEQUENCES}
-          confirmLabel="حظر"
+          confirmLabel={t('stories.block.confirm')}
           onConfirm={onBlock}
           onCancel={() => setSheetOpen(false)}
         />

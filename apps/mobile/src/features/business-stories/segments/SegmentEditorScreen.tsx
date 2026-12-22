@@ -20,6 +20,7 @@ import ClientsHeader from '@/features/company-clients/components/ClientsHeader';
 import { SheetButton } from '@/features/company-clients/components/ClientSheet';
 import { useClientLists } from '@/features/company-clients/lists/useClientLists';
 import type { SegmentCondition, SegmentRules } from '@/shared/api/segments.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { INPUT_ALIGN, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -85,7 +86,7 @@ export default function SegmentEditorScreen() {
 
   const onSave = () => {
     if (!name.trim()) {
-      showAlert('تنبيه', SEGMENTS_TEXT.nameRequired);
+      showAlert(t('common.notice'), SEGMENTS_TEXT.nameRequired);
       return;
     }
     save.mutate(
@@ -95,9 +96,9 @@ export default function SegmentEditorScreen() {
   };
   const onRemove = () =>
     showAlert(SEGMENTS_TEXT.remove, SEGMENTS_TEXT.removeConfirm, [
-      { text: 'تراجع', style: 'cancel' },
+      { text: t('bstories.scheduling.keep'), style: 'cancel' },
       {
-        text: 'حذف',
+        text: t('officeApp.delete'),
         style: 'destructive',
         onPress: () => remove.mutate(id, { onSuccess: () => router.back() }),
       },
@@ -184,7 +185,7 @@ export default function SegmentEditorScreen() {
                   </TouchableOpacity>
                   <TouchableOpacity
                     testID={`segment-condition-remove-${i}`}
-                    accessibilityLabel="حذف الشرط"
+                    accessibilityLabel={t('bstories.segments.removeCondition')}
                     hitSlop={8}
                     onPress={() => setConditions((list) => list.filter((_, j) => j !== i))}
                   >

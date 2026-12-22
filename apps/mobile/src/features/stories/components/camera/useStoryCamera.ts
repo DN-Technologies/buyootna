@@ -13,6 +13,7 @@ import { Platform } from 'react-native';
 import { cropToStoryFrame } from '@/features/stories/storyFrame';
 import { STORY_VIDEO_MAX_MS } from '@/features/stories/storyPhoto';
 import { STORY_TRIM_MIN_MS } from '@/features/stories/videoEditor';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export type CapturedStoryMedia =
@@ -93,7 +94,7 @@ export function useStoryCamera(
     const camera = cameraRef.current;
     if (!camera || busy || recording) return;
     if (videoOnly) {
-      showAlert('تنبيه', 'اضغط مطولاً لتسجيل فيديو');
+      showAlert(t('common.notice'), t('stories.camera.holdToRecord'));
       return;
     }
     setBusy(true);
@@ -102,7 +103,7 @@ export function useStoryCamera(
       const framed = await cropToStoryFrame(picture.uri, picture.width, picture.height);
       onCaptured({ kind: 'photo', ...framed });
     } catch {
-      showAlert('تنبيه', 'تعذر التقاط الصورة، حاول مرة أخرى');
+      showAlert(t('common.notice'), t('stories.camera.photoFailed'));
     } finally {
       setBusy(false);
     }
@@ -124,16 +125,16 @@ export function useStoryCamera(
       if (!result?.uri) return;
       if (durationMs < STORY_TRIM_MIN_MS) {
         showAlert(
-          'تنبيه',
+          t('common.notice'),
           videoOnly
-            ? 'اضغط مطولاً لتسجيل فيديو'
-            : 'اضغط مطولاً لتسجيل فيديو، أو اضغط مرة لالتقاط صورة',
+            ? t('stories.camera.holdToRecord')
+            : t('stories.camera.holdOrTap'),
         );
         return;
       }
       onCaptured({ kind: 'video', uri: result.uri, durationMs });
     } catch {
-      showAlert('تنبيه', 'تعذر تسجيل الفيديو، حاول مرة أخرى');
+      showAlert(t('common.notice'), t('stories.camera.videoFailed'));
     } finally {
       setRecording(false);
       // Android goes back to picture mode (a no-op on iOS)

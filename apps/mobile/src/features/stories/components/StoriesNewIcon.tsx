@@ -15,6 +15,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
+import { t } from '@/shared/i18n';
+
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 // Figma 11629:29164 «saved»: an 18pt icon, one 2 s loop (get_motion_context)
@@ -129,7 +131,7 @@ export default function StoriesNewIcon({ state }: StoriesNewIconProps) {
   return (
     <View
       testID="stories-new-icon"
-      accessibilityLabel="قصص جديدة"
+      accessibilityLabel={t('stories.newStories')}
       // Figma's layout is physical (the dot top right); kept left to right
       style={{ width: SIZE, height: SIZE, direction: 'ltr', overflow: 'visible' }}
     >

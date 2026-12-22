@@ -1,52 +1,52 @@
 import type { SegmentField } from '@/shared/api/segments.service';
+import { t } from '@/shared/i18n';
 
 // Business Stories A2 «شرائح ذكية»: every word the screens show
 export const SEGMENTS_TEXT = {
-  title: 'الشرائح الذكية',
-  entry: 'الشرائح',
+  title: t('bstories.segments.title'),
+  entry: t('bstories.segments.entry'),
   intro:
-    'الشريحة مجموعة من عملائك تحددها بشروط، وتتحدث وحدها مع تغير بياناتهم. أرسل لها قصة من «الجمهور».',
-  empty: 'لا توجد شرائح بعد',
-  create: 'شريحة جديدة',
-  newTitle: 'شريحة جديدة',
-  editTitle: 'تعديل الشريحة',
-  name: 'اسم الشريحة',
-  namePlaceholder: 'مثال: مشترون في الفروانية',
-  match: 'العملاء الذين يطابقون',
-  all: 'كل الشروط',
-  any: 'أي شرط',
-  conditions: 'الشروط',
-  addCondition: '+ إضافة شرط',
-  noConditions: 'أضف شرطاً واحداً على الأقل',
-  count: (n: number) =>
-    n === 0 ? 'لا يطابقها أحد الآن' : n === 1 ? 'يطابقها عميل واحد الآن' : `يطابقها ${n} عملاء الآن`,
-  outsideApp: (n: number) => (n === 1 ? 'وعميل خارج التطبيق لن يرى القصص' : `و${n} عملاء خارج التطبيق لن يروا القصص`),
-  zeroWarning: 'لا يطابق هذه الشروط أحد الآن. يمكنك حفظها، وستتحدث حين تتغير بيانات عملائك.',
-  preferencesNote: 'شروط ما يريده العميل تُقرأ من التفضيلات التي سجلتها ومن عمليات البحث التي شاركها معك.',
-  save: 'حفظ الشريحة',
-  remove: 'حذف الشريحة',
-  removeConfirm: 'سيتم حذف الشريحة. القصص التي أرسلتها لها تبقى لمن وصلتهم.',
-  nameRequired: 'اسم الشريحة مطلوب',
-  pickField: 'اختر الشرط',
-  apply: 'تم',
-  from: 'من',
-  to: 'إلى',
-  deletedList: 'قائمة محذوفة',
-  loadFailed: 'تعذر تحميل الشريحة، حاول مرة أخرى',
-  members: (n: number) => (n === 1 ? 'عميل واحد' : `${n} عملاء`),
+    t('bstories.segments.intro'),
+  empty: t('bstories.segments.empty'),
+  create: t('bstories.segments.create'),
+  newTitle: t('bstories.segments.newTitle'),
+  editTitle: t('bstories.segments.editTitle'),
+  name: t('bstories.segments.name'),
+  namePlaceholder: t('bstories.segments.namePlaceholder'),
+  match: t('bstories.segments.match'),
+  all: t('bstories.segments.all'),
+  any: t('bstories.segments.any'),
+  conditions: t('bstories.segments.conditions'),
+  addCondition: t('bstories.segments.addCondition'),
+  noConditions: t('bstories.segments.noConditions'),
+  count: (n: number) => t('bstories.segments.count', { count: n }),
+  outsideApp: (n: number) => t('bstories.segments.outsideApp', { count: n }),
+  zeroWarning: t('bstories.segments.zeroWarning'),
+  preferencesNote: t('bstories.segments.preferencesNote'),
+  save: t('bstories.segments.save'),
+  remove: t('bstories.segments.remove'),
+  removeConfirm: t('bstories.segments.removeConfirm'),
+  nameRequired: t('bstories.segments.nameRequired'),
+  pickField: t('bstories.segments.pickField'),
+  apply: t('bstories.segments.apply'),
+  from: t('bstories.segments.from'),
+  to: t('bstories.segments.to'),
+  deletedList: t('bstories.segments.deletedList'),
+  loadFailed: t('bstories.segments.loadFailed'),
+  members: (n: number) => t('bstories.audience.clientsCount', { count: n }),
 };
 
 /** The condition picker, wanted property first, then the book. */
 export const FIELD_LABEL: Record<SegmentField, string> = {
-  intent: 'نوع العرض',
-  category: 'نوع العقار',
-  governorate: 'المحافظة',
-  budget: 'الميزانية',
-  rooms: 'عدد الغرف',
-  status: 'حالة العميل',
-  list: 'القائمة',
-  engaged: 'تفاعل مع قصصك',
-  leadStatus: 'مرحلة الاهتمام',
+  intent: t('bstories.segments.fieldLabel.intent'),
+  category: t('bstories.segments.fieldLabel.category'),
+  governorate: t('bstories.segments.fieldLabel.governorate'),
+  budget: t('bstories.segments.fieldLabel.budget'),
+  rooms: t('bstories.segments.fieldLabel.rooms'),
+  status: t('bstories.segments.fieldLabel.status'),
+  list: t('bstories.segments.fieldLabel.list'),
+  engaged: t('bstories.segments.fieldLabel.engaged'),
+  leadStatus: t('bstories.segments.fieldLabel.leadStatus'),
 };
 export const FIELD_ORDER: SegmentField[] = [
   'intent',
@@ -60,5 +60,5 @@ export const FIELD_ORDER: SegmentField[] = [
   'leadStatus',
 ];
 
-export const INTENT_LABEL = { SALE: 'الشراء', RENT: 'الإيجار', EXCHANGE: 'البدل' } as const;
-export const ENGAGED_LABEL = { 7: 'آخر 7 أيام', 30: 'آخر 30 يوماً', 90: 'آخر 90 يوماً' } as const;
+export const INTENT_LABEL = { SALE: t('bstories.segments.intentLabel.sale'), RENT: t('bstories.segments.intentLabel.rent'), EXCHANGE: t('bstories.segments.intentLabel.exchange') } as const;
+export const ENGAGED_LABEL = { 7: t('bstories.segments.engagedLabel.days7'), 30: t('bstories.segments.engagedLabel.days30'), 90: t('bstories.segments.engagedLabel.days90') } as const;

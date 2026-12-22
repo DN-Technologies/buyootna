@@ -4,6 +4,7 @@ import arAccount from './ar/account.json';
 import arActivity from './ar/activity.json';
 import arAuth from './ar/auth.json';
 import arAvatarPill from './ar/avatarPill.json';
+import arBstories from './ar/bstories.json';
 import arChat from './ar/chat.json';
 import arCheckout from './ar/checkout.json';
 import arCommon from './ar/common.json';
@@ -31,6 +32,7 @@ import arReport from './ar/report.json';
 import arSearch from './ar/search.json';
 import arServiceCatalog from './ar/serviceCatalog.json';
 import arSettings from './ar/settings.json';
+import arStories from './ar/stories.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -38,6 +40,7 @@ import enAccount from './en/account.json';
 import enActivity from './en/activity.json';
 import enAuth from './en/auth.json';
 import enAvatarPill from './en/avatarPill.json';
+import enBstories from './en/bstories.json';
 import enChat from './en/chat.json';
 import enCheckout from './en/checkout.json';
 import enCommon from './en/common.json';
@@ -65,6 +68,7 @@ import enReport from './en/report.json';
 import enSearch from './en/search.json';
 import enServiceCatalog from './en/serviceCatalog.json';
 import enSettings from './en/settings.json';
+import enStories from './en/stories.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -74,6 +78,8 @@ export const ar = {
   activity: arActivity,
   auth: arAuth,
   avatarPill: arAvatarPill,
+  bstories: arBstories,
+  stories: arStories,
   chat: arChat,
   checkout: arCheckout,
   common: arCommon,
@@ -111,6 +117,8 @@ export const en = {
   activity: enActivity,
   auth: enAuth,
   avatarPill: enAvatarPill,
+  bstories: enBstories,
+  stories: enStories,
   chat: enChat,
   checkout: enCheckout,
   common: enCommon,
