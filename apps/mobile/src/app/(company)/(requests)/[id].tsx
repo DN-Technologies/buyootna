@@ -37,6 +37,7 @@ import { formatDetails } from '@/shared/components/map/picker/addressParsing';
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import ReportReasonSheet from '@/shared/components/report/ReportReasonSheet';
 import { useChatReport } from '@/shared/hooks/chat/useChatReport';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
@@ -44,7 +45,7 @@ import { formatTimeAgo } from '@/shared/utils/helpers/time';
 function formatJoinedDate(isoDate: string): string {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) return '';
-  return `مضيف منذ ${date.getMonth() + 1}/${date.getFullYear()}`;
+  return t('companyApp.requests.hostSince', { month: date.getMonth() + 1, year: date.getFullYear() });
 }
 
 export default function CompanyRequestDetailsScreen() {
@@ -81,7 +82,7 @@ export default function CompanyRequestDetailsScreen() {
     const backendMsg = error?.response?.data?.message;
     return Array.isArray(backendMsg)
       ? backendMsg.join('\n')
-      : backendMsg || 'حدث خطأ ما';
+      : backendMsg || t('companyApp.somethingWrong');
   };
 
   const refreshLists = () =>
@@ -93,10 +94,10 @@ export default function CompanyRequestDetailsScreen() {
       await companyRequestsService.accept(request.id);
       await refetch();
       refreshLists();
-      showAlert('تم القبول', 'تم قبول الطلب بنجاح وإشعار العميل.');
+      showAlert(t('companyApp.requests.acceptedTitle'), t('companyApp.requests.acceptedBody'));
     } catch (error: any) {
       if (handleSubscriptionRequired(error, router)) return;
-      showAlert('تعذر القبول', errorText(error));
+      showAlert(t('companyApp.requests.acceptFailed'), errorText(error));
     }
   };
 
@@ -108,7 +109,7 @@ export default function CompanyRequestDetailsScreen() {
       refreshLists();
       handleBack();
     } catch (error: any) {
-      showAlert('تعذر الرفض', errorText(error));
+      showAlert(t('companyApp.requests.rejectFailed'), errorText(error));
     }
   };
 
@@ -123,7 +124,7 @@ export default function CompanyRequestDetailsScreen() {
       refreshLists();
     } catch (error: any) {
       setIsSaved(!next);
-      showAlert('تعذر الحفظ', errorText(error));
+      showAlert(t('companyApp.saveFailed'), errorText(error));
     }
   };
 
@@ -145,7 +146,7 @@ export default function CompanyRequestDetailsScreen() {
   if (isLoading || !request) {
     return (
       <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
-        <RequestDetailsHeader title="تفاصيل الطلب" onBackPress={handleBack} />
+        <RequestDetailsHeader title={t('companyApp.requests.details')} onBackPress={handleBack} />
         {isLoading ? (
           <ActivityIndicator
             testID="company-request-loading"
@@ -158,7 +159,7 @@ export default function CompanyRequestDetailsScreen() {
               testID="company-request-error"
               className="text-center font-cairo-medium text-[14px] leading-[22px] text-[#6B6A6A]"
             >
-              {error ?? 'الطلب غير موجود'}
+              {error ?? t('companyApp.requests.notFound')}
             </Text>
             <TouchableOpacity
               testID="company-request-retry"
@@ -167,7 +168,7 @@ export default function CompanyRequestDetailsScreen() {
               className="h-10 items-center justify-center rounded-[24px] bg-[#15304D] px-6"
             >
               <Text className="font-cairo-semibold text-[14px] leading-[22px] text-white">
-                إعادة المحاولة
+                {t('common.retry')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -180,7 +181,7 @@ export default function CompanyRequestDetailsScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
       {/* 1. Header with Back Button & Options (none once rejected) */}
       <RequestDetailsHeader
-        title={clientId ? request.title : 'تفاصيل الطلب'}
+        title={clientId ? request.title : t('companyApp.requests.details')}
         onBackPress={handleBack}
         onOptionsPress={
           request.status === 'rejected' ? undefined : () => setMenuOpen(true)
@@ -304,9 +305,9 @@ export default function CompanyRequestDetailsScreen() {
 
       <ConfirmActionSheet
         ref={acceptSheetRef}
-        title="هل أنت متأكد من قبول هذا الطلب؟"
-        description="سيتم إشعار العميل بقبولك للطلب."
-        confirmLabel="تأكيد القبول"
+        title={t('companyApp.requests.acceptTitle')}
+        description={t('companyApp.requests.acceptBody')}
+        confirmLabel={t('companyApp.requests.acceptConfirm')}
         onConfirm={handleConfirmAccept}
       />
 
@@ -316,9 +317,9 @@ export default function CompanyRequestDetailsScreen() {
         variant="danger"
         icon={<WarningTriangleIcon color="#15304D" />}
         iconBackground="#F9FAFE"
-        title="هل أنت متأكد من رفض هذا الطلب؟"
-        description="لن يظهر مرة أخرى ضمن طلباتك."
-        confirmLabel="تأكيد الرفض"
+        title={t('companyApp.requests.rejectTitle')}
+        description={t('companyApp.requests.rejectBody')}
+        confirmLabel={t('companyApp.requests.rejectConfirm')}
         onConfirm={handleConfirmReject}
       />
 
@@ -328,10 +329,10 @@ export default function CompanyRequestDetailsScreen() {
         variant="danger"
         icon={<WarningTriangleIcon color="#15304D" />}
         iconBackground="#F9FAFE"
-        title="إنهاء الطلب"
-        description="هل انتهى التعامل مع العميل؟ يمكنك إنهاء الطلب وإخراجه من قائمة الطلبات المقبولة.لن يظهر الطلب ضمن طلباتك المقبولة."
-        confirmLabel="نعم، انتهى"
-        cancelLabel="لا، مازال مستمرًا"
+        title={t('companyApp.requests.endTitle')}
+        description={t('companyApp.requests.endBody')}
+        confirmLabel={t('companyApp.requests.endYes')}
+        cancelLabel={t('companyApp.requests.endNo')}
         onConfirm={() =>
           router.push(`/(company)/(requests)/end/${request.id}` as never)
         }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { FileUploadDropzoneIcon } from '@/assets/icons/more';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
@@ -22,8 +23,8 @@ export function LicenseDropzone({ onPick }: { onPick: () => void }) {
           <FileUploadDropzoneIcon size={24} color="#15304D" />
         </View>
         <Text className="text-center font-cairo-medium text-[14px] leading-[21px] text-[#111111]">
-          <Text className="font-cairo-bold text-[#15304D]">اضغط هنا</Text>{' '}
-          لرفع صورة
+          <Text className="font-cairo-bold text-[#15304D]">{t('officeApp.profile.tapHere')}</Text>{' '}
+          {t('officeApp.profile.toUpload')}
         </Text>
         <Text
           className="w-full text-center font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
@@ -68,7 +69,7 @@ export default function LicenseFilePicker({
           className="font-cairo-bold text-[14px] text-[#111111]"
           style={{ lineHeight: 21 }}
         >
-          استبدال صورة الرخصة
+          {t('companyApp.verify.replace')}
         </Text>
       </TouchableOpacity>
     </View>

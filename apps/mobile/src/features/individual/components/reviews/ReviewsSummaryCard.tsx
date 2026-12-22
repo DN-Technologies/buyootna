@@ -50,7 +50,7 @@ export default function ReviewsSummaryCard({
             ))}
           </View>
           <Text className="font-cairo-medium text-xs text-[#94A3B8]">
-            {summary.totalRatingsCount} {t('activity.favorites.rating')}
+            {t('common.count.ratings', { count: summary.totalRatingsCount })}
           </Text>
         </View>
       </View>

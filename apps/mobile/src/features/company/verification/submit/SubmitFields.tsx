@@ -1,8 +1,11 @@
 import { Text, View } from 'react-native';
 
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
+import { activityText } from '../activities';
 import {
   LockedDropdown,
   OfficeActivitiesDropdown,
@@ -37,14 +40,14 @@ export function NewRequestFields({ form }: Props) {
         <View className="gap-2">
           <LockedDropdown
             testID="verification-specialty-locked"
-            label="التخصص"
-            value={form.specialty}
+            label={t('companyApp.specialty')}
+            value={serviceName(form.specialty)}
           />
           <Text
             className="font-cairo-regular text-[12px] text-[#6B6A6A]"
             style={{ lineHeight: 20, ...TEXT_DIR }}
           >
-            التخصص المسجّل في حسابك. لتغييره عدّل التخصص من تعديل الملف.
+            {t('companyApp.verify.specialtyHint')}
           </Text>
         </View>
       ) : (
@@ -66,12 +69,12 @@ export function RenewalLockedFields({ form }: Props) {
     <>
       <LockedDropdown
         testID="verification-activity-locked"
-        label="النشاط"
-        value={form.license?.licenseActivity ?? ''}
+        label={t('officeApp.profile.activity')}
+        value={activityText(form.license?.licenseActivity)}
       />
       <LockedTextField
         testID="verification-license-number-locked"
-        label="رقم الرخصة"
+        label={t('auth.business.licenseNumber')}
         value={form.license?.licenseNumber ?? ''}
       />
     </>
@@ -100,14 +103,14 @@ export function ExpiryInput({ form }: Props) {
 export function LicenseImageField({ form }: Props) {
   return (
     <View className="w-full gap-3">
-      <FieldLabel text="صورة الرخصة" required={!form.renew} />
+      <FieldLabel text={t('companyApp.verify.licensePhoto')} required={!form.renew} />
       <View className="w-full gap-2">
         <LicenseFilePicker file={form.file} onPick={() => void form.pick()} />
         <Text
           className="w-full font-cairo-medium text-[12px] text-[#111111]"
           style={TEXT_DIR}
         >
-          صورة الرخصة تؤهلك لتوثيق حسابك
+          {t('officeApp.profile.licenseVerifies')}
         </Text>
       </View>
     </View>

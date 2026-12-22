@@ -37,7 +37,7 @@ export default function PropertySpecsRow({
       <View key="floors" className="flex-row items-center gap-1.5">
         <FloorIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {floors} {t('activity.unit.floor')}
+          {t('common.count.floors', { count: Number(floors) })}
         </Text>
       </View>,
     );
@@ -47,7 +47,7 @@ export default function PropertySpecsRow({
       <View key="beds" className="flex-row items-center gap-1.5">
         <BedIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {beds} {t('discover.unit.room')}
+          {t('common.count.rooms', { count: Number(beds) })}
         </Text>
       </View>,
     );
@@ -57,7 +57,7 @@ export default function PropertySpecsRow({
       <View key="baths" className="flex-row items-center gap-1.5">
         <BathIcon color="#15304D" size={16} />
         <Text className="font-cairo-medium text-sm leading-[22px] text-[#111111]">
-          {baths} {t('activity.unit.bath')}
+          {t('common.count.baths', { count: Number(baths) })}
         </Text>
       </View>,
     );

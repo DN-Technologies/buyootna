@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import apiClient from '@/shared/api/api';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export interface CompanyDashboardData {
@@ -37,7 +38,7 @@ export function useCompanyHome() {
   });
 
   const error = query.error
-    ? (query.error as any)?.response?.data?.message || 'فشل في تحميل البيانات'
+    ? (query.error as any)?.response?.data?.message || t('officeApp.loadFailed')
     : null;
 
   return {

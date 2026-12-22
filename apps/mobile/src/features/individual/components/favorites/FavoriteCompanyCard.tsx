@@ -131,7 +131,7 @@ export default function FavoriteCompanyCard({
             </Text>
           </View>
           <Text className="font-cairo text-[11px] text-[#6B6A6A]">
-            +{reviewsCount} {t('activity.favorites.rating')}
+            {t('common.count.ratingsPlus', { count: reviewsCount })}
           </Text>
         </View>
       </View>

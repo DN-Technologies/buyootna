@@ -16,11 +16,12 @@ import SelectionDrawer, {
   type SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
 import { listedTypes, SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
-
-import type { RequestListFilters } from './types';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
+
+import type { RequestListFilters } from './types';
 
 // What the sheet edits; turned into the API's filters on عرض النتائج
 export interface RequestFilterDraft {
@@ -161,7 +162,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
               }`}
             >
               <Text className="font-cairo-bold text-sm leading-[22px] text-white">
-                عرض النتائج
+                {t('discover.filter.showResults')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -172,7 +173,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
               className="items-center justify-center px-4 py-3"
             >
               <Text className="font-cairo-semibold text-sm leading-[22px] text-[#15304D]">
-                إعادة التعيين
+                {t('discover.filter.reset')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -218,10 +219,10 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
         <View style={{ flex: 1 }} className="bg-white">
           <View className="flex-row items-center justify-between px-4 pb-4 pt-3">
             <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-              تصفية البحث
+              {t('activity.filterTitle')}
             </Text>
             <TouchableOpacity
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               onPress={dismiss}
               className="h-8 w-8 items-center justify-center rounded-full"
             >
@@ -237,15 +238,15 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
             }}
           >
             <DrawerTrigger
-              label="التخصص"
-              placeholder="اختر التخصص أو المجال"
+              label={t('companyApp.specialty')}
+              placeholder={t('companyApp.filter.specialtyPlaceholder')}
               value={draft.specialty?.label}
               onPress={() => specialtyRef.current?.present()}
             />
             <DrawerTrigger
-              label="نوع الخدمة"
+              label={t('officeApp.services.type')}
               placeholder={
-                draft.specialty ? 'اختر نوع الخدمة' : 'اختر التخصص أولاً'
+                draft.specialty ? t('companyApp.filter.chooseType') : t('companyApp.filter.specialtyFirst')
               }
               value={draft.type?.label}
               disabled={!draft.specialty}
@@ -256,23 +257,23 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
                 className="font-cairo-medium text-[14px] text-[#111111]"
                 style={TEXT_DIR}
               >
-                نطاق السعر
+                {t('activity.requests.priceRange')}
               </Text>
               <View className="w-full flex-row" style={{ gap: 8 }}>
-                {priceBox('priceFrom', 'من')}
-                {priceBox('priceTo', 'الى')}
+                {priceBox('priceFrom', t('common.from'))}
+                {priceBox('priceTo', t('common.toPlain'))}
               </View>
             </View>
             <View className="w-full flex-row" style={{ gap: 12 }}>
               <DrawerTrigger
-                label="المحافظة"
-                placeholder="اختر المحافظة"
+                label={t('discover.governorate')}
+                placeholder={t('discover.chooseGovernorate')}
                 value={draft.gov?.label}
                 onPress={() => govRef.current?.present()}
               />
               <DrawerTrigger
-                label="المنطقة"
-                placeholder={draft.gov ? 'اختر المنطقة' : 'المحافظة أولاً'}
+                label={t('discover.area')}
+                placeholder={draft.gov ? t('discover.chooseArea') : t('companyApp.filter.governorateFirst')}
                 value={draft.area?.label}
                 disabled={!draft.gov}
                 onPress={() => areaRef.current?.present()}
@@ -283,7 +284,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
 
         <SelectionDrawer
           ref={specialtyRef}
-          title="اختر التخصص"
+          title={t('companyApp.filter.chooseSpecialty')}
           data={SPECIALTY_ITEMS}
           selectedItem={draft.specialty}
           onSelect={(specialty) =>
@@ -297,14 +298,14 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
         />
         <SelectionDrawer
           ref={typeRef}
-          title="اختر نوع الخدمة"
+          title={t('companyApp.filter.chooseType')}
           data={typeItems}
           selectedItem={draft.type}
           onSelect={(type) => setDraft((current) => ({ ...current, type }))}
         />
         <SelectionDrawer
           ref={govRef}
-          title="اختر المحافظة"
+          title={t('discover.chooseGovernorate')}
           data={GOVERNORATES}
           selectedItem={draft.gov}
           onSelect={(gov) =>
@@ -317,7 +318,7 @@ const RequestFilterSheet = forwardRef<BottomSheetModal, RequestFilterSheetProps>
         />
         <SelectionDrawer
           ref={areaRef}
-          title="اختر المنطقة"
+          title={t('discover.chooseArea')}
           data={areaItems}
           selectedItem={draft.area}
           onSelect={(area) => setDraft((current) => ({ ...current, area }))}

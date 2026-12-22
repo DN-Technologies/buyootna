@@ -1,6 +1,7 @@
 import type { Router } from 'expo-router';
 import { Platform } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export const COMPANY_PLANS_ROUTE = '/company-plans';
@@ -17,14 +18,14 @@ export function isSubscriptionRequired(error: unknown): boolean {
 const promptText = () =>
   Platform.OS === 'ios'
     ? {
-        title: 'انتهت باقة شركتك',
+        title: t('companyApp.sub.endedTitle'),
         message:
-          'لا يمكن حالياً إضافة الخدمات والمشاريع، أو الرد على الطلبات، أو إصدار الفواتير.',
+          t('companyApp.sub.endedBody'),
       }
     : {
-        title: 'اشترك للمتابعة',
+        title: t('companyApp.sub.title'),
         message:
-          'انتهى اشتراك شركتك. اشترك في إحدى الباقات لتستمر في إضافة الخدمات والمشاريع، والرد على الطلبات، وإصدار الفواتير.',
+          t('companyApp.sub.body'),
       };
 
 /** Tells the company why, with a way to the plans. */
@@ -34,9 +35,9 @@ export function promptSubscription(router: Router) {
     title,
     message,
     [
-      { text: 'إلغاء', style: 'cancel' },
+      { text: t('common.cancel'), style: 'cancel' },
       {
-        text: 'عرض الباقات',
+        text: t('companyApp.sub.viewPlans'),
         onPress: () => router.push(COMPANY_PLANS_ROUTE as never),
       },
     ],

@@ -7,6 +7,7 @@ import arAvatarPill from './ar/avatarPill.json';
 import arChat from './ar/chat.json';
 import arCommon from './ar/common.json';
 import arCompany from './ar/company.json';
+import arCompanyApp from './ar/companyApp.json';
 import arDiscover from './ar/discover.json';
 import arEditListing from './ar/editListing.json';
 import arErrors from './ar/errors.json';
@@ -39,6 +40,7 @@ import enAvatarPill from './en/avatarPill.json';
 import enChat from './en/chat.json';
 import enCommon from './en/common.json';
 import enCompany from './en/company.json';
+import enCompanyApp from './en/companyApp.json';
 import enDiscover from './en/discover.json';
 import enEditListing from './en/editListing.json';
 import enErrors from './en/errors.json';
@@ -74,6 +76,7 @@ export const ar = {
   common: arCommon,
   discover: arDiscover,
   company: arCompany,
+  companyApp: arCompanyApp,
   editListing: arEditListing,
   errors: arErrors,
   feedback: arFeedback,
@@ -109,6 +112,7 @@ export const en = {
   common: enCommon,
   discover: enDiscover,
   company: enCompany,
+  companyApp: enCompanyApp,
   editListing: enEditListing,
   errors: enErrors,
   feedback: enFeedback,

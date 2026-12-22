@@ -43,6 +43,17 @@ const FINISHED = [
   'src/features/office',
   'src/features/business-more',
   'src/features/business-edit-profile',
+  // Phase 4, slice 5a: the company's requests, home and verification
+  'src/app/(company)',
+  'src/app/company',
+  'src/features/company/verification',
+  'src/features/company/components/requests',
+  'src/features/company/components/home',
+  'src/features/company/hooks',
+  'src/features/company/utils',
+  'src/features/company/components/CompanyActionsSheet.tsx',
+  'src/features/company/components/CompanyFormHeader.tsx',
+  'src/features/company/components/CompanySheetHeader.tsx',
   ...[
     'auth',
     'avatar-pill',

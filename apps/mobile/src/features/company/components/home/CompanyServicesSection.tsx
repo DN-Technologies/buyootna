@@ -1,5 +1,7 @@
 import { FlatList, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 import type { HomeServiceChip } from './mockData';
 import SectionHeader from './SectionHeader';
 import ServiceChip from './ServiceChip';
@@ -15,7 +17,7 @@ export default function CompanyServicesSection({
 }: CompanyServicesSectionProps) {
   return (
     <View className="mt-6 gap-3">
-      <SectionHeader title="الخدمات" />
+      <SectionHeader title={t('office.services')} />
       <FlatList
         horizontal
         showsHorizontalScrollIndicator={false}

@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { RequestScope } from './types';
@@ -35,7 +36,7 @@ export default function CompanyRequestsScopeTabs({
             }`}
             style={TEXT_DIR}
           >
-            خاصة بالشركة
+            {t('companyApp.requests.scopePrivate')}
           </Text>
           <View
             className={`h-[2px] w-full rounded-t-[6px] ${
@@ -59,7 +60,7 @@ export default function CompanyRequestsScopeTabs({
             }`}
             style={TEXT_DIR}
           >
-            عامة
+            {t('companyApp.requests.scopePublic')}
           </Text>
           <View
             className={`h-[2px] w-full rounded-t-[6px] ${
