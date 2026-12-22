@@ -3157,6 +3157,43 @@ export const api: DocSection = {
       updatedIn: "feat/i18n-admin-english",
     },
     {
+      id: "api-wallet-plans-in-app-language",
+      title: {
+        en: "Wallet, package history, publish options and invoices in the app's language",
+        ar: "الرصيد وسجل الباقات وخيارات النشر والفواتير بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads its ad credits in English. «Account balance» (GET /plans/wallet, the package history): plan names («Gold package»), «Expires 23 January 2027» / «Expired 23 January 2027», badges. Publishing an ad (the publish options): «Welcome free ad», «1 free ad left», «Gold package», «2 ads left in this package · valid until 23 January 2027». Invoices (GET /invoices): the plan names saved in Arabic on each invoice («تمييز الإعلان», «اشتراك الشركات», «الذهبية») come back in English; a name with no English (an admin's new plan) stays as saved. An admin's English plan name (Plan.nameEn) wins. Arabic and older apps get exactly the old text.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي رصيد إعلاناته بالإنجليزية. «رصيد الحساب» (GET /plans/wallet وسجل الباقات): أسماء الباقات («Gold package»)، و«Expires 23 January 2027» / «Expired 23 January 2027»، والشارات. وعند نشر إعلان (خيارات النشر): «Welcome free ad»، «1 free ad left»، «Gold package»، «2 ads left in this package · valid until 23 January 2027». والفواتير (GET /invoices): أسماء الباقات المحفوظة بالعربية في كل فاتورة («تمييز الإعلان»، «اشتراك الشركات»، «الذهبية») تعود بالإنجليزية؛ والاسم الذي لا ترجمة له (باقة جديدة أضافها المشرف) يبقى كما حُفظ. ويتقدّم الاسم الإنجليزي الذي يضعه المشرف (Plan.nameEn). والتطبيقات العربية والقديمة تتلقى النص القديم نفسه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, «Account balance» and its history show English plan names and dates.",
+          "In English, publishing an ad lists the free ad and each package in English.",
+          "In English, the invoices list shows «Featured ad», «Company subscription» and English plan names.",
+          "Arabic apps show every one of these exactly as before.",
+        ],
+        ar: [
+          "بالإنجليزية يُظهر «رصيد الحساب» وسجله أسماء الباقات والتواريخ بالإنجليزية.",
+          "بالإنجليزية تظهر خيارات نشر الإعلان (المجاني وكل باقة) بالإنجليزية.",
+          "بالإنجليزية تُظهر قائمة الفواتير «Featured ad» و«Company subscription» وأسماء الباقات بالإنجليزية.",
+          "التطبيقات العربية تُظهر كل ذلك كما كان تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: as an individual with a bought package, open «Account balance», start publishing an ad, and open «Invoices», in English then in Arabic.",
+          "Automated: plans.service.spec («wallet language») and invoices.controller.language.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: بحساب فرد اشترى باقة، افتح «رصيد الحساب»، وابدأ نشر إعلان، وافتح «الفواتير»، بالإنجليزية ثم بالعربية.",
+          "آلياً: plans.service.spec («wallet language») وinvoices.controller.language.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-wallet-plans",
+    },
+    {
       id: "api-messages-in-app-language-business-stories",
       title: {
         en: "API messages in the app's language: business stories",

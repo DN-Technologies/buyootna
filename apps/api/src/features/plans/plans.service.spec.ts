@@ -2,12 +2,13 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { PlansService } from './plans.service';
 import { DiscountPurpose, PlanAudience } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runWithRequestId } from '../../core/observability/request-context';
 
 describe('PlansService', () => {
   let service: PlansService;
 
   const prisma = {
-    userPlanSlot: { findMany: jest.fn() },
+    userPlanSlot: { findMany: jest.fn(), findUnique: jest.fn() },
     identity: { findUnique: jest.fn(), aggregate: jest.fn() },
     discountCode: { findMany: jest.fn() },
     plan: { findMany: jest.fn() },
@@ -99,6 +100,64 @@ describe('PlansService', () => {
       expect(wallet.history.find((h) => h.id === 'old')?.status).toBe(
         'EXPIRED',
       );
+    });
+  });
+
+  // English apps (X-App-Language: en) get the wallet's wording in English
+  describe('wallet language', () => {
+    const inEnglish = <T>(fn: () => Promise<T>) =>
+      runWithRequestId('req-en', fn, { language: 'en' });
+    const ends = new Date('2027-01-23T12:00:00Z');
+
+    it('keeps the Arabic wording for Arabic and older apps', async () => {
+      prisma.userPlanSlot.findMany.mockResolvedValue([
+        slot({ expiresAt: ends }),
+      ]);
+      const wallet = await service.getWallet('identity-1');
+      expect(wallet.slots[0].planName).toBe('الذهبية');
+      expect(wallet.history[0].planName).toBe('الباقة الذهبية');
+      expect(wallet.history[0].dateText).toMatch(
+        /^(تاريخ الانتهاء|منتهية في): /,
+      );
+    });
+
+    it('names plans and dates in English', async () => {
+      prisma.userPlanSlot.findMany.mockResolvedValue([
+        slot({ id: 'a', expiresAt: ends }),
+        slot({
+          id: 'b',
+          plan: { ...gold, nameEn: 'Premium' },
+          expiresAt: ends,
+        }),
+      ]);
+      const wallet = await inEnglish(() => service.getWallet('identity-1'));
+      const a = wallet.history.find((h) => h.id === 'a');
+      expect(a?.planName).toBe('Gold package');
+      expect(a?.dateText).toMatch(/^Expire(s|d) 23 January 2027$/);
+      expect(wallet.slots.find((s) => s.id === 'b')?.planName).toBe('Premium');
+    });
+
+    it('writes the publish options in English', async () => {
+      prisma.identity.findUnique.mockResolvedValue({ freeAdsRemaining: 1 });
+      prisma.userPlanSlot.findMany.mockResolvedValue([
+        slot({ adsRemaining: 2, expiresAt: new Date(Date.now() + 86400000) }),
+      ]);
+      prisma.userPlanSlot.findUnique.mockResolvedValue(
+        slot({ adsRemaining: 2, expiresAt: ends }),
+      );
+      const { options } = await inEnglish(() =>
+        service.getPublishOptions('identity-1'),
+      );
+      expect(options[0]).toMatchObject({
+        title: 'Welcome free ad',
+        subtitle: '1 free ad left',
+        planName: 'Free',
+      });
+      expect(options[1]).toMatchObject({
+        title: 'Gold package',
+        subtitle: '2 ads left in this package · valid until 23 January 2027',
+        planName: 'Gold',
+      });
     });
   });
 
