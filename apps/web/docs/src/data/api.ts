@@ -2913,5 +2913,42 @@ export const api: DocSection = {
       },
       updatedIn: "feat/official-reserved-names",
     },
+    {
+      id: "api-messages-in-app-language",
+      title: {
+        en: "API errors and messages in the app's language (accounts, sign-in, profiles)",
+        ar: "أخطاء الواجهة البرمجية ورسائلها بلغة التطبيق (الحسابات، وتسجيل الدخول، والملفات)",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5 of Arabic + English, slice 5a. The API answers in the language the app sends in X-App-Language, and only that header: Accept-Language, which phones fill in with the system language, no longer chooses it, so an Arabic app on an English phone stays Arabic. Without the header (older apps, the admin portal) the API answers in Arabic, exactly as before. Messages stay Arabic in the code; each has a named key in apps/api/src/i18n/ar and its English in en/, and an English request gets the English of errors, validation messages and a success answer's message. Values inside a message (seconds, days, account types) carry over. This slice covers sign-in and sign-up, passwords and recovery, verification codes, profiles and account types, licence verification, devices, uploads and working hours; a test fails when one of their messages has no English.",
+        ar: "المرحلة 5 من العربية + الإنجليزية، الجزء 5أ. تجيب الواجهة البرمجية باللغة التي يرسلها التطبيق في X-App-Language، وهذا الترويس وحده: لم يعد Accept-Language، الذي تملؤه الهواتف بلغة النظام، يحدد اللغة، فيبقى التطبيق العربي على هاتف إنجليزي بالعربية. ومن دون الترويس (الإصدارات الأقدم، ولوحة الإدارة) تجيب بالعربية كما كانت تماماً. وتبقى الرسائل بالعربية في الشيفرة؛ لكل منها مفتاح باسم في apps/api/src/i18n/ar وإنجليزيتها في en/، والطلب الإنجليزي يتلقى إنجليزية الأخطاء ورسائل التحقق ورسالة الإجابة الناجحة. والقيم داخل الرسالة (الثواني والأيام وأنواع الحسابات) تنتقل معها. ويغطي هذا الجزء تسجيل الدخول والتسجيل، وكلمات المرور واستعادتها، ورموز التحقق، والملفات وأنواع الحسابات، وتوثيق الرخصة، والأجهزة، والرفع، ومواعيد العمل؛ ويفشل اختبار إذا افتقدت رسالة منها إنجليزيتها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "The same failing request returns English with X-App-Language: en, and Arabic with ar, with no header and with only Accept-Language: en-US.",
+          "Codes and values in an error (code, retryAfter) are unchanged.",
+          "Arabic answers are byte for byte as before.",
+        ],
+        ar: [
+          "الطلب الفاشل نفسه يعيد الإنجليزية مع X-App-Language: en، والعربية مع ar ومن دون ترويس ومع Accept-Language: en-US وحده.",
+          "الرموز والقيم في الخطأ (code وretryAfter) لا تتغير.",
+          "الإجابات العربية كما كانت حرفاً بحرف.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "curl POST /auth/login with a wrong password, with each header above, and compare the message.",
+          "In the English app (english-language on TESTERS): sign in with a wrong password, ask for two codes in a row, enter a wrong code; each message is English.",
+          "Automated: api-text.spec, api-text.coverage.spec, http-exception.filter.spec, message-language.interceptor.spec.",
+        ],
+        ar: [
+          "curl POST /auth/login بكلمة مرور خاطئة، مع كل ترويس مما سبق، وقارن الرسالة.",
+          "في التطبيق الإنجليزي (english-language على TESTERS): سجّل الدخول بكلمة مرور خاطئة، واطلب رمزين متتاليين، وأدخل رمزاً خاطئاً؛ كل رسالة بالإنجليزية.",
+          "آلياً: api-text.spec وapi-text.coverage.spec وhttp-exception.filter.spec وmessage-language.interceptor.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors",
+    },
   ],
 };

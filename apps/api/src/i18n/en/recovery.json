@@ -1,0 +1,11 @@
+{
+  "otpSixDigits": "The verification code must be 6 digits",
+  "passwordMin8": "The password must be at least 8 characters",
+  "emailOrPhoneRequired": "Enter a valid email or phone number",
+  "codeSentIfExists": "If the account exists, a verification code will be sent",
+  "invalidData": "The details are incorrect",
+  "verified": "Verified",
+  "invalidToken": "Invalid token",
+  "passwordUpdated": "Your password was updated",
+  "sessionExpired": "Your session expired, please try again"
+}

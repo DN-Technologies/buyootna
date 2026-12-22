@@ -17,7 +17,10 @@ describe('HttpExceptionFilter', () => {
   } as unknown as I18nService;
   const filter = new HttpExceptionFilter(i18n);
 
-  const run = async (exception: HttpException) => {
+  const run = async (
+    exception: HttpException,
+    headers: Record<string, string> = {},
+  ) => {
     const res = {
       status: jest.fn().mockReturnThis(),
       json: jest.fn().mockReturnThis(),
@@ -26,7 +29,7 @@ describe('HttpExceptionFilter', () => {
     const host = {
       switchToHttp: () => ({
         getResponse: () => res,
-        getRequest: () => ({ headers: {} }),
+        getRequest: () => ({ headers }),
       }),
     } as unknown as ArgumentsHost;
     await filter.catch(exception, host);
@@ -99,6 +102,52 @@ describe('HttpExceptionFilter', () => {
       statusCode: 400,
       error: 'HttpException',
       code: 'X',
+    });
+  });
+
+  // X-App-Language (core/i18n); Arabic stays exactly as thrown
+  describe('in the app language', () => {
+    const cooldown = () =>
+      new HttpException(
+        {
+          message: 'يرجى الانتظار 120 ثانية قبل طلب رمز تحقق جديد',
+          code: 'OTP_COOLDOWN',
+          retryAfter: 120,
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+
+    it('answers an English app in English, keeping the code and values', async () => {
+      const { body } = await run(cooldown(), { 'x-app-language': 'en' });
+      expect(body).toMatchObject({
+        message: 'Please wait 120 seconds before asking for a new code',
+        code: 'OTP_COOLDOWN',
+        retryAfter: 120,
+      });
+    });
+
+    it('translates each validation message', async () => {
+      const { body } = await run(
+        new BadRequestException(['الاسم مطلوب', 'رقم الهاتف مطلوب']),
+        { 'x-app-language': 'en' },
+      );
+      expect(body.message).toEqual([
+        'The name is required',
+        'The phone number is required',
+      ]);
+    });
+
+    it('stays Arabic without the header, and with only Accept-Language', async () => {
+      for (const headers of [
+        {},
+        { 'accept-language': 'en-US,en;q=0.9' },
+        { 'x-app-language': 'ar' },
+      ]) {
+        const { body } = await run(cooldown(), headers);
+        expect(body.message).toBe(
+          'يرجى الانتظار 120 ثانية قبل طلب رمز تحقق جديد',
+        );
+      }
     });
   });
 });

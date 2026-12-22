@@ -1,0 +1,64 @@
+{
+  "workingHours": {
+    "invalid": "Invalid working hours: {{detail}}",
+    "badFormat": "invalid format",
+    "notWeekList": "it must be a list of weekdays",
+    "unknownDay": "unknown day",
+    "duplicateDay": "a day is repeated",
+    "dayStatusRequired": "each day needs to be open or closed",
+    "periods": "1 to {{max}} periods for each open day",
+    "badTime": "invalid time",
+    "startBeforeEnd": "the start time must be before the end",
+    "overlapping": "overlapping periods"
+  },
+  "address": {
+    "blockTooLong": "The block number is too long",
+    "streetTooLong": "The street name is too long",
+    "avenueTooLong": "The avenue number is too long",
+    "houseTooLong": "The house number is too long",
+    "landmarkTooLong": "The landmark is too long"
+  },
+  "access": {
+    "signInFirst": "Please log in first",
+    "onlyFor": "This feature is only for {{types}} accounts"
+  },
+  "identityType": {
+    "individual": "individual",
+    "company": "company",
+    "office": "real estate office",
+    "provider": "service provider"
+  },
+  "otp": {
+    "waitSeconds": "Please wait {{seconds}} seconds before asking for a new code",
+    "dailyLimit": "You have reached the most verification codes allowed ({{max}} in 24 hours). Please try again later",
+    "tooManyAttempts": "This code was disabled after too many attempts. Please ask for a new one"
+  },
+  "storage": {
+    "uploadFailed": "The file could not be uploaded",
+    "someImagesFailed": "Some images could not be uploaded, please try again"
+  },
+  "sms": {
+    "unavailable": "Text messages are unavailable right now, please try again later"
+  },
+  "account": {
+    "emailTaken": "This email is already registered",
+    "phoneTaken": "This phone number is already registered"
+  },
+  "validation": {
+    "kuwaitPhone": "The phone number must be a valid Kuwaiti number",
+    "nameLetters": "The name can only have Arabic or English letters and spaces",
+    "nameLettersAlt": "The name can only have Arabic or English letters and spaces",
+    "required": "This field is required",
+    "invalidEmail": "The email address is not valid"
+  },
+  "duration": {
+    "oneDay": "1 day",
+    "twoDays": "2 days",
+    "days": "{{n}} days",
+    "daysMany": "{{n}} days"
+  },
+  "media": {
+    "imageUploaded": "The image was uploaded",
+    "imagesUploaded": "The images were uploaded"
+  }
+}
