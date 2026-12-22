@@ -1,0 +1,13 @@
+{
+  "invalidSort": "ترتيب غير صالح",
+  "notFound": "الفاتورة غير موجودة",
+  "removedFromHistory": "تم حذف الفاتورة من سجلك",
+  "onlyAcceptedRequest": "يمكن إصدار الفاتورة فقط لطلب قبلته شركتك",
+  "clientNotInList": "العميل غير موجود في قائمة عملائك",
+  "onlyKnownClient": "يمكن إصدار الفاتورة فقط لعميل تعاملت معه",
+  "clientNotFound": "العميل غير موجود",
+  "requestNotClients": "الطلب لا يخص هذا العميل",
+  "cantLinkOutsideClient": "لا يمكن ربط طلب بعميل من خارج التطبيق",
+  "dueBeforeIssue": "تاريخ الاستحقاق يجب ألا يسبق تاريخ الاصدار",
+  "cantDeletePaid": "لا يمكن حذف فاتورة مدفوعة"
+}

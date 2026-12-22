@@ -2951,6 +2951,105 @@ export const api: DocSection = {
       updatedIn: "feat/i18n-api-errors",
     },
     {
+      id: "api-messages-in-app-language-properties",
+      title: {
+        en: "API messages in the app's language: ads, favorites, alerts, reviews and reports",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الإعلانات والمفضلة والتنبيهات والتقييمات والبلاغات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5b, on top of 5a: an English app (X-App-Language: en) gets English errors, validation messages and success messages for posting, editing, renewing and archiving ads (including the Ministry of Commerce price rule and the plan's image limit), favorites, saved locations, alerts, reviews and their reactions, reports and blocking. Arabic is unchanged, and the coverage test now includes these folders.",
+        ar: "المرحلة 5، الجزء 5ب، فوق 5أ: يتلقى التطبيق الإنجليزي (X-App-Language: en) الأخطاء ورسائل التحقق ورسائل النجاح بالإنجليزية في نشر الإعلانات وتعديلها وتجديدها وأرشفتها (ومنها قاعدة وزارة التجارة للسعر وحد صور الباقة)، والمفضلة، والمواقع المحفوظة، والتنبيهات، والتقييمات وتفاعلاتها، والبلاغات، والحظر. والعربية كما هي، واختبار التغطية يشمل هذه المجلدات الآن.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: publishing an ad with «حد» in its price, or with more images than the plan allows, explains why in English, with the plan name and number.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: نشر إعلان فيه «حد» في السعر، أو بصور أكثر مما تسمح به الباقة، يشرح السبب بالإنجليزية مع اسم الباقة والعدد.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): add and remove a favorite, save an 11th location, delete an alert, report your own ad.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أضف مفضلة واحذفها، واحفظ موقعاً حادي عشر، واحذف تنبيهاً، وأبلغ عن إعلانك.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-2",
+    },
+    {
+      id: "api-messages-in-app-language-business",
+      title: {
+        en: "API messages in the app's language: companies, offices, providers, invoices and payments",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: الشركات والمكاتب والمزودون والفواتير والدفع",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5c, on top of 5b: an English app gets English messages for quote requests and offers, company invoices, services and projects, office services, individual service providers (the identity check and its photos), service invoices, the client book, payments and discount codes, plans, subscriptions and notifications. A message listing what is missing («services, service areas») or naming a photo translates each part. The coverage test also finds messages kept in constant objects (DISCOUNT_ERRORS, …_TEXT). Arabic is unchanged.",
+        ar: "المرحلة 5، الجزء 5ج، فوق 5ب: يتلقى التطبيق الإنجليزي رسائل إنجليزية لطلبات عروض الأسعار والعروض، وفواتير الشركات وخدماتها ومشاريعها، وخدمات المكاتب، ومزودي الخدمة الأفراد (تحقق الهوية وصوره)، وفواتير الخدمات، وسجل العملاء، والدفع وأكواد الخصم، والباقات، والاشتراكات، والإشعارات. والرسالة التي تعدد ما ينقص («الخدمات، مناطق الخدمة») أو تسمي صورة تُترجم أجزاؤها. ويجد اختبار التغطية أيضاً الرسائل المحفوظة في كائنات ثابتة (DISCOUNT_ERRORS و…_TEXT). والعربية كما هي.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: an expired discount code, a provider sending an incomplete request, and an invoice whose due date is before its issue date each explain the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: كود خصم منتهٍ، ومزود يرسل طلباً ناقصاً، وفاتورة تاريخ استحقاقها قبل إصدارها، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): apply a wrong discount code at checkout; as a provider, send the request without service areas; as a company, issue an invoice with the due date before the issue date.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): أدخل كود خصم خاطئاً عند الدفع؛ وبحساب مزود أرسل الطلب دون مناطق خدمة؛ وبحساب شركة أصدر فاتورة تاريخ استحقاقها قبل إصدارها.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-3",
+    },
+    {
+      id: "api-messages-in-app-language-stories-chat",
+      title: {
+        en: "API messages in the app's language: stories and chat",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: القصص والمحادثات",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, slice 5d, on top of 5c: an English app gets English messages for posting stories and highlights (upload, limits, early access) and for chat (attachments and their limits, archiving, offers and viewing appointments). Arabic is unchanged. The one chat message sent over the live connection («تعذر إرسال الرسالة عبر الخادم») stays Arabic until the socket knows the app's language.",
+        ar: "المرحلة 5، الجزء 5د، فوق 5ج: يتلقى التطبيق الإنجليزي رسائل إنجليزية لنشر القصص والمميزة (الرفع والحدود والوصول المبكر) وللمحادثات (المرفقات وحدودها، والأرشفة، والعروض ومواعيد المعاينة). والعربية كما هي. وتبقى رسالة المحادثة الوحيدة المرسلة عبر الاتصال المباشر («تعذر إرسال الرسالة عبر الخادم») بالعربية حتى يعرف الاتصال لغة التطبيق.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: sending 11 files, a file over the size limit, or an appointment in the past each explains the reason in English.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "في الإنجليزية: إرسال 11 ملفاً، أو ملف أكبر من الحد، أو موعد في الماضي، كل منها يشرح السبب بالإنجليزية.",
+          "في العربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "English app (english-language on TESTERS): in a chat send too many files and propose a viewing in the past; as a company post a story with a 201-character caption.",
+          "Automated: api-text.coverage.spec.",
+        ],
+        ar: [
+          "التطبيق الإنجليزي (english-language على TESTERS): في محادثة أرسل ملفات أكثر من المسموح واقترح معاينة في الماضي؛ وبحساب شركة انشر قصة بوصف من 201 حرف.",
+          "آلياً: api-text.coverage.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-errors-4",
+    },
+    {
       id: "api-push-in-device-language",
       title: {
         en: "Pushes and the notifications list in each device's app language",

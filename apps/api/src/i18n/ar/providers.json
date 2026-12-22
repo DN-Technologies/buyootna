@@ -1,0 +1,40 @@
+{
+  "fullNameShort": "الاسم الكامل قصير جداً",
+  "invalidBirthDate": "تاريخ الميلاد غير صالح",
+  "extraSpecialtiesMax": "يمكن اختيار تخصصين إضافيين كحد أقصى",
+  "invalidServiceArea": "منطقة الخدمة غير صالحة",
+  "invalidExperience": "سنوات الخبرة غير صالحة",
+  "bioTooLong": "النبذة طويلة جداً",
+  "invalidCivilId": "الرقم المدني غير صالح",
+  "invalidCardExpiry": "تاريخ انتهاء البطاقة غير صالح",
+  "profileNotFound": "ملف مزود الخدمة غير موجود",
+  "cantEditRejected": "لا يمكن تعديل طلب مرفوض",
+  "nameLockedAfterSubmit": "لا يمكن تعديل الاسم أو تاريخ الميلاد بعد إرسال الطلب",
+  "addOneImage": "أضف صورة واحدة على الأقل",
+  "portfolioMax": "يمكن إضافة {{max}} صور كحد أقصى في معرض الأعمال",
+  "imageNotFound": "الصورة غير موجودة",
+  "alreadyReviewed": "طلبك قيد المراجعة أو تمت مراجعته",
+  "confirmResidency": "يجب الإقرار بأن إقامتك سارية وأنه يحق لك مزاولة هذا العمل",
+  "civilIdDigits": "الرقم المدني يتكون من 12 رقماً",
+  "civilIdExpired": "البطاقة المدنية منتهية الصلاحية",
+  "completeBeforeSubmit": "أكمل قبل الإرسال: {{missing}}",
+  "providersOnly": "هذه الخدمة لمزودي الخدمة فقط",
+  "invalidSpecialty": "مجال التخصص غير صالح",
+  "serviceNotInSpecialties": "خدمة لا تتبع التخصصات المختارة",
+  "imageRequired": "{{what}} مطلوبة",
+  "imageTooBig": "{{what}}: الحد الأقصى 8 ميغابايت",
+  "imageFormat": "{{what}}: يجب أن تكون صورة JPG أو PNG",
+  "civilIdTaken": "هذا الرقم المدني مسجل لمزود خدمة آخر",
+  "field": {
+    "services": "الخدمات",
+    "serviceAreas": "مناطق الخدمة",
+    "identityCheck": "تحقق الهوية"
+  },
+  "image": {
+    "profile": "الصورة الشخصية",
+    "work": "صورة العمل",
+    "cardFront": "صورة البطاقة (الوجه)",
+    "cardBack": "صورة البطاقة (الخلف)",
+    "selfie": "صورة السلفي"
+  }
+}
