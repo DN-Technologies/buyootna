@@ -17,6 +17,8 @@ import { AdminCouponService } from './services/billing/admin-coupon.service';
 import { AdminDashboardService } from './services/dashboard/admin-dashboard.service';
 import { AdminVerificationsService } from './services/users/admin-verifications.service';
 import { AdminReportsService } from './services/moderation/admin-reports.service';
+import { ReportSlaService } from './services/moderation/report-sla.service';
+import { FeatureFlagsModule } from '../feature-flags/feature-flags.module';
 import { AdminAuditLogService } from './services/audit/admin-audit-log.service';
 import { AdminPropertiesService } from './services/moderation/admin-properties.service';
 import { AdminAdNoticeService } from './services/moderation/admin-ad-notice.service';
@@ -45,6 +47,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     PlansModule,
     InvoicesModule,
     ReviewsModule,
+    FeatureFlagsModule,
     JwtModule.register({
       secret: jwtSecret(),
     }),
@@ -64,6 +67,7 @@ import { jwtSecret } from 'src/core/utils/jwt-secret';
     AdminDashboardService,
     AdminVerificationsService,
     AdminReportsService,
+    ReportSlaService,
     AdminAuditLogService,
     AdminPropertiesService,
     AdminAdNoticeService,

@@ -1912,5 +1912,50 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-safe-exports",
     },
+    {
+      id: "admin-report-sla",
+      title: {
+        en: "«البلاغات»: the 24-hour SLA, saved queue views, and emails at 12 h (team) and 20 h (Owner)",
+        ar: "«البلاغات»: مهلة 24 ساعة، وقوائم جاهزة، وبريد عند 12 ساعة (الفريق) و20 ساعة (المالك)",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-4, behind the admin flag admin-v2-trust. On «البلاغات», each report gets a badge next to its date. An open report shows the hours left of its 24, amber from 12 h, red from 20 h, and «متأخر» past 24. A closed one shows how long it took, grey if within 24 h and red if not. Above the table, three panels: open reports by age (under 12 h, 12–20, 20–24, past 24), with how many are unassigned and the oldest; how fast reports were closed in the last 30 days (share within 24 h and the median hours); and the verification queues (companies: median hours to review, waiting and oldest; offices: waiting and oldest). Saved views filter the table to open reports: عاجلة, بلا مسؤول, أقدم من 12 ساعة, تجاوزت 24 ساعة. A job every 15 minutes sends two kinds of email, once per report. A report still unassigned at 12 hours goes in one email to the admins whose role can resolve reports, and a report still open at 20 hours goes in one email to the Owners. Each run sends one digest per kind, listing at most 50 reports, with a link to the matching view. The emails go only to admins the flag is on for: with it OFF nobody is emailed and nothing is marked. New nullable columns Report.slaWarnedAt and Report.slaEscalatedAt record the sending. GET /admin/analytics/trust (reports.view) gives the numbers, and GET /admin/reports takes view=URGENT|UNASSIGNED|OLDER_12H|OVERDUE and returns sla on each row.",
+        ar: "خطة الإدارة العليا P1-4، خلف مفتاح المشرف admin-v2-trust. في «البلاغات» تظهر بجانب تاريخ كل بلاغ شارة. البلاغ المفتوح تظهر عليه الساعات الباقية من 24، كهرمانية من 12 ساعة وحمراء من 20 ساعة، و«متأخر» بعد 24. والمغلق يظهر عليه كم استغرق، رمادية إن كان خلال 24 ساعة وحمراء إن لم يكن. وفوق الجدول ثلاث لوحات: المفتوح الآن حسب العمر (أقل من 12 ساعة، 12–20، 20–24، بعد 24) مع عدد ما بلا مسؤول والأقدم؛ وسرعة الإغلاق في آخر 30 يوماً (نسبة ما أُغلق خلال 24 ساعة والوسيط بالساعات)؛ وقوائم التوثيق (الشركات: وسيط ساعات المراجعة والمنتظر والأقدم؛ والمكاتب: المنتظر والأقدم). وقوائم جاهزة تحصر الجدول في البلاغات المفتوحة: عاجلة، بلا مسؤول، أقدم من 12 ساعة، تجاوزت 24 ساعة. وكل 15 دقيقة تُرسل مهمة نوعين من البريد، مرة لكل بلاغ. البلاغ الذي بقي بلا مسؤول 12 ساعة يُرسل في بريد واحد إلى المشرفين الذين يستطيع دورهم حل البلاغات، والبلاغ الذي بقي مفتوحاً 20 ساعة يُرسل في بريد واحد إلى المالكين. وكل تشغيل يرسل ملخصاً واحداً لكل نوع، فيه 50 بلاغاً على الأكثر ورابط إلى القائمة المناسبة. ولا يصل البريد إلا للمشرفين المفعّل لهم المفتاح: وهو مطفأ لا يُرسل لأحد ولا يُعلَّم شيء. ويسجّل الإرسال عمودان جديدان يقبلان الفراغ: Report.slaWarnedAt وReport.slaEscalatedAt. ويعطي GET /admin/analytics/trust (reports.view) الأرقام، ويقبل GET /admin/reports القيمة view=URGENT|UNASSIGNED|OLDER_12H|OVERDUE ويعيد sla مع كل صف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-trust off for you: «البلاغات» looks exactly as before.",
+          "With it on: every row has the badge; a report made 13 hours ago shows «باقٍ 11 س» in amber; one made 25 hours ago shows «متأخر 1 س».",
+          "«بلا مسؤول» lists only open reports with no assignee; «تجاوزت 24 ساعة» only open ones older than 24 h; «كل البلاغات» goes back to the usual table.",
+          "On dev, with the flag ON (or TESTERS with you in it): leave a test report unassigned for 12 hours (or backdate its createdAt on the dev database): within 15 minutes one email «بلاغات بلا مسؤول منذ 12 ساعة: 1» reaches the reports team; at 20 hours, «تنبيه للمالك…» reaches the Owner. Neither comes twice for the same report.",
+          "A report assigned before 12 hours gets no 12-hour email; one closed before 20 hours gets no Owner email.",
+          "With the flag OFF: no emails at all, and turning it on sends one digest of what is open then, not one email per report.",
+          "The panels' numbers match a manual count on dev (open by age, within 24 h, verification medians).",
+        ],
+        ar: [
+          "والمفتاح admin-v2-trust مطفأ لك: «البلاغات» كما كانت تماماً.",
+          "ومفعّل: لكل صف شارة؛ البلاغ الذي وصل قبل 13 ساعة يعرض «باقٍ 11 س» بالكهرماني؛ والذي وصل قبل 25 ساعة يعرض «متأخر 1 س».",
+          "«بلا مسؤول» تعرض المفتوحة بلا مسؤول فقط؛ و«تجاوزت 24 ساعة» المفتوحة الأقدم من 24 ساعة فقط؛ و«كل البلاغات» تعيد الجدول المعتاد.",
+          "على dev والمفتاح ON (أو TESTERS وأنت فيه): اترك بلاغ اختبار بلا مسؤول 12 ساعة (أو أرجع createdAt في قاعدة dev): خلال 15 دقيقة يصل لفريق البلاغات بريد واحد «بلاغات بلا مسؤول منذ 12 ساعة: 1»؛ وعند 20 ساعة يصل للمالك «تنبيه للمالك…». ولا يتكرر أي منهما للبلاغ نفسه.",
+          "البلاغ المسند قبل 12 ساعة لا يأتي عنه بريد الـ12 ساعة؛ والمغلق قبل 20 ساعة لا يأتي عنه بريد المالك.",
+          "والمفتاح OFF: لا بريد أبداً، وتفعيله يرسل ملخصاً واحداً بما هو مفتوح حينها، لا بريداً لكل بلاغ.",
+          "أرقام اللوحات تطابق عدّاً يدوياً على dev (المفتوح حسب العمر، وخلال 24 ساعة، ووسيط التوثيق).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: create the flag admin-v2-trust (TESTERS, your admin account), open «البلاغات», try each saved view.",
+          "File a report from Beta, leave it unassigned; on the dev database set its createdAt 13 hours back; within 15 minutes check your inbox (the dev server only emails MESSAGING_ALLOWLIST).",
+          "Automated: report-sla.spec.ts (states, views, digest, flag, retry) and verify-trust.db.spec.ts on a throwaway Postgres (VERIFY_TRUST_DB) with hand-counted reports and verifications.",
+        ],
+        ar: [
+          "على admin.dev: أنشئ المفتاح admin-v2-trust (TESTERS، حساب المشرف الخاص بك)، وافتح «البلاغات»، وجرّب كل قائمة جاهزة.",
+          "قدّم بلاغاً من Beta واتركه بلا مسؤول؛ وفي قاعدة dev أرجع createdAt له 13 ساعة؛ وخلال 15 دقيقة راجع بريدك (خادم التطوير يراسل MESSAGING_ALLOWLIST فقط).",
+          "آلياً: report-sla.spec.ts (الحالات والقوائم والملخص والمفتاح وإعادة المحاولة) وverify-trust.db.spec.ts على Postgres مؤقت (VERIFY_TRUST_DB) ببلاغات وطلبات توثيق محسوبة يدوياً.",
+        ],
+      },
+      updatedIn: "feat/admin-report-sla",
+    },
   ],
 };
