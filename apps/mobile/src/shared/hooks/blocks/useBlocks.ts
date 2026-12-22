@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { create } from 'zustand';
 
 import { blocksService, type BlockTarget } from '@/shared/api/blocks.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -68,7 +69,7 @@ export function useBlockStatus(userId: string | null | undefined) {
  */
 // What blocking does, said before it's confirmed
 export const BLOCK_CONSEQUENCES =
-  'لن يتمكن من مراسلتك، ولن ترى محادثاته أو قصصه أو تقييماته أو إعلاناته، وسيصلنا الحظر للمراجعة. يمكنك إلغاء الحظر من الإعدادات.';
+  t('sharedUi.block.consequences');
 
 export function useBlockFlow() {
   const accountId = useAccountId();
@@ -96,7 +97,7 @@ export function useBlockFlow() {
         refresh();
         return null;
       } catch (error) {
-        return getApiErrorMessage(error, 'تعذر الحظر');
+        return getApiErrorMessage(error, t('sharedUi.block.failed'));
       }
     },
     [refresh],
@@ -110,12 +111,12 @@ export function useBlockFlow() {
       onCancel?: () => void,
     ) => {
       showAlert(
-        `حظر ${name}؟`,
+        t('stories.block.title', { name }),
         BLOCK_CONSEQUENCES,
         [
-          { text: 'إلغاء', style: 'cancel', onPress: onCancel },
+          { text: t('common.cancel'), style: 'cancel', onPress: onCancel },
           {
-            text: 'حظر',
+            text: t('stories.block.confirm'),
             style: 'destructive',
             onPress: () => {
               void (async () => {
@@ -124,7 +125,7 @@ export function useBlockFlow() {
                   refresh();
                   onBlocked?.();
                 } catch (error) {
-                  showAlert('خطأ', getApiErrorMessage(error, 'تعذر الحظر'));
+                  showAlert(t('common.error'), getApiErrorMessage(error, t('sharedUi.block.failed')));
                 }
               })();
             },
@@ -138,12 +139,12 @@ export function useBlockFlow() {
   const askToUnblock = useCallback(
     (userId: string, name: string, onUnblocked?: () => void) => {
       showAlert(
-        `إلغاء حظر ${name}؟`,
-        'سيتمكن من مراسلتك وسترى محتواه مجدداً.',
+        t('sharedUi.block.unblockTitle', { name }),
+        t('sharedUi.block.unblockBody'),
         [
-          { text: 'إلغاء', style: 'cancel' },
+          { text: t('common.cancel'), style: 'cancel' },
           {
-            text: 'إلغاء الحظر',
+            text: t('more.blocked.unblock'),
             onPress: () => {
               void (async () => {
                 try {
@@ -151,7 +152,7 @@ export function useBlockFlow() {
                   refresh();
                   onUnblocked?.();
                 } catch (error) {
-                  showAlert('خطأ', getApiErrorMessage(error, 'تعذر إلغاء الحظر'));
+                  showAlert(t('common.error'), getApiErrorMessage(error, t('sharedUi.block.unblockFailed')));
                 }
               })();
             },

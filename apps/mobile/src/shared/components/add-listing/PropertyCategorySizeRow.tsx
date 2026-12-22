@@ -6,6 +6,7 @@ import FormField, {
   INPUT_BOX_CLASS,
 } from '@/shared/components/add-listing/FormField';
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
+import { t } from '@/shared/i18n';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 import { latinDigits } from '@/shared/utils/latinDigits';
 
@@ -34,8 +35,8 @@ export default function PropertyCategorySizeRow({
   return (
     <View className="w-full flex-row" style={{ gap: 8 }}>
       <DrawerTrigger
-        label="فئة العقار"
-        placeholder="اختر نوع عقارك"
+        label={t('activity.alerts.category')}
+        placeholder={t('sharedUi.listing.chooseCategory')}
         value={propertyCategory?.label}
         onPress={onPressCategory}
         required={true}
@@ -44,21 +45,21 @@ export default function PropertyCategorySizeRow({
         locked={isEdit && !!propertyCategory}
       />
 
-      <FormField label="المساحة" required flex>
+      <FormField label={t('bstories.matching.criterionLabel.areaSize')} required flex>
         <View
           className={`${INPUT_BOX_CLASS} ${isEdit ? 'bg-gray-50' : ''}`}
           style={{ gap: 8 }}
         >
           <BoxTextInput
             testID="input-area-size"
-            placeholder="300 م2"
+            placeholder={t('sharedUi.listing.areaPlaceholder')}
             keyboardType="numeric"
             value={areaSize}
             onChangeText={(text) => ((text) => onChangeAreaSize(toWesternDigits(text)))(latinDigits(text))}
             editable={!sizeLocked}
           />
           {!!areaSize && (
-            <Text className="font-cairo text-[14px] text-[#979797]">م2</Text>
+            <Text className="font-cairo text-[14px] text-[#979797]">{t('sharedUi.listing.sqm')}</Text>
           )}
           {sizeLocked && <LockIcon size={14} color="#94A3B8" />}
         </View>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ReplyPreview, StoryReplyPreview } from '@/shared/api/chat.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { quoteText } from './ReplyQuote';
@@ -35,8 +36,10 @@ export default function ReplyComposeBar({
           style={TEXT_DIR}
         >
           {story
-            ? `الرد على قصة ${otherName}`
-            : `الرد على ${reply?.isMine ? 'نفسك' : otherName}`}
+            ? t('chat.reply.toStory', { name: otherName })
+            : reply?.isMine
+              ? t('chat.reply.toSelf')
+              : t('chat.reply.to', { name: otherName })}
         </Text>
         <Text
           numberOfLines={1}
@@ -59,7 +62,7 @@ export default function ReplyComposeBar({
         testID="reply-compose-cancel"
         onPress={onCancel}
         accessibilityRole="button"
-        accessibilityLabel="إلغاء الرد"
+        accessibilityLabel={t('chat.reply.cancel')}
         className="p-1.5"
       >
         <Feather name="x" size={18} color="#6B6A6A" />

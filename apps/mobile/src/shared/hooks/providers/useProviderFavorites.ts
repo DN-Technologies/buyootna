@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { favoritesService } from '@/shared/api/favorites.service';
 import { queryClient as sharedQueryClient } from '@/shared/api/queryClient';
+import { t } from '@/shared/i18n';
 import { registerIdentityScopedStore } from '@/shared/store/identityScopedStores';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { requestSignIn } from '@/shared/store/useSignInPrompt';
@@ -67,7 +68,7 @@ export function useProviderFavorites() {
           context.previousIds,
         );
       }
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر تحديث المفضلة'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('sharedUi.favoriteFailed')));
     },
   });
 

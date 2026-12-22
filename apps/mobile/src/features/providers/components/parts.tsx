@@ -4,11 +4,12 @@ import { useState } from 'react';
 import { Platform, Text, TouchableOpacity, View } from 'react-native';
 
 import { SafeImage as Image } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { type PickedImage, pickPhoto, takePhoto } from '@/shared/utils/pickImage';
+import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatDate } from '../steps';
-import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 // The app's colours: navy buttons, gold accents
 export const NAVY = '#15304D';
@@ -209,10 +210,10 @@ export function choosePhoto(
         : await pickPhoto(options.name);
     if (picked) onPicked(picked);
   };
-  showAlert('إضافة صورة', undefined, [
-    { text: 'التقاط صورة', onPress: () => void run('camera') },
-    { text: 'اختيار من المعرض', onPress: () => void run('library') },
-    { text: 'إلغاء', style: 'cancel' },
+  showAlert(t('providers.addPhoto'), undefined, [
+    { text: t('chat.camera.photo'), onPress: () => void run('camera') },
+    { text: t('providers.pickGallery'), onPress: () => void run('library') },
+    { text: t('common.cancel'), style: 'cancel' },
   ]);
 }
 
@@ -253,7 +254,7 @@ export function PhotoSlot({
               <Feather name={saved ? 'check' : icon} size={20} color={saved ? '#22C55E' : NAVY} />
             </View>
             <Text className="font-cairo-medium text-[12px] text-[#6B6A6A]">
-              {saved ? 'تم الرفع' : 'اضغط للإضافة'}
+              {saved ? t('providers.uploaded') : t('providers.tapToAdd')}
             </Text>
           </View>
         )}
@@ -278,7 +279,7 @@ export function ProviderProgress({ step, total }: { step: number; total: number 
         className="font-cairo-semibold text-[12px] leading-[14px] text-[#6B6A6A]"
         style={RTL}
       >
-        {`خطوة ${total}/${step}`}
+        {t('companyApp.invoice.stepOf', { step, total })}
       </Text>
       <View className="h-1 w-full flex-row overflow-hidden rounded bg-[#D7D7D7]">
         <View

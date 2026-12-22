@@ -6,6 +6,7 @@ import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CalendarIcon } from '@/assets/icons/company-add';
 import type { ClientCandidate } from '@/shared/api/companyClients.service';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, INPUT_ALIGN, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -99,7 +100,7 @@ export default function InvoiceGeneralDataStep({
         className="font-cairo-semibold text-[16px] leading-[20px] text-black"
         style={TEXT_DIR}
       >
-        بيانات عامة
+        {t('companyApp.invoice.general')}
       </Text>
 
       <View className="gap-5">
@@ -115,12 +116,12 @@ export default function InvoiceGeneralDataStep({
 
         {client?.kind === 'external' && (
           <View className="gap-1.5">
-            <FieldLabel text="رقم الهاتف أو البريد الالكتروني" />
+            <FieldLabel text={t('companyApp.invoice.contact')} />
             <TextInput
               testID="invoice-client-contact"
               value={contact}
               onChangeText={(text) => onChangeContact(latinDigits(text))}
-              placeholder="رقم الهاتف أو البريد الالكتروني"
+              placeholder={t('companyApp.invoice.contact')}
               placeholderTextColor="#979797"
               keyboardType="email-address"
               autoCapitalize="none"
@@ -143,12 +144,12 @@ export default function InvoiceGeneralDataStep({
         )}
 
         <View className="gap-1.5">
-          <FieldLabel text="الاسم في الفاتورة" />
+          <FieldLabel text={t('companyApp.invoice.billedName')} />
           <TextInput
             testID="invoice-billed-name"
             value={billedName}
             onChangeText={(text) => onChangeBilledName(latinDigits(text))}
-            placeholder="الاسم في الفاتورة"
+            placeholder={t('companyApp.invoice.billedName')}
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
@@ -157,7 +158,7 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="رقم الفاتورة" />
+          <FieldLabel text={t('companyApp.invoice.number')} />
           {/* Locked: the server gives the final number */}
           <View className="h-[46px] w-full flex-row items-center justify-between rounded-[8px] border border-[#ECECEC] bg-white px-3">
             <TextInput
@@ -171,11 +172,11 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="عنوان الفاتورة" />
+          <FieldLabel text={t('companyApp.invoice.title')} />
           <TextInput
             value={title}
             onChangeText={(text) => onChangeTitle(latinDigits(text))}
-            placeholder="اكتب عنوان للفاتورة حسب ما تم عمله"
+            placeholder={t('companyApp.invoice.titlePlaceholder')}
             placeholderTextColor="#979797"
             className={inputClassName}
             style={CONTENT_TEXT}
@@ -183,11 +184,11 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="كفالة الخدمة (ضمان)" required={false} />
+          <FieldLabel text={t('companyApp.invoice.warranty')} required={false} />
           <TextInput
             value={warrantyMonths}
             onChangeText={(text) => (onChangeWarrantyMonths)(latinDigits(text))}
-            placeholder="اكتب فترة بالشهور"
+            placeholder={t('companyApp.invoice.warrantyPlaceholder')}
             placeholderTextColor="#979797"
             keyboardType="number-pad"
             className={inputClassName}
@@ -196,7 +197,7 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="تاريخ الاصدار" />
+          <FieldLabel text={t('companyApp.invoice.issued')} />
           {/* The date on the right, the calendar on the left */}
           <TouchableOpacity
             testID="invoice-issue-date"
@@ -226,12 +227,12 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="المشروع" required={false} />
+          <FieldLabel text={t('companyApp.invoice.project')} required={false} />
           <TextInput
             testID="invoice-project"
             value={project}
             onChangeText={(text) => onChangeProject(latinDigits(text))}
-            placeholder="مثال: فيلا سكنية خاصة"
+            placeholder={t('companyApp.invoice.projectPlaceholder')}
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
@@ -240,12 +241,12 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="موقع العميل" required={false} />
+          <FieldLabel text={t('companyApp.invoice.clientLocation')} required={false} />
           <TextInput
             testID="invoice-client-location"
             value={clientLocation}
             onChangeText={(text) => onChangeClientLocation(latinDigits(text))}
-            placeholder="مثال: السالمية، الكويت"
+            placeholder={t('companyApp.invoice.locationPlaceholder')}
             placeholderTextColor="#979797"
             maxLength={100}
             className={inputClassName}
@@ -254,7 +255,7 @@ export default function InvoiceGeneralDataStep({
         </View>
 
         <View className="gap-1.5">
-          <FieldLabel text="تاريخ الاستحقاق" required={false} />
+          <FieldLabel text={t('companyApp.invoice.due')} required={false} />
           <TouchableOpacity
             testID="invoice-due-date"
             activeOpacity={0.7}
@@ -265,7 +266,7 @@ export default function InvoiceGeneralDataStep({
               className={`flex-1 font-cairo text-[14px] ${dueDate ? 'text-[#111111]' : 'text-[#979797]'}`}
               style={TEXT_DIR}
             >
-              {dueDate ? formatKwDate(dueDate) : 'اختر تاريخ الاستحقاق'}
+              {dueDate ? formatKwDate(dueDate) : t('companyApp.invoice.pickDue')}
             </Text>
             <CalendarIcon />
           </TouchableOpacity>
@@ -279,7 +280,7 @@ export default function InvoiceGeneralDataStep({
               hitSlop={8}
             >
               <Text className="font-cairo text-[12px] text-[#15304D]" style={TEXT_DIR}>
-                إزالة تاريخ الاستحقاق
+                {t('companyApp.invoice.removeDue')}
               </Text>
             </TouchableOpacity>
           ) : null}

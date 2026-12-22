@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { BACK_CHEVRON } from '@/shared/utils/rtlText';
 
 interface ServiceInvoicesHeaderProps {
@@ -25,7 +26,7 @@ export default function ServiceInvoicesHeader({
         <Feather name={BACK_CHEVRON} size={24} color="#111111" />
       </TouchableOpacity>
       <Text className="font-cairo-semibold text-lg leading-[24px] text-[#111111]">
-        فواتير الخدمات
+        {t('officeApp.more.serviceInvoices')}
       </Text>
       <TouchableOpacity
         testID="service-invoices-export-all"

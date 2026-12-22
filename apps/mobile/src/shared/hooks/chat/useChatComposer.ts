@@ -9,6 +9,7 @@ import {
 } from '@/shared/api/chat.service';
 import { ChatComposer } from '@/shared/components/chat/AttachmentPanel';
 import { ProposalAction } from '@/shared/components/chat/ProposalCard';
+import { t } from '@/shared/i18n';
 import { useChatStore } from '@/shared/store/useChatStore';
 import { showAlert } from '@/shared/utils/alert';
 import { refusedOutright } from '@/shared/utils/chatAttachments';
@@ -71,7 +72,7 @@ export function useChatComposer({
       storyReply: storyTarget ?? undefined,
     });
     if (!sent) {
-      showAlert('خطأ', 'تعذر الإرسال، تحقق من الاتصال وحاول مرة أخرى');
+      showAlert(t('common.error'), t('officeApp.market.sendFailed'));
       return;
     }
     afterSend();
@@ -84,7 +85,7 @@ export function useChatComposer({
   const handlePickedFiles = (files: LocalAttachment[]) => {
     const refused = refusedOutright(files);
     if (refused) {
-      setTimeout(() => showAlert('تعذر إرسال المرفق', refused), 400);
+      setTimeout(() => showAlert(t('chat.attach.sendFailed'), refused), 400);
       return;
     }
     setPickedFiles(files);
@@ -128,7 +129,7 @@ export function useChatComposer({
         .getState()
         .updateMessage(conversationId, message.id, { proposal });
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر إرسال الرد'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('companyApp.reply.failed')));
     }
   };
 

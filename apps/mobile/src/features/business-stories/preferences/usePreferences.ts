@@ -4,6 +4,7 @@ import {
   type ClientPreferencePayload,
   preferencesService,
 } from '@/shared/api/preferences.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -24,7 +25,7 @@ export function useClientPreferences(clientId: string | undefined, enabled = tru
 export function useSavePreferences(clientId: string) {
   const qc = useQueryClient();
   const done = () => qc.invalidateQueries({ queryKey: [KEY] });
-  const fail = (e: unknown) => showAlert('تنبيه', getApiErrorMessage(e, 'تعذر حفظ التفضيلات'));
+  const fail = (e: unknown) => showAlert(t('common.notice'), getApiErrorMessage(e, t('bstories.preferences.saveFailed')));
   const save = useMutation({
     mutationFn: (data: ClientPreferencePayload) => preferencesService.record(clientId, data),
     onSuccess: done,

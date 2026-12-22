@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import InlineDropdown from '@/shared/components/filters/InlineDropdown';
+import { t } from '@/shared/i18n';
 
 import AmenitiesPicker from './properties/AmenitiesPicker';
 import { type AlertPropertiesState, CATEGORY_OPTIONS } from './properties/constants';
@@ -49,9 +50,9 @@ export default function AlertPropertiesTab({
 
       {/* --- فئة العقار --- */}
       <InlineDropdown
-        title="فئة العقار"
+        title={t('activity.alerts.category')}
         optional
-        placeholder="اختر نوع عقارك"
+        placeholder={t('sharedUi.listing.chooseCategory')}
         options={CATEGORY_OPTIONS.map((c) => ({ id: c.id, label: c.label }))}
         value={value.category?.id || ''}
         onChange={(id) =>

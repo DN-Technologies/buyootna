@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import type { ClientNote } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import ClientSheet, { SheetButton } from './ClientSheet';
@@ -33,7 +34,7 @@ const ClientNoteSheet = forwardRef<BottomSheetModal, Props>(
       setBody(mode === 'add' ? '' : (note?.body ?? ''));
     }, [mode, note]);
 
-    const heading = mode === 'add' ? 'اضافة ملاحظة' : (note?.title ?? '');
+    const heading = mode === 'add' ? t('clients.addNote') : (note?.title ?? '');
 
     return (
       <ClientSheet ref={ref} title={heading} testID={`client-note-sheet-${mode}`}>
@@ -42,25 +43,25 @@ const ClientNoteSheet = forwardRef<BottomSheetModal, Props>(
             <>
               <SheetField
                 testID="client-note-title"
-                label="العنوان"
+                label={t('clients.note.title')}
                 value={title}
                 onChangeText={setTitle}
-                placeholder="عنوان الملاحظة"
+                placeholder={t('clients.note.titlePlaceholder')}
                 maxLength={100}
               />
               <SheetField
                 testID="client-note-body"
-                label="التفاصيل"
+                label={t('companyApp.requests.detailsShort')}
                 value={body}
                 onChangeText={setBody}
-                placeholder="اكتب ملاحظتك..."
+                placeholder={t('clients.note.placeholder')}
                 multiline
                 maxLength={2000}
               />
               <View className="flex-row py-2">
                 <SheetButton
                   testID="client-note-add"
-                  label="اضافة"
+                  label={t('companyApp.add')}
                   disabled={!title.trim() || !body.trim()}
                   loading={saving}
                   onPress={() => onAdd({ title: title.trim(), body: body.trim() })}
@@ -85,10 +86,10 @@ const ClientNoteSheet = forwardRef<BottomSheetModal, Props>(
                 </View>
               </View>
               <View className="flex-row gap-3 py-2">
-                <SheetButton testID="client-note-edit" label="تعديل" onPress={onEdit} />
+                <SheetButton testID="client-note-edit" label={t('officeApp.edit')} onPress={onEdit} />
                 <SheetButton
                   testID="client-note-delete"
-                  label="حذف"
+                  label={t('officeApp.delete')}
                   variant="danger"
                   loading={saving}
                   onPress={onDelete}
@@ -103,14 +104,14 @@ const ClientNoteSheet = forwardRef<BottomSheetModal, Props>(
                 testID="client-note-edit-body"
                 value={body}
                 onChangeText={setBody}
-                placeholder="اكتب ملاحظتك..."
+                placeholder={t('clients.note.placeholder')}
                 multiline
                 maxLength={2000}
               />
               <View className="flex-row py-2">
                 <SheetButton
                   testID="client-note-save"
-                  label="حفظ التعديلات"
+                  label={t('discover.alert.saveChanges')}
                   disabled={!body.trim() || body.trim() === note?.body}
                   loading={saving}
                   onPress={() => onSave(body.trim())}

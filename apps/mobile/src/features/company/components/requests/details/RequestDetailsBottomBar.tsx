@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface RequestDetailsBottomBarProps {
@@ -60,13 +61,13 @@ export default function RequestDetailsBottomBar({
           <>
             <BarButton
               testID="request-details-invoice-button"
-              label="اصدار فاتورة"
+              label={t('companyApp.issueInvoice')}
               onPress={onInvoicePress}
               primary
             />
             <BarButton
               testID="request-details-end-button"
-              label="انهاء الطلب"
+              label={t('companyApp.requests.end')}
               onPress={onEndPress}
               primary={false}
             />
@@ -75,14 +76,14 @@ export default function RequestDetailsBottomBar({
           <>
             <BarButton
               testID="request-details-accept-button"
-              label="قبول"
+              label={t('companyApp.requests.accept')}
               onPress={onAcceptPress}
               primary
             />
             {showReject && (
               <BarButton
                 testID="request-details-reject-button"
-                label="رفض"
+                label={t('companyApp.requests.reject')}
                 onPress={onRejectPress}
                 primary={false}
               />

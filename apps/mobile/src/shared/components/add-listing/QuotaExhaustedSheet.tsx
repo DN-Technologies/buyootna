@@ -7,6 +7,7 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 interface QuotaExhaustedSheetProps {
@@ -51,8 +52,8 @@ const QuotaExhaustedSheet = forwardRef<
   const description =
     descriptionProp ??
     (userRole === 'COMPANY' || userRole === 'OFFICE'
-      ? 'تم إرسال طلبك إلى الشركات المناسبة، وستتلقى عروض الأسعار قريباً.'
-      : 'لتتمكن من نشر عقار جديد والوصول إلى آلاف المشترين يومياً، يرجى ترقية حسابك وشراء باقات إعلانية مميزة.');
+      ? t('discover.quote.sentBody')
+      : t('sharedUi.listing.quotaBody'));
 
   return (
     <BottomSheetModal
@@ -76,7 +77,7 @@ const QuotaExhaustedSheet = forwardRef<
 
           {/* Title */}
           <Text className="text-center font-cairo-bold text-xl text-[#111111] mb-2">
-            {title || 'لقد استهلكت جميع إعلاناتك المجانية'}
+            {title || t('sharedUi.listing.quotaTitle')}
           </Text>
 
           {/* Description */}
@@ -94,7 +95,7 @@ const QuotaExhaustedSheet = forwardRef<
             className="w-full h-12 items-center justify-center rounded-full bg-[#15304D]"
           >
             <Text className="font-cairo-bold text-[15px] text-white">
-              استعرض الباقات
+              {t('officeApp.manage.browsePlans')}
             </Text>
           </TouchableOpacity>
 
@@ -105,7 +106,7 @@ const QuotaExhaustedSheet = forwardRef<
             className="w-full h-12 items-center justify-center rounded-full border border-gray-200 bg-white"
           >
             <Text className="font-cairo-bold text-[15px] text-[#111111]">
-              العودة
+              {t('sharedUi.back')}
             </Text>
           </TouchableOpacity>
         </View>

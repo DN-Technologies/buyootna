@@ -15,6 +15,7 @@ import SelectionDrawer, {
   type SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
 import { listedTypes, SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
 
 export interface CompanyFilters {
@@ -137,7 +138,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
               }`}
             >
               <Text className="font-cairo-bold text-sm leading-[22px] text-white">
-                عرض النتائج
+                {t('discover.filter.showResults')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -148,7 +149,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
               className="items-center justify-center px-4 py-3"
             >
               <Text className="font-cairo-semibold text-sm leading-[22px] text-[#15304D]">
-                إعادة التعيين
+                {t('discover.filter.reset')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -176,10 +177,10 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
         <View style={{ flex: 1 }} className="bg-white">
           <View className="flex-row items-center justify-between px-5 pb-4 pt-3">
             <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-              تصفية البحث
+              {t('activity.filterTitle')}
             </Text>
             <TouchableOpacity
-              accessibilityLabel="إغلاق"
+              accessibilityLabel={t('common.close')}
               onPress={dismiss}
               className="h-8 w-8 items-center justify-center rounded-full"
             >
@@ -195,17 +196,17 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
             }}
           >
             <DrawerTrigger
-              label="التخصص"
-              placeholder="اختر التخصص أو المجال"
+              label={t('companyApp.specialty')}
+              placeholder={t('companyApp.filter.specialtyPlaceholder')}
               value={joined(draft.specialties)}
               onPress={() => specialtyRef.current?.present()}
             />
             <DrawerTrigger
-              label="نوع الخدمة"
+              label={t('activity.requests.serviceType')}
               placeholder={
                 draft.specialties.length
-                  ? 'اختر نوع الخدمة التي تبحث عنها'
-                  : 'اختر التخصص أولاً'
+                  ? t('sharedUi.filters.chooseServiceType')
+                  : t('companyApp.filter.specialtyFirst')
               }
               value={joined(draft.categories)}
               disabled={!draft.specialties.length}
@@ -213,14 +214,14 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
             />
             <View className="w-full flex-row" style={{ gap: 12 }}>
               <DrawerTrigger
-                label="المحافظة"
-                placeholder="اختر المحافظة"
+                label={t('forms.governorate')}
+                placeholder={t('forms.chooseGovernorate')}
                 value={joined(draft.govs)}
                 onPress={() => govRef.current?.present()}
               />
               <DrawerTrigger
-                label="المنطقة"
-                placeholder="اختر المنطقة"
+                label={t('forms.area')}
+                placeholder={t('forms.chooseArea')}
                 value={joined(draft.areas)}
                 onPress={() => areaRef.current?.present()}
               />
@@ -230,7 +231,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
 
         <SelectionDrawer
           ref={specialtyRef}
-          title="اختر التخصص"
+          title={t('companyApp.filter.chooseSpecialty')}
           data={SPECIALTY_ITEMS}
           multiSelect
           selectedItems={draft.specialties}
@@ -246,7 +247,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
         />
         <SelectionDrawer
           ref={categoryRef}
-          title="اختر نوع الخدمة"
+          title={t('companyApp.filter.chooseType')}
           data={typeItems}
           multiSelect
           selectedItems={draft.categories}
@@ -254,7 +255,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
         />
         <SelectionDrawer
           ref={govRef}
-          title="اختر المحافظة"
+          title={t('forms.chooseGovernorate')}
           data={GOVERNORATES}
           multiSelect
           selectedItems={draft.govs}
@@ -274,7 +275,7 @@ const CompanyFilterSheet = forwardRef<BottomSheetModal, CompanyFilterSheetProps>
         />
         <SelectionDrawer
           ref={areaRef}
-          title="اختر المنطقة"
+          title={t('forms.chooseArea')}
           data={areaItems}
           multiSelect
           selectedItems={draft.areas}

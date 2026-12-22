@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { CLOSED_LABEL } from '@/features/business-stories/closing/strings';
 import { percentOff,PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import {
   getArabicCategoryLabel,
@@ -49,8 +50,8 @@ export default function StoryPropertyCard({
       accessibilityRole={closed ? undefined : 'button'}
       accessibilityLabel={
         closed
-          ? `${CLOSED_LABEL[closed]}: ${title}، ${property.location}`
-          : `عرض الإعلان: ${title}، ${property.location}`
+          ? t('stories.card.closedLabel', { label: CLOSED_LABEL[closed], title, location: property.location })
+          : t('stories.card.viewLabel', { title, location: property.location })
       }
       className="flex-row items-center gap-3 rounded-2xl p-2"
       style={STORY_GLASS}
@@ -91,13 +92,13 @@ export default function StoryPropertyCard({
               testID="story-property-price"
               className="text-left font-cairo-bold text-[16px] leading-[24px] text-white"
             >
-              {formatNumber(property.price as number)} د.ك
+              {t('common.amountKwd', { amount: formatNumber(property.price as number) })}
             </Text>
             {off > 0 && (
               <>
                 <Text
                   testID="story-property-old-price"
-                  accessibilityLabel={`السعر السابق ${formatNumber(oldPrice as number)} د.ك`}
+                  accessibilityLabel={t('stories.card.oldPrice', { amount: formatNumber(oldPrice as number) })}
                   className="font-cairo text-[13px] leading-[20px] text-white/70 line-through"
                 >
                   {formatNumber(oldPrice as number)}
@@ -119,7 +120,7 @@ export default function StoryPropertyCard({
           </View>
         ) : (
           <Text className="text-left font-cairo-medium text-[13px] leading-[22px] text-white/80">
-            السعر غير معلن
+            {t('stories.card.noPrice')}
           </Text>
         )}
         {facts.length > 0 && (
@@ -146,13 +147,13 @@ export function hasStoryCard(p: StoryPropertyLink): boolean {
 export function storyCardFacts(p: StoryPropertyLink): string[] {
   const facts: string[] = [];
   if (typeof p.areaSize === 'number' && p.areaSize > 0) {
-    facts.push(`${formatNumber(Math.round(p.areaSize))} م²`);
+    facts.push(t('stories.card.area', { n: formatNumber(Math.round(p.areaSize)) }));
   }
   if (typeof p.beds === 'number' && p.beds > 0) {
-    facts.push(`${formatNumber(p.beds)} ${p.beds === 1 ? 'غرفة' : 'غرف'}`);
+    facts.push(t('stories.card.beds', { count: p.beds }));
   }
   if (typeof p.baths === 'number' && p.baths > 0) {
-    facts.push(`${formatNumber(p.baths)} ${p.baths === 1 ? 'حمام' : 'حمامات'}`);
+    facts.push(t('stories.card.baths', { count: p.baths }));
   }
   return facts;
 }

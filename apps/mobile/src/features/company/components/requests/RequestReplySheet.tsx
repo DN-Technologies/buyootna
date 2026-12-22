@@ -14,6 +14,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { handleSubscriptionRequired } from '@/features/company/utils/subscriptionRequired';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import SuccessBottomSheet from '@/shared/components/feedback/SuccessBottomSheet';
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -53,7 +55,7 @@ function Field({
         className="font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
         style={{ ...TEXT_DIR, letterSpacing: -0.408 }}
       >
-        {label} <Text className="text-[#A0A0A0]">(اختياري)</Text>
+        {label} <Text className="text-[#A0A0A0]">{t('common.optional')}</Text>
       </Text>
       <BottomSheetTextInput
         testID={testID}
@@ -129,10 +131,10 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
         if (handleSubscriptionRequired(error, router)) return;
         const backendMsg = error?.response?.data?.message;
         showAlert(
-          'تعذر إرسال الرد',
+          t('companyApp.reply.failed'),
           Array.isArray(backendMsg)
             ? backendMsg.join('\n')
-            : backendMsg || 'حدث خطأ ما، حاول مرة أخرى',
+            : backendMsg || t('companyApp.tryAgain'),
         );
       } finally {
         setSending(false);
@@ -164,11 +166,11 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
           >
             <View className="flex-row items-center justify-between px-4 py-1.5">
               <Text className="font-cairo-semibold text-[18px] text-[#111111]">
-                الرد على العميل
+                {t('companyApp.reply.title')}
               </Text>
               <TouchableOpacity
                 testID="request-reply-close"
-                accessibilityLabel="إغلاق"
+                accessibilityLabel={t('common.close')}
                 onPress={dismiss}
                 className="size-8 items-center justify-center rounded-full"
               >
@@ -186,7 +188,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                     style={TEXT_DIR}
                     numberOfLines={2}
                   >
-                    {request?.title}
+                    {request?.title ? serviceName(request.title) : null}
                   </Text>
                   {!!subtitle && (
                     <Text
@@ -208,28 +210,28 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
 
               <Field
                 testID="request-reply-message"
-                label="العرض يشمل"
+                label={t('companyApp.reply.includes')}
                 value={message}
                 onChange={setMessage}
-                placeholder="اكتب تفاصيل عرضك وما يشمله..."
+                placeholder={t('companyApp.reply.includesPlaceholder')}
                 maxLength={MESSAGE_MAX}
                 height={140}
               />
               <Field
                 testID="request-reply-excludes"
-                label="العرض لا يشمل"
+                label={t('companyApp.reply.excludes')}
                 value={excludes}
                 onChange={setExcludes}
-                placeholder="اكتب ما لا يشمله العرض..."
+                placeholder={t('companyApp.reply.excludesPlaceholder')}
                 maxLength={EXCLUDES_MAX}
                 height={96}
               />
               <Field
                 testID="request-reply-notes"
-                label="ملاحظات"
+                label={t('companyApp.requests.notes')}
                 value={notes}
                 onChange={setNotes}
-                placeholder="اكتب أي ملاحظات اضافية للعميل.."
+                placeholder={t('companyApp.reply.notesPlaceholder')}
                 maxLength={NOTES_MAX}
                 height={96}
               />
@@ -251,7 +253,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                   <ActivityIndicator color="#FFFFFF" />
                 ) : (
                   <Text className="font-cairo-semibold text-[14px] leading-[21px] text-white">
-                    ارسال الرد
+                    {t('companyApp.reply.send')}
                   </Text>
                 )}
               </TouchableOpacity>
@@ -260,7 +262,7 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
                 // No negative letterSpacing on wrapping Arabic: iOS stacks the lines
                 style={TEXT_DIR}
               >
-                سيتم اشعار العميل فورا بقبولك للطلب
+                {t('companyApp.reply.notify')}
               </Text>
             </View>
           </BottomSheetScrollView>
@@ -268,9 +270,9 @@ const RequestReplySheet = forwardRef<BottomSheetModal, RequestReplySheetProps>(
 
         <SuccessBottomSheet
           ref={successRef}
-          title="تم إرسال ردك بنجاح!"
-          description="تم إرسال ردك إلى العميل، وسيتم إشعارك بعد أن يراجع العميل الرد ويقبله أو يرفضه."
-          buttonText="حسنًا"
+          title={t('companyApp.reply.sentTitle')}
+          description={t('companyApp.reply.sentBody')}
+          buttonText={t('companyApp.ok')}
           onPress={() => successRef.current?.dismiss()}
         />
       </>

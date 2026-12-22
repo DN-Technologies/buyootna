@@ -494,8 +494,10 @@ export const OTHER_TYPE = 'اخرى';
  * matched is always the Arabic. A value not in the catalogue shows as it is.
  */
 const SERVICE_KEYS = keysOfValues(arServiceCatalog);
+/** The catalogue key of a stored specialty or type (a PDF names it in its own language). */
+export const serviceKey = (value: string): string | undefined => SERVICE_KEYS.get(value);
 export const serviceName = (value: string): string => {
-  const key = SERVICE_KEYS.get(value);
+  const key = serviceKey(value);
   return key ? t(`serviceCatalog.${key}`) : value;
 };
 

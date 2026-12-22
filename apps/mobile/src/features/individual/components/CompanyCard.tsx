@@ -9,6 +9,7 @@ import {
 import { HeartIcon } from '@/assets/icons/home/cards';
 import CompanyLogoAvatar from '@/features/stories/components/CompanyLogoAvatar';
 import type { ProviderStoryRing } from '@/features/stories/hooks/useProviderStoryRing';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -81,7 +82,7 @@ export default function CompanyCard({
               style={TEXT_DIR}
               numberOfLines={2}
             >
-              {category}
+              {category.split(' • ').map(serviceName).join(' • ')}
             </Text>
           </View>
         </View>

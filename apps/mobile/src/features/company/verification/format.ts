@@ -1,20 +1,22 @@
+import { t } from '@/shared/i18n';
 import { toWesternDigits } from '@/shared/utils/arabicNumerals';
 
 // Text formats of the «طلب التوثيق» screens (Figma 10307:141541)
 
-const AR_MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'ابريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
+// «15 ابريل 2027»: the month names these screens show
+const SHOWN_MONTHS = [
+  t('companyApp.month.jan'),
+  t('companyApp.month.feb'),
+  t('companyApp.month.mar'),
+  t('companyApp.month.apr'),
+  t('companyApp.month.may'),
+  t('companyApp.month.jun'),
+  t('companyApp.month.jul'),
+  t('companyApp.month.aug'),
+  t('companyApp.month.sep'),
+  t('companyApp.month.oct'),
+  t('companyApp.month.nov'),
+  t('companyApp.month.dec'),
 ];
 const EN_MONTHS = [
   'Jan',
@@ -39,13 +41,13 @@ export function formatSubmittedAt(iso: string): string {
   if (Number.isNaN(date.getTime())) return '';
   const hours = date.getHours();
   const hours12 = hours % 12 || 12;
-  const period = hours < 12 ? 'صباحا' : 'مساءً';
-  return `${date.getDate()} ${AR_MONTHS[date.getMonth()]} ${pad(hours12)}:${pad(date.getMinutes())} ${period}`;
+  const period = hours < 12 ? t('companyApp.verify.morning') : t('companyApp.verify.evening');
+  return `${date.getDate()} ${SHOWN_MONTHS[date.getMonth()]} ${pad(hours12)}:${pad(date.getMinutes())} ${period}`;
 }
 
 /** "15 ابريل 2027": the licence's expiry, as picked. */
 export function formatExpiryDate(date: Date): string {
-  return `${date.getDate()} ${AR_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  return `${date.getDate()} ${SHOWN_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 /** "15 Oct, 2024 • 200 KB • PDF" under the licence file's name. */
@@ -94,7 +96,7 @@ export const isPdf = (mimeType?: string | null, fileName?: string | null) =>
 // digits become western) and stops at 10; fewer than 5 can't be sent
 export const LICENSE_NUMBER_MIN = 5;
 export const LICENSE_NUMBER_MAX = 10;
-export const LICENSE_NUMBER_LENGTH_ERROR = 'رقم الرخصة يجب أن يكون من 5 إلى 10 أرقام';
+export const LICENSE_NUMBER_LENGTH_ERROR = t('companyApp.verify.licenseLength');
 
 /** What the field keeps of what was typed or pasted. */
 export const licenseNumberInput = (text: string): string =>

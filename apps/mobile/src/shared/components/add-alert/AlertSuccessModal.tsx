@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 export interface AlertSuccessModalProps {
   visible: boolean;
   onClose: () => void;
@@ -32,10 +34,10 @@ export default function AlertSuccessModal({
 
           {/* --- Text Content --- */}
           <Text className="mb-2 text-center font-cairo-bold text-xl text-[#111111]">
-            تم تفعيل التنبيه
+            {t('sharedUi.alert.activated')}
           </Text>
           <Text className="mb-8 text-center font-cairo-medium text-[13px] leading-5 text-[#64748B]">
-            سنخبرك فور توفر نتائج مطابقة لاهتماماتك
+            {t('sharedUi.alert.activatedBody')}
           </Text>
 
           {/* --- Actions --- */}
@@ -46,7 +48,7 @@ export default function AlertSuccessModal({
               className="h-12 w-full items-center justify-center rounded-full bg-[#15304D]"
             >
               <Text className="font-cairo-bold text-[15px] text-white">
-                عرض تنبيهاتي
+                {t('sharedUi.alert.viewMine')}
               </Text>
             </TouchableOpacity>
 
@@ -56,7 +58,7 @@ export default function AlertSuccessModal({
               className="h-12 w-full items-center justify-center rounded-full border border-[#D4AF37] bg-white"
             >
               <Text className="font-cairo-bold text-[15px] text-[#D4AF37]">
-                العودة للرئيسية
+                {t('discover.backHome')}
               </Text>
             </TouchableOpacity>
           </View>

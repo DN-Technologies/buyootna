@@ -21,6 +21,7 @@ import SuggestionCard from '@/shared/components/search/SuggestionCard';
 import SuggestionCardSkeleton from '@/shared/components/skeletons/SuggestionCardSkeleton';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
 import { useProviderFavorites } from '@/shared/hooks/providers/useProviderFavorites';
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
@@ -175,7 +176,7 @@ export default function SearchResultsScreen() {
           >
             <Feather name="align-left" size={14} color="#6B6A6A" />
             <Text className="font-cairo-semibold text-xs leading-[22px] text-[#6B6A6A]">
-              الترتيب حسب
+              {t('common.sortBy')}
             </Text>
             <Feather
               name="chevron-down"
@@ -187,7 +188,7 @@ export default function SearchResultsScreen() {
 
           {/* Right: Count */}
           <Text className="font-cairo-medium text-xs text-[#6B6A6A]">
-            {totalCount} نتيجة لبحثك
+            {t('chat.search.resultsCount', { count: totalCount })}
           </Text>
         </View>
 
@@ -225,8 +226,8 @@ export default function SearchResultsScreen() {
               </View>
             ) : isError ? (
               <EmptySearchResult
-                title="تعذر تحميل النتائج"
-                subtitle="حدث خطأ أثناء البحث. يرجى المحاولة مرة أخرى."
+                title={t('chat.search.loadFailed')}
+                subtitle={t('chat.search.failed')}
                 onActivateAlert={handleActivateAlert}
                 onExploreNow={handleExploreNow}
               />

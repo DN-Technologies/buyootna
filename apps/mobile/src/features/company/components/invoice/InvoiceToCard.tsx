@@ -5,14 +5,15 @@ import { SmallBadge } from '@/features/company-clients/components/ClientCandidat
 import { formatDay } from '@/features/service-invoices/format';
 import type { InvoiceableClient } from '@/shared/api/serviceInvoices.service';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { type InvoiceClient, isOutsideClient } from './invoiceClient';
 
 const BADGE = {
-  list: { label: 'قائمة العملاء', bg: '#E1EFEC', fg: '#15A72B' },
-  outside: { label: 'عميل خارجي', bg: '#FDEEE3', fg: '#C25B1A' },
-  user: { label: 'طلب خدمة', bg: '#F9F8F5', fg: '#4D2C15' },
+  list: { label: t('officeApp.more.clients'), bg: '#E1EFEC', fg: '#15A72B' },
+  outside: { label: t('companyApp.invoice.external'), bg: '#FDEEE3', fg: '#C25B1A' },
+  user: { label: t('companyApp.invoice.serviceRequest'), bg: '#F9F8F5', fg: '#4D2C15' },
 };
 
 interface Props {
@@ -33,15 +34,15 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
   const subtitle = outside
     ? (client.kind !== 'user' && (client.email || client.phone)) || ''
     : client.kind !== 'external' && client.lastInvoiceAt
-      ? `آخر فاتورة: ${formatDay(client.lastInvoiceAt)}`
-      : 'لم تصدر له فاتورة بعد';
+      ? t('companyApp.invoice.lastInvoice', { date: formatDay(client.lastInvoiceAt) })
+      : t('companyApp.invoice.noneYet');
   const avatar = client.kind === 'external' ? null : client.avatarUrl;
 
   return (
     <View testID="invoice-to-card" className="gap-5 rounded-lg bg-[#E0E7EF] p-3">
       <View className="gap-3.5">
         <Text
-                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">الفاتورة إلى</Text>
+                style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">{t('companyApp.invoice.to')}</Text>
         <View className="flex-row items-center gap-3">
           <View className="h-[42px] w-[42px] overflow-hidden rounded-full">
             <Avatar uri={avatar} name={client.name} />
@@ -66,7 +67,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
         <View className="gap-3.5">
           <Text
                 style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#6B6A6A]">
-            طلب الخدمة المرتبط
+            {t('companyApp.invoice.linkedRequest')}
           </Text>
           <View className="flex-row items-center gap-2">
             <View className="h-10 w-10 items-center justify-center rounded-full bg-[#F5F7F9]">
@@ -78,7 +79,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
             <View className="flex-1 gap-1.5">
               <Text
                 style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#111111]" numberOfLines={1}>
-                {request ? request.title : 'بدون ربط بطلب خدمة'}
+                {request ? request.title : t('companyApp.invoice.noLink')}
               </Text>
               {request ? (
                 <View className="flex-row items-center gap-2">
@@ -88,14 +89,14 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
                   </Text>
                   <SmallBadge
                     {...(request.completedAt
-                      ? { label: 'مكتمل', bg: '#E1EFEC', fg: '#15A72B' }
-                      : { label: 'مقبول', bg: '#E8EDFF', fg: '#0027C3' })}
+                      ? { label: t('companyApp.invoice.completed'), bg: '#E1EFEC', fg: '#15A72B' }
+                      : { label: t('companyApp.invoice.accepted'), bg: '#E8EDFF', fg: '#0027C3' })}
                   />
                 </View>
               ) : (
                 <Text
                 style={TEXT_DIR} className="font-cairo text-[13px] text-[#6B6A6A]">
-                  شغل اضافي أو أي حاجة
+                  {t('companyApp.invoice.noLinkHint')}
                 </Text>
               )}
             </View>
@@ -107,7 +108,7 @@ export default function InvoiceToCard({ client, linkable, request, onChangeReque
               hitSlop={8}
             >
               <Text
-                style={TEXT_DIR} className="font-cairo-bold text-[13px] text-[#15304D]">تغيير</Text>
+                style={TEXT_DIR} className="font-cairo-bold text-[13px] text-[#15304D]">{t('companyApp.change')}</Text>
             </TouchableOpacity>
           </View>
         </View>

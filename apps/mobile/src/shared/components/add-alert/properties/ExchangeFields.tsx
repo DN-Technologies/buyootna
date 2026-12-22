@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import StepperInput from '@/shared/components/filters/StepperInput';
+import { t } from '@/shared/i18n';
 
 import type { AlertPropertiesState } from './constants';
 import LabeledNumberInput from './LabeledNumberInput';
@@ -17,7 +18,7 @@ export default function ExchangeFields({ value, onChange }: ExchangeFieldsProps)
     <>
       <View className="mb-6 w-full flex-row gap-3">
         <StepperInput
-          title="عدد الغرف"
+          title={t('bstories.segments.fieldLabel.rooms')}
           optional
           value={value.rooms}
           onChange={(val) => onChange('rooms', val)}
@@ -25,7 +26,7 @@ export default function ExchangeFields({ value, onChange }: ExchangeFieldsProps)
           max={20}
         />
         <StepperInput
-          title="عدد الحمامات"
+          title={t('sharedUi.listing.baths')}
           optional
           value={value.baths}
           onChange={(val) => onChange('baths', val)}
@@ -33,7 +34,7 @@ export default function ExchangeFields({ value, onChange }: ExchangeFieldsProps)
           max={20}
         />
         <StepperInput
-          title="عدد الادوار"
+          title={t('sharedUi.listing.floors')}
           optional
           value={value.floors}
           onChange={(val) => onChange('floors', val)}
@@ -44,7 +45,7 @@ export default function ExchangeFields({ value, onChange }: ExchangeFieldsProps)
 
       <View className="mb-6 mt-6 w-full flex-row gap-3">
         <LabeledNumberInput
-          label="سنة الطلب"
+          label={t('bstories.matching.criterionLabel.years')}
           optional
           placeholder="2019"
           maxLength={4}
@@ -52,7 +53,7 @@ export default function ExchangeFields({ value, onChange }: ExchangeFieldsProps)
           onChangeText={(text) => onChange('requestYear', text)}
         />
         <LabeledNumberInput
-          label="السنة المطلوبة"
+          label={t('discover.filter.requiredYear')}
           optional
           placeholder="2025"
           maxLength={4}

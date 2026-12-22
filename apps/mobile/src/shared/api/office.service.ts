@@ -40,8 +40,11 @@ export interface OfficeDetailsResponse extends OfficeHeaderData {
 
 /** «نوع الخدمة» (Figma 11104:62129); the API accepts these only. */
 export const OFFICE_SERVICE_TYPES = [
+  // i18n-ok: the saved office service type
   'البحث عن عقار للايجار',
+  // i18n-ok: the saved office service type
   'البحث عن عقار للبيع',
+  // i18n-ok: the saved office service type
   'البحث عن عقار للبدل',
 ] as const;
 

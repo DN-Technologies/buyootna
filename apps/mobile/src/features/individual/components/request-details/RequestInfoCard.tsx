@@ -11,6 +11,7 @@ import {
   CardDivider,
   RequestCard,
 } from '@/features/individual/components/request-details/RequestCard';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -97,7 +98,7 @@ export default function RequestInfoCard({
         <View className="flex-1">
           <InfoCell
             label={t('activity.requests.serviceType')}
-            value={service || '-'}
+            value={service ? serviceName(service) : '-'}
             muted={muted}
             icon={<BuildOutlineIcon />}
           />

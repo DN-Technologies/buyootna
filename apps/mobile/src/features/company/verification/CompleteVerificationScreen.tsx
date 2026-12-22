@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
@@ -49,7 +50,7 @@ export default function CompleteVerificationScreen() {
         style={{ borderBottomWidth: 0.5 }}
       >
         <CompanyFormHeader
-          title="استكمال بيانات طلب التوثيق"
+          title={t('companyApp.verify.completeTitle')}
           onBack={() => router.back()}
         />
       </View>
@@ -72,9 +73,7 @@ export default function CompleteVerificationScreen() {
               icon={<WarningBadgeIcon />}
               color="#B97500"
               semibold
-              text={`بعد مراجعة طلبك، نحتاج إلى تحديث البيانات التالية لاستكمال عملية التوثيق.${
-                form.note ? `\n${form.note}` : ''
-              }`}
+              text={`${t('companyApp.verify.updateNeeded')}${form.note ? `\n${form.note}` : ''}`}
             />
 
             <View className="w-full gap-4">
@@ -83,7 +82,7 @@ export default function CompleteVerificationScreen() {
                   className="font-cairo-bold text-[15px] text-[#111111]"
                   style={{ lineHeight: 20, ...TEXT_DIR }}
                 >
-                  البيانات المطلوبة للتعديل
+                  {t('companyApp.verify.fieldsToFix')}
                 </Text>
                 {issues.licenseFile ? (
                   <LicenseFileCard
@@ -124,7 +123,7 @@ export default function CompleteVerificationScreen() {
 
         <FormBar
           testID="verification-resubmit"
-          label="اعادة ارسال الطلب"
+          label={t('companyApp.verify.resend')}
           busy={form.sending}
           disabled={!request}
           onPress={() => void form.resend()}

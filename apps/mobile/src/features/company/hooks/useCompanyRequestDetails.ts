@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export function useCompanyRequestDetails(id: string | undefined) {
@@ -16,7 +17,7 @@ export function useCompanyRequestDetails(id: string | undefined) {
   });
 
   const error = query.error
-    ? (query.error as any)?.response?.data?.message || 'فشل في تحميل الطلب'
+    ? (query.error as any)?.response?.data?.message || t('companyApp.requests.loadOneFailed')
     : null;
 
   return {

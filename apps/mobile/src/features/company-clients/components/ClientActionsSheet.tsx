@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { CompanyClient } from '@/shared/api/companyClients.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ClientSheet from './ClientSheet';
@@ -22,15 +23,15 @@ const ClientActionsSheet = forwardRef<BottomSheetModal, Props>(
   ({ client, onAction }, ref) => {
     const items: { key: ClientAction; label: string; danger?: boolean }[] = [
       client?.internalName
-        ? { key: 'mark', label: 'تمييز العميل' }
-        : { key: 'name', label: 'اضافة اسم داخلي' },
-      { key: 'status', label: 'تغيير الحالة' },
+        ? { key: 'mark', label: t('clients.actions.highlight') }
+        : { key: 'name', label: t('clients.actions.addNickname') },
+      { key: 'status', label: t('bstories.leads.changeStatus') },
       {
         key: 'pin',
-        label: client?.pinned ? 'إلغاء التثبيت' : 'التثبيت في أعلى القائمة',
+        label: client?.pinned ? t('clients.actions.unpin') : t('clients.actions.pin'),
       },
-      { key: 'note', label: 'اضافة ملاحظة' },
-      { key: 'remove', label: 'الحذف من قائمة العملاء', danger: true },
+      { key: 'note', label: t('clients.addNote') },
+      { key: 'remove', label: t('clients.actions.remove'), danger: true },
     ];
     return (
       <ClientSheet ref={ref} testID="client-actions-sheet">

@@ -1,4 +1,6 @@
+import type { Language } from '@/shared/i18n';
 import { day, document, esc, NAVY } from '@/shared/utils/invoicePdf/kit';
+import { pdfT } from '@/shared/utils/invoicePdf/pdfText';
 
 /**
  * «كشف تفصيلي» (design pages 1 / 7): title, report dates and number, three
@@ -14,6 +16,8 @@ export interface StatementOptions {
   // One array of cell texts per row (escaped here); the first cell is bold
   rows: string[][];
   now?: Date;
+  // The PDF's language: in English the title is English only
+  lng?: Language;
 }
 
 // Rows per printed page: under the title and cards on the first, under
@@ -64,12 +68,14 @@ export function statementHtml({
   columns,
   rows,
   now = new Date(),
+  lng = 'ar',
 }: StatementOptions): string {
+  const t = pdfT(lng);
   const times = dates
     .map((d) => (d ? new Date(d).getTime() : NaN))
     .filter((t) => !Number.isNaN(t));
   const period = times.length
-    ? `${day(new Date(Math.min(...times)))} – ${day(new Date(Math.max(...times)))}`
+    ? `${day(new Date(Math.min(...times)), lng)} – ${day(new Date(Math.max(...times)), lng)}`
     : '';
 
   const table = (pageCells: string[][], first: boolean) => `
@@ -79,15 +85,15 @@ export function statementHtml({
         .map((cells) => `<tr>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)
         .join('')}</tbody>
     </table>`;
-  const foot = `<div class="foot">تم إنشاء هذا التقرير تلقائياً بواسطة تطبيق بيوتنا للعقارات • جميع الحقوق محفوظة</div>`;
+  const foot = `<div class="foot">${esc(t('pdf.statement.foot'))}</div>`;
   const chunks = pageRows(rows);
 
   const firstPage = `
-    <div class="title"><div>${esc(title)}</div><div class="en">${esc(titleEn)}</div></div>
+    <div class="title"><div>${esc(title)}</div>${lng === 'ar' ? `<div class="en">${esc(titleEn)}</div>` : ''}</div>
     <div class="meta">
-      ${metaLine('تاريخ إصدار التقرير', day(now))}
-      ${period ? metaLine('الفترة', period) : ''}
-      ${metaLine('رقم التقرير', reportNumber(now))}
+      ${metaLine(t('pdf.statement.reportDate'), day(now, lng))}
+      ${period ? metaLine(t('pdf.statement.period'), period) : ''}
+      ${metaLine(t('pdf.statement.reportNo'), reportNumber(now))}
     </div>
     <div class="cards">
       ${cards
@@ -109,8 +115,9 @@ export function statementHtml({
 
   return document({
     size: 'a4',
-    brandBlock: `<div class="name">بيوتنا | Buyootna</div><div class="muted">منصة بيوتنا العقارية</div>`,
+    brandBlock: `<div class="name">${esc(t('pdf.brand'))}</div><div class="muted">${esc(t('pdf.statement.platform'))}</div>`,
     pages,
     style: STYLE,
+    lng,
   });
 }

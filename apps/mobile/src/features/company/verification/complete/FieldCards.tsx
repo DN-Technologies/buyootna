@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import {
@@ -25,17 +27,17 @@ import type { CompleteVerificationForm } from './useCompleteVerification';
 // 10541:181077): one per field sent back, then the accepted ones
 
 export const FIELD_LABEL: Record<VerificationField, string> = {
-  licenseFile: 'صورة الرخصة',
-  licenseNumber: 'رقم الرخصة',
-  licenseActivity: 'النشاط',
-  licenseExpiry: 'تاريخ الانتهاء',
+  licenseFile: t('companyApp.verify.licensePhoto'),
+  licenseNumber: t('auth.business.licenseNumber'),
+  licenseActivity: t('officeApp.profile.activity'),
+  licenseExpiry: t('companyApp.verify.expiry'),
 };
 
 /** "أ، ب وج" */
 const joinArabic = (items: string[]) =>
   items.length < 2
     ? items.join('')
-    : `${items.slice(0, -1).join('، ')} و${items[items.length - 1]}`;
+    : t('companyApp.verify.listAnd', { list: items.slice(0, -1).join(t('companyApp.verify.listSep')), last: items[items.length - 1] });
 
 /** A field sent back: its title, a rule, the reason and the new value. */
 function FieldCard({ title, children }: { title: string; children: ReactNode }) {
@@ -91,14 +93,14 @@ export function LicenseNumberCard({ form, request, reason }: CardProps) {
           className="w-full font-cairo-medium text-[14px] text-[#9C1E28]"
           style={{ lineHeight: 17, ...TEXT_DIR }}
         >
-          {'رقم الرخصة الذي ادخلته '}
+          {`${t('companyApp.verify.yourNumber')} `}
           <Text className="font-cairo-bold">“{request.licenseNumber}”</Text>
           {` ${reason}`}
         </Text>
       </IssueBox>
       <LicenseNumberField
         testID="verification-new-license-number"
-        label="ادخل رقم الرخصة"
+        label={t('companyApp.verify.enterNumber')}
         required={false}
         value={form.licenseNumber}
         onChange={form.setLicenseNumber}
@@ -116,15 +118,15 @@ export function ActivityCard({ form, request, reason }: CardProps) {
       </IssueBox>
       {form.isOffice ? (
         <OfficeActivitiesDropdown
-          label="اختر النشاط"
+          label={t('companyApp.verify.pickActivity')}
           selected={form.officeActivities}
           onChange={form.setOfficeActivities}
         />
       ) : form.specialty ? (
         <LockedDropdown
           testID="verification-specialty-locked"
-          label="التخصص"
-          value={form.specialty}
+          label={t('companyApp.specialty')}
+          value={serviceName(form.specialty)}
         />
       ) : (
         <SpecialtyDropdown
@@ -144,7 +146,7 @@ export function ExpiryCard({ form, request, reason }: CardProps) {
       </IssueBox>
       <ExpiryField
         testID="verification-new-expiry"
-        label="اختر تاريخ الانتهاء"
+        label={t('companyApp.verify.pickExpiry')}
         value={form.expiry}
         date={form.expiryDate}
         placeholder={request.licenseExpiry ?? undefined}
@@ -167,17 +169,15 @@ export function AcceptedCard({ fields }: { fields: VerificationField[] }) {
           className="font-cairo-bold text-[15px] text-[#111111]"
           style={{ lineHeight: 20, ...TEXT_DIR }}
         >
-          بيانات أخرى مقبولة
+          {t('companyApp.verify.otherAccepted')}
         </Text>
         <Text
           className="w-full font-cairo-medium text-[14px] text-[#6B6A6A]"
           style={{ lineHeight: 17, ...TEXT_DIR }}
         >
-          {`${joinArabic(fields.map((field) => FIELD_LABEL[field]))} ${
-            fields.length > 1
-              ? 'تم قبولها ولا تحتاج إلى تعديل.'
-              : 'تم قبوله ولا يحتاج إلى تعديل.'
-          }`}
+          {fields.length > 1
+            ? t('companyApp.verify.acceptedMany', { fields: joinArabic(fields.map((field) => FIELD_LABEL[field])) })
+            : t('companyApp.verify.acceptedOne', { fields: joinArabic(fields.map((field) => FIELD_LABEL[field])) })}
         </Text>
       </View>
     </View>

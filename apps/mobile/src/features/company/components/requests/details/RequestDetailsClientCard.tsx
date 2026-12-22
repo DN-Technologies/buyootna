@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -75,7 +76,7 @@ export default function RequestDetailsClientCard({
               className="mt-0.5 font-cairo-medium text-[11px] text-[#6B6A6A]"
               style={{ ...TEXT_DIR, textAlign: 'left' }}
             >
-              {client.joinedDate} • {client.previousOffers} عروض سابقة
+              {client.joinedDate} • {t('common.count.pastOffers', { count: client.previousOffers })}
             </Text>
 
             {/* Communication Action Buttons Row */}
@@ -87,7 +88,7 @@ export default function RequestDetailsClientCard({
                 disabled={isOpeningChat}
                 activeOpacity={0.7}
                 className="size-[30px] items-center justify-center rounded-full border border-[#B28648] bg-white"
-                accessibilityLabel="محادثة"
+                accessibilityLabel={t('companyApp.chat')}
               >
                 {isOpeningChat ? (
                   <ActivityIndicator
@@ -108,7 +109,7 @@ export default function RequestDetailsClientCard({
                 onPress={handleCall}
                 activeOpacity={0.7}
                 className="size-[30px] items-center justify-center rounded-full border border-[#15304D] bg-white"
-                accessibilityLabel="اتصال هاتفياً"
+                accessibilityLabel={t('companyApp.requests.call')}
               >
                 <ClientPhoneIcon size={16} color="#15304D" />
               </TouchableOpacity>

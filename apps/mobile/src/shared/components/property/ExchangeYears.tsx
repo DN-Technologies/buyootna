@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface ExchangeYearsProps {
   requestYear?: number | null;
   requiredYear?: number | null;
@@ -39,8 +41,8 @@ export default function ExchangeYears({
       testID="exchange-years"
       className={`flex-row flex-wrap items-center gap-x-4 gap-y-1 ${className}`}
     >
-      <Year label="سنة الطلب" value={requestYear!} />
-      <Year label="السنة المطلوبة" value={requiredYear!} />
+      <Year label={t('bstories.matching.criterionLabel.years')} value={requestYear!} />
+      <Year label={t('discover.filter.requiredYear')} value={requiredYear!} />
     </View>
   );
 }

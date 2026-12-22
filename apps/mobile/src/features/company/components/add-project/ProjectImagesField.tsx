@@ -3,6 +3,7 @@ import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import { FileArrowUpIcon } from '@/assets/icons/company-add';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 import { uploadFormatsHint } from '@/shared/utils/uploadHint';
 
@@ -22,7 +23,7 @@ export default function ProjectImagesField({
 }: ProjectImagesFieldProps) {
   return (
     <View className="gap-1.5">
-      <FieldLabel text="الصور" />
+      <FieldLabel text={t('companyApp.photos')} />
 
       {/* Selected image thumbnails */}
       {images.length > 0 && (
@@ -61,14 +62,14 @@ export default function ProjectImagesField({
           </View>
           <View className="mt-2 flex-row items-center justify-center">
             <Text className="font-cairo-bold text-[14px] text-[#15304D]">
-              اضغط هنا
+              {t('officeApp.profile.tapHere')}
             </Text>
             <Text
               className="font-cairo-medium text-[14px] text-[#111111]"
               style={TEXT_DIR}
             >
               {' '}
-              لرفع صورة
+              {t('officeApp.profile.toUpload')}
             </Text>
           </View>
           <Text
@@ -84,7 +85,7 @@ export default function ProjectImagesField({
         className="mt-0.5 font-cairo-medium text-[10px] text-[#111111]"
         style={TEXT_DIR}
       >
-        يمكن إضافة حتى {MAX_IMAGES} صور.
+        {t('companyApp.portfolio.maxImages', { n: MAX_IMAGES })}
       </Text>
     </View>
   );

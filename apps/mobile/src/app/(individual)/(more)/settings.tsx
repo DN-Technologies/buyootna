@@ -24,8 +24,10 @@ import { useDeleteAccount } from '@/features/individual/hooks/useDeleteAccount';
 import { useUserSettings } from '@/features/individual/hooks/useUserSettings';
 import LanguageMenuItem from '@/shared/components/ui/LanguageMenuItem';
 import MenuItem from '@/shared/components/ui/MenuItem';
+import PdfLanguageMenuItem from '@/shared/components/ui/PdfLanguageMenuItem';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
 import { useLanguageChoice } from '@/shared/hooks/config/useLanguageChoice';
+import { usePdfLanguageChoice } from '@/shared/hooks/config/usePdfLanguageChoice';
 import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
@@ -48,6 +50,7 @@ export default function SettingsScreen() {
   const isCustomer = useAuthStore((state) => state.activeIdentity?.type === 'INDIVIDUAL');
   const handleDeleteAccount = useDeleteAccount();
   const languageChoice = useLanguageChoice();
+  const pdfLanguageChoice = usePdfLanguageChoice();
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -64,14 +67,21 @@ export default function SettingsScreen() {
             <NotificationsSection
               onNotifications={() => router.push('/notifications')}
             />
-            {languageChoice.visible && (
-              <SettingsSection title={t('settings.language.title')}>
+            {/* «لغة الفواتير» is for everyone (owner, 2026-12-21): a PDF
+                needs no English layout; the app's own language waits for
+                its flag */}
+            <SettingsSection title={t('settings.language.title')}>
+              {languageChoice.visible && (
                 <LanguageMenuItem
                   label={languageChoice.label}
                   onPress={languageChoice.choose}
                 />
-              </SettingsSection>
-            )}
+              )}
+              <PdfLanguageMenuItem
+                label={pdfLanguageChoice.label}
+                onPress={pdfLanguageChoice.choose}
+              />
+            </SettingsSection>
             <AccountSecuritySection
               onChangePassword={() => router.push('/change-password')}
               onDevices={() => router.push('/devices')}

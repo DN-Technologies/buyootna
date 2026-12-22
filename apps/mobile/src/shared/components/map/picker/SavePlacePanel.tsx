@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import type { SavedLocationLabel } from '@/shared/api/savedLocations.service';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface SavePlacePanelProps {
@@ -16,9 +17,9 @@ interface SavePlacePanelProps {
 }
 
 const CHOICES: { label: SavedLocationLabel; title: string }[] = [
-  { label: 'HOME', title: 'المنزل' },
-  { label: 'WORK', title: 'العمل' },
-  { label: 'OTHER', title: 'اسم آخر' },
+  { label: 'HOME', title: t('sharedUi.map.home') },
+  { label: 'WORK', title: t('sharedUi.map.work') },
+  { label: 'OTHER', title: t('sharedUi.map.otherName') },
 ];
 
 // حفظ هذا الموقع: المنزل / العمل replace the saved one; اسم آخر needs a name
@@ -44,7 +45,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
         className="font-cairo-semibold text-[13px] text-[#111111]"
         style={TEXT_DIR}
       >
-        حفظ هذا الموقع باسم
+        {t('sharedUi.map.saveAs')}
       </Text>
       <View className="flex-row gap-2">
         {CHOICES.map((choice) => {
@@ -77,7 +78,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
           testID="save-place-name"
           value={name}
           onChangeText={setName}
-          placeholder="مثال: بيت الأهل"
+          placeholder={t('sharedUi.map.namePlaceholder')}
           placeholderTextColor="#979797"
           maxLength={40}
           className="h-10 rounded-xl border border-gray-200 bg-white px-3 font-cairo text-[13px] text-[#111111]"
@@ -97,7 +98,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
           {isSaving ? (
             <ActivityIndicator size="small" color="#FFFFFF" />
           ) : (
-            <Text className="font-cairo-semibold text-[13px] text-white">حفظ</Text>
+            <Text className="font-cairo-semibold text-[13px] text-white">{t('common.save')}</Text>
           )}
         </TouchableOpacity>
         <TouchableOpacity
@@ -107,7 +108,7 @@ export function SavePlacePanel({ onSave, onCancel }: SavePlacePanelProps) {
           className="h-10 flex-1 items-center justify-center rounded-full border border-gray-200 bg-white"
         >
           <Text className="font-cairo-semibold text-[13px] text-[#111111]">
-            إلغاء
+            {t('common.cancel')}
           </Text>
         </TouchableOpacity>
       </View>

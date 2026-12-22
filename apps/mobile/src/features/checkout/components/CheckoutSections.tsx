@@ -12,6 +12,7 @@ import type {
   CheckoutQuote,
   PaymentMethod,
 } from '@/shared/api/payments.service';
+import { t } from '@/shared/i18n';
 import { INPUT_DIR, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { formatKwd, priceLabel } from '../checkoutText';
@@ -77,7 +78,7 @@ export function DiscountCodeField({
   const canApply = !!value.trim() && !isApplying;
   return (
     <View style={{ gap: 14 }}>
-      <SectionTitle>كود الخصم</SectionTitle>
+      <SectionTitle>{t('checkout.coupon')}</SectionTitle>
       <View style={{ gap: 6 }}>
         <View
           className="h-[46px] flex-row items-center rounded-[8px] border bg-white px-[12px]"
@@ -93,7 +94,7 @@ export function DiscountCodeField({
             value={applied ?? value}
             onChangeText={onChange}
             editable={!applied}
-            placeholder="ادخل كود الخصم"
+            placeholder={t('checkout.couponPlaceholder')}
             placeholderTextColor="#979797"
             autoCapitalize="characters"
             autoCorrect={false}
@@ -104,7 +105,7 @@ export function DiscountCodeField({
           />
           {applied ? (
             <TouchableOpacity testID="checkout-code-remove" onPress={onRemove} className="h-[40px] justify-center px-[8px]">
-              <Text className="font-cairo-bold text-[14px] text-[#9C1E28]">إزالة</Text>
+              <Text className="font-cairo-bold text-[14px] text-[#9C1E28]">{t('checkout.remove')}</Text>
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
@@ -121,7 +122,7 @@ export function DiscountCodeField({
                   className="font-cairo-bold text-[14px]"
                   style={{ color: canApply ? '#15304D' : '#A6A6A6' }}
                 >
-                  تطبيق
+                  {t('checkout.apply')}
                 </Text>
               )}
             </TouchableOpacity>
@@ -129,7 +130,7 @@ export function DiscountCodeField({
         </View>
         {applied ? (
           <Text testID="checkout-code-applied" className="font-cairo text-[12px] text-[#15A72B]" style={TEXT_DIR}>
-            تم تطبيق كود الخصم
+            {t('checkout.couponApplied')}
           </Text>
         ) : error ? (
           <Text testID="checkout-code-error" className="font-cairo text-[12px] text-[#9C1E28]" style={TEXT_DIR}>
@@ -193,7 +194,7 @@ interface PaymentMethodListProps {
 export function PaymentMethodList({ methods, selected, onSelect }: PaymentMethodListProps) {
   return (
     <View style={{ gap: 14 }}>
-      <SectionTitle>طريقة الدفع</SectionTitle>
+      <SectionTitle>{t('checkout.method')}</SectionTitle>
       <View style={{ gap: 12 }}>
         {methods.map((method) => {
           const isSelected = selected === method;
@@ -250,12 +251,12 @@ export function PaymentSummary({
 }) {
   return (
     <View style={{ gap: 14 }}>
-      <SectionTitle>ملخص الدفع</SectionTitle>
+      <SectionTitle>{t('checkout.summary')}</SectionTitle>
       <View className="rounded-[6px] border border-[#ECECEC] bg-white px-[16px] py-[12px]" style={{ gap: 10 }}>
         <View>
           <SummaryRow label={priceLabel(purpose)} value={formatKwd(quote.price)} testID="checkout-summary-price" />
           {quote.discount > 0 && (
-            <SummaryRow label="الخصم" value={formatKwd(quote.discount, true)} testID="checkout-summary-discount" />
+            <SummaryRow label={t('companyApp.invoice.discountLabel')} value={formatKwd(quote.discount, true)} testID="checkout-summary-discount" />
           )}
         </View>
         <Image
@@ -263,7 +264,7 @@ export function PaymentSummary({
           style={{ width: '100%', height: 1 }}
           contentFit="fill"
         />
-        <SummaryRow label="الإجمالي" value={formatKwd(quote.total)} testID="checkout-summary-total" />
+        <SummaryRow label={t('checkout.total')} value={formatKwd(quote.total)} testID="checkout-summary-total" />
       </View>
     </View>
   );

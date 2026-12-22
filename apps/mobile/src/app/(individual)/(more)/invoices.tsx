@@ -85,10 +85,7 @@ export default function InvoicesScreen() {
     if (downloadingId) return;
     try {
       setDownloadingId(invoice.id);
-      const result = await exportInvoicesToPdf([invoice], {
-        subtitle: t('more.invoices.number', { number: invoice.invoiceNo }),
-        fileName: t('more.invoices.fileName', { number: invoice.invoiceNo }),
-      });
+      const result = await exportInvoicesToPdf([invoice], { single: true });
       if (result === 'saved') confirmPdfSaved('الفاتورة') // i18n-ok: which file, not shown;
     } catch {
       showAlert(t('common.error'), t('more.invoices.downloadFailed'));

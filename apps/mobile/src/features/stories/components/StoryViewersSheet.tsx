@@ -13,6 +13,7 @@ import { INTEREST_TEXT } from '@/features/business-stories/interest/strings';
 import { useInterestedPeople } from '@/features/business-stories/interest/useStoryInterest';
 import type { InterestedPerson } from '@/shared/api/storyInterest.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -136,7 +137,7 @@ const StoryViewersSheet = forwardRef<BottomSheetModal, StoryViewersSheetProps>(
         ) : (
           <View className="flex-row items-center justify-between px-4 pb-2">
             <Text testID="viewers-title" className="font-cairo-semibold text-[16px] text-[#111111]">
-              المشاهدون · {total}
+              {t('stories.viewers.title', { n: total })}
             </Text>
           </View>
         )}
@@ -172,7 +173,7 @@ const StoryViewersSheet = forwardRef<BottomSheetModal, StoryViewersSheetProps>(
             }}
             ListEmptyComponent={
               <Text className="mt-6 text-center font-cairo-medium text-[14px] text-[#6B6A6A]">
-                لا مشاهدات بعد
+                {t('stories.viewers.none')}
               </Text>
             }
           />

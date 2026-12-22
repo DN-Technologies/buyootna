@@ -7,6 +7,7 @@ import { CollectionsIcon, ReceiptIcon } from '@/assets/icons/company-add';
 import { HeadsetIcon } from '@/assets/icons/company-home';
 import CompanySheetHeader from '@/features/company/components/CompanySheetHeader';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 export interface CompanyActionsSheetProps {
@@ -25,20 +26,20 @@ interface Action {
 const ACTIONS: Action[] = [
   {
     id: 'add-service',
-    label: 'اضافة خدمة',
+    label: t('officeApp.addService'),
     href: '/add-service',
     icon: <HeadsetIcon size={20} color="#15304D" strokeWidth={1} />,
     primary: true,
   },
   {
     id: 'create-invoice',
-    label: 'اصدار فاتورة',
+    label: t('companyApp.issueInvoice'),
     href: '/create-invoice',
     icon: <ReceiptIcon />,
   },
   {
     id: 'add-project',
-    label: 'اضافة مشروع لمعرض الأعمال',
+    label: t('companyApp.addProject'),
     href: '/add-project',
     icon: <CollectionsIcon />,
   },
@@ -87,7 +88,7 @@ const CompanyActionsSheet = forwardRef<
     >
       <SafeBottomSheetView>
         <View className="gap-4 bg-white pb-10 pt-1">
-          <CompanySheetHeader title="إضافة جديد" onClose={handleClose} />
+          <CompanySheetHeader title={t('officeApp.addNew')} onClose={handleClose} />
 
           <View className="gap-3 px-4">
             {ACTIONS.map((action) => (

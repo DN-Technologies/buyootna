@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { nameInitials } from '@/shared/utils/nameInitials';
 
@@ -112,7 +113,7 @@ export default function StoryRing({
       onPress={onPress}
       activeOpacity={0.8}
       accessibilityRole="button"
-      accessibilityLabel={`قصص ${author.name}`}
+      accessibilityLabel={t('stories.storiesOf', { name: author.name })}
       accessibilityState={{ selected: hasUnseen }}
     >
       {segments && segments.length > 1 && !rounded ? (

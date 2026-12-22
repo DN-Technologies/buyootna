@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
@@ -63,9 +64,9 @@ export function useCompleteVerification(onSent: () => void) {
 
   // What's still missing, in the order the cards are shown
   const missing = (): string | null => {
-    if (issues.licenseFile && !file) return 'يرجى استبدال صورة الرخصة';
+    if (issues.licenseFile && !file) return t('companyApp.verify.replacePhoto');
     if (issues.licenseNumber && !licenseNumber.trim()) {
-      return 'يرجى ادخال رقم الرخصة';
+      return t('companyApp.verify.needNumber');
     }
     // 5 to 10 digits (owner)
     if (issues.licenseNumber) {
@@ -73,12 +74,12 @@ export function useCompleteVerification(onSent: () => void) {
       if (lengthError) return lengthError;
     }
     if (issues.licenseActivity && isOffice && officeActivities.length === 0) {
-      return 'اختر نشاط المكتب';
+      return t('companyApp.verify.chooseActivity');
     }
     if (issues.licenseActivity && !isOffice && !specialty && !activity) {
-      return 'يرجى اختيار النشاط';
+      return t('companyApp.verify.needActivity');
     }
-    if (issues.licenseExpiry && !expiry) return 'يرجى اختيار تاريخ الانتهاء';
+    if (issues.licenseExpiry && !expiry) return t('companyApp.verify.needExpiry');
     return null;
   };
 
@@ -86,7 +87,7 @@ export function useCompleteVerification(onSent: () => void) {
     if (!identityId || sending) return;
     const why = missing();
     if (why) {
-      showAlert('تنبيه', why);
+      showAlert(t('common.notice'), why);
       return;
     }
     setSending(true);
@@ -105,7 +106,7 @@ export function useCompleteVerification(onSent: () => void) {
       await invalidate();
       onSent();
     } catch (error) {
-      showAlert('خطأ', getApiErrorMessage(error, 'تعذر إرسال الطلب'));
+      showAlert(t('common.error'), getApiErrorMessage(error, t('companyApp.verify.sendFailed')));
     } finally {
       setSending(false);
     }

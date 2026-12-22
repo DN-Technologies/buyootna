@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import { SafeLinearGradient as LinearGradient } from '@/shared/components/ui/SafeLinearGradient';
+import { t } from '@/shared/i18n';
 import { AdLevel } from '@/shared/store/useListingStore';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -76,7 +77,7 @@ export default function AdLevelSelector({
         className="mb-3 font-cairo-medium text-sm text-[#111111]"
         style={TEXT_DIR}
       >
-        اختر نوع اعلانك
+        {t('sharedUi.listing.chooseAdType')}
       </Text>
 
       <View className="flex-row" style={{ gap: 8 }}>
@@ -96,7 +97,7 @@ export default function AdLevelSelector({
           }}
         >
           <LevelCardContent
-            title="إعلان عادي"
+            title={t('activity.republish.regular')}
             count={normalCount}
             titleColor="#15304D"
             icon={require('@/assets/icons/add-listing/normal-icon.svg')}
@@ -124,7 +125,7 @@ export default function AdLevelSelector({
             style={{ flex: 1 }}
           >
             <LevelCardContent
-              title="إعلان مميز"
+              title={t('activity.republish.featured')}
               count={featuredCount}
               titleColor="#111111"
               icon={require('@/assets/icons/add-listing/premium-icon.svg')}

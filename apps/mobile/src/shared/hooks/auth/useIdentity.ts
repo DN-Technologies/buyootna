@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
+import { t } from '@/shared/i18n';
 import {
   getIdentityAvatarUrl,
   getIdentityDisplayName,
@@ -121,13 +122,13 @@ export function useIdentity() {
   const getTypeLabel = useCallback((type: IdentityType) => {
     switch (type) {
       case 'INDIVIDUAL':
-        return 'فرد';
+        return t('auth.accountType.individual');
       case 'COMPANY':
-        return 'شركة';
+        return t('auth.accountType.company');
       case 'OFFICE':
-        return 'مكتب';
+        return t('discover.category.office');
       case 'PROVIDER':
-        return 'مقدم خدمة';
+        return t('chat.provider');
       default:
         return '';
     }

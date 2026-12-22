@@ -1,5 +1,7 @@
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface CompanySaveButtonProps {
   isDirty: boolean;
   isSubmitting: boolean;
@@ -28,7 +30,7 @@ export default function CompanySaveButton({
           <ActivityIndicator color="#FFFFFF" size="small" />
         ) : (
           <Text className="font-cairo-semibold text-[14px] tracking-[0.28px] text-white">
-            حفظ التغييرات
+            {t('officeApp.saveChanges')}
           </Text>
         )}
       </TouchableOpacity>

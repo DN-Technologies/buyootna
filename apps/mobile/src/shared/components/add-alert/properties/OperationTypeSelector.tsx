@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { OPERATION_OPTIONS, type OperationType } from './constants';
@@ -21,7 +22,7 @@ export default function OperationTypeSelector({
         className="mb-3 font-cairo-medium text-sm text-[#111111]"
         style={TEXT_DIR}
       >
-        نوع العملية
+        {t('activity.alerts.operation.label')}
       </Text>
       <View className="flex-row items-center justify-between">
         {OPERATION_OPTIONS.map((option) => {

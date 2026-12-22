@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useMyCompanyServices } from '@/features/company/hooks/useMyCompanyServices';
 import type { MyCompanyService, ServicesUpdate } from '@/shared/api/company.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
@@ -96,9 +97,9 @@ export function useEditService() {
       router.back();
     } catch (error) {
       showAlert(
-        'فشل حفظ التغييرات',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.saveChangesFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     } finally {
       setIsSaving(false);
@@ -118,9 +119,9 @@ export function useEditService() {
       await deleteService(service.id);
     } catch (error) {
       showAlert(
-        'فشل حذف الخدمة',
-        getApiErrorMessage(error, 'حدث خطأ، حاول مرة أخرى'),
-        [{ text: 'حسناً' }],
+        t('companyApp.services.deleteFailed'),
+        getApiErrorMessage(error, t('companyApp.errorTryAgain')),
+        [{ text: t('common.ok') }],
       );
     }
   };
