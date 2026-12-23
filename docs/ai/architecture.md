@@ -150,6 +150,41 @@ most screens are still Arabic only and the choice is behind the
   enum (a notification's `type`, the map tab's `MapPinType`, a card's
   `category`), not by Arabic text that will be English in English.
 
+## Languages (landing)
+
+`apps/web/landing` has its own small i18n (no package): `src/i18n/`.
+
+- **URLs**: pages live under `app/[locale]/`. `src/proxy.ts` serves the
+  Arabic URLs as they always were (`/properties` → `/ar/properties`
+  internally), sends a typed `/ar/...` back to the plain URL, and serves
+  `/en/...` only when the server has `LANDING_ENGLISH=on` (set in
+  `deploy/dev/docker-compose.yml` only; production stays Arabic-only and
+  `/en` is a 404). `/.well-known/*` stays outside `[locale]`, and
+  next.config's `/property/:id` redirect runs before the proxy.
+- **Text**: named English keys, `t('home.hero.title')`; the first part is
+  the file in `src/i18n/messages/{ar,en}/`, listed in `messages/index.ts`.
+  Server components: `getT()` / `getI18n()` (`i18n/server.ts`, from
+  `next/root-params`); client components: `useT()`, `useLocale()`
+  (`i18n/client.tsx`). `{{name}}` values; a missing English falls back to
+  the Arabic.
+- **Data labels** (areas, categories, specialties, listing types) go
+  through `term()` / `useTerm()`: `src/i18n/terms/en.json`, built by
+  `scripts/sync-terms.mjs` from the mobile app's lists plus
+  `terms/extra.en.json`. What is sent to the API stays Arabic.
+- **Links**: `Link`, `useRouter`, `usePathname` from `@/i18n/navigation`
+  keep the visitor in their language; never `next/link` directly.
+- **Direction**: logical classes (`start-0`, `ps-4`, `text-start`,
+  `border-s`); icons that point "back" or "forward" flip with
+  `ltr:-scale-x-100`.
+- **The switch** (`LanguageSwitch`) shows only while English is on: the
+  proxy sets the `landing_en` cookie, so static pages need no per-request
+  render. The proxy also adds hreflang `Link` headers.
+- **API**: `lib/api.ts` (browser) and `lib/data.ts` (server) send
+  `X-App-Language`.
+- **`scripts/check-i18n.mjs`** runs before `next build`: same keys and
+  `{{params}}` in ar and en, none empty, every key the code names exists,
+  and no Arabic left in the files listed in `FINISHED`.
+
 ## Deeper reference
 
 - `docs/plans/` — historical feature-design docs (already implemented;

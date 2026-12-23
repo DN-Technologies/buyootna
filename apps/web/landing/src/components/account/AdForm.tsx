@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { FormError, TextField } from '@/components/auth/fields'

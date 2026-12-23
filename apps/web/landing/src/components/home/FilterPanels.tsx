@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 
+import { useT } from '@/i18n/client'
 import { useDismiss } from '@/lib/useDismiss'
 
 export interface Option {
@@ -37,7 +38,7 @@ export function FilterField({
   return (
     <div
       ref={container}
-      className="relative min-w-0 flex-1 border-line lg:w-47.5 lg:flex-none lg:border-r lg:first:border-r-0"
+      className="relative min-w-0 flex-1 border-line lg:w-47.5 lg:flex-none lg:border-s lg:first:border-s-0"
     >
       <button
         type="button"
@@ -45,7 +46,7 @@ export function FilterField({
         aria-expanded={open}
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-11.5 w-full items-center justify-between gap-2 pr-4 pl-4.5 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-11.5 w-full items-center justify-between gap-2 ps-4 pe-4.5 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span
           className={`truncate text-base font-semibold ${summary ? 'text-ink' : 'text-muted'}`}
@@ -67,7 +68,7 @@ export function FilterField({
         <div
           role="dialog"
           aria-label={label}
-          className="absolute top-full right-0 z-30 mt-3 w-82.5 max-w-[calc(100vw-40px)] rounded-lg bg-white px-4 pt-6 pb-3 shadow-[0_8px_24px_rgba(33,37,41,0.16),0_0_1px_rgba(33,37,41,0.2)]"
+          className="absolute top-full start-0 z-30 mt-3 w-82.5 max-w-[calc(100vw-40px)] rounded-lg bg-white px-4 pt-6 pb-3 shadow-[0_8px_24px_rgba(33,37,41,0.16),0_0_1px_rgba(33,37,41,0.2)]"
         >
           {children}
         </div>
@@ -76,8 +77,9 @@ export function FilterField({
   )
 }
 
-/** The divider and "مسح الكل" at the bottom of every panel. */
+/** The divider and "Clear all" at the bottom of every panel. */
 function PanelFooter({ onClear }: { onClear: () => void }) {
+  const t = useT()
   return (
     <div className="mt-4 border-t border-line pt-1">
       <button
@@ -85,7 +87,7 @@ function PanelFooter({ onClear }: { onClear: () => void }) {
         onClick={onClear}
         className="flex h-10 items-center px-3 text-sm font-bold text-brand"
       >
-        مسح الكل
+        {t('home.search.clearAll')}
       </button>
     </div>
   )
@@ -154,21 +156,24 @@ const digitsOnly = (text: string) => text.replace(/[^\d]/g, '')
 const withCommas = (digits: string) =>
   digits ? Number(digits).toLocaleString('en-US') : ''
 
-/** السعر: a from/to range in KWD. */
+/** The price: a from/to range in KWD. */
 export function PricePanel({ min, max, onChange }: PricePanelProps) {
+  const t = useT()
   const inputClass =
     'h-11 w-full min-w-0 flex-1 rounded-xl border border-line px-4 text-sm text-[#121212] outline-none placeholder:text-[#989898] focus:border-brand'
 
   return (
     <>
       <div className="flex flex-col gap-4">
-        <span className="text-sm font-medium text-ink">السعر</span>
+        <span className="text-sm font-medium text-ink">
+          {t('home.search.price')}
+        </span>
         <div className="flex items-center gap-3">
           <input
             type="text"
             inputMode="numeric"
-            aria-label="السعر من"
-            placeholder="السعر (د.ك) من"
+            aria-label={t('home.search.priceMinAria')}
+            placeholder={t('home.search.priceMin')}
             value={withCommas(min)}
             onChange={(event) =>
               onChange({ min: digitsOnly(event.target.value), max })
@@ -178,8 +183,8 @@ export function PricePanel({ min, max, onChange }: PricePanelProps) {
           <input
             type="text"
             inputMode="numeric"
-            aria-label="السعر إلى"
-            placeholder="السعر (د.ك) إلى"
+            aria-label={t('home.search.priceMaxAria')}
+            placeholder={t('home.search.priceMax')}
             value={withCommas(max)}
             onChange={(event) =>
               onChange({ min, max: digitsOnly(event.target.value) })

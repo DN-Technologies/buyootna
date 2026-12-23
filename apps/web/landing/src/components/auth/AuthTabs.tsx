@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 
 import { openAccountTypePicker } from '@/lib/accountTypePicker'
 import { LOGIN_PATH } from '@/lib/siteLinks'

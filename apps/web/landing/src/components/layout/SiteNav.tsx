@@ -2,11 +2,10 @@
 
 import { Menu, MessageSquare, User, X } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useCallback, useState } from 'react'
 
 import GuestDrawer from '@/components/layout/GuestDrawer'
+import LanguageSwitch from '@/components/layout/LanguageSwitch'
 import {
   ACTIONS,
   AccountMenu,
@@ -14,19 +13,22 @@ import {
   GuestNotifications,
 } from '@/components/layout/NavPopovers'
 import AccountAction from '@/components/ui/AccountAction'
+import { useT } from '@/i18n/client'
+import { Link, usePathname } from '@/i18n/navigation'
 import { useSession } from '@/lib/session'
 import { LOGIN_PATH } from '@/lib/siteLinks'
 
 const LINKS = [
-  { href: '/', label: 'الرئيسية' },
-  { href: '/properties', label: 'العقارات' },
-  { href: '/companies', label: 'الشركات' },
-  { href: '/offices', label: 'المكاتب' },
-  { href: '/activity', label: 'نشاطي' },
+  { href: '/', label: 'layout.nav.home' },
+  { href: '/properties', label: 'layout.nav.properties' },
+  { href: '/companies', label: 'layout.nav.companies' },
+  { href: '/offices', label: 'layout.nav.offices' },
+  { href: '/activity', label: 'layout.nav.activity' },
 ]
 
 /** The rounded top bar: logo, sections, actions menu and account icons. */
 export default function SiteNav() {
+  const t = useT()
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const { signedIn, name } = useSession()
@@ -39,17 +41,17 @@ export default function SiteNav() {
   return (
     <header className="relative z-20 mx-auto w-full max-w-7xl px-5">
       <div className="flex h-16 items-center justify-between rounded-[64px] bg-[rgba(249,251,252,0.6)] px-5 backdrop-blur-[2px] md:h-20 md:px-8">
-        <Link href="/" aria-label="بيوتنا - الرئيسية" className="shrink-0">
+        <Link href="/" aria-label={t('common.homeLabel')} className="shrink-0">
           <Image
             src="/landing/logo-mark.png"
-            alt="بيوتنا"
+            alt={t('common.brand')}
             width={40}
             height={40}
             priority
           />
         </Link>
 
-        <nav aria-label="الأقسام" className="hidden items-center gap-4 lg:flex">
+        <nav aria-label={t('layout.nav.sections')} className="hidden items-center gap-4 lg:flex">
           {LINKS.map((link) => (
             <Link
               key={link.label}
@@ -61,17 +63,18 @@ export default function SiteNav() {
                   : 'font-medium text-ink'
               }`}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
           <ActionsMenu />
         </nav>
 
         <div className="flex items-center gap-0.5">
+          <LanguageSwitch className="hidden h-10 items-center rounded-xl px-2.5 text-sm font-bold text-ink transition hover:bg-white/70 sm:flex" />
           <GuestNotifications />
           <Link
             href="/chats"
-            aria-label="المحادثات"
+            aria-label={t('layout.nav.chats')}
             className="hidden h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-white/70 sm:flex"
           >
             <MessageSquare className="h-4.5 w-4.5" strokeWidth={1.5} />
@@ -81,7 +84,7 @@ export default function SiteNav() {
           ) : (
             <button
               type="button"
-              aria-label="حسابي"
+              aria-label={t('common.myAccount')}
               aria-haspopup="dialog"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
@@ -92,7 +95,7 @@ export default function SiteNav() {
           )}
           <button
             type="button"
-            aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+            aria-label={t(menuOpen ? 'layout.nav.closeMenu' : 'layout.nav.openMenu')}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
             className="flex h-10 w-10 items-center justify-center rounded-xl text-ink lg:hidden"
@@ -108,7 +111,7 @@ export default function SiteNav() {
 
       {menuOpen && (
         <nav
-          aria-label="القائمة"
+          aria-label={t('layout.nav.menu')}
           className="absolute inset-x-5 top-full mt-2 flex flex-col rounded-2xl border border-line bg-white p-2 shadow-lg lg:hidden"
         >
           {LINKS.map((link) => (
@@ -122,7 +125,7 @@ export default function SiteNav() {
                   : 'font-medium text-ink'
               }`}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
           <div className="my-1 h-px bg-line" />
@@ -131,9 +134,9 @@ export default function SiteNav() {
               key={action.label}
               href={action.href}
               onBeforeOpen={() => setMenuOpen(false)}
-              className="rounded-xl px-4 py-3 text-right text-base font-medium text-ink"
+              className="rounded-xl px-4 py-3 text-start text-base font-medium text-ink"
             >
-              {action.label}
+              {t(action.label)}
             </AccountAction>
           ))}
           {!signedIn && (
@@ -141,9 +144,13 @@ export default function SiteNav() {
               href={LOGIN_PATH}
               className="mt-1 flex h-12 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
             >
-              تسجيل الدخول
+              {t('common.signIn')}
             </Link>
           )}
+          <LanguageSwitch
+            onClick={() => setMenuOpen(false)}
+            className="mt-1 flex h-12 items-center justify-center rounded-xl text-sm font-bold text-brand"
+          />
         </nav>
       )}
 

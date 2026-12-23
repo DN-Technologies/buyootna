@@ -1,13 +1,15 @@
 /* eslint-disable @next/next/no-img-element -- listing photos are uploaded by
    advertisers to storage hosts the image optimizer isn't configured for */
+'use client'
+
 import { ClipboardList, Forward, Heart } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
 
 import AccountAction from '@/components/ui/AccountAction'
 import InitialTile from '@/components/ui/InitialTile'
 import ShareButton from '@/components/ui/ShareButton'
-import { LISTING_TYPES } from '@/lib/categories'
+import { useLocale, useT, useTerm } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { formatNumber, timeAgo } from '@/lib/format'
 import type { Property } from '@/lib/types'
 
@@ -22,9 +24,10 @@ const FEATURED_TAG =
 
 /** Saving an ad needs an account; a visitor gets the sign-in dialog. */
 function SaveButton({ className = '' }: { className?: string }) {
+  const t = useT()
   return (
     <AccountAction
-      aria-label="أضف إلى المفضلة"
+      aria-label={t('common.addToFavorites')}
       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${className}`}
     >
       <Heart className="h-3.75 w-3.75 text-ink" strokeWidth={1.5} />
@@ -41,17 +44,21 @@ export default function PropertyCard({
   property,
   layout = 'card',
 }: PropertyCardProps) {
+  const t = useT()
+  const term = useTerm()
+  const locale = useLocale()
   const compact = layout === 'compact'
   const photo = property.images?.[0]
   const hasIncome = !!property.propertyIncome && property.propertyIncome > 0
   const hasYears = !!property.requestYear || !!property.requiredYear
   // "عمارة للبيع": the category, then what the ad offers it for
-  const dealLabel = LISTING_TYPES.find(
-    (type) => type.id === property.listingType,
-  )?.tab
-  const title = dealLabel
-    ? `${property.categoryLabel} ${dealLabel}`
-    : property.categoryLabel
+  const category = term(property.categoryLabel)
+  const deal = property.listingType
+  const title =
+    deal && ['SALE', 'RENT', 'EXCHANGE'].includes(deal)
+      ? t(`cards.dealTitle.${deal}`, { category })
+      : category
+  const location = term(property.location)
   const published = property.publishedAt ?? property.createdAt
   const href = `/properties/${property.id}`
   const share = (className: string) => (
@@ -72,7 +79,7 @@ export default function PropertyCard({
             {photo && (
               <img
                 src={photo}
-                alt={`${title} في ${property.location}`}
+                alt={t('cards.photoAlt', { title, location })}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -83,7 +90,9 @@ export default function PropertyCard({
               <SaveButton className="bg-white/95" />
               {share('bg-white/95')}
             </span>
-            {property.isFeatured && <span className={FEATURED_TAG}>مميز</span>}
+            {property.isFeatured && (
+              <span className={FEATURED_TAG}>{t('cards.featured')}</span>
+            )}
           </div>
         </div>
       )}
@@ -97,13 +106,15 @@ export default function PropertyCard({
               </Link>
             </h3>
             {compact ? (
-              property.isFeatured && <span className={FEATURED_TAG}>مميز</span>
+              property.isFeatured && (
+                <span className={FEATURED_TAG}>{t('cards.featured')}</span>
+              )
             ) : (
               <time
                 dateTime={published}
                 className="shrink-0 text-[13px] font-medium text-muted"
               >
-                {timeAgo(published)}
+                {timeAgo(published, locale)}
               </time>
             )}
           </div>
@@ -114,10 +125,14 @@ export default function PropertyCard({
                 <span className="text-[22px] leading-5.5 font-semibold">
                   {formatNumber(property.price)}
                 </span>
-                <span className="pb-0.5 text-sm font-semibold">د.ك</span>
+                <span className="pb-0.5 text-sm font-semibold">
+                  {t('common.kwd')}
+                </span>
               </>
             ) : (
-              <span className="text-base font-semibold">السعر غير معلن</span>
+              <span className="text-base font-semibold">
+                {t('cards.noPrice')}
+              </span>
             )}
           </p>
 
@@ -129,7 +144,7 @@ export default function PropertyCard({
                 width={16}
                 height={16}
               />
-              <span className="truncate">{property.location}</span>
+              <span className="truncate">{location}</span>
             </span>
             {!!property.area && (
               <span className="flex shrink-0 items-center gap-1">
@@ -139,7 +154,7 @@ export default function PropertyCard({
                   width={18}
                   height={18}
                 />
-                {formatNumber(property.area)} م2
+                {formatNumber(property.area)} {t('common.sqm')}
               </span>
             )}
           </div>
@@ -150,11 +165,11 @@ export default function PropertyCard({
               {!!property.requestYear && (
                 <span className="flex items-center gap-1">
                   <ClipboardList className="h-4 w-4" strokeWidth={1.5} />
-                  طلب {property.requestYear}
+                  {t('cards.requestYear', { year: property.requestYear })}
                 </span>
               )}
               {!!property.requestYear && !!property.requiredYear && (
-                <span>مع</span>
+                <span>{t('cards.with')}</span>
               )}
               {!!property.requiredYear && (
                 <span className="flex items-center gap-1">
@@ -167,14 +182,14 @@ export default function PropertyCard({
             hasIncome && (
               <div className="flex items-center justify-between rounded-md bg-surface p-2.5">
                 <span className="text-sm font-medium text-ink">
-                  مدخول العقار
+                  {t('cards.income')}
                 </span>
                 <span className="flex items-end gap-0.5 text-success">
                   <span className="text-base leading-none font-bold">
                     {formatNumber(property.propertyIncome!)}
                   </span>
                   <span className="text-sm leading-none font-semibold">
-                    د.ك
+                    {t('common.kwd')}
                   </span>
                 </span>
               </div>
@@ -189,12 +204,12 @@ export default function PropertyCard({
             className="rounded"
           />
           <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
-            <span className="text-muted">المعلن</span>
+            <span className="text-muted">{t('cards.advertiser')}</span>
             <span className="truncate text-ink">{property.companyName}</span>
           </div>
           {/* Chatting with the advertiser needs an account */}
           <AccountAction
-            aria-label="محادثة المعلن"
+            aria-label={t('cards.chatAdvertiser')}
             className="flex h-8.5 w-12 shrink-0 items-center justify-center rounded-[17.5px] border-[0.727px] border-brand transition hover:bg-surface"
           >
             <Image
@@ -212,7 +227,7 @@ export default function PropertyCard({
               href={href}
               className="flex h-8 flex-1 items-center justify-center rounded-2xl bg-surface text-sm font-medium text-brand transition hover:bg-tag"
             >
-              عرض تفاصيل
+              {t('cards.details')}
             </Link>
             {share('')}
             <SaveButton />

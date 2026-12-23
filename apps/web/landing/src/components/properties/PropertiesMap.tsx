@@ -7,7 +7,7 @@ import 'leaflet/dist/leaflet.css'
 import type { DivIcon, LayerGroup, Map as LeafletMap } from 'leaflet'
 import { Building2, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import AccountAction from '@/components/ui/AccountAction'

@@ -2,7 +2,7 @@
 
 import { ChevronDown, MapPin } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { useCallback, useRef, useState } from 'react'
 
 import { AccountTypeOption } from '@/components/auth/AccountTypeDialog'
@@ -18,6 +18,7 @@ import {
   TextField,
 } from '@/components/auth/fields'
 import SuccessDialog from '@/components/auth/SuccessDialog'
+import { useT } from '@/i18n/client'
 import { ACCOUNT_TYPES } from '@/lib/accountTypes'
 import {
   cleanIdentifier,
@@ -84,6 +85,7 @@ const AREA_SEPARATOR = '، '
 
 /** The chip showing the account type, opening the switch between the two. */
 function KindSwitcher({ kind }: { kind: Kind }) {
+  const t = useT()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const container = useRef<HTMLDivElement>(null)
@@ -102,7 +104,7 @@ function KindSwitcher({ kind }: { kind: Kind }) {
         className="flex h-9.5 items-center gap-1.5 rounded-xl bg-surface px-4 text-base leading-[1.2] font-semibold text-ink"
       >
         <Image src={current.icon} alt="" width={22} height={22} />
-        {current.label}
+        {t(`lists.accountTypes.${current.id}`)}
         <ChevronDown
           className={`h-4 w-4 text-muted transition ${open ? 'rotate-180' : ''}`}
           strokeWidth={1.5}
