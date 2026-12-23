@@ -42,6 +42,12 @@ import { TestingTokenService } from './testing-token.service';
     // Its own instance: wrong testing passwords don't lock the docs portal
     DocsLoginLimiterService,
   ],
-  exports: [TestingAuditService, TestingAuthGuard, TestingTokenService],
+  // TestingHealthService: the same checks on the admin's «صحة النظام»
+  exports: [
+    TestingAuditService,
+    TestingAuthGuard,
+    TestingTokenService,
+    TestingHealthService,
+  ],
 })
 export class TestingPortalModule {}

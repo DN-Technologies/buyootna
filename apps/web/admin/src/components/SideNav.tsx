@@ -25,6 +25,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  HeartPulse as SystemNavIcon,
   ChartColumn as RevenueNavIcon,
 } from 'lucide-react'
 
@@ -113,6 +114,12 @@ const navGroups: NavGroup[] = [
         title: 'مفاتيح الميزات',
         href: '/feature-flags',
         icon: FeatureFlagsIcon,
+      },
+      {
+        title: 'صحة النظام',
+        href: '/system',
+        icon: SystemNavIcon,
+        flag: 'admin-v2-system',
       },
       {
         title: 'فريق الإدارة والأدوار',
