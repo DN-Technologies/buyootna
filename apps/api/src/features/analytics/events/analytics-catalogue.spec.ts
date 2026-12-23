@@ -78,7 +78,7 @@ describe('analytics catalogue', () => {
   it("matches the app's copy of the event names", () => {
     const app = join(
       __dirname,
-      '../../../../../mobile/src/lib/analytics/catalogue.ts',
+      '../../../../../mobile/src/shared/analytics/catalogue.ts',
     );
     if (!existsSync(app)) return; // the app side ships in its own PR
     const names = [
