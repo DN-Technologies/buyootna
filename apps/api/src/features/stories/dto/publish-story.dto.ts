@@ -13,6 +13,7 @@ import {
 import { StoryAudienceDto } from '../../business-stories/audience/story-audience.dto';
 import { EARLY_ACCESS_HOURS } from '../../business-stories/early-access/early-access';
 import { StoryInvestmentDto } from '../../business-stories/investment/investment.dto';
+import { StoryOverlayDto } from '../../business-stories/templates/dto/story-overlay.dto';
 import { StoryPollDto } from '../../business-stories/polls/story-poll.dto';
 
 import { STORY_CAPTION_MAX } from '../stories.constants';
@@ -87,4 +88,22 @@ export class PublishStoryDto {
   @ValidateNested()
   @Type(() => StoryInvestmentDto)
   investment?: StoryInvestmentDto;
+
+  @ApiPropertyOptional({
+    type: StoryOverlayDto,
+    description:
+      "Business Stories F4 «قالب»: a title, tag and colours drawn over the story by the viewer; the price badge is the linked listing's, live. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => StoryOverlayDto)
+  overlay?: StoryOverlayDto;
+
+  @ApiPropertyOptional({
+    description:
+      "Business Stories E1 «ضمن حملة»: one of the author's own campaigns, not archived. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @IsUUID('4', { message: 'حملة غير صالحة' })
+  campaignId?: string;
 }

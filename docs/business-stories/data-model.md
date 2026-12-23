@@ -193,6 +193,8 @@ model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?
 // businessIdentityId null = built-in
 ```
 
+Built in F4 (migration `20261224140000_story_templates`): `Story.overlay Json?` as `{ template, title, tag?, style, showPrice }` (no price stored: it is the listing's, live); `StoryTemplate { id, businessIdentityId (Cascade), name (40), overlay, createdAt }` for «قوالبي» only; the built-ins are data in the API (`templates.data.ts`, decision 121), not rows. `chapters` came with B4.
+
 ### F3 Scheduling (built, migration `20261220220000_scheduled_stories`)
 ```prisma
 // StoryStatus gains SCHEDULED; NotificationType gains STORY_SCHEDULE_FAILED
@@ -224,6 +226,14 @@ model StoryCollection { id String @id @default(uuid()); businessIdentityId Strin
 // on Story: campaignId String?, collectionId String?
 ```
 
+Built in E1 (migration `20261223120000_story_campaigns`): `Campaign` as above, with the `business` relation (`onDelete: Cascade`) and `stories`; `Story.campaignId` with `onDelete: SetNull` and an index. `audienceSpec` keeps `StoryAudienceDto`'s shape without `match`. `StoryCollection` and `Story.collectionId` came with F5.
+
+Built in F5 (migration `20261223180000_story_collections`): `StoryCollection { id, businessIdentityId, campaignId?, title? (60), publishedAt?, createdAt }` (a draft has no `publishedAt` and holds the pending uploads) and `Story.collectionId` (SetNull, indexed).
+
+Built in E2 (migration `20261223160000_campaign_analytics`) instead of `StoryStatsDaily` (decision 101): `Lead.campaignId String?` (SetNull), `CampaignViewer { campaignId, viewerIdentityId, firstViewedAt, engagedAt? }` (one per campaign and persona), `CampaignStoryResult { campaignId, storyId, mediaType, publishedAt, views, interested, details, questions, votes, viewings, savedAt }` (saved before a story row is purged).
+
+Built in E3 (migration `20261223140000_campaign_states`): `Story.campaignPausedAt DateTime?` (set while its campaign is paused; read by the visibility rule), `@@index([status, startsAt])` and `@@index([status, endsAt])` on `Campaign` for the cron, and `NotificationType.CAMPAIGN_UPDATE`.
+
 ### F1 / F2 Team and approvals
 ```prisma
 enum BusinessRole { OWNER MANAGER EDITOR }
@@ -238,5 +248,9 @@ enum StoryReviewState { NONE IN_REVIEW APPROVED REJECTED CHANGES_REQUESTED }
 // on Story: reviewState StoryReviewState @default(NONE), publishedByUserId String?, reviewedByUserId String?
 model StoryReview { id String @id @default(uuid()); storyId String; byUserId String; action String; reason String?; createdAt DateTime @default(now()); @@index([storyId, createdAt]) }
 ```
+
+Built in F1 (migration `20261224100000_story_team`, security review `f1-security-review.md`): `BusinessRole { MANAGER EDITOR }` (the owner is the account owning the persona, not a row), `MemberStatus { INVITED ACTIVE REMOVED }`, `BusinessMember` as above plus `invitedPhone` (masked), `joinedAt?`, relations to the business (`Identity`, Cascade) and the member (`User`, Cascade), `@@index([userId, status])`; `BusinessMemberEvent { id, memberId (Cascade), businessIdentityId, actorUserId, action, role?, createdAt; @@index([businessIdentityId, createdAt]) }` (the audit log); `Story.createdByUserId String?` and `Story.publishedByUserId String?` (plain ids, empty for the owner's own stories) with `@@index([identityId, createdByUserId, status])`; `NotificationType.TEAM_INVITE`. F2 adds the review state.
+
+Built in F2 (migration `20261224120000_story_reviews`): `StoryReviewState { IN_REVIEW APPROVED REJECTED CHANGES_REQUESTED }` (no NONE: an empty `Story.reviewState` means not a draft), `Story.reviewedByUserId String?`, `@@index([identityId, reviewState])`; `StoryReview { id, storyId (plain id, no relation: the history outlives the row), businessIdentityId, byUserId, action, reason? (300), createdAt }` indexed by story and by business; `NotificationType.STORY_REVIEW_REQUEST` and `STORY_REVIEW_RESULT`.
 
 The shapes above are the plan; each feature's PR finalises its own part (names, indexes, `onDelete`) and updates this file.

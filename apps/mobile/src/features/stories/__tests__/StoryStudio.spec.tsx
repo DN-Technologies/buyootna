@@ -79,6 +79,24 @@ jest.mock('@/features/business-stories/scheduling/useScheduledStories', () => ({
     cancel: { mutate: mockCancel, isPending: false },
   }),
 }));
+// Business Stories E1 «الحملات»
+let mockCampaigns: unknown[] = [];
+jest.mock('@/features/business-stories/campaigns/useCampaigns', () => ({
+  useCampaigns: (enabled: boolean) => ({
+    data: enabled ? mockCampaigns : undefined,
+    isSuccess: enabled,
+    refetch: jest.fn(),
+  }),
+}));
+// Business Stories F5 «المجموعات»
+let mockCollections: unknown[] = [];
+jest.mock('@/features/business-stories/collections/useCollections', () => ({
+  useCollections: (enabled: boolean) => ({
+    data: enabled ? mockCollections : undefined,
+    isSuccess: enabled,
+    refetch: jest.fn(),
+  }),
+}));
 let mockSheetStory: { id: string } | null = null;
 jest.mock('@/features/business-stories/scheduling/ScheduledStorySheet', () => {
   const { forwardRef } = jest.requireActual('react');
@@ -98,7 +116,68 @@ describe('StoryStudio', () => {
     jest.clearAllMocks();
     mockFlagOn = false;
     mockScheduledItems = [];
+    mockCampaigns = [];
     mockSheetStory = null;
+  });
+
+  it('«الحملات» (E1): hidden with the flag off; with it on, its open campaigns and «حملة جديدة»', async () => {
+    const campaign = (id: string, name: string, status: string) => ({
+      id,
+      name,
+      status,
+      description: null,
+      audience: null,
+      startsAt: null,
+      endsAt: null,
+      listings: [],
+      storyCount: 1,
+      createdAt: '2026-12-20T10:00:00.000Z',
+      updatedAt: '2026-12-20T10:00:00.000Z',
+    });
+    mockCampaigns = [campaign('c1', 'عروض الشتاء', 'DRAFT'), campaign('c2', 'قديمة', 'ARCHIVED')];
+    const off = await render(<StoryStudio />);
+    expect(off.queryByText('الحملات')).toBeNull();
+    await off.unmount();
+
+    mockFlagOn = true;
+    const screen = await render(<StoryStudio />);
+    expect(screen.getByText('الحملات')).toBeTruthy();
+    expect(screen.getByText('عروض الشتاء')).toBeTruthy();
+    // An archived one isn't in the studio row
+    expect(screen.queryByText('قديمة')).toBeNull();
+    await fireEvent.press(screen.getByTestId('campaign-c1'));
+    expect(mockPush).toHaveBeenCalledWith('/campaign/c1');
+    await fireEvent.press(screen.getByTestId('studio-campaign-new'));
+    expect(mockPush).toHaveBeenCalledWith('/campaign/new');
+    await fireEvent.press(screen.getByTestId('studio-campaigns-all'));
+    expect(mockPush).toHaveBeenCalledWith('/campaigns');
+  });
+
+  it('«المجموعات» (F5): hidden with the flag off; with it on, «مجموعة قصص» and the combined numbers', async () => {
+    mockCollections = [
+      {
+        id: 'col1',
+        title: 'شقق البحر',
+        publishedAt: '2026-12-23T10:00:00.000Z',
+        campaignId: null,
+        views: 1200,
+        interested: 4,
+        inquiries: 1,
+        viewings: 0,
+        stories: [{}, {}, {}],
+      },
+    ];
+    const off = await render(<StoryStudio />);
+    expect(off.queryByText('المجموعات')).toBeNull();
+    await off.unmount();
+
+    mockFlagOn = true;
+    const screen = await render(<StoryStudio />);
+    expect(screen.getByText('المجموعات')).toBeTruthy();
+    expect(screen.getByText('شقق البحر')).toBeTruthy();
+    expect(screen.getByText('3 قصص · 1,200 مشاهدة · 4 مهتم')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('studio-collection-new'));
+    expect(mockPush).toHaveBeenCalledWith('/stories/collection');
   });
 
   it('«مجدولة» (F3): hidden with the flag off or nothing waiting; listed with it on', async () => {

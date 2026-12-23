@@ -20,6 +20,8 @@ const STORY = '11111111-1111-4111-8111-111111111111';
 function setup() {
   const prisma = {
     $transaction: jest.fn().mockResolvedValue([{ id: 'q1' }, {}]),
+    // E2: campaign engagement and lead attribution
+    $executeRaw: jest.fn().mockResolvedValue(0),
     story: {
       findFirst: jest.fn().mockResolvedValue({
         id: STORY,

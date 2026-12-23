@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 
-import type { Prisma } from '@prisma/client';
+import { ConflictException } from '@nestjs/common';
+import type { Prisma, StoryReviewState } from '@prisma/client';
 
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
@@ -10,7 +11,12 @@ import {
   addPublicCopy,
   assertEarlyAccess,
 } from '../business-stories/early-access/early-access';
+import { campaignFor } from '../business-stories/campaigns/campaign.rules';
 import { investmentOf } from '../business-stories/investment/investment.rules';
+import {
+  cleanOverlay,
+  type StoryOverlay,
+} from '../business-stories/templates/template.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
   assertMatchForListing,
@@ -69,83 +75,121 @@ export class StoriesPublishing {
     dto: CreateStoryUploadDto,
     now: Date,
   ): Promise<StoryUploadSlotDto> {
+    const [slot] = await this.createSlots(identityId, [dto], now);
+    return slot;
+  }
+
+  /**
+   * One upload slot per file (one for a story; several for a collection,
+   * F5, with `collection` making its draft under the same lock). They
+   * replace the profile's older pending slots, so a profile has at most
+   * one pending story or one pending collection; all of them must fit the
+   * limits. `collection.create` runs in the transaction first and returns
+   * the collection id the new stories are tagged with.
+   */
+  async createSlots(
+    identityId: string,
+    dtos: CreateStoryUploadDto[],
+    now: Date,
+    collection?: {
+      create: (tx: Prisma.TransactionClient) => Promise<string>;
+    },
+    // F1: a team member's upload; each person has their own pending one
+    byUserId?: string,
+  ): Promise<StoryUploadSlotDto[]> {
     await assertCanPublish(this.prisma, identityId);
     // Cheap early answer; repeated under the lock below
-    await assertWithinLimits(this.prisma, identityId, now);
+    await assertWithinLimits(this.prisma, identityId, now, dtos.length);
 
-    const storyId = randomUUID();
-    const mediaKey = this.media.mediaKeyFor(
-      identityId,
-      storyId,
-      dto.contentType,
-    );
-    const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
-    const posterKey = poster
-      ? this.media.posterKeyFor(identityId, storyId)
-      : null;
     const publishBefore = new Date(now.getTime() + STORY_UPLOAD_WINDOW_MS);
     // The stories bucket (UAE) when configured; the row remembers it
     const target = this.media.uploadTarget();
+    const slots = dtos.map((dto) => {
+      const storyId = randomUUID();
+      const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
+      return {
+        dto,
+        storyId,
+        poster,
+        mediaKey: this.media.mediaKeyFor(identityId, storyId, dto.contentType),
+        posterKey: poster ? this.media.posterKeyFor(identityId, storyId) : null,
+      };
+    });
 
     await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
-      await assertWithinLimits(tx, identityId, now);
+      await assertWithinLimits(tx, identityId, now, dtos.length);
       await tx.story.updateMany({
-        where: { identityId, status: 'PENDING' },
-        data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
-      });
-      await tx.story.create({
-        data: {
-          id: storyId,
+        where: {
           identityId,
           status: 'PENDING',
-          mediaType: dto.mediaType,
-          mediaKey,
-          mediaContentType: dto.contentType,
-          mediaSizeBytes: dto.sizeBytes,
-          posterKey,
-          posterSizeBytes: poster?.sizeBytes ?? null,
-          expiresAt: publishBefore,
-          ...(target ?? {}),
+          createdByUserId: byUserId ?? null,
+          // F2: a draft sent for review isn't a pending upload to replace
+          reviewState: null,
         },
+        data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
       });
+      const collectionId = collection ? await collection.create(tx) : null;
+      for (const slot of slots) {
+        await tx.story.create({
+          data: {
+            id: slot.storyId,
+            identityId,
+            status: 'PENDING',
+            mediaType: slot.dto.mediaType,
+            mediaKey: slot.mediaKey,
+            mediaContentType: slot.dto.contentType,
+            mediaSizeBytes: slot.dto.sizeBytes,
+            posterKey: slot.posterKey,
+            posterSizeBytes: slot.poster?.sizeBytes ?? null,
+            expiresAt: publishBefore,
+            ...(collectionId ? { collectionId } : {}),
+            ...(byUserId ? { createdByUserId: byUserId } : {}),
+            ...(target ?? {}),
+          },
+        });
+      }
     });
 
-    const [put, posterPut] = await Promise.all([
-      this.media.presignUpload(
-        storyId,
-        mediaKey,
-        dto.contentType,
-        dto.sizeBytes,
-        target,
-      ),
-      poster && posterKey
-        ? this.media.presignUpload(
+    return Promise.all(
+      slots.map(async ({ dto, storyId, poster, mediaKey, posterKey }) => {
+        const [put, posterPut] = await Promise.all([
+          this.media.presignUpload(
             storyId,
-            posterKey,
-            poster.contentType,
-            poster.sizeBytes,
+            mediaKey,
+            dto.contentType,
+            dto.sizeBytes,
             target,
-          )
-        : Promise.resolve(null),
-    ]);
-    return {
-      storyId,
-      uploadUrlExpiresAt: new Date(
-        now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
-      ).toISOString(),
-      publishBefore: publishBefore.toISOString(),
-      media: { method: 'PUT', url: put.url, headers: put.headers },
-      ...(posterPut
-        ? {
-            poster: {
-              method: 'PUT' as const,
-              url: posterPut.url,
-              headers: posterPut.headers,
-            },
-          }
-        : {}),
-    };
+          ),
+          poster && posterKey
+            ? this.media.presignUpload(
+                storyId,
+                posterKey,
+                poster.contentType,
+                poster.sizeBytes,
+                target,
+              )
+            : Promise.resolve(null),
+        ]);
+        return {
+          storyId,
+          uploadUrlExpiresAt: new Date(
+            now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
+          ).toISOString(),
+          publishBefore: publishBefore.toISOString(),
+          media: { method: 'PUT' as const, url: put.url, headers: put.headers },
+          ...(posterPut
+            ? {
+                poster: {
+                  method: 'PUT' as const,
+                  url: posterPut.url,
+                  headers: posterPut.headers,
+                },
+              }
+            : {}),
+        };
+      }),
+    );
   }
 
   /**
@@ -160,6 +204,9 @@ export class StoriesPublishing {
     identityId: string,
     dto: PublishStoryDto,
     now: Date,
+    // Business Stories F2: an editor's draft goes out only this way, with
+    // its approval written in the same transaction
+    review?: { byUserId: string },
   ): Promise<AuthorStoryDto> {
     const story = await this.prisma.story.findUnique({
       where: { id },
@@ -177,6 +224,7 @@ export class StoriesPublishing {
         mediaSizeBytes: true,
         expiresAt: true,
         failureReason: true,
+        reviewState: true,
       },
     });
     if (
@@ -190,6 +238,7 @@ export class StoriesPublishing {
     if (story.status === 'FAILED') {
       throw invalidMedia(story.failureReason, story.mediaType);
     }
+    assertReviewGate(story.reviewState, review);
     if (story.expiresAt <= now) throw uploadExpired();
     assertCleanContent(
       dto.caption,
@@ -209,6 +258,11 @@ export class StoriesPublishing {
       : null;
     // B8: the price is the ad's own; only the rent is the author's
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // F4: the template's text, through the content filter
+    const overlay = dto.overlay ? cleanOverlay(dto.overlay) : null;
+    // E1: one of its own campaigns, not archived
+    const campaignId =
+      (await campaignFor(this.prisma, dto.campaignId, identityId))?.id ?? null;
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
@@ -224,15 +278,33 @@ export class StoriesPublishing {
       await assertWithinLimits(tx, identityId, now);
       const activated = await activateStory(tx, {
         id,
-        // Still pending and still inside its upload window
-        from: { status: 'PENDING', expiresAt: { gt: now } },
+        // Still pending and still inside its upload window; F2: a draft
+        // only by its approval, anything else only if not a draft
+        from: {
+          status: 'PENDING',
+          expiresAt: { gt: now },
+          ...(review
+            ? { reviewState: 'IN_REVIEW' }
+            : { OR: [{ reviewState: null }, { reviewState: 'APPROVED' }] }),
+        },
         media: check,
+        ...(review
+          ? {
+              extra: {
+                reviewState: 'APPROVED',
+                reviewedByUserId: review.byUserId,
+                publishedByUserId: review.byUserId,
+              },
+            }
+          : {}),
         caption: dto.caption,
         propertyId: dto.propertyId,
         poll: dto.poll,
         questionsEnabled: dto.questionsEnabled,
         drop,
         investment,
+        overlay,
+        campaignId,
         audience,
         now,
       });
@@ -241,8 +313,18 @@ export class StoriesPublishing {
         await addPublicCopy(tx, this.media, {
           originalId: id,
           hours: dto.earlyAccessHours,
-          choices: { ...dto, investment },
+          choices: { ...dto, investment, overlay },
           now,
+        });
+      }
+      if (activated && review) {
+        await tx.storyReview.create({
+          data: {
+            storyId: id,
+            businessIdentityId: identityId,
+            byUserId: review.byUserId,
+            action: 'APPROVED',
+          },
         });
       }
       return activated;
@@ -399,8 +481,14 @@ export async function activateStory(
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
     investment?: { annualRent: number } | null;
+    // F4: the template drawn over it (already cleaned)
+    overlay?: StoryOverlay | null;
+    // E1: the campaign it is part of (a scheduled story already has it)
+    campaignId?: string | null;
     audience: ResolvedAudience | null;
     now: Date;
+    // Business Stories F2: the approval, written with the activation
+    extra?: Prisma.StoryUpdateManyMutationInput;
   },
 ): Promise<number> {
   const { id, now, audience, drop } = p;
@@ -420,12 +508,24 @@ export async function activateStory(
       caption: p.caption?.trim() || null,
       propertyId: p.propertyId ?? null,
       ...(p.questionsEnabled ? { questionsEnabled: true } : {}),
+      ...(p.campaignId ? { campaignId: p.campaignId } : {}),
+      ...(p.overlay
+        ? { overlay: p.overlay as unknown as Prisma.InputJsonValue }
+        : {}),
       ...(audience
         ? { audience: audience.audience, audienceSpec: audience.spec }
         : {}),
+      ...(p.extra ?? {}),
     },
   });
   if (result.count === 0) return 0;
+  // E3: its campaign was paused meanwhile: held with the rest of it
+  if (p.campaignId) {
+    await tx.story.updateMany({
+      where: { id, campaign: { status: 'PAUSED' } },
+      data: { campaignPausedAt: now },
+    });
+  }
   if (p.poll) {
     await tx.storyPoll.create({
       data: {
@@ -453,4 +553,24 @@ export async function activateStory(
     });
   }
   return result.count;
+}
+
+// Business Stories F2
+export const REVIEW_GATE_TEXT = 'القصة بانتظار المراجعة';
+
+/**
+ * Business Stories F2: an editor's draft (IN_REVIEW, CHANGES_REQUESTED,
+ * REJECTED) is never published or scheduled except by its approval; an
+ * approval only publishes a draft in review.
+ */
+export function assertReviewGate(
+  state: StoryReviewState | null,
+  review?: { byUserId: string },
+): void {
+  if (review ? state === 'IN_REVIEW' : !state || state === 'APPROVED') return;
+  throw new ConflictException({
+    statusCode: 409,
+    message: REVIEW_GATE_TEXT,
+    code: 'STORY_IN_REVIEW',
+  });
 }

@@ -13,12 +13,14 @@ import {
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { useCampaignStory } from '@/features/business-stories/campaigns/useCampaignStory';
 import type { EarlyAccessHours } from '@/features/business-stories/earlyAccess/earlyAccess';
 import type { InvestmentDraft } from '@/features/business-stories/investment/investment';
 import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
 import { SCHEDULE_MIN_LEAD_MS } from '@/features/business-stories/scheduling/schedule';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -156,6 +158,8 @@ export function useStoryComposer() {
     propertyId?: string;
     propertyLabel?: string;
     priceDrop?: string;
+    // E1 «قصة جديدة في الحملة»: opened from a campaign
+    campaignId?: string;
   }>();
   const [propertyId, setPropertyId] = useState<string>(announced.propertyId ?? NO_LISTING);
   // Business Stories A1: who sees it (only offered with the flag on)
@@ -177,6 +181,13 @@ export function useStoryComposer() {
     audience,
     setAudience,
   });
+  // Business Stories E1 «ضمن حملة»
+  const campaign = useCampaignStory({
+    enabled: audienceOn,
+    initialId: announced.campaignId,
+    audience,
+    setAudience,
+  });
   // Business Stories B8 «فرصة استثمارية»: the expected rent, for this ad only
   const [investment, setInvestment] = useState<InvestmentDraft | null>(null);
   const linkListing = (id: string) => {
@@ -184,6 +195,8 @@ export function useStoryComposer() {
     setAudience((choice) => forListing(choice, id));
     if (id !== propertyId) setInvestment(null);
   };
+  // Business Stories F4 «قالب» (flag on only)
+  const [overlay, setOverlay] = useState<StoryOverlay | null>(null);
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
   // Business Stories C3 «الأسئلة» open on the story
@@ -394,6 +407,8 @@ export function useStoryComposer() {
       ...(priceDrop.percent ? { priceDrop: true } : {}),
       ...(investmentOffer && investment ? { investment } : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
+      ...(campaign.campaignId ? { campaignId: campaign.campaignId } : {}),
+      ...(audienceOn && overlay ? { overlay } : {}),
       // Only for a private story (a story for everyone has no one to be early for)
       ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
         ? { earlyAccessHours }
@@ -454,10 +469,23 @@ export function useStoryComposer() {
     setPublishAt,
     earlyAccessHours,
     setEarlyAccessHours,
+    campaign,
     priceDrop,
     investmentOffer,
     investment: investmentOffer ? investment : null,
     setInvestment,
+    overlay: audienceOn ? overlay : null,
+    setOverlay,
+    // F4: the price badge's figure in the preview (the viewer reads it live)
+    linkedPrice: linkedListing && linkedListing.price > 0 ? linkedListing.price : null,
+    // F4: what a template fills its title from
+    templateListing: linkedListing
+      ? {
+          type: linkedListing.categoryLabel ?? linkedListing.type,
+          location: linkedListing.location,
+          area: linkedListing.area,
+        }
+      : null,
     matches,
     trim,
     setTrim,

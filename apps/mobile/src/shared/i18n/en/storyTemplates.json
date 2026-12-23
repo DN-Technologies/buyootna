@@ -1,0 +1,20 @@
+{
+  "title": "Template",
+  "chipOff": "Template",
+  "chipOn": "Template: {{title}}",
+  "mine": "My templates",
+  "needsListingTitle": "Link a listing first",
+  "needsListing": "This template takes its details from your listing: link one of your listings, then pick it",
+  "titleLabel": "Title",
+  "titlePlaceholder": "A title on the story",
+  "tagLabel": "Tag",
+  "tagPlaceholder": "e.g. For sale",
+  "use": "Use template",
+  "saveName": "A name to save it under",
+  "save": "Save as template",
+  "saved": "Saved to «My templates»",
+  "failed": "Couldn't save",
+  "retry": "Something went wrong, try again",
+  "remove": "Remove template",
+  "area": "{{n}} m²"
+}

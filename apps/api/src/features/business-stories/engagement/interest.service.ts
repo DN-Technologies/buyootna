@@ -17,6 +17,7 @@ import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { advanceLead } from '../leads/lead-progress';
 import { assertListingOpen } from '../listings/listing-state';
 import { InterestNotifier } from './interest.notifier';
+import { noteCampaignAction } from '../campaigns/campaign-stats';
 
 /** «مهتم» taps a persona may make per hour (spam guard). */
 export const INTEREST_HOURLY_LIMIT = 30;
@@ -124,6 +125,7 @@ export class InterestService {
           to: 'INTERESTED',
           sourceEventId: event.id,
         });
+        await noteCampaignAction(tx, storyId, actor.identityId, now);
       });
     } catch (error) {
       // A parallel tap won the unique index: same answer

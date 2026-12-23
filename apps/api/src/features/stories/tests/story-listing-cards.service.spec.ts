@@ -274,3 +274,36 @@ describe('the figures on a «فرصة استثمارية» story (Business Stori
     expect(findInvestments).not.toHaveBeenCalled();
   });
 });
+
+describe('StoryListingCardsService (Business Stories F4 «قالب»)', () => {
+  const stories = () => ({
+    stories: [
+      { id: 's1', mediaUrl: 'https://cdn/1', property: null },
+      { id: 's2', mediaUrl: 'https://cdn/2', property: null },
+    ],
+  });
+  const overlay = {
+    template: 'special-offer',
+    title: 'عرض لفترة محدودة',
+    style: 'red',
+    showPrice: false,
+  };
+
+  it('flag on: each story with a template gets it, in one read', async () => {
+    const { service, findStories } = setup(true);
+    findStories.mockImplementation(
+      (args: { select: Record<string, boolean> }) =>
+        Promise.resolve(args.select.overlay ? [{ id: 's2', overlay }] : []),
+    );
+    const answer = await service.fill('user-1', Promise.resolve(stories()));
+    expect(answer.stories[0]).not.toHaveProperty('overlay');
+    expect(answer.stories[1]).toMatchObject({ overlay });
+  });
+
+  it('flag off: never sent, no read', async () => {
+    const { service, findStories } = setup(false);
+    const answer = await service.fill('user-1', Promise.resolve(stories()));
+    expect(answer).toEqual(stories());
+    expect(findStories).not.toHaveBeenCalled();
+  });
+});

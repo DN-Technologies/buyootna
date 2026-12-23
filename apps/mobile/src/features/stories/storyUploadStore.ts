@@ -6,6 +6,7 @@ import { handleSubscriptionRequired } from '@/features/company/utils/subscriptio
 import { storiesService } from '@/shared/api/stories.service';
 import type { StoryPollInput } from '@/shared/api/storyPolls.service';
 import { storyScheduleService } from '@/shared/api/storySchedule.service';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 
 import {
   publishStory,
@@ -31,6 +32,10 @@ type Details = {
   investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
   // Business Stories F3 «جدولة»: published then by the server (ISO)
   publishAt?: string;
+  // Business Stories E1 «ضمن حملة»
+  campaignId?: string;
+  // Business Stories F4 «قالب»
+  overlay?: StoryOverlay;
 };
 
 export interface PendingStoryPost {

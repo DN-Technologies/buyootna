@@ -1,3 +1,4 @@
+import { assertReviewGate } from '../../stories/stories-publishing';
 import { ConflictException, Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 
@@ -22,7 +23,9 @@ import {
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
 import { assertEarlyAccess } from '../early-access/early-access';
+import { campaignFor } from '../campaigns/campaign.rules';
 import { investmentOf } from '../investment/investment.rules';
+import { cleanOverlay } from '../templates/template.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
   type RescheduleStoryDto,
@@ -112,6 +115,7 @@ export class ScheduledStoriesService {
         mediaSizeBytes: true,
         expiresAt: true,
         failureReason: true,
+        reviewState: true,
       },
     });
     if (
@@ -122,6 +126,8 @@ export class ScheduledStoriesService {
       throw storyNotFound();
     }
     if (story.status === 'SCHEDULED') return this.item(id, now);
+    // F2: an editor's draft goes out only by its approval
+    assertReviewGate(story.reviewState);
     if (story.status === 'ACTIVE') throw storyStateChanged();
     if (story.status === 'FAILED') {
       throw invalidMedia(story.failureReason, story.mediaType);
@@ -150,6 +156,14 @@ export class ScheduledStoriesService {
       await requirePriceDrop(this.prisma, dto.propertyId, identityId, now);
     }
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // E1: kept on the story now; it goes live in the campaign. A paused
+    // campaign (E3) holds it until it resumes
+    const campaign = await campaignFor(
+      this.prisma,
+      dto.campaignId,
+      identityId,
+      'scheduled',
+    );
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // Only to refuse an empty or foreign choice now; not kept: the people
@@ -168,6 +182,7 @@ export class ScheduledStoriesService {
       ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(dto.priceDrop ? { priceDrop: true } : {}),
       ...(investment ? { investment } : {}),
+      ...(dto.overlay ? { overlay: cleanOverlay(dto.overlay) } : {}),
       ...(dto.earlyAccessHours
         ? { earlyAccessHours: dto.earlyAccessHours }
         : {}),
@@ -187,7 +202,12 @@ export class ScheduledStoriesService {
       }
       const result = await tx.story.updateMany({
         // Still pending and still inside its upload window
-        where: { id, status: 'PENDING', expiresAt: { gt: now } },
+        where: {
+          id,
+          status: 'PENDING',
+          expiresAt: { gt: now },
+          OR: [{ reviewState: null }, { reviewState: 'APPROVED' }],
+        },
         data: {
           status: 'SCHEDULED',
           publishAt,
@@ -196,6 +216,12 @@ export class ScheduledStoriesService {
           height: check.height,
           durationMs: check.durationMs,
           caption: dto.caption?.trim() || null,
+          ...(campaign
+            ? {
+                campaignId: campaign.id,
+                ...(campaign.paused ? { campaignPausedAt: now } : {}),
+              }
+            : {}),
         },
       });
       if (result.count === 0) return 0;

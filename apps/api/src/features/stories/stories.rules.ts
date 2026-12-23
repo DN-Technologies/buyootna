@@ -47,11 +47,14 @@ export async function assertCanPublish(
 /**
  * At most 20 live stories, and 30 published in any 24 hours. Pass the
  * transaction holding the profile's lock for an authoritative answer.
+ * `adding`: how many are about to go live (a collection, F5: all of them
+ * must fit).
  */
 export async function assertWithinLimits(
   db: Db,
   identityId: string,
   now: Date,
+  adding = 1,
 ): Promise<void> {
   const [live, publishedToday] = await Promise.all([
     db.story.count({
@@ -67,8 +70,8 @@ export async function assertWithinLimits(
     }),
   ]);
   if (
-    live >= STORY_ACTIVE_LIMIT ||
-    publishedToday >= STORY_DAILY_PUBLISH_LIMIT
+    live + adding > STORY_ACTIVE_LIMIT ||
+    publishedToday + adding > STORY_DAILY_PUBLISH_LIMIT
   ) {
     throw storyLimitReached();
   }

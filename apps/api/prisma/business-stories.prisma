@@ -118,6 +118,9 @@ model Lead {
   // Attribution: the story that brought them first
   firstStoryId       String?
   firstStory         Story?         @relation("LeadFirstStory", fields: [firstStoryId], references: [id], onDelete: SetNull)
+  // E2: the campaign of the story that opened it (kept when that story goes)
+  campaignId         String?
+  campaign           Campaign?      @relation(fields: [campaignId], references: [id], onDelete: SetNull)
   status             LeadStatus
   activities         LeadActivity[]
   createdAt          DateTime       @default(now())
@@ -125,6 +128,7 @@ model Lead {
 
   @@index([businessIdentityId, status, updatedAt])
   @@index([customerIdentityId])
+  @@index([campaignId])
 }
 
 // Each change of a lead: who or what moved it, from where to where
@@ -300,4 +304,186 @@ model StorySchedule {
   failedAt        DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+}
+
+// Business Stories E1 «الحملات»: a marketing effort grouping a business's
+// stories and listings (name, description, the audience its stories start
+// from, dates). E3 moves it through the states (campaign-states.ts).
+// Deleting one leaves its stories running, unlinked (Story.campaignId).
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+model Campaign {
+  id                 String                @id @default(uuid())
+  businessIdentityId String
+  business           Identity              @relation("Campaigns", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String                @db.VarChar(60)
+  description        String?               @db.VarChar(500)
+  // The audience its stories start from (StoryAudienceDto's shape); the
+  // composer fills it in, publish resolves it like any other choice
+  audienceSpec       Json?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  status             CampaignStatus        @default(DRAFT)
+  // The business's own listings in it; one that closes is shown flagged
+  propertyIds        String[]
+  stories            Story[]
+  // E2: the numbers that outlive its stories
+  viewers            CampaignViewer[]
+  results            CampaignStoryResult[]
+  leads              Lead[]
+  collections        StoryCollection[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@index([businessIdentityId, status])
+  // E3: the cron's starts and ends
+  @@index([status, startsAt])
+  @@index([status, endsAt])
+}
+
+// Business Stories E2: who saw a campaign's stories, once per persona
+// across all of them (its reach), and when they first acted on one (its
+// engagement). Written as it happens, so it outlives the stories.
+model CampaignViewer {
+  campaignId       String
+  campaign         Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  viewerIdentityId String
+  viewer           Identity  @relation("CampaignViewers", fields: [viewerIdentityId], references: [id], onDelete: Cascade)
+  firstViewedAt    DateTime  @default(now())
+  engagedAt        DateTime?
+
+  @@id([campaignId, viewerIdentityId])
+}
+
+// Business Stories E2: a campaign story's numbers, saved by the cleanup
+// just before its row (and with it its views and events) is deleted.
+// storyId is a plain id: the story is gone.
+model CampaignStoryResult {
+  campaignId  String
+  campaign    Campaign       @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  storyId     String
+  mediaType   StoryMediaType
+  publishedAt DateTime?
+  views       Int
+  interested  Int
+  details     Int
+  questions   Int
+  votes       Int
+  viewings    Int
+  savedAt     DateTime       @default(now())
+
+  @@id([campaignId, storyId])
+}
+
+// Business Stories F5 «مجموعة قصص»: one story per listing, uploaded
+// together and published together (all or none). A draft (publishedAt
+// null) holds its pending uploads; the title is given on publish.
+model StoryCollection {
+  id                 String    @id @default(uuid())
+  businessIdentityId String
+  business           Identity  @relation("StoryCollections", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  campaignId         String?
+  campaign           Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  title              String?   @db.VarChar(60)
+  publishedAt        DateTime?
+  stories            Story[]
+  createdAt          DateTime  @default(now())
+
+  @@index([businessIdentityId, publishedAt])
+}
+
+// Business Stories F1 «فريق العمل» (docs/business-stories/f1-security-review.md).
+// The owner is the account that owns the business persona; members are
+// other accounts, never given the business's identity in a token: they act
+// only through business-stories/team/:businessId/…, checked per request.
+enum BusinessRole {
+  MANAGER
+  EDITOR
+}
+
+enum MemberStatus {
+  INVITED
+  ACTIVE
+  REMOVED
+}
+
+model BusinessMember {
+  id                 String                @id @default(uuid())
+  businessIdentityId String
+  business           Identity              @relation("TeamOfBusiness", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  userId             String
+  user               User                  @relation("TeamMember", fields: [userId], references: [id], onDelete: Cascade)
+  role               BusinessRole
+  status             MemberStatus          @default(INVITED)
+  // Shown on a pending invite instead of the person's name (masked)
+  invitedPhone       String
+  invitedByUserId    String
+  joinedAt           DateTime?
+  events             BusinessMemberEvent[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@unique([businessIdentityId, userId])
+  @@index([userId, status])
+}
+
+// The audit log: who did what to a membership, and when
+model BusinessMemberEvent {
+  id                 String         @id @default(uuid())
+  memberId           String
+  member             BusinessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  businessIdentityId String
+  actorUserId        String
+  // INVITED, ACCEPTED, DECLINED, ROLE_CHANGED, REMOVED, LEFT
+  action             String
+  role               BusinessRole?
+  createdAt          DateTime       @default(now())
+
+  @@index([businessIdentityId, createdAt])
+}
+
+// Business Stories F2: an editor's story is checked before it goes out.
+// IN_REVIEW → APPROVED (published) | REJECTED (its files go) |
+// CHANGES_REQUESTED (the editor sends it again)
+enum StoryReviewState {
+  IN_REVIEW
+  APPROVED
+  REJECTED
+  CHANGES_REQUESTED
+}
+
+// The review history (plain story id: it outlives the story's row)
+model StoryReview {
+  id                 String   @id @default(uuid())
+  storyId            String
+  businessIdentityId String
+  byUserId           String
+  // SUBMITTED, APPROVED, REJECTED, CHANGES_REQUESTED
+  action             String
+  reason             String?  @db.VarChar(300)
+  createdAt          DateTime @default(now())
+
+  @@index([storyId, createdAt])
+  @@index([businessIdentityId, createdAt])
+}
+
+// Business Stories F4 «قوالبي»: a business's own templates. The built-in
+// ones are data in the API (business-stories/templates/templates.data.ts)
+model StoryTemplate {
+  id                 String   @id @default(uuid())
+  businessIdentityId String
+  business           Identity @relation("StoryTemplates", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String   @db.VarChar(40)
+  // The same shape as Story.overlay
+  overlay            Json
+  createdAt          DateTime @default(now())
+
+  @@index([businessIdentityId, createdAt])
 }

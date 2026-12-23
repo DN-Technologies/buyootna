@@ -48,6 +48,8 @@ export interface EarlyAccessChoices {
   priceDrop?: boolean;
   // B8: the rent a year (the copy shows the same figures)
   investment?: { annualRent: number } | null;
+  // F4: the same template over the copy
+  overlay?: ScheduleOptions['overlay'] | null;
 }
 
 /**
@@ -86,6 +88,8 @@ export async function addPublicCopy(
       height: true,
       durationMs: true,
       caption: true,
+      // E1: the copy is part of the same campaign
+      campaignId: true,
     },
   });
   const copyId = randomUUID();
@@ -106,6 +110,7 @@ export async function addPublicCopy(
     ...(p.choices.questionsEnabled ? { questionsEnabled: true } : {}),
     ...(p.choices.priceDrop ? { priceDrop: true } : {}),
     ...(p.choices.investment ? { investment: p.choices.investment } : {}),
+    ...(p.choices.overlay ? { overlay: p.choices.overlay } : {}),
   };
   await tx.story.create({
     data: {
@@ -130,6 +135,7 @@ export async function addPublicCopy(
       height: original.height,
       durationMs: original.durationMs,
       caption: original.caption,
+      campaignId: original.campaignId,
       publishAt: publicAt,
       expiresAt: publicAt,
       earlyAccessOfId: p.originalId,

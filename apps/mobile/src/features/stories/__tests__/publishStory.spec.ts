@@ -80,6 +80,13 @@ describe('publishStory', () => {
     expect(s.publish).toHaveBeenCalledWith('s1', { poll });
   });
 
+  it('Business Stories F4: a template goes with the publish', async () => {
+    const s = service();
+    const overlay = { template: 'special-offer', title: 'عرض لفترة محدودة', tag: 'عرض خاص', style: 'red' as const, showPrice: false };
+    await publishStory(s, photo, { overlay }, undefined, () => NOW);
+    expect(s.publish).toHaveBeenCalledWith('s1', { overlay });
+  });
+
   it('Business Stories B7: «وصول مبكر» goes with a private publish', async () => {
     const s = service();
     await publishStory(

@@ -57,6 +57,16 @@
     "questionsTitle": "New questions",
     "questionsBody": "{{count}} new questions on your stories",
     "answeredTitle": "Your question was answered",
-    "answeredBody": "{{business}} answered your question on their story"
+    "answeredBody": "{{business}} answered your question on their story",
+    "campaignStartedTitle": "Your campaign started",
+    "campaignEndedTitle": "Your campaign ended",
+    "teamInviteTitle": "A team invite",
+    "teamInviteBody": "«{{business}}» invited you to post its stories",
+    "reviewRequestTitle": "A story is waiting for your review",
+    "reviewRequestBody": "A new story from your team is waiting for review",
+    "reviewApprovedTitle": "Your story is out",
+    "reviewApprovedBody": "Your team approved your story and it went out",
+    "reviewRejectedTitle": "Your story was rejected",
+    "reviewChangesTitle": "Changes asked for on your story"
   }
 }

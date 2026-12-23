@@ -74,13 +74,20 @@ export class StoriesService {
     return this.publishing.createUpload(identityId, dto, now);
   }
 
+  /** Several upload slots at once, for a collection (Business Stories F5). */
+  createSlots(...args: Parameters<StoriesPublishing['createSlots']>) {
+    return this.publishing.createSlots(...args);
+  }
+
   publish(
     id: string,
     identityId: string,
     dto: PublishStoryDto,
     now = new Date(),
+    // Business Stories F2: an editor's draft, published by its approval
+    review?: { byUserId: string },
   ): Promise<AuthorStoryDto> {
-    return this.publishing.publish(id, identityId, dto, now);
+    return this.publishing.publish(id, identityId, dto, now, review);
   }
 
   remove(id: string, identityId: string, now = new Date()): Promise<void> {

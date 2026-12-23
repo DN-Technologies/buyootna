@@ -38,6 +38,11 @@ import arServiceInvoices from './ar/serviceInvoices.json';
 import arSettings from './ar/settings.json';
 import arSharedUi from './ar/sharedUi.json';
 import arStories from './ar/stories.json';
+import arStoryCampaigns from './ar/storyCampaigns.json';
+import arStoryCollections from './ar/storyCollections.json';
+import arStoryReview from './ar/storyReview.json';
+import arStoryTeam from './ar/storyTeam.json';
+import arStoryTemplates from './ar/storyTemplates.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -79,6 +84,11 @@ import enServiceInvoices from './en/serviceInvoices.json';
 import enSettings from './en/settings.json';
 import enSharedUi from './en/sharedUi.json';
 import enStories from './en/stories.json';
+import enStoryCampaigns from './en/storyCampaigns.json';
+import enStoryCollections from './en/storyCollections.json';
+import enStoryReview from './en/storyReview.json';
+import enStoryTeam from './en/storyTeam.json';
+import enStoryTemplates from './en/storyTemplates.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -90,6 +100,11 @@ export const ar = {
   avatarPill: arAvatarPill,
   bstories: arBstories,
   stories: arStories,
+  storyCampaigns: arStoryCampaigns,
+  storyCollections: arStoryCollections,
+  storyTeam: arStoryTeam,
+  storyReview: arStoryReview,
+  storyTemplates: arStoryTemplates,
   sharedUi: arSharedUi,
   clients: arClients,
   serviceInvoices: arServiceInvoices,
@@ -134,6 +149,11 @@ export const en = {
   avatarPill: enAvatarPill,
   bstories: enBstories,
   stories: enStories,
+  storyCampaigns: enStoryCampaigns,
+  storyCollections: enStoryCollections,
+  storyTeam: enStoryTeam,
+  storyReview: enStoryReview,
+  storyTemplates: enStoryTemplates,
   sharedUi: enSharedUi,
   clients: enClients,
   serviceInvoices: enServiceInvoices,

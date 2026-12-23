@@ -232,6 +232,72 @@ describe('StoriesService: publishing with Business Stories', () => {
       expect(prisma.storyInvestment.create).not.toHaveBeenCalled();
     });
 
+    it('«ضمن حملة»: published into one of its own campaigns (E1)', async () => {
+      const campaignId = '44444444-4444-4444-8444-444444444444';
+      prisma.campaign.findFirst.mockResolvedValue({
+        id: campaignId,
+        status: 'DRAFT',
+      });
+      await service.publish(STORY, AUTHOR, { campaignId }, NOW);
+      expect(prisma.campaign.findFirst).toHaveBeenCalledWith({
+        where: { id: campaignId, businessIdentityId: AUTHOR },
+        select: { id: true, status: true },
+      });
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany)
+          .data,
+      ).toMatchObject({ campaignId });
+    });
+
+    it("another business's or an archived campaign: refused before the file is checked (E1)", async () => {
+      const campaignId = '44444444-4444-4444-8444-444444444444';
+      prisma.campaign.findFirst.mockResolvedValueOnce(null);
+      await expect(
+        service.publish(STORY, AUTHOR, { campaignId }, NOW),
+      ).rejects.toThrow('الحملة غير موجودة');
+      prisma.campaign.findFirst.mockResolvedValueOnce({
+        id: campaignId,
+        status: 'ARCHIVED',
+      });
+      await expect(
+        service.publish(STORY, AUTHOR, { campaignId }, NOW),
+      ).rejects.toThrow('مؤرشفة');
+      expect(media.checkImage).not.toHaveBeenCalled();
+      expect(prisma.story.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('into a paused campaign now: refused; a campaign paused meanwhile holds it (E3)', async () => {
+      const campaignId = '44444444-4444-4444-8444-444444444444';
+      prisma.campaign.findFirst.mockResolvedValueOnce({
+        id: campaignId,
+        status: 'PAUSED',
+      });
+      await expect(
+        service.publish(STORY, AUTHOR, { campaignId }, NOW),
+      ).rejects.toThrow('متوقفة مؤقتاً');
+      expect(media.checkImage).not.toHaveBeenCalled();
+
+      prisma.campaign.findFirst.mockResolvedValue({
+        id: campaignId,
+        status: 'ACTIVE',
+      });
+      prisma.story.updateMany.mockResolvedValue({ count: 1 });
+      await service.publish(STORY, AUTHOR, { campaignId }, NOW);
+      expect(prisma.story.updateMany).toHaveBeenLastCalledWith({
+        where: { id: STORY, campaign: { status: 'PAUSED' } },
+        data: { campaignPausedAt: NOW },
+      });
+    });
+
+    it('no campaign: none looked up or written (E1)', async () => {
+      await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
+      expect(prisma.campaign.findFirst).not.toHaveBeenCalled();
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany)
+          .data,
+      ).not.toHaveProperty('campaignId');
+    });
+
     it('no poll: none written', async () => {
       await service.publish(STORY, AUTHOR, { caption: 'x' }, NOW);
       expect(prisma.storyPoll.create).not.toHaveBeenCalled();
