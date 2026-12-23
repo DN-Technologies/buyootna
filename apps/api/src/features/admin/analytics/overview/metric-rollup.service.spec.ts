@@ -4,6 +4,15 @@ import { MetricRollupService } from './metric-rollup.service';
 describe('MetricRollupService', () => {
   const NOW = new Date('2026-12-22T01:00:00Z'); // 04:00 Kuwait, 22 Dec
 
+  // The job checks the real clock before taking a snapshot (a late one would
+  // describe a later day), so the clock is held at NOW
+  beforeAll(() => {
+    jest.useFakeTimers({ now: NOW, doNotFake: ['nextTick', 'setImmediate'] });
+  });
+  afterAll(() => {
+    jest.useRealTimers();
+  });
+
   function setup(doneDays: string[], snapshotExists = true) {
     const queries: string[] = [];
     const prisma = {
