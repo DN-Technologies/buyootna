@@ -29,6 +29,7 @@ import { Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AnalyticsTracker } from '@/shared/analytics/AnalyticsTracker';
 import { favoritesService } from '@/shared/api/favorites.service';
 import { queryClient } from '@/shared/api/queryClient';
 import GlobalSignInPrompt from '@/shared/components/auth/GlobalSignInPrompt';
@@ -219,6 +220,8 @@ function RootLayout() {
     <RootErrorBoundary>
       <Sentry.TouchEventBoundary>
         <QueryClientProvider client={queryClient}>
+          {/* Product events, behind analytics-events (super-admin plan P2-1) */}
+          <AnalyticsTracker />
           <GestureHandlerRootView style={{ flex: 1 }}>
             <BottomSheetModalProvider>
               <SafeAreaProvider>

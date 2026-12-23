@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 
+import { track, typeCode } from '@/shared/analytics/analytics';
 import { devicesService } from '@/shared/api/devices.service';
 import { t } from '@/shared/i18n';
 import { openAsPersona } from '@/shared/navigation/openAsPersona';
@@ -72,12 +73,23 @@ export function resetLaunchForTests() {
 }
 
 /** Opens the screen a push points at, e.g. { route: '/devices' }. */
+let lastTrackedPush: string | null = null;
+
 export function openPushRoute(
   response: Notifications.NotificationResponse | null,
 ) {
   const data = response?.notification.request.content.data;
   const route = data?.route;
   if (typeof route !== 'string' || !route.startsWith('/')) return;
+  // Once per push: the push that started the app is read again at launch
+  const pushId = response?.notification.request.identifier;
+  if (pushId && pushId !== lastTrackedPush) {
+    lastTrackedPush = pushId;
+    track('notification_opened', {
+      type: typeCode(data?.type),
+      from: 'push',
+    });
+  }
   // The persona it's for (a request sent to the company): opened as it
   const identityId =
     typeof data?.identityId === 'string' ? data.identityId : undefined;

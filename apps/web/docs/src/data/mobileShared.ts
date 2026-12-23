@@ -6633,5 +6633,42 @@ export const mobileShared: DocSection = {
       },
       updatedIn: "hotfix/request-picker-scroll",
     },
+    {
+      id: "mobile-analytics-events",
+      title: {
+        en: "Product events from the app (behind analytics-events)",
+        ar: "أحداث الاستخدام من التطبيق (خلف analytics-events)",
+      },
+      priority: "P2",
+      story: {
+        en: "Super-admin plan P2-1, app side. While the flag analytics-events is on for the account, the app records a few product events and sends them to POST /analytics/events: app_opened (launch, and back after 30 minutes away), screen_viewed (the route pattern, e.g. /property/[id], never an id), signup_started (phone or email), listing_contact_tapped (call, WhatsApp or chat), listing_shared, plans_viewed, checkout_started and notification_opened (push or the list). They wait in a small queue on the phone (at most 500) and go in batches of up to 50 every 30 seconds, when 20 are waiting, and when the app goes to the background; offline they wait and go later, and the server ignores one it already has. An event carries no text: no message, search term, name, phone or email. With the flag off, or when the server answers enabled: false, the app keeps and sends nothing and clears what was waiting. No native module: it reaches dev and Beta in a normal JS update.",
+        ar: "خطة الإدارة العليا P2-1، جانب التطبيق. ما دام المفتاح analytics-events مفعّلاً للحساب، يسجّل التطبيق بعض أحداث الاستخدام ويرسلها إلى POST /analytics/events: app_opened (عند الفتح، وعند العودة بعد غياب 30 دقيقة)، وscreen_viewed (نمط المسار مثل /property/[id]، لا المعرّف أبداً)، وsignup_started (هاتف أو بريد)، وlisting_contact_tapped (اتصال أو واتساب أو محادثة)، وlisting_shared، وplans_viewed، وcheckout_started، وnotification_opened (من الإشعار أو من القائمة). تنتظر في طابور صغير على الهاتف (500 على الأكثر) وتُرسل دفعات حتى 50 كل 30 ثانية، أو عند تجمّع 20، أو عند انتقال التطبيق إلى الخلفية؛ وبلا اتصال تنتظر وتُرسل لاحقاً، والخادم يتجاهل ما وصله من قبل. لا يحمل الحدث أي نص: لا رسالة ولا كلمة بحث ولا اسم ولا هاتف ولا بريد. وإذا كان المفتاح مطفأً، أو ردّ الخادم بـ enabled: false، لا يحفظ التطبيق شيئاً ولا يرسل، ويمسح ما كان ينتظر. بلا وحدة أصلية جديدة: يصل إلى التطوير وBeta بتحديث JS عادي.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off (default): no request to /analytics/events at all.",
+          "Flag on for a tester: opening the app, moving between screens, tapping call/WhatsApp/chat or share on an ad, opening plans or checkout and opening a notification each add a row to AnalyticsEvent within about 30 seconds (or when the app goes to the background).",
+          "screen_viewed rows hold the route pattern, never an ad's id; no row holds any text typed in the app.",
+          "Offline: the events go once the phone is back online, with no duplicates.",
+        ],
+        ar: [
+          "المفتاح مطفأ (الافتراضي): لا طلب إلى /analytics/events إطلاقاً.",
+          "المفتاح مفعّل لمختبِر: فتح التطبيق، والتنقل بين الشاشات، وضغط اتصال/واتساب/محادثة أو مشاركة في إعلان، وفتح الباقات أو الدفع، وفتح إشعار: كلٌّ منها يضيف صفاً إلى AnalyticsEvent خلال نحو 30 ثانية (أو عند انتقال التطبيق إلى الخلفية).",
+          "صفوف screen_viewed تحمل نمط المسار، لا معرّف الإعلان؛ ولا يحمل أي صف نصاً كُتب في التطبيق.",
+          "بلا اتصال: تُرسل الأحداث عند عودة الاتصال، بلا تكرار.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On Buyootna Beta against the dev server, with analytics-events on for the tester only: do each action above, then check the dev database's AnalyticsEvent rows for that account.",
+          "Automated: analytics.spec (queue, batches, offline, 400/429, enabled: false, sessions) and AnalyticsTracker.spec.",
+        ],
+        ar: [
+          "على Buyootna Beta مع خادم التطوير، والمفتاح analytics-events مفعّل للمختبِر فقط: نفّذ كل خطوة مما سبق، ثم راجع صفوف AnalyticsEvent لذلك الحساب في قاعدة بيانات التطوير.",
+          "آلياً: analytics.spec (الطابور، الدفعات، بلا اتصال، 400/429، enabled: false، الجلسات) وAnalyticsTracker.spec.",
+        ],
+      },
+      updatedIn: "feat/analytics-events-app",
+    },
   ],
 };

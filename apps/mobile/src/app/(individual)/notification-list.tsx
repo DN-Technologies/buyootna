@@ -20,6 +20,7 @@ import {
   getNotificationRoute,
   opensAsPersona,
 } from '@/features/individual/utils/notificationRoute';
+import { track, typeCode } from '@/shared/analytics/analytics';
 import { AppNotification } from '@/shared/api/notifications.service';
 import GuestEmptyState from '@/shared/components/auth/GuestEmptyState';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
@@ -61,6 +62,7 @@ export default function NotificationListScreen() {
 
   // Tapping marks it read and opens what it points at (e.g. the matched listing)
   const handleOpenNotification = (notification: AppNotification) => {
+    track('notification_opened', { type: typeCode(notification.type), from: 'list' });
     handleMarkAsRead(notification);
     const route = getNotificationRoute(
       notification,

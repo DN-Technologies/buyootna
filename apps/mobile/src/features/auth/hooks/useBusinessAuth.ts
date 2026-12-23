@@ -7,6 +7,7 @@ import {
   CompanyLoginFormValues,
   CompanySignupFormValues,
 } from '@/features/auth/companyAuthSchemas';
+import { track } from '@/shared/analytics/analytics';
 import apiClient from '@/shared/api/api';
 import { type ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
 import { t } from '@/shared/i18n';
@@ -154,6 +155,7 @@ export function useBusinessAuth() {
     data: CompanySignupFormValues,
   ): Promise<boolean | 'otp'> => {
     if (!requireTermsAccepted()) return false;
+    track('signup_started', { method: signupContactOf(data).channel });
     setIsLoading(true);
     try {
       await apiClient.post(endpoint, buildSignupForm(data), {
