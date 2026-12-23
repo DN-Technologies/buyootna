@@ -25,6 +25,8 @@ export const ADMIN_AUDIT_ONLY_ACTIONS = [
   'ADMIN_TWO_STEP_RESET',
   'ADMIN_BACKUP_CODE_USED',
   'ADMIN_BACKUP_CODES_RENEWED',
+  'EXPORT_REQUESTED',
+  'EXPORT_DOWNLOADED',
 ] as const;
 
 export type AdminAuditAction =

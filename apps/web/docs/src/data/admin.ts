@@ -1912,5 +1912,50 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-safe-exports",
     },
+    {
+      id: "admin-export-jobs",
+      title: {
+        en: "«ملفات التصدير»: big CSV exports built in the background, kept privately for 24 hours, downloaded by whoever asked",
+        ar: "«ملفات التصدير»: ملفات CSV كبيرة تُعَدّ في الخلفية، وتُحفظ بشكل خاص 24 ساعة، ويحمّلها من طلبها فقط",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P2-7, behind the admin flag admin-v2-exports, under ادارة المنصة › ملفات التصدير (the page needs users.export). An admin asks for a file: accounts (with the users list's search, type and status; needs users.export) or the audit log (action and Kuwait days; needs audit.view). The new job export-worker (every minute, and at once after a request) builds it, up to 50,000 rows; more is refused with «ضيّق التصفية», never cut short. Cells starting with = + - @ are saved as text (the same formula-safe CSV as the quick export), and the audit export leaves out each entry's metadata. The file is uploaded as a private S3 object under exports/ and checked from outside: if anyone could read it, it is deleted and the job fails with a message to add exports/* to the bucket policy's private prefixes. A ready file is downloaded only by the admin who asked for it, who must still hold the permission, through a signed link that works 15 minutes; the file is deleted 24 hours after it is ready («حُذف الملف»). Each request and each download is written to «سجل العمليات» (EXPORT_REQUESTED with the filters, EXPORT_DOWNLOADED) before it is answered. At most 3 files waiting per admin. The history shows your files, or everyone's with audit.view: who, what, filters, rows, size, downloads. Retention: files 24 hours; history rows 365 days. New table AdminExportJob. POST /admin/exports, GET /admin/exports, GET /admin/exports/:id/link. The quick export on the accounts page (5,000 rows) is unchanged.",
+        ar: "خطة الإدارة العليا P2-7، خلف مفتاح المشرف admin-v2-exports، في ادارة المنصة › ملفات التصدير (الصفحة تحتاج users.export). يطلب المشرف ملفاً: الحسابات (مع بحث قائمة الحسابات ونوعها وحالتها؛ يحتاج users.export) أو سجل العمليات (الإجراء وأيام الكويت؛ يحتاج audit.view). المهمة الجديدة export-worker (كل دقيقة، وفوراً بعد الطلب) تُعِدّه حتى 50,000 صف؛ وما زاد يُرفض بـ«ضيّق التصفية» ولا يُقطع أبداً. الخلايا التي تبدأ بـ = + - @ تُحفظ كنص (نفس CSV الآمن في التصدير السريع)، وتصدير السجل لا يتضمن تفاصيل كل سطر (metadata). يُرفع الملف كملف خاص في S3 تحت exports/ ويُفحص من الخارج: إن استطاع أي أحد قراءته يُحذف ويفشل الطلب برسالة لإضافة exports/* إلى الأجزاء الخاصة في سياسة الحاوية. الملف الجاهز يحمّله فقط المشرف الذي طلبه، وما زال يملك الصلاحية، برابط موقّع يعمل 15 دقيقة؛ ويُحذف الملف بعد 24 ساعة من جاهزيته («حُذف الملف»). كل طلب وكل تحميل يُكتب في «سجل العمليات» (EXPORT_REQUESTED مع التصفية، وEXPORT_DOWNLOADED) قبل الرد. وحد أقصى 3 ملفات في الانتظار لكل مشرف. السجل يعرض ملفاتك، أو ملفات الجميع لمن لديه audit.view: من، وماذا، والتصفية، والصفوف، والحجم، ومرات التحميل. الاحتفاظ: الملفات 24 ساعة؛ وأسطر السجل 365 يوماً. جدول جديد AdminExportJob. POST /admin/exports وGET /admin/exports وGET /admin/exports/:id/link. التصدير السريع في صفحة الحسابات (5,000 صف) لم يتغير.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-exports off for you: no «ملفات التصدير» in the menu, /exports says it isn't enabled, and POST /admin/exports answers 403.",
+          "Asking for accounts with a filter shows «في الانتظار» then «جاهز» within a minute, with the row count and size; «تحميل» downloads buyootna-users-<day>.csv that opens in Excel with Arabic intact.",
+          "A cell like =1+1 in a name opens as text, not a formula.",
+          "Another admin can't download your file (403), even an Owner; after 24 hours it shows «حُذف الملف» and the link answers 410.",
+          "More than 50,000 matching rows fails with «ضيّق التصفية».",
+          "If exports/ isn't private in the bucket policy, the job fails with the message to add exports/* and no file is left in S3.",
+          "«سجل العمليات» shows «طلب ملف تصدير» with the filters and «تحميل ملف تصدير» for each download.",
+          "A support admin (no users.export, no audit.view) gets 403.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-exports مطفأ لك: لا تظهر «ملفات التصدير» في القائمة، وتقول /exports إنها غير مفعّلة، ويرد POST /admin/exports بـ403.",
+          "طلب الحسابات مع تصفية يظهر «في الانتظار» ثم «جاهز» خلال دقيقة مع عدد الصفوف والحجم؛ و«تحميل» ينزّل buyootna-users-<اليوم>.csv ويفتح في Excel والعربية سليمة.",
+          "الخلية مثل =1+1 في اسم تفتح كنص لا كمعادلة.",
+          "لا يستطيع مشرف آخر تحميل ملفك (403)، حتى المالك؛ وبعد 24 ساعة يظهر «حُذف الملف» ويرد الرابط بـ410.",
+          "أكثر من 50,000 صف مطابق يفشل بـ«ضيّق التصفية».",
+          "إن لم يكن exports/ خاصاً في سياسة الحاوية، يفشل الطلب برسالة إضافة exports/* ولا يبقى أي ملف في S3.",
+          "«سجل العمليات» يعرض «طلب ملف تصدير» مع التصفية و«تحميل ملف تصدير» لكل تحميل.",
+          "مشرف الدعم (بلا users.export ولا audit.view) يحصل على 403.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on and exports/* private in the dev bucket: ask for accounts, wait for «جاهز», download and open it; ask for the audit log for today; sign in as another admin and try the link.",
+          "Automated: export-datasets.spec.ts (formula-safe audit cells, no metadata, BOM and CRLF, Kuwait-day file names, filters checked and paging dropped) and verify-exports.db.spec.ts on a throwaway Postgres (VERIFY_EXPORTS_DB) with an in-memory S3: the whole life of a file, the cap, the public-prefix check, flag, permissions, the 3-at-once limit, a job cut off by a restart, and the audit entries.",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل وexports/* خاص في حاوية dev: اطلب الحسابات، وانتظر «جاهز»، وحمّل الملف وافتحه؛ واطلب سجل العمليات لليوم؛ وادخل بمشرف آخر وجرّب الرابط.",
+          "آلياً: export-datasets.spec.ts (خلايا السجل الآمنة، وبلا metadata، وBOM وCRLF، وأسماء الملفات بيوم الكويت، والتحقق من التصفية وحذف الصفحات) وverify-exports.db.spec.ts على Postgres مؤقت (VERIFY_EXPORTS_DB) مع S3 في الذاكرة: حياة الملف كاملة، والحد، وفحص المكان العام، والمفتاح، والصلاحيات، وحد الثلاثة، والطلب الذي قطعه إعادة التشغيل، وأسطر السجل.",
+        ],
+      },
+      updatedIn: "feat/admin-export-jobs",
+    },
   ],
 };

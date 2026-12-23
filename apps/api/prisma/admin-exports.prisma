@@ -1,0 +1,40 @@
+// Export jobs (super-admin plan P2-7): a big CSV is built in the
+// background, stored as a private S3 object (prefix exports/, never public)
+// and downloaded through 15-minute signed links. The file is deleted 24
+// hours after it is ready (status EXPIRED); the row stays as the export
+// history and is deleted after 365 days.
+
+enum AdminExportStatus {
+  PENDING
+  RUNNING
+  READY
+  FAILED
+  EXPIRED
+}
+
+model AdminExportJob {
+  id               String            @id @default(uuid())
+  requestedById    String
+  // users | audit (features/admin/exports/export-datasets.ts)
+  dataset          String
+  // The filters as checked when it was asked for
+  filters          Json
+  status           AdminExportStatus @default(PENDING)
+  rowCount         Int?
+  bytes            Int?
+  // The private object; null before it is ready and after it expires
+  s3Key            String?
+  // Why it failed, in Arabic, for the history page
+  error            String?
+  createdAt        DateTime          @default(now())
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  // When the file is deleted (24 hours after it is ready)
+  expiresAt        DateTime?
+  downloadCount    Int               @default(0)
+  lastDownloadedAt DateTime?
+
+  @@index([requestedById, createdAt])
+  @@index([status, createdAt])
+  @@index([expiresAt])
+}

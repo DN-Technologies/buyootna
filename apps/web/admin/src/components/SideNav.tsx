@@ -23,6 +23,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  FileDown as ExportsNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -87,6 +88,12 @@ const navGroups: NavGroup[] = [
         title: 'مفاتيح الميزات',
         href: '/feature-flags',
         icon: FeatureFlagsIcon,
+      },
+      {
+        title: 'ملفات التصدير',
+        href: '/exports',
+        icon: ExportsNavIcon,
+        flag: 'admin-v2-exports',
       },
       {
         title: 'فريق الإدارة والأدوار',
