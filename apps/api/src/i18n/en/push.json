@@ -41,5 +41,22 @@
   },
   "viewing": {
     "reminderTitle": "Viewing appointment reminder"
+  },
+  "stories": {
+    "interestTitle": "Interested in your story",
+    "interestOne": "{{name}} is interested in your story",
+    "interestManyTitle": "Interested in your stories",
+    "interestMany": "{{count}} new people interested in your stories",
+    "expiredListingTitle": "An ad with an active story expired",
+    "expiredListingBody": "Your ad expired but its story is still active. Republish the ad or delete the story.",
+    "preferencesTitle": "A client shared their preferences with you",
+    "preferencesShared": "{{name}} shared their saved searches with you",
+    "preferencesSharedNew": "{{name}} shared their saved searches with you. Look at them and decide whether to add them to your client list",
+    "questionTitle": "New question",
+    "questionBody": "You got a question on your story",
+    "questionsTitle": "New questions",
+    "questionsBody": "{{count}} new questions on your stories",
+    "answeredTitle": "Your question was answered",
+    "answeredBody": "{{business}} answered your question on their story"
   }
 }

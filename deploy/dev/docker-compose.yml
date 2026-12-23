@@ -55,6 +55,10 @@ services:
     <<: *web
     image: ghcr.io/dn-technologies/buyootna-web-landing:dev-${TAG:?}
     ports: ["127.0.0.1:8101:3001"]
+    environment:
+      NODE_ENV: production
+      # The English site under /en (src/proxy.ts); production leaves it off
+      LANDING_ENGLISH: "on"
 
   web-companies:
     <<: *web

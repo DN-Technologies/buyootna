@@ -68,7 +68,7 @@ echo "$TAG" > .deployed
 
 ## Data
 
-Seed and demo data only. **Never** copy production data here. Seed with `docker compose run --rm api npx ts-node prisma/seeds/seed.ts`, or from the testing portal (`testing.dev.buyootna.com` › الأدوات).
+Seed and demo data only. **Never** copy production data here. **Beta demo data** (5 companies, 5 offices, 20 ads; `company1..5@beta.buyootna.dev` and `office1..5@beta.buyootna.dev`, password `BetaDemo@2026`): Actions › Deploy Dev › Run workflow › `beta_demo: seed` (or `clear` to remove it). It's `apps/api/src/scripts/beta-demo.ts`, refuses unless `APP_ENV=development`, and a re-run replaces its own rows. Seed with `docker compose run --rm api npx ts-node prisma/seeds/seed.ts`, or from the testing portal (`testing.dev.buyootna.com` › الأدوات).
 
 ## Testing portal (testing.dev.buyootna.com)
 

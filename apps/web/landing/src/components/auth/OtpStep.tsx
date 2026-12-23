@@ -9,6 +9,7 @@ import {
   StepHeading,
 } from '@/components/auth/fields'
 import { errorMessage, maskIdentifier, retryAfterOf } from '@/lib/auth'
+import { useT } from '@/i18n/client'
 
 const LENGTH = 6
 const RESEND_AFTER = 45
@@ -35,6 +36,7 @@ export default function OtpStep({
   onResend: () => Promise<void>
   footer?: ReactNode
 }) {
+  const t = useT()
   const [digits, setDigits] = useState<string[]>(Array(LENGTH).fill(''))
   const [wait, setWait] = useState(RESEND_AFTER)
   const [loading, setLoading] = useState(false)
@@ -88,7 +90,7 @@ export default function OtpStep({
     try {
       await onVerify(code)
     } catch (err) {
-      setError(errorMessage(err, 'رمز التحقق غير صحيح أو منتهي الصلاحية'))
+      setError(errorMessage(err, t('auth.otp.invalid')))
       // Start over on a wrong code
       setDigits(Array(LENGTH).fill(''))
       boxes.current[0]?.focus()
@@ -108,7 +110,7 @@ export default function OtpStep({
       // The API says how long to wait when codes are asked for too often
       const retryAfter = retryAfterOf(err)
       if (retryAfter) setWait(Math.ceil(retryAfter))
-      setError(errorMessage(err, 'تعذر إعادة إرسال رمز التحقق'))
+      setError(errorMessage(err, t('auth.otp.resendFailed')))
     }
   }
 
@@ -116,10 +118,10 @@ export default function OtpStep({
     <form onSubmit={verify} className="flex w-full flex-col items-center gap-8">
       <BackLink onClick={onBack} />
       <StepHeading
-        title="تحقق من الرمز"
+        title={t('auth.otp.title')}
         text={
           <>
-            أرسلنا رمز التحقق المكون من 6 ارقام إلى{' '}
+            {t('auth.otp.sent')}{' '}
             <span dir="ltr">{maskIdentifier(identifier)}</span>
           </>
         }
@@ -129,9 +131,9 @@ export default function OtpStep({
         <p className="flex items-center gap-2 text-sm">
           {wait > 0 ? (
             <>
-              <span className="text-[#A0A0A0]">اعادة ارسال الرمز</span>
+              <span className="text-[#A0A0A0]">{t('auth.otp.resend')}</span>
               <span className="font-bold tracking-[-0.408px] text-brand">
-                خلال {clock(wait)}
+                {t('auth.otp.in', { time: clock(wait) })}
               </span>
             </>
           ) : (
@@ -140,7 +142,7 @@ export default function OtpStep({
               onClick={resend}
               className="font-bold text-brand"
             >
-              اعادة ارسال الرمز
+              {t('auth.otp.resend')}
             </button>
           )}
         </p>
@@ -158,7 +160,7 @@ export default function OtpStep({
               type="text"
               inputMode="numeric"
               autoComplete={index === 0 ? 'one-time-code' : 'off'}
-              aria-label={`الرقم ${index + 1} من رمز التحقق`}
+              aria-label={t('auth.otp.digit', { n: index + 1 })}
               value={digit}
               onChange={(event) => {
                 const text = event.target.value
@@ -186,7 +188,7 @@ export default function OtpStep({
       <FormError message={error} />
       <div className="flex w-full flex-col gap-2">
         <PrimaryButton loading={loading} disabled={code.length !== LENGTH}>
-          التحقق من الرمز
+          {t('auth.otp.verify')}
         </PrimaryButton>
         {footer}
       </div>

@@ -5,11 +5,13 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
+import { useT } from '@/i18n/client'
+
 interface PropertyGalleryProps {
   images: string[]
   alt: string
   isFeatured: boolean
-  // "منذ ساعتين"
+  // "2 hours ago"
   published: string
   views: number
 }
@@ -26,6 +28,7 @@ export default function PropertyGallery({
   published,
   views,
 }: PropertyGalleryProps) {
+  const t = useT()
   const [current, setCurrent] = useState(0)
   const hasPhotos = images.length > 0
 
@@ -57,18 +60,18 @@ export default function PropertyGallery({
           </>
         )}
         {isFeatured && (
-          <span className="absolute top-6 right-6 flex h-5.25 items-center rounded-tl-[10px] rounded-tr-lg rounded-bl-[10px] bg-linear-to-l from-[#FF8D28] to-[#FACC15] px-2.5 text-base leading-none tracking-[-0.408px] text-ink">
-            مميز
+          <span className="absolute top-6 start-6 flex h-5.25 items-center rounded-se-[10px] rounded-ss-lg rounded-ee-[10px] bg-linear-to-l ltr:bg-linear-to-r from-[#FF8D28] to-[#FACC15] px-2.5 text-base leading-none tracking-[-0.408px] text-ink">
+            {t('cards.featured')}
           </span>
         )}
-        <span className="absolute right-6 bottom-6 flex items-center gap-1 rounded-[10px] bg-white/80 px-1.5 py-1 text-xs leading-[1.2] font-semibold text-ink">
+        <span className="absolute start-6 bottom-6 flex items-center gap-1 rounded-[10px] bg-white/80 px-1.5 py-1 text-xs leading-[1.2] font-semibold text-ink">
           {published}
           <span>-</span>
           <span className="flex items-center gap-0.5">
             {views}
             <Image
               src="/landing/detail-eye.svg"
-              alt="مشاهدة"
+              alt={t('property.views')}
               width={16}
               height={16}
             />
@@ -82,7 +85,7 @@ export default function PropertyGallery({
             <button
               key={image + index}
               type="button"
-              aria-label={`الصورة ${index + 1}`}
+              aria-label={t('property.photo', { n: index + 1 })}
               aria-current={index === current}
               onClick={() => setCurrent(index)}
               className={`relative aspect-190/163 w-[calc(25%-15px)] min-w-28 shrink-0 overflow-hidden rounded-lg bg-tag ${
