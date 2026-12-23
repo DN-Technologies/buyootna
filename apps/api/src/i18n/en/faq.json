@@ -1,0 +1,22 @@
+{
+  "whatIs": {
+    "question": "What is the Buyootna app?",
+    "answer": "Buyootna is a Kuwaiti real estate platform that makes it easy to search for, sell, rent and exchange every kind of property in Kuwait."
+  },
+  "addAd": {
+    "question": "How do I add a new ad?",
+    "answer": "Tap the (+) button in the bottom bar, fill in the property's details such as its location, size and price, attach the photos, and publish it straight away."
+  },
+  "commission": {
+    "question": "Is there a commission on sales or rentals?",
+    "answer": "No. Buyootna is a free property advertising platform and takes no commission on deals made between the seller and the buyer."
+  },
+  "featured": {
+    "question": "What are featured ad packages?",
+    "answer": "Featured ad packages give your ad more visibility at the top of search results and on the app's home screen, for more calls and views."
+  },
+  "contact": {
+    "question": "How do I contact a property's owner?",
+    "answer": "Contact the advertiser directly from the property's page: tap the call or WhatsApp buttons, or use the chat built into the app."
+  }
+}
