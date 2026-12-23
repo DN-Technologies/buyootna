@@ -1,8 +1,11 @@
+'use client'
+
 import Image from 'next/image'
-import Link from 'next/link'
 import { Fragment } from 'react'
 
 import SiteNav from '@/components/layout/SiteNav'
+import { useT } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 
 interface PageHeaderProps {
   // Omit when the page shows its own title below the band
@@ -14,7 +17,13 @@ interface PageHeaderProps {
 }
 
 const chevron = (
-  <Image src="/landing/crumb-chevron.svg" alt="" width={12} height={12} />
+  <Image
+    src="/landing/crumb-chevron.svg"
+    alt=""
+    width={12}
+    height={12}
+    className="ltr:-scale-x-100"
+  />
 )
 
 /**
@@ -26,6 +35,7 @@ export default function PageHeader({
   crumb = title,
   trail = [],
 }: PageHeaderProps) {
+  const t = useT()
   return (
     // Above the content, so the nav's menus can hang over it
     <div className="relative z-10 bg-[#F9F9F9] pt-6 pb-8 md:pt-12 md:pb-10">
@@ -55,11 +65,11 @@ export default function PageHeader({
         <SiteNav />
         <div className="mx-auto w-full max-w-7xl px-5">
           <nav
-            aria-label="مسار الصفحة"
+            aria-label={t('layout.header.trail')}
             className="flex h-9.25 items-center gap-1.5 px-4 text-sm tracking-[-0.408px] md:px-8"
           >
             <Link href="/" className="text-[#A0A0A0] transition hover:text-ink">
-              الرئيسية
+              {t('layout.nav.home')}
             </Link>
             {trail.map((step) => (
               <Fragment key={step.href}>

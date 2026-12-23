@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react'
 
 import AccountAction from '@/components/ui/AccountAction'
 import ShareButton from '@/components/ui/ShareButton'
+import { useT } from '@/i18n/client'
 import { useDismiss } from '@/lib/useDismiss'
 
 const BUTTON =
@@ -18,6 +19,7 @@ export default function PropertyActions({
   path: string
   title: string
 }) {
+  const t = useT()
   const [menuOpen, setMenuOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -27,7 +29,7 @@ export default function PropertyActions({
     <div className="flex shrink-0 items-center gap-2">
       {/* Saving needs an account */}
       <AccountAction
-        aria-label="أضف إلى المفضلة"
+        aria-label={t('common.addToFavorites')}
         className={`${BUTTON} rounded-xl`}
       >
         <Image src="/landing/detail-heart.svg" alt="" width={24} height={24} />
@@ -38,7 +40,7 @@ export default function PropertyActions({
       <div ref={menu} className="relative">
         <button
           type="button"
-          aria-label="المزيد"
+          aria-label={t('property.more')}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
@@ -49,7 +51,7 @@ export default function PropertyActions({
         {menuOpen && (
           <div
             role="menu"
-            className="absolute top-full left-0 z-20 mt-2 w-48 rounded-lg bg-white px-2.5 py-3 shadow-[0_4px_6px_rgba(33,37,41,0.2),0_0_1px_rgba(33,37,41,0.32)]"
+            className="absolute top-full end-0 z-20 mt-2 w-48 rounded-lg bg-white px-2.5 py-3 shadow-[0_4px_6px_rgba(33,37,41,0.2),0_0_1px_rgba(33,37,41,0.32)]"
           >
             {/* Reports are tied to the account that files them */}
             <AccountAction
@@ -57,7 +59,7 @@ export default function PropertyActions({
               onBeforeOpen={closeMenu}
               className="flex h-10 w-full items-center rounded-xl px-3 text-sm font-medium tracking-[-0.408px] text-ink transition hover:bg-surface"
             >
-              الإبلاغ عن الإعلان
+              {t('property.report')}
             </AccountAction>
           </div>
         )}

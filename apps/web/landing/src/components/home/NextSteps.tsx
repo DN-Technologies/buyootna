@@ -2,48 +2,49 @@ import Image from 'next/image'
 
 import Section from '@/components/ui/Section'
 import AccountAction from '@/components/ui/AccountAction'
+import { getT } from '@/i18n/server'
 
 const STEPS = [
   {
     icon: '/landing/feature-building.svg',
     iconSize: 28,
-    title: 'أضف إعلانك',
+    title: 'home.nextSteps.adTitle',
     href: '/ads/new',
-    body: 'اعرض عقارك أمام الباحثين عن فرص مناسبة للبيع أو الإيجار أو البدل، وأدر إعلانك بسهولة.',
-    action: 'أضف إعلانك',
+    body: 'home.nextSteps.adText',
+    action: 'home.nextSteps.adAction',
     primary: true,
   },
   {
     icon: '/landing/feature-alert.svg',
     iconSize: 24,
-    title: 'أنشئ تنبيهًا',
+    title: 'home.nextSteps.alertTitle',
     href: '/alerts/new',
-    body: 'حدد ما تبحث عنه وسنساعدك على متابعة العقارات التي تطابق احتياجاتك لتصل إلى الفرص المناسبة.',
-    action: 'أنشئ تنبيهًا',
+    body: 'home.nextSteps.alertText',
+    action: 'home.nextSteps.alertAction',
     primary: false,
   },
   {
     icon: '/landing/feature-quote.svg',
     iconSize: 21,
-    title: 'اطلب عرض سعر',
+    title: 'home.nextSteps.quoteTitle',
     href: '/quotes/new',
-    body: 'أرسل طلبك إلى الشركات المتخصصة، واستقبل العروض المناسبة للخدمة التي تبحث عنها.',
-    action: 'طلب عرض سعر',
+    body: 'home.nextSteps.quoteText',
+    action: 'home.nextSteps.quoteAction',
     primary: false,
   },
 ]
 
-/** "ابدأ بخطوتك التالية": the three things an account lets you do. */
-export default function NextSteps() {
+/** "Take your next step": the three things an account lets you do. */
+export default async function NextSteps() {
+  const t = await getT()
   return (
     <Section className="flex flex-col gap-12">
       <div className="flex flex-col items-center gap-4 text-center">
         <h2 className="text-2xl font-bold tracking-[-0.48px] text-ink">
-          ابدأ بخطوتك التالية
+          {t('home.nextSteps.title')}
         </h2>
         <p className="max-w-138.25 text-base leading-normal font-medium text-muted md:text-lg">
-          أنشئ إعلانك، احصل على تنبيهات مخصصة، أو اطلب عرضًا يناسب احتياجاتك كل
-          ذلك بسهولة من خلال بيوتنا.
+          {t('home.nextSteps.text')}
         </p>
       </div>
 
@@ -63,9 +64,9 @@ export default function NextSteps() {
                 />
               </div>
               <div className="flex flex-col gap-3">
-                <h3 className="text-lg font-bold text-ink">{step.title}</h3>
+                <h3 className="text-lg font-bold text-ink">{t(step.title)}</h3>
                 <p className="text-[15px] leading-normal font-semibold tracking-[0.3px] text-muted">
-                  {step.body}
+                  {t(step.body)}
                 </p>
               </div>
             </div>
@@ -78,7 +79,7 @@ export default function NextSteps() {
                   : 'border border-[#E2E8F0] bg-white text-ink hover:bg-surface'
               }`}
             >
-              {step.action}
+              {t(step.action)}
             </AccountAction>
           </article>
         ))}

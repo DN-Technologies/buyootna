@@ -1,10 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
 import { useState, useSyncExternalStore } from 'react'
 
 import Modal from '@/components/ui/Modal'
+import { useT } from '@/i18n/client'
+import { useRouter } from '@/i18n/navigation'
 import {
   closeAccountTypePicker,
   isAccountTypePickerOpen,
@@ -26,6 +27,7 @@ export function AccountTypeOption({
   // The smaller icon the in-form switcher uses
   compact?: boolean
 }) {
+  const t = useT()
   const scale = compact ? 0.8 : 1
   return (
     <button
@@ -33,7 +35,7 @@ export function AccountTypeOption({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-right transition ${
+      className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-start transition ${
         selected ? 'border-brand bg-brand' : 'border-line bg-white hover:bg-surface'
       }`}
     >
@@ -53,20 +55,21 @@ export function AccountTypeOption({
         <span
           className={`text-base leading-[1.2] font-semibold ${selected ? 'text-white' : 'text-ink'}`}
         >
-          {type.label}
+          {t(`lists.accountTypes.${type.id}`)}
         </span>
         <span
           className={`text-sm leading-[1.3] font-medium ${selected ? 'text-white' : 'text-muted'}`}
         >
-          {type.description}
+          {t(`lists.accountTypes.${type.id}Text`)}
         </span>
       </span>
     </button>
   )
 }
 
-/** "اختر نوع حسابك للبدء": where creating an account starts. */
+/** "Choose your account type": where creating an account starts. */
 export default function AccountTypeDialog() {
+  const t = useT()
   const router = useRouter()
   const open = useSyncExternalStore(
     subscribeAccountTypePicker,
@@ -92,19 +95,18 @@ export default function AccountTypeDialog() {
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <h2 id="account-type-title" className="text-lg leading-[1.2] font-bold text-ink">
-              اختر نوع حسابك للبدء
+              {t('accountType.title')}
             </h2>
             <p className="text-sm leading-normal font-medium tracking-[-0.408px] text-muted">
-              حدد الطريقة التي تناسبك لاستخدام التطبيق، سواء كنت فرداً تبحث أو
-              تنشر اعلاناً، أو مكتباً عقارياً، أو شركة تعرض مشاريعها وخدماتها.
+              {t('accountType.text')}
             </p>
           </div>
-          <button type="button" aria-label="إغلاق" onClick={close} className="rounded-lg p-2.5">
+          <button type="button" aria-label={t('common.close')} onClick={close} className="rounded-lg p-2.5">
             <Image src="/landing/modal-close.svg" alt="" width={24} height={24} />
           </button>
         </div>
 
-        <div role="radiogroup" aria-label="نوع الحساب" className="flex flex-col gap-3">
+        <div role="radiogroup" aria-label={t('accountType.group')} className="flex flex-col gap-3">
           {ACCOUNT_TYPES.map((type) => (
             <AccountTypeOption
               key={type.id}
@@ -122,14 +124,14 @@ export default function AccountTypeDialog() {
             onClick={start}
             className="flex h-12 flex-1 items-center justify-center rounded-3xl bg-brand text-sm font-bold text-white transition hover:bg-brand-dark disabled:bg-[#A0A0A0]"
           >
-            بدء التسجيل
+            {t('accountType.start')}
           </button>
           <button
             type="button"
             onClick={close}
             className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-sm font-bold text-ink transition hover:bg-surface"
           >
-            إلغاء
+            {t('common.cancel')}
           </button>
         </div>
       </div>

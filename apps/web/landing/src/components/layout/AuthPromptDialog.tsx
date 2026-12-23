@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
 
 import {
@@ -10,10 +9,13 @@ import {
   subscribeAuthPrompt,
 } from '@/lib/authPrompt'
 import SignupLink from '@/components/auth/SignupLink'
+import { useT } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { LOGIN_PATH } from '@/lib/siteLinks'
 
-/** "سجل حسابك للمتابعة": shown when a visitor tries something that needs an account. */
+/** "Create an account to continue": shown when a visitor tries something that needs an account. */
 export default function AuthPromptDialog() {
+  const t = useT()
   const open = useSyncExternalStore(
     subscribeAuthPrompt,
     isAuthPromptOpen,
@@ -40,7 +42,7 @@ export default function AuthPromptDialog() {
     <div className="fixed inset-0 z-60 flex items-center justify-center p-5">
       <button
         type="button"
-        aria-label="إغلاق"
+        aria-label={t('common.close')}
         onClick={closeAuthPrompt}
         className="absolute inset-0 cursor-default bg-black/40"
       />
@@ -61,7 +63,7 @@ export default function AuthPromptDialog() {
           </span>
           <button
             type="button"
-            aria-label="إغلاق"
+            aria-label={t('common.close')}
             onClick={closeAuthPrompt}
             className="rounded-lg p-2.5"
           >
@@ -78,11 +80,10 @@ export default function AuthPromptDialog() {
           id="auth-prompt-title"
           className="mt-4 text-lg leading-[1.2] font-bold text-ink"
         >
-          سجل حسابك للمتابعة
+          {t('layout.authPrompt.title')}
         </h2>
         <p className="mt-3 text-[15px] leading-normal font-medium tracking-[-0.408px] text-muted">
-          سجل حسابك لنشر الاعلانات، وحفظ العقارات، واضافة التنبيهات، والتواصل
-          بسهولة وحفظ المحادثات.
+          {t('layout.authPrompt.text')}
         </p>
 
         <div className="mt-8 flex gap-3">
@@ -90,14 +91,14 @@ export default function AuthPromptDialog() {
             onBeforeOpen={closeAuthPrompt}
             className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-brand bg-brand text-sm font-semibold tracking-[0.28px] text-white transition hover:bg-brand-dark"
           >
-            إنشاء حساب
+            {t('common.signUp')}
           </SignupLink>
           <Link
             href={LOGIN_PATH}
             onClick={closeAuthPrompt}
             className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-brand text-sm font-semibold tracking-[0.28px] text-brand transition hover:bg-surface"
           >
-            تسجيل دخول
+            {t('common.signInShort')}
           </Link>
         </div>
       </div>

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Field } from '@/components/auth/fields'
+import { useT, useTerm } from '@/i18n/client'
 import { useDismiss } from '@/lib/useDismiss'
 
 export interface Choice {
@@ -52,6 +53,7 @@ export function RadioRow<T extends string>({
   value: T
   onChange: (value: T) => void
 }) {
+  const term = useTerm()
   return (
     <div
       role="radiogroup"
@@ -76,7 +78,7 @@ export function RadioRow<T extends string>({
             >
               {checked && <span className="h-2 w-2 rounded-full bg-brand" />}
             </span>
-            {option.label}
+            {term(option.label)}
           </button>
         )
       })}
@@ -94,7 +96,7 @@ export function SelectField({
   required,
   error,
   disabled,
-  emptyText = 'لا توجد خيارات.',
+  emptyText,
 }: {
   label: string
   placeholder: string
@@ -106,6 +108,8 @@ export function SelectField({
   disabled?: boolean
   emptyText?: string
 }) {
+  const t = useT()
+  const term = useTerm()
   const [open, setOpen] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
@@ -122,12 +126,12 @@ export function SelectField({
           aria-label={label}
           disabled={disabled}
           onClick={() => setOpen((current) => !current)}
-          className={`${BOX} text-right disabled:opacity-60 ${error ? 'border-[#D12121]' : 'border-line'}`}
+          className={`${BOX} text-start disabled:opacity-60 ${error ? 'border-[#D12121]' : 'border-line'}`}
         >
           <span
             className={`min-w-0 flex-1 truncate ${chosen ? 'text-ink' : 'text-[#979797]'}`}
           >
-            {chosen?.label ?? placeholder}
+            {chosen ? term(chosen.label) : placeholder}
           </span>
           <ChevronDown
             className="h-4.5 w-4.5 shrink-0 text-ink"
@@ -138,7 +142,7 @@ export function SelectField({
           <div role="listbox" className={MENU}>
             {options.length === 0 && (
               <p className="px-3 py-2 text-sm font-medium text-muted">
-                {emptyText}
+                {emptyText ?? t('forms.noOptions')}
               </p>
             )}
             {options.map((option) => (
@@ -153,7 +157,7 @@ export function SelectField({
                 }}
                 className={`${ROW} ${option.id === value ? 'bg-surface font-bold' : ''}`}
               >
-                {option.label}
+                {term(option.label)}
               </button>
             ))}
           </div>
@@ -177,6 +181,7 @@ export function MultiSelectField({
   value: string[]
   onChange: (ids: string[]) => void
 }) {
+  const term = useTerm()
   const [open, setOpen] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
@@ -196,7 +201,7 @@ export function MultiSelectField({
           aria-expanded={open}
           aria-label={label}
           onClick={() => setOpen((current) => !current)}
-          className={`${BOX} h-auto min-h-11.5 border-line py-2 text-right`}
+          className={`${BOX} h-auto min-h-11.5 border-line py-2 text-start`}
         >
           <span className="flex min-w-0 flex-1 flex-wrap gap-1.5">
             {chosen.length === 0 && (
@@ -207,7 +212,7 @@ export function MultiSelectField({
                 key={option.id}
                 className="flex h-7 items-center rounded-2xl border border-line bg-tag px-3 text-sm font-medium text-ink"
               >
-                {option.label}
+                {term(option.label)}
               </span>
             ))}
           </span>
@@ -229,7 +234,7 @@ export function MultiSelectField({
                   onClick={() => toggle(option.id)}
                   className={`${ROW} ${selected ? 'bg-surface font-bold' : ''}`}
                 >
-                  {option.label}
+                  {term(option.label)}
                   {selected && (
                     <Check className="h-4 w-4 text-brand" strokeWidth={2} />
                   )}
@@ -257,6 +262,7 @@ export function Stepper({
   min?: number
   max?: number
 }) {
+  const t = useT()
   const button =
     'flex h-8 w-8 items-center justify-center text-muted disabled:opacity-30'
   return (
@@ -264,7 +270,7 @@ export function Stepper({
       <div className={`${BOX} justify-between border-line px-1`}>
         <button
           type="button"
-          aria-label={`زيادة ${label}`}
+          aria-label={t('forms.increase', { label })}
           disabled={value >= max}
           onClick={() => onChange(value + 1)}
           className={button}
@@ -276,7 +282,7 @@ export function Stepper({
         </span>
         <button
           type="button"
-          aria-label={`إنقاص ${label}`}
+          aria-label={t('forms.decrease', { label })}
           disabled={value <= min}
           onClick={() => onChange(value - 1)}
           className={button}
@@ -369,6 +375,7 @@ export function ImagesField({
   // Shown as a bubble beside the label
   hint?: string
 }) {
+  const t = useT()
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   const [previews, setPreviews] = useState<string[]>([])
@@ -384,9 +391,9 @@ export function ImagesField({
     const ok = [...picked].filter((file) => file.size <= 10 * 1024 * 1024)
     setError(
       ok.length < picked.length
-        ? 'بعض الملفات تتجاوز 10 ميجا ولم تُضف.'
+        ? t('forms.filesTooBig')
         : files.length + ok.length > max
-          ? `يمكن إضافة ${max} صور كحد أقصى.`
+          ? t('forms.maxPhotos', { max })
           : '',
     )
     onChange([...files, ...ok].slice(0, max))
@@ -407,11 +414,11 @@ export function ImagesField({
           <Image src="/landing/auth-upload.svg" alt="" width={24} height={24} />
         </span>
         <span className="text-sm tracking-[-0.408px] text-ink">
-          <span className="font-bold text-brand">اضغط هنا</span>{' '}
+          <span className="font-bold text-brand">{t('auth.clickHere')}</span>{' '}
           <span className="font-medium">{action}</span>
         </span>
         <span className="text-xs font-medium text-muted">
-          الصيغ المدعومة: JPG, PNG, WEBP (بحد أقصى 10 ميجا لكل ملف)
+          {t('forms.photoFormats')}
         </span>
       </button>
       <input
@@ -441,9 +448,9 @@ export function ImagesField({
               <img src={url} alt="" className="h-full w-full object-cover" />
               <button
                 type="button"
-                aria-label={`إزالة الصورة ${index + 1}`}
+                aria-label={t('forms.removePhoto', { n: index + 1 })}
                 onClick={() => onChange(files.filter((_, at) => at !== index))}
-                className="absolute top-1 left-1 flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-white"
+                className="absolute end-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-ink/80 text-white"
               >
                 <X className="h-3 w-3" strokeWidth={2} />
               </button>

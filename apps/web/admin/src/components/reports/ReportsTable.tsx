@@ -7,6 +7,7 @@ import {
   ReportPriority,
   ReportStatus,
 } from './types'
+import { SlaBadge } from './SlaBadge'
 
 interface ReportsTableProps {
   reports: ReportItem[]
@@ -17,6 +18,8 @@ interface ReportsTableProps {
   pagination: ReportPagination
   onPageChange: (page: number) => void
   loading?: boolean
+  // The 24-hour badge next to the date (admin-v2-trust)
+  showSla?: boolean
 }
 
 const PRIORITY_CONFIG: Record<
@@ -70,6 +73,7 @@ export function ReportsTable({
   pagination,
   onPageChange,
   loading,
+  showSla = false,
 }: ReportsTableProps) {
   const allSelected =
     reports.length > 0 && reports.every((r) => selectedIds.includes(r.id))
@@ -204,6 +208,11 @@ export function ReportsTable({
                     {/* Sent Date */}
                     <td className="py-3 px-3 text-xs text-[#6B6A6A] whitespace-nowrap">
                       {report.createdAt}
+                      {showSla && report.sla && (
+                        <span className="mr-2 align-middle">
+                          <SlaBadge sla={report.sla} />
+                        </span>
+                      )}
                     </td>
 
                     {/* Priority / Severity */}

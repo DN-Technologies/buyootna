@@ -1,0 +1,15 @@
+{
+  "serviceCompany": "Service company",
+  "office": "Real estate office",
+  "companies": "Companies",
+  "offices": "Real estate offices",
+  "portfolio": "Portfolio",
+  "officeAds": "Office ads ({{count}})",
+  "reviews": "({{count}} reviews)",
+  "about": "About",
+  "services": "Services",
+  "contact": "Contact {{name}}",
+  "noApp": "Don't have the app?",
+  "getApp": "Get it on the App Store",
+  "hours": "Working hours"
+}

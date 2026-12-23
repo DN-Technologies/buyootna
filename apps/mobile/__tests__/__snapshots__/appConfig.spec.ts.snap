@@ -201,7 +201,7 @@ exports[`app.config production (no APP_VARIANT) is exactly the shipped identity 
     "url": "https://u.expo.dev/8c909bc9-87c4-4996-bf82-12f7759cc30a",
   },
   "userInterfaceStyle": "automatic",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "web": {
     "favicon": "./src/assets/images/favicon.png",
     "output": "static",
