@@ -3227,6 +3227,41 @@ export const api: DocSection = {
       updatedIn: "feat/i18n-faq",
     },
     {
+      id: "api-code-emails-in-app-language",
+      title: {
+        en: "Verification-code emails in the app's language",
+        ar: "رسائل رموز التحقق بالبريد بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. The four code emails (sign-up verification, password reset, temporary account deactivation, adding an email) were English for everyone. They now follow the language of the app that asked for the code: Arabic and right to left by default (Arabic apps, older apps, the website), English and left to right for English apps. They also give the real validity (OTP_EXPIRY_MINUTES, 3 minutes by default; the old text always said 5), escape the user's name, and drop the old «Verify Now» button, which linked nowhere. Subjects were already in the app's language.",
+        ar: "المرحلة 5. كانت رسائل الرموز الأربع (تأكيد التسجيل، إعادة تعيين كلمة المرور، تعطيل الحساب مؤقتاً، إضافة بريد) بالإنجليزية للجميع. صارت تتبع لغة التطبيق الذي طلب الرمز: بالعربية ومن اليمين إلى اليسار افتراضياً (التطبيقات العربية والقديمة والموقع)، وبالإنجليزية ومن اليسار إلى اليمين للتطبيقات الإنجليزية. وتذكر المدة الحقيقية لصلاحية الرمز (OTP_EXPIRY_MINUTES، 3 دقائق افتراضياً؛ كان النص القديم يقول 5 دائماً)، وتحمي اسم المستخدم من الوسوم، وتحذف زر «Verify Now» القديم الذي لم يكن يفتح شيئاً. وعناوين الرسائل كانت بلغة التطبيق من قبل.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up with email from an Arabic app sends an Arabic, right-to-left email with the code and «الرمز صالح لمدة 3 دقائق.».",
+          "The same from an English app sends it in English, left to right, with no Arabic.",
+          "Password reset, deactivation and adding an email behave the same way.",
+        ],
+        ar: [
+          "التسجيل بالبريد من تطبيق عربي يرسل رسالة عربية من اليمين إلى اليسار فيها الرمز و«الرمز صالح لمدة 3 دقائق.».",
+          "والأمر نفسه من تطبيق إنجليزي يرسلها بالإنجليزية من اليسار إلى اليمين بلا عربية.",
+          "وإعادة تعيين كلمة المرور والتعطيل وإضافة بريد تعمل بالطريقة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Dev server: request each code from the Beta app in Arabic and in English to an address in MESSAGING_ALLOWLIST, and open the emails.",
+          "Automated: otp-email.template.spec (both languages for all four, no Arabic in English, the name escaped).",
+        ],
+        ar: [
+          "خادم التطوير: اطلب كل رمز من تطبيق Beta بالعربية ثم بالإنجليزية إلى بريد ضمن MESSAGING_ALLOWLIST، وافتح الرسائل.",
+          "آلياً: otp-email.template.spec (اللغتان للرسائل الأربع، ولا عربية في الإنجليزية، والاسم محمي).",
+        ],
+      },
+      updatedIn: "feat/i18n-otp-email",
+    },
+    {
       id: "api-messages-in-app-language-business-stories",
       title: {
         en: "API messages in the app's language: business stories",
