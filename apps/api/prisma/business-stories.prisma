@@ -473,3 +473,17 @@ model StoryReview {
   @@index([storyId, createdAt])
   @@index([businessIdentityId, createdAt])
 }
+
+// Business Stories F4 «قوالبي»: a business's own templates. The built-in
+// ones are data in the API (business-stories/templates/templates.data.ts)
+model StoryTemplate {
+  id                 String   @id @default(uuid())
+  businessIdentityId String
+  business           Identity @relation("StoryTemplates", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  name               String   @db.VarChar(40)
+  // The same shape as Story.overlay
+  overlay            Json
+  createdAt          DateTime @default(now())
+
+  @@index([businessIdentityId, createdAt])
+}

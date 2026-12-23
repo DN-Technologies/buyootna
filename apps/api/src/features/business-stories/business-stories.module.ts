@@ -15,6 +15,8 @@ import { CollectionsController } from './collections/collections.controller';
 import { CollectionsService } from './collections/collections.service';
 import { MembershipsController, TeamController } from './team/team.controller';
 import { ReviewService } from './team/review.service';
+import { TemplatesController } from './templates/templates.controller';
+import { TemplatesService } from './templates/templates.service';
 import { TeamStoriesService } from './team/team-stories.service';
 import { TeamGuard } from './team/team.guard';
 import { TeamService } from './team/team.service';
@@ -80,6 +82,7 @@ import { ViewingsService } from './viewings/viewings.service';
     CampaignsController,
     CollectionsController,
     TeamController,
+    TemplatesController,
     MembershipsController,
     AudiencePreviewController,
     InterestController,
@@ -106,6 +109,7 @@ import { ViewingsService } from './viewings/viewings.service';
     TeamService,
     TeamStoriesService,
     ReviewService,
+    TemplatesService,
     TeamGuard,
     AudiencePreviewService,
     InterestService,

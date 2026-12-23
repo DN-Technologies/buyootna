@@ -167,5 +167,10 @@
     "liveStory": "An editor deletes only their drafts",
     "reason": "Write the reason (at least 3 characters)",
     "gate": "The story is waiting for review"
+  },
+  "template": {
+    "tooMany": "You can save 20 templates at most",
+    "notFound": "Template not found",
+    "badTemplate": "Invalid template"
   }
 }

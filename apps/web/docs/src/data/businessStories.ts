@@ -1344,5 +1344,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-f2-approvals",
     },
+    {
+      id: "business-stories-templates",
+      title: {
+        en: "F4 story templates: pick «شقة للبيع» and the listing's details fill a title, tag and live price over the story",
+        ar: "F4 قوالب القصص: اختر «شقة للبيع» فتملأ تفاصيل الإعلان عنواناً وشارة وسعراً حياً على القصة",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind the `business-stories` flag, for companies and offices. In the story composer, «قالب» opens the gallery: the seven built-in templates (from the API, editable there) and «قوالبي». Picking one fills its title from the linked listing (type, area, location); a template that needs a listing asks to link one first. The title and tag can be edited, «حفظ كقالب» keeps it under a name, and the preview shows it as viewers will see it. Viewers see the tag, the title and, when the template shows it, the listing's live price.",
+        ar: "خلف مفتاح `business-stories`، للشركات والمكاتب. في محرر القصة، «قالب» يفتح المعرض: القوالب السبعة الجاهزة (من الخادم، وتُعدّل هناك) و«قوالبي». اختيار قالب يملأ عنوانه من الإعلان المرتبط (النوع والمساحة والمنطقة)؛ والقالب الذي يحتاج إعلاناً يطلب ربط واحد أولاً. ويمكن تعديل العنوان والشارة، و«حفظ كقالب» يحفظه باسم، وتعرضه المعاينة كما سيراه المشاهدون. ويرى المشاهد الشارة والعنوان، وسعر الإعلان الحي إن كان القالب يعرضه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: `/business-stories/templates` is 404, no «قالب» in the composer, `overlay` in a publish is refused («هذه الميزة غير متاحة»), and story answers have no `overlay`.",
+          "`GET /business-stories/templates`: the built-in list from `templates.data.ts` (seven) and the business's own (20 at most); a customer persona is refused.",
+          "Publishing (or scheduling) with `overlay`: an unknown template or style or an empty title is 400; title 60 and tag 24 at most; the text goes through the content filter; it is stored trimmed.",
+          "Viewers with the flag on get the story's `overlay`; the price badge shows the linked listing's current price only when the template shows it and the listing is still on the market.",
+          "The early-access copy (B7) and a scheduled story (F3) keep the template.",
+          "«حفظ كقالب» adds one of «قوالبي» (20 at most); deleting one only deletes the business's own.",
+        ],
+        ar: [
+          "المفتاح مُطفأ: `/business-stories/templates` يعيد 404، ولا «قالب» في المحرر، و`overlay` في النشر مرفوض («هذه الميزة غير متاحة»)، وإجابات القصص بلا `overlay`.",
+          "`GET /business-stories/templates`: القائمة الجاهزة من `templates.data.ts` (سبعة) وقوالب النشاط (20 على الأكثر)؛ وشخصية العميل مرفوضة.",
+          "النشر (أو الجدولة) مع `overlay`: قالب أو لون غير معروف أو عنوان فارغ 400؛ والعنوان 60 والشارة 24 على الأكثر؛ ويمر النص على فلتر المحتوى؛ ويُحفظ بلا مسافات زائدة.",
+          "المشاهد والمفتاح مفعّل يصله `overlay` القصة؛ وشارة السعر تعرض سعر الإعلان الحالي فقط إن كان القالب يعرضه والإعلان ما زال معروضاً.",
+          "نسخة الوصول المبكر (B7) والقصة المجدولة (F3) تحتفظان بالقالب.",
+          "«حفظ كقالب» يضيف واحداً إلى «قوالبي» (20 على الأكثر)؛ والحذف لا يحذف إلا قوالب النشاط نفسه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: templates.spec.ts, stories.publish.spec.ts (template stored), story-listing-cards.service.spec.ts (sent with the flag on only) (API); templates.spec.tsx, StoryComposer.spec.tsx (F4), publishStory.spec.ts (app).",
+          "Beta, flag on, as an office: composer › photo › «ربط إعلان» an apartment in السالمية › «قالب» › «شقة للبيع»: the title reads «شقة في السالمية», tag «للبيع» › «استخدام القالب»: the preview shows it with the price › publish. From another account the story shows the tag, title and price.",
+          "Change the listing's price: the story's badge shows the new price.",
+          "Without a linked listing, pick «شقة للبيع»: «اربط إعلاناً أولاً». Pick «عرض خاص»: works without one, no price.",
+          "Edit the title, «حفظ كقالب» as «عروضي»: it appears under «قوالبي» next time.",
+          "Flag off for the viewer: the same story shows without the template.",
+        ],
+        ar: [
+          "آلياً: templates.spec.ts وstories.publish.spec.ts (حفظ القالب) وstory-listing-cards.service.spec.ts (يُرسل والمفتاح مفعّل فقط) في الخادم؛ وtemplates.spec.tsx وStoryComposer.spec.tsx (F4) وpublishStory.spec.ts في التطبيق.",
+          "في Beta والمفتاح مفعّل، كمكتب: المحرر › صورة › «ربط إعلان» شقة في السالمية › «قالب» › «شقة للبيع»: العنوان «شقة في السالمية» والشارة «للبيع» › «استخدام القالب»: تعرضه المعاينة مع السعر › انشر. ومن حساب آخر تظهر القصة بالشارة والعنوان والسعر.",
+          "غيّر سعر الإعلان: تعرض شارة القصة السعر الجديد.",
+          "بلا إعلان مرتبط اختر «شقة للبيع»: «اربط إعلاناً أولاً». واختر «عرض خاص»: يعمل بلا إعلان، وبلا سعر.",
+          "عدّل العنوان و«حفظ كقالب» باسم «عروضي»: يظهر تحت «قوالبي» في المرة التالية.",
+          "المفتاح مُطفأ للمشاهد: تظهر القصة نفسها بلا القالب.",
+        ],
+      },
+      updatedIn: "feat/bstories-f4-templates",
+    },
   ],
 };

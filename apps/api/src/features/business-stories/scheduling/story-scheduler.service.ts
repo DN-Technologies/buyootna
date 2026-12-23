@@ -227,6 +227,7 @@ export class StorySchedulerService {
           questionsEnabled: prepared.options.questionsEnabled,
           drop: prepared.drop,
           investment: prepared.options.investment ?? null,
+          overlay: prepared.options.overlay ?? null,
           audience: prepared.audience,
           now,
         });

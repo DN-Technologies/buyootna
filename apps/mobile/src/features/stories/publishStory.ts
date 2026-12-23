@@ -8,6 +8,7 @@ import type {
   ScheduledStory,
   storyScheduleService as StoryScheduleService,
 } from '@/shared/api/storySchedule.service';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 import { t } from '@/shared/i18n';
 
 import type {
@@ -103,6 +104,8 @@ export async function publishStory(
     publishAt?: string;
     // Business Stories E1 «ضمن حملة»
     campaignId?: string;
+    // Business Stories F4 «قالب»
+    overlay?: StoryOverlay;
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
@@ -119,6 +122,7 @@ export async function publishStory(
     ...(details.earlyAccessHours ? { earlyAccessHours: details.earlyAccessHours } : {}),
     ...(details.investment ? { investment: details.investment } : {}),
     ...(details.campaignId ? { campaignId: details.campaignId } : {}),
+    ...(details.overlay ? { overlay: details.overlay } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];

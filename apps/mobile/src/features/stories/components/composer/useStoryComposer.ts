@@ -20,6 +20,7 @@ import { useMatchStory } from '@/features/business-stories/matching/useMatchStor
 import type { PollDraft } from '@/features/business-stories/polls/poll';
 import { usePriceDropStory } from '@/features/business-stories/priceDrop/usePriceDropStory';
 import { SCHEDULE_MIN_LEAD_MS } from '@/features/business-stories/scheduling/schedule';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 import { userService } from '@/shared/api/user.service';
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
@@ -194,6 +195,8 @@ export function useStoryComposer() {
     setAudience((choice) => forListing(choice, id));
     if (id !== propertyId) setInvestment(null);
   };
+  // Business Stories F4 «قالب» (flag on only)
+  const [overlay, setOverlay] = useState<StoryOverlay | null>(null);
   // Business Stories B2 «استطلاع» (flag on only)
   const [poll, setPoll] = useState<PollDraft | null>(null);
   // Business Stories C3 «الأسئلة» open on the story
@@ -405,6 +408,7 @@ export function useStoryComposer() {
       ...(investmentOffer && investment ? { investment } : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
       ...(campaign.campaignId ? { campaignId: campaign.campaignId } : {}),
+      ...(audienceOn && overlay ? { overlay } : {}),
       // Only for a private story (a story for everyone has no one to be early for)
       ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
         ? { earlyAccessHours }
@@ -470,6 +474,18 @@ export function useStoryComposer() {
     investmentOffer,
     investment: investmentOffer ? investment : null,
     setInvestment,
+    overlay: audienceOn ? overlay : null,
+    setOverlay,
+    // F4: the price badge's figure in the preview (the viewer reads it live)
+    linkedPrice: linkedListing && linkedListing.price > 0 ? linkedListing.price : null,
+    // F4: what a template fills its title from
+    templateListing: linkedListing
+      ? {
+          type: linkedListing.categoryLabel ?? linkedListing.type,
+          location: linkedListing.location,
+          area: linkedListing.area,
+        }
+      : null,
     matches,
     trim,
     setTrim,

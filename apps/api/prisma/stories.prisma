@@ -121,6 +121,10 @@ model Story {
   // Business Stories F2: an editor's draft (empty for everything else)
   reviewState       StoryReviewState?
   reviewedByUserId  String?
+  // Business Stories F4 «قالب»: { template, title, tag?, style, showPrice },
+  // drawn by the viewer over the story (decision 9); the price is the
+  // linked listing's, live
+  overlay           Json?
 
   // Feed + cleanup
   @@index([status, expiresAt])

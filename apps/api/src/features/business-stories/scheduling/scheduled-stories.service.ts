@@ -25,6 +25,7 @@ import {
 import { assertEarlyAccess } from '../early-access/early-access';
 import { campaignFor } from '../campaigns/campaign.rules';
 import { investmentOf } from '../investment/investment.rules';
+import { cleanOverlay } from '../templates/template.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
   type RescheduleStoryDto,
@@ -181,6 +182,7 @@ export class ScheduledStoriesService {
       ...(dto.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(dto.priceDrop ? { priceDrop: true } : {}),
       ...(investment ? { investment } : {}),
+      ...(dto.overlay ? { overlay: cleanOverlay(dto.overlay) } : {}),
       ...(dto.earlyAccessHours
         ? { earlyAccessHours: dto.earlyAccessHours }
         : {}),

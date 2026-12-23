@@ -121,6 +121,32 @@ describe('StoriesService: publishing', () => {
       });
     });
 
+    it('F4: a template is stored cleaned with the story', async () => {
+      await service.publish(
+        STORY,
+        AUTHOR,
+        {
+          overlay: {
+            template: 'special-offer',
+            title: '  عرض لفترة محدودة ',
+            tag: ' ',
+            style: 'red',
+            showPrice: false,
+          },
+        },
+        NOW,
+      );
+      expect(
+        callArg<{ data: Record<string, unknown> }>(prisma.story.updateMany).data
+          .overlay,
+      ).toEqual({
+        template: 'special-offer',
+        title: 'عرض لفترة محدودة',
+        style: 'red',
+        showPrice: false,
+      });
+    });
+
     it('an empty caption is stored as none', async () => {
       await service.publish(STORY, AUTHOR, { caption: '   ' }, NOW);
       expect(

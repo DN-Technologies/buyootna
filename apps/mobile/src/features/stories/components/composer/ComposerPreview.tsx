@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import TemplateOverlay from '@/features/business-stories/templates/TemplateOverlay';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 import { t } from '@/shared/i18n';
 
 import type { StoryMedia } from '../../publishStory';
@@ -64,6 +66,10 @@ export interface ComposerPreviewProps {
   investment?: ComposerChipsProps['investment'];
   // Business Stories E1 «ضمن حملة» (flag on only)
   campaign?: ComposerChipsProps['campaign'];
+  // Business Stories F4 «قالب» (flag on only): its chip, and the template
+  // drawn over the preview as viewers will see it
+  template?: ComposerChipsProps['template'];
+  overlay?: { value: StoryOverlay; price: number | null } | null;
 }
 
 /**
@@ -104,6 +110,8 @@ export default function ComposerPreview({
   earlyAccess,
   investment,
   campaign,
+  template,
+  overlay,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -150,6 +158,12 @@ export default function ComposerPreview({
         scheduled={!!schedule}
       />
 
+      {overlay ? (
+        <View className="px-[16px] pt-[12px]" pointerEvents="none">
+          <TemplateOverlay overlay={overlay.value} price={overlay.price} />
+        </View>
+      ) : null}
+
       <View className="flex-1" pointerEvents="none" />
 
       <LinearGradient
@@ -173,6 +187,7 @@ export default function ComposerPreview({
           earlyAccess={earlyAccess}
           investment={investment}
           campaign={campaign}
+          template={template}
         />
         <ComposerBottomBar
           busy={busy}

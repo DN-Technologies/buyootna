@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BUSINESS_STORIES_FLAG } from '../business-stories/business-stories.flag';
 import { investmentYield } from '../business-stories/investment/investment.rules';
+import type { StoryOverlay } from '../business-stories/templates/template.rules';
 import { FeatureFlagsService } from '../feature-flags/feature-flags.service';
 import type { StoryPropertyLinkDto } from './dto/story-response.dto';
 
@@ -32,6 +34,7 @@ export class StoryListingCardsService {
       return answer;
     }
     await this.fillClosed(answer);
+    await this.fillOverlays(answer);
     const links = collectPropertyLinks(answer).filter((link) => !link.closed);
     if (links.length === 0) return answer;
 
@@ -56,6 +59,28 @@ export class StoryListingCardsService {
     await this.fillPriceDrops(answer, now);
     await this.fillInvestments(answer);
     return answer;
+  }
+
+  /**
+   * F4 «قالب»: the template drawn over each story that has one (one query
+   * for the whole answer). Flag off: never sent.
+   */
+  private async fillOverlays(answer: unknown): Promise<void> {
+    const stories = collectStories(answer);
+    if (stories.length === 0) return;
+    const rows = await this.prisma.story.findMany({
+      where: {
+        id: { in: [...new Set(stories.map((s) => s.id))] },
+        overlay: { not: Prisma.DbNull },
+      },
+      select: { id: true, overlay: true },
+    });
+    if (rows.length === 0) return;
+    const byId = new Map(rows.map((r) => [r.id, r.overlay]));
+    for (const story of stories) {
+      const overlay = byId.get(story.id);
+      if (overlay) story.overlay = overlay as unknown as StoryOverlay;
+    }
   }
 
   /**
@@ -162,6 +187,7 @@ interface StoryNode {
   id: string;
   expiresAt: string;
   property: StoryPropertyLinkDto | null;
+  overlay?: StoryOverlay;
 }
 
 /** Every story in an answer, whatever its nesting. */

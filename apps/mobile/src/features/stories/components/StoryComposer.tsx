@@ -30,6 +30,7 @@ import { POLL_TEXT } from '@/features/business-stories/polls/strings';
 import { whenLabel } from '@/features/business-stories/scheduling/schedule';
 import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
+import TemplateSheet from '@/features/business-stories/templates/TemplateSheet';
 import RadioSelectionSheet from '@/shared/components/profile/RadioSelectionSheet';
 import { t } from '@/shared/i18n';
 
@@ -55,6 +56,7 @@ export default function StoryComposer() {
   const scheduleSheet = useRef<BottomSheetModal>(null);
   const earlyAccessSheet = useRef<BottomSheetModal>(null);
   const investmentSheet = useRef<BottomSheetModal>(null);
+  const templateSheet = useRef<BottomSheetModal>(null);
   const campaignSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
@@ -145,6 +147,18 @@ export default function StoryComposer() {
                       onClear: c.campaign.clear,
                     }
                   : null,
+                // F4 «قالب»: always offered
+                template: {
+                  label: c.overlay
+                    ? t('storyTemplates.chipOn', { title: c.overlay.title })
+                    : t('storyTemplates.chipOff'),
+                  on: !!c.overlay,
+                  onPress: () => templateSheet.current?.present(),
+                  onClear: () => c.setOverlay(null),
+                },
+                overlay: c.overlay
+                  ? { value: c.overlay, price: c.linkedPrice }
+                  : null,
                 // B8: offered once a sale ad is linked
                 investment: c.investmentOffer
                   ? {
@@ -194,6 +208,14 @@ export default function StoryComposer() {
           found={c.matches.found}
           picked={c.matches.picked}
           onDone={c.matches.pick}
+        />
+      )}
+      {c.audienceOn && (
+        <TemplateSheet
+          ref={templateSheet}
+          value={c.overlay}
+          onChange={c.setOverlay}
+          listing={c.templateListing}
         />
       )}
       {c.audienceOn && <PollEditorSheet ref={pollSheet} value={c.poll} onChange={c.setPoll} />}

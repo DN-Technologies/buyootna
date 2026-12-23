@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { type Animated, View } from 'react-native';
 
 import EarlyAccessBadge from '@/features/business-stories/earlyAccess/EarlyAccessBadge';
+import TemplateOverlay from '@/features/business-stories/templates/TemplateOverlay';
 
 import type { StoryAuthorStories, ViewerStory } from '../types';
 import StoryHeader from './StoryHeader';
@@ -55,6 +56,12 @@ export default function StoryViewerTop({
           onOptions={onOptions}
         />
         <EarlyAccessBadge publicAt={story.publicAt} isMine={isMine} />
+        {story.overlay ? (
+          <TemplateOverlay
+            overlay={story.overlay}
+            price={story.property && !story.property.closed ? story.property.price : null}
+          />
+        ) : null}
       </View>
     </LinearGradient>
   );

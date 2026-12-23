@@ -96,6 +96,28 @@ jest.mock('@/shared/api/listingMatches.service', () => ({
 jest.mock('@/shared/api/storyListings.service', () => ({
   storyListingsService: { priceDrop: jest.fn() },
 }));
+// Business Stories F4 «قالب»: the API's built-in list
+jest.mock('@/shared/api/templates.service', () => ({
+  templatesService: {
+    list: () =>
+      Promise.resolve({
+        builtIn: [
+          {
+            key: 'apartment-sale',
+            name: { ar: 'شقة للبيع', en: 'Apartment for sale' },
+            tag: { ar: 'للبيع', en: 'For sale' },
+            title: { ar: 'شقة في {{location}}', en: 'Apartment in {{location}}' },
+            style: 'navy',
+            needsListing: true,
+            showPrice: true,
+          },
+        ],
+        mine: [],
+      }),
+    save: jest.fn(),
+    remove: jest.fn(),
+  },
+}));
 const mockCampaigns = { list: jest.fn() };
 jest.mock('@/shared/api/campaigns.service', () => ({
   campaignsService: { list: (...a: unknown[]) => mockCampaigns.list(...a) },
@@ -532,6 +554,51 @@ describe('StoryComposer', () => {
   });
 
   // Business Stories B8 «فرصة استثمارية»
+  describe('F4 templates', () => {
+    beforeEach(() => {
+      mockStoriesOn = true;
+      (userService.getUserProperties as jest.Mock).mockResolvedValue([
+        { id: 'p1', location: 'السالمية', categoryLabel: 'شقة', listingType: 'SALE', images: [], price: 90000, area: 120 },
+      ]);
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      useStoryUploadStore.getState().discard();
+    });
+
+    it('a template filled from the linked ad shows on the preview and goes with the story', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await waitFor(() => expect(screen.getByText('شقة · السالمية')).toBeTruthy());
+      await act(async () => {
+        await fireEvent.press(screen.getByText('شقة · السالمية'));
+      });
+      await act(async () => {
+        await fireEvent.press(await screen.findByTestId('template-apartment-sale'));
+      });
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('template-done'));
+      });
+      expect(screen.getByTestId('story-template-overlay')).toBeTruthy();
+      expect(screen.getByText('قالب: شقة في السالمية')).toBeTruthy();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({
+        propertyId: 'p1',
+        overlay: { template: 'apartment-sale', title: 'شقة في السالمية', tag: 'للبيع', style: 'navy', showPrice: true },
+      });
+    });
+
+    it('flag off: no template chip', async () => {
+      mockStoriesOn = false;
+      const screen = await renderComposer();
+      await pick(screen);
+      expect(screen.queryByTestId('composer-template-chip')).toBeNull();
+    });
+  });
+
   describe('investment figures', () => {
     beforeEach(() => {
       mockStoriesOn = true;

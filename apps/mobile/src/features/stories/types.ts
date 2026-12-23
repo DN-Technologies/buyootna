@@ -1,6 +1,6 @@
 // The Stories API's shapes (apps/api/src/features/stories/dto)
-
 import type { InvestmentFigures } from '@/features/business-stories/investment/investment';
+import type { StoryOverlay } from '@/shared/api/templates.service';
 
 export type StoryAuthorType = 'COMPANY' | 'OFFICE';
 
@@ -59,6 +59,8 @@ export interface ViewerStory {
   // Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up
   // for everyone then («حصري لك» for its members until then)
   publicAt?: string;
+  // Business Stories F4 «قالب», drawn over the story (flag on only)
+  overlay?: StoryOverlay;
 }
 
 export interface StoryAuthorStories {

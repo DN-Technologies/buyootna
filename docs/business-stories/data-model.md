@@ -193,6 +193,8 @@ model StoryTemplate { id String @id @default(uuid()); businessIdentityId String?
 // businessIdentityId null = built-in
 ```
 
+Built in F4 (migration `20261224140000_story_templates`): `Story.overlay Json?` as `{ template, title, tag?, style, showPrice }` (no price stored: it is the listing's, live); `StoryTemplate { id, businessIdentityId (Cascade), name (40), overlay, createdAt }` for «قوالبي» only; the built-ins are data in the API (`templates.data.ts`, decision 121), not rows. `chapters` came with B4.
+
 ### F3 Scheduling (built, migration `20261220220000_scheduled_stories`)
 ```prisma
 // StoryStatus gains SCHEDULED; NotificationType gains STORY_SCHEDULE_FAILED

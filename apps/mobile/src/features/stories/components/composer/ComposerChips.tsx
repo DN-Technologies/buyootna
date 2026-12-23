@@ -32,6 +32,8 @@ export interface ComposerChipsProps {
   earlyAccess?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
   // B8: «فرصة استثمارية» on a linked sale ad; opens the rent, ✕ = none
   investment?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
+  // Business Stories F4 «قالب»
+  template?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
   // E1 «ضمن حملة: …» once the business has a campaign; ✕ = none
   campaign?: { label: string; on: boolean; onPress: () => void; onClear: () => void } | null;
 }
@@ -58,6 +60,7 @@ export default function ComposerChips({
   schedule,
   earlyAccess,
   investment,
+  template,
   campaign,
 }: ComposerChipsProps) {
   return (
@@ -164,6 +167,24 @@ export default function ComposerChips({
                   testID: 'composer-investment-clear',
                   label: INVESTMENT_TEXT.remove,
                   onPress: investment.onClear,
+                },
+              }
+            : {})}
+        />
+      )}
+      {template && (
+        <ComposerChip
+          testID="composer-template-chip"
+          icon="layout"
+          label={template.label}
+          onPress={template.onPress}
+          disabled={busy}
+          {...(template.on
+            ? {
+                onRemove: {
+                  testID: 'composer-template-clear',
+                  label: t('storyTemplates.remove'),
+                  onPress: template.onClear,
                 },
               }
             : {})}

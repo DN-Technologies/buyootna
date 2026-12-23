@@ -125,6 +125,10 @@ export class ViewerStoryDto {
   @ApiProperty()
   id: string;
 
+  // Business Stories F4, flag on only: «قالب» over the story
+  @ApiPropertyOptional({ type: () => StoryOverlayViewDto })
+  overlay?: StoryOverlayViewDto;
+
   @ApiProperty({ enum: ['IMAGE', 'VIDEO'] })
   mediaType: 'IMAGE' | 'VIDEO';
 
@@ -166,6 +170,24 @@ export class ViewerStoryDto {
       'Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up for everyone at this time',
   })
   publicAt?: string;
+}
+
+/** Business Stories F4: the template drawn over a story (flag on only). */
+export class StoryOverlayViewDto {
+  @ApiProperty()
+  template: string;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiPropertyOptional()
+  tag?: string;
+
+  @ApiProperty({ enum: ['navy', 'gold', 'red', 'green'] })
+  style: 'navy' | 'gold' | 'red' | 'green';
+
+  @ApiProperty({ description: "Show the linked listing's live price" })
+  showPrice: boolean;
 }
 
 export class AuthorStoryDto extends ViewerStoryDto {

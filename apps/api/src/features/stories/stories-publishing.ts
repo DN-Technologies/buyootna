@@ -13,6 +13,10 @@ import {
 } from '../business-stories/early-access/early-access';
 import { campaignFor } from '../business-stories/campaigns/campaign.rules';
 import { investmentOf } from '../business-stories/investment/investment.rules';
+import {
+  cleanOverlay,
+  type StoryOverlay,
+} from '../business-stories/templates/template.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
   assertMatchForListing,
@@ -254,6 +258,8 @@ export class StoriesPublishing {
       : null;
     // B8: the price is the ad's own; only the rent is the author's
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // F4: the template's text, through the content filter
+    const overlay = dto.overlay ? cleanOverlay(dto.overlay) : null;
     // E1: one of its own campaigns, not archived
     const campaignId =
       (await campaignFor(this.prisma, dto.campaignId, identityId))?.id ?? null;
@@ -297,6 +303,7 @@ export class StoriesPublishing {
         questionsEnabled: dto.questionsEnabled,
         drop,
         investment,
+        overlay,
         campaignId,
         audience,
         now,
@@ -306,7 +313,7 @@ export class StoriesPublishing {
         await addPublicCopy(tx, this.media, {
           originalId: id,
           hours: dto.earlyAccessHours,
-          choices: { ...dto, investment },
+          choices: { ...dto, investment, overlay },
           now,
         });
       }
@@ -474,6 +481,8 @@ export async function activateStory(
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
     investment?: { annualRent: number } | null;
+    // F4: the template drawn over it (already cleaned)
+    overlay?: StoryOverlay | null;
     // E1: the campaign it is part of (a scheduled story already has it)
     campaignId?: string | null;
     audience: ResolvedAudience | null;
@@ -500,6 +509,9 @@ export async function activateStory(
       propertyId: p.propertyId ?? null,
       ...(p.questionsEnabled ? { questionsEnabled: true } : {}),
       ...(p.campaignId ? { campaignId: p.campaignId } : {}),
+      ...(p.overlay
+        ? { overlay: p.overlay as unknown as Prisma.InputJsonValue }
+        : {}),
       ...(audience
         ? { audience: audience.audience, audienceSpec: audience.spec }
         : {}),

@@ -1,3 +1,4 @@
+import type { StoryOverlay } from '../templates/template.rules';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsISO8601 } from 'class-validator';
 
@@ -37,6 +38,8 @@ export interface ScheduleOptions {
   // B8: the rent a year, worked out when scheduled (the ad is checked again
   // at publish: still the author's live sale ad)
   investment?: { annualRent: number };
+  // F4: the template drawn over it (cleaned when scheduled)
+  overlay?: StoryOverlay;
   // B7: when it goes live, a public copy is added for this many hours later
   earlyAccessHours?: PublishStoryDto['earlyAccessHours'];
 }
