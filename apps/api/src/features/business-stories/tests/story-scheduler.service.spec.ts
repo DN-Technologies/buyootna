@@ -435,6 +435,8 @@ describe('StorySchedulerService.tick (F3)', () => {
     expect(sql).toContain('UPDATE "StorySchedule"');
     expect(sql).toContain("s.status = 'SCHEDULED'");
     expect(sql).toContain('FOR UPDATE OF due SKIP LOCKED');
+    // E3: a paused campaign's stories wait
+    expect(sql).toContain('s."campaignPausedAt" IS NULL');
     expect(sql).toContain('"claimedUntil" IS NULL OR');
   });
 });

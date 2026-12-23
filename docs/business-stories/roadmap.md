@@ -108,10 +108,12 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☐ Template table + built-ins · ☐ gallery · ☐ auto-fill from listing · ☐ save custom · ☐ tests · ☐ QA · ☐ owner: template list
 
 ### 23 · E1 Campaigns
-- ☐ Campaign CRUD · ☐ story → campaign · ☐ screens · ☐ tests · ☐ QA
+- ☑ Campaign CRUD (DRAFT only) · ☑ story → campaign (`Story.campaignId`, publish, schedule, B7 copy) · ☑ studio row + list + editor with «القصص» · ☑ «ضمن حملة» chip (starts from the campaign's audience) · ☑ tests · ☑ QA (decisions 91–95)
+- Not in E1: status changes (E3), «الأداء» (E2), collections (F5), opening a campaign's story from its screen
 
 ### 24 · E3 Campaign management
-- ☐ State machine + cron · ☐ pause hides stories · ☐ actions UI · ☐ tests · ☐ QA
+- ☑ State machine (`campaign-states.ts`) + cron every minute · ☑ pause hides its stories from everyone but the author and holds its scheduled ones (`Story.campaignPausedAt`) · ☑ status panel + actions on the campaign screen, paused banner, archived read only · ☑ `CAMPAIGN_UPDATE` on automatic start / end · ☑ tests · ☑ QA (decisions 96–100)
+- Not in E3: going back from SCHEDULED to DRAFT, a «تمت إعادة النشر» notice for stories held while paused
 
 ### 25 · E2 Campaign analytics
 - ☐ Daily rollup cron · ☐ campaign stats API · ☐ performance tab · ☐ tests · ☐ QA

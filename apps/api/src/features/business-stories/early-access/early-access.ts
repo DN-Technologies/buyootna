@@ -86,6 +86,8 @@ export async function addPublicCopy(
       height: true,
       durationMs: true,
       caption: true,
+      // E1: the copy is part of the same campaign
+      campaignId: true,
     },
   });
   const copyId = randomUUID();
@@ -130,6 +132,7 @@ export async function addPublicCopy(
       height: original.height,
       durationMs: original.durationMs,
       caption: original.caption,
+      campaignId: original.campaignId,
       publishAt: publicAt,
       expiresAt: publicAt,
       earlyAccessOfId: p.originalId,

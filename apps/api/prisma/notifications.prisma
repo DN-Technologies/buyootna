@@ -34,6 +34,8 @@ enum NotificationType {
   // Business Stories F3: a scheduled story couldn't be published (why in
   // its body)
   STORY_SCHEDULE_FAILED
+  // Business Stories E3: a campaign started or ended on its own (its dates)
+  CAMPAIGN_UPDATE
   // An office's live ads that end within days («اقتراب انتهاء الإعلان»)
   AD_EXPIRING
 }

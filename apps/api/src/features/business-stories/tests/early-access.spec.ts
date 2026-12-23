@@ -142,6 +142,23 @@ describe('B7: the public copy', () => {
     });
   });
 
+  it("the copy is part of its original's campaign (E1)", async () => {
+    const tx = copyTx();
+    tx.story.update.mockResolvedValue({ ...original, campaignId: 'cmp1' });
+    await addPublicCopy(tx as unknown as Prisma.TransactionClient, media, {
+      originalId: 'st1',
+      hours: 24,
+      choices: {},
+      now: NOW,
+    });
+    expect(
+      callArg<{ select: Record<string, unknown> }>(tx.story.update).select,
+    ).toMatchObject({ campaignId: true });
+    expect(
+      callArg<{ data: Record<string, unknown> }>(tx.story.create).data,
+    ).toMatchObject({ campaignId: 'cmp1' });
+  });
+
   it('a photo has no poster; an ad that was not live is not required to be', async () => {
     const tx = copyTx();
     tx.story.update.mockResolvedValue({ ...original, posterKey: null });

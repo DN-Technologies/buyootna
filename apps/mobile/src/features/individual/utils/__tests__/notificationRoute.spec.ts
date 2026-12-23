@@ -46,6 +46,15 @@ describe('getNotificationRoute', () => {
     expect(opensAsPersona('STORY_SCHEDULE_FAILED')).toBe(true);
   });
 
+  it('a campaign started or ended on its own (E3): the campaign, as that business', () => {
+    const notice = notification({
+      type: 'CAMPAIGN_UPDATE',
+      data: { route: '/campaign/cmp1' },
+    });
+    expect(getNotificationRoute(notice)).toBe('/campaign/cmp1');
+    expect(opensAsPersona('CAMPAIGN_UPDATE')).toBe(true);
+  });
+
   it.each([
     ['their client page', '/company-client/c1'],
     ['what they shared, to add or ignore', '/shared-preferences/cust'],
