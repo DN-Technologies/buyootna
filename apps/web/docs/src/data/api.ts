@@ -3194,6 +3194,39 @@ export const api: DocSection = {
       updatedIn: "feat/i18n-wallet-plans",
     },
     {
+      id: "api-faq-in-app-language",
+      title: {
+        en: "Frequently asked questions in the app's language",
+        ar: "الأسئلة الشائعة بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads «Frequently asked questions» (GET /faq) in English: each saved question and answer is matched on its Arabic text in src/i18n faq.json. A question added later with no English yet (there's no admin FAQ screen today) stays as saved. Arabic and older apps are unchanged. No schema change.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي «الأسئلة الشائعة» (GET /faq) بالإنجليزية: يُطابَق كل سؤال وجواب محفوظ بنصه العربي في src/i18n faq.json. والسؤال الذي يُضاف لاحقاً بلا ترجمة (لا توجد شاشة أسئلة في لوحة المشرف اليوم) يبقى كما حُفظ. والتطبيقات العربية والقديمة دون تغيير. بلا تغيير في قاعدة البيانات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, the FAQ screen shows the five questions and answers in English.",
+          "In Arabic, it shows them exactly as before.",
+        ],
+        ar: [
+          "بالإنجليزية تُظهر شاشة الأسئلة الشائعة الأسئلة الخمسة وأجوبتها بالإنجليزية.",
+          "وبالعربية تُظهرها كما كانت تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: open «Frequently asked questions» in English, then in Arabic.",
+          "Automated: faq.service.spec (reads the seed's texts and checks each has English).",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: افتح «الأسئلة الشائعة» بالإنجليزية ثم بالعربية.",
+          "آلياً: faq.service.spec (يقرأ نصوص البذرة ويتحقق أن لكلٍّ منها ترجمة).",
+        ],
+      },
+      updatedIn: "feat/i18n-faq",
+    },
+    {
       id: "api-messages-in-app-language-business-stories",
       title: {
         en: "API messages in the app's language: business stories",
