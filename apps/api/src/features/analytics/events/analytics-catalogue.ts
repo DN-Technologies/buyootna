@@ -6,7 +6,7 @@
  * id, a bounded number or a short code matching a strict pattern, so a
  * message, a search term, a name, a phone number or an email can't be
  * sent. The app keeps a copy of the names (apps/mobile
- * src/lib/analytics/catalogue.ts); analytics-catalogue.spec.ts checks the
+ * src/shared/analytics/catalogue.ts); analytics-catalogue.spec.ts checks the
  * two lists match.
  */
 
