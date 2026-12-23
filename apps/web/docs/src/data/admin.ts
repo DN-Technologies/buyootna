@@ -1912,5 +1912,44 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-safe-exports",
     },
+    {
+      id: "admin-executive-overview-v2",
+      title: {
+        en: "Dashboard v2: needs attention, six cards with a compare period, active users, revenue by product, lifecycle",
+        ar: "لوحة التحكم 2: ما يحتاج انتباهك، وست بطاقات مع المقارنة، والحسابات النشطة، والإيرادات حسب المنتج، ودورة حياة المستخدمين",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P1-1. With the admin-v2-overview flag on for the admin, «لوحة التحكم» opens with: a «يحتاج انتباهك» strip (verification requests waiting, reports waiting over 12 hours, each a link; failed jobs, failed payments and alerts show «قريباً» until P1-6 / P2 add their data); six cards (daily active accounts on average, monthly active, new accounts, live ads, chats started, revenue), each with an ⓘ giving its definition and source, against the same number of days just before («جديد» when there was nothing before, never 0%); active accounts per day with a 7-day mean; revenue by product (ad plans, featured ads, company subscriptions, other) over 12 Kuwait months; and weekly lifecycle (new, returning, resurrecting, dormant; Saturday weeks, provisional D9). Ranges: 7, 28 or 90 complete Kuwait days, comparison on or off. The numbers come from a new nightly rollup (MetricDaily, 03:30 Kuwait and 30 seconds after the API starts) that rebuilds the last 3 days, fills any missing day of the last 400 from the existing tables, and takes the live-ads count once a night. Internal accounts (admins, App Store review, QA numbers) are left out. The queues and registrations below are unchanged; with the flag off the old dashboard shows.",
+        ar: "خطة المشرف العام P1-1. حين يكون العلم admin-v2-overview مفعّلاً للمشرف، تبدأ «لوحة التحكم» بـ: شريط «يحتاج انتباهك» (طلبات التوثيق المنتظرة، والبلاغات المنتظرة أكثر من 12 ساعة، وكل منها رابط؛ وتظهر المهام الفاشلة والمدفوعات الفاشلة والتنبيهات «قريباً» حتى تضيف P1-6 / P2 بياناتها)؛ وست بطاقات (متوسط الحسابات النشطة يومياً، والنشطة شهرياً، والحسابات الجديدة، والإعلانات المنشورة، والمحادثات التي بدأت، والإيرادات)، لكل منها ⓘ بتعريفها ومصدرها، مقارنةً بالعدد نفسه من الأيام قبلها مباشرة («جديد» حين لم يكن هناك شيء قبلها، ولا 0% أبداً)؛ والحسابات النشطة يومياً مع متوسط 7 أيام؛ والإيرادات حسب المنتج (باقات الإعلانات، وتمييز الإعلانات، واشتراكات الشركات، وأخرى) على 12 شهراً بتوقيت الكويت؛ ودورة الحياة أسبوعياً (جدد، وعائدون، ومستعادون، وخاملون؛ الأسبوع من السبت، D9 مؤقت). المدد: 7 أو 28 أو 90 يوماً كاملة بتوقيت الكويت، مع المقارنة أو دونها. والأرقام من تجميع ليلي جديد (MetricDaily، الساعة 3:30 بتوقيت الكويت وبعد تشغيل الخادم بنصف دقيقة) يعيد بناء آخر 3 أيام، ويملأ أي يوم ناقص من آخر 400 من الجداول الموجودة، ويلتقط عدد الإعلانات المنشورة مرة كل ليلة. والحسابات الداخلية (المشرفون، وحسابات مراجعة App Store، وأرقام الاختبار) مستبعدة. والقوائم والتسجيلات أسفلها كما هي؛ ومع إيقاف العلم تظهر اللوحة القديمة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Every card has its definition and source (ⓘ).",
+          "The compare period is the same number of days just before; turning it off removes the badges.",
+          "Totals match a manual SQL check on dev: revenue equals paid invoices by paidAt in Kuwait days; new accounts equal accounts created in the range.",
+          "With admin-v2-overview off, the dashboard is exactly as before.",
+        ],
+        ar: [
+          "لكل بطاقة تعريفها ومصدرها (ⓘ).",
+          "مدة المقارنة هي العدد نفسه من الأيام قبلها مباشرة؛ وإيقافها يزيل الشارات.",
+          "المجاميع تطابق فحصاً يدوياً بـSQL على dev: الإيرادات = الفواتير المدفوعة حسب تاريخ الدفع بأيام الكويت؛ والحسابات الجديدة = المنشأة في المدة.",
+          "مع إيقاف admin-v2-overview تبقى اللوحة كما كانت تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, create the flag admin-v2-overview (TESTERS, your admin account), open «لوحة التحكم», switch 7 / 28 / 90 days and the comparison.",
+          "Compare the revenue card with «الاشتراكات والفواتير» for the same days, and «طلبات توثيق بانتظار المراجعة» with the verifications page.",
+          "Automated: admin-overview.service.spec, metric-rollup.service.spec; verify-overview.db.spec on a throwaway Postgres (hand-counted numbers, Kuwait midnight, admins out, re-run without duplicates).",
+        ],
+        ar: [
+          "على dev أنشئ العلم admin-v2-overview (TESTERS، حسابك المشرف)، وافتح «لوحة التحكم»، وبدّل بين 7 / 28 / 90 يوماً وبين المقارنة وعدمها.",
+          "قارن بطاقة الإيرادات بصفحة «الاشتراكات والفواتير» للأيام نفسها، و«طلبات توثيق بانتظار المراجعة» بصفحة التوثيق.",
+          "آلياً: admin-overview.service.spec وmetric-rollup.service.spec؛ وverify-overview.db.spec على Postgres مؤقت (أرقام محسوبة يدوياً، ومنتصف الليل بتوقيت الكويت، واستبعاد المشرفين، وإعادة التشغيل دون تكرار).",
+        ],
+      },
+      updatedIn: "feat/admin-overview-v2",
+    },
   ],
 };

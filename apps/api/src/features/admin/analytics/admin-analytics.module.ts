@@ -1,12 +1,15 @@
 import { Module } from '@nestjs/common';
 import { AdminActivityController } from './admin-activity.controller';
 import { AdminActivityService } from './admin-activity.service';
+import { AdminOverviewController } from './overview/admin-overview.controller';
+import { AdminOverviewService } from './overview/admin-overview.service';
+import { MetricRollupService } from './overview/metric-rollup.service';
 
 // Read-only usage numbers for the admin (super-admin plan, C2
 // admin/analytics/). Every controller here uses AdminApi(), so it gets the
 // admin guard (and the permission guard once that is added inside it).
 @Module({
-  controllers: [AdminActivityController],
-  providers: [AdminActivityService],
+  controllers: [AdminActivityController, AdminOverviewController],
+  providers: [AdminActivityService, AdminOverviewService, MetricRollupService],
 })
 export class AdminAnalyticsModule {}
