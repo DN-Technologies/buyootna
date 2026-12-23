@@ -21,6 +21,7 @@ import {
   type Window,
 } from './viewing-slots';
 import type { SetViewingAvailabilityDto } from './viewings.dto';
+import { noteCampaignAction } from '../campaigns/campaign-stats';
 
 export const VIEWINGS_TEXT = {
   notFound: 'القصة غير موجودة',
@@ -196,6 +197,7 @@ export class ViewingsService {
         to: 'VIEWING_REQUESTED',
         sourceEventId: event.id,
       });
+      await noteCampaignAction(tx, storyId, actor.identityId, now);
     });
     return { conversationId: conversation.id, scheduledAt: at.toISOString() };
   }

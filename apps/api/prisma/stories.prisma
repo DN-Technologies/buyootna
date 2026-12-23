@@ -104,6 +104,13 @@ model Story {
   highlightItems   StoryHighlightItem[]
   // Chat messages sent as a reply to it
   chatReplies      Message[]
+  // Business Stories E1: the campaign it is part of (unlinked when that is
+  // deleted)
+  campaignId       String?
+  campaign         Campaign?             @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  // Business Stories E3: set while its campaign is paused. Only its author
+  // sees it then (stories.visibility.ts), and the scheduler holds it
+  campaignPausedAt DateTime?
 
   // Feed + cleanup
   @@index([status, expiresAt])
@@ -111,6 +118,8 @@ model Story {
   @@index([identityId, status, expiresAt])
   // F3: the scheduler's due stories
   @@index([status, publishAt])
+  // E1: a campaign's stories
+  @@index([campaignId])
 }
 
 // One view per viewer profile and story; the first one is kept

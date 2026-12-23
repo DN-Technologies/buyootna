@@ -31,6 +31,8 @@ type Details = {
   investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
   // Business Stories F3 «جدولة»: published then by the server (ISO)
   publishAt?: string;
+  // Business Stories E1 «ضمن حملة»
+  campaignId?: string;
 };
 
 export interface PendingStoryPost {

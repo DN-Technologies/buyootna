@@ -1,5 +1,6 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useFocusEffect } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -11,6 +12,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { openCampaigns } from '@/features/business-stories/campaigns/campaign';
+import StudioCampaignsRow from '@/features/business-stories/campaigns/StudioCampaignsRow';
+import { useCampaigns } from '@/features/business-stories/campaigns/useCampaigns';
 import ScheduledStorySheet from '@/features/business-stories/scheduling/ScheduledStorySheet';
 import ScheduleSheet from '@/features/business-stories/scheduling/ScheduleSheet';
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
@@ -43,6 +47,7 @@ import StudioSection from './StudioSection';
  */
 export default function StoryStudio() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const identityId = useAuthStore((s) => s.activeIdentity?.id ?? '');
   const live = useMyStories();
   const highlights = useMyHighlights();
@@ -51,6 +56,9 @@ export default function StoryStudio() {
   // Business Stories F3 «مجدولة» (flag on only)
   const scheduleOn = useFeatureFlag('business-stories');
   const scheduled = useScheduledStories(scheduleOn);
+  // Business Stories E1 «الحملات» (flag on only)
+  const campaigns = useCampaigns(scheduleOn);
+  const shownCampaigns = openCampaigns(campaigns.data ?? []);
   const [openScheduled, setOpenScheduled] = useState<ScheduledStory | null>(null);
   const scheduledSheet = useRef<BottomSheetModal>(null);
   const timeSheet = useRef<BottomSheetModal>(null);
@@ -84,12 +92,16 @@ export default function StoryStudio() {
   const refetchHighlights = highlights.refetch;
   const refetchArchive = archive.refetch;
   const refetchScheduled = scheduled.query.refetch;
+  const refetchCampaigns = campaigns.refetch;
   const refresh = useCallback(() => {
     void refetchLive();
     void refetchHighlights();
     void refetchArchive();
-    if (scheduleOn) void refetchScheduled();
-  }, [refetchLive, refetchHighlights, refetchArchive, refetchScheduled, scheduleOn]);
+    if (scheduleOn) {
+      void refetchScheduled();
+      void refetchCampaigns();
+    }
+  }, [refetchLive, refetchHighlights, refetchArchive, refetchScheduled, refetchCampaigns, scheduleOn]);
   // Fresh after posting a story or editing a highlight
   useFocusEffect(refresh);
 
@@ -136,6 +148,24 @@ export default function StoryStudio() {
                 scheduledSheet.current?.present();
               }}
             />
+          </StudioSection>
+        )}
+
+        {scheduleOn && campaigns.isSuccess && (
+          <StudioSection
+            title={t('storyCampaigns.section')}
+            hint={t('storyCampaigns.sectionHint')}
+            action={
+              shownCampaigns.length
+                ? {
+                    label: t('storyCampaigns.seeAll'),
+                    onPress: () => router.push('/campaigns' as never),
+                    testID: 'studio-campaigns-all',
+                  }
+                : undefined
+            }
+          >
+            <StudioCampaignsRow campaigns={shownCampaigns} />
           </StudioSection>
         )}
 

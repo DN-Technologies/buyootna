@@ -24,6 +24,8 @@ const story = (over: Record<string, unknown> = {}) => ({
 function setup() {
   const prisma = {
     $transaction: jest.fn(),
+    // E2: campaign engagement and lead attribution
+    $executeRaw: jest.fn().mockResolvedValue(0),
     story: { findFirst: jest.fn().mockResolvedValue(story()) },
     storyEvent: {
       findFirst: jest.fn().mockResolvedValue(null),
@@ -90,6 +92,25 @@ describe('InterestService.express (C1)', () => {
     await expect(service.express(actor, STORY, NOW)).rejects.toThrow(
       NotFoundException,
     );
+  });
+
+  it("in a campaign: the actor counts as engaged, the lead it opened is the campaign's (E2)", async () => {
+    const { prisma, service } = setup();
+    await service.express(actor, STORY, NOW);
+    // Both statements key on the story, the actor and the time
+    expect(prisma.$executeRaw).toHaveBeenCalledTimes(2);
+    for (const call of prisma.$executeRaw.mock.calls as unknown[][]) {
+      expect(call.slice(1)).toEqual(
+        expect.arrayContaining([STORY, actor.identityId]),
+      );
+    }
+    const sql = (prisma.$executeRaw.mock.calls as string[][][]).map((c) =>
+      c[0].join('?'),
+    );
+    expect(sql[0]).toContain('INSERT INTO "CampaignViewer"');
+    expect(sql[0]).toContain('COALESCE("CampaignViewer"."engagedAt"');
+    expect(sql[1]).toContain('UPDATE "Lead"');
+    expect(sql[1]).toContain('l."campaignId" IS NULL');
   });
 
   it('records the event, opens a lead for the listing, tells the business', async () => {

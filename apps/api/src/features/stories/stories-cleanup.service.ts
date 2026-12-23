@@ -12,6 +12,7 @@ import {
   STORY_PENDING_GRACE_MS,
   STORY_PREFIX,
 } from './stories.constants';
+import { saveCampaignResults } from '../business-stories/campaigns/campaign-stats';
 
 export interface PurgeResult {
   // Deleted / failed stories whose files were confirmed deleted this run
@@ -121,6 +122,8 @@ export class StoriesCleanupService {
         ]);
         result.kept += batch.length - cleared.size;
         if (cleared.size) {
+          // E2: a campaign story's numbers outlive its row
+          await saveCampaignResults(this.prisma, [...cleared]);
           const { count } = await this.prisma.story.deleteMany({
             where: { id: { in: [...cleared] }, ...dueForPurge(now) },
           });

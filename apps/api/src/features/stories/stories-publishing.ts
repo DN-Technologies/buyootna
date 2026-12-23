@@ -10,6 +10,7 @@ import {
   addPublicCopy,
   assertEarlyAccess,
 } from '../business-stories/early-access/early-access';
+import { campaignFor } from '../business-stories/campaigns/campaign.rules';
 import { investmentOf } from '../business-stories/investment/investment.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
@@ -209,6 +210,9 @@ export class StoriesPublishing {
       : null;
     // B8: the price is the ad's own; only the rent is the author's
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // E1: one of its own campaigns, not archived
+    const campaignId =
+      (await campaignFor(this.prisma, dto.campaignId, identityId))?.id ?? null;
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
@@ -233,6 +237,7 @@ export class StoriesPublishing {
         questionsEnabled: dto.questionsEnabled,
         drop,
         investment,
+        campaignId,
         audience,
         now,
       });
@@ -399,6 +404,8 @@ export async function activateStory(
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
     investment?: { annualRent: number } | null;
+    // E1: the campaign it is part of (a scheduled story already has it)
+    campaignId?: string | null;
     audience: ResolvedAudience | null;
     now: Date;
   },
@@ -420,12 +427,20 @@ export async function activateStory(
       caption: p.caption?.trim() || null,
       propertyId: p.propertyId ?? null,
       ...(p.questionsEnabled ? { questionsEnabled: true } : {}),
+      ...(p.campaignId ? { campaignId: p.campaignId } : {}),
       ...(audience
         ? { audience: audience.audience, audienceSpec: audience.spec }
         : {}),
     },
   });
   if (result.count === 0) return 0;
+  // E3: its campaign was paused meanwhile: held with the rest of it
+  if (p.campaignId) {
+    await tx.story.updateMany({
+      where: { id, campaign: { status: 'PAUSED' } },
+      data: { campaignPausedAt: now },
+    });
+  }
   if (p.poll) {
     await tx.storyPoll.create({
       data: {

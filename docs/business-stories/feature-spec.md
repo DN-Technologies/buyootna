@@ -364,7 +364,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 
 ## Module E — Campaigns
 
-### E1 · Story campaigns
+### E1 · Story campaigns · ✅ Done (decisions 91–95)
 1. E1 · 2. Campaigns (حملات)
 3. Group stories and listings under one marketing effort.
 4. As a biz I create «عروض الشتاء» with listings, audience and dates, and add stories to it.
@@ -381,7 +381,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Stories carry their campaign; campaign shows them.
 16. L · 17. Low.
 
-### E2 · Campaign analytics
+### E2 · Campaign analytics · ✅ Done (decisions 101–105)
 1. E2 · 2. Campaign analytics
 3. Know what a campaign achieved.
 4. As a biz I see reach, views, unique viewers, engagement, inquiries, viewing requests, qualified leads and attributed conversions.
@@ -398,7 +398,7 @@ Every feature's tests include: API unit/service specs, an authorization spec (an
 15. Totals match the sum of stories' numbers; conversions only from leads marked CONVERTED with this campaign.
 16. L · 17. Query cost (rollups).
 
-### E3 · Campaign management
+### E3 · Campaign management · ✅ Done (decisions 96–100)
 1. E3 · 2. Campaign states
 3. Run campaigns over time.
 4. As a biz I schedule, pause, resume, complete and archive.

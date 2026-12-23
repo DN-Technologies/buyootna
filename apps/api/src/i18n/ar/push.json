@@ -57,6 +57,8 @@
     "questionsTitle": "أسئلة جديدة",
     "questionsBody": "{{count}} أسئلة جديدة على قصصك",
     "answeredTitle": "تمت الإجابة على سؤالك",
-    "answeredBody": "أجاب {{business}} على سؤالك في قصته"
+    "answeredBody": "أجاب {{business}} على سؤالك في قصته",
+    "campaignStartedTitle": "بدأت حملتك",
+    "campaignEndedTitle": "انتهت حملتك"
   }
 }

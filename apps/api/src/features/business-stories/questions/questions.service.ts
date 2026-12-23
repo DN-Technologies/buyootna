@@ -10,6 +10,7 @@ import { PrismaService } from '../../../core/prisma/prisma.service';
 import { liveStoryWhere, visibleAuthorFor } from '../../stories/stories.mapper';
 import { storyVisibleWhere } from '../../stories/stories.visibility';
 import { QuestionsNotifier } from './questions.notifier';
+import { noteCampaignAction } from '../campaigns/campaign-stats';
 
 /** Questions a persona may ask on one story per hour (spam guard). */
 export const QUESTIONS_PER_STORY_HOURLY = 5;
@@ -115,6 +116,7 @@ export class QuestionsService {
         },
       }),
     ]);
+    await noteCampaignAction(this.prisma, storyId, actor.identityId, now);
     await this.notifier.asked({
       businessIdentityId: story.identityId,
       businessUserId: story.identity.userId,
