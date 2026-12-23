@@ -12,11 +12,13 @@ import {
   switchIdentity,
   type Identity,
 } from '@/lib/auth'
+import { useT } from '@/i18n/client'
 
+// Message keys
 const TYPE_LABELS: Record<Identity['type'], string> = {
-  INDIVIDUAL: 'فرد',
-  OFFICE: 'مكتب عقاري',
-  COMPANY: 'شركة',
+  INDIVIDUAL: 'lists.accountTypes.individual',
+  OFFICE: 'lists.accountTypes.office',
+  COMPANY: 'lists.accountTypes.company',
 }
 const TYPE_ICONS: Record<Identity['type'], { src: string; size: number }> = {
   INDIVIDUAL: { src: '/landing/type-individual.svg', size: 20 },
@@ -38,6 +40,7 @@ export default function ProfilePickerDialog({
   // Called once the chosen profile is the active one
   onContinue: () => void
 }) {
+  const t = useT()
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const saved = open ? savedProfiles() : null
@@ -54,7 +57,7 @@ export default function ProfilePickerDialog({
       onContinue()
     } catch (err) {
       // Most likely the remembered session has ended
-      setError(errorMessage(err, 'انتهت الجلسة المحفوظة. سجّل الدخول من جديد.'))
+      setError(errorMessage(err, t('auth.picker.expired')))
     } finally {
       setBusyId(null)
     }
@@ -74,15 +77,15 @@ export default function ProfilePickerDialog({
               id="profile-picker-title"
               className="text-lg leading-[1.2] font-bold text-ink"
             >
-              اختر الملف الشخصي
+              {t('auth.picker.title')}
             </h2>
             <p className="text-sm leading-normal font-medium tracking-[-0.408px] text-muted">
-              تابع بأحد ملفاتك المحفوظة على هذا المتصفح، أو أضف حساباً جديداً.
+              {t('auth.picker.text')}
             </p>
           </div>
           <button
             type="button"
-            aria-label="إغلاق"
+            aria-label={t('common.close')}
             onClick={onClose}
             className="rounded-lg p-2.5"
           >
@@ -116,7 +119,7 @@ export default function ProfilePickerDialog({
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.3]">
                   <span className="truncate text-base font-medium text-ink">
-                    {identityName(identity) || 'حسابي'}
+                    {identityName(identity) || t('common.myAccount')}
                   </span>
                   <span
                     dir="ltr"
@@ -126,7 +129,7 @@ export default function ProfilePickerDialog({
                   </span>
                 </span>
                 <span className="flex h-5.5 shrink-0 items-center rounded-2xl bg-tag px-3 text-sm tracking-[-0.408px] text-ink">
-                  {busyId === identity.id ? '…' : TYPE_LABELS[identity.type]}
+                  {busyId === identity.id ? '…' : t(TYPE_LABELS[identity.type])}
                 </span>
               </button>
             )
@@ -147,7 +150,7 @@ export default function ProfilePickerDialog({
           className="flex h-12 w-full items-center justify-center gap-2 rounded-3xl border border-brand bg-white text-sm font-bold tracking-[-0.408px] text-brand transition hover:bg-surface"
         >
           <Image src="/landing/auth-plus.svg" alt="" width={16} height={16} />
-          اضافة حساب جديد
+          {t('auth.picker.add')}
         </button>
       </div>
     </Modal>

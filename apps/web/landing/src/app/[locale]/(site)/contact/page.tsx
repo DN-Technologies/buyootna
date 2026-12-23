@@ -4,11 +4,14 @@ import type { ReactNode } from 'react'
 
 import PageHeader from '@/components/layout/PageHeader'
 import { CONTACT } from '@/lib/siteLinks'
+import { getT } from '@/i18n/server'
 
-export const metadata: Metadata = {
-  title: 'تواصل معنا — بيوتنا',
-  description:
-    'تواصل مع فريق بيوتنا عبر الهاتف أو واتساب أو البريد الالكتروني.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT()
+  return {
+    title: t('meta.contact.title'),
+    description: t('meta.contact.description'),
+  }
 }
 
 // The brand marks come from the design as separate coloured pieces, placed
@@ -66,29 +69,30 @@ const CHANNELS: {
   tile: ReactNode
 }[] = [
   {
-    label: 'رقم الدعم',
+    label: 'pages.contact.support',
     value: CONTACT.phone,
     href: `tel:${CONTACT.phone}`,
     tile: CallTile,
   },
   {
-    label: 'واتساب',
+    label: 'pages.contact.whatsapp',
     value: CONTACT.whatsapp,
     href: `https://wa.me/965${CONTACT.whatsapp}`,
     tile: WhatsAppTile,
   },
   {
-    label: 'البريد الالكتروني',
+    label: 'pages.contact.email',
     value: CONTACT.supportEmail,
     href: `mailto:${CONTACT.supportEmail}`,
     tile: MailTile,
   },
 ]
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getT()
   return (
     <>
-      <PageHeader title="تواصل معنا" />
+      <PageHeader title={t('pages.contact.title')} />
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-5 pt-4 pb-24 md:px-9">
         <section className="flex flex-col gap-6">
           <Image
@@ -98,14 +102,13 @@ export default function ContactPage() {
             height={82}
           />
           <p className="text-base leading-normal font-medium tracking-[-0.408px] text-ink">
-            لا تتردد في الاتصال بنا، سواء كان لديك اقتراح لتحسين خدماتنا، أو
-            شكوى ترغب في مناقشتها، أو مشكلة تحتاج إلى حل.
+            {t('pages.contact.intro')}
           </p>
         </section>
 
         <section className="flex flex-col gap-4">
           <h2 className="text-base font-semibold tracking-[0.32px] text-ink">
-            معلومات التواصل
+            {t('pages.contact.info')}
           </h2>
           <div className="grid gap-2 md:grid-cols-3">
             {CHANNELS.map((channel) => (
@@ -118,7 +121,7 @@ export default function ContactPage() {
                   {channel.tile}
                   <span className="flex min-w-0 flex-col gap-1 text-sm">
                     <span className="font-semibold tracking-[0.28px] text-ink">
-                      {channel.label}
+                      {t(channel.label)}
                     </span>
                     <span
                       dir="ltr"

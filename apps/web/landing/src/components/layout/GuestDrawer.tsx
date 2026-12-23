@@ -100,7 +100,11 @@ export default function GuestDrawer({
         className="absolute inset-y-0 end-0 flex w-89.25 max-w-full flex-col gap-2 overflow-y-auto bg-white p-5 shadow-[0_0_24px_rgba(33,37,41,0.16)]"
       >
         <div className="flex pb-1.5">
-          <button type="button" aria-label={t('common.close')} onClick={onClose}>
+          <button
+            type="button"
+            aria-label={t('common.close')}
+            onClick={onClose}
+          >
             <Image
               src="/landing/drawer-close.svg"
               alt=""
@@ -118,7 +122,9 @@ export default function GuestDrawer({
             height={60}
             className="absolute -top-6.75 start-2.5 rounded-t-lg rounded-ee-lg object-cover"
           />
-          <p className="text-base font-semibold text-ink">{t('layout.drawer.welcome')}</p>
+          <p className="text-base font-semibold text-ink">
+            {t('layout.drawer.welcome')}
+          </p>
           <p className="mt-1 text-sm font-medium tracking-[-0.408px] text-[#A0A0A0]">
             {t('layout.drawer.welcomeText')}
           </p>
