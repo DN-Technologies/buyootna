@@ -87,4 +87,12 @@ export class PublishStoryDto {
   @ValidateNested()
   @Type(() => StoryInvestmentDto)
   investment?: StoryInvestmentDto;
+
+  @ApiPropertyOptional({
+    description:
+      "Business Stories E1 «ضمن حملة»: one of the author's own campaigns, not archived. Only with the business-stories flag on",
+  })
+  @IsOptional()
+  @IsUUID('4', { message: 'حملة غير صالحة' })
+  campaignId?: string;
 }

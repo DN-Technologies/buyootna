@@ -21,6 +21,8 @@ const row = (n: number, mediaDeletedAt: Date | null = null) => ({
 
 describe('StoriesCleanupService', () => {
   const prisma = {
+    // E2: campaign stories' numbers saved before their rows go
+    $executeRaw: jest.fn().mockResolvedValue(0),
     story: {
       findMany: jest.fn(),
       deleteMany: jest.fn(),
@@ -140,6 +142,19 @@ describe('StoriesCleanupService', () => {
       const fileCall = storage.deleteKeysReporting.mock.invocationCallOrder[0];
       const rowCall = prisma.story.deleteMany.mock.invocationCallOrder[0];
       expect(fileCall).toBeLessThan(rowCall);
+      // E2: the campaign numbers are saved for exactly those rows, first
+      const saveCall = prisma.$executeRaw.mock.invocationCallOrder[0];
+      expect(saveCall).toBeLessThan(rowCall);
+      expect(
+        JSON.stringify(
+          (prisma.$executeRaw.mock.calls as unknown[][])[0].slice(1),
+        ),
+      ).toContain(id(1));
+      expect(
+        JSON.stringify(
+          (prisma.$executeRaw.mock.calls as unknown[][])[0].slice(1),
+        ),
+      ).not.toContain(id(2));
     });
 
     it('a due row whose files were already cleared goes without another S3 call', async () => {

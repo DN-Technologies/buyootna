@@ -91,6 +91,9 @@ function setup() {
       findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }),
       findFirst: jest.fn().mockResolvedValue({ id: 'p1' }),
     },
+    campaign: {
+      findFirst: jest.fn().mockResolvedValue({ id: 'cmp1', status: 'DRAFT' }),
+    },
   };
   const stories = {
     verifyUploadedMedia: jest
@@ -185,7 +188,13 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
     // Resolved to refuse a bad choice, but no members are written now
     expect(resolve).toHaveBeenCalledWith(expect.anything(), 'biz', audience);
     expect(tx.story.updateMany).toHaveBeenCalledWith({
-      where: { id: STORY, status: 'PENDING', expiresAt: { gt: NOW } },
+      where: {
+        id: STORY,
+        status: 'PENDING',
+        expiresAt: { gt: NOW },
+        // F2: never an editor's draft without its approval
+        OR: [{ reviewState: null }, { reviewState: 'APPROVED' }],
+      },
       data: expect.objectContaining({
         status: 'SCHEDULED',
         publishAt: new Date(IN_1H),
@@ -234,6 +243,61 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
       listingActive: true,
       investment: { annualRent: 12000 },
     });
+  });
+
+  it('«ضمن حملة»: kept on the story now, not in its options (E1)', async () => {
+    const { prisma, tx, service } = setup();
+    await service.schedule(
+      biz,
+      STORY,
+      { publishAt: IN_1H, campaignId: 'cmp1' },
+      NOW,
+    );
+    expect(prisma.campaign.findFirst).toHaveBeenCalledWith({
+      where: { id: 'cmp1', businessIdentityId: 'biz' },
+      select: { id: true, status: true },
+    });
+    expect(
+      callArg<{ data: Record<string, unknown> }>(tx.story.updateMany).data,
+    ).toMatchObject({ status: 'SCHEDULED', campaignId: 'cmp1' });
+    expect(
+      callArg<{ data: { options: object } }>(tx.storySchedule.create).data
+        .options,
+    ).toEqual({});
+  });
+
+  it('a paused campaign takes it, held until it resumes (E3)', async () => {
+    const { prisma, tx, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'PAUSED',
+    });
+    await service.schedule(
+      biz,
+      STORY,
+      { publishAt: IN_1H, campaignId: 'cmp1' },
+      NOW,
+    );
+    expect(
+      callArg<{ data: Record<string, unknown> }>(tx.story.updateMany).data,
+    ).toMatchObject({ campaignId: 'cmp1', campaignPausedAt: NOW });
+  });
+
+  it('an archived campaign: refused before anything is read from S3 (E1)', async () => {
+    const { prisma, stories, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'ARCHIVED',
+    });
+    await expect(
+      service.schedule(
+        biz,
+        STORY,
+        { publishAt: IN_1H, campaignId: 'cmp1' },
+        NOW,
+      ),
+    ).rejects.toThrow(BadRequestException);
+    expect(stories.verifyUploadedMedia).not.toHaveBeenCalled();
   });
 
   it('figures on an ad that is not a live sale ad: refused now (B8)', async () => {
@@ -335,6 +399,17 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
     await expect(
       service.schedule(biz, STORY, { publishAt: IN_1H }, NOW),
     ).resolves.toMatchObject({ id: STORY, status: 'SCHEDULED' });
+    expect(tx.story.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("F2: an editor's draft can't be scheduled (only its approval publishes it)", async () => {
+    const { prisma, tx, service } = setup();
+    prisma.story.findUnique.mockResolvedValueOnce(
+      pending({ reviewState: 'IN_REVIEW' }),
+    );
+    await expect(
+      service.schedule(biz, STORY, { publishAt: IN_1H }, NOW),
+    ).rejects.toThrow('بانتظار المراجعة');
     expect(tx.story.updateMany).not.toHaveBeenCalled();
   });
 

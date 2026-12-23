@@ -59,7 +59,13 @@ describe('StoriesService: publishing', () => {
       );
       expect(prisma.story.updateMany).toHaveBeenCalledWith({
         // Still pending and not past its upload deadline
-        where: { id: STORY, status: 'PENDING', expiresAt: { gt: NOW } },
+        where: {
+          id: STORY,
+          status: 'PENDING',
+          expiresAt: { gt: NOW },
+          // F2: never an editor's draft without its approval
+          OR: [{ reviewState: null }, { reviewState: 'APPROVED' }],
+        },
         data: {
           status: 'ACTIVE',
           publishedAt: NOW,
@@ -73,6 +79,46 @@ describe('StoriesService: publishing', () => {
       });
       expect(result).toMatchObject({ id: STORY, viewCount: 0, viewed: true });
       expect(media.checkVideo).not.toHaveBeenCalled();
+    });
+
+    it("F2: an editor's draft is refused without its approval", async () => {
+      for (const reviewState of [
+        'IN_REVIEW',
+        'CHANGES_REQUESTED',
+        'REJECTED',
+      ]) {
+        prisma.story.findUnique.mockResolvedValueOnce(pending({ reviewState }));
+        await expect(service.publish(STORY, AUTHOR, {}, NOW)).rejects.toThrow(
+          ConflictException,
+        );
+      }
+      expect(prisma.story.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('F2: an approval publishes a draft in review and writes its record with it', async () => {
+      prisma.story.findUnique.mockResolvedValue(
+        pending({ reviewState: 'IN_REVIEW' }),
+      );
+      await service.publish(STORY, AUTHOR, {}, NOW, { byUserId: 'u-rev' });
+      const update = callArg<{
+        where: Record<string, unknown>;
+        data: Record<string, unknown>;
+      }>(prisma.story.updateMany);
+      expect(update.where).toMatchObject({ reviewState: 'IN_REVIEW' });
+      expect(update.data).toMatchObject({
+        status: 'ACTIVE',
+        reviewState: 'APPROVED',
+        reviewedByUserId: 'u-rev',
+        publishedByUserId: 'u-rev',
+      });
+      expect(prisma.storyReview.create).toHaveBeenCalledWith({
+        data: {
+          storyId: STORY,
+          businessIdentityId: AUTHOR,
+          byUserId: 'u-rev',
+          action: 'APPROVED',
+        },
+      });
     });
 
     it('an empty caption is stored as none', async () => {

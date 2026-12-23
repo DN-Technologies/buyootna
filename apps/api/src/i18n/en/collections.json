@@ -1,0 +1,10 @@
+{
+  "notFound": "Collection not found",
+  "mismatch": "The collection's stories don't match what was uploaded, create the collection again",
+  "sameListing": "One story per listing in a collection",
+  "incomplete": "One of the collection's stories couldn't be uploaded, create the collection again",
+  "tooFew": "A collection has 2 to 10 stories",
+  "titleRequired": "Enter the collection's title",
+  "invalidStory": "Invalid story",
+  "invalidListing": "Invalid listing"
+}

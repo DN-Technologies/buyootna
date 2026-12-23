@@ -173,6 +173,8 @@ export class StorySchedulerService {
         JOIN "Story" AS s ON s.id = due."storyId"
         WHERE s.status = 'SCHEDULED'
           AND s."publishAt" <= ${now}
+          -- E3: held while its campaign is paused
+          AND s."campaignPausedAt" IS NULL
           AND (due."claimedUntil" IS NULL OR due."claimedUntil" < ${now})
         ORDER BY s."publishAt" ASC
         LIMIT ${SCHEDULE_LIMITS.batch}

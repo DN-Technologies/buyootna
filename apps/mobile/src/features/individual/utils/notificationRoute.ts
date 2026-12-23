@@ -24,6 +24,9 @@ export const opensAsPersona = (type: NotificationType) =>
   type === 'STORY_LISTING_CLOSED' ||
   type === 'PREFERENCES_SHARED' ||
   type === 'STORY_SCHEDULE_FAILED' ||
+  type === 'CAMPAIGN_UPDATE' ||
+  // F2: a draft waiting for the owner, opened as the business
+  type === 'STORY_REVIEW_REQUEST' ||
   type in VERIFICATION_PAGE;
 
 /**
@@ -70,10 +73,16 @@ export function getNotificationRoute(
   // A customer shared their searches: their client page, or what they
   // shared (to add them or ignore)
   // A scheduled story couldn't go out: a new story (its files are gone)
+  // A campaign started or ended on its own: the campaign
+  // An invite to a business's team: «فرق العمل», on any persona
   if (
     notification.type === 'STORY_LISTING_CLOSED' ||
     notification.type === 'PREFERENCES_SHARED' ||
-    notification.type === 'STORY_SCHEDULE_FAILED'
+    notification.type === 'STORY_SCHEDULE_FAILED' ||
+    notification.type === 'CAMPAIGN_UPDATE' ||
+    notification.type === 'TEAM_INVITE' ||
+    notification.type === 'STORY_REVIEW_REQUEST' ||
+    notification.type === 'STORY_REVIEW_RESULT'
   ) {
     const route = notification.data?.route;
     return typeof route === 'string' && route.startsWith('/') ? route : null;

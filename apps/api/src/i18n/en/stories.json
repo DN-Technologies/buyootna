@@ -145,5 +145,27 @@
     "notASlot": "This time is not available",
     "taken": "This time is no longer available",
     "waiting": "You have a viewing request waiting for a reply"
+  },
+  "team": {
+    "notFound": "Not found",
+    "forbidden": "Your role in this business's team doesn't allow that",
+    "ownerOnly": "Only the business's owner manages its team",
+    "invalidPhone": "Invalid phone number",
+    "self": "You can't invite your own account",
+    "tooMany": "A team has 10 members at most",
+    "tooManyInvites": "Too many invites, try again in an hour",
+    "memberNotFound": "Member not found",
+    "inviteNotFound": "Invite not found",
+    "invalidRole": "Invalid role",
+    "inviteTitle": "A team invite"
+  },
+  "review": {
+    "notDraft": "This story can't be sent for review now",
+    "notInReview": "This story isn't waiting for review",
+    "tooMany": "The business has 10 stories waiting for review; wait until they're reviewed",
+    "ownDraft": "You can't review a story you prepared",
+    "liveStory": "An editor deletes only their drafts",
+    "reason": "Write the reason (at least 3 characters)",
+    "gate": "The story is waiting for review"
   }
 }
