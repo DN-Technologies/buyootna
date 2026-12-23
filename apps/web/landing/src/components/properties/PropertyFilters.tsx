@@ -2,7 +2,7 @@
 
 import { Check } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { useState, useTransition, type ReactNode } from 'react'
 
 import { categoriesFor, LISTING_TYPES } from '@/lib/categories'

@@ -1,0 +1,21 @@
+{
+  "dealTitle": {
+    "SALE": "{{category}} للبيع",
+    "RENT": "{{category}} للايجار",
+    "EXCHANGE": "{{category}} للبدل"
+  },
+  "photoAlt": "{{title}} في {{location}}",
+  "featured": "مميز",
+  "noPrice": "السعر غير معلن",
+  "requestYear": "طلب {{year}}",
+  "with": "مع",
+  "income": "مدخول العقار",
+  "advertiser": "المعلن",
+  "chatAdvertiser": "محادثة المعلن",
+  "details": "عرض تفاصيل",
+  "reviews": "{{count}} تقييم",
+  "reviewsParen": "( {{count}} تقييم )",
+  "serviceArea": "منطقة الخدمة",
+  "projectsDone": "مشاريع مكتملة",
+  "call": "اتصل بـ {{name}}"
+}

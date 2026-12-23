@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 
 import CompanyCard from '@/components/cards/CompanyCard'
 import ListingShell, { EmptyResults } from '@/components/layout/ListingShell'
