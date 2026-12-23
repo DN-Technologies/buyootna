@@ -13,6 +13,8 @@ export interface ProviderTrade {
 }
 
 /** GET /providers/me: the provider's own profile and its review. */
+export type ProviderBadge = 'VERIFIED' | 'EXPIRED' | 'NONE';
+
 export interface ProviderProfile {
   identityId: string;
   name: string;
@@ -31,6 +33,9 @@ export interface ProviderProfile {
   status: ProviderStatus;
   // What the admin asked to fix: { field -> reason }
   reviewIssues: Record<string, string> | null;
+  // «موثّق»: approved with a valid civil ID; EXPIRED once it ends (older
+  // servers don't send it)
+  badge?: ProviderBadge;
   submittedAt: string | null;
   reviewedAt: string | null;
   identityCheck: {
@@ -39,6 +44,7 @@ export interface ProviderProfile {
     issues: Record<string, string> | null;
     submittedAt: string | null;
     reviewedAt: string | null;
+    civilIdExpiry?: string | null;
     hasImages: boolean;
   } | null;
 }

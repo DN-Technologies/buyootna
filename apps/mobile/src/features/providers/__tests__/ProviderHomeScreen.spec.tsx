@@ -72,7 +72,7 @@ describe('«مقدم خدمة فردي» › home after sign-up', () => {
   });
 
   it('REJECTED: the refusal and its reason', async () => {
-    mine.mockResolvedValue(profile({ status: 'REJECTED', reviewIssues: { general: 'البيانات غير مكتملة' } }));
+    mine.mockResolvedValue(profile({ status: 'REJECTED', reviewIssues: { note: 'البيانات غير مكتملة' } }));
     const { findByText, getByText } = await renderHome();
     expect(await findByText('تعذر قبول طلبك')).toBeTruthy();
     expect(getByText('البيانات غير مكتملة')).toBeTruthy();
@@ -84,6 +84,32 @@ describe('«مقدم خدمة فردي» › home after sign-up', () => {
     const { findByText, getByText } = await renderHome();
     expect(await findByText('تم تفعيل حسابك')).toBeTruthy();
     expect(getByText(/قادمة في تحديث لاحق/)).toBeTruthy();
+  });
+
+  it('APPROVED with a valid civil ID: «موثّق», and what it means', async () => {
+    mine.mockResolvedValue(profile({ status: 'APPROVED', badge: 'VERIFIED' }));
+    const { findByTestId, getByText, queryByTestId } = await renderHome();
+    expect(await findByTestId('provider-badge-verified')).toBeTruthy();
+    expect(getByText('موثّق')).toBeTruthy();
+    expect(getByText(/لا تعني الشارة فحص السجل الجنائي/)).toBeTruthy();
+    expect(queryByTestId('provider-badge-expired')).toBeNull();
+  });
+
+  it('APPROVED but the civil ID expired: the badge is gone, and why', async () => {
+    mine.mockResolvedValue(profile({ status: 'APPROVED', badge: 'EXPIRED' }));
+    const { findByTestId, getByText, queryByTestId } = await renderHome();
+    expect(await findByTestId('provider-badge-expired')).toBeTruthy();
+    expect(getByText('انتهت صلاحية بطاقتك المدنية')).toBeTruthy();
+    expect(queryByTestId('provider-badge-verified')).toBeNull();
+  });
+
+  it("CHANGES_REQUESTED: the admin's general note reads as a note", async () => {
+    mine.mockResolvedValue(
+      profile({ status: 'CHANGES_REQUESTED', reviewIssues: { note: 'أضف صوراً لأعمالك' } }),
+    );
+    const { findByText, getByText } = await renderHome();
+    expect(await findByText('أضف صوراً لأعمالك')).toBeTruthy();
+    expect(getByText('ملاحظة من فريق بيوتنا')).toBeTruthy();
   });
 
   it('DRAFT (the app closed half way): the form opens again', async () => {

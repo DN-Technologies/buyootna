@@ -26,7 +26,8 @@
     "civilIdExpiry": "Civil ID expiry date",
     "front": "Civil ID photo (front)",
     "back": "Civil ID photo (back)",
-    "selfie": "Selfie"
+    "selfie": "Selfie",
+    "note": "Note from the Buyootna team"
   },
   "portfolioMax": "You can add up to {{n}} photos to the portfolio",
   "minAge": "You must be at least {{n}} years old",
@@ -45,7 +46,11 @@
     "complete": "Complete the request",
     "offlineBody": "Check your connection and try again.",
     "helloPlain": "Hello",
-    "switch": "Switch account"
+    "switch": "Switch account",
+    "verified": "Verified",
+    "verifiedHint": "Buyootna checked your identity (civil ID and photo). The badge doesn't mean a criminal record check.",
+    "expiredTitle": "Your civil ID has expired",
+    "expiredBody": "The Verified badge was removed from your profile until your civil ID is updated. Updating it from the app is coming soon."
   },
   "extraTrades": "Extra specialties (up to {{n}})",
   "portfolioHint": "Optional: add up to {{max}} photos of past work ({{n}}/{{max}})",

@@ -10,6 +10,7 @@ import { NotificationsService } from '../../../notifications/notifications.servi
 import { MailService } from '../../../../core/mail/mail.service';
 import { PushService } from '../../../../core/push/push.service';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
+import { StorageService } from '../../../../core/storage/storage.service';
 import { IdentityStatsService } from '../../../../core/trust-signals/identity-stats.service';
 import { Role, IdentityType } from '@prisma/client';
 import { UserAccountStatusAction } from '../../dto/admin-update-status.dto';
@@ -26,6 +27,7 @@ interface MockPrismaService {
   };
   session: { deleteMany: jest.Mock; aggregate: jest.Mock; findMany: jest.Mock };
   propertyDeletionLog: { findMany: jest.Mock };
+  providerIdentityCheck: { findMany: jest.Mock };
   adminActionLog: { findMany: jest.Mock };
   individualProfile: {
     create: jest.Mock;
@@ -54,9 +56,11 @@ describe('AdminUsersService', () => {
   let push: { sendToTokens: jest.Mock };
   let auditLog: { log: jest.Mock; record: jest.Mock };
   let identityStats: { getStats: jest.Mock };
+  let storage: { deleteKeysReporting: jest.Mock };
 
   beforeEach(async () => {
     prisma = {
+      providerIdentityCheck: { findMany: jest.fn().mockResolvedValue([]) },
       user: {
         findMany: jest.fn(),
         findUnique: jest.fn(),
@@ -103,6 +107,9 @@ describe('AdminUsersService', () => {
       log: jest.fn().mockResolvedValue(undefined),
       record: jest.fn().mockResolvedValue(undefined),
     };
+    storage = {
+      deleteKeysReporting: jest.fn().mockResolvedValue({ failed: [] }),
+    };
     identityStats = { getStats: jest.fn().mockResolvedValue(new Map()) };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -136,6 +143,7 @@ describe('AdminUsersService', () => {
           provide: AdminAuditLogService,
           useValue: auditLog,
         },
+        { provide: StorageService, useValue: storage },
       ],
     }).compile();
 
@@ -700,6 +708,28 @@ describe('AdminUsersService', () => {
           metadata: { accountCreatedAt: '2026-01-02T00:00:00.000Z' },
         },
         expect.anything(),
+      );
+    });
+
+    it("deletes a provider's civil ID images once the account is gone", async () => {
+      prisma.user.findUnique.mockResolvedValue({
+        id: 'user-id',
+        isAdmin: false,
+        createdAt: new Date(),
+      });
+      prisma.providerIdentityCheck.findMany.mockResolvedValue([
+        { frontKey: 'provider-id-checks/p/f', backKey: null, selfieKey: 'provider-id-checks/p/s' },
+      ]);
+      await service.deleteUser('user-id', 'admin-1');
+      expect(prisma.providerIdentityCheck.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { identity: { userId: 'user-id' } } }),
+      );
+      expect(storage.deleteKeysReporting).toHaveBeenCalledWith([
+        'provider-id-checks/p/f',
+        'provider-id-checks/p/s',
+      ]);
+      expect(prisma.user.delete.mock.invocationCallOrder[0]).toBeLessThan(
+        storage.deleteKeysReporting.mock.invocationCallOrder[0],
       );
     });
 

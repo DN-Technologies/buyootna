@@ -58,5 +58,13 @@
     "questionsBody": "{{count}} new questions on your stories",
     "answeredTitle": "Your question was answered",
     "answeredBody": "{{business}} answered your question on their story"
+  },
+  "provider": {
+    "approvedTitle": "Your service provider account is active",
+    "approvedBody": "Buyootna checked your identity and approved your profile. Your profile is now Verified.",
+    "changesTitle": "Your service provider request needs changes",
+    "changesBody": "The Buyootna team reviewed your request and it needs some changes before your account is active. Open the app to see what's needed.",
+    "rejectedTitle": "Your service provider request wasn't approved",
+    "rejectedBody": "The Buyootna team reviewed your request and didn't approve it. Open the app to see why."
   }
 }

@@ -36,5 +36,17 @@
     "cardFront": "The card photo (front)",
     "cardBack": "The card photo (back)",
     "selfie": "The selfie"
+  },
+  "privateStorageMissing": "The ID photos can't be stored securely right now. Please try again later",
+  "review": {
+    "checkIncomplete": "Can't approve: the identity check isn't complete",
+    "civilIdExpiredOrMissing": "Can't approve: the civil ID has expired or has no expiry date. Ask for it to be updated",
+    "rejectReasonRequired": "Write the reason for refusing",
+    "notPending": "This request isn't waiting for review",
+    "imageGone": "The image doesn't exist or was deleted",
+    "issuesRequired": "Choose what needs to be changed",
+    "unknownField": "Unknown field: {{field}}",
+    "reasonTooLong": "The reason is too long ({{max}} characters at most)",
+    "storageNotPrivate": "The ID photos can't be shown: the storage isn't private. Check the storage settings"
   }
 }

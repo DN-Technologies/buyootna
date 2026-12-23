@@ -25,6 +25,12 @@ export const ADMIN_AUDIT_ONLY_ACTIONS = [
   'ADMIN_TWO_STEP_RESET',
   'ADMIN_BACKUP_CODE_USED',
   'ADMIN_BACKUP_CODES_RENEWED',
+  // «مراجعة مقدمي الخدمة» (plan individual-providers, step 3)
+  'PROVIDER_APPROVED',
+  'PROVIDER_CHANGES_REQUESTED',
+  'PROVIDER_REJECTED',
+  'PROVIDER_ID_IMAGE_VIEWED',
+  'PROVIDER_ID_IMAGES_DELETED',
 ] as const;
 
 export type AdminAuditAction =
