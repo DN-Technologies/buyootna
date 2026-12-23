@@ -1,20 +1,28 @@
+import type { AppLanguage } from '../../i18n/app-language';
+import { emailLayout, textIn } from '../email-language';
+
 export interface IdentityEditRequestedTemplateParams {
   userName: string;
   identityLabel: string; // 'الشركة' | 'المكتب'
   notes: string;
+  // The recipient's app language; Arabic when not given
+  lng?: AppLanguage;
 }
 
 export function identityEditRequestedTemplate({
   userName,
   identityLabel,
   notes,
+  lng = 'ar',
 }: IdentityEditRequestedTemplateParams): string {
-  return `<!doctype html>
+  const tx = textIn(lng);
+  return emailLayout(
+    `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مطلوب تعديل بيانات - Buyootna</title>
+<title>${tx('مطلوب تعديل بيانات')} - Buyootna</title>
 <style>
   body {
     font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -63,18 +71,20 @@ export function identityEditRequestedTemplate({
     <div class="container">
       <div class="header">
         <h1 class="brand">Buyootna</h1>
-        <h2 class="title">مطلوب تعديل على بيانات ${identityLabel}</h2>
+        <h2 class="title">${tx(`مطلوب تعديل على بيانات ${identityLabel}`)}</h2>
       </div>
       <div class="content">
-        مرحباً <strong>${userName}</strong>،<br>
-        يرجى مراجعة وتعديل بيانات هوية ${identityLabel} الخاصة بك قبل استكمال إجراءات التوثيق.
+        ${tx(`مرحباً ${`<strong>${userName}</strong>`}،`)}<br>
+        ${tx(`يرجى مراجعة وتعديل بيانات هوية ${identityLabel} الخاصة بك قبل استكمال إجراءات التوثيق.`)}
       </div>
-      <div class="notes-box"><strong>ملاحظات المراجعة:</strong> ${notes}</div>
+      <div class="notes-box"><strong>${tx('ملاحظات المراجعة:')}</strong> ${notes}</div>
       <div class="footer">
-        <p>© ${new Date().getFullYear()} منصة بيوتنا. جميع الحقوق محفوظة.</p>
+        <p>© ${new Date().getFullYear()} ${tx('منصة بيوتنا. جميع الحقوق محفوظة.')}</p>
       </div>
     </div>
   </div>
 </body>
-</html>`;
+</html>`,
+    lng,
+  );
 }

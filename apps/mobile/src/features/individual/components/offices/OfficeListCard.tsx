@@ -196,7 +196,7 @@ export default function OfficeListCard({
         <View className="flex-row items-center gap-1.5">
           <BuildingOutlineIcon color="#6B6A6A" size={16} />
           <Text className="font-cairo-medium leading-[20px] text-xs text-[#6B6A6A]">
-            {propertiesCount} {t('more.favorites.property')}
+            {t('common.count.propertySingular', { count: propertiesCount })}
           </Text>
         </View>
 

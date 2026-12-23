@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 
 import { TrashOutlineIcon } from '@/assets/icons/activity';
 import { StarIcon } from '@/assets/icons/more';
+import { t } from '@/shared/i18n';
 
 import { MENU_RED, type StoryMenuItem } from '../components/StoryOptionsMenu';
 
@@ -26,13 +27,13 @@ export function storyMenuItems(params: {
     return [
       {
         key: 'block',
-        label: 'حظر الحساب',
+        label: t('stories.blockAccount'),
         icon: <Feather name="user-x" size={20} color="#FFFFFF" />,
         onPress: params.onBlock,
       },
       {
         key: 'report',
-        label: 'إبلاغ عن القصة',
+        label: t('stories.report'),
         icon: <Feather name="alert-triangle" size={20} color={MENU_RED} />,
         destructive: true,
         onPress: params.onReport,
@@ -42,14 +43,14 @@ export function storyMenuItems(params: {
   const highlight: StoryMenuItem | null = params.inOwnHighlight
     ? {
         key: 'remove-highlight',
-        label: 'إزالة من المميزة',
+        label: t('stories.highlight.remove'),
         icon: <Feather name="minus-circle" size={20} color="#FFFFFF" />,
         onPress: params.onRemoveFromHighlight,
       }
     : params.privateCount === undefined
       ? {
           key: 'add-highlight',
-          label: 'إضافة إلى المميزة',
+          label: t('stories.highlight.add'),
           icon: <StarIcon color="#FFFFFF" size={20} />,
           onPress: params.onAddToHighlight,
         }
@@ -58,7 +59,7 @@ export function storyMenuItems(params: {
     ...(highlight ? [highlight] : []),
     {
       key: 'delete',
-      label: 'حذف القصة',
+      label: t('stories.delete'),
       icon: <TrashOutlineIcon color={MENU_RED} size={20} />,
       destructive: true,
       onPress: params.onDelete,

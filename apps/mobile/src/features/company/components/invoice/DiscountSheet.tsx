@@ -7,6 +7,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import CompanySheetHeader from '@/features/company/components/CompanySheetHeader';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS } from '@/shared/utils/rtlText';
@@ -39,8 +40,8 @@ const DiscountSheet = forwardRef<BottomSheetModal, DiscountSheetProps>(
     const handleApply = () => {
       const parsed = parseFloat(value);
       if (isNaN(parsed) || parsed < 0) {
-        showAlert('قيمة غير صالحة', 'يرجى إدخال مقدار الخصم بشكل صحيح.', [
-          { text: 'حسناً' },
+        showAlert(t('companyApp.invoice.badValue'), t('companyApp.invoice.badDiscount'), [
+          { text: t('common.ok') },
         ]);
         return;
       }
@@ -67,7 +68,7 @@ const DiscountSheet = forwardRef<BottomSheetModal, DiscountSheetProps>(
         <SafeBottomSheetView>
           <View className="gap-4 bg-white pb-6 pt-1">
             <CompanySheetHeader
-              title="اضافة خصم"
+              title={t('companyApp.invoice.addDiscount')}
               onClose={() => {
                 // @ts-ignore
                 ref.current?.dismiss();
@@ -76,12 +77,12 @@ const DiscountSheet = forwardRef<BottomSheetModal, DiscountSheetProps>(
 
             <View className="gap-4 px-4 pt-2">
               <View className="gap-1.5">
-                <FieldLabel text="اكتب مقدار الخصم" />
+                <FieldLabel text={t('companyApp.invoice.discountAmount')} />
                 <TextInput
                   value={value}
                   onChangeText={(text) => (setValue)(latinDigits(text))}
                   testID="invoice-discount-input"
-                  placeholder="بالدينار الكويتي"
+                  placeholder={t('officeApp.inKwd')}
                   placeholderTextColor="#979797"
                   keyboardType="decimal-pad"
                   className={inputClassName}
@@ -99,7 +100,7 @@ const DiscountSheet = forwardRef<BottomSheetModal, DiscountSheetProps>(
                   className="font-cairo-semibold text-[14px] leading-[21px] text-white"
                   style={{ letterSpacing: 0.28 }}
                 >
-                  اضافة
+                  {t('companyApp.add')}
                 </Text>
               </TouchableOpacity>
             </View>

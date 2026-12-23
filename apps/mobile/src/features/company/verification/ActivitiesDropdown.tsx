@@ -3,10 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CheckboxOffIcon, CheckboxOnIcon } from '@/assets/icons/company-add';
 import DropdownField from '@/features/company/components/add-service/DropdownField';
-import { SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { serviceName,SPECIALTIES } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
-import { joinActivities, OFFICE_ACTIVITIES, toggleActivity } from './activities';
+import { activityName,joinActivities, OFFICE_ACTIVITIES, toggleActivity } from './activities';
 
 // The verification forms' fields (Figma 10541:181051): 8px corners
 const RADIUS = 8;
@@ -19,7 +20,7 @@ const RADIUS = 8;
 export function OfficeActivitiesDropdown({
   selected,
   onChange,
-  label = 'النشاط',
+  label = t('officeApp.profile.activity'),
 }: {
   selected: string[];
   onChange: (activities: string[]) => void;
@@ -30,8 +31,8 @@ export function OfficeActivitiesDropdown({
     <DropdownField
       testID="verification-activities"
       label={label}
-      placeholder="اختر نشاط المكتب"
-      value={joinActivities(selected)}
+      placeholder={t('companyApp.verify.chooseActivity')}
+      value={OFFICE_ACTIVITIES.filter((a) => selected.includes(a)).map(activityName).join(t('companyApp.verify.listSep'))}
       isOpen={open}
       onToggle={() => setOpen((o) => !o)}
       radius={RADIUS}
@@ -45,7 +46,7 @@ export function OfficeActivitiesDropdown({
               testID={`office-activity-${activity}`}
               accessibilityRole="checkbox"
               accessibilityState={{ checked }}
-              accessibilityLabel={activity}
+              accessibilityLabel={activityName(activity)}
               activeOpacity={0.7}
               onPress={() => onChange(toggleActivity(selected, activity))}
               className="h-9 flex-row items-center gap-1 rounded-[20px] border border-[#D7D7D7] pl-4 pr-5"
@@ -54,7 +55,7 @@ export function OfficeActivitiesDropdown({
                 className="flex-1 font-cairo-medium text-[14px] text-[#111111]"
                 style={{ lineHeight: 21, ...TEXT_DIR }}
               >
-                {activity}
+                {activityName(activity)}
               </Text>
               {checked ? <CheckboxOnIcon /> : <CheckboxOffIcon />}
             </TouchableOpacity>
@@ -77,9 +78,9 @@ export function SpecialtyDropdown({
   return (
     <DropdownField
       testID="verification-activity"
-      label="النشاط"
-      placeholder="تشطيبات،بناء،ديكور،كهرباء"
-      value={value}
+      label={t('officeApp.profile.activity')}
+      placeholder={t('companyApp.verify.activityPlaceholder')}
+      value={value ? serviceName(value) : value}
       isOpen={open}
       onToggle={() => setOpen((o) => !o)}
       radius={RADIUS}
@@ -103,7 +104,7 @@ export function SpecialtyDropdown({
             }`}
             style={{ lineHeight: 20, ...TEXT_DIR }}
           >
-            {specialty}
+            {serviceName(specialty)}
           </Text>
         </TouchableOpacity>
       ))}

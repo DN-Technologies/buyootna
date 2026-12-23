@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import CompanySubmitButton from '../CompanySubmitButton';
@@ -37,22 +38,22 @@ export default function PortfolioEmptyState({
               style={TEXT_DIR}
             >
               {noMatches
-                ? 'لا توجد أي مشاريع مطابقة للبحث'
-                : 'لا توجد مشاريع في معرضك حاليا'}
+                ? t('companyApp.portfolio.noMatch')
+                : t('companyApp.portfolio.empty')}
             </Text>
             <Text
               className="text-center font-cairo-semibold text-[14px] leading-[21px] tracking-[0.28px] text-[#6B6A6A]"
               style={TEXT_DIR}
             >
               {noMatches
-                ? 'جرّب تعديل المسمى أو توسيع نطاق البحث.'
-                : 'سوف تظهر مشاريعك هنا فور اضافتها.'}
+                ? t('companyApp.portfolio.noMatchHint')
+                : t('companyApp.portfolio.emptyHint')}
             </Text>
           </View>
         </View>
         {!noMatches && (
           <View className="w-full">
-            <CompanySubmitButton label="إضافة مشروع" disabled={false} onPress={onAdd} />
+            <CompanySubmitButton label={t('companyApp.portfolio.add')} disabled={false} onPress={onAdd} />
           </View>
         )}
       </View>

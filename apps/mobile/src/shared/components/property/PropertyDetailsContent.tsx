@@ -8,6 +8,7 @@ import PropertyDetailsBody from '@/shared/components/property/PropertyDetailsBod
 import PropertyMediaHeader from '@/shared/components/property/PropertyMediaHeader';
 import PropertyOverview from '@/shared/components/property/PropertyOverview';
 import ContentContainer from '@/shared/components/ui/ContentContainer';
+import { t } from '@/shared/i18n';
 import { asIdentityType } from '@/shared/utils/defaultProfileImages';
 import {
   formatTimeAgo,
@@ -144,7 +145,7 @@ export default function PropertyDetailsContent({
         {/* --- Card 4: Lister/Host Profile Snippet --- */}
         <View className="mt-5 px-5">
           <ListerProfileSnippet
-            name={property.host?.name ?? 'مستخدم'}
+            name={property.host?.name ?? t('discover.property.user')}
             joinedDate={property.host?.joinedDate ?? ''}
             rating={property.host?.rating ?? 0}
             reviewsCount={property.host?.reviewsCount}
@@ -158,7 +159,7 @@ export default function PropertyDetailsContent({
         {/* --- Ad Reference Number --- */}
         {property.referenceNumber && (
           <Text className="my-6 text-center font-cairo-semibold text-sm text-[#6B6A6A]">
-            رقم المرجعي للاعلان: {property.referenceNumber}
+            {t('sharedUi.property.reference', { ref: property.referenceNumber })}
           </Text>
         )}
       </ContentContainer>

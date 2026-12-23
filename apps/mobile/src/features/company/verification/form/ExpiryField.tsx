@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { CalendarClockIcon } from '@/assets/icons/more';
 import FieldLabel from '@/features/company/components/invoice/FieldLabel';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import ExpiryDatePicker from '../ExpiryDatePicker';
@@ -11,11 +12,11 @@ import { INPUT } from './styles';
 
 /** «تاريخ انتهاء»: the text shown and the date picked. */
 export default function ExpiryField({
-  label = 'تاريخ انتهاء',
+  label = t('officeApp.profile.expiry'),
   required = false,
   value,
   date,
-  placeholder = '15 ابريل 2027',
+  placeholder = t('companyApp.verify.expiryPlaceholder'),
   onChange,
   testID = 'verification-expiry',
 }: {

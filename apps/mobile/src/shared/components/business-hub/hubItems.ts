@@ -2,6 +2,7 @@ import type { Href } from 'expo-router';
 
 import type { PulseItem, PulseKind, PulseTone } from '@/shared/api/pulse.service';
 import { type PulseView, pulseView } from '@/shared/components/pulse/pulseItems';
+import { t } from '@/shared/i18n';
 
 export const BUSINESS_HUB_FLAG = 'business-hub';
 
@@ -88,16 +89,13 @@ export function needsCount(needs: PulseItem[]): number {
 export const badgeText = (count: number) => (count > 9 ? '9+' : String(count));
 
 function things(count: number) {
-  if (count === 1) return 'أمر واحد يحتاج ردك';
-  if (count === 2) return 'أمران يحتاجان ردك';
-  if (count <= 10) return `${count} أمور تحتاج ردك`;
-  return `${count} أمراً يحتاج ردك`;
+  return t('chat.hub.needsReply', { count });
 }
 
 /** The button's label for a screen reader: its name, then what's waiting. */
 export function hubButtonLabel(count: number | null): string {
-  if (count === null) return 'مركز العمل';
-  return count === 0 ? 'مركز العمل، لا شيء بانتظارك' : `مركز العمل، ${things(count)}`;
+  if (count === null) return t('chat.hub.title');
+  return count === 0 ? t('chat.hub.nothingLabel') : t('chat.hub.withThings', { things: things(count) });
 }
 
 const companyRequests = (scope: 'company' | 'public'): Href => ({

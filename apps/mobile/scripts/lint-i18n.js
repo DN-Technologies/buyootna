@@ -43,19 +43,58 @@ const FINISHED = [
   'src/features/office',
   'src/features/business-more',
   'src/features/business-edit-profile',
+  // Phase 4, slice 5: the company's screens
+  'src/app/(company)',
+  'src/app/company',
+  'src/features/company',
+  'src/features/stories',
+  'src/features/business-stories',
+  // Phase 4, slice 6a: chat, checkout, the work hub and the app's own screens
+  'src/shared/components/chat',
+  'src/shared/components/business-hub',
+  'src/shared/components/profile',
+  'src/features/checkout',
+  'src/shared/api',
+  'src/shared/store',
+  'src/shared/navigation',
+  'src/app/_layout.tsx',
+  'src/app/index.tsx',
+  'src/app/chat',
+  'src/app/stories',
+  'src/app/checkout.tsx',
+  'src/app/payment-callback.tsx',
+  'src/app/property',
+  'src/app/profile',
+  'src/app/search',
+  'src/app/edit-listing',
+  'src/app/map.tsx',
+  'src/app/(provider)',
+  // Phase 4, slice 6e: the services catalogue (its Arabic is saved values)
+  'src/shared/data',
+  // Phase 4, slice 6d: clients, service invoices, providers
+  'src/features/company-clients',
+  'src/features/service-invoices',
+  'src/features/providers',
+  // Phase 4, slice 6c: shared components and hooks
+  'src/shared/hooks',
   ...[
+    'add-alert',
+    'add-listing',
     'auth',
     'avatar-pill',
     'company',
     'edit-listing',
     'environment',
     'feedback',
+    'filters',
     'forms',
     'launch',
+    'map',
     'media',
     'navigation',
     'office',
     'profile',
+    'property',
     'pulse',
     'report',
     'search',
@@ -67,15 +106,11 @@ const FINISHED = [
 // Inside a finished folder, but not finished yet or not app text
 const NOT_FINISHED = [
   // Later slices of phase 4
-  'src/shared/components/chat',
-  'src/shared/components/stories',
   'src/shared/components/reels',
-  'src/shared/utils/invoicePdf',
-  'src/shared/utils/serviceInvoicePdf.ts',
-  'src/shared/utils/invoiceExportHelper.ts',
   // Data: Arabic names stored and sent as they are, shown through
   // placeName() / categoryName() (phase 3)
   'src/shared/utils/data',
+  'src/shared/data',
   // The map's Arabic address, tidied before it is saved
   'src/shared/utils/placeAddress.ts',
   // Sample reviews, people's own words (not used)

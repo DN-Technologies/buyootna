@@ -10,6 +10,7 @@ import { INVESTMENT_TEXT } from '@/features/business-stories/investment/strings'
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 import { VIEWINGS_TEXT } from '@/features/business-stories/viewings/strings';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { CONTENT_TEXT } from '@/shared/utils/rtlText';
 
 import type { ViewerStory } from '../types';
@@ -162,7 +163,7 @@ export default function StoryFooter({
           >
             <Feather name="home" size={16} color="#15304D" />
             <Text className="font-cairo-semibold text-[14px] text-[#15304D]">
-              عرض الإعلان
+              {t('stories.viewAd')}
             </Text>
           </TouchableOpacity>
         )}
@@ -185,7 +186,7 @@ export default function StoryFooter({
               testID="story-viewers"
               onPress={own.onViewers}
               activeOpacity={0.8}
-              accessibilityLabel={`المشاهدون ${own.viewCount}`}
+              accessibilityLabel={t('stories.viewers.countLabel', { n: own.viewCount })}
               className="h-[42px] min-w-[78px] flex-row items-center justify-center rounded-full px-[14px]"
               style={[GLASS, { gap: 8 }]}
             >
@@ -198,7 +199,7 @@ export default function StoryFooter({
               testID="story-share"
               onPress={own.onShare}
               activeOpacity={0.8}
-              accessibilityLabel="مشاركة"
+              accessibilityLabel={t('stories.share')}
               className="size-[42px] items-center justify-center rounded-full"
               style={GLASS}
             >
@@ -217,7 +218,7 @@ export default function StoryFooter({
           >
             <Feather name="message-circle" size={16} color="#FFFFFF" />
             <Text className="font-cairo-semibold text-[14px] text-white">
-              إرسال رسالة
+              {t('stories.sendMessage')}
             </Text>
           </TouchableOpacity>
           </>

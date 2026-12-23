@@ -5,27 +5,28 @@ import { Text, View } from 'react-native';
 import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import PillGroup from '@/shared/components/filters/PillGroup';
 import SelectionDrawer from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 import { useFilterStore } from '@/shared/store/useFilterStore';
-import { AREAS, GOVERNORATES } from '@/shared/utils/data/locations';
+import { AREAS, GOVERNORATES, placeName } from '@/shared/utils/data/locations';
 import { latinDigits } from '@/shared/utils/latinDigits';
 import { CONTENT_TEXT, INPUT_ALIGN_CLASS, TEXT_DIR } from '@/shared/utils/rtlText';
 
 // --- Configuration Constants ---
 const STATUS_OPTIONS = [
-  { id: 'land', label: 'أرض' },
-  { id: 'building', label: 'مبنى' },
+  { id: 'land', label: t('discover.category.land') },
+  { id: 'building', label: t('discover.category.built') },
 ];
 
 const EXCHANGE_FEATURE_OPTIONS = [
-  { id: 'pool', label: 'حمام سباحة' },
-  { id: 'garage', label: 'كراج' },
-  { id: 'elevator', label: 'مصعد' },
-  { id: 'three_streets', label: 'ثلاث شوارع' },
-  { id: 'front_back', label: 'بطن وظهر' },
-  { id: 'corner', label: 'زاوية' },
-  { id: 'one_street', label: 'شارع واحد' },
-  { id: 'two_streets_corner_detached', label: 'شارعين زاوية - غير متصلين' },
-  { id: 'three_streets_detached', label: 'ثلاث شوارع - غير متصلة' },
+  { id: 'pool', label: t('activity.amenity.pool') },
+  { id: 'garage', label: t('sharedUi.filters.garage') },
+  { id: 'elevator', label: t('activity.amenity.elevator') },
+  { id: 'three_streets', label: t('sharedUi.filters.threeStreets') },
+  { id: 'front_back', label: t('sharedUi.filters.frontBack') },
+  { id: 'corner', label: t('sharedUi.filters.corner') },
+  { id: 'one_street', label: t('sharedUi.filters.oneStreet') },
+  { id: 'two_streets_corner_detached', label: t('sharedUi.filters.twoStreetsDetached') },
+  { id: 'three_streets_detached', label: t('sharedUi.filters.threeStreetsDetached') },
 ];
 
 export default function ExchangePropertyTab() {
@@ -53,18 +54,18 @@ export default function ExchangePropertyTab() {
       baseAreas = Object.values(AREAS).flat();
     }
     // Prepend the "All" (الكل) option
-    return [{ id: 'all', label: 'الكل' }, ...baseAreas];
+    return [{ id: 'all', label: t('common.all') }, ...baseAreas];
   }, [tabState.govs]);
 
   // Format comma-separated labels for trigger buttons
   const formattedGovValue = useMemo(() => {
     if (!tabState.govs || tabState.govs.length === 0) return undefined;
-    return tabState.govs.map((g) => g.label).join('، ');
+    return tabState.govs.map((g) => placeName(g)).join('، ');
   }, [tabState.govs]);
 
   const formattedAreaValue = useMemo(() => {
     if (!tabState.areas || tabState.areas.length === 0) return undefined;
-    return tabState.areas.map((a) => a.label).join('، ');
+    return tabState.areas.map((a) => placeName(a)).join('، ');
   }, [tabState.areas]);
 
   return (
@@ -81,14 +82,14 @@ export default function ExchangePropertyTab() {
         {/* --- 1. Location Selection (Governorate & Area) --- */}
         <View className="mb-2 w-full flex-row gap-3">
           <DrawerTrigger
-            label="المحافظة"
-            placeholder="اختر المحافظة"
+            label={t('forms.governorate')}
+            placeholder={t('forms.chooseGovernorate')}
             value={formattedGovValue}
             onPress={() => govDrawerRef.current?.present()}
           />
           <DrawerTrigger
-            label="المنطقة"
-            placeholder="اختر المنطقة"
+            label={t('forms.area')}
+            placeholder={t('forms.chooseArea')}
             value={formattedAreaValue}
             onPress={() => areaDrawerRef.current?.present()}
           />
@@ -101,7 +102,7 @@ export default function ExchangePropertyTab() {
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              سنة الطلب
+              {t('bstories.matching.criterionLabel.years')}
             </Text>
             <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
               <BottomSheetTextInput
@@ -122,7 +123,7 @@ export default function ExchangePropertyTab() {
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
               style={TEXT_DIR}
             >
-              السنة المطلوبة
+              {t('discover.filter.requiredYear')}
             </Text>
             <View className="h-[40px] justify-center rounded-md border border-gray-200 bg-white px-4">
               <BottomSheetTextInput
@@ -141,7 +142,7 @@ export default function ExchangePropertyTab() {
 
         {/* --- 3. Property Status (Single Selection) --- */}
         <PillGroup
-          title="الحالة"
+          title={t('discover.filter.state')}
           options={STATUS_OPTIONS}
           multiSelect={false}
           value={tabState.status}
@@ -154,7 +155,7 @@ export default function ExchangePropertyTab() {
               className="mb-1 font-cairo text-sm leading-[22px] text-[#111111]"
               style={TEXT_DIR}
           >
-            المساحة
+            {t('bstories.matching.criterionLabel.areaSize')}
           </Text>
           <View className="h-[40px] flex-row items-center justify-between rounded-md border border-gray-200 bg-white px-4">
             <BottomSheetTextInput
@@ -167,14 +168,14 @@ export default function ExchangePropertyTab() {
               style={CONTENT_TEXT}
             />
             <Text className="font-cairo text-xs leading-[22px] text-[#989898]">
-              م²
+              {t('discover.unit.sqm')}
             </Text>
           </View>
         </View>
 
         {/* --- 5. Custom Structural Features (Multi-Selection) --- */}
         <PillGroup
-          title="المزايا"
+          title={t('activity.alerts.amenities')}
           options={EXCHANGE_FEATURE_OPTIONS}
           multiSelect={true}
           value={tabState.features}
@@ -185,7 +186,7 @@ export default function ExchangePropertyTab() {
       {/* --- Drawers (Rendered outside the scrollview but inside the tab) --- */}
       <SelectionDrawer
         ref={govDrawerRef}
-        title="اختر المحافظة"
+        title={t('forms.chooseGovernorate')}
         data={GOVERNORATES}
         multiSelect={true}
         selectedItems={tabState.govs}
@@ -204,7 +205,7 @@ export default function ExchangePropertyTab() {
       />
       <SelectionDrawer
         ref={areaDrawerRef}
-        title="اختر المنطقة"
+        title={t('forms.chooseArea')}
         data={areasToDisplay}
         multiSelect={true}
         selectedItems={tabState.areas}

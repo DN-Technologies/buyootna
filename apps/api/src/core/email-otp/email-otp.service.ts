@@ -1,5 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { MailService } from '../mail/mail.service';
+import { textIn } from '../mail/email-language';
+import { currentRequestLanguage } from '../observability/request-context';
 import { otpVerificationTemplate } from '../mail/templates/otp-verification.template';
 import { accountSuspendOtpTemplate } from '../mail/templates/account-suspend-otp.template';
 import { emailChangeOtpTemplate } from '../mail/templates/email-change-otp.template';
@@ -93,8 +95,15 @@ export class EmailOtpService {
 
     await this.mailService.sendMail({
       to: email,
-      subject: 'رمز التحقق من بريدك الإلكتروني - Buyootna',
-      html: otpVerificationTemplate({ userName: name, otp }),
+      subject: textIn(currentRequestLanguage())(
+        'رمز التحقق من بريدك الإلكتروني - Buyootna',
+      ),
+      html: otpVerificationTemplate({
+        userName: name,
+        otp,
+        minutes: getOtpRateLimitConfig().OTP_EXPIRY_MINUTES,
+        lng: currentRequestLanguage(),
+      }),
     });
     this.toFeed('SIGNUP', email, otp, this.pending.get(email)!.expiresAt);
 
@@ -149,8 +158,15 @@ export class EmailOtpService {
 
     await this.mailService.sendMail({
       to: email,
-      subject: 'رمز إعادة تعيين كلمة المرور - Buyootna',
-      html: passwordResetOtpTemplate({ userName, otp }),
+      subject: textIn(currentRequestLanguage())(
+        'رمز إعادة تعيين كلمة المرور - Buyootna',
+      ),
+      html: passwordResetOtpTemplate({
+        userName,
+        otp,
+        minutes: getOtpRateLimitConfig().OTP_EXPIRY_MINUTES,
+        lng: currentRequestLanguage(),
+      }),
     });
     this.toFeed(
       'PASSWORD_RESET',
@@ -197,8 +213,15 @@ export class EmailOtpService {
 
     await this.mailService.sendMail({
       to: email,
-      subject: 'رمز تأكيد تعطيل الحساب - Buyootna',
-      html: accountSuspendOtpTemplate({ userName, otp }),
+      subject: textIn(currentRequestLanguage())(
+        'رمز تأكيد تعطيل الحساب - Buyootna',
+      ),
+      html: accountSuspendOtpTemplate({
+        userName,
+        otp,
+        minutes: getOtpRateLimitConfig().OTP_EXPIRY_MINUTES,
+        lng: currentRequestLanguage(),
+      }),
     });
     this.toFeed(
       'ACCOUNT_SUSPEND',
@@ -252,8 +275,15 @@ export class EmailOtpService {
 
     await this.mailService.sendMail({
       to: email,
-      subject: 'رمز التحقق من البريد الإلكتروني - Buyootna',
-      html: emailChangeOtpTemplate({ userName, otp }),
+      subject: textIn(currentRequestLanguage())(
+        'رمز التحقق من البريد الإلكتروني - Buyootna',
+      ),
+      html: emailChangeOtpTemplate({
+        userName,
+        otp,
+        minutes: getOtpRateLimitConfig().OTP_EXPIRY_MINUTES,
+        lng: currentRequestLanguage(),
+      }),
     });
     const changeKey = this.emailChangeKey(userId, email);
     this.toFeed(

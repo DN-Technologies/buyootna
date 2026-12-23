@@ -15,6 +15,9 @@ api.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
+    // The API answers in the page's language (Arabic unless told otherwise)
+    config.headers['X-App-Language'] =
+      document.documentElement.lang === 'en' ? 'en' : 'ar'
   }
   return config
 })

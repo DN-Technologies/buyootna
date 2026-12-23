@@ -25,5 +25,27 @@
   "options": "Options",
   "to": "To",
   "save": "Save",
-  "optionalSuffix": " (optional)"
+  "optionalSuffix": " (optional)",
+  "count": {
+    "properties_one": "{{count}} property",
+    "properties_other": "{{count}} properties",
+    "featuredProperties_one": "{{count}} featured property",
+    "featuredProperties_other": "{{count}} featured properties",
+    "propertySingular_one": "{{count}} property",
+    "propertySingular_other": "{{count}} properties",
+    "floors_one": "{{count}} floor",
+    "floors_other": "{{count}} floors",
+    "rooms_one": "{{count}} room",
+    "rooms_other": "{{count}} rooms",
+    "baths_one": "{{count}} bath",
+    "baths_other": "{{count}} baths",
+    "ratingsPlus_one": "+{{count}} rating",
+    "ratingsPlus_other": "+{{count}} ratings",
+    "ratings_one": "{{count}} rating",
+    "ratings_other": "{{count}} ratings",
+    "attachments_one": "{{count}} attachment",
+    "attachments_other": "{{count}} attachments",
+    "pastOffers_one": "{{count}} past offer",
+    "pastOffers_other": "{{count}} past offers"
+  }
 }

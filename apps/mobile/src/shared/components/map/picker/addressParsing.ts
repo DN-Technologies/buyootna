@@ -13,9 +13,13 @@ export function westernDigits(text: string): string {
  */
 export function normalizeArabic(text: string): string {
   return westernDigits(text)
+    // i18n-ok: the Arabic address saved with the place
     .replace(/[ً-ْـ]/g, '')
+    // i18n-ok: the Arabic address saved with the place
     .replace(/[أإآ]/g, 'ا')
+    // i18n-ok: the Arabic address saved with the place
     .replace(/ة/g, 'ه')
+    // i18n-ok: the Arabic address saved with the place
     .replace(/ى/g, 'ي')
     .replace(/\s+/g, ' ')
     .trim()
@@ -25,6 +29,7 @@ export function normalizeArabic(text: string): string {
 /** "السالمية قطعة 5" -> { rest: "السالمية", block: "5" } */
 export function splitBlock(query: string): { rest: string; block?: string } {
   const text = westernDigits(query);
+  // i18n-ok: the Arabic address saved with the place
   const match = text.match(/(?:قطعة|قطعه|ق)\s*\.?\s*(\d{1,3})/);
   if (!match) return { rest: query.trim() };
   return {
@@ -44,6 +49,7 @@ export function guessDetailsFromFeature(feature: any): AddressDetails {
   const placeName = westernDigits(
     `${feature.place_name ?? ''} ${feature.text ?? ''}`,
   );
+  // i18n-ok: the Arabic address saved with the place
   const block = placeName.match(/(?:قطعة|قطعه)\s*(\d{1,3})/);
   if (block) guess.block = block[1];
   const types: string[] = feature.place_type ?? [];
@@ -71,12 +77,17 @@ export function cleanDetails(
 export function formatDetails(details?: AddressDetails | null): string {
   if (!details) return '';
   const parts = [
+    // i18n-ok: the Arabic address saved with the place
     details.block && `قطعة ${details.block}`,
     details.street &&
+      // i18n-ok: the Arabic address saved with the place
       (/^(شارع|ش\.)/.test(details.street)
         ? details.street
+        // i18n-ok: the Arabic address saved with the place
         : `شارع ${details.street}`),
+    // i18n-ok: the Arabic address saved with the place
     details.avenue && `جادة ${details.avenue}`,
+    // i18n-ok: the Arabic address saved with the place
     details.building && `منزل ${details.building}`,
   ].filter(Boolean);
   const line = parts.join('، ');

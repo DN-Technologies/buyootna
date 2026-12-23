@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
+
 interface SubscribePromoProps {
   // False on iOS, where the app shows the plans but can't sell them
   canPurchase: boolean;
@@ -26,15 +28,15 @@ export default function SubscribePromo({
         />
         <View className="w-full items-center" style={{ gap: 8 }}>
           <Text className="text-center font-cairo-bold text-base text-[#111111]">
-            حافظ على نمو شركتك
+            {t('companyApp.balance.keepGrowing')}
           </Text>
           <Text
             className="px-2.5 text-center font-cairo-semibold text-sm leading-[21px] text-[#6B6A6A]"
             style={{ letterSpacing: 0.28 }}
           >
             {canPurchase
-              ? 'اشترك في إحدى الباقات واستمر في استقبال الطلبات، عرض أعمالك، وإدارة نشاطك دون انقطاع.'
-              : 'استمر في استقبال الطلبات، عرض أعمالك، وإدارة نشاطك دون انقطاع.'}
+              ? t('companyApp.balance.promoSubscribe')
+              : t('companyApp.balance.promoKeep')}
           </Text>
         </View>
       </View>
@@ -49,7 +51,7 @@ export default function SubscribePromo({
           className="font-cairo-semibold text-sm text-white"
           style={{ letterSpacing: 0.28 }}
         >
-          استعرض الباقات
+          {t('officeApp.manage.browsePlans')}
         </Text>
       </TouchableOpacity>
     </View>

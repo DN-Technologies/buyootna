@@ -1,0 +1,27 @@
+{
+  "methodUnavailable": "طريقة الدفع غير متاحة",
+  "paymentDown": "نعتذر، الدفع الإلكتروني متوقف مؤقتاً بسبب عطل لدى بوابة الدفع. تواصل معنا عبر واتساب {{whatsapp}} وسنساعدك.",
+  "incompleteOrder": "بيانات الطلب غير مكتملة",
+  "invalidPurchaseType": "نوع الشراء غير صالح",
+  "cantFeatureAd": "لا تملك صلاحية تمييز هذا الإعلان",
+  "onlyPublishedFeatured": "يمكن تمييز الإعلانات المنشورة فقط",
+  "featurePlanNotFound": "باقة التمييز غير موجودة أو غير نشطة",
+  "planNotFound": "الباقة غير موجودة أو غير نشطة",
+  "planOptionNotFound": "خيار الباقة غير موجود أو غير نشط",
+  "invalidAdCount": "عدد الإعلانات غير صالح",
+  "officesOnlyPlan": "هذه الباقة خاصة بالمكاتب العقارية",
+  "subscriptionsCompaniesOnly": "الاشتراكات متاحة لحسابات الشركات فقط",
+  "discount": {
+    "invalid": "كود الخصم غير صحيح",
+    "notStarted": "كود الخصم غير متاح بعد",
+    "expired": "انتهت صلاحية كود الخصم",
+    "usedUp": "تم استخدام كود الخصم بالكامل",
+    "usedByYou": "سبق أن استخدمت كود الخصم هذا",
+    "notForThis": "كود الخصم لا ينطبق على هذا الشراء",
+    "minAmount": "كود الخصم يتطلب مبلغاً لا يقل عن {{min}} د.ك"
+  },
+  "invoice": {
+    "featuredAd": "تمييز الإعلان",
+    "companySubscription": "اشتراك الشركات"
+  }
+}

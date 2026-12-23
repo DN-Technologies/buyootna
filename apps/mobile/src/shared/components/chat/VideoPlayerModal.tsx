@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 interface VideoPlayerModalProps {
   // The video's (signed) link; null = closed
   url: string | null;
@@ -80,7 +82,7 @@ export default function VideoPlayerModal({ url, onClose }: VideoPlayerModalProps
         <Player url={url} />
         <TouchableOpacity
           testID="video-player-close"
-          accessibilityLabel="إغلاق"
+          accessibilityLabel={t('common.close')}
           onPress={onClose}
           className="absolute left-4 h-10 w-10 items-center justify-center rounded-full bg-black/50"
           style={{ top: insets.top + 8 }}

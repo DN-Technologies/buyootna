@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { MAPBOX_ACCESS_TOKEN } from '@/shared/components/map/picker/config';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { areaPoint } from '@/shared/utils/areaPoint';
 import { mapsUrl } from '@/shared/utils/openInMaps';
@@ -80,10 +81,11 @@ export default function MapPreview({
       ? mapsUrl(location, latitude, longitude)
       : area?.isArea
         ? mapsUrl(location, area.latitude, area.longitude)
+        // i18n-ok: the maps app query, in Arabic like the address
         : mapsUrl(location.includes('الكويت') ? location : `${location}، الكويت`);
     if (url) {
       openUrlThrottled(url).catch(() => {
-        showAlert('خطأ', 'تعذر فتح تطبيق الخرائط');
+        showAlert(t('common.error'), t('sharedUi.map.openFailed'));
       });
     }
   };
@@ -117,7 +119,7 @@ export default function MapPreview({
         {/* Center Overlay Pill */}
         <View className="flex-row items-center rounded-full bg-white/95 px-5 py-2.5">
           <Text className="mr-2 font-cairo-bold text-sm text-[#15304D]">
-            {area ? 'المنطقة على الخريطة' : 'الموقع على الخريطة'}
+            {area ? t('sharedUi.map.areaOnMap') : t('companyApp.requests.onMap')}
           </Text>
           <Feather name="map-pin" size={16} color="#15304D" />
         </View>

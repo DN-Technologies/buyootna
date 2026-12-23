@@ -1,0 +1,40 @@
+{
+  "fullNameShort": "The full name is too short",
+  "invalidBirthDate": "Invalid date of birth",
+  "extraSpecialtiesMax": "You can choose at most two extra specialties",
+  "invalidServiceArea": "Invalid service area",
+  "invalidExperience": "Invalid years of experience",
+  "bioTooLong": "The bio is too long",
+  "invalidCivilId": "Invalid civil ID number",
+  "invalidCardExpiry": "Invalid card expiry date",
+  "profileNotFound": "Service provider profile not found",
+  "cantEditRejected": "A rejected request can't be edited",
+  "nameLockedAfterSubmit": "The name and date of birth can't be changed after the request is sent",
+  "addOneImage": "Add at least one image",
+  "portfolioMax": "You can add at most {{max}} images to the portfolio",
+  "imageNotFound": "Image not found",
+  "alreadyReviewed": "Your request is under review or has been reviewed",
+  "confirmResidency": "You need to confirm that your residency is valid and that you may do this work",
+  "civilIdDigits": "The civil ID number has 12 digits",
+  "civilIdExpired": "The civil ID card has expired",
+  "completeBeforeSubmit": "Complete before sending: {{missing}}",
+  "providersOnly": "This is for service providers only",
+  "invalidSpecialty": "Invalid specialty",
+  "serviceNotInSpecialties": "A service doesn't belong to the chosen specialties",
+  "imageRequired": "{{what}} is required",
+  "imageTooBig": "{{what}}: 8 MB at most",
+  "imageFormat": "{{what}}: must be a JPG or PNG image",
+  "civilIdTaken": "This civil ID number is registered to another service provider",
+  "field": {
+    "services": "services",
+    "serviceAreas": "service areas",
+    "identityCheck": "identity check"
+  },
+  "image": {
+    "profile": "The profile photo",
+    "work": "The work photo",
+    "cardFront": "The card photo (front)",
+    "cardBack": "The card photo (back)",
+    "selfie": "The selfie"
+  }
+}

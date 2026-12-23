@@ -8,6 +8,7 @@ import {
   StatCheckIcon,
   StatOrderIcon,
 } from '@/assets/icons/company-home';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface HomeStatsGridProps {
@@ -74,16 +75,16 @@ export default function HomeStatsGrid({
         <StatCard
           testID="stat-active-services"
           icon={<HeadsetIcon />}
-          label="خدمات نشطة"
+          label={t('officeApp.home.activeServices')}
           value={String(activeServicesCount)}
         />
         <StatCard
           testID="stat-private-requests"
           icon={<StatOrderIcon />}
-          label="طلبات خاصة"
+          label={t('companyApp.home.privateShort')}
           value={
             privateRequestsThisWeek > 0
-              ? `${privateRequestsThisWeek} هذا الأسبوع`
+              ? t('officeApp.home.thisWeek', { n: privateRequestsThisWeek })
               : '0'
           }
           onPress={openRequests}
@@ -93,14 +94,14 @@ export default function HomeStatsGrid({
         <StatCard
           testID="stat-accepted-requests"
           icon={<StatCheckIcon />}
-          label="طلبات مقبولة"
+          label={t('companyApp.home.acceptedShort')}
           value={String(acceptedRequestsCount)}
           onPress={openRequests}
         />
         <StatCard
           testID="stat-new-messages"
           icon={<StatChatIcon />}
-          label="الرسائل الجديدة"
+          label={t('officeApp.home.newMessages')}
           value={String(unreadMessagesCount)}
           onPress={() => router.push('/(company)/company-chats')}
         />

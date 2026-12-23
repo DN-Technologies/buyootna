@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { PartyPopperIcon } from '@/assets/icons/company-home';
+import { t } from '@/shared/i18n';
 import { formatArabicDate } from '@/shared/utils/helpers/property';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -53,13 +54,13 @@ interface TrialNoticeProps {
 
 /** The free trial is running: days left and the date it ends. */
 export function TrialNotice({ daysLeft, endsAt }: TrialNoticeProps) {
-  const lines = [`يتبقى ${daysLeft} يومًا للاستمتاع بجميع المميزات.`];
-  if (endsAt) lines.push(`تنتهي في: ${formatArabicDate(endsAt)}`);
+  const lines = [t('companyApp.home.trialDaysLeft', { n: daysLeft })];
+  if (endsAt) lines.push(t('companyApp.balance.endsOn', { date: formatArabicDate(endsAt) }));
   return (
     <IconNotice
       testID="balance-trial-notice"
       icon={<PartyPopperIcon />}
-      title="أنت تستخدم النسخة التجريبية"
+      title={t('companyApp.home.trialTitle')}
       lines={lines}
     />
   );
@@ -80,10 +81,10 @@ export function TrialEndedNotice({ canPurchase }: { canPurchase: boolean }) {
           />
         </View>
       }
-      title="انتهت الفترة التجريبية."
+      title={t('companyApp.balance.trialEnded')}
       // No purchase wording where the app can't sell (iOS)
       lines={
-        canPurchase ? ['اشترك في إحدى الباقات لاستعادة جميع المميزات.'] : []
+        canPurchase ? [t('companyApp.balance.trialEndedBody')] : []
       }
     />
   );

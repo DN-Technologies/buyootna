@@ -1,3 +1,5 @@
+import { t } from '@/shared/i18n';
+
 import { WEEKDAYS } from './strings';
 
 const MINUTE_MS = 60 * 1000;
@@ -67,8 +69,8 @@ export const clock = (minute: number) => `${pad(Math.floor(minute / 60))}:${pad(
 export function dayLabel(day: KuwaitDay, now: number): string {
   const today = dayOf(now).date;
   const tomorrow = dayOf(now + DAY_MS).date;
-  if (day.date === today) return 'اليوم';
-  if (day.date === tomorrow) return 'غداً';
+  if (day.date === today) return t('time.today');
+  if (day.date === tomorrow) return t('bstories.scheduling.tomorrow');
   const [, month, d] = day.date.split('-').map(Number);
   return `${WEEKDAYS[day.weekday]} ${d}/${month}`;
 }
@@ -90,10 +92,10 @@ export function partsOf(iso: string): { date: string; minute: number } {
 /** How long until then, short: «بعد 25 د», «بعد 3 س», «بعد 2 يوم». */
 export function countdown(iso: string, now: number): string {
   const left = new Date(iso).getTime() - now;
-  if (left <= MINUTE_MS) return 'الآن';
+  if (left <= MINUTE_MS) return t('time.justNow');
   const minutes = Math.round(left / MINUTE_MS);
-  if (minutes < 60) return `بعد ${minutes} د`;
+  if (minutes < 60) return t('bstories.scheduling.inMinutes', { n: minutes });
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `بعد ${hours} س`;
-  return `بعد ${Math.round(hours / 24)} يوم`;
+  if (hours < 24) return t('bstories.scheduling.inHours', { n: hours });
+  return t('bstories.scheduling.inDays', { n: Math.round(hours / 24) });
 }

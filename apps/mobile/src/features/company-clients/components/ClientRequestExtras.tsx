@@ -10,6 +10,7 @@ import {
   companyClientsService,
 } from '@/shared/api/companyClients.service';
 import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -22,9 +23,9 @@ import StatCard from './StatCard';
 
 export type ClientRequestTab = 'details' | 'invoices' | 'notes';
 const TABS: { key: ClientRequestTab; label: string }[] = [
-  { key: 'details', label: 'تفاصيل الطلب' },
-  { key: 'invoices', label: 'الفواتير' },
-  { key: 'notes', label: 'الملاحظات' },
+  { key: 'details', label: t('companyApp.requests.details') },
+  { key: 'invoices', label: t('officeApp.more.invoices') },
+  { key: 'notes', label: t('clients.notes') },
 ];
 
 /** The request's tabs when opened from a client's page (frame 11180-33943). */
@@ -101,14 +102,14 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
       <View className="flex-row gap-2 pb-4 pt-4">
         <StatCard
           testID="client-request-invoices-count"
-          label="إجمالي الفواتير"
+          label={t('clients.stats.invoices')}
           value={String(data?.invoicesCount ?? 0)}
           icon={require('@/assets/icons/clients/stat-requests.svg')}
           tint="#E6E2EE"
         />
         <StatCard
           testID="client-request-invoices-total"
-          label="قيمة الفواتير"
+          label={t('clients.stats.invoicesValue')}
           value={formatMoney(data?.invoicesTotal ?? 0)}
           valueColor="#15A72B"
           icon={require('@/assets/icons/clients/stat-receipt.svg')}
@@ -157,7 +158,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
         <View className="gap-3">
           <SectionHeader
             testID="client-request-invoices"
-            title="الفواتير"
+            title={t('officeApp.more.invoices')}
             onSeeAll={horizontal ? () => onSeeAll?.('invoices') : undefined}
           />
           {list(
@@ -173,7 +174,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
                 }}
               />
             ),
-            'لا توجد فواتير لهذا الطلب',
+            t('clients.request.noInvoices'),
           )}
         </View>
       )}
@@ -181,7 +182,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
         <View className="gap-3">
           <SectionHeader
             testID="client-request-notes"
-            title="ملاحظات"
+            title={t('companyApp.requests.notes')}
             onSeeAll={horizontal ? () => onSeeAll?.('notes') : undefined}
           />
           {list(
@@ -189,7 +190,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
             (n, width) => (
               <NoteCard key={n.id} note={n} width={width} onPress={() => openNote(n)} />
             ),
-            'لا توجد ملاحظات على هذا الطلب',
+            t('clients.request.noNotes'),
           )}
           {!horizontal && (
             <View className="px-4">
@@ -201,7 +202,7 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
               >
                 <Text
                 style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#15304D]">
-                  + اضافة ملاحظة
+                  {t('clients.addNotePlus')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -246,10 +247,10 @@ export default function ClientRequestExtras({ clientId, requestId, mode, onSeeAl
             noteRef.current?.dismiss();
         }}
         onDelete={() =>
-          showAlert('حذف الملاحظة', 'سيتم حذف هذه الملاحظة نهائياً.', [
-            { text: 'تراجع', style: 'cancel' },
+          showAlert(t('clients.deleteNote'), t('clients.deleteNoteBody'), [
+            { text: t('bstories.scheduling.keep'), style: 'cancel' },
             {
-              text: 'حذف',
+              text: t('officeApp.delete'),
               style: 'destructive',
               onPress: () =>
                 void (async () => {

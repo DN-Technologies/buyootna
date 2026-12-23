@@ -249,8 +249,7 @@
   "stats": {
     "sold": "العقارات المباعة",
     "adBalance": "رصيد الإعلانات",
-    "totalViews": "إجمالي المشاهدات",
-    "featured": "عقارات مميزة"
+    "totalViews": "إجمالي المشاهدات"
   },
   "actionFailed": "تعذر تنفيذ العملية",
   "manageServiceAlt": "ادارة الخدمة",

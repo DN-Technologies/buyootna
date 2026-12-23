@@ -5,6 +5,7 @@ import {
   CompanyDetailsResponse,
   companyService,
 } from '@/shared/api/company.service';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export function useCompanyDetails(id?: string) {
@@ -21,7 +22,7 @@ export function useCompanyDetails(id?: string) {
 
   useEffect(() => {
     if (isError) {
-      showAlert('خطأ', 'تعذر تحميل بيانات الشركة');
+      showAlert(t('common.error'), t('sharedUi.companyLoadFailed'));
     }
   }, [isError]);
 

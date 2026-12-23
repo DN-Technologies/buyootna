@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
 import { checkoutSession } from '@/features/checkout/checkoutSession';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 
 export default function PaymentCallbackScreen() {
@@ -38,23 +39,23 @@ export default function PaymentCallbackScreen() {
 
     if (status === 'success') {
       showAlert(
-        'نجاح',
+        t('common.successTitle'),
         isFeature
-          ? 'تم الدفع وتمييز إعلانك بنجاح!'
+          ? t('checkout.done.featured')
           : isSubscription
-            ? 'تم الدفع وتفعيل اشتراك شركتك بنجاح!'
-            : 'تمت عملية الدفع وتفعيل الباقة بنجاح!',
+            ? t('checkout.done.subscription')
+            : t('checkout.done.plan'),
         [
           {
-            text: 'موافق',
+            text: t('officeApp.ok'),
             onPress: () => router.replace(returnTo),
           },
         ],
       );
     } else {
-      showAlert('خطأ', 'فشلت عملية الدفع أو تم إلغاؤها.', [
+      showAlert(t('common.error'), t('checkout.failedOrCancelled'), [
         {
-          text: 'موافق',
+          text: t('officeApp.ok'),
           onPress: () => router.replace(returnTo),
         },
       ]);
@@ -65,7 +66,7 @@ export default function PaymentCallbackScreen() {
     <View className="flex-1 items-center justify-center bg-white">
       <ActivityIndicator size="large" color="#15304D" />
       <Text className="font-cairo-medium mt-4 text-base text-gray-600">
-        جاري جلب تفاصيل الدفع...
+        {t('checkout.fetching')}
       </Text>
     </View>
   );

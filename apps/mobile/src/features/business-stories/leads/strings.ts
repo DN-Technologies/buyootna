@@ -1,16 +1,17 @@
 import type { LeadActivityKind, LeadStatus, ManualLeadStatus } from '@/shared/api/leads.service';
+import { t } from '@/shared/i18n';
 
 // Business Stories C4 «العملاء المحتملون» (kept in one place for a later
 // English version)
 
 export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
-  VIEWED: 'شاهد',
-  INTERESTED: 'مهتم',
-  CONVERSATION: 'محادثة',
-  VIEWING_REQUESTED: 'معاينة',
-  QUALIFIED: 'مؤهل',
-  CONVERTED: 'تم',
-  LOST: 'خسارة',
+  VIEWED: t('bstories.leads.leadStatusLabel.viewed'),
+  INTERESTED: t('bstories.leads.leadStatusLabel.interested'),
+  CONVERSATION: t('bstories.leads.leadStatusLabel.conversation'),
+  VIEWING_REQUESTED: t('bstories.leads.leadStatusLabel.viewingRequested'),
+  QUALIFIED: t('bstories.leads.leadStatusLabel.qualified'),
+  CONVERTED: t('bstories.leads.leadStatusLabel.converted'),
+  LOST: t('bstories.leads.leadStatusLabel.lost'),
 };
 
 // The stage chip's colours
@@ -38,48 +39,48 @@ export const LEAD_TABS: (LeadStatus | 'ALL')[] = [
 export const MANUAL_STATUSES: ManualLeadStatus[] = ['QUALIFIED', 'CONVERTED', 'LOST'];
 
 export const MANUAL_STATUS_LABEL: Record<ManualLeadStatus, string> = {
-  QUALIFIED: 'مؤهل',
-  CONVERTED: 'تم (عميل فعلي)',
-  LOST: 'خسارة',
+  QUALIFIED: t('bstories.leads.manualStatusLabel.qualified'),
+  CONVERTED: t('bstories.leads.manualStatusLabel.converted'),
+  LOST: t('bstories.leads.manualStatusLabel.lost'),
 };
 
 export const ACTIVITY_LABEL: Record<LeadActivityKind, string> = {
-  INTERESTED: 'ضغط «مهتم» على قصة',
-  DETAILS_REQUESTED: 'طلب تفاصيل',
-  VIEWING_REQUESTED: 'طلب معاينة',
-  MANUAL: 'تغيير الحالة',
-  OTHER: 'نشاط',
+  INTERESTED: t('bstories.leads.activityLabel.interested'),
+  DETAILS_REQUESTED: t('bstories.leads.activityLabel.detailsRequested'),
+  VIEWING_REQUESTED: t('bstories.leads.activityLabel.viewingRequested'),
+  MANUAL: t('bstories.leads.activityLabel.manual'),
+  OTHER: t('bstories.leads.activityLabel.other'),
 };
 
 export const LEADS_TEXT = {
-  title: 'العملاء المحتملون',
-  all: 'الكل',
+  title: t('bstories.leads.title'),
+  all: t('bstories.leads.all'),
   tab: (label: string, count: number | undefined) => (count ? `${label} ${count}` : label),
-  emptyTitle: 'لا يوجد عملاء محتملون بعد',
-  emptyBody: 'يظهر هنا من يضغط «مهتم» أو يطلب تفاصيل من قصصك',
-  emptyStage: 'لا يوجد عملاء في هذه المرحلة',
-  error: 'تعذر تحميل العملاء المحتملين',
-  retry: 'إعادة المحاولة',
-  aboutBusiness: 'استفسار عام',
-  listingGone: 'الإعلان غير متاح',
-  fromStory: (date: string) => `من قصة ${date}`,
+  emptyTitle: t('bstories.leads.emptyTitle'),
+  emptyBody: t('bstories.leads.emptyBody'),
+  emptyStage: t('bstories.leads.emptyStage'),
+  error: t('bstories.leads.error'),
+  retry: t('bstories.leads.retry'),
+  aboutBusiness: t('bstories.leads.aboutBusiness'),
+  listingGone: t('bstories.leads.listingGone'),
+  fromStory: (date: string) => t('bstories.leads.fromStory', { date }),
   // The lead's page
-  leadTitle: 'عميل محتمل',
-  history: 'السجل',
-  chat: 'محادثة',
-  addToClients: 'إضافة للعملاء',
-  inClients: 'ملف العميل',
-  changeStatus: 'تغيير الحالة',
-  added: 'تمت الإضافة إلى قائمة العملاء',
-  addFailed: 'تعذرت الإضافة إلى قائمة العملاء',
-  chatFailed: 'تعذر بدء المحادثة',
-  statusSaved: 'تم تحديث الحالة',
-  statusFailed: 'تعذر تحديث الحالة',
+  leadTitle: t('bstories.leads.leadTitle'),
+  history: t('bstories.leads.history'),
+  chat: t('bstories.leads.chat'),
+  addToClients: t('bstories.leads.addToClients'),
+  inClients: t('bstories.leads.inClients'),
+  changeStatus: t('bstories.leads.changeStatus'),
+  added: t('bstories.leads.added'),
+  addFailed: t('bstories.leads.addFailed'),
+  chatFailed: t('bstories.leads.chatFailed'),
+  statusSaved: t('bstories.leads.statusSaved'),
+  statusFailed: t('bstories.leads.statusFailed'),
   // The status sheet
-  current: 'الحالة الحالية',
-  pick: 'اختر الحالة الجديدة',
-  note: 'ملاحظة',
-  notePlaceholder: 'سبب أو ملاحظة (اختياري)',
-  lostPlaceholder: 'سبب الخسارة (اختياري)',
-  save: 'حفظ التغييرات',
+  current: t('bstories.leads.current'),
+  pick: t('bstories.leads.pick'),
+  note: t('bstories.leads.note'),
+  notePlaceholder: t('bstories.leads.notePlaceholder'),
+  lostPlaceholder: t('bstories.leads.lostPlaceholder'),
+  save: t('bstories.leads.save'),
 };

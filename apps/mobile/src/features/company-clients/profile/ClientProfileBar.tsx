@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import BottomBar from '../components/BottomBar';
@@ -28,7 +29,7 @@ export default function ClientProfileBar({
   return (
     <BottomBar>
       {!isOffice && (
-        <SheetButton testID="client-issue-invoice" label="اصدار فاتورة" onPress={onIssueInvoice} />
+        <SheetButton testID="client-issue-invoice" label={t('companyApp.issueInvoice')} onPress={onIssueInvoice} />
       )}
       {canChat && (
         <TouchableOpacity
@@ -40,7 +41,7 @@ export default function ClientProfileBar({
         >
           <Image source={require('@/assets/icons/clients/chat.svg')} style={{ width: 20, height: 20 }} />
           <Text style={TEXT_DIR} className="font-cairo-bold text-[14px] text-[#15304D]">
-            ابدأ المحادثة
+            {t('office.startChat')}
           </Text>
         </TouchableOpacity>
       )}

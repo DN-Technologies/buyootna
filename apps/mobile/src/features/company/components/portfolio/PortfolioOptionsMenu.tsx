@@ -1,3 +1,5 @@
+import { t } from '@/shared/i18n';
+
 import HeaderOptionsMenu from '../HeaderOptionsMenu';
 
 export interface PortfolioOptionsMenuProps {
@@ -27,12 +29,12 @@ export default function PortfolioOptionsMenu({
       onClose={onClose}
       options={[
         {
-          label: allHidden ? 'اظهار جميع المشاريع' : 'اخفاء جميع المشاريع',
+          label: allHidden ? t('companyApp.portfolio.showAll') : t('companyApp.portfolio.hideAll'),
           onPress: onToggleAllHidden,
           testID: 'portfolio-options-toggle-hidden',
         },
         {
-          label: 'حذف الكل',
+          label: t('officeApp.deleteAll'),
           onPress: onDeleteAll,
           testID: 'portfolio-options-delete-all',
           danger: true,

@@ -3,6 +3,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { forwardRef, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { parseContact } from '../contact';
@@ -56,25 +57,25 @@ const ExternalClientSheet = forwardRef<BottomSheetModal, Props>(
     return (
       <ClientSheet
         ref={ref}
-        title="اضافة عميل خارجي"
+        title={t('clients.external.title')}
         testID="external-client-sheet"
         onDismiss={reset}
       >
         <View className="gap-4 pt-4">
           <SheetField
             testID="external-client-name"
-            label="اسم العميل"
+            label={t('clients.external.name')}
             value={name}
             onChangeText={setName}
-            placeholder="اسم العميل"
+            placeholder={t('clients.external.name')}
             maxLength={100}
           />
           <SheetField
             testID="external-client-contact"
-            label="رقم الهاتف أو البريد الالكتروني"
+            label={t('companyApp.invoice.contact')}
             value={contact}
             onChangeText={setContact}
-            placeholder="رقم الهاتف أو البريد الالكتروني"
+            placeholder={t('companyApp.invoice.contact')}
             keyboardType="email-address"
             maxLength={120}
             error={error}
@@ -91,11 +92,11 @@ const ExternalClientSheet = forwardRef<BottomSheetModal, Props>(
               <View className="flex-1 gap-1">
                 <Text
                 style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
-                  حفظه في قائمة العملاء
+                  {t('clients.external.save')}
                 </Text>
                 <Text
                 style={TEXT_DIR} className="font-cairo text-[13px] leading-[20px] text-[#6B6A6A]">
-                  احفظ الاسم في قائمة عملائك لسهولة الوصول اليه.
+                  {t('clients.external.saveHint')}
                 </Text>
               </View>
               <View
@@ -110,7 +111,7 @@ const ExternalClientSheet = forwardRef<BottomSheetModal, Props>(
           <View className="flex-row py-2">
             <SheetButton
               testID="external-client-submit"
-              label="اضافة"
+              label={t('companyApp.add')}
               disabled={!name.trim() || !contact.trim()}
               loading={saving}
               onPress={submit}

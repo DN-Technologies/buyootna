@@ -29,6 +29,7 @@ import ConfirmActionSheet from '@/features/individual/components/activity/offers
 import { useActivityToast } from '@/features/individual/hooks/useActivityToast';
 import { companyRequestsService } from '@/shared/api/companyRequests.service';
 import { useDebounce } from '@/shared/hooks/device/useDebounce';
+import { t } from '@/shared/i18n';
 import { showAlert } from '@/shared/utils/alert';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -90,8 +91,8 @@ export default function CompanyRequestsScreen({
   useEffect(() => {
     if (ended !== '1') return;
     triggerToast(
-      'تم إنهاء الطلب بنجاح.',
-      'شكراً لمساعدتك في تحسين جودة المنصة.',
+      t('companyApp.requests.ended'),
+      t('companyApp.requests.thanks'),
     );
     router.setParams({ ended: undefined });
   }, [ended, router, triggerToast]);
@@ -113,7 +114,7 @@ export default function CompanyRequestsScreen({
       queryClient.invalidateQueries({ queryKey: ['companyRequests'] });
     } catch (error: any) {
       const backendMsg = error?.response?.data?.message;
-      showAlert('تعذر إزالة الطلب', backendMsg || 'حدث خطأ ما');
+      showAlert(t('companyApp.requests.removeFailed'), backendMsg || t('companyApp.somethingWrong'));
     }
   };
 
@@ -167,7 +168,7 @@ export default function CompanyRequestsScreen({
             className="mb-3 font-cairo-medium text-[14px] text-[#111111]"
             style={TEXT_DIR}
           >
-            الطلبات المرفوضة تختفي بعد 30يوم
+            {t('companyApp.requests.rejectedFade')}
           </Text>
         )}
         {requests.length > 0 ? (
@@ -192,13 +193,13 @@ export default function CompanyRequestsScreen({
               className="font-cairo-bold text-[16px] text-[#111111]"
               style={{ ...TEXT_DIR, textAlign: 'center' }}
             >
-              لا توجد طلبات مطابقة
+              {t('companyApp.requests.none')}
             </Text>
             <Text
               className="mt-1 font-cairo-medium text-[13px] text-[#6B6A6A]"
               style={{ ...TEXT_DIR, textAlign: 'center' }}
             >
-              جرب تغيير كلمات البحث أو تغيير حالة التصفية
+              {t('companyApp.requests.noneHint')}
             </Text>
           </View>
         )}
@@ -215,9 +216,9 @@ export default function CompanyRequestsScreen({
         variant="danger"
         icon={<WarningTriangleIcon color="#15304D" />}
         iconBackground="#F9FAFE"
-        title="إزالة الطلب من قائمتك؟"
-        description="لن يظهر هذا الطلب ضمن طلباتك."
-        confirmLabel="تأكيد الإزالة"
+        title={t('companyApp.requests.removeTitle')}
+        description={t('companyApp.requests.removeBody')}
+        confirmLabel={t('companyApp.requests.removeConfirm')}
         onConfirm={handleConfirmRemove}
       />
       <ActivitySuccessToast

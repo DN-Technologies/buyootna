@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import {
   FilterTabsState,
   isTabDirty,
@@ -53,7 +54,7 @@ export default function FilterFooter({
           style={{ backgroundColor: hasFilters ? '#15304D' : '#A6A6A6' }}
         >
           <Text className="font-cairo-semibold text-sm leading-[20px] text-white">
-            عرض النتائج
+            {t('discover.filter.showResults')}
           </Text>
         </TouchableOpacity>
 
@@ -64,7 +65,7 @@ export default function FilterFooter({
           className="items-center justify-center px-4 py-3"
         >
           <Text className="font-cairo-semibold text-sm leading-[20px] text-[#15304D]">
-            إعادة التعيين
+            {t('discover.filter.reset')}
           </Text>
         </TouchableOpacity>
       </View>

@@ -12,16 +12,17 @@ import FilterFooter from '@/shared/components/filters/FilterFooter';
 import CompanyServicesTab from '@/shared/components/filters/tabs/CompanyServicesTab';
 import ExchangePropertyTab from '@/shared/components/filters/tabs/ExchangePropertyTab';
 import StandardPropertyTab from '@/shared/components/filters/tabs/StandardPropertyTab';
+import { t } from '@/shared/i18n';
 
 // Define the valid tabs
 export type FilterTab = 'sell' | 'rent' | 'exchange' | 'companies' | 'offices';
 
 const TABS: { id: FilterTab; label: string }[] = [
-  { id: 'sell', label: 'بيع' },
-  { id: 'rent', label: 'ايجار' },
-  { id: 'exchange', label: 'بدل' },
-  { id: 'companies', label: 'شركات' },
-  { id: 'offices', label: 'مكاتب' },
+  { id: 'sell', label: t('property.dealTab.sale') },
+  { id: 'rent', label: t('property.dealTab.rent') },
+  { id: 'exchange', label: t('property.dealTab.exchange') },
+  { id: 'companies', label: t('stories.filter.companies') },
+  { id: 'offices', label: t('activity.favorites.tab.offices') },
 ];
 
 interface GlobalFilterSheetProps {
@@ -101,7 +102,7 @@ const GlobalFilterSheet = forwardRef<BottomSheetModal, GlobalFilterSheetProps>(
           {/* --- 1. Static Header --- */}
           <View className="flex-row items-center justify-between px-5 pb-4 pt-2">
             <Text className="font-cairo-bold text-lg text-[#111111]">
-              تصفية البحث
+              {t('activity.filterTitle')}
             </Text>
             <TouchableOpacity
               onPress={handleClose}

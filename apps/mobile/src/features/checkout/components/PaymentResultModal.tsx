@@ -2,6 +2,7 @@ import { FontAwesome } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Linking, Modal, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { openUrlThrottled } from '@/shared/utils/openUrl';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -15,9 +16,9 @@ interface PaymentResultModalProps {
 }
 
 const GIFT_MESSAGE =
-  'نعتذر، الدفع الإلكتروني متوقف مؤقتاً بسبب عطل لدى بوابة الدفع. أهديناك إعلاناً مجانياً واحداً أُضيف إلى رصيدك، ويمكنك نشره الآن.';
+  t('checkout.giftBody');
 const FAILED_MESSAGE =
-  'لم نتمكن من إتمام عملية الدفع. يرجى المحاولة مرة أخرى أو اختيار طريقة دفع مختلفة.';
+  t('checkout.failedBody');
 
 /** The WhatsApp app, or wa.me in the browser when it isn't installed. */
 function openWhatsApp(phone: string) {
@@ -29,13 +30,13 @@ function openWhatsApp(phone: string) {
 function texts(result: NonNullable<CheckoutResult>) {
   switch (result.kind) {
     case 'success':
-      return { title: 'تم الدفع بنجاح', message: result.message };
+      return { title: t('checkout.paidTitle'), message: result.message };
     case 'gift':
-      return { title: 'هدية من بيوتنا', message: GIFT_MESSAGE };
+      return { title: t('checkout.giftTitle'), message: GIFT_MESSAGE };
     case 'outage':
-      return { title: 'نعتذر عن هذا العطل', message: result.message };
+      return { title: t('checkout.sorryTitle'), message: result.message };
     default:
-      return { title: 'تعذر إتمام الدفع', message: FAILED_MESSAGE };
+      return { title: t('checkout.failedTitle'), message: FAILED_MESSAGE };
   }
 }
 
@@ -111,14 +112,14 @@ export default function PaymentResultModal({ result, onClose, onRetry }: Payment
                 style={{ gap: 6 }}
               >
                 <FontAwesome name="whatsapp" size={18} color="white" />
-                <Text className="font-cairo-semibold text-[14px] text-white">تواصل عبر واتساب</Text>
+                <Text className="font-cairo-semibold text-[14px] text-white">{t('checkout.whatsapp')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="checkout-close"
                 onPress={onClose}
                 className="h-[40px] flex-1 items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white px-[20px]"
               >
-                <Text className="font-cairo-semibold text-[14px] text-[#111111]">إغلاق</Text>
+                <Text className="font-cairo-semibold text-[14px] text-[#111111]">{t('common.close')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -129,14 +130,14 @@ export default function PaymentResultModal({ result, onClose, onRetry }: Payment
                 onPress={onRetry}
                 className="h-[40px] flex-1 items-center justify-center rounded-[24px] bg-[#15304D] px-[20px]"
               >
-                <Text className="font-cairo-semibold text-[14px] text-white">إعادة المحاولة</Text>
+                <Text className="font-cairo-semibold text-[14px] text-white">{t('common.retry')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="checkout-close"
                 onPress={onClose}
                 className="h-[40px] flex-1 items-center justify-center rounded-[24px] border border-[#E2E8F0] bg-white px-[20px]"
               >
-                <Text className="font-cairo-semibold text-[14px] text-[#111111]">إغلاق</Text>
+                <Text className="font-cairo-semibold text-[14px] text-[#111111]">{t('common.close')}</Text>
               </TouchableOpacity>
             </View>
           )}

@@ -1,0 +1,21 @@
+{
+  "dealTitle": {
+    "SALE": "{{category}} for sale",
+    "RENT": "{{category}} for rent",
+    "EXCHANGE": "{{category}} for exchange"
+  },
+  "photoAlt": "{{title}} in {{location}}",
+  "featured": "Featured",
+  "noPrice": "Price on request",
+  "requestYear": "Request {{year}}",
+  "with": "with",
+  "income": "Property income",
+  "advertiser": "Advertiser",
+  "chatAdvertiser": "Chat with the advertiser",
+  "details": "View details",
+  "reviews": "{{count}} reviews",
+  "reviewsParen": "( {{count}} reviews )",
+  "serviceArea": "Service area",
+  "projectsDone": "Completed projects",
+  "call": "Call {{name}}"
+}

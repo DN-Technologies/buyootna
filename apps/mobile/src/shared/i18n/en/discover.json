@@ -128,7 +128,10 @@
     "jakhour": "Jakhour",
     "farm": "Farm",
     "industrial": "Factory / warehouse",
-    "built": "Building"
+    "built": "Building",
+    "residential": "Residential",
+    "investment": "Investment",
+    "villa": "Villa"
   },
   "filter": {
     "showResults": "Show results",
@@ -164,7 +167,6 @@
   },
   "callFailed": "Couldn't make the phone call",
   "unit": {
-    "sqm": "m²",
-    "room": "room"
+    "sqm": "m²"
   }
 }

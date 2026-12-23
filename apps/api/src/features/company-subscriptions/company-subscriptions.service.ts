@@ -2,14 +2,17 @@ import { ForbiddenException, Injectable } from '@nestjs/common';
 import { IdentityType } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { getCompanySubscriptionState } from './company-subscription.rules';
+import { planInLanguage } from '../../core/i18n/plan-language';
+import { textIn } from '../../core/mail/email-language';
+import { currentRequestLanguage } from '../../core/observability/request-context';
 
 @Injectable()
 export class CompanySubscriptionsService {
   constructor(private readonly prisma: PrismaService) {}
 
   /** The plans a company can buy, in the admin's order. */
-  listPlans() {
-    return this.prisma.companyPlan.findMany({
+  async listPlans() {
+    const plans = await this.prisma.companyPlan.findMany({
       where: { isActive: true },
       orderBy: [{ sortOrder: 'asc' }, { durationMonths: 'asc' }],
       select: {
@@ -22,13 +25,16 @@ export class CompanySubscriptionsService {
         badge: true,
       },
     });
+    return plans.map((plan) => planInLanguage(plan));
   }
 
   getMine(identityId: string, identityType: IdentityType) {
     if (identityType !== 'COMPANY') {
       throw new ForbiddenException('الاشتراكات متاحة لحسابات الشركات فقط');
     }
-    return getCompanySubscriptionState(this.prisma, identityId);
+    return getCompanySubscriptionState(this.prisma, identityId).then((state) =>
+      state.plan ? { ...state, plan: planInLanguage(state.plan) } : state,
+    );
   }
 
   /** The periods the company paid for, newest first (سجل الباقات). */
@@ -51,7 +57,9 @@ export class CompanySubscriptionsService {
     return periods.map((period) => ({
       id: period.id,
       displayId: `ID:${period.id.replace(/-/g, '').slice(0, 8).toUpperCase()}`,
-      planName: period.companyPlan?.name ?? 'باقة',
+      planName: period.companyPlan
+        ? planInLanguage(period.companyPlan).name
+        : textIn(currentRequestLanguage())('باقة'),
       startsAt: period.startsAt,
       endsAt: period.endsAt,
       status: period.endsAt > now ? 'ACTIVE' : 'EXPIRED',

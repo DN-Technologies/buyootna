@@ -1,9 +1,9 @@
 import { ObservabilityModule } from './core/observability/observability.module';
 import { OtpFeedModule } from './core/otp-feed/otp-feed.module';
 import { Module } from '@nestjs/common';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
-import { AcceptLanguageResolver, I18nModule, QueryResolver } from 'nestjs-i18n';
+import { I18nModule } from 'nestjs-i18n';
 import * as path from 'path';
 
 import { AppController } from './app.controller';
@@ -29,6 +29,7 @@ import { BusinessStoriesModule } from './features/business-stories/business-stor
 import { ProvidersModule } from './features/providers/providers.module';
 import { BlocksModule } from './features/blocks/blocks.module';
 import { HttpExceptionFilter } from './core/filters/http-exception.filter';
+import { MessageLanguageInterceptor } from './core/i18n/message-language.interceptor';
 import { FavoritesModule } from './features/favorites/favorites.module';
 import { ChatModule } from './features/chat/chat.module';
 import { MapModule } from './features/map/map.module';
@@ -72,10 +73,9 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
         path: path.join(__dirname, '/i18n/'),
         watch: true,
       },
-      resolvers: [
-        { use: QueryResolver, options: ['lang'] },
-        AcceptLanguageResolver,
-      ],
+      // No resolvers: the language is X-App-Language only, read by
+      // HttpExceptionFilter and MessageLanguageInterceptor (core/i18n)
+      resolvers: [],
     }),
     PrismaModule,
     // Global: the admin permissions guard and the audit log, for every /admin controller
@@ -147,6 +147,11 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     {
       provide: APP_FILTER,
       useClass: HttpExceptionFilter,
+    },
+    // A successful answer's `message` in the app's language
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: MessageLanguageInterceptor,
     },
   ],
 })

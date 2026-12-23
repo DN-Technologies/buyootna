@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { SavedLocationLabel } from '@/shared/api/savedLocations.service';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
 import { AddressDetailsForm } from './AddressDetailsForm';
@@ -70,7 +71,7 @@ export function LocationConfirmCard({
               className="font-cairo-bold text-base text-[#111111]"
               style={TEXT_DIR}
             >
-              الموقع المحدد
+              {t('sharedUi.map.picked')}
             </Text>
             <View className="flex-row items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5">
               <Feather name="check-circle" size={12} color="#15304D" />
@@ -86,7 +87,7 @@ export function LocationConfirmCard({
             {isLoadingAddress ? (
               <View className="flex-1 flex-row items-center">
                 <Text className="mr-2 font-cairo text-xs text-gray-500">
-                  جاري جلب تفاصيل الموقع...
+                  {t('sharedUi.map.fetching')}
                 </Text>
                 <ActivityIndicator size="small" color="#15304D" />
               </View>
@@ -131,7 +132,7 @@ export function LocationConfirmCard({
                 color="#15304D"
               />
               <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
-                {showDetails ? 'إخفاء تفاصيل العنوان' : 'إضافة تفاصيل العنوان'}
+                {showDetails ? t('sharedUi.map.hideDetails') : t('sharedUi.map.addDetails')}
               </Text>
             </TouchableOpacity>
             {canSave && !showSave && (
@@ -143,7 +144,7 @@ export function LocationConfirmCard({
               >
                 <Feather name="bookmark" size={14} color="#15304D" />
                 <Text className="font-cairo-semibold text-[13px] text-[#15304D]">
-                  حفظ الموقع
+                  {t('sharedUi.map.save')}
                 </Text>
               </TouchableOpacity>
             )}
@@ -180,7 +181,7 @@ export function LocationConfirmCard({
           }`}
         >
           <Text className="font-cairo-bold text-base text-white">
-            تأكيد الموقع
+            {t('sharedUi.map.confirm')}
           </Text>
         </TouchableOpacity>
       </View>

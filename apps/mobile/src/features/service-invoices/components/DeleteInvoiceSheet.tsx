@@ -5,9 +5,11 @@ import {
 import { forwardRef, useCallback } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
-import SheetBackdrop from './SheetBackdrop';
 import SafeBottomSheetView from '@/shared/components/ui/SafeBottomSheetView';
+import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
+
+import SheetBackdrop from './SheetBackdrop';
 
 interface DeleteInvoiceSheetProps {
   onConfirm: () => void;
@@ -34,14 +36,13 @@ const DeleteInvoiceSheet = forwardRef<BottomSheetModal, DeleteInvoiceSheetProps>
             <Feather name="trash-2" size={26} color="#9C1E28" />
           </View>
           <Text className="mt-3 text-center font-cairo-bold text-[17px] text-[#111111]">
-            حذف فاتورة الخدمة ؟
+            {t('serviceInvoices.deleteTitle')}
           </Text>
           <Text
             className="mt-1.5 px-2 text-center font-cairo text-[13px] leading-5 text-[#6B6A6A]"
             style={TEXT_DIR}
           >
-            هل أنت متأكد من حذف فاتورة الخدمة هذه؟ سيتم حذف الفاتورة من سجلك، ولا
-            يمكن التراجع عن هذا الإجراء.
+            {t('serviceInvoices.deleteBody')}
           </Text>
           <View className="mt-5 w-full gap-3">
             <TouchableOpacity
@@ -55,7 +56,7 @@ const DeleteInvoiceSheet = forwardRef<BottomSheetModal, DeleteInvoiceSheetProps>
                 <ActivityIndicator size="small" color="#FFFFFF" />
               ) : (
                 <Text className="font-cairo-semibold text-sm text-white">
-                  حذف الفاتورة
+                  {t('serviceInvoices.delete')}
                 </Text>
               )}
             </TouchableOpacity>
@@ -66,7 +67,7 @@ const DeleteInvoiceSheet = forwardRef<BottomSheetModal, DeleteInvoiceSheetProps>
               className="h-12 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white"
             >
               <Text className="font-cairo-semibold text-sm text-[#111111]">
-                تراجع
+                {t('bstories.scheduling.keep')}
               </Text>
             </TouchableOpacity>
           </View>

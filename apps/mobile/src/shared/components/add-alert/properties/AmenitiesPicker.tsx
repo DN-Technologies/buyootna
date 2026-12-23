@@ -6,6 +6,7 @@ import DrawerTrigger from '@/shared/components/filters/DrawerTrigger';
 import SelectionDrawer, {
   SelectionItem,
 } from '@/shared/components/filters/SelectionDrawer';
+import { t } from '@/shared/i18n';
 
 import { AMENITIES_OPTIONS } from './constants';
 
@@ -25,9 +26,9 @@ export default function AmenitiesPicker({ value, onChange }: AmenitiesPickerProp
     <>
       <View className="mb-6 w-full">
         <DrawerTrigger
-          label="المزايا"
+          label={t('activity.alerts.amenities')}
           optional
-          placeholder="اختر ما ترغب في البحث عنه"
+          placeholder={t('sharedUi.alert.amenitiesPlaceholder')}
           value={label}
           onPress={() => drawerRef.current?.present()}
         />
@@ -35,7 +36,7 @@ export default function AmenitiesPicker({ value, onChange }: AmenitiesPickerProp
 
       <SelectionDrawer
         ref={drawerRef}
-        title="اختر المزايا"
+        title={t('sharedUi.alert.chooseAmenities')}
         data={AMENITIES_OPTIONS}
         multiSelect
         selectedItems={value}

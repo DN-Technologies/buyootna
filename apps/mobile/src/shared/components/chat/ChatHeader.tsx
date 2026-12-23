@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { BackChevronIcon } from '@/assets/icons/activity';
 import { ChatMoreIcon, ChatSearchIcon } from '@/assets/icons/chat';
 import Avatar from '@/shared/components/ui/Avatar';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
 
 interface ChatHeaderProps {
@@ -55,7 +56,7 @@ export default function ChatHeader({
       <View className="flex-1 flex-row items-center gap-[6px]">
         <TouchableOpacity
           testID="chat-back-button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
           onPress={() => router.back()}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
@@ -70,7 +71,7 @@ export default function ChatHeader({
           disabled={!onPressProfile || isLoading}
           onPress={onPressProfile}
           accessibilityRole={onPressProfile ? 'button' : undefined}
-          accessibilityLabel={onPressProfile ? `عرض ملف ${userName}` : undefined}
+          accessibilityLabel={onPressProfile ? t('chat.viewProfileOf', { name: userName }) : undefined}
           activeOpacity={0.7}
           className="flex-1 flex-row items-center gap-2"
         >
@@ -111,14 +112,14 @@ export default function ChatHeader({
                     className="font-cairo-medium text-[12px] leading-[15px] text-[#15A72B]"
                     style={TEXT_DIR}
                   >
-                    يكتب الان...
+                    {t('chat.typing')}
                   </Text>
                 ) : isOnline ? (
                   // The word only: the avatar already carries the dot (QA:
                   // it showed twice)
                   <View testID="chat-header-online" className="flex-row items-center">
                     <Text className="font-cairo-medium text-[12px] leading-[15px] text-[#15A72B]">
-                      متصل
+                      {t('chat.online')}
                     </Text>
                   </View>
                 ) : null}
@@ -132,7 +133,7 @@ export default function ChatHeader({
       <View className="flex-row items-center gap-[2px]">
         <TouchableOpacity
           testID="chat-search-button"
-          accessibilityLabel="بحث في المحادثة"
+          accessibilityLabel={t('chat.searchChat')}
           onPress={onPressSearch}
           className="h-8 w-8 items-center justify-center rounded-full"
         >
@@ -142,7 +143,7 @@ export default function ChatHeader({
         <View className="relative">
           <TouchableOpacity
             testID="chat-more-button"
-            accessibilityLabel="خيارات"
+            accessibilityLabel={t('common.options')}
             onPress={() => setShowMoreMenu(!showMoreMenu)}
           >
             <ChatMoreIcon />
@@ -163,7 +164,7 @@ export default function ChatHeader({
                     className="font-cairo text-sm leading-[22px] text-[#111111]"
                     style={TEXT_DIR}
                   >
-                    {isArchived ? 'إلغاء الأرشفة' : 'أرشفة المحادثة'}
+                    {isArchived ? t('chat.archive.undo') : t('chat.archive.chat')}
                   </Text>
                 </TouchableOpacity>
               )}
@@ -178,7 +179,7 @@ export default function ChatHeader({
                   className="font-cairo text-sm leading-[22px] text-[#9C1E28]"
                   style={TEXT_DIR}
                 >
-                  الإبلاغ عن المستخدم
+                  {t('companyApp.reportUser')}
                 </Text>
               </TouchableOpacity>
               {onBlockUser && (
@@ -194,7 +195,7 @@ export default function ChatHeader({
                     className="font-cairo text-sm leading-[22px] text-[#9C1E28]"
                     style={TEXT_DIR}
                   >
-                    حظر المستخدم
+                    {t('chat.profile.block')}
                   </Text>
                 </TouchableOpacity>
               )}

@@ -1,4 +1,5 @@
 import type { InvoiceSendOutcome } from '@/shared/api/company.service';
+import { t } from '@/shared/i18n';
 
 export type SendResult = { email: InvoiceSendOutcome; sms: InvoiceSendOutcome };
 
@@ -13,16 +14,16 @@ export function generateProvisionalInvoiceNo() {
 export function deliveryNote(sent?: SendResult): string | null {
   if (!sent) return null;
   const lines: string[] = [];
-  if (sent.email === 'failed') lines.push('تعذر ارسال البريد الالكتروني.');
+  if (sent.email === 'failed') lines.push(t('companyApp.invoice.emailFailed'));
   if (sent.email === 'limit')
-    lines.push('لم يُرسل البريد: بلغت الحد اليومي لرسائل الفواتير.');
-  if (sent.sms === 'failed') lines.push('تعذر ارسال الرسالة النصية.');
+    lines.push(t('companyApp.invoice.emailLimit'));
+  if (sent.sms === 'failed') lines.push(t('companyApp.invoice.smsFailed'));
   if (sent.sms === 'no_allowance')
-    lines.push('لم تُرسل الرسالة النصية: لا يوجد رصيد رسائل في باقتك.');
-  return lines.length ? `${lines.join(' ')} يمكنك مشاركة الفاتورة بنفسك.` : null;
+    lines.push(t('companyApp.invoice.smsNoAllowance'));
+  return lines.length ? t('companyApp.invoice.shareYourself', { lines: lines.join(' ') }) : null;
 }
 
-const VIA = { email: 'البريد الالكتروني', sms: 'رسالة نصية' } as const;
+const VIA = { email: t('officeApp.profile.email'), sms: t('companyApp.invoice.sms') } as const;
 
 /**
  * The success sheet's title and line (Figma 10981-186698): an app user
@@ -43,13 +44,13 @@ export function successCopy(input: {
   return {
     successTitle:
       outside && via.length === 0
-        ? 'تم انشاء الفاتورة بنجاح!'
-        : 'تم انشاء وارسال الفاتورة بنجاح!',
+        ? t('companyApp.invoice.createdTitle')
+        : t('companyApp.invoice.createdSentTitle'),
     successDescription: outside
       ? via.length
-        ? `تم ارسال فاتورة ${title} الى “${name}” عبر ${via.join(' و')}`
-        : `يمكنك مشاركة فاتورة ${title} مع “${name}”`
-      : `تم ارسال فاتورة ${title} الى “${name}”`,
+        ? t('companyApp.invoice.sentVia', { title, name, via: via.join(t('companyApp.invoice.viaAnd')) })
+        : t('companyApp.invoice.canShare', { title, name })
+      : t('companyApp.invoice.sentTo', { title, name }),
     successNote: deliveryNote(sent),
   };
 }

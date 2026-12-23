@@ -12,6 +12,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { SavedLocation } from '@/shared/api/savedLocations.service';
+import { t } from '@/shared/i18n';
+import { placeName } from '@/shared/utils/data/locations';
 import { BACK_ARROW, CONTENT_TEXT, TEXT_DIR } from '@/shared/utils/rtlText';
 
 import type { PickedPlace, SearchResultItem } from './types';
@@ -37,7 +39,7 @@ interface MapSearchHeaderProps {
   onDeleteSaved: (id: string) => void;
 }
 
-const SAVED_TITLES = { HOME: 'المنزل', WORK: 'العمل' } as const;
+const SAVED_TITLES = { HOME: t('sharedUi.map.home'), WORK: t('sharedUi.map.work') } as const;
 const SAVED_ICONS = { HOME: 'home', WORK: 'briefcase', OTHER: 'bookmark' } as const;
 
 function SectionTitle({ children }: { children: string }) {
@@ -124,10 +126,10 @@ export function MapSearchHeader({
 
   // A Modal sits above the app's alert host, so the native alert is used
   const confirmDelete = (place: SavedLocation) =>
-    Alert.alert('حذف الموقع المحفوظ', `حذف "${savedTitle(place)}"؟`, [
-      { text: 'تراجع', style: 'cancel' },
+    Alert.alert(t('sharedUi.map.deleteSaved'), t('sharedUi.map.deleteNamed', { name: savedTitle(place) }), [
+      { text: t('bstories.scheduling.keep'), style: 'cancel' },
       {
-        text: 'حذف',
+        text: t('officeApp.delete'),
         style: 'destructive',
         onPress: () => onDeleteSaved(place.id),
       },
@@ -152,7 +154,7 @@ export function MapSearchHeader({
             testID="map-search-input"
             value={searchQuery}
             onChangeText={onSearchChange}
-            placeholder="ابحث عن منطقة أو قطعة أو معلم..."
+            placeholder={t('sharedUi.map.searchPlaceholder')}
             placeholderTextColor="#979797"
             className="flex-1 px-2 py-1 font-cairo text-sm leading-[22px] text-[#111111]"
             style={CONTENT_TEXT}
@@ -177,7 +179,7 @@ export function MapSearchHeader({
           <ScrollView keyboardShouldPersistTaps="handled">
             {showPlaces && (
               <>
-                {savedPlaces.length > 0 && <SectionTitle>المحفوظة</SectionTitle>}
+                {savedPlaces.length > 0 && <SectionTitle>{t('sharedUi.map.saved')}</SectionTitle>}
                 {savedPlaces.map((place) => (
                   <Row
                     key={place.id}
@@ -196,7 +198,7 @@ export function MapSearchHeader({
                     onLongPress={() => confirmDelete(place)}
                   />
                 ))}
-                {recentPlaces.length > 0 && <SectionTitle>الأخيرة</SectionTitle>}
+                {recentPlaces.length > 0 && <SectionTitle>{t('sharedUi.map.recent')}</SectionTitle>}
                 {recentPlaces.map((place, i) => (
                   <Row
                     key={`${place.lat},${place.lng},${i}`}
@@ -211,7 +213,7 @@ export function MapSearchHeader({
 
             {showResults && (
               <>
-                {areaMatches.length > 0 && <SectionTitle>المناطق</SectionTitle>}
+                {areaMatches.length > 0 && <SectionTitle>{t('sharedUi.map.areas')}</SectionTitle>}
                 {areaMatches.map((match) => (
                   <Row
                     key={match.id}
@@ -219,7 +221,7 @@ export function MapSearchHeader({
                     icon="map"
                     title={
                       match.block
-                        ? `${match.area} — قطعة ${match.block}`
+                        ? t('sharedUi.map.areaBlock', { area: placeName(match.area), block: match.block })
                         : match.area
                     }
                     subtitle={match.governorate}
@@ -227,7 +229,7 @@ export function MapSearchHeader({
                   />
                 ))}
                 {searchResults.length > 0 && areaMatches.length > 0 && (
-                  <SectionTitle>أماكن</SectionTitle>
+                  <SectionTitle>{t('sharedUi.map.places')}</SectionTitle>
                 )}
                 {searchResults.map((item) => (
                   <Row
@@ -244,7 +246,7 @@ export function MapSearchHeader({
                   areaMatches.length === 0 && (
                     <View className="items-center p-4">
                       <Text className="font-cairo text-sm text-gray-500">
-                        لم يتم العثور على نتائج طابق بحثك
+                        {t('sharedUi.map.noResults')}
                       </Text>
                     </View>
                   )}
@@ -259,6 +261,6 @@ export function MapSearchHeader({
 
 function savedTitle(place: SavedLocation): string {
   return place.label === 'OTHER'
-    ? (place.name ?? 'موقع محفوظ')
+    ? (place.name ?? t('sharedUi.map.savedPlace'))
     : SAVED_TITLES[place.label];
 }

@@ -4,6 +4,7 @@ import { matchedClients } from '@/features/business-stories/matching/strings';
 import { PRICE_DROP_TEXT } from '@/features/business-stories/priceDrop/strings';
 import { QUESTIONS_TEXT } from '@/features/business-stories/questions/strings';
 import { SCHEDULE_TEXT } from '@/features/business-stories/scheduling/strings';
+import { t } from '@/shared/i18n';
 
 import { ComposerChip } from './ComposerGlass';
 
@@ -170,7 +171,7 @@ export default function ComposerChips({
           testID="composer-linked"
           icon="home"
           label={linkedLabel}
-          onRemove={{ testID: 'composer-unlink', label: 'إزالة الإعلان', onPress: onUnlink }}
+          onRemove={{ testID: 'composer-unlink', label: t('stories.composer.removeAd'), onPress: onUnlink }}
         />
       )}
     </>

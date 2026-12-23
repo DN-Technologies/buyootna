@@ -1,0 +1,44 @@
+{
+  "success": {
+    "subscription": "the subscription",
+    "planUntil": "Payment done, and {{plan}} is active on your account until {{date}}.",
+    "plan": "Payment done, and {{plan}} is active on your account.",
+    "featuredUntil": "Payment done, and your ad is featured until {{date}}.",
+    "featured": "Payment done, and your ad is featured.",
+    "namedPlan": "the {{name}} plan",
+    "thePlan": "the plan"
+  },
+  "done": {
+    "featured": "Paid, and your ad is featured!",
+    "subscription": "Paid, and your company's subscription is active!",
+    "plan": "Paid, and the plan is active!"
+  },
+  "failedOrCancelled": "The payment failed or was cancelled.",
+  "fetching": "Getting the payment details...",
+  "title": "Payment",
+  "pay": "Pay",
+  "price": {
+    "subscription": "Subscription price",
+    "feature": "Featuring price",
+    "plan": "Plan price"
+  },
+  "coupon": "Discount code",
+  "couponPlaceholder": "Enter the discount code",
+  "remove": "Remove",
+  "apply": "Apply",
+  "couponApplied": "The discount code was applied",
+  "method": "Payment method",
+  "summary": "Payment summary",
+  "total": "Total",
+  "giftBody": "Sorry, online payment is paused for now because of a fault at the payment gateway. We've added one free ad to your balance, and you can publish it now.",
+  "failedBody": "We couldn't complete the payment. Please try again or choose another payment method.",
+  "paidTitle": "Payment done",
+  "giftTitle": "A gift from Buyootna",
+  "sorryTitle": "Sorry about this fault",
+  "failedTitle": "Couldn't complete the payment",
+  "whatsapp": "Contact us on WhatsApp",
+  "couponFailed": "Couldn't apply the discount code",
+  "noLink": "The payment gateway didn't send a payment link.",
+  "processingFailed": "Something went wrong processing the payment.",
+  "loadFailed": "Couldn't load the payment details"
+}

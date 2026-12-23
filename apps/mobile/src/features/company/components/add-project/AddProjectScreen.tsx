@@ -1,6 +1,8 @@
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
+
 import CompanyFormHeader from '../CompanyFormHeader';
 import CompanySubmitButton from '../CompanySubmitButton';
 import CompanySuccessSheet from '../CompanySuccessSheet';
@@ -19,7 +21,7 @@ export default function AddProjectScreen() {
         {/* --- Header --- */}
         <CompanyFormHeader
           onBack={project.goBack}
-          title="اضافة مشروع لمعرض الأعمال"
+          title={t('companyApp.addProject')}
         />
 
         {/* --- Form --- */}
@@ -41,7 +43,7 @@ export default function AddProjectScreen() {
         {/* --- Fixed bottom CTA --- */}
         <View className="px-4 pb-8 pt-3">
           <CompanySubmitButton
-            label="نشر المشروع"
+            label={t('companyApp.portfolio.publish')}
             disabled={!project.isValid || project.isSubmitting}
             onPress={project.submit}
           />
@@ -51,11 +53,11 @@ export default function AddProjectScreen() {
       {/* --- Success bottom sheet --- */}
       <CompanySuccessSheet
         ref={project.successSheetRef}
-        title="تم نشر المشروع بنجاح!"
-        description="أصبح الآن المشروع ظاهرًا في معرض الأعمال."
-        primaryLabel="عرض المشروع"
+        title={t('companyApp.portfolio.publishedTitle')}
+        description={t('companyApp.portfolio.publishedBody')}
+        primaryLabel={t('companyApp.portfolio.view')}
         onPrimary={project.viewProject}
-        secondaryLabel="إضافة مشروع آخر"
+        secondaryLabel={t('companyApp.portfolio.addAnother')}
         onSecondary={project.addAnother}
       />
     </SafeAreaView>

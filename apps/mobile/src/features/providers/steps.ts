@@ -1,3 +1,5 @@
+import { t } from '@/shared/i18n';
+
 import type { ProviderProfile } from './api';
 
 /**
@@ -17,13 +19,13 @@ export const PROVIDER_STEPS = [
 export type ProviderStep = (typeof PROVIDER_STEPS)[number];
 
 export const STEP_TITLES: Record<ProviderStep, string> = {
-  personal: 'البيانات الشخصية',
-  trades: 'مجال التخصص',
-  services: 'الخدمات',
-  work: 'تفاصيل العمل',
-  portfolio: 'معرض الأعمال',
-  identity: 'تحقق الهوية',
-  review: 'مراجعة الطلب',
+  personal: t('providers.stepTitles.personal'),
+  trades: t('providers.stepTitles.trades'),
+  services: t('providers.stepTitles.services'),
+  work: t('providers.stepTitles.work'),
+  portfolio: t('providers.stepTitles.portfolio'),
+  identity: t('providers.stepTitles.identity'),
+  review: t('providers.stepTitles.review'),
 };
 
 export const stepNumber = (step: ProviderStep) => PROVIDER_STEPS.indexOf(step) + 1;
@@ -76,24 +78,24 @@ const FIELD_STEP: Record<string, ProviderStep> = {
 
 /** «مطلوب تعديل»: how each field the admin names reads. */
 export const FIELD_LABELS: Record<string, string> = {
-  name: 'الاسم الكامل',
-  dateOfBirth: 'تاريخ الميلاد',
-  avatarUrl: 'الصورة الشخصية',
-  avatar: 'الصورة الشخصية',
-  mainTrade: 'التخصص الرئيسي',
-  trades: 'التخصصات الإضافية',
-  services: 'الخدمات',
-  serviceAreas: 'مناطق الخدمة',
-  experienceYears: 'سنوات الخبرة',
-  bio: 'النبذة',
-  workingHours: 'مواعيد العمل',
-  portfolio: 'معرض الأعمال',
-  identityCheck: 'تحقق الهوية',
-  civilIdNumber: 'الرقم المدني',
-  civilIdExpiry: 'تاريخ انتهاء البطاقة',
-  front: 'صورة البطاقة (الوجه)',
-  back: 'صورة البطاقة (الخلف)',
-  selfie: 'صورة السلفي',
+  name: t('providers.fieldLabels.name'),
+  dateOfBirth: t('providers.fieldLabels.dateOfBirth'),
+  avatarUrl: t('providers.fieldLabels.avatarUrl'),
+  avatar: t('providers.fieldLabels.avatar'),
+  mainTrade: t('providers.fieldLabels.mainTrade'),
+  trades: t('providers.fieldLabels.trades'),
+  services: t('providers.fieldLabels.services'),
+  serviceAreas: t('providers.fieldLabels.serviceAreas'),
+  experienceYears: t('providers.fieldLabels.experienceYears'),
+  bio: t('providers.fieldLabels.bio'),
+  workingHours: t('providers.fieldLabels.workingHours'),
+  portfolio: t('providers.fieldLabels.portfolio'),
+  identityCheck: t('providers.fieldLabels.identityCheck'),
+  civilIdNumber: t('providers.fieldLabels.civilIdNumber'),
+  civilIdExpiry: t('providers.fieldLabels.civilIdExpiry'),
+  front: t('providers.fieldLabels.front'),
+  back: t('providers.fieldLabels.back'),
+  selfie: t('providers.fieldLabels.selfie'),
 };
 
 export interface ReviewIssue {
@@ -128,9 +130,9 @@ export const ADULT_AGE = 18;
 
 export function nameProblem(name: string): string | null {
   const trimmed = name.trim();
-  if (!trimmed) return 'الاسم الكامل مطلوب';
-  if (trimmed.length < NAME_MIN) return 'الاسم الكامل قصير جداً';
-  if (trimmed.length > NAME_MAX) return 'الاسم الكامل طويل جداً';
+  if (!trimmed) return t('providers.nameRequired');
+  if (trimmed.length < NAME_MIN) return t('providers.nameShort');
+  if (trimmed.length > NAME_MAX) return t('providers.nameLong');
   return null;
 }
 
@@ -145,8 +147,8 @@ export function ageOn(date: Date, now = new Date()): number {
 }
 
 export function birthDateProblem(date: Date | null, now = new Date()): string | null {
-  if (!date) return 'تاريخ الميلاد مطلوب';
-  if (ageOn(date, now) < ADULT_AGE) return `يجب أن يكون عمرك ${ADULT_AGE} سنة على الأقل`;
+  if (!date) return t('providers.birthDateRequired');
+  if (ageOn(date, now) < ADULT_AGE) return t('providers.minAge', { n: ADULT_AGE });
   return null;
 }
 
@@ -159,21 +161,21 @@ export function normalizeCivilId(text: string): string {
 
 export function civilIdProblem(text: string): string | null {
   const digits = normalizeCivilId(text);
-  if (!digits) return 'الرقم المدني مطلوب';
-  if (!/^\d{12}$/.test(digits)) return 'الرقم المدني يتكون من 12 رقماً';
+  if (!digits) return t('providers.civilIdRequired');
+  if (!/^\d{12}$/.test(digits)) return t('providers.civilIdLength');
   return null;
 }
 
 export function civilIdExpiryProblem(date: Date | null, now = new Date()): string | null {
-  if (!date) return 'تاريخ انتهاء البطاقة مطلوب';
-  if (date.getTime() <= now.getTime()) return 'البطاقة المدنية منتهية الصلاحية';
+  if (!date) return t('providers.expiryRequired');
+  if (date.getTime() <= now.getTime()) return t('providers.expired');
   return null;
 }
 
 export function experienceProblem(text: string): string | null {
   if (!text.trim()) return null;
   const n = Number(text);
-  if (!Number.isInteger(n) || n < 0 || n > 60) return 'سنوات الخبرة غير صالحة';
+  if (!Number.isInteger(n) || n < 0 || n > 60) return t('providers.experienceInvalid');
   return null;
 }
 
@@ -192,8 +194,18 @@ export function fromDateOnly(value: string | null | undefined): Date | null {
 }
 
 const MONTHS = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+  t('time.month.january'),
+  t('time.month.february'),
+  t('time.month.march'),
+  t('time.month.april'),
+  t('time.month.may'),
+  t('time.month.june'),
+  t('time.month.july'),
+  t('time.month.august'),
+  t('time.month.september'),
+  t('time.month.october'),
+  t('time.month.november'),
+  t('time.month.december'),
 ];
 
 /** «20 مايو 1988». */

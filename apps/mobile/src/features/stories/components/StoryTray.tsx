@@ -5,6 +5,7 @@ import { useCallback, useEffect } from 'react';
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 
 import { useIdentity } from '@/shared/hooks/auth/useIdentity';
+import { t } from '@/shared/i18n';
 
 import { useMyStories, useStoriesFeed } from '../hooks/useStoriesQueries';
 import { useStoryPostActions } from '../hooks/useStoryPostActions';
@@ -110,7 +111,7 @@ export default function StoryTray({
           <TouchableOpacity
             testID="story-add"
             onPress={openComposer}
-            accessibilityLabel="أضف قصة"
+            accessibilityLabel={t('stories.addStory')}
             className="absolute bottom-0 end-0 size-6 items-center justify-center rounded-full border-2 border-white bg-[#15304D]"
           >
             <Feather name="plus" size={12} color="#FFFFFF" />
@@ -121,12 +122,12 @@ export default function StoryTray({
           className={`font-cairo-medium text-[11px] ${failed ? 'text-[#D12121]' : 'text-[#111111]'}`}
         >
           {preparing
-            ? 'جاري التجهيز…'
+            ? t('stories.upload.preparing')
             : posting
-              ? 'جاري النشر…'
+              ? t('stories.upload.publishing')
               : failed
-                ? 'تعذر النشر'
-                : 'قصتك'}
+                ? t('stories.upload.failed')
+                : t('stories.yourStory')}
         </Text>
       </View>
     ) : null;

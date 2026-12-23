@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/shared/i18n';
 import { getIdentityHomeRoute } from '@/shared/navigation/getIdentityHomeRoute';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { useListingStore } from '@/shared/store/useListingStore';
@@ -72,10 +73,10 @@ export default function SuccessModal({
 
           {/* Title & Subtitle */}
           <Text className="mb-2 text-center font-cairo-semibold text-[20px] text-[#111111]">
-            تم إضافة الاعلان بنجاح!
+            {t('sharedUi.listing.added')}
           </Text>
           <Text className="mb-6 text-center font-cairo-medium text-[14px] leading-6 text-[#6B6A6A]">
-            يمكن للمستخدمين الآن مشاهدة إعلانك والتواصل معك مباشرة.
+            {t('sharedUi.listing.addedBody')}
           </Text>
 
           {/* Action Buttons */}
@@ -87,7 +88,7 @@ export default function SuccessModal({
               className="h-[48px] w-full items-center justify-center rounded-[24px] bg-[#15304D]"
             >
               <Text className="font-cairo-semibold text-[14px] text-white">
-                عرض الإعلان
+                {t('stories.viewAd')}
               </Text>
             </TouchableOpacity>
 
@@ -98,7 +99,7 @@ export default function SuccessModal({
               className="h-[48px] w-full items-center justify-center rounded-[24px] border border-[#B28648] bg-white"
             >
               <Text className="font-cairo-semibold text-[14px] text-[#B28648]">
-                العودة للرئيسية
+                {t('discover.backHome')}
               </Text>
             </TouchableOpacity>
           </View>

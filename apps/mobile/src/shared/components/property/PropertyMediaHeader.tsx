@@ -14,6 +14,7 @@ import { HeartIcon } from '@/assets/icons/home/cards';
 import { ArrowBackIcon, ShareIcon } from '@/assets/icons/home/property';
 import { useImageViewer } from '@/shared/components/media/ImageViewer';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
+import { t } from '@/shared/i18n';
 import { MIRROR_IN_LTR } from '@/shared/utils/rtlText';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -69,7 +70,7 @@ export default function PropertyMediaHeader({
                 activeOpacity={0.95}
                 testID={`property-media-photo-${index}`}
                 accessibilityRole="imagebutton"
-                accessibilityLabel={`عرض الصورة ${index + 1} بالحجم الكامل`}
+                accessibilityLabel={t('sharedUi.property.viewPhoto', { n: index + 1 })}
                 onPress={() => openViewer(images, index)}
               >
                 <SafeImage
@@ -114,7 +115,7 @@ export default function PropertyMediaHeader({
         <TouchableOpacity
           testID="property-back"
           accessibilityRole="button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={t('common.back')}
           activeOpacity={0.8}
           onPress={onBack}
           hitSlop={12}
@@ -161,7 +162,7 @@ export default function PropertyMediaHeader({
           {onReport && (
             <TouchableOpacity
               testID="property-report"
-              accessibilityLabel="إبلاغ عن الإعلان"
+              accessibilityLabel={t('sharedUi.property.report')}
               activeOpacity={0.8}
               onPress={onReport}
               className="h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm"

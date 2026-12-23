@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
 import {
@@ -11,6 +10,8 @@ import {
   summarize,
   type Option,
 } from '@/components/home/FilterPanels'
+import { useT, useTerm } from '@/i18n/client'
+import { useRouter } from '@/i18n/navigation'
 import {
   COMPANY_CATEGORIES,
   COMPANY_SPECIALTIES,
@@ -19,6 +20,7 @@ import {
 } from '@/lib/categories'
 import { formatNumber } from '@/lib/format'
 import { AREAS, GOVERNORATES } from '@/lib/locations'
+import type { Translate } from '@/i18n/translate'
 import type { ListingType } from '@/lib/types'
 
 export interface SearchFilterValues {
@@ -44,11 +46,11 @@ const SERVICE_TYPE_OPTIONS = asOptions(COMPANY_CATEGORIES)
 
 type ServiceKind = 'companies' | 'offices'
 const SERVICE_KINDS: { id: ServiceKind; label: string }[] = [
-  { id: 'companies', label: 'شركات' },
-  { id: 'offices', label: 'مكاتب عقارية' },
+  { id: 'companies', label: 'home.search.companies' },
+  { id: 'offices', label: 'home.search.offices' },
 ]
 
-/** The tab strip above the fields: بيع / ايجار / بدل, or شركات / مكاتب عقارية. */
+/** The tab strip above the fields: sale / rent / exchange, or companies / offices. */
 function Tabs<T extends string>({
   label,
   options,
@@ -92,13 +94,20 @@ function Tabs<T extends string>({
   )
 }
 
-function priceSummary(min: string, max: string): string {
+function priceSummary(min: string, max: string, t: Translate): string {
   if (min && max)
     return `${formatNumber(Number(min))} - ${formatNumber(Number(max))}`
-  if (min) return `من ${formatNumber(Number(min))}`
-  if (max) return `حتى ${formatNumber(Number(max))}`
+  if (min)
+    return t('home.search.priceFrom', { value: formatNumber(Number(min)) })
+  if (max) return t('home.search.priceTo', { value: formatNumber(Number(max)) })
   return ''
 }
+
+/** A list's labels in the page's language; the ids stay as they are. */
+const translated = <T extends Option>(
+  options: T[],
+  term: (arabic: string) => string,
+): T[] => options.map((option) => ({ ...option, label: term(option.label) }))
 
 /**
  * The search box. For ads: listing type tabs over governorate, area, type
@@ -110,6 +119,8 @@ export default function SearchFilter({
   initial = {},
   withServices = false,
 }: SearchFilterProps) {
+  const t = useT()
+  const term = useTerm()
   const router = useRouter()
   const [mode, setMode] = useState<'properties' | 'services'>('properties')
 
@@ -132,6 +143,22 @@ export default function SearchFilter({
   const areaOptions = useMemo(
     () => governorateIds.flatMap((id) => AREAS[id] ?? []),
     [governorateIds],
+  )
+  // What the panels show; the search itself still sends the Arabic
+  const shown = useMemo(
+    () => ({
+      governorates: translated(GOVERNORATES, term),
+      areas: translated(areaOptions, term),
+      categories: translated(PROPERTY_CATEGORIES, term),
+      specialties: translated(SPECIALTY_OPTIONS, term),
+      serviceTypes: translated(SERVICE_TYPE_OPTIONS, term),
+      listingTypes: translated(LISTING_TYPES, term),
+      serviceKinds: SERVICE_KINDS.map((kind) => ({
+        ...kind,
+        label: t(kind.label),
+      })),
+    }),
+    [areaOptions, term, t],
   )
 
   const changeGovernorates = (next: string[]) => {
@@ -178,24 +205,28 @@ export default function SearchFilter({
   const locationFields = (
     <>
       <FilterField
-        label="المحافظة"
-        summary={summarize('المحافظة', governorateIds, GOVERNORATES)}
+        label={t('home.search.governorate')}
+        summary={summarize(
+          t('home.search.governorate'),
+          governorateIds,
+          shown.governorates,
+        )}
       >
         <ChipPanel
-          options={GOVERNORATES}
+          options={shown.governorates}
           selected={governorateIds}
           onChange={changeGovernorates}
         />
       </FilterField>
       <FilterField
-        label="المنطقة"
-        summary={summarize('المنطقة', areaIds, areaOptions)}
+        label={t('home.search.area')}
+        summary={summarize(t('home.search.area'), areaIds, shown.areas)}
       >
         <ChipPanel
-          options={areaOptions}
+          options={shown.areas}
           selected={areaIds}
           onChange={setAreaIds}
-          emptyText="اختر المحافظة أولاً لعرض مناطقها."
+          emptyText={t('home.search.pickGovernorateFirst')}
         />
       </FilterField>
     </>
@@ -206,13 +237,13 @@ export default function SearchFilter({
       {withServices && (
         <div
           role="tablist"
-          aria-label="نوع البحث"
+          aria-label={t('home.search.kind')}
           className="flex items-center gap-3 rounded-4xl bg-white px-3 py-2"
         >
           {(
             [
-              ['properties', 'عقارات'],
-              ['services', 'خدمات'],
+              ['properties', 'home.search.properties'],
+              ['services', 'home.search.services'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -227,7 +258,7 @@ export default function SearchFilter({
                   : 'font-medium text-muted'
               }`}
             >
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -236,15 +267,15 @@ export default function SearchFilter({
       <div className="w-full max-w-259.75 rounded-[20px] bg-white pt-4 shadow-[0_2px_2px_rgba(0,0,0,0.25)]">
         {mode === 'properties' ? (
           <Tabs
-            label="نوع الإعلان"
-            options={LISTING_TYPES}
+            label={t('home.search.listingType')}
+            options={shown.listingTypes}
             value={type}
             onChange={setType}
           />
         ) : (
           <Tabs
-            label="نوع مقدم الخدمة"
-            options={SERVICE_KINDS}
+            label={t('home.search.providerType')}
+            options={shown.serviceKinds}
             value={serviceKind}
             onChange={setServiceKind}
           />
@@ -256,18 +287,22 @@ export default function SearchFilter({
             {mode === 'properties' ? (
               <>
                 <FilterField
-                  label="النوع"
-                  summary={summarize('النوع', categories, PROPERTY_CATEGORIES)}
+                  label={t('home.search.category')}
+                  summary={summarize(
+                    t('home.search.category'),
+                    categories,
+                    shown.categories,
+                  )}
                 >
                   <ChipPanel
-                    options={PROPERTY_CATEGORIES}
+                    options={shown.categories}
                     selected={categories}
                     onChange={setCategories}
                   />
                 </FilterField>
                 <FilterField
-                  label="السعر"
-                  summary={priceSummary(price.min, price.max)}
+                  label={t('home.search.price')}
+                  summary={priceSummary(price.min, price.max, t)}
                 >
                   <PricePanel
                     min={price.min}
@@ -280,29 +315,29 @@ export default function SearchFilter({
               serviceKind === 'companies' && (
                 <>
                   <FilterField
-                    label="التخصص"
+                    label={t('home.search.specialty')}
                     summary={summarize(
-                      'التخصص',
+                      t('home.search.specialty'),
                       specialties,
-                      SPECIALTY_OPTIONS,
+                      shown.specialties,
                     )}
                   >
                     <ChipPanel
-                      options={SPECIALTY_OPTIONS}
+                      options={shown.specialties}
                       selected={specialties}
                       onChange={setSpecialties}
                     />
                   </FilterField>
                   <FilterField
-                    label="نوع الخدمة"
+                    label={t('home.search.serviceType')}
                     summary={summarize(
-                      'نوع الخدمة',
+                      t('home.search.serviceType'),
                       serviceTypes,
-                      SERVICE_TYPE_OPTIONS,
+                      shown.serviceTypes,
                     )}
                   >
                     <ChipPanel
-                      options={SERVICE_TYPE_OPTIONS}
+                      options={shown.serviceTypes}
                       selected={serviceTypes}
                       onChange={setServiceTypes}
                     />
@@ -317,7 +352,7 @@ export default function SearchFilter({
             className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-4.5 text-sm font-bold text-white transition hover:bg-brand-dark"
           >
             <Image src="/landing/search.svg" alt="" width={16} height={16} />
-            تصفية البحث
+            {t('home.search.submit')}
           </button>
         </div>
       </div>

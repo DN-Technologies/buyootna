@@ -29,6 +29,7 @@ export const INBOX_TEXT = {
   storyEnded: 'انتهت القصة، يمكنك الإجابة بشكل خاص فقط',
   // The chat message a private answer sends
   privateMessage: (question: string, answer: string) =>
+    // i18n-ok: chat text
     `سؤالك على قصتنا: «${question}»\n\n${answer}`,
 };
 

@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ChatMessage } from '@/shared/api/chat.service';
 import MessageMeta from '@/shared/components/chat/MessageMeta';
+import { t } from '@/shared/i18n';
 import {
   formatAppointment,
   formatOffer,
@@ -56,7 +57,7 @@ export default function ProposalCard({
   // Answerable once the server has it, while pending and not in the past
   const open = p.status === 'PENDING' && !message.sending && !isPast;
   const statusLabel =
-    p.status === 'PENDING' && isPast ? 'انتهى الموعد' : PROPOSAL_STATUS_LABELS[p.status];
+    p.status === 'PENDING' && isPast ? t('chat.proposal.expired') : PROPOSAL_STATUS_LABELS[p.status];
   const colors = STATUS_COLORS[p.status === 'PENDING' && isPast ? 'CANCELLED' : p.status];
 
   return (
@@ -69,7 +70,7 @@ export default function ProposalCard({
         >
           <View className="flex-row items-center justify-between bg-[#F9FAFE] px-4 py-2.5">
             <Text className="font-cairo-bold text-[14px] text-[#15304D]">
-              {isAppointment ? '📅 موعد معاينة' : '💰 عرض سعر'}
+              {isAppointment ? t('chat.proposal.viewingTitle') : t('chat.proposal.priceTitle')}
             </Text>
             <View className="rounded-full px-2 py-0.5" style={{ backgroundColor: colors.bg }}>
               <Text
@@ -106,7 +107,7 @@ export default function ProposalCard({
                 className="mt-1.5 font-cairo text-[10px] text-[#94A3B8]"
                 style={TEXT_DIR}
               >
-                العرض للتوثيق داخل المحادثة وليس عقداً ملزماً
+                {t('chat.proposal.disclaimer')}
               </Text>
             )}
           </View>
@@ -119,7 +120,7 @@ export default function ProposalCard({
                 onPress={() => onRespond?.('accept')}
                 className="flex-1 items-center py-2.5"
               >
-                <Text className="font-cairo-bold text-[13px] text-[#166534]">قبول</Text>
+                <Text className="font-cairo-bold text-[13px] text-[#166534]">{t('companyApp.requests.accept')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="proposal-counter"
@@ -128,7 +129,7 @@ export default function ProposalCard({
                 className="flex-1 items-center border-x border-[#ECECEC] py-2.5"
               >
                 <Text className="font-cairo-bold text-[13px] text-[#15304D]">
-                  {isAppointment ? 'موعد آخر' : 'عرض مقابل'}
+                  {isAppointment ? t('chat.proposal.otherTime') : t('chat.proposal.counter')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -137,7 +138,7 @@ export default function ProposalCard({
                 onPress={() => onRespond?.('decline')}
                 className="flex-1 items-center py-2.5"
               >
-                <Text className="font-cairo-bold text-[13px] text-[#991B1B]">رفض</Text>
+                <Text className="font-cairo-bold text-[13px] text-[#991B1B]">{t('companyApp.requests.reject')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -148,7 +149,7 @@ export default function ProposalCard({
               onPress={() => onRespond?.('cancel')}
               className="items-center border-t border-[#ECECEC] py-2.5"
             >
-              <Text className="font-cairo-bold text-[13px] text-[#991B1B]">إلغاء</Text>
+              <Text className="font-cairo-bold text-[13px] text-[#991B1B]">{t('common.cancel')}</Text>
             </TouchableOpacity>
           )}
         </View>

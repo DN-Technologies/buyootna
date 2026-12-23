@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { TrashOutlineIcon, VerifiedBadgeIcon } from '@/assets/icons/activity';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatTimeAgo } from '@/shared/utils/helpers/time';
 import { MIRROR_IN_RTL, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -54,7 +55,7 @@ export default function StoryHeader({
       <TouchableOpacity
         testID="story-close"
         onPress={onClose}
-        accessibilityLabel="إغلاق"
+        accessibilityLabel={t('common.close')}
         className="size-[32px] items-center justify-center"
       >
         <Image
@@ -70,7 +71,7 @@ export default function StoryHeader({
           <TouchableOpacity
             testID="story-add-mine"
             onPress={own.onAdd}
-            accessibilityLabel="أضف قصة"
+            accessibilityLabel={t('stories.addStory')}
           >
             {avatar}
             <View
@@ -96,7 +97,7 @@ export default function StoryHeader({
               className="shrink font-cairo-semibold text-[16px] leading-[24px] text-white"
               style={TEXT_DIR}
             >
-              {own ? 'حالتي' : author.name}
+              {own ? t('stories.myStory') : author.name}
             </Text>
             {!own && author.isVerified && <VerifiedBadgeIcon size={14} />}
           </View>
@@ -111,7 +112,7 @@ export default function StoryHeader({
           testID="story-delete"
           onPress={own.onDelete}
           accessibilityRole="button"
-          accessibilityLabel="حذف القصة"
+          accessibilityLabel={t('stories.delete')}
           className="size-[32px] items-center justify-center"
         >
           <TrashOutlineIcon color="#FFFFFF" size={22} />
@@ -120,7 +121,7 @@ export default function StoryHeader({
       <TouchableOpacity
         testID="story-options"
         onPress={onOptions}
-        accessibilityLabel="خيارات"
+        accessibilityLabel={t('common.options')}
         className="size-[32px] items-center justify-center"
       >
         <SvgXml xml={moreXml} width={24} height={24} />

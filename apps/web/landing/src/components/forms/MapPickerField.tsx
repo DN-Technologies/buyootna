@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Field } from '@/components/auth/fields'
 import Modal from '@/components/ui/Modal'
+import { useT } from '@/i18n/client'
 
 export interface Coords {
   lat: number
@@ -82,6 +83,7 @@ export default function MapPickerField({
   required?: boolean
   error?: string
 }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<Coords | null>(null)
 
@@ -94,14 +96,14 @@ export default function MapPickerField({
           setDraft(value)
           setOpen(true)
         }}
-        className={`flex h-11.5 w-full items-center gap-2 rounded-lg border bg-white px-3 text-right text-sm tracking-[-0.408px] ${
+        className={`flex h-11.5 w-full items-center gap-2 rounded-lg border bg-white px-3 text-start text-sm tracking-[-0.408px] ${
           error ? 'border-[#D12121]' : 'border-line'
         }`}
       >
         <span
           className={`min-w-0 flex-1 truncate ${value ? 'text-ink' : 'text-[#979797]'}`}
         >
-          {value ? 'تم تحديد الموقع على الخريطة' : placeholder}
+          {value ? t('forms.map.picked') : placeholder}
         </span>
         <MapPin className="h-4.5 w-4.5 shrink-0 text-ink" strokeWidth={1.5} />
       </button>
@@ -118,7 +120,7 @@ export default function MapPickerField({
               {label}
             </h2>
             <p className="text-sm font-medium text-muted">
-              اضغط على الخريطة أو اسحب العلامة لتحديد الموقع.
+              {t('forms.map.help')}
             </p>
           </div>
           <Picker start={value ?? HOME} onPick={setDraft} />
@@ -132,14 +134,14 @@ export default function MapPickerField({
               }}
               className="flex h-12 flex-1 items-center justify-center rounded-3xl bg-brand text-sm font-bold text-white transition hover:bg-brand-dark disabled:bg-[#A0A0A0]"
             >
-              تأكيد الموقع
+              {t('forms.map.confirm')}
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
               className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-sm font-bold text-ink"
             >
-              إلغاء
+              {t('common.cancel')}
             </button>
           </div>
         </div>

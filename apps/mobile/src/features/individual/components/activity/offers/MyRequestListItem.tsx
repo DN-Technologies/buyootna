@@ -9,6 +9,7 @@ import {
   VerifiedBadgeIcon,
 } from '@/assets/icons/activity';
 import type { CompanyRequestItem } from '@/features/company/components/requests/types';
+import { serviceName } from '@/shared/data/serviceCatalog';
 import { t } from '@/shared/i18n';
 import { openChatWith } from '@/shared/utils/openChat';
 import { MIRROR_IN_LTR, TEXT_DIR } from '@/shared/utils/rtlText';
@@ -54,7 +55,7 @@ const RequestHeading = ({ request }: { request: CompanyRequestItem }) => (
       style={{ ...TEXT_DIR, letterSpacing: 0.28 }}
       numberOfLines={1}
     >
-      {request.title}
+      {serviceName(request.title)}
     </Text>
   </>
 );
@@ -122,7 +123,7 @@ export default function MyRequestListItem({ request }: MyRequestListItemProps) {
                         style={TEXT_DIR}
                         numberOfLines={1}
                       >
-                        {provider.specialty}
+                        {serviceName(provider.specialty)}
                       </Text>
                     )}
                   </View>

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { offerPriceDropStory } from '@/features/business-stories/priceDrop/offerPriceDropStory';
 import { propertiesService } from '@/shared/api/properties.service';
 import { useFeatureFlag } from '@/shared/hooks/config/useFeatureFlag';
+import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import {
   isListingFormValid,
@@ -75,8 +76,8 @@ export function useEditListing(id: string | undefined) {
   useEffect(() => {
     if (loadError) {
       console.error('Failed to load property for editing');
-      showAlert('خطأ', 'فشل في تحميل بيانات الإعلان.', [
-        { text: 'حسناً', onPress: () => router.back() },
+      showAlert(t('common.error'), t('sharedUi.listing.loadFailed'), [
+        { text: t('common.ok'), onPress: () => router.back() },
       ]);
     }
   }, [loadError, router]);
@@ -158,11 +159,11 @@ export function useEditListing(id: string | undefined) {
       const reason = (error as { response?: { data?: { message?: unknown } } })
         ?.response?.data?.message;
       showAlert(
-        'خطأ',
+        t('common.error'),
         typeof reason === 'string' && reason
           ? reason
-          : 'حدث خطأ أثناء تعديل الإعلان. حاول مرة أخرى.',
-        [{ text: 'حسناً' }],
+          : t('sharedUi.listing.editFailed'),
+        [{ text: t('common.ok') }],
       );
     } finally {
       setSaveLoading(false);

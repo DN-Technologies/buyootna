@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- local SVG icons from Figma */
 import Link from 'next/link'
 import { useState } from 'react'
-import { LogOut, Menu, X } from 'lucide-react'
+import { LogOut, Menu, ShieldCheck, X } from 'lucide-react'
 import type { StoredUser } from '@/lib/auth'
 
 interface TopBarProps {
@@ -154,6 +154,15 @@ export default function TopBar({
                 role="menu"
                 className="absolute left-0 mt-2 w-48 bg-white border border-[#ECECEC] rounded-xl shadow-lg py-1 z-20 text-right"
               >
+                <Link
+                  role="menuitem"
+                  href="/auth/two-step"
+                  onClick={() => setMenuOpen(false)}
+                  className="w-full px-4 py-2.5 text-sm text-[#111111] hover:bg-[#F8F9FA] flex items-center justify-end gap-2 font-['Cairo'] font-semibold transition"
+                >
+                  <span>التحقق بخطوتين</span>
+                  <ShieldCheck className="w-4 h-4" />
+                </Link>
                 <button
                   role="menuitem"
                   onClick={onLogout}

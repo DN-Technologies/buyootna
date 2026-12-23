@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Image, Text, View } from 'react-native';
 
+import { serviceName } from '@/shared/data/serviceCatalog';
+import { t } from '@/shared/i18n';
 import { DEFAULT_AVATARS } from '@/shared/utils/defaultProfileImages';
 import { formatNumber } from '@/shared/utils/formatNumber';
 import { latinDigits } from '@/shared/utils/latinDigits';
@@ -114,11 +116,11 @@ export default function InvoiceReceipt({
               className="font-cairo-semibold text-[14px] leading-[21px] text-[#111111]"
               style={{ letterSpacing: 0.28 }}
             >
-              {companyName ?? 'شركة'}
+              {companyName ?? t('auth.accountType.company')}
             </Text>
             {!!companySpecialty && (
               <Text className="font-cairo-medium text-[12px] leading-[15px] text-[#A0A0A0]">
-                {companySpecialty}
+                {serviceName(companySpecialty)}
               </Text>
             )}
           </View>
@@ -127,20 +129,20 @@ export default function InvoiceReceipt({
         <Divider />
 
         <View className="gap-[6px]">
-          <Row label="رقم الفاتورة" value={invoiceNo} />
-          <Row label="موجهة الى" value={clientName} />
-          <Row label="تاريخ الاصدار" value={formatReceiptDate(issueDate)} />
+          <Row label={t('companyApp.invoice.number')} value={invoiceNo} />
+          <Row label={t('companyApp.invoice.billedTo')} value={clientName} />
+          <Row label={t('companyApp.invoice.issued')} value={formatReceiptDate(issueDate)} />
         </View>
 
         <Divider />
 
         <View className="gap-[6px]">
-          <Row label="الخدمة" value={title} />
+          <Row label={t('companyApp.invoice.service')} value={title} />
           {/* Only when the invoice carries a كفالة الخدمة */}
           {!!warrantyMonths?.trim() && (
             <Row
-              label="كفالة الخدمة (ضمان)"
-              value={`${warrantyMonths.trim()} شهور`}
+              label={t('companyApp.invoice.warranty')}
+              value={t('companyApp.invoice.months', { count: Number(warrantyMonths.trim()) || 0 })}
             />
           )}
         </View>
@@ -152,18 +154,18 @@ export default function InvoiceReceipt({
             <Row
               key={`${item.name}-${index}`}
               label={item.name}
-              value={`${formatNumber(item.price * item.qty)} د.ك`}
+              value={t('common.amountKwd', { amount: formatNumber(item.price * item.qty) })}
             />
           ))}
-          <Row label="الخصم" value={formatNumber(appliedDiscount)} />
+          <Row label={t('companyApp.invoice.discountLabel')} value={formatNumber(appliedDiscount)} />
         </View>
 
         <Divider />
 
         <Row
           emphasised
-          label="الاجمالي"
-          value={`${formatNumber(total)} د.ك`}
+          label={t('companyApp.invoice.total')}
+          value={t('common.amountKwd', { amount: formatNumber(total) })}
         />
       </View>
 
@@ -188,7 +190,7 @@ export default function InvoiceReceipt({
         className="mt-4 text-center font-cairo-medium text-[14px] leading-[21px] text-[#111111]"
         style={{ letterSpacing: -0.408 }}
       >
-        شكرا لتعاملكم معنا
+        {t('companyApp.invoice.thanks')}
       </Text>
     </View>
   );

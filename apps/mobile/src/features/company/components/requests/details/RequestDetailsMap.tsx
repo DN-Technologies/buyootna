@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { t } from '@/shared/i18n';
 import { openInMaps } from '@/shared/utils/openInMaps';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
 
@@ -40,7 +41,7 @@ export default function RequestDetailsMap({
         className="mb-2.5 font-cairo-bold text-[14px] text-[#111111]"
         style={TEXT_DIR}
       >
-        الموقع على الخريطة
+        {t('companyApp.requests.onMap')}
       </Text>
 
       {/* Map Preview Container */}
@@ -70,7 +71,7 @@ export default function RequestDetailsMap({
           activeOpacity={0.8}
           onPress={handleOpenMap}
           className="absolute bottom-2.5 end-2.5 size-[30px] items-center justify-center rounded-[6px] bg-[#15304D]"
-          accessibilityLabel="تكبير الخريطة"
+          accessibilityLabel={t('companyApp.requests.zoomMap')}
         >
           <MaximizeMapIcon size={16} color="#FFFFFF" />
         </TouchableOpacity>

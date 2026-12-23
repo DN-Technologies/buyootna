@@ -1,0 +1,18 @@
+{
+  "invalidRequestForClient": "الطلب غير صالح لهذا العميل",
+  "cantAddOwnCompany": "لا يمكن إضافة شركتك كعميل",
+  "onlyKnownClients": "يمكن إضافة العملاء الذين تعاملت معهم فقط",
+  "alreadyInList": "العميل موجود في قائمة عملائك",
+  "noteNotFound": "الملاحظة غير موجودة",
+  "enterPhoneOrEmail": "أدخل رقم الهاتف أو البريد الالكتروني",
+  "invalidPhone": "رقم الهاتف غير صحيح",
+  "invalidEmail": "البريد الالكتروني غير صحيح",
+  "invalidFilter": "تصفية غير صالحة",
+  "invalidList": "قائمة غير صالحة",
+  "internalNameMax": "الاسم الداخلي يجب ألا يتجاوز 60 حرفاً",
+  "invalidColor": "لون غير صالح",
+  "invalidStatus": "حالة غير صالحة",
+  "titleMax": "العنوان يجب ألا يتجاوز 80 حرفاً",
+  "detailsRequired": "التفاصيل مطلوبة",
+  "detailsMax": "التفاصيل يجب ألا تتجاوز 2000 حرف"
+}
