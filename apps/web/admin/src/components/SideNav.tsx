@@ -25,6 +25,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  ChartColumn as RevenueNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -84,6 +85,12 @@ const navGroups: NavGroup[] = [
   {
     label: 'المالية',
     items: [
+      {
+        title: 'الإيرادات',
+        href: '/revenue',
+        icon: RevenueNavIcon,
+        flag: 'admin-v2-analytics',
+      },
       { title: 'الاشتراكات والفواتير', href: '/billing', icon: BillingIcon },
       { title: 'الباقات والأسعار', href: '/plans', icon: PackagesIcon },
       {

@@ -2094,5 +2094,54 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-report-sla",
     },
+    {
+      id: "admin-revenue",
+      title: {
+        en: "«الإيرادات»: revenue by product, plan and month, discount codes, trials → paid; totals equal «الاشتراكات والفواتير»",
+        ar: "«الإيرادات»: الإيرادات حسب المنتج والباقة والشهر، وأكواد الخصم، ومن التجربة إلى الدفع؛ والمجاميع تطابق «الاشتراكات والفواتير»",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-5, behind the admin flag admin-v2-analytics, under المالية › الإيرادات (permission billing.view). Revenue is the sum of PAID invoices by the Kuwait day they were paid, in KWD with 3 decimals, for 30 days, 90 days or a year, against the same number of days before. The page shows: revenue, paid invoices, paying accounts, average invoice, discount given, and trials → paid (company trials that started in the range, how many bought a plan, and the median days to the first paid plan). Below that: revenue by product (ad packages, featured ads, company plans), a 12-month chart stacked by product, revenue by plan, discount codes used (uses, discount, amount paid), subscriptions now (paid company plans active and ending within 30 days, companies in trial, ad packages with ads left), and all invoices since the start (paid revenue, totals, pending and overdue amounts). By default no account is left out, so the totals match «الاشتراكات والفواتير». «استبعاد الحسابات الداخلية» leaves out admins, App Store review accounts and test numbers from the range numbers only. GET /admin/analytics/revenue?from&to&excludeInternal (billing.view, at most 366 days).",
+        ar: "خطة الإدارة العليا P1-5، خلف مفتاح المشرف admin-v2-analytics، في المالية › الإيرادات (الصلاحية billing.view). الإيرادات هي مجموع الفواتير المدفوعة (PAID) حسب يوم الدفع بتوقيت الكويت، بالدينار بثلاث خانات عشرية، لـ30 يوماً أو 90 يوماً أو سنة، مقارنة بالمدة نفسها قبلها. وتعرض الصفحة: الإيرادات، والفواتير المدفوعة، والملفات التي دفعت، ومتوسط الفاتورة، والخصم الممنوح، ومن التجربة إلى الدفع (الشركات التي بدأت تجربتها في المدة، وكم منها اشترت باقة، ووسيط الأيام حتى أول باقة مدفوعة). وتحتها: الإيرادات حسب المنتج (باقات الإعلانات، تمييز الإعلانات، اشتراكات الشركات)، ورسم لـ12 شهراً مكدّس حسب المنتج، والإيرادات حسب الباقة، وأكواد الخصم المستخدمة (الاستخدام والخصم والمدفوع)، والاشتراكات الآن (اشتراكات الشركات المدفوعة السارية وما ينتهي خلال 30 يوماً، والشركات في التجربة، وباقات الإعلانات التي فيها إعلانات متبقية)، وكل الفواتير منذ البداية (الإيرادات المدفوعة، والمجاميع، والمبالغ قيد الانتظار والمتأخرة). ولا يُستبعد أي حساب افتراضياً، فتطابق المجاميع «الاشتراكات والفواتير». و«استبعاد الحسابات الداخلية» يستبعد المشرفين وحسابات مراجعة App Store وأرقام الاختبار من أرقام المدة فقط. GET /admin/analytics/revenue?from&to&excludeInternal (billing.view، 366 يوماً على الأكثر).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no «الإيرادات» in the menu, and /revenue says it isn't enabled.",
+          "«كل الفواتير منذ البداية» › الإيرادات المدفوعة equals «الإيرادات المدفوعة» on «الاشتراكات والفواتير», and the invoice counts (total, paid, pending, cancelled) match its cards.",
+          "Pick «سنة»: if every paid invoice is within the year, «الإيرادات» equals that same total.",
+          "An invoice paid at 00:30 Kuwait on the 1st counts in the new month, not the old one.",
+          "Products add up to «الإيرادات»; each month's bar adds up to that month's total.",
+          "A purchase with a discount code shows under «أكواد الخصم» with its discount and amount paid.",
+          "A company that started its trial in the range and then bought a plan raises «من التجربة إلى الدفع».",
+          "With «استبعاد الحسابات الداخلية» on, a test account's payment leaves the range numbers but «كل الفواتير منذ البداية» stays the same.",
+          "A support admin (no billing.view) doesn't see the page, and the API answers 403.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا تظهر «الإيرادات» في القائمة، وتقول /revenue إنها غير مفعّلة.",
+          "«كل الفواتير منذ البداية» › الإيرادات المدفوعة تساوي «الإيرادات المدفوعة» في «الاشتراكات والفواتير»، وأعداد الفواتير (الكل، المدفوعة، قيد الانتظار، الملغاة) تطابق بطاقاتها.",
+          "اختر «سنة»: إن كانت كل الفواتير المدفوعة داخل السنة فـ«الإيرادات» تساوي المجموع نفسه.",
+          "الفاتورة المدفوعة الساعة 00:30 بتوقيت الكويت يوم 1 تُحسب في الشهر الجديد لا القديم.",
+          "مجموع المنتجات يساوي «الإيرادات»؛ وكل عمود شهري يساوي مجموع ذلك الشهر.",
+          "الشراء بكود خصم يظهر في «أكواد الخصم» بخصمه والمبلغ المدفوع.",
+          "الشركة التي بدأت تجربتها في المدة ثم اشترت باقة ترفع «من التجربة إلى الدفع».",
+          "ومع «استبعاد الحسابات الداخلية»: دفعة حساب الاختبار تخرج من أرقام المدة لكن «كل الفواتير منذ البداية» لا تتغير.",
+          "مشرف الدعم (بلا billing.view) لا يرى الصفحة، ويرد الـAPI بـ403.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on for you: open «الإيرادات» and «الاشتراكات والفواتير» side by side and compare the totals.",
+          "From Beta, buy an ad package with a discount code (sandbox payment), then reload: the invoice shows in the product, plan, month and code numbers.",
+          "Automated: revenue-math.spec.ts (range, months, rounding) and verify-revenue.db.spec.ts on a throwaway Postgres (VERIFY_REVENUE_DB): hand-counted invoices, and the totals compared with AdminBillingListService.getInvoices.",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك: افتح «الإيرادات» و«الاشتراكات والفواتير» جنباً إلى جنب وقارن المجاميع.",
+          "من Beta اشترِ باقة إعلانات بكود خصم (دفع تجريبي)، ثم أعد التحميل: تظهر الفاتورة في أرقام المنتج والباقة والشهر والكود.",
+          "آلياً: revenue-math.spec.ts (المدة والشهور والتقريب) وverify-revenue.db.spec.ts على Postgres مؤقت (VERIFY_REVENUE_DB): فواتير محسوبة يدوياً، والمجاميع مقارنة بـAdminBillingListService.getInvoices.",
+        ],
+      },
+      updatedIn: "feat/admin-revenue",
+    },
   ],
 };

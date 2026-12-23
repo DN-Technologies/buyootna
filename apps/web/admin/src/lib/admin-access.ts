@@ -121,6 +121,7 @@ const PAGE_PERMISSIONS: { prefix: string; exact?: boolean; permission: AdminPerm
   { prefix: '/users', permission: 'users.view' },
   { prefix: '/verifications', permission: 'verifications.view' },
   { prefix: '/billing', permission: 'billing.view' },
+  { prefix: '/revenue', permission: 'billing.view' },
   { prefix: '/plans', permission: 'plans.view' },
   { prefix: '/discount-codes', permission: 'discounts.view' },
   { prefix: '/reports', permission: 'reports.view' },
