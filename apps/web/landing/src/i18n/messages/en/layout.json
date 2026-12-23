@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "home": "Home",
+    "properties": "Properties",
+    "companies": "Companies",
+    "offices": "Offices",
+    "activity": "My activity",
+    "sections": "Sections",
+    "chats": "Chats",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "actions": "Actions",
+    "addAd": "Add an ad",
+    "addAlert": "Add an alert",
+    "requestQuote": "Request a quote",
+    "notificationsAria": "Notifications",
+    "notifications": "Notifications",
+    "stayUpdated": "Stay up to date",
+    "stayUpdatedText": "Create an account to get notified about new properties, messages and important alerts."
+  },
+  "drawer": {
+    "activity": "Activity",
+    "favorites": "Saved",
+    "support": "Help and support",
+    "about": "About Buyootna",
+    "contact": "Contact us",
+    "policies": "Policies",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "refund": "Returns and refund policy",
+    "welcome": "Welcome!",
+    "welcomeText": "Create your account to get every feature"
+  },
+  "authPrompt": {
+    "title": "Create an account to continue",
+    "text": "Create an account to post ads, save properties, add alerts, get in touch easily and keep your chats."
+  },
+  "header": {
+    "trail": "Breadcrumb"
+  },
+  "footer": {
+    "about": "A full-service digital agency that builds exceptional digital experiences to meet your business goals and go beyond your expectations.",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "x": "X",
+    "explore": "Explore",
+    "propertyAds": "Property ads",
+    "companies": "Companies",
+    "offices": "Real estate offices",
+    "account": "Account",
+    "favorites": "Favourites",
+    "help": "Help",
+    "contactTitle": "Contact",
+    "copyright": "© 2026 Dar Al-Nokhba. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The ad may have been removed or expired, or the link may be wrong.",
+    "browse": "Browse properties"
+  }
+}

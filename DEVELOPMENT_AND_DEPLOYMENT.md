@@ -184,6 +184,12 @@ certificate doesn't exist yet, and then every site is down):
    checks the backup isn't readable anonymously, and if it is, removes it
    and deletes nothing.
 
+7. **Before turning on `admin-v2-exports`** («ملفات التصدير»), make
+   `exports/` private the same way: add `"arn:aws:s3:::<bucket>/exports/*"`
+   to that `NotResource` list, on each bucket (dev and production). Until
+   then every export fails safely: the API checks each file isn't readable
+   anonymously, and if it is, deletes it and marks the export failed.
+
 ### Wipe backups and restoring one
 
 الأدوات › قاعدة البيانات › مسح كل البيانات runs `pg_dump --format=custom`

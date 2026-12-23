@@ -2,10 +2,11 @@
 
 import { Info, RotateCcw, ScrollText, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect } from 'react'
 
 import SignupLink from '@/components/auth/SignupLink'
+import { useT } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { LOGIN_PATH } from '@/lib/siteLinks'
 
 interface DrawerLink {
@@ -17,37 +18,37 @@ interface DrawerLink {
 
 const SECTIONS: { title: string; links: DrawerLink[] }[] = [
   {
-    title: 'النشاط',
+    title: 'layout.drawer.activity',
     links: [
       {
-        label: 'المحفوظات',
+        label: 'layout.drawer.favorites',
         href: '/favorites',
         icon: '/landing/drawer-heart.svg',
       },
     ],
   },
   {
-    title: 'الدعم والمساعدة',
+    title: 'layout.drawer.support',
     links: [
-      { label: 'عن بيوتنا', href: '/about', icon: Info },
+      { label: 'layout.drawer.about', href: '/about', icon: Info },
       {
-        label: 'تواصل معنا',
+        label: 'layout.drawer.contact',
         href: '/contact',
         icon: '/landing/drawer-phone.svg',
       },
     ],
   },
   {
-    title: 'السياسات',
+    title: 'layout.drawer.policies',
     links: [
       {
-        label: 'سياسة الخصوصية',
+        label: 'layout.drawer.privacy',
         href: '/privacy',
         icon: '/landing/drawer-shield.svg',
       },
-      { label: 'الشروط والأحكام', href: '/terms', icon: ScrollText },
+      { label: 'layout.drawer.terms', href: '/terms', icon: ScrollText },
       {
-        label: 'سياسة الاسترجاع والاسترداد',
+        label: 'layout.drawer.refund',
         href: '/refund-policy',
         icon: RotateCcw,
       },
@@ -66,6 +67,7 @@ export default function GuestDrawer({
   open: boolean
   onClose: () => void
 }) {
+  const t = useT()
   // Escape closes it, and the page behind doesn't scroll while it is open
   useEffect(() => {
     if (!open) return
@@ -87,18 +89,22 @@ export default function GuestDrawer({
     <div className="fixed inset-0 z-50">
       <button
         type="button"
-        aria-label="إغلاق القائمة"
+        aria-label={t('layout.nav.closeMenu')}
         onClick={onClose}
         className="absolute inset-0 cursor-default"
       />
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="القائمة"
-        className="absolute inset-y-0 left-0 flex w-89.25 max-w-full flex-col gap-2 overflow-y-auto bg-white p-5 shadow-[0_0_24px_rgba(33,37,41,0.16)]"
+        aria-label={t('layout.nav.menu')}
+        className="absolute inset-y-0 end-0 flex w-89.25 max-w-full flex-col gap-2 overflow-y-auto bg-white p-5 shadow-[0_0_24px_rgba(33,37,41,0.16)]"
       >
         <div className="flex pb-1.5">
-          <button type="button" aria-label="إغلاق" onClick={onClose}>
+          <button
+            type="button"
+            aria-label={t('common.close')}
+            onClick={onClose}
+          >
             <Image
               src="/landing/drawer-close.svg"
               alt=""
@@ -114,17 +120,19 @@ export default function GuestDrawer({
             alt=""
             width={60}
             height={60}
-            className="absolute -top-6.75 right-2.5 rounded-t-lg rounded-bl-lg object-cover"
+            className="absolute -top-6.75 start-2.5 rounded-t-lg rounded-ee-lg object-cover"
           />
-          <p className="text-base font-semibold text-ink">مرحبا بك !</p>
+          <p className="text-base font-semibold text-ink">
+            {t('layout.drawer.welcome')}
+          </p>
           <p className="mt-1 text-sm font-medium tracking-[-0.408px] text-[#A0A0A0]">
-            أنشئ حسابك للوصول إلى جميع المميزات
+            {t('layout.drawer.welcomeText')}
           </p>
           <SignupLink
             onBeforeOpen={onClose}
             className="mt-3 flex h-10 items-center text-sm font-bold text-brand"
           >
-            إنشاء حساب
+            {t('common.signUp')}
           </SignupLink>
         </div>
 
@@ -132,7 +140,7 @@ export default function GuestDrawer({
           {SECTIONS.map((section) => (
             <section key={section.title}>
               <h2 className="px-1 text-sm leading-none font-semibold tracking-[0.28px] text-muted">
-                {section.title}
+                {t(section.title)}
               </h2>
               <div className="flex flex-col gap-0.5 py-2">
                 {section.links.map((link) => (
@@ -159,7 +167,7 @@ export default function GuestDrawer({
                         )}
                       </span>
                       <span className="text-[15px] font-medium tracking-[-0.408px] whitespace-nowrap text-ink">
-                        {link.label}
+                        {t(link.label)}
                       </span>
                     </span>
                     <Image
@@ -167,7 +175,7 @@ export default function GuestDrawer({
                       alt=""
                       width={12}
                       height={12}
-                      className="-scale-y-100"
+                      className="-scale-y-100 ltr:-scale-x-100"
                     />
                   </Link>
                 ))}
@@ -179,7 +187,7 @@ export default function GuestDrawer({
             href={LOGIN_PATH}
             className="flex h-10 w-full items-center justify-center rounded-[20px] border border-brand bg-white px-4.5 text-sm font-bold text-brand transition hover:bg-surface"
           >
-            تسجيل الدخول
+            {t('common.signIn')}
           </Link>
         </div>
       </aside>

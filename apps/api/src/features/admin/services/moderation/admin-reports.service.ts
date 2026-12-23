@@ -14,6 +14,7 @@ import { ADMIN_DELETE_DEFAULT_REASON } from './ad-deletion.rules';
 import { deletedRowKeptUntil } from '../../../stories/stories.rules';
 import { findOwnedIdentity } from '../users/admin-persona.util';
 import { kuwaitDayStart } from '../../../../core/utils/kuwait-calendar';
+import { reportSla, reportViewWhere } from './report-sla.rules';
 
 // Days are Kuwait days, whatever the server's clock is set to
 function dayBounds(daysAgo: number, now = new Date()) {
@@ -139,6 +140,8 @@ function toRow(row: ReportRow) {
     content: reportContent(row),
     createdAt: row.createdAt.toISOString(),
     resolvedAt: row.resolvedAt ? row.resolvedAt.toISOString() : null,
+    // Against the 24-hour promise (report-sla.rules)
+    sla: reportSla(row),
   };
 }
 
@@ -161,11 +164,14 @@ export class AdminReportsService {
       targetType = 'ALL',
       targetRole = 'ALL',
       dateFilter = 'ALL',
+      view = 'ALL',
       page = 1,
       limit = 10,
     } = filters;
 
     const where: Prisma.ReportWhereInput = {
+      // A saved queue view narrows the other filters, never widens them
+      ...(view !== 'ALL' ? { AND: [reportViewWhere(view)] } : {}),
       ...(status !== 'ALL' ? { status: status } : {}),
       ...(priority !== 'ALL' ? { priority: priority } : {}),
       ...(targetType !== 'ALL' ? { targetType: targetType } : {}),
