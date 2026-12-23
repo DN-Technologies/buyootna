@@ -26,6 +26,7 @@ import {
   CreateClientListDto,
   UpdateClientListDto,
 } from './dto/client-lists.dto';
+import { TracksFeature } from '../../analytics/events/tracks-feature';
 
 /**
  * Business Stories A3 «القوائم»: the current company's or office's client
@@ -50,6 +51,7 @@ export class ClientListsController {
   }
 
   @Post()
+  @TracksFeature('client_list')
   @ApiOperation({ summary: 'Make a list (a suggested one or its own)' })
   @ApiCommonErrors()
   create(@CurrentUser() u: RequestUser, @Body() dto: CreateClientListDto) {
@@ -79,6 +81,7 @@ export class ClientListsController {
   }
 
   @Post(':id/members')
+  @TracksFeature('client_list')
   @ApiOperation({ summary: 'Add clients of the book to the list (bulk)' })
   @ApiCommonErrors()
   addMembers(

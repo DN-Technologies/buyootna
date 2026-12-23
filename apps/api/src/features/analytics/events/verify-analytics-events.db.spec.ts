@@ -14,6 +14,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { AnalyticsEventsService } from './analytics-events.service';
 import { AnalyticsPartitionsService } from './analytics-partitions.service';
+import { ServerEventsService } from './server-events.service';
 
 const DB_URL = process.env.VERIFY_ANALYTICS_DB;
 const describeIfDb = DB_URL ? describe : describe.skip;
@@ -230,5 +231,43 @@ describeIfDb('analytics events (real Postgres)', () => {
     await expect(
       partitions.maintain(new Date('2027-05-10T10:00:00Z')),
     ).resolves.toBe(0);
+  });
+
+  it('server events: no anonId, once per key per day, across restarts too', async () => {
+    const flags = { isEnabled: () => Promise.resolve(true) } as never;
+    const now = new Date('2027-05-10T10:00:00Z');
+    const propertyId = randomUUID();
+    const first = new ServerEventsService(prisma, flags);
+    const view = (s: ServerEventsService, at = now) =>
+      s.record(
+        'listing_viewed',
+        { propertyId },
+        { userId: U2 },
+        { onceKey: `i|${propertyId}`, now: at },
+      );
+    view(first);
+    view(first);
+    await first.settled();
+    // Another API process has no memory of the key: the table refuses it
+    const second = new ServerEventsService(prisma, flags);
+    view(second);
+    // An account deleted meanwhile, or never existing, fails nothing
+    second.record('push_sent', { type: 'PUSH', count: 2 }, {}, { now });
+    await second.settled();
+    const rows = await prisma.analyticsEvent.findMany({
+      where: { name: { in: ['listing_viewed', 'push_sent'] } },
+      orderBy: { name: 'asc' },
+    });
+    expect(rows.map((r) => [r.name, r.anonId, r.userId])).toEqual([
+      ['listing_viewed', null, U2],
+      ['push_sent', null, null],
+    ]);
+    expect(await where(rows[0].eventId)).toBe('"AnalyticsEvent_p2027_05"');
+    // The next Kuwait day is a new view
+    view(second, new Date('2027-05-11T10:00:00Z'));
+    await second.settled();
+    expect(
+      await prisma.analyticsEvent.count({ where: { name: 'listing_viewed' } }),
+    ).toBe(2);
   });
 });

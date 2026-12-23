@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Optional,
   Post,
   Query,
   UseGuards,
@@ -40,10 +41,16 @@ import {
   GlobalSearchResponseDto,
 } from './dto/search-response.dto';
 
+import { searchTerm } from '../analytics/events/server-events-catalogue';
+import { ServerEventsService } from '../analytics/events/server-events.service';
+
 @ApiTags('Search')
 @Controller('search')
 export class SearchController {
-  constructor(private readonly searchService: SearchService) {}
+  constructor(
+    private readonly searchService: SearchService,
+    @Optional() private readonly events?: ServerEventsService,
+  ) {}
 
   /**
    * POST /search/advanced
@@ -96,6 +103,23 @@ export class SearchController {
       reqUser?.userId,
     );
 
+    // The first page is the search; the next pages are scrolling
+    if ((payload.page ?? 1) === 1)
+      this.events?.record(
+        'search_performed',
+        {
+          surface: 'advanced',
+          tab: String(payload.tab).toLowerCase(),
+          hasQuery: false,
+          resultCount: rawResult.meta.total,
+        },
+        {
+          userId: reqUser?.userId,
+          identityId: reqUser?.identityId,
+          identityType: reqUser?.identityType,
+        },
+      );
+
     // 2. Map the raw database entities into the unified frontend format
     const formattedData = rawResult.data.map((item) =>
       mapToFrontendCard(item, payload.tab),
@@ -122,6 +146,16 @@ export class SearchController {
   @ApiCommonErrors()
   async globalSearch(@Query() filters: GetSearchFilterDto) {
     // The validation pipe automatically checks the DTO and converts types (e.g., page string to number)
-    return this.searchService.globalSearch(filters);
+    const result = await this.searchService.globalSearch(filters);
+    if ((filters.page ?? 1) === 1) {
+      const term = searchTerm(filters.query);
+      this.events?.record('search_performed', {
+        surface: 'global',
+        hasQuery: !!filters.query?.trim(),
+        resultCount: result.meta.total,
+        ...(term ? { term } : {}),
+      });
+    }
+    return result;
   }
 }

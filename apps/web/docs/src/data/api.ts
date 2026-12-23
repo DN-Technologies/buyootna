@@ -2916,6 +2916,45 @@ export const api: DocSection = {
       updatedIn: "feat/analytics-events-api",
     },
     {
+      id: "api-analytics-server-events",
+      title: {
+        en: "Product events the API writes itself (behind analytics-events)",
+        ar: "أحداث الاستخدام التي يكتبها الخادم نفسه (خلف analytics-events)",
+      },
+      priority: "P2",
+      story: {
+        en: "Super-admin plan P2-2. Besides the app's events, the API now writes its own into the same AnalyticsEvent table, with no anonId: search_performed (advanced and global search, first page only: tab, whether a term was typed, result count), listing_viewed (a signed-in viewer opening an ad, once per viewer per ad per Kuwait day), payment_attempted (a charge made or failed, by product and method), payment_result (success or failed, once per invoice per result), push_sent / push_failed (one row per batch sent to Expo with a count, not per phone) and feature_used (client lists, segments, viewing hours, chat archive, client book: once per persona per tool per day). All behind the flag analytics-events for the account concerned: off for it, nothing is written; events with no account (a guest's search, push results) are written only when the flag is ON for everyone. Writing never slows or fails the request that caused it. Privacy: ids, choices and counts only, except the search term, which is stored lower-cased, trimmed and cut at 60 characters, never when it holds an @ or 5 or more digits (a phone number, an email), and may be shown in reports only once at least 3 people used it. The app cannot send these names. Retention is the table's: 13 months, and an account's events go with the account. Migration: AnalyticsEvent.anonId becomes optional (no data change).",
+        ar: "خطة الإدارة العليا P2-2. إضافة إلى أحداث التطبيق، صار الخادم يكتب أحداثه في الجدول نفسه AnalyticsEvent بلا anonId: search_performed (البحث المتقدم والعام، الصفحة الأولى فقط: التبويب، وهل كُتبت كلمة، وعدد النتائج)، وlisting_viewed (فتح مستخدم مسجّل لإعلان، مرة لكل مشاهد لكل إعلان في يوم الكويت)، وpayment_attempted (إنشاء عملية دفع أو فشل إنشائها، بحسب المنتج والطريقة)، وpayment_result (نجاح أو فشل، مرة لكل فاتورة لكل نتيجة)، وpush_sent / push_failed (صف لكل دفعة تُرسل إلى Expo مع العدد، لا لكل هاتف)، وfeature_used (قوائم العملاء، الشرائح، ساعات المعاينة، أرشفة المحادثات، سجل العملاء: مرة لكل هوية لكل أداة في اليوم). كلها خلف المفتاح analytics-events للحساب المعني: إن كان مطفأً له لا يُكتب شيء؛ والأحداث التي بلا حساب (بحث زائر، نتائج الإشعارات) تُكتب فقط حين يكون المفتاح مفعّلاً للجميع. الكتابة لا تؤخر الطلب الذي سبّبها ولا تُفشله. الخصوصية: معرّفات واختيارات وأعداد فقط، عدا كلمة البحث: تُحفظ بأحرف صغيرة ومقصوصة عند 60 حرفاً، ولا تُحفظ أبداً إن احتوت @ أو 5 أرقام فأكثر (رقم هاتف أو بريد)، ولا تُعرض في التقارير إلا إذا استخدمها 3 أشخاص على الأقل. ولا يستطيع التطبيق إرسال هذه الأسماء. مدة الحفظ هي مدة الجدول: 13 شهراً، وتُحذف أحداث الحساب مع الحساب. الترحيل: صار AnalyticsEvent.anonId اختيارياً (بلا تغيير في البيانات).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off: searching, opening an ad, paying and using a tool write no AnalyticsEvent row.",
+          "Flag on for a tester: opening the same ad twice in a day writes one listing_viewed; the next day, one more.",
+          "GET /search?query=Villa  SALMIYA writes term «villa salmiya»; a query with a phone number or an email writes hasQuery: true and no term.",
+          "A payment writes payment_attempted, then one payment_result even when both the redirect and the webhook arrive.",
+          "A request never fails or waits because an event could not be written.",
+        ],
+        ar: [
+          "المفتاح مطفأ: البحث وفتح إعلان والدفع واستخدام أداة لا تكتب أي صف في AnalyticsEvent.",
+          "المفتاح مفعّل لمختبِر: فتح الإعلان نفسه مرتين في اليوم يكتب listing_viewed واحداً؛ وفي اليوم التالي واحداً آخر.",
+          "GET /search?query=Villa  SALMIYA يكتب الكلمة «villa salmiya»؛ واستعلام فيه رقم هاتف أو بريد يكتب hasQuery: true بلا كلمة.",
+          "عملية الدفع تكتب payment_attempted ثم payment_result واحداً حتى لو وصلت إعادة التوجيه والإشعار الخلفي معاً.",
+          "لا يفشل طلب ولا ينتظر بسبب تعذّر كتابة حدث.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server with analytics-events on for a tester: search, open an ad twice, add a client list, archive a chat, then read that account's AnalyticsEvent rows.",
+          "Automated: server-events.spec (12) and verify-analytics-events.db.spec on a throwaway Postgres (VERIFY_ANALYTICS_DB).",
+        ],
+        ar: [
+          "على خادم التطوير والمفتاح analytics-events مفعّل لمختبِر: ابحث، وافتح إعلاناً مرتين، وأضف قائمة عملاء، وأرشف محادثة، ثم راجع صفوف AnalyticsEvent لذلك الحساب.",
+          "آلياً: server-events.spec (12) وverify-analytics-events.db.spec على Postgres مؤقت (VERIFY_ANALYTICS_DB).",
+        ],
+      },
+      updatedIn: "feat/analytics-server-events",
+    },
+    {
       id: "api-reserved-names",
       title: {
         en: "Names reserved for Buyootna («بيوتنا», \"Buyootna\", «دعم بيوتنا», «إدارة بيوتنا»)",

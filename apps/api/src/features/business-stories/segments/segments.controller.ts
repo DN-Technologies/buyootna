@@ -24,6 +24,7 @@ import {
   UpdateSegmentDto,
 } from './segments.dto';
 import { SegmentsService } from './segments.service';
+import { TracksFeature } from '../../analytics/events/tracks-feature';
 
 /**
  * Business Stories A2 «شرائح ذكية»: the current company's or office's
@@ -60,6 +61,7 @@ export class SegmentsController {
   }
 
   @Post()
+  @TracksFeature('segment')
   @ApiOperation({ summary: 'Save a segment' })
   @ApiCommonErrors()
   create(@CurrentUser() u: RequestUser, @Body() dto: CreateSegmentDto) {

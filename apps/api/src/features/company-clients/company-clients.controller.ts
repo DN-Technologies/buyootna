@@ -25,6 +25,7 @@ import {
   ListClientsDto,
   UpdateClientDto,
 } from './dto/clients.dto';
+import { TracksFeature } from '../analytics/events/tracks-feature';
 
 /**
  * «قائمة العملاء» of the signed-in company persona, next to its invoices
@@ -57,6 +58,7 @@ export class CompanyClientsController {
   }
 
   @Post()
+  @TracksFeature('client_book')
   @ApiOperation({
     summary:
       'Add a persona the company dealt with, or a client outside the app',

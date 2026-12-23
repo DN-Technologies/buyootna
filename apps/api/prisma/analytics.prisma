@@ -52,8 +52,9 @@ model AnalyticsEvent {
   name         String
   occurredAt   DateTime
   receivedAt   DateTime      @default(now())
-  // A random id the app makes on first launch (not a device id)
-  anonId       String
+  // A random id the app makes on first launch (not a device id). Empty for
+  // an event the API wrote itself (server-events.service.ts)
+  anonId       String?
   userId       String?
   identityId   String?
   identityType IdentityType?

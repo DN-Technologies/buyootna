@@ -18,6 +18,7 @@ import type { RequestUser } from '../../auth/strategies/jwt.strategy';
 import { BusinessStoriesGuard } from '../business-stories.guard';
 import { BookViewingDto, SetViewingAvailabilityDto } from './viewings.dto';
 import { ViewingsService } from './viewings.service';
+import { TracksFeature } from '../../analytics/events/tracks-feature';
 
 /**
  * Business Stories B3 «حجز معاينة». 404 while the `business-stories` flag
@@ -38,6 +39,7 @@ export class ViewingsController {
   }
 
   @Put('viewings/availability')
+  @TracksFeature('viewing_hours')
   @ApiOperation({
     summary: 'Replace the weekly viewing hours (none = no booking, chat only)',
   })

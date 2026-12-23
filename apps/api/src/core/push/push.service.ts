@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { apiText } from '../i18n/api-text';
 import { PrismaService } from '../prisma/prisma.service';
 import { BadgeService } from './badge.service';
@@ -6,6 +6,9 @@ import { BadgeService } from './badge.service';
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 // Expo accepts at most 100 messages per request
 const BATCH_SIZE = 100;
+
+import { upperCode } from '../../features/analytics/events/server-events-catalogue';
+import { ServerEventsService } from '../../features/analytics/events/server-events.service';
 
 export interface PushMessage {
   title: string;
@@ -35,6 +38,7 @@ export class PushService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly badges: BadgeService,
+    @Optional() private readonly events?: ServerEventsService,
   ) {}
 
   async sendToTokens(tokens: string[], message: PushMessage): Promise<void> {
@@ -106,6 +110,27 @@ export class PushService {
     return result;
   }
 
+  /** push_sent / push_failed, one row per batch and error code. */
+  private recordResults(
+    message: PushMessage,
+    sent: number,
+    failures: ExpoPushTicket[],
+  ) {
+    if (!this.events) return;
+    const type = upperCode(message.data?.type);
+    if (sent > 0) this.events.record('push_sent', { type, count: sent });
+    const byCode = new Map<string, number>();
+    for (const f of failures) {
+      const code = (f.details?.error ?? 'Unknown').replace(
+        /[^A-Za-z0-9_]/g,
+        '',
+      );
+      byCode.set(code || 'Unknown', (byCode.get(code || 'Unknown') ?? 0) + 1);
+    }
+    for (const [errorCode, count] of byCode)
+      this.events.record('push_failed', { type, errorCode, count });
+  }
+
   private async sendBatch(
     tokens: string[],
     message: PushMessage,
@@ -159,6 +184,7 @@ export class PushService {
       }
 
       const failures = tickets.filter((t) => t.status === 'error');
+      this.recordResults(message, tokens.length - failures.length, failures);
       if (failures.length > 0) {
         this.logger.warn(
           `Expo push: ${failures.length}/${tokens.length} failed (${failures
