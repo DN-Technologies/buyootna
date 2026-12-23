@@ -3199,7 +3199,7 @@ export const api: DocSection = {
         en: "Frequently asked questions in the app's language",
         ar: "الأسئلة الشائعة بلغة التطبيق",
       },
-      priority: "P3",
+      priority: "P2",
       story: {
         en: "Phase 5. An English app reads «Frequently asked questions» (GET /faq) in English: each saved question and answer is matched on its Arabic text in src/i18n faq.json. A question added later with no English yet (there's no admin FAQ screen today) stays as saved. Arabic and older apps are unchanged. No schema change.",
         ar: "المرحلة 5. يقرأ التطبيق الإنجليزي «الأسئلة الشائعة» (GET /faq) بالإنجليزية: يُطابَق كل سؤال وجواب محفوظ بنصه العربي في src/i18n faq.json. والسؤال الذي يُضاف لاحقاً بلا ترجمة (لا توجد شاشة أسئلة في لوحة المشرف اليوم) يبقى كما حُفظ. والتطبيقات العربية والقديمة دون تغيير. بلا تغيير في قاعدة البيانات.",
