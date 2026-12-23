@@ -18,7 +18,11 @@ export function directionOf(locale: Locale): 'rtl' | 'ltr' {
 /** "/en/properties?x" → "/properties?x"; Arabic paths come back as they are. */
 export function stripLocale(path: string): string {
   if (path === '/en') return '/'
-  if (path.startsWith('/en/') || path.startsWith('/en?') || path.startsWith('/en#'))
+  if (
+    path.startsWith('/en/') ||
+    path.startsWith('/en?') ||
+    path.startsWith('/en#')
+  )
     return path.slice(3).replace(/^(?=[?#])/, '/')
   return path
 }
@@ -32,7 +36,8 @@ export function localePath(locale: Locale, href: string): string {
   const path = stripLocale(href)
   if (locale === DEFAULT_LOCALE) return path
   if (path === '/') return '/en'
-  if (path.startsWith('/?') || path.startsWith('/#')) return `/en${path.slice(1)}`
+  if (path.startsWith('/?') || path.startsWith('/#'))
+    return `/en${path.slice(1)}`
   return `/en${path}`
 }
 

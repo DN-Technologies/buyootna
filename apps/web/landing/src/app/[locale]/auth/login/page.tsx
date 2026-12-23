@@ -14,8 +14,11 @@ import {
 } from '@/components/auth/fields'
 import ProfilePickerDialog from '@/components/auth/ProfilePickerDialog'
 import { errorMessage, login, savedProfiles } from '@/lib/auth'
+import { useStartAlign, useT } from '@/i18n/client'
 
 export default function LoginPage() {
+  const t = useT()
+  const startAlign = useStartAlign()
   const router = useRouter()
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
@@ -33,7 +36,7 @@ export default function LoginPage() {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!identifier.trim() || !password) {
-      setError('أدخل رقم الهاتف أو البريد الالكتروني وكلمة المرور.')
+      setError(t('auth.login.missing'))
       return
     }
     setLoading(true)
@@ -42,9 +45,7 @@ export default function LoginPage() {
       await login(identifier, password, remember)
       router.push('/')
     } catch (err) {
-      setError(
-        errorMessage(err, 'تعذر تسجيل الدخول. تحقق من البيانات وحاول مجدداً.'),
-      )
+      setError(errorMessage(err, t('auth.login.failed')))
       setLoading(false)
     }
   }
@@ -59,25 +60,25 @@ export default function LoginPage() {
       <form onSubmit={submit} className="flex w-full flex-col gap-8">
         <div className="flex flex-col gap-6">
           <TextField
-            label="رقم الهاتف أو البريد الالكتروني"
+            label={t('auth.phoneOrEmail')}
             placeholder="alisalem@gmail.com"
             autoComplete="username"
             dir="ltr"
-            style={{ textAlign: 'right' }}
+            style={{ textAlign: startAlign }}
             value={identifier}
             onChange={(event) => setIdentifier(event.target.value)}
           />
           <div className="flex flex-col gap-1.5">
             <PasswordField
-              label="كلمة المرور"
+              label={t('auth.password')}
               placeholder="**************"
               autoComplete="current-password"
-                value={password}
+              value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
             <div className="flex items-center justify-between">
               <Checkbox
-                label="تذكرني"
+                label={t('auth.rememberMe')}
                 checked={remember}
                 onChange={setRemember}
               />
@@ -85,7 +86,7 @@ export default function LoginPage() {
                 href="/auth/forgot-password"
                 className="py-1.5 text-sm font-bold tracking-[-0.408px] text-brand"
               >
-                هل نسيت كلمة المرور؟
+                {t('auth.login.forgot')}
               </Link>
             </div>
           </div>
@@ -94,14 +95,14 @@ export default function LoginPage() {
         <FormError message={error} />
 
         <div className="flex flex-col gap-2">
-          <PrimaryButton loading={loading}>تسجيل الدخول</PrimaryButton>
+          <PrimaryButton loading={loading}>{t('common.signIn')}</PrimaryButton>
           {hasSaved && (
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
               className="flex h-11.5 items-center justify-center rounded-3xl text-sm font-bold tracking-[-0.408px] text-ink"
             >
-              المتابعة بحساب محفوظ
+              {t('auth.login.useSaved')}
             </button>
           )}
         </div>

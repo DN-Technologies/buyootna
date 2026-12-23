@@ -51,7 +51,10 @@ export default function SiteNav() {
           />
         </Link>
 
-        <nav aria-label={t('layout.nav.sections')} className="hidden items-center gap-4 lg:flex">
+        <nav
+          aria-label={t('layout.nav.sections')}
+          className="hidden items-center gap-4 lg:flex"
+        >
           {LINKS.map((link) => (
             <Link
               key={link.label}
@@ -95,7 +98,9 @@ export default function SiteNav() {
           )}
           <button
             type="button"
-            aria-label={t(menuOpen ? 'layout.nav.closeMenu' : 'layout.nav.openMenu')}
+            aria-label={t(
+              menuOpen ? 'layout.nav.closeMenu' : 'layout.nav.openMenu',
+            )}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
             className="flex h-10 w-10 items-center justify-center rounded-xl text-ink lg:hidden"

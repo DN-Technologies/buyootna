@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import SignupLink from '@/components/auth/SignupLink'
 import { useSession } from '@/lib/session'
 import { LOGIN_PATH } from '@/lib/siteLinks'
+import { useT } from '@/i18n/client'
 
 /**
  * Wraps a page only an account can use. A visitor is told so, with the
@@ -19,6 +20,7 @@ export default function RequireAccount({
   // What signing in is for, e.g. "سجل حسابك لنشر إعلانك"
   text: string
 }) {
+  const t = useT()
   const { signedIn } = useSession()
 
   if (signedIn === undefined) return <div className="min-h-120" />
@@ -29,13 +31,13 @@ export default function RequireAccount({
       <p className="text-base leading-normal font-medium text-muted">{text}</p>
       <div className="flex w-full gap-2">
         <SignupLink className="flex h-12 flex-1 items-center justify-center rounded-3xl bg-brand text-sm font-bold text-white transition hover:bg-brand-dark">
-          انشاء حساب
+          {t('common.signUpAlt')}
         </SignupLink>
         <Link
           href={LOGIN_PATH}
           className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-brand text-sm font-bold text-brand transition hover:bg-surface"
         >
-          تسجيل دخول
+          {t('common.signInShort')}
         </Link>
       </div>
     </div>

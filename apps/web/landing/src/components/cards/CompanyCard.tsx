@@ -75,7 +75,10 @@ export default function CompanyCard({ company }: { company: Company }) {
           </div>
         </div>
 
-        <AccountAction aria-label={t('common.addToFavorites')} className="shrink-0 pt-2.5">
+        <AccountAction
+          aria-label={t('common.addToFavorites')}
+          className="shrink-0 pt-2.5"
+        >
           <Image
             src="/landing/company-heart.svg"
             alt=""
@@ -89,7 +92,9 @@ export default function CompanyCard({ company }: { company: Company }) {
         <div className="flex flex-1 flex-col gap-2">
           <dt className="text-sm text-ink">{t('cards.serviceArea')}</dt>
           <dd className="truncate text-[13px] text-muted">
-            {company.serviceArea ? term(company.serviceArea) : t('common.kuwait')}
+            {company.serviceArea
+              ? term(company.serviceArea)
+              : t('common.kuwait')}
           </dd>
         </div>
         <div className="mx-2 w-px bg-line" />

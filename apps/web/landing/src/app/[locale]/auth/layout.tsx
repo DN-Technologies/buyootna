@@ -2,11 +2,13 @@ import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 
 import AccountTypeDialog from '@/components/auth/AccountTypeDialog'
+import { getT } from '@/i18n/server'
 
 // Sign-in and sign-up: the form on one side, the brand panel on the other
-export default function AuthLayout({
+export default async function AuthLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const t = await getT()
   return (
     <div className="flex min-h-screen flex-1 bg-white text-ink">
       <main className="flex min-w-0 flex-1 items-center justify-center px-5 py-10">
@@ -26,7 +28,7 @@ export default function AuthLayout({
         />
         <Link
           href="/"
-          aria-label="بيوتنا - الرئيسية"
+          aria-label={t('common.homeLabel')}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         >
           <Image

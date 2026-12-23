@@ -3,17 +3,21 @@ import type { Metadata } from 'next'
 import LegalDocument from '@/components/layout/LegalDocument'
 import PageHeader from '@/components/layout/PageHeader'
 import { REFUND_POLICY } from '@/lib/legal/refund'
+import { getT } from '@/i18n/server'
 
-export const metadata: Metadata = {
-  title: 'سياسة الاسترجاع والاسترداد — بيوتنا',
-  description:
-    'متى يمكن استرداد المبلغ في بيوتنا، وكيف تطلب الاسترجاع، وكيف تُعاد المبالغ.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT()
+  return {
+    title: t('meta.refund.title'),
+    description: t('meta.refund.description'),
+  }
 }
 
-export default function RefundPolicyPage() {
+export default async function RefundPolicyPage() {
+  const t = await getT()
   return (
     <>
-      <PageHeader title="سياسة الاسترجاع والاسترداد" />
+      <PageHeader title={t('pages.legal.refund')} />
       <LegalDocument blocks={REFUND_POLICY} />
     </>
   )

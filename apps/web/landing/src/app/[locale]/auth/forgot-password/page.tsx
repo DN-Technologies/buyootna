@@ -23,21 +23,27 @@ import {
   verifyPasswordCode,
 } from '@/lib/auth'
 import { LOGIN_PATH } from '@/lib/siteLinks'
+import { useStartAlign, useT } from '@/i18n/client'
 
-const BackToLogin = (
-  <p className="flex h-11.5 items-center justify-center gap-1 text-sm tracking-[-0.408px] text-ink">
-    هل تذكرت كلمة المرور ؟
-    <Link href={LOGIN_PATH} className="font-bold">
-      تسجيل الدخول
-    </Link>
-  </p>
-)
+function BackToLogin() {
+  const t = useT()
+  return (
+    <p className="flex h-11.5 items-center justify-center gap-1 text-sm tracking-[-0.408px] text-ink">
+      {t('auth.forgot.remembered')}
+      <Link href={LOGIN_PATH} className="font-bold">
+        {t('common.signIn')}
+      </Link>
+    </p>
+  )
+}
 
 /**
  * A forgotten password in three steps: where to send the code, the code,
  * then the new password.
  */
 export default function ForgotPasswordPage() {
+  const t = useT()
+  const startAlign = useStartAlign()
   const router = useRouter()
   const [step, setStep] = useState<'identifier' | 'code' | 'password'>(
     'identifier',
@@ -57,7 +63,7 @@ export default function ForgotPasswordPage() {
   const sendCode = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!isEmail(cleaned) && !isPhone(cleaned)) {
-      setFieldError('أدخل بريد إلكتروني أو رقم هاتف صحيح')
+      setFieldError(t('auth.invalidIdentifier'))
       return
     }
     setLoading(true)
@@ -66,9 +72,7 @@ export default function ForgotPasswordPage() {
       await requestPasswordCode(cleaned)
       setStep('code')
     } catch (err) {
-      setFieldError(
-        errorMessage(err, 'لم نتمكن من العثور على حساب مرتبط بهذه البيانات.'),
-      )
+      setFieldError(errorMessage(err, t('auth.forgot.notFound')))
     } finally {
       setLoading(false)
     }
@@ -76,10 +80,8 @@ export default function ForgotPasswordPage() {
 
   const savePassword = async (event: React.FormEvent) => {
     event.preventDefault()
-    setFieldError(
-      password.length < 8 ? 'كلمة المرور يجب أن تكون 8 أحرف على الأقل' : '',
-    )
-    setConfirmError(confirm !== password ? 'كلمتا المرور غير متطابقتين' : '')
+    setFieldError(password.length < 8 ? t('auth.passwordMin8') : '')
+    setConfirmError(confirm !== password ? t('auth.passwordMismatch') : '')
     if (password.length < 8 || confirm !== password) return
 
     setLoading(true)
@@ -88,12 +90,7 @@ export default function ForgotPasswordPage() {
       await resetPassword(resetToken, password)
       setDone(true)
     } catch (err) {
-      setError(
-        errorMessage(
-          err,
-          'تعذر تغيير كلمة المرور. اطلب رمزاً جديداً وحاول مجدداً.',
-        ),
-      )
+      setError(errorMessage(err, t('auth.forgot.failed')))
     } finally {
       setLoading(false)
     }
@@ -110,7 +107,7 @@ export default function ForgotPasswordPage() {
           setStep('password')
         }}
         onResend={() => requestPasswordCode(cleaned)}
-        footer={BackToLogin}
+        footer={<BackToLogin />}
       />
     )
   }
@@ -125,12 +122,12 @@ export default function ForgotPasswordPage() {
         >
           <BackLink onClick={() => setStep('identifier')} />
           <StepHeading
-            title="كلمة مرور جديدة"
-            text="اختر كلمة مرور جديدة لحسابك من 8 أحرف على الأقل."
+            title={t('auth.forgot.newTitle')}
+            text={t('auth.forgot.newText')}
           />
           <div className="flex w-full flex-col gap-6">
             <PasswordField
-              label="كلمة المرور الجديدة"
+              label={t('auth.forgot.newPassword')}
               placeholder="**************"
               autoComplete="new-password"
               required
@@ -139,7 +136,7 @@ export default function ForgotPasswordPage() {
               onChange={(event) => setPassword(event.target.value)}
             />
             <PasswordField
-              label="تأكيد كلمة المرور"
+              label={t('auth.confirmPassword')}
               placeholder="**************"
               autoComplete="new-password"
               required
@@ -150,20 +147,22 @@ export default function ForgotPasswordPage() {
           </div>
           <FormError message={error} />
           <div className="flex w-full flex-col gap-2">
-            <PrimaryButton loading={loading}>تغيير كلمة المرور</PrimaryButton>
+            <PrimaryButton loading={loading}>
+              {t('auth.forgot.change')}
+            </PrimaryButton>
             <Link
               href={LOGIN_PATH}
               className="flex h-11.5 items-center justify-center text-sm font-bold text-brand"
             >
-              تخطي
+              {t('auth.forgot.skip')}
             </Link>
           </div>
         </form>
         <SuccessDialog
           open={done}
-          title="تم تحديث كلمة المرور بنجاح!"
-          text="يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة."
-          action="تسجيل الدخول"
+          title={t('auth.forgot.done')}
+          text={t('auth.forgot.doneText')}
+          action={t('common.signIn')}
           onAction={() => router.push(LOGIN_PATH)}
         />
       </>
@@ -178,24 +177,24 @@ export default function ForgotPasswordPage() {
     >
       <BackLink href={LOGIN_PATH} />
       <StepHeading
-        title="هل نسيت كلمة المرور ؟"
-        text="أدخل رقم الهاتف أو البريد الإلكتروني المرتبط بحسابك لإرسال رمز إعادة تعيين كلمة المرور."
+        title={t('auth.forgot.title')}
+        text={t('auth.forgot.text')}
       />
       <div className="w-full">
         <TextField
-          label="رقم الهاتف أو البريد الالكتروني"
+          label={t('auth.phoneOrEmail')}
           placeholder="alisalem@gmail.com"
           autoComplete="username"
           dir="ltr"
-          style={{ textAlign: 'right' }}
+          style={{ textAlign: startAlign }}
           value={identifier}
           error={fieldError}
           onChange={(event) => setIdentifier(event.target.value)}
         />
       </div>
       <div className="flex w-full flex-col gap-2">
-        <PrimaryButton loading={loading}>ارسال الرمز</PrimaryButton>
-        {BackToLogin}
+        <PrimaryButton loading={loading}>{t('auth.forgot.send')}</PrimaryButton>
+        <BackToLogin />
       </div>
     </form>
   )

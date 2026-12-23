@@ -21,11 +21,13 @@ import { errorMessage } from '@/lib/auth'
 import { categoriesFor } from '@/lib/categories'
 import { AREAS, GOVERNORATES } from '@/lib/locations'
 import type { ListingType } from '@/lib/types'
+import { useT } from '@/i18n/client'
 
 const TYPES: { id: ListingType; label: string }[] = [
-  { id: 'SALE', label: 'بيع' },
-  { id: 'RENT', label: 'إيجار' },
-  { id: 'EXCHANGE', label: 'بدل' },
+  // Shown through term()
+  { id: 'SALE', label: 'بيع' }, // i18n-ok: data label
+  { id: 'RENT', label: 'إيجار' }, // i18n-ok: data label
+  { id: 'EXCHANGE', label: 'بدل' }, // i18n-ok: data label
 ]
 
 const digits = (text: string) => text.replace(/[^\d]/g, '')
@@ -36,6 +38,7 @@ const isYear = (text: string) => /^(19|20)\d{2}$/.test(text)
  * What can be asked for follows the kind of deal.
  */
 export default function AlertForm() {
+  const t = useT()
   const router = useRouter()
   const [type, setType] = useState<ListingType>('SALE')
   const [governorateId, setGovernorateId] = useState('')
@@ -49,14 +52,22 @@ export default function AlertForm() {
   const [baths, setBaths] = useState(0)
   const [floors, setFloors] = useState(0)
   const [amenities, setAmenities] = useState<string[]>([])
-  const [features, setFeatures] = useState<Record<ListingType, FeatureOption[]> | null>(null)
-  const [fieldError, setFieldError] = useState<{ governorate?: string; year?: string }>({})
+  const [features, setFeatures] = useState<Record<
+    ListingType,
+    FeatureOption[]
+  > | null>(null)
+  const [fieldError, setFieldError] = useState<{
+    governorate?: string
+    year?: string
+  }>({})
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [done, setDone] = useState(false)
 
   useEffect(() => {
-    getFeatures().then(setFeatures).catch(() => {})
+    getFeatures()
+      .then(setFeatures)
+      .catch(() => {})
   }, [])
 
   const exchange = type === 'EXCHANGE'
@@ -65,15 +76,19 @@ export default function AlertForm() {
   const changeType = (next: ListingType) => {
     setType(next)
     setAmenities([])
-    if (!categoriesFor(next).some((option) => option.id === category)) setCategory('')
+    if (!categoriesFor(next).some((option) => option.id === category))
+      setCategory('')
   }
 
   const submit = async () => {
     const found = {
-      governorate: governorateId ? undefined : 'المحافظة مطلوبة',
+      governorate: governorateId
+        ? undefined
+        : t('forms.ad.governorateRequired'),
       year:
-        exchange && [requestYear, requiredYear].some((year) => year && !isYear(year))
-          ? 'أدخل سنة صحيحة'
+        exchange &&
+        [requestYear, requiredYear].some((year) => year && !isYear(year))
+          ? t('forms.ad.validYear')
           : undefined,
     }
     setFieldError(found)
@@ -92,7 +107,8 @@ export default function AlertForm() {
         rentValue: type === 'RENT' && price ? Number(price) : undefined,
         areaSize: !exchange && areaSize ? Number(areaSize) : undefined,
         requestYear: exchange && requestYear ? Number(requestYear) : undefined,
-        requiredYear: exchange && requiredYear ? Number(requiredYear) : undefined,
+        requiredYear:
+          exchange && requiredYear ? Number(requiredYear) : undefined,
         rooms: exchange && rooms > 0 ? rooms : undefined,
         baths: exchange && baths > 0 ? baths : undefined,
         floors: exchange && floors > 0 ? floors : undefined,
@@ -100,7 +116,7 @@ export default function AlertForm() {
       })
       setDone(true)
     } catch (err) {
-      setError(errorMessage(err, 'تعذر إضافة التنبيه. حاول مجدداً.'))
+      setError(errorMessage(err, t('forms.alert.failed')))
     } finally {
       setLoading(false)
     }
@@ -109,19 +125,22 @@ export default function AlertForm() {
   return (
     <>
       <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-5 px-5 pb-10">
-        <p className="text-sm font-medium text-ink">
-          تابع العقارات التي تهمك ليصلك اشعار في حالة توافر الطلب.
-        </p>
+        <p className="text-sm font-medium text-ink">{t('forms.alert.intro')}</p>
 
-        <FormCard title="نوع العملية">
-          <RadioRow label="نوع العملية" options={TYPES} value={type} onChange={changeType} />
+        <FormCard title={t('forms.alert.deal')}>
+          <RadioRow
+            label={t('forms.alert.deal')}
+            options={TYPES}
+            value={type}
+            onChange={changeType}
+          />
         </FormCard>
 
-        <FormCard title="معلومات العقار">
+        <FormCard title={t('forms.ad.info')}>
           <Row>
             <SelectField
-              label="المحافظة"
-              placeholder="اختر المحافظة"
+              label={t('listing.governorate')}
+              placeholder={t('forms.pickGovernorate')}
               required
               options={GOVERNORATES}
               value={governorateId}
@@ -129,22 +148,25 @@ export default function AlertForm() {
               onChange={(id) => {
                 setGovernorateId(id)
                 setAreaId('')
-                setFieldError((current) => ({ ...current, governorate: undefined }))
+                setFieldError((current) => ({
+                  ...current,
+                  governorate: undefined,
+                }))
               }}
             />
             <SelectField
-              label="المنطقة"
-              placeholder="اختر المنطقة"
+              label={t('listing.area')}
+              placeholder={t('forms.pickArea')}
               options={AREAS[governorateId] ?? []}
               value={areaId}
-              emptyText="اختر المحافظة أولاً."
+              emptyText={t('forms.pickGovernorateFirst')}
               onChange={setAreaId}
             />
           </Row>
           {exchange && (
             <Row>
               <TextField
-                label="سنة الطلب"
+                label={t('forms.ad.requestYear')}
                 placeholder="2020"
                 inputMode="numeric"
                 value={requestYear}
@@ -152,17 +174,19 @@ export default function AlertForm() {
                 onChange={(event) => setRequestYear(digits(event.target.value))}
               />
               <TextField
-                label="السنة المطلوبة"
+                label={t('forms.ad.requiredYear')}
                 placeholder="2023"
                 inputMode="numeric"
                 value={requiredYear}
-                onChange={(event) => setRequiredYear(digits(event.target.value))}
+                onChange={(event) =>
+                  setRequiredYear(digits(event.target.value))
+                }
               />
             </Row>
           )}
           <SelectField
-            label="فئة العقار"
-            placeholder="اختر نوع عقارك"
+            label={t('forms.ad.category')}
+            placeholder={t('forms.ad.pickCategory')}
             options={categoryOptions}
             value={category}
             onChange={setCategory}
@@ -170,22 +194,36 @@ export default function AlertForm() {
           {/* Zero means any number */}
           {exchange ? (
             <div className="grid gap-5 sm:grid-cols-3">
-              <Stepper label="عدد الغرف" value={rooms} onChange={setRooms} />
-              <Stepper label="عدد الحمامات" value={baths} onChange={setBaths} />
-              <Stepper label="عدد الأدوار" value={floors} onChange={setFloors} />
+              <Stepper
+                label={t('forms.ad.rooms')}
+                value={rooms}
+                onChange={setRooms}
+              />
+              <Stepper
+                label={t('forms.ad.baths')}
+                value={baths}
+                onChange={setBaths}
+              />
+              <Stepper
+                label={t('forms.ad.floors')}
+                value={floors}
+                onChange={setFloors}
+              />
             </div>
           ) : (
             <Row>
               <TextField
-                label={type === 'RENT' ? 'قيمة الايجار' : 'السعر'}
-                placeholder="بالدينار الكويتي"
+                label={
+                  type === 'RENT' ? t('forms.alert.rent') : t('forms.ad.price')
+                }
+                placeholder={t('forms.inKwd')}
                 inputMode="numeric"
                 value={price}
                 onChange={(event) => setPrice(digits(event.target.value))}
               />
               <TextField
-                label="المساحة"
-                placeholder="300 م2"
+                label={t('forms.ad.size')}
+                placeholder={t('forms.ad.sizePlaceholder')}
                 inputMode="numeric"
                 value={areaSize}
                 onChange={(event) => setAreaSize(digits(event.target.value))}
@@ -193,8 +231,8 @@ export default function AlertForm() {
             </Row>
           )}
           <MultiSelectField
-            label="المزايا"
-            placeholder="ما يميز عقارك"
+            label={t('forms.ad.features')}
+            placeholder={t('forms.ad.featuresPlaceholder')}
             options={features?.[type] ?? []}
             value={amenities}
             onChange={setAmenities}
@@ -204,21 +242,34 @@ export default function AlertForm() {
       </div>
 
       <FormFooter>
-        <button type="button" onClick={submit} disabled={loading} className={SOLID_BUTTON}>
-          {loading ? 'جارٍ الإضافة…' : 'إضافة تنبيه'}
+        <button
+          type="button"
+          onClick={submit}
+          disabled={loading}
+          className={SOLID_BUTTON}
+        >
+          {loading ? t('forms.alert.adding') : t('pages.newAlert.title')}
         </button>
-        <button type="button" onClick={() => router.back()} disabled={loading} className={OUTLINE_BUTTON}>
-          إلغاء
+        <button
+          type="button"
+          onClick={() => router.back()}
+          disabled={loading}
+          className={OUTLINE_BUTTON}
+        >
+          {t('common.cancel')}
         </button>
       </FormFooter>
 
       <SuccessDialog
         open={done}
-        title="تم تفعيل التنبيه"
-        text="سنخبرك فور توفر نتائج مطابقة لاهتماماتك"
-        action="عرض تنبيهاتي"
+        title={t('forms.alert.done')}
+        text={t('forms.alert.doneText')}
+        action={t('forms.alert.viewMine')}
         onAction={() => router.push('/activity')}
-        secondary={{ label: 'العودة للرئيسية', onAction: () => router.push('/') }}
+        secondary={{
+          label: t('forms.backHome'),
+          onAction: () => router.push('/'),
+        }}
       />
     </>
   )

@@ -117,9 +117,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
                 {company.specialty}
               </p>
             )}
-            <p className="text-xs text-white/70">
-              {t('invoice.issuedVia')}
-            </p>
+            <p className="text-xs text-white/70">{t('invoice.issuedVia')}</p>
           </div>
           <span
             className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${status.tone}`}
@@ -131,14 +129,20 @@ export default async function PublicInvoicePage({ params }: PageProps) {
         <section className="grid gap-x-8 border-b border-line px-6 py-5 md:grid-cols-2">
           <div>
             <Line label={t('invoice.number')} value={invoice.invoiceNo} />
-            <Line label={t('invoice.issued')} value={day(invoice.issueDate, t)} />
+            <Line
+              label={t('invoice.issued')}
+              value={day(invoice.issueDate, t)}
+            />
             <Line label={t('invoice.due')} value={day(invoice.dueDate, t)} />
             <Line label={t('invoice.paid')} value={day(invoice.paidAt, t)} />
           </div>
           <div>
             <Line label={t('invoice.client')} value={invoice.clientName} />
             <Line label={t('invoice.clientType')} value={invoice.clientType} />
-            <Line label={t('invoice.location')} value={invoice.clientLocation} />
+            <Line
+              label={t('invoice.location')}
+              value={invoice.clientLocation}
+            />
             <Line label={t('invoice.clientNo')} value={invoice.clientNo} />
           </div>
         </section>
@@ -184,7 +188,10 @@ export default async function PublicInvoicePage({ params }: PageProps) {
 
           <div className="mt-4 space-y-1 border-t border-line pt-4">
             {invoice.discount > 0 && (
-              <Line label={t('invoice.discount')} value={money(invoice.discount, t)} />
+              <Line
+                label={t('invoice.discount')}
+                value={money(invoice.discount, t)}
+              />
             )}
             <div className="flex justify-between py-1.5">
               <span className="font-bold text-ink">{t('invoice.total')}</span>
