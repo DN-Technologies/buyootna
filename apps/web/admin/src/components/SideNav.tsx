@@ -21,6 +21,7 @@ import {
   Activity as ActivityNavIcon,
   History as LogsNavIcon,
   Store as MarketplaceNavIcon,
+  TrendingUp as GrowthNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
@@ -61,6 +62,12 @@ const navGroups: NavGroup[] = [
         icon: OfficesIcon,
       },
       { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
+      {
+        title: 'النمو والاحتفاظ',
+        href: '/growth',
+        icon: GrowthNavIcon,
+        flag: 'admin-v2-analytics',
+      },
     ],
   },
   {

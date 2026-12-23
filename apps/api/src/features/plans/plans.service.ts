@@ -7,6 +7,24 @@ import {
 } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { isSlotUsable, slotBenefits } from './plan-slots.rules';
+import { planInLanguage } from '../../core/i18n/plan-language';
+import { currentRequestLanguage } from '../../core/observability/request-context';
+
+/** Wallet wording in the request's language (Arabic by default). */
+function walletText() {
+  const en = currentRequestLanguage() === 'en';
+  return {
+    en,
+    name: (plan: { name: string; nameEn?: string | null }) =>
+      en ? planInLanguage(plan, 'en').name : plan.name,
+    date: (d: Date, latin = true) =>
+      d.toLocaleDateString(en ? 'en-GB' : latin ? 'ar-EG-u-nu-latn' : 'ar-EG', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }),
+  };
+}
 
 export interface PublishOption {
   type: string;
@@ -37,7 +55,7 @@ export class PlansService {
    * «اعلان مميز» plan only carries featured ads' benefits.
    */
   async findAll(audience: PlanAudience = PlanAudience.INDIVIDUAL) {
-    return this.prisma.plan.findMany({
+    const plans = await this.prisma.plan.findMany({
       where: {
         isActive: true,
         audience,
@@ -60,6 +78,8 @@ export class PlansService {
         },
       },
     });
+    // In the app's language (admin English, else src/i18n plans.json)
+    return plans.map((plan) => planInLanguage(plan));
   }
 
   /**
@@ -155,6 +175,7 @@ export class PlansService {
       }
     });
 
+    const tx = walletText();
     const formattedHistory = allSlots.map((s) => {
       const shortId = s.id.replace(/-/g, '').slice(0, 8).toUpperCase();
       const isActive = isSlotUsable(s, now);
@@ -167,21 +188,21 @@ export class PlansService {
         expiryDate.setDate(expiryDate.getDate() + (s.plan.durationDays || 30));
       }
       // Latin digits, as the admin's other dates («23 ديسمبر 2026»)
-      const formattedExpiry = expiryDate.toLocaleDateString('ar-EG-u-nu-latn', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      });
+      const formattedExpiry = tx.date(expiryDate);
 
       return {
         id: s.id,
         displayId: `ID:${shortId}`,
-        planName: `الباقة ${s.plan.name}`,
+        planName: tx.en
+          ? `${tx.name(s.plan)} package`
+          : `الباقة ${s.plan.name}`,
         planSlug: s.plan.slug,
         status: isActive ? 'ACTIVE' : 'EXPIRED',
-        dateText: isActive
-          ? `تاريخ الانتهاء: ${formattedExpiry}`
-          : `منتهية في: ${formattedExpiry}`,
+        dateText: tx.en
+          ? `${isActive ? 'Expires' : 'Expired'} ${formattedExpiry}`
+          : isActive
+            ? `تاريخ الانتهاء: ${formattedExpiry}`
+            : `منتهية في: ${formattedExpiry}`,
         createdAt: s.createdAt,
         // The app formats the dates itself (western digits, «من ← إلى»)
         expiresAt: expiryDate,
@@ -204,10 +225,10 @@ export class PlansService {
       slots: activeSlots.map((s) => ({
         id: s.id,
         planId: s.planId,
-        planName: s.plan.name,
+        planName: tx.name(s.plan),
         planSlug: s.plan.slug,
         color: s.plan.color,
-        badge: s.plan.badge,
+        badge: tx.en ? planInLanguage(s.plan, 'en').badge : s.plan.badge,
         adsRemaining: s.adsRemaining,
         maxActiveAds: s.plan.maxActiveAds,
         // Ads this slot started with: the purchased package's count, else the
@@ -234,15 +255,18 @@ export class PlansService {
     const wallet = await this.getWallet(identityId);
 
     const options: PublishOption[] = [];
+    const tx = walletText();
 
     // 1. Initial Free Sign-up Ad option if user has freeAdsRemaining > 0
     if (wallet.freeAdsRemaining > 0) {
       options.push({
         type: 'FREE_QUOTA',
         slotId: 'FREE_QUOTA',
-        title: 'الإعلان المجاني الترحيبي',
-        subtitle: `متبقي لديك ${wallet.freeAdsRemaining} إعلان مجاني`,
-        planName: 'مجاني',
+        title: tx.en ? 'Welcome free ad' : 'الإعلان المجاني الترحيبي',
+        subtitle: tx.en
+          ? `${wallet.freeAdsRemaining} free ad${wallet.freeAdsRemaining === 1 ? '' : 's'} left`
+          : `متبقي لديك ${wallet.freeAdsRemaining} إعلان مجاني`,
+        planName: tx.en ? 'Free' : 'مجاني',
         color: '#018B1B',
         adsRemaining: wallet.freeAdsRemaining,
         durationDays: 10,
@@ -260,22 +284,26 @@ export class PlansService {
       });
       if (fullSlot) {
         const until = fullSlot.expiresAt
-          ? ` · صالحة حتى ${fullSlot.expiresAt.toLocaleDateString('ar-EG', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}`
+          ? tx.en
+            ? ` · valid until ${tx.date(fullSlot.expiresAt)}`
+            : ` · صالحة حتى ${tx.date(fullSlot.expiresAt, false)}`
           : '';
+        const name = tx.name(fullSlot.plan);
+        const left = fullSlot.adsRemaining;
         options.push({
           type: 'PLAN_SLOT',
           slotId: fullSlot.id,
           // An office's featured credit reads «اعلان مميز», not «باقة …»
           title:
             fullSlot.plan.slug === 'office-featured'
-              ? fullSlot.plan.name
-              : `باقة ${fullSlot.plan.name}`,
-          subtitle: `متبقي لديك ${fullSlot.adsRemaining} إعلان في هذه الباقة${until}`,
-          planName: fullSlot.plan.name,
+              ? name
+              : tx.en
+                ? `${name} package`
+                : `باقة ${name}`,
+          subtitle: tx.en
+            ? `${left} ad${left === 1 ? '' : 's'} left in this package${until}`
+            : `متبقي لديك ${left} إعلان في هذه الباقة${until}`,
+          planName: name,
           color: fullSlot.plan.color || '#15304D',
           adsRemaining: fullSlot.adsRemaining,
           // The plan's, plus any «منح ميزة» from the admin

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { getI18n } from '@/i18n/server'
 import { STORE_LINKS } from '@/lib/siteLinks'
 
 /** A phone frame around one app screenshot. */
@@ -22,8 +23,9 @@ function Phone({ screen, className }: { screen: string; className: string }) {
   )
 }
 
-/** "تجربتك العقارية أسهل على تطبيق بيوتنا": the app promo with store buttons. */
-export default function MobileAppPromo() {
+/** "Property made easier on the app": the app promo with store buttons. */
+export default async function MobileAppPromo() {
+  const { locale, t } = await getI18n()
   return (
     <div id="app" className="relative overflow-hidden bg-[#F7F8FA]">
       <Image
@@ -39,26 +41,26 @@ export default function MobileAppPromo() {
         <div className="flex flex-col gap-8 lg:max-w-135.5">
           <div className="flex flex-col gap-4">
             <h2 className="text-[22px] leading-normal font-bold tracking-[-0.52px] text-ink md:text-[26px]">
-              تجربتك العقارية أسهل على تطبيق بيوتنا
+              {t('home.app.title')}
             </h2>
             <p className="text-base leading-normal font-medium text-muted md:text-lg">
-              حمّل تطبيق بيوتنا واستمتع بتجربة أسرع وأسهل للبحث عن العقارات،
-              اكتشاف الخدمات، ومتابعة عقاراتك ورسائل العملاء أينما كنت.
+              {t('home.app.text')}
             </p>
           </div>
 
           <div
             dir="ltr"
-            className="flex flex-wrap items-center justify-end gap-4 sm:gap-8"
+            // Under the text: on its right in Arabic, its left in English
+            className={`flex flex-wrap items-center gap-4 sm:gap-8 ${locale === 'ar' ? 'justify-end' : 'justify-start'}`}
           >
             <a
               href={STORE_LINKS.googlePlay}
-              aria-label="متوفر على Google Play"
+              aria-label={t('home.app.googlePlayAria')}
               className="flex h-12 items-center gap-1.75 rounded-md bg-black px-6 shadow-[0_0_4px_rgba(0,0,0,0.25)]"
             >
               <span className="flex flex-col items-end gap-1">
                 <span className="text-[10px] leading-none font-medium text-white">
-                  متوفر على
+                  {t('home.app.availableOn')}
                 </span>
                 {/* The wordmark is stored upside down in the design file */}
                 <Image
@@ -78,12 +80,12 @@ export default function MobileAppPromo() {
             </a>
             <a
               href={STORE_LINKS.appStore}
-              aria-label="متوفر على App Store"
+              aria-label={t('home.app.appStoreAria')}
               className="flex h-12 items-center gap-2 rounded-md bg-black px-6 shadow-[0_0_4px_rgba(0,0,0,0.25)]"
             >
               <span className="flex flex-col items-end gap-1 text-white">
                 <span className="text-[9px] leading-none font-medium">
-                  متوفر على
+                  {t('home.app.availableOnApple')}
                 </span>
                 <span className="text-lg leading-none font-medium tracking-[-0.47px]">
                   App Store

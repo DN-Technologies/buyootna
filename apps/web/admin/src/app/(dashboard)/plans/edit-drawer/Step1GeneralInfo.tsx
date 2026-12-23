@@ -59,6 +59,26 @@ export default function Step1GeneralInfo({
         />
       </div>
 
+      {/* Field: the name English apps show; empty = the Arabic name's English */}
+      <div className="flex flex-col gap-1.5">
+        <label className="text-[13px] font-medium text-[#111111]">
+          اسم الباقة بالإنجليزية
+          <span className="text-[#6B6A6A] font-normal"> (اختياري)</span>
+        </label>
+        <input
+          type="text"
+          dir="ltr"
+          maxLength={40}
+          value={formState.planNameEn}
+          onChange={(e) => onChange({ planNameEn: e.target.value })}
+          placeholder="Silver"
+          className="w-full h-11 border border-[#ECECEC] bg-white rounded-xl px-4 text-[13px] text-[#111111] text-left focus:outline-none focus:border-primary"
+        />
+        <p className="text-[12px] text-[#6B6A6A]">
+          يظهر في التطبيق باللغة الإنجليزية. إن تُرك فارغاً تُستخدم ترجمة الاسم العربي.
+        </p>
+      </div>
+
       {/* Field: Plan Price */}
       <div className="flex flex-col gap-1.5">
         <label className="text-[13px] font-medium text-[#111111]">

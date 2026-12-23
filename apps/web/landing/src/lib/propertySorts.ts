@@ -1,10 +1,11 @@
-// How the properties list can be ordered (the API's `sort`) and shown
+// How the properties list can be ordered (the API's `sort`) and shown; each
+// one's name is the message lists.sorts.<id>
 export const SORTS = [
-  { id: 'DEFAULT', label: 'الكل' },
-  { id: 'NEWEST', label: 'الأحدث أولاً' },
-  { id: 'OLDEST', label: 'الأقدم أولاً' },
-  { id: 'PRICE_ASC', label: 'السعر (من الأقل للأعلى)' },
-  { id: 'PRICE_DESC', label: 'السعر (من الأعلى للأقل)' },
+  { id: 'DEFAULT' },
+  { id: 'NEWEST' },
+  { id: 'OLDEST' },
+  { id: 'PRICE_ASC' },
+  { id: 'PRICE_DESC' },
 ] as const
 export type SortId = (typeof SORTS)[number]['id']
 
