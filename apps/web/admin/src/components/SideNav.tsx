@@ -24,6 +24,7 @@ import {
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
   HeartPulse as SystemNavIcon,
+  BellRing as AlertsNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -94,6 +95,12 @@ const navGroups: NavGroup[] = [
         href: '/system',
         icon: SystemNavIcon,
         flag: 'admin-v2-system',
+      },
+      {
+        title: 'التنبيهات',
+        href: '/alerts',
+        icon: AlertsNavIcon,
+        flag: 'admin-v2-alerts',
       },
       {
         title: 'فريق الإدارة والأدوار',

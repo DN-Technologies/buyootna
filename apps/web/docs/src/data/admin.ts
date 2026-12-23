@@ -1957,5 +1957,48 @@ export const admin: DocSection = {
       },
       updatedIn: "feat/admin-system-health-v1",
     },
+    {
+      id: "admin-alert-centre",
+      title: {
+        en: "«التنبيهات»: the server watches for problems and emails the Owners once when one starts",
+        ar: "«التنبيهات»: الخادم يراقب المشاكل ويرسل للمالكين بريداً واحداً عند بدء كل مشكلة",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P2-6, behind the admin flag admin-v2-alerts, under ادارة المنصة › التنبيهات (permissions for now: flags.view to see it, flags.edit to change a rule, acknowledge or «افحص الآن»). A new job alerts-evaluate runs every 5 minutes and checks five rules: reports still open after 20 hours; a scheduled job whose last 2 runs failed (one alert per job, from JobRun); 5xx over 2% of requests in the last 10 minutes when there were at least 50 (from RequestMetricMinute); no new non-internal account in 24 hours; and a break in the audit log chain (checked once an hour). A sixth rule, payment failures over 30% in an hour, is listed as not available yet: payment attempts aren't recorded until the payments tracking step. A new problem opens one event and the Owners (who have the flag) get one email listing the new events; while it lasts it stays one event with no more emails; when the condition clears the event closes by itself. An admin can turn a rule off (its open events close) or change its threshold, and mark an event «اطلعت عليه»; both are in the audit log. While no admin has the flag the job reads and writes nothing. Retention: resolved events are deleted after 180 days (alerts-prune, 04:40 Kuwait); open ones are kept. Events hold counts, report numbers, job names and error text only, never personal data. New tables AdminAlertRule and AdminAlertEvent. GET /admin/alerts/rules, PATCH /admin/alerts/rules/:key, GET /admin/alerts/events, POST /admin/alerts/events/:id/ack, POST /admin/alerts/evaluate.",
+        ar: "خطة الإدارة العليا P2-6، خلف مفتاح المشرف admin-v2-alerts، في ادارة المنصة › التنبيهات (الصلاحيات حالياً: flags.view للعرض، وflags.edit لتعديل قاعدة أو «اطلعت عليه» أو «افحص الآن»). مهمة جديدة alerts-evaluate تعمل كل 5 دقائق وتفحص خمس قواعد: بلاغات ما زالت مفتوحة بعد 20 ساعة؛ ومهمة مجدولة فشل آخر تشغيلين لها (تنبيه لكل مهمة، من JobRun)؛ وأخطاء 5xx أكثر من 2% من الطلبات في آخر 10 دقائق إذا كانت الطلبات 50 أو أكثر (من RequestMetricMinute)؛ ولا حساب جديد غير داخلي خلال 24 ساعة؛ وانقطاع في سلسلة سجل العمليات (يُفحص مرة كل ساعة). وقاعدة سادسة، فشل أكثر من 30% من الدفعات في ساعة، تظهر «غير متاحة بعد»: محاولات الدفع لا تُسجَّل قبل خطوة تتبع المدفوعات. المشكلة الجديدة تفتح تنبيهاً واحداً ويصل للمالكين (الذين لديهم المفتاح) بريد واحد بالتنبيهات الجديدة؛ وما دامت قائمة تبقى تنبيهاً واحداً بلا بريد آخر؛ وعندما تزول يُغلق التنبيه وحده. ويستطيع المشرف إيقاف قاعدة (فتُغلق تنبيهاتها المفتوحة) أو تغيير حدها، ووضع «اطلعت عليه» على تنبيه؛ والاثنان في سجل العمليات. وما دام المفتاح مطفأً لكل المشرفين لا تقرأ المهمة ولا تكتب شيئاً. الاحتفاظ: التنبيهات المغلقة تُحذف بعد 180 يوماً (alerts-prune الساعة 04:40 بتوقيت الكويت)، والمفتوحة تبقى. التنبيه يحفظ أعداداً وأرقام بلاغات وأسماء مهام ونص الخطأ فقط، ولا بيانات شخصية. جدولان جديدان AdminAlertRule وAdminAlertEvent. GET /admin/alerts/rules وPATCH /admin/alerts/rules/:key وGET /admin/alerts/events وPOST /admin/alerts/events/:id/ack وPOST /admin/alerts/evaluate.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-alerts off for you: no «التنبيهات» in the menu, and /alerts says it isn't enabled.",
+          "The rules table lists six rules; payment failures shows «غير متاحة بعد» and can't be turned on.",
+          "A report left open for more than 20 hours opens one «بلاغات مفتوحة منذ وقت طويل» event within 5 minutes, and an Owner with the flag gets one email; the next runs send nothing more.",
+          "Resolving that report closes the event at the next run («أُغلق»).",
+          "A job that fails twice in a row opens one event named after the job; a good run closes it.",
+          "Turning a rule off closes its open events; changing a threshold outside its range is refused; both changes and «اطلعت عليه» appear in «سجل العمليات».",
+          "An admin without flags.view (e.g. support) doesn't see the page and the API answers 403; without flags.edit the buttons are hidden and the API answers 403.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-alerts مطفأ لك: لا تظهر «التنبيهات» في القائمة، وتقول /alerts إنها غير مفعّلة.",
+          "جدول القواعد فيه ست قواعد؛ وفشل الدفع يظهر «غير متاحة بعد» ولا يمكن تشغيله.",
+          "بلاغ مفتوح أكثر من 20 ساعة يفتح تنبيهاً واحداً «بلاغات مفتوحة منذ وقت طويل» خلال 5 دقائق، ويصل للمالك الذي لديه المفتاح بريد واحد؛ ولا ترسل الفحوص التالية شيئاً آخر.",
+          "إغلاق ذلك البلاغ يغلق التنبيه في الفحص التالي («أُغلق»).",
+          "المهمة التي تفشل مرتين متتاليتين تفتح تنبيهاً واحداً باسمها؛ وتشغيلها الناجح يغلقه.",
+          "إيقاف قاعدة يغلق تنبيهاتها المفتوحة؛ وتغيير الحد خارج مداه مرفوض؛ والتغييران و«اطلعت عليه» تظهر في «سجل العمليات».",
+          "المشرف بلا flags.view (مثل الدعم) لا يرى الصفحة ويرد الـAPI بـ403؛ وبلا flags.edit تختفي الأزرار ويرد الـAPI بـ403.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on for you: lower «بلاغات مفتوحة منذ وقت طويل» to 1 hour, press «افحص الآن» while a report has been open for over an hour, check the event and the email, then resolve the report and press it again.",
+          "Automated: alert-rules.spec.ts (opening, refreshing and closing events, the hourly rule, the email text and escaping) and verify-alerts.db.spec.ts on a throwaway Postgres (VERIFY_ALERTS_DB): every rule from real rows, one email, closing, rule off, acks and audit, the 180-day pruning, and nothing at all while the flag is off.",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك: اخفض حد «بلاغات مفتوحة منذ وقت طويل» إلى ساعة، واضغط «افحص الآن» وعندك بلاغ مفتوح منذ أكثر من ساعة، وتحقق من التنبيه والبريد، ثم أغلق البلاغ واضغط مرة أخرى.",
+          "آلياً: alert-rules.spec.ts (فتح التنبيهات وتحديثها وإغلاقها، والقاعدة التي تعمل كل ساعة، ونص البريد وتهريب الرموز) وverify-alerts.db.spec.ts على Postgres مؤقت (VERIFY_ALERTS_DB): كل قاعدة من صفوف حقيقية، وبريد واحد، والإغلاق، وإيقاف القاعدة، و«اطلعت عليه» والسجل، والحذف بعد 180 يوماً، ولا شيء أبداً والمفتاح مطفأ.",
+        ],
+      },
+      updatedIn: "feat/admin-alerts",
+    },
   ],
 };
