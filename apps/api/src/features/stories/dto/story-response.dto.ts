@@ -121,6 +121,24 @@ export class StoryAuthorDto {
   subtitle: string | null;
 }
 
+/** Business Stories F4: the template drawn over a story (flag on only). */
+export class StoryOverlayViewDto {
+  @ApiProperty()
+  template: string;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiPropertyOptional()
+  tag?: string;
+
+  @ApiProperty({ enum: ['navy', 'gold', 'red', 'green'] })
+  style: 'navy' | 'gold' | 'red' | 'green';
+
+  @ApiProperty({ description: "Show the linked listing's live price" })
+  showPrice: boolean;
+}
+
 export class ViewerStoryDto {
   @ApiProperty()
   id: string;
@@ -170,24 +188,6 @@ export class ViewerStoryDto {
       'Business Stories B7 «وصول مبكر»: on a private story only; a copy goes up for everyone at this time',
   })
   publicAt?: string;
-}
-
-/** Business Stories F4: the template drawn over a story (flag on only). */
-export class StoryOverlayViewDto {
-  @ApiProperty()
-  template: string;
-
-  @ApiProperty()
-  title: string;
-
-  @ApiPropertyOptional()
-  tag?: string;
-
-  @ApiProperty({ enum: ['navy', 'gold', 'red', 'green'] })
-  style: 'navy' | 'gold' | 'red' | 'green';
-
-  @ApiProperty({ description: "Show the linked listing's live price" })
-  showPrice: boolean;
 }
 
 export class AuthorStoryDto extends ViewerStoryDto {
