@@ -20,7 +20,7 @@ interface PropertyCardProps {
 }
 
 const FEATURED_TAG =
-  'flex h-5 shrink-0 items-center rounded-tl-[10px] rounded-tr-sm rounded-bl-[10px] bg-linear-to-l from-[#FF8D28] to-[#FACC15] px-2.5 text-xs text-ink'
+  'flex h-5 shrink-0 items-center rounded-se-[10px] rounded-ss-sm rounded-ee-[10px] bg-linear-to-l ltr:bg-linear-to-r from-[#FF8D28] to-[#FACC15] px-2.5 text-xs text-ink'
 
 /** Saving an ad needs an account; a visitor gets the sign-in dialog. */
 function SaveButton({ className = '' }: { className?: string }) {

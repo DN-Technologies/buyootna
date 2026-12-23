@@ -11,11 +11,12 @@ import PropertyActions from '@/components/property/PropertyActions'
 import PropertyGallery from '@/components/property/PropertyGallery'
 import StickySummary from '@/components/property/StickySummary'
 import ViewCounter from '@/components/property/ViewCounter'
+import { getI18n } from '@/i18n/server'
+import type { Translate } from '@/i18n/translate'
 import {
   CATEGORY_LABELS,
   categoryFields,
   landUseLabel,
-  LISTING_TYPES,
 } from '@/lib/categories'
 import { getProperty } from '@/lib/data'
 import { formatNumber, timeAgo } from '@/lib/format'
@@ -26,24 +27,36 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
-/** "شقة للايجار بالسالمية": category, deal and, when known, the area. */
-function titleOf(property: PropertyDetails): string {
-  const category = CATEGORY_LABELS[property.category] ?? 'عقار'
-  const deal =
-    LISTING_TYPES.find((type) => type.id === property.type)?.tab ?? ''
-  const area = (AREAS[property.governorateId ?? ''] ?? []).find(
+const DEALS = ['SALE', 'RENT', 'EXCHANGE']
+
+/** "Apartment for rent in Salmiya": category, deal and, when known, the area. */
+function titleOf(
+  property: PropertyDetails,
+  t: Translate,
+  term: (arabic: string) => string,
+): string {
+  const category = term(
+    CATEGORY_LABELS[property.category] ?? t('property.genericCategory'),
+  )
+  const deal = DEALS.includes(property.type) ? property.type : null
+  const areaLabel = (AREAS[property.governorateId ?? ''] ?? []).find(
     (item) => item.id === property.areaId,
   )?.label
-  return [category, deal, area ? `ب${area}` : ''].filter(Boolean).join(' ')
+  const area = areaLabel ? term(areaLabel) : null
+  if (deal && area) return t(`property.titleIn.${deal}`, { category, area })
+  if (deal) return t(`cards.dealTitle.${deal}`, { category })
+  if (area) return t('property.titleInNoDeal', { category, area })
+  return category
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const property = await getProperty((await params).id)
-  if (!property) return { title: 'الإعلان غير موجود — بيوتنا' }
+  const { t, term } = await getI18n()
+  if (!property) return { title: t('meta.adMissing') }
   return {
-    title: `${titleOf(property)} — بيوتنا`,
+    title: t('meta.titled', { title: titleOf(property, t, term) }),
     description: property.description?.slice(0, 160),
     openGraph: { images: property.images.slice(0, 1) },
   }
@@ -80,7 +93,7 @@ function Facts({ items }: { items: { icon: string; text: string }[] }) {
         <span
           key={item.text}
           className={`flex items-center gap-2 ${
-            index > 0 ? 'border-r border-line pr-4.5' : ''
+            index > 0 ? 'border-s border-line ps-4.5' : ''
           }`}
         >
           <Image
@@ -103,80 +116,91 @@ export default async function PropertyPage({ params }: PageProps) {
   const property = await getProperty(id)
   if (!property) notFound()
 
-  const title = titleOf(property)
+  const { locale, t, term } = await getI18n()
+  const title = titleOf(property, t, term)
   const path = `/properties/${property.id}`
-  const published = timeAgo(property.publishedAt ?? property.createdAt)
+  const published = timeAgo(property.publishedAt ?? property.createdAt, locale)
   const counts = categoryFields(property.category)
   const features = (property.features ?? [])
     .map((feature) => (typeof feature === 'string' ? feature : feature?.label))
     .filter((label): label is string => !!label)
+    .map(term)
   const hasIncome = !!property.propertyIncome && property.propertyIncome > 0
   const hasPlace = property.latitude !== null && property.longitude !== null
 
   const years = [
     property.requestYear && {
       icon: '/landing/detail-year.svg',
-      text: `سنة الطلب ${property.requestYear}`,
+      text: t('property.requestYear', { year: property.requestYear }),
     },
     property.requiredYear && {
       icon: '/landing/detail-year.svg',
-      text: `السنة المطلوبة ${property.requiredYear}`,
+      text: t('property.requiredYear', { year: property.requiredYear }),
     },
   ].filter((item): item is { icon: string; text: string } => !!item)
   const rooms = [
     counts.floors &&
       property.floors && {
         icon: '/landing/detail-floors.svg',
-        text: `${property.floors} دور`,
+        text: t('property.floors', { count: property.floors }),
       },
     counts.rooms &&
       property.beds && {
         icon: '/landing/detail-bed.svg',
-        text: `${property.beds} غرف`,
+        text: t('property.beds', { count: property.beds }),
       },
     counts.baths &&
       property.baths && {
         icon: '/landing/detail-bath.svg',
-        text: `${property.baths} حمام`,
+        text: t('property.baths', { count: property.baths }),
       },
   ].filter((item): item is { icon: string; text: string } => !!item)
 
   // What the category adds (requirements doc), as label and value
-  const yesNo = (value?: boolean | null) => (value ? 'نعم' : 'لا')
+  const yesNo = (value?: boolean | null) =>
+    t(value ? 'property.yes' : 'property.no')
+  const landUse = landUseLabel(property.landUse)
   const categoryFacts = [
     counts.floorNumber &&
       property.floorNumber != null && {
-        label: 'رقم الدور',
+        label: t('property.floorNumber'),
         value:
-          property.floorNumber === 0 ? 'الأرضي' : String(property.floorNumber),
+          property.floorNumber === 0
+            ? t('property.groundFloor')
+            : String(property.floorNumber),
       },
     counts.apartments &&
       !!property.apartmentsCount && {
-        label: 'عدد الشقق',
+        label: t('property.apartments'),
         value: String(property.apartmentsCount),
       },
     counts.apartments &&
       property.rentalStatus && {
-        label: 'حالة التأجير',
-        value: property.rentalStatus,
+        label: t('property.rentalStatus'),
+        value: term(property.rentalStatus),
       },
     counts.landUse &&
-      landUseLabel(property.landUse) && {
-        label: 'نوع التخصيص',
-        value: landUseLabel(property.landUse)!,
+      landUse && {
+        label: t('property.landUse'),
+        value: term(landUse),
       },
     counts.units &&
       !!property.unitsCount && {
-        label: 'عدد الوحدات أو المحلات',
+        label: t('property.units'),
         value: String(property.unitsCount),
       },
     counts.units &&
       !!property.monthlyIncome && {
-        label: 'الدخل الشهري',
-        value: `${formatNumber(property.monthlyIncome)} د.ك`,
+        label: t('property.monthlyIncome'),
+        value: t('property.money', {
+          value: formatNumber(property.monthlyIncome),
+        }),
       },
-    counts.farm && { label: 'مزروعة', value: yesNo(property.isCultivated) },
-    counts.farm && { label: 'مبنية', value: yesNo(property.isBuilt) },
+    counts.farm && {
+      label: t('property.cultivated'),
+      value: yesNo(property.isCultivated),
+    },
+    counts.farm && { label: t('property.built'), value: yesNo(property.isBuilt) },
   ].filter((item): item is { label: string; value: string } => !!item)
 
   // Title, price and the line of facts under them; `compact` is the copy
@@ -202,16 +226,16 @@ export default async function PropertyPage({ params }: PageProps) {
                 {formatNumber(property.price)}
               </span>
               <span className="text-xl leading-none font-semibold tracking-[0.4px]">
-                د.ك
+                {t('common.kwd')}
               </span>
               {property.type === 'RENT' && (
-                <span className="pr-1 text-lg leading-none font-medium text-muted">
-                  / شهرياً
+                <span className="ps-1 text-lg leading-none font-medium text-muted">
+                  {t('property.perMonth')}
                 </span>
               )}
             </>
           ) : (
-            <span className="text-xl font-semibold">السعر غير معلن</span>
+            <span className="text-xl font-semibold">{t('cards.noPrice')}</span>
           )}
         </p>
       </div>
@@ -223,19 +247,21 @@ export default async function PropertyPage({ params }: PageProps) {
             width={20}
             height={20}
           />
-          <span className="truncate">{property.location}</span>
+          <span className="truncate">{term(property.location)}</span>
         </span>
         {!!property.areaSize && (
-          <span className="flex items-center gap-1 border-r border-line pr-3">
+          <span className="flex items-center gap-1 border-s border-line ps-3">
             <Image src="/landing/card-area.svg" alt="" width={20} height={20} />
-            {formatNumber(property.areaSize)} م2
+            {formatNumber(property.areaSize)} {t('common.sqm')}
           </span>
         )}
         {hasIncome && (
-          <span className="flex items-center gap-1.5 border-r border-line pr-3">
-            مدخول العقار
+          <span className="flex items-center gap-1.5 border-s border-line ps-3">
+            {t('cards.income')}
             <span className="font-bold text-success">
-              {formatNumber(property.propertyIncome!)} د.ك
+              {t('property.money', {
+                value: formatNumber(property.propertyIncome!),
+              })}
             </span>
           </span>
         )}
@@ -247,7 +273,7 @@ export default async function PropertyPage({ params }: PageProps) {
     <>
       <PageHeader
         crumb={title}
-        trail={[{ label: 'العقارات', href: '/properties' }]}
+        trail={[{ label: t('listing.properties'), href: '/properties' }]}
       />
       <ViewCounter id={property.id} />
 
@@ -283,7 +309,7 @@ export default async function PropertyPage({ params }: PageProps) {
 
             <div className="flex flex-col gap-2">
               <h2 className="flex h-10 items-center text-lg font-bold text-ink">
-                تفاصيل العقار
+                {t('property.details')}
               </h2>
               <div className="flex flex-col gap-6 rounded-lg border border-line bg-white p-5">
                 {years.length > 0 && (
@@ -315,12 +341,12 @@ export default async function PropertyPage({ params }: PageProps) {
                 {property.isOwner && (
                   <Block>
                     <span className="flex h-7 w-fit items-center rounded-2xl bg-tag px-3 text-[15px] font-semibold text-brand">
-                      المعلن هو المالك
+                      {t('property.ownerAd')}
                     </span>
                   </Block>
                 )}
                 {features.length > 0 && (
-                  <Block title="مزايا العقار">
+                  <Block title={t('property.features')}>
                     <div className="flex flex-wrap gap-2">
                       {features.map((feature) => (
                         <span
@@ -334,22 +360,22 @@ export default async function PropertyPage({ params }: PageProps) {
                   </Block>
                 )}
                 {property.rentConditions && (
-                  <Block title="شروط الايجار">
+                  <Block title={t('property.rentConditions')}>
                     <Lines text={property.rentConditions} />
                   </Block>
                 )}
                 {property.additionalExpenses && (
-                  <Block title="المصاريف الإضافية">
+                  <Block title={t('property.extraCosts')}>
                     <Lines text={property.additionalExpenses} />
                   </Block>
                 )}
                 {property.allocationStatus && (
-                  <Block title="حالة التخصيص">
+                  <Block title={t('property.allocation')}>
                     <Lines text={property.allocationStatus} />
                   </Block>
                 )}
                 {property.description && (
-                  <Block title="الوصف">
+                  <Block title={t('property.description')}>
                     <Lines text={property.description} />
                   </Block>
                 )}
@@ -357,7 +383,7 @@ export default async function PropertyPage({ params }: PageProps) {
                 {hasPlace && (
                   <div className="relative h-52.25 w-full overflow-hidden rounded-md border-[0.67px] border-[#E8E8E8] shadow-[0_0_1.3px_#C8C8C8]">
                     <iframe
-                      title="الموقع على الخريطة"
+                      title={t('property.onMap')}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full grayscale-[0.6]"
                       src={`https://www.openstreetmap.org/export/embed.html?bbox=${
@@ -375,15 +401,15 @@ export default async function PropertyPage({ params }: PageProps) {
                         height={28}
                       />
                       <span className="rounded-md bg-white/85 px-2 py-0.5 text-sm font-bold text-brand">
-                        الموقع على الخريطة
+                        {t('property.onMap')}
                       </span>
                     </div>
                     <a
                       href={`https://www.google.com/maps?q=${property.latitude},${property.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="فتح الموقع في خرائط جوجل"
-                      className="absolute bottom-3 left-3"
+                      aria-label={t('property.openInGoogleMaps')}
+                      className="absolute bottom-3 end-3"
                     >
                       <Image
                         src="/landing/detail-expand.svg"
@@ -396,7 +422,7 @@ export default async function PropertyPage({ params }: PageProps) {
                 )}
 
                 <p className="text-center text-sm tracking-[-0.408px] text-muted">
-                  رقم المرجعي للاعلان:{' '}
+                  {t('property.reference')}{' '}
                   <span dir="ltr">{property.referenceNumber}</span>
                 </p>
               </div>

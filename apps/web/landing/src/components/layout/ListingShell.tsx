@@ -4,7 +4,7 @@ import PageHeader from '@/components/layout/PageHeader'
 
 interface ListingShellProps {
   title: string
-  // e.g. "502 شركة"
+  // e.g. "502 companies"
   countLabel?: string
   children: ReactNode
 }

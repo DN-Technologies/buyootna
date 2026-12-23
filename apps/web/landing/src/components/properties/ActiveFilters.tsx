@@ -1,4 +1,8 @@
+'use client'
+
 import { X } from 'lucide-react'
+
+import { useT } from '@/i18n/client'
 import { Link } from '@/i18n/navigation'
 
 export interface FilterChip {
@@ -8,7 +12,7 @@ export interface FilterChip {
 }
 
 /**
- * The filters in effect, each removable on its own, with "مسح الكل" and the
+ * The filters in effect, each removable on its own, with "Clear all" and the
  * number of ads they leave. Renders nothing when no filter is applied.
  */
 export default function ActiveFilters({
@@ -20,6 +24,7 @@ export default function ActiveFilters({
   clearHref: string
   countLabel?: string
 }) {
+  const t = useT()
   if (chips.length === 0) return null
 
   return (
@@ -30,7 +35,7 @@ export default function ActiveFilters({
             key={chip.href}
             href={chip.href}
             scroll={false}
-            aria-label={`إزالة ${chip.label}`}
+            aria-label={t('listing.remove', { label: chip.label })}
             className="flex h-7.5 items-center gap-1.5 rounded-2xl border border-line bg-surface px-3 text-sm font-medium tracking-[-0.408px] text-ink transition hover:border-brand"
           >
             {chip.label}
@@ -42,7 +47,7 @@ export default function ActiveFilters({
           scroll={false}
           className="flex h-8 items-center px-3 text-sm font-bold text-brand"
         >
-          مسح الكل
+          {t('home.search.clearAll')}
         </Link>
       </div>
       {countLabel && (

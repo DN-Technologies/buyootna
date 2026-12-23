@@ -2,9 +2,10 @@
 
 import { Map as MapIcon } from 'lucide-react'
 import Image from 'next/image'
-import { Link } from '@/i18n/navigation'
 import { useCallback, useRef, useState } from 'react'
 
+import { useT } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { SORTS, type SortId, type ViewId } from '@/lib/propertySorts'
 import { hrefWith } from '@/lib/searchParams'
 import { useDismiss } from '@/lib/useDismiss'
@@ -22,6 +23,7 @@ export default function PropertiesToolbar({
   sort,
   view,
 }: PropertiesToolbarProps) {
+  const t = useT()
   const [sortOpen, setSortOpen] = useState(false)
   const sortMenu = useRef<HTMLDivElement>(null)
   const closeSort = useCallback(() => setSortOpen(false), [])
@@ -45,7 +47,7 @@ export default function PropertiesToolbar({
         href={href({ view: id })}
         scroll={false}
         aria-current={active ? 'true' : undefined}
-        className={`flex h-8 items-center gap-1.5 rounded-[64px] pr-2.5 pl-3 text-[15px] font-semibold tracking-[0.3px] ${
+        className={`flex h-8 items-center gap-1.5 rounded-[64px] ps-2.5 pe-3 text-[15px] font-semibold tracking-[0.3px] ${
           active ? 'bg-brand text-white' : 'text-ink'
         }`}
       >
@@ -79,14 +81,12 @@ export default function PropertiesToolbar({
               width={18}
               height={18}
             />
-            {sort === 'DEFAULT'
-              ? 'الترتيب حسب'
-              : SORTS.find((option) => option.id === sort)?.label}
+            {t(sort === 'DEFAULT' ? 'listing.sortBy' : `lists.sorts.${sort}`)}
           </button>
           {sortOpen && (
             <div
               role="menu"
-              className="absolute top-full right-0 z-20 mt-2 flex w-50.75 flex-col gap-0.5 rounded-lg bg-white px-2.5 py-3 shadow-[0_4px_6px_rgba(33,37,41,0.2),0_0_1px_rgba(33,37,41,0.32)]"
+              className="absolute top-full start-0 z-20 mt-2 flex w-50.75 flex-col gap-0.5 rounded-lg bg-white px-2.5 py-3 shadow-[0_4px_6px_rgba(33,37,41,0.2),0_0_1px_rgba(33,37,41,0.32)]"
             >
               {SORTS.map((option) => (
                 <Link
@@ -102,7 +102,7 @@ export default function PropertiesToolbar({
                       : 'font-medium hover:bg-surface'
                   }`}
                 >
-                  {option.label}
+                  {t(`lists.sorts.${option.id}`)}
                 </Link>
               ))}
             </div>
@@ -120,13 +120,13 @@ export default function PropertiesToolbar({
           ) : (
             <MapIcon className="h-5 w-5" strokeWidth={1.5} />
           )}
-          {view === 'map' ? 'القائمة' : 'الخريطة'}
+          {t(view === 'map' ? 'listing.list' : 'listing.map')}
         </Link>
       </div>
 
       <div className="flex h-10.5 items-center gap-0.5 rounded-4xl border border-[#E2E8F0] bg-white p-1">
-        {viewTab('cards', 'صورة', '/landing/view-cards.svg')}
-        {viewTab('list', 'قائمة', '/landing/view-list.svg')}
+        {viewTab('cards', t('listing.viewCards'), '/landing/view-cards.svg')}
+        {viewTab('list', t('listing.viewList'), '/landing/view-list.svg')}
       </div>
     </div>
   )

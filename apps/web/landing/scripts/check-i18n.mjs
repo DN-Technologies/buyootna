@@ -5,7 +5,9 @@
 //     exists.
 //  3. The files listed in FINISHED have no Arabic left outside comments:
 //     their text comes from the messages (data labels from src/i18n/terms).
-//     Add a file here once it is translated.
+//     Add a file here once it is translated. A line that must keep Arabic
+//     (a value sent to the API, Arabic punctuation for the Arabic page)
+//     says why with an `i18n-ok: <why>` comment.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,8 +17,17 @@ const src = join(root, 'src')
 const messagesDir = join(src, 'i18n/messages')
 
 const FINISHED = [
-  'app/[locale]/layout.tsx',
+  'app/[locale]/(site)/companies/[id]/page.tsx',
+  'app/[locale]/(site)/companies/page.tsx',
+  'app/[locale]/(site)/invoice/[token]/PrintButton.tsx',
+  'app/[locale]/(site)/invoice/[token]/page.tsx',
   'app/[locale]/(site)/not-found.tsx',
+  'app/[locale]/(site)/offices/[id]/page.tsx',
+  'app/[locale]/(site)/offices/page.tsx',
+  'app/[locale]/(site)/properties/[id]/page.tsx',
+  'app/[locale]/(site)/properties/page.tsx',
+  'app/[locale]/(site)/reels/[id]/page.tsx',
+  'app/[locale]/layout.tsx',
   'components/auth/AccountTypeDialog.tsx',
   'components/cards/CompanyCard.tsx',
   'components/cards/OfficeCard.tsx',
@@ -36,10 +47,19 @@ const FINISHED = [
   'components/layout/GuestDrawer.tsx',
   'components/layout/GuestPrompt.tsx',
   'components/layout/LanguageSwitch.tsx',
+  'components/layout/ListingShell.tsx',
   'components/layout/NavPopovers.tsx',
   'components/layout/PageHeader.tsx',
   'components/layout/SiteFooter.tsx',
   'components/layout/SiteNav.tsx',
+  'components/profile/ProviderProfile.tsx',
+  'components/properties/ActiveFilters.tsx',
+  'components/properties/PropertiesMap.tsx',
+  'components/properties/PropertiesToolbar.tsx',
+  'components/properties/PropertyFilters.tsx',
+  'components/property/AdvertiserCard.tsx',
+  'components/property/PropertyActions.tsx',
+  'components/property/PropertyGallery.tsx',
   'components/ui/AccountAction.tsx',
   'components/ui/Carousel.tsx',
   'components/ui/ListSearchBar.tsx',
@@ -48,6 +68,7 @@ const FINISHED = [
   'components/ui/SectionHeader.tsx',
   'components/ui/ShareButton.tsx',
   'lib/accountTypes.ts',
+  'lib/propertySorts.ts',
 ]
 
 const errors = []
@@ -106,7 +127,11 @@ for (const file of walk(src)) {
 }
 
 for (const name of FINISHED) {
-  const code = stripComments(readFileSync(join(src, name), 'utf8'))
+  const raw = readFileSync(join(src, name), 'utf8')
+    .split('\n')
+    .map((line) => (line.includes('i18n-ok:') ? '' : line))
+    .join('\n')
+  const code = stripComments(raw)
   code.split('\n').forEach((line, index) => {
     if (ARABIC.test(line)) errors.push(`${name}:${index + 1} still has Arabic: ${line.trim()}`)
   })

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { Link } from '@/i18n/navigation'
 
 import OfficeCard from '@/components/cards/OfficeCard'
 import ListingShell, { EmptyResults } from '@/components/layout/ListingShell'
 import ListSearchBar from '@/components/ui/ListSearchBar'
 import Pagination from '@/components/ui/Pagination'
+import { Link } from '@/i18n/navigation'
+import { getI18n, getT } from '@/i18n/server'
 import { getOffices } from '@/lib/data'
 import { formatNumber } from '@/lib/format'
 import {
@@ -15,9 +16,9 @@ import {
   type RawSearchParams,
 } from '@/lib/searchParams'
 
-export const metadata: Metadata = {
-  title: 'المكاتب العقارية — بيوتنا',
-  description: 'تصفح المكاتب العقارية المعتمدة في الكويت وتواصل معها.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT()
+  return { title: t('meta.offices'), description: t('meta.officesText') }
 }
 
 const PAGE_SIZE = 16
@@ -28,6 +29,7 @@ export default async function OfficesPage({
   searchParams: Promise<RawSearchParams>
 }) {
   const params = await searchParams
+  const { locale, t, term } = await getI18n()
   const search = param(params, 'search')
   const location = listParam(params, 'location').join(',') || undefined
   const page = pageParam(params)
@@ -41,21 +43,32 @@ export default async function OfficesPage({
 
   return (
     <ListingShell
-      title="المكاتب العقارية"
-      countLabel={meta.total ? `${formatNumber(meta.total)} مكتب` : undefined}
+      title={t('listing.offices')}
+      countLabel={
+        meta.total
+          ? t('listing.officesCount', { count: formatNumber(meta.total) })
+          : undefined
+      }
     >
       <ListSearchBar
         action="/offices"
-        placeholder="ابحث باسم المكتب"
+        placeholder={t('listing.searchOffice')}
         defaultValue={search}
         hidden={{ location }}
       />
 
       {location && (
         <p className="flex flex-wrap items-center gap-3 text-sm font-medium text-muted">
-          <span>نتائج البحث في: {location.replaceAll(',', '، ')}</span>
+          <span>
+            {t('listing.resultsIn', {
+              value:
+                locale === 'ar'
+                  ? location.replaceAll(',', '، ') // i18n-ok: Arabic comma, Arabic page
+                  : location.split(',').map(term).join(', '),
+            })}
+          </span>
           <Link href="/offices" className="font-bold text-brand">
-            مسح التصفية
+            {t('listing.clearFilter')}
           </Link>
         </p>
       )}
@@ -67,7 +80,7 @@ export default async function OfficesPage({
           ))}
         </div>
       ) : (
-        <EmptyResults message="لا توجد مكاتب مطابقة لبحثك." />
+        <EmptyResults message={t('listing.noOffices')} />
       )}
 
       <Pagination

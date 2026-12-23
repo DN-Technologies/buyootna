@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 
 import PageHeader from '@/components/layout/PageHeader'
+import { Link } from '@/i18n/navigation'
+import { getI18n, getT } from '@/i18n/server'
 import { CATEGORY_LABELS } from '@/lib/categories'
 import { getReel } from '@/lib/data'
 import { formatNumber, timeAgo } from '@/lib/format'
@@ -16,11 +17,12 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const reel = await getReel((await params).id)
-  if (!reel) return { title: 'الفيديو غير موجود — بيوتنا' }
-  const title = `فيديو من ${reel.author.name} — بيوتنا`
+  const t = await getT()
+  if (!reel) return { title: t('meta.reelMissing') }
+  const title = t('meta.reel', { name: reel.author.name })
   const description =
     reel.caption?.slice(0, 160) ??
-    `شاهد هذا الفيديو من ${reel.author.name} على بيوتنا`
+    t('meta.reelText', { name: reel.author.name })
   return {
     title,
     description,
@@ -43,12 +45,13 @@ export async function generateMetadata({
 export default async function ReelPage({ params }: PageProps) {
   const reel = await getReel((await params).id)
   if (!reel) notFound()
+  const { locale, t, term } = await getI18n()
 
   const listing = reel.property
 
   return (
     <>
-      <PageHeader title="ريلز" crumb="فيديو" />
+      <PageHeader title={t('reel.reels')} crumb={t('reel.video')} />
       <main className="mx-auto flex w-full max-w-250 flex-col items-center gap-8 px-4 py-8 md:flex-row md:items-start md:justify-center">
         <video
           data-testid="reel-video"
@@ -83,8 +86,8 @@ export default async function ReelPage({ params }: PageProps) {
                 {reel.author.name}
               </h1>
               <p className="text-sm text-muted">
-                {timeAgo(reel.publishedAt)} · {formatNumber(reel.viewCount)}{' '}
-                مشاهدة
+                {timeAgo(reel.publishedAt, locale)} ·{' '}
+                {t('reel.views', { count: formatNumber(reel.viewCount) })}
               </p>
             </div>
           </div>
@@ -110,11 +113,12 @@ export default async function ReelPage({ params }: PageProps) {
               )}
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
                 {[CATEGORY_LABELS[listing.category], listing.location]
-                  .filter(Boolean)
+                  .filter((part): part is string => !!part)
+                  .map(term)
                   .join(' · ')}
               </span>
               <span className="shrink-0 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white">
-                عرض الإعلان
+                {t('reel.viewAd')}
               </span>
             </Link>
           )}
@@ -125,13 +129,13 @@ export default async function ReelPage({ params }: PageProps) {
               href={appLink(`reels?startId=${reel.id}`)}
               className="flex-1 rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white"
             >
-              فتح في التطبيق
+              {t('property.openInApp')}
             </a>
             <Link
               href="/"
               className="flex-1 rounded-full border border-brand px-6 py-3 text-center text-sm font-semibold text-brand"
             >
-              تعرّف على بيوتنا
+              {t('reel.about')}
             </Link>
           </div>
         </div>
