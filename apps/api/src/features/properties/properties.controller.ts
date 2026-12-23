@@ -9,6 +9,7 @@ import {
   Patch,
   Get,
   Query,
+  Optional,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -20,6 +21,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { PropertiesService } from './properties.service';
+import { ServerEventsService } from '../analytics/events/server-events.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { FilesInterceptor } from '@nestjs/platform-express';
@@ -48,7 +50,10 @@ import {
 @ApiTags('Properties')
 @Controller('properties')
 export class PropertiesController {
-  constructor(private readonly propertiesService: PropertiesService) {}
+  constructor(
+    private readonly propertiesService: PropertiesService,
+    @Optional() private readonly events?: ServerEventsService,
+  ) {}
 
   // Public Feed Endpoint
   // Signed in, the ads of accounts blocked either way are left out
@@ -167,7 +172,20 @@ export class PropertiesController {
   @ApiResponse({ status: 200, type: PropertyDto })
   @ApiCommonErrors()
   async findOne(@Param('id') id: string, @CurrentUser() reqUser?: RequestUser) {
-    return this.propertiesService.findOne(id, reqUser?.userId);
+    const property = await this.propertiesService.findOne(id, reqUser?.userId);
+    // Once per viewer per ad per day; behind analytics-events
+    if (reqUser?.identityId)
+      this.events?.record(
+        'listing_viewed',
+        { propertyId: id },
+        {
+          userId: reqUser.userId,
+          identityId: reqUser.identityId,
+          identityType: reqUser.identityType,
+        },
+        { onceKey: `${reqUser.identityId}|${id}` },
+      );
+    return property;
   }
 
   // Public View Tracking Endpoint

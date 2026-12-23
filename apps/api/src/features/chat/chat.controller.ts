@@ -54,6 +54,7 @@ import {
   ConversationListResponseDto,
   MessageListResponseDto,
 } from './dto/chat-response.dto';
+import { TracksFeature } from '../analytics/events/tracks-feature';
 
 @ApiTags('Chat')
 @ApiAuth()
@@ -249,6 +250,7 @@ export class ChatController {
   }
 
   @Post('conversations/:id/archive')
+  @TracksFeature('chat_archive')
   @ApiOperation({
     summary:
       "Move a chat to the current persona's archive: no message pushes and out of its unread numbers until unarchived, or with onlyThisAd until a message about another ad. Safe to repeat; 404 while the chat-archive flag is off",

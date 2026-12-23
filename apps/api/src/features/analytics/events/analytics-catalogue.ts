@@ -134,7 +134,14 @@ function checkValue(spec: PropSpec, value: unknown): PropValue | undefined {
 /** The event's properties as the catalogue allows them, or why not. */
 export function checkEvent(name: string, props: unknown): CheckResult {
   if (!isEventName(name)) return { ok: false, reason: 'unknown_event' };
-  const specs: Record<string, PropSpec> = ANALYTICS_EVENTS[name];
+  return checkProps(ANALYTICS_EVENTS[name], props);
+}
+
+/** `props` against one event's property specs (app and server events). */
+export function checkProps(
+  specs: Record<string, PropSpec>,
+  props: unknown,
+): CheckResult {
   const given =
     props === undefined || props === null
       ? {}

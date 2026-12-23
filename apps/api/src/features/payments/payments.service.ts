@@ -2,7 +2,9 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
+import { ServerEventsService } from '../analytics/events/server-events.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
   CheckoutOptions,
@@ -34,7 +36,67 @@ export class PaymentsService {
     private readonly planCheckout: PlanCheckoutService,
     private readonly featureCheckout: FeatureCheckoutService,
     private readonly subscriptionCheckout: SubscriptionCheckoutService,
+    @Optional() private readonly events?: ServerEventsService,
   ) {}
+
+  /**
+   * payment_attempted (behind analytics-events) once the charge is made or
+   * has failed; the charge's own result or error passes through unchanged.
+   */
+  private attempted<T>(
+    charge: Promise<T>,
+    userId: string,
+    identityId: string,
+    product: 'plan' | 'subscription' | 'feature',
+    method?: string,
+  ): Promise<T> {
+    const record = (created: boolean, invoiceId?: unknown) =>
+      this.events?.record(
+        'payment_attempted',
+        {
+          product,
+          created,
+          ...(typeof invoiceId === 'string' ? { invoiceId } : {}),
+          ...(method && /^[a-z][a-z0-9_]*$/.test(method) ? { method } : {}),
+        },
+        { userId, identityId },
+      );
+    void charge.then(
+      (result) =>
+        record(true, (result as { invoiceId?: unknown } | null)?.invoiceId),
+      () => record(false),
+    );
+    return charge;
+  }
+
+  /** payment_result, once per invoice per result; never throws. */
+  private resulted(
+    invoiceId: string,
+    status: 'success' | 'failed',
+    via: 'redirect' | 'webhook',
+  ) {
+    if (!this.events) return;
+    void this.prisma.invoice
+      .findUnique({
+        where: { id: invoiceId },
+        select: {
+          identity: { select: { id: true, userId: true, type: true } },
+        },
+      })
+      .then((invoice) =>
+        this.events?.record(
+          'payment_result',
+          { invoiceId, status, via },
+          {
+            userId: invoice?.identity?.userId,
+            identityId: invoice?.identity?.id,
+            identityType: invoice?.identity?.type,
+          },
+          { onceKey: `${invoiceId}|${status}` },
+        ),
+      )
+      .catch(() => undefined);
+  }
 
   // --- CHECKOUT ---
   createCharge(
@@ -46,14 +108,20 @@ export class PaymentsService {
     adsCount?: number | string,
     options?: CheckoutOptions,
   ) {
-    return this.planCheckout.createCharge(
+    return this.attempted(
+      this.planCheckout.createCharge(
+        userId,
+        identityId,
+        planSlug,
+        appRedirectUrl,
+        sourceId,
+        adsCount,
+        options,
+      ),
       userId,
       identityId,
-      planSlug,
-      appRedirectUrl,
-      sourceId,
-      adsCount,
-      options,
+      'plan',
+      options?.method,
     );
   }
 
@@ -117,14 +185,20 @@ export class PaymentsService {
     sourceId?: string,
     options?: CheckoutOptions,
   ) {
-    return this.featureCheckout.createCharge(
+    return this.attempted(
+      this.featureCheckout.createCharge(
+        userId,
+        identityId,
+        propertyId,
+        featurePackageId,
+        appRedirectUrl,
+        sourceId,
+        options,
+      ),
       userId,
       identityId,
-      propertyId,
-      featurePackageId,
-      appRedirectUrl,
-      sourceId,
-      options,
+      'feature',
+      options?.method,
     );
   }
 
@@ -136,13 +210,19 @@ export class PaymentsService {
     sourceId?: string,
     options?: CheckoutOptions,
   ) {
-    return this.subscriptionCheckout.createCharge(
+    return this.attempted(
+      this.subscriptionCheckout.createCharge(
+        userId,
+        identityId,
+        companyPlanId,
+        appRedirectUrl,
+        sourceId,
+        options,
+      ),
       userId,
       identityId,
-      companyPlanId,
-      appRedirectUrl,
-      sourceId,
-      options,
+      'subscription',
+      options?.method,
     );
   }
 
@@ -158,12 +238,15 @@ export class PaymentsService {
 
     try {
       if (!(await this.tap.isChargeCapturedFor(chargeId, invoiceId))) {
+        this.resulted(invoiceId, 'failed', 'redirect');
         return result('failed');
       }
       await this.fulfillment.fulfill(invoiceId);
+      this.resulted(invoiceId, 'success', 'redirect');
       return result('success');
     } catch (error) {
       console.error('[Tap Verify] Exception:', error);
+      this.resulted(invoiceId, 'failed', 'redirect');
       return result('failed');
     }
   }
@@ -186,6 +269,7 @@ export class PaymentsService {
     }
 
     await this.fulfillment.fulfill(invoiceId);
+    this.resulted(invoiceId, 'success', 'webhook');
     return { success: true, message: 'Payment fulfilled' };
   }
 
