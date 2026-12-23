@@ -12,6 +12,8 @@ import { AdminTrustController } from './trust/admin-trust.controller';
 import { AdminTrustService } from './trust/admin-trust.service';
 import { AdminRevenueController } from './revenue/admin-revenue.controller';
 import { AdminRevenueService } from './revenue/admin-revenue.service';
+import { AdminConversationsController } from './conversations/admin-conversations.controller';
+import { AdminConversationsService } from './conversations/admin-conversations.service';
 
 // Read-only usage numbers for the admin (super-admin plan, C2
 // admin/analytics/). Every controller here uses AdminApi(), so it gets the
@@ -24,6 +26,7 @@ import { AdminRevenueService } from './revenue/admin-revenue.service';
     AdminGrowthController,
     AdminTrustController,
     AdminRevenueController,
+    AdminConversationsController,
   ],
   providers: [
     AdminActivityService,
@@ -33,6 +36,7 @@ import { AdminRevenueService } from './revenue/admin-revenue.service';
     AdminGrowthService,
     AdminTrustService,
     AdminRevenueService,
+    AdminConversationsService,
   ],
 })
 export class AdminAnalyticsModule {}
