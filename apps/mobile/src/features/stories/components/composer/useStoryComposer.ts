@@ -13,6 +13,7 @@ import {
   type StoryAudienceChoice,
 } from '@/features/business-stories/audience/audience';
 import { AUDIENCE_TEXT } from '@/features/business-stories/audience/strings';
+import { useCampaignStory } from '@/features/business-stories/campaigns/useCampaignStory';
 import type { EarlyAccessHours } from '@/features/business-stories/earlyAccess/earlyAccess';
 import type { InvestmentDraft } from '@/features/business-stories/investment/investment';
 import { useMatchStory } from '@/features/business-stories/matching/useMatchStory';
@@ -156,6 +157,8 @@ export function useStoryComposer() {
     propertyId?: string;
     propertyLabel?: string;
     priceDrop?: string;
+    // E1 «قصة جديدة في الحملة»: opened from a campaign
+    campaignId?: string;
   }>();
   const [propertyId, setPropertyId] = useState<string>(announced.propertyId ?? NO_LISTING);
   // Business Stories A1: who sees it (only offered with the flag on)
@@ -174,6 +177,13 @@ export function useStoryComposer() {
   // Business Stories D2 «عملاء مطابقون» of the linked ad
   const matches = useMatchStory({
     propertyId: audienceOn && propertyId !== NO_LISTING ? propertyId : null,
+    audience,
+    setAudience,
+  });
+  // Business Stories E1 «ضمن حملة»
+  const campaign = useCampaignStory({
+    enabled: audienceOn,
+    initialId: announced.campaignId,
     audience,
     setAudience,
   });
@@ -394,6 +404,7 @@ export function useStoryComposer() {
       ...(priceDrop.percent ? { priceDrop: true } : {}),
       ...(investmentOffer && investment ? { investment } : {}),
       ...(audienceOn && publishAt ? { publishAt } : {}),
+      ...(campaign.campaignId ? { campaignId: campaign.campaignId } : {}),
       // Only for a private story (a story for everyone has no one to be early for)
       ...(audienceOn && isPrivateChoice(audience) && earlyAccessHours
         ? { earlyAccessHours }
@@ -454,6 +465,7 @@ export function useStoryComposer() {
     setPublishAt,
     earlyAccessHours,
     setEarlyAccessHours,
+    campaign,
     priceDrop,
     investmentOffer,
     investment: investmentOffer ? investment : null,

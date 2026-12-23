@@ -16,6 +16,7 @@ import {
   decodeViewersCursor,
   encodeViewersCursor,
 } from './utils/viewers-cursor';
+import { recordCampaignViewers } from '../business-stories/campaigns/campaign-stats';
 
 /** Views: recording them, and the author's list of who viewed. */
 export class StoriesViews {
@@ -43,7 +44,7 @@ export class StoriesViews {
           userId: { not: viewer.userId },
         },
       },
-      select: { id: true },
+      select: { id: true, campaignId: true },
     });
     if (stories.length === 0) return;
     await this.prisma.storyView.createMany({
@@ -53,6 +54,8 @@ export class StoriesViews {
       })),
       skipDuplicates: true,
     });
+    // E2: a campaign's reach (nothing for stories in no campaign)
+    await recordCampaignViewers(this.prisma, stories, viewer.identityId, now);
   }
 
   /**

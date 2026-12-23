@@ -55,6 +55,7 @@ export default function StoryComposer() {
   const scheduleSheet = useRef<BottomSheetModal>(null);
   const earlyAccessSheet = useRef<BottomSheetModal>(null);
   const investmentSheet = useRef<BottomSheetModal>(null);
+  const campaignSheet = useRef<BottomSheetModal>(null);
   const [inAppCamera] = useState(hasStoryCamera);
 
   if (!c.isBusiness) {
@@ -133,6 +134,17 @@ export default function StoryComposer() {
                       onClear: () => c.setEarlyAccessHours(null),
                     }
                   : null,
+                // E1: offered once the business has a campaign
+                campaign: c.campaign.offered
+                  ? {
+                      label: c.campaign.name
+                        ? t('storyCampaigns.chip', { name: c.campaign.name })
+                        : t('storyCampaigns.chipNone'),
+                      on: !!c.campaign.campaignId,
+                      onPress: () => campaignSheet.current?.present(),
+                      onClear: c.campaign.clear,
+                    }
+                  : null,
                 // B8: offered once a sale ad is linked
                 investment: c.investmentOffer
                   ? {
@@ -203,6 +215,15 @@ export default function StoryComposer() {
           options={EARLY_ACCESS_OPTIONS}
           selectedValue={c.earlyAccessHours ? String(c.earlyAccessHours) : NO_EARLY_ACCESS}
           onSelect={(value) => c.setEarlyAccessHours(hoursFrom(value))}
+        />
+      )}
+      {c.campaign.offered && (
+        <RadioSelectionSheet
+          ref={campaignSheet}
+          title={t('storyCampaigns.pickerTitle')}
+          options={c.campaign.options}
+          selectedValue={c.campaign.selectedValue}
+          onSelect={c.campaign.pick}
         />
       )}
       {c.audienceOn && (

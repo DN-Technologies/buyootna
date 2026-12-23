@@ -224,6 +224,14 @@ model StoryCollection { id String @id @default(uuid()); businessIdentityId Strin
 // on Story: campaignId String?, collectionId String?
 ```
 
+Built in E1 (migration `20261223120000_story_campaigns`): `Campaign` as above, with the `business` relation (`onDelete: Cascade`) and `stories`; `Story.campaignId` with `onDelete: SetNull` and an index. `audienceSpec` keeps `StoryAudienceDto`'s shape without `match`. `StoryCollection` and `Story.collectionId` came with F5.
+
+Built in F5 (migration `20261223180000_story_collections`): `StoryCollection { id, businessIdentityId, campaignId?, title? (60), publishedAt?, createdAt }` (a draft has no `publishedAt` and holds the pending uploads) and `Story.collectionId` (SetNull, indexed).
+
+Built in E2 (migration `20261223160000_campaign_analytics`) instead of `StoryStatsDaily` (decision 101): `Lead.campaignId String?` (SetNull), `CampaignViewer { campaignId, viewerIdentityId, firstViewedAt, engagedAt? }` (one per campaign and persona), `CampaignStoryResult { campaignId, storyId, mediaType, publishedAt, views, interested, details, questions, votes, viewings, savedAt }` (saved before a story row is purged).
+
+Built in E3 (migration `20261223140000_campaign_states`): `Story.campaignPausedAt DateTime?` (set while its campaign is paused; read by the visibility rule), `@@index([status, startsAt])` and `@@index([status, endsAt])` on `Campaign` for the cron, and `NotificationType.CAMPAIGN_UPDATE`.
+
 ### F1 / F2 Team and approvals
 ```prisma
 enum BusinessRole { OWNER MANAGER EDITOR }
@@ -238,5 +246,7 @@ enum StoryReviewState { NONE IN_REVIEW APPROVED REJECTED CHANGES_REQUESTED }
 // on Story: reviewState StoryReviewState @default(NONE), publishedByUserId String?, reviewedByUserId String?
 model StoryReview { id String @id @default(uuid()); storyId String; byUserId String; action String; reason String?; createdAt DateTime @default(now()); @@index([storyId, createdAt]) }
 ```
+
+Built in F1 (migration `20261224100000_story_team`, security review `f1-security-review.md`): `BusinessRole { MANAGER EDITOR }` (the owner is the account owning the persona, not a row), `MemberStatus { INVITED ACTIVE REMOVED }`, `BusinessMember` as above plus `invitedPhone` (masked), `joinedAt?`, relations to the business (`Identity`, Cascade) and the member (`User`, Cascade), `@@index([userId, status])`; `BusinessMemberEvent { id, memberId (Cascade), businessIdentityId, actorUserId, action, role?, createdAt; @@index([businessIdentityId, createdAt]) }` (the audit log); `Story.createdByUserId String?` and `Story.publishedByUserId String?` (plain ids, empty for the owner's own stories) with `@@index([identityId, createdByUserId, status])`; `NotificationType.TEAM_INVITE`. F2 adds the review state.
 
 The shapes above are the plan; each feature's PR finalises its own part (names, indexes, `onDelete`) and updates this file.

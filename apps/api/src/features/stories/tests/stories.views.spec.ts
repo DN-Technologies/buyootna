@@ -71,6 +71,32 @@ describe('StoriesService: recording views and the viewer list', () => {
       });
     });
 
+    it("a campaign's story: its viewer counts once for the campaign (E2)", async () => {
+      prisma.story.findMany.mockResolvedValue([
+        { id: STORY, campaignId: 'cmp1' },
+        { id: ids[1], campaignId: 'cmp1' },
+      ]);
+      await service.recordViews(viewer, { storyIds: ids }, NOW);
+      expect(prisma.campaignViewer.createMany).toHaveBeenCalledWith({
+        data: [
+          {
+            campaignId: 'cmp1',
+            viewerIdentityId: 'viewer-ident',
+            firstViewedAt: NOW,
+          },
+        ],
+        skipDuplicates: true,
+      });
+    });
+
+    it('no campaign: no campaign row (E2)', async () => {
+      prisma.story.findMany.mockResolvedValue([
+        { id: STORY, campaignId: null },
+      ]);
+      await service.recordViews(viewer, { storyIds: ids }, NOW);
+      expect(prisma.campaignViewer.createMany).not.toHaveBeenCalled();
+    });
+
     it('nothing eligible: nothing written', async () => {
       prisma.story.findMany.mockResolvedValue([]);
       await service.recordViews(viewer, { storyIds: ids }, NOW);

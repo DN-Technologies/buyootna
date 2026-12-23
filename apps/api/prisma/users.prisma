@@ -38,6 +38,8 @@ model User {
 
   // Relations
   identities           Identity[]
+  // Business Stories F1: the businesses whose «فريق العمل» they're in
+  teamMemberships      BusinessMember[]         @relation("TeamMember")
   otpCode              OtpCode?
   settings             UserSettings?
   notifPreferences     NotificationPreferences?

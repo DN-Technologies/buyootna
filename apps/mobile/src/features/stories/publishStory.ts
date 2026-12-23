@@ -101,6 +101,8 @@ export async function publishStory(
     investment?: { rent: number; period: 'MONTHLY' | 'YEARLY' };
     // Business Stories F3 «جدولة»: uploaded now, published then (ISO)
     publishAt?: string;
+    // Business Stories E1 «ضمن حملة»
+    campaignId?: string;
   },
   onProgress?: (fraction: number) => void,
   now: () => number = Date.now,
@@ -116,6 +118,7 @@ export async function publishStory(
     ...(details.priceDrop ? { priceDrop: true } : {}),
     ...(details.earlyAccessHours ? { earlyAccessHours: details.earlyAccessHours } : {}),
     ...(details.investment ? { investment: details.investment } : {}),
+    ...(details.campaignId ? { campaignId: details.campaignId } : {}),
   };
   const request = uploadRequest(media);
   const storyIds: string[] = [];

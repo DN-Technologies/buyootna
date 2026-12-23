@@ -10,12 +10,17 @@ import { rankQuery } from '../stories-feed.service';
 const VIEWER = 'viewer-ident';
 
 describe('story visibility (A1): one rule, two forms', () => {
-  it('Prisma: for everyone, or the author, or one of its people', () => {
+  it('Prisma: the author, or (not paused, E3) for everyone or one of its people', () => {
     expect(storyVisibleWhere(VIEWER)).toEqual({
       OR: [
-        { audience: 'EVERYONE' },
         { identityId: VIEWER },
-        { audienceMembers: { some: { viewerIdentityId: VIEWER } } },
+        {
+          campaignPausedAt: null,
+          OR: [
+            { audience: 'EVERYONE' },
+            { audienceMembers: { some: { viewerIdentityId: VIEWER } } },
+          ],
+        },
       ],
     });
   });
@@ -23,8 +28,9 @@ describe('story visibility (A1): one rule, two forms', () => {
   it('SQL: the same three cases, the viewer only ever as a parameter', () => {
     const sql = storyVisibleSql(VIEWER);
     const text = sql.sql.replace(/\s+/g, ' ');
-    expect(text).toContain(`s.audience = 'EVERYONE'`);
-    expect(text).toContain(`OR s."identityId" = ?`);
+    expect(text).toContain(
+      `( s."identityId" = ? OR ( s."campaignPausedAt" IS NULL AND ( s.audience = 'EVERYONE'`,
+    );
     expect(text).toContain(
       `EXISTS ( SELECT 1 FROM "StoryAudienceMember" m WHERE m."storyId" = s.id AND m."viewerIdentityId" = ? )`,
     );
@@ -52,6 +58,9 @@ describe('story visibility (A1): one rule, two forms', () => {
   });
 
   it('highlights take only stories for everyone', () => {
-    expect(PUBLIC_STORY_WHERE).toEqual({ audience: 'EVERYONE' });
+    expect(PUBLIC_STORY_WHERE).toEqual({
+      audience: 'EVERYONE',
+      campaignPausedAt: null,
+    });
   });
 });
