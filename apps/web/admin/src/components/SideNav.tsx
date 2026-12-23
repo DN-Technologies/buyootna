@@ -20,10 +20,13 @@ import {
 import {
   Activity as ActivityNavIcon,
   History as LogsNavIcon,
+  Store as MarketplaceNavIcon,
+  TrendingUp as GrowthNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
   HeartPulse as SystemNavIcon,
+  ChartColumn as RevenueNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -61,11 +64,34 @@ const navGroups: NavGroup[] = [
         icon: OfficesIcon,
       },
       { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
+      {
+        title: 'النمو والاحتفاظ',
+        href: '/growth',
+        icon: GrowthNavIcon,
+        flag: 'admin-v2-analytics',
+      },
+    ],
+  },
+  {
+    label: 'السوق',
+    items: [
+      {
+        title: 'العرض والطلب',
+        href: '/marketplace',
+        icon: MarketplaceNavIcon,
+        flag: 'admin-v2-analytics',
+      },
     ],
   },
   {
     label: 'المالية',
     items: [
+      {
+        title: 'الإيرادات',
+        href: '/revenue',
+        icon: RevenueNavIcon,
+        flag: 'admin-v2-analytics',
+      },
       { title: 'الاشتراكات والفواتير', href: '/billing', icon: BillingIcon },
       { title: 'الباقات والأسعار', href: '/plans', icon: PackagesIcon },
       {

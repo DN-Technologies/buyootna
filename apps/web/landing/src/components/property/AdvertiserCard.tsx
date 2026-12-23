@@ -1,15 +1,18 @@
 /* eslint-disable @next/next/no-img-element -- advertiser photos come from
    storage hosts the image optimizer isn't configured for */
+'use client'
+
 import Image from 'next/image'
 
 import AccountAction from '@/components/ui/AccountAction'
 import InitialTile from '@/components/ui/InitialTile'
+import { useT } from '@/i18n/client'
 import { appLink } from '@/lib/siteLinks'
 import type { PropertyDetails } from '@/lib/types'
 
 const ROLE_LINES: Record<string, string> = {
-  COMPANY: 'شركة',
-  OFFICE: 'مكتب عقاري',
+  COMPANY: 'property.roleCompany',
+  OFFICE: 'property.roleOffice',
 }
 
 /** The chat button; a visitor gets the sign-in dialog. */
@@ -18,22 +21,24 @@ export function StartChatButton({
 }: {
   className?: string
 }) {
+  const t = useT()
   return (
     <AccountAction
       className={`flex h-12 items-center justify-center gap-2 rounded-3xl bg-brand px-3 text-sm font-bold tracking-[0.28px] text-white transition hover:bg-brand-dark ${className}`}
     >
       <Image src="/landing/detail-chat.svg" alt="" width={16} height={16} />
-      ابدأ المحادثة
+      {t('property.startChat')}
     </AccountAction>
   )
 }
 
-/** "تواصل مع المعلن": who posted the ad and the ways to reach them. */
+/** "Contact the advertiser": who posted the ad and the ways to reach them. */
 export default function AdvertiserCard({
   property,
 }: {
   property: PropertyDetails
 }) {
+  const t = useT()
   const { host } = property
   // The API sends a stock placeholder when the advertiser has no photo
   const photo =
@@ -47,7 +52,7 @@ export default function AdvertiserCard({
       <div className="flex flex-col gap-7">
         <div className="flex flex-col gap-4">
           <h2 className="flex h-10 items-center text-base font-bold text-ink">
-            تواصل مع المعلن
+            {t('property.contactAdvertiser')}
           </h2>
           <div className="flex items-center gap-3.5">
             {photo ? (
@@ -69,7 +74,7 @@ export default function AdvertiserCard({
                 {host.isVerified && (
                   <Image
                     src="/landing/detail-verified.svg"
-                    alt="موثّق"
+                    alt={t('property.verified')}
                     width={14}
                     height={14}
                     className="shrink-0"
@@ -77,8 +82,9 @@ export default function AdvertiserCard({
                 )}
               </p>
               <p className="truncate text-sm font-medium tracking-[-0.408px] text-muted">
-                {ROLE_LINES[host.role] ??
-                  `مضيف في بيوتنا منذ ${host.joinedDate}`}
+                {ROLE_LINES[host.role]
+                  ? t(ROLE_LINES[host.role])
+                  : t('property.hostSince', { date: host.joinedDate })}
               </p>
               {host.rating > 0 && (
                 <p className="flex items-center gap-0.5 text-sm font-medium tracking-[-0.408px] text-ink">
@@ -101,7 +107,7 @@ export default function AdvertiserCard({
             href={appLink(`property/${property.id}`)}
             className="flex h-12 w-full items-center justify-center rounded-3xl border border-brand bg-white text-sm font-bold tracking-[0.28px] text-brand transition hover:bg-surface"
           >
-            فتح في التطبيق
+            {t('property.openInApp')}
           </a>
           <StartChatButton />
           {phone && (
@@ -115,7 +121,7 @@ export default function AdvertiserCard({
                 width={16}
                 height={16}
               />
-              اتصال
+              {t('property.call')}
             </a>
           )}
         </div>
@@ -129,7 +135,8 @@ export default function AdvertiserCard({
             width={14.5}
             height={16}
           />
-          رقم الرخصة <span dir="ltr">{property.licenseNumber}</span>
+          {t('property.license')}{' '}
+          <span dir="ltr">{property.licenseNumber}</span>
         </p>
       )}
     </aside>

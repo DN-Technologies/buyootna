@@ -1,5 +1,7 @@
 import Image from 'next/image'
-import Link from 'next/link'
+
+import { Link } from '@/i18n/navigation'
+import { getT } from '@/i18n/server'
 
 interface PaginationProps {
   current: number
@@ -25,12 +27,13 @@ function pagesToShow(current: number, totalPages: number): (number | null)[] {
 const twoDigits = (page: number) => String(page).padStart(2, '0')
 
 /** Numbered pages with previous / next arrows, for the listing pages. */
-export default function Pagination({
+export default async function Pagination({
   current,
   totalPages,
   hrefFor,
 }: PaginationProps) {
   if (totalPages <= 1) return null
+  const t = await getT()
 
   const cell =
     'flex h-10 w-10 items-center justify-center rounded text-sm font-medium tracking-[-0.408px]'
@@ -38,23 +41,35 @@ export default function Pagination({
 
   return (
     <nav
-      aria-label="الصفحات"
+      aria-label={t('common.pages')}
       className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-8"
     >
       {current > 1 ? (
         <Link
           href={hrefFor(current - 1)}
-          aria-label="الصفحة السابقة"
+          aria-label={t('common.previousPage')}
           className={`${arrow} border border-[#A0A0A0] bg-white transition hover:bg-tag`}
         >
-          <Image src="/landing/page-prev.svg" alt="" width={20} height={20} />
+          <Image
+            src="/landing/page-prev.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="ltr:-scale-x-100"
+          />
         </Link>
       ) : (
         <span
           aria-hidden
           className={`${arrow} border border-[#A0A0A0] bg-white opacity-40`}
         >
-          <Image src="/landing/page-prev.svg" alt="" width={20} height={20} />
+          <Image
+            src="/landing/page-prev.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="ltr:-scale-x-100"
+          />
         </span>
       )}
 
@@ -90,14 +105,26 @@ export default function Pagination({
       {current < totalPages ? (
         <Link
           href={hrefFor(current + 1)}
-          aria-label="الصفحة التالية"
+          aria-label={t('common.nextPage')}
           className={`${arrow} bg-brand transition hover:bg-brand-dark`}
         >
-          <Image src="/landing/page-next.svg" alt="" width={20} height={20} />
+          <Image
+            src="/landing/page-next.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="ltr:-scale-x-100"
+          />
         </Link>
       ) : (
         <span aria-hidden className={`${arrow} bg-brand opacity-40`}>
-          <Image src="/landing/page-next.svg" alt="" width={20} height={20} />
+          <Image
+            src="/landing/page-next.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="ltr:-scale-x-100"
+          />
         </span>
       )}
     </nav>

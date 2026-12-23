@@ -1,5 +1,8 @@
 import { Search } from "lucide-react";
 
+import { localePath } from "@/i18n/config";
+import { getI18n } from "@/i18n/server";
+
 interface ListSearchBarProps {
   // Where the form submits (the listing page itself)
   action: string;
@@ -10,14 +13,15 @@ interface ListSearchBarProps {
 }
 
 /** A plain search box that submits as a GET, so it works without JavaScript. */
-export default function ListSearchBar({
+export default async function ListSearchBar({
   action,
   placeholder,
   defaultValue,
   hidden = {},
 }: ListSearchBarProps) {
+  const { locale, t } = await getI18n();
   return (
-    <form action={action} method="get" role="search" className="flex w-full gap-3">
+    <form action={localePath(locale, action)} method="get" role="search" className="flex w-full gap-3">
       {Object.entries(hidden).map(([name, value]) =>
         value ? <input key={name} type="hidden" name={name} value={value} /> : null,
       )}
@@ -36,7 +40,7 @@ export default function ListSearchBar({
         type="submit"
         className="flex h-12 shrink-0 items-center rounded-full bg-brand px-6 text-sm font-bold text-white transition hover:bg-brand-dark"
       >
-        بحث
+        {t("common.search")}
       </button>
     </form>
   );

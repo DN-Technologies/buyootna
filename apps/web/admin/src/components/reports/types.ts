@@ -43,6 +43,8 @@ export interface ReportItem {
   contentLabel?: string
   contentText?: string
   contentUrl?: string
+  // Against the 24-hour promise; shown with admin-v2-trust
+  sla?: import('@/lib/admin-reports').ReportSla
 }
 
 export type StatusFilterOption = 'الكل' | 'قيد الانتظار' | 'تم حلها' | 'مرفوض'

@@ -1821,6 +1821,55 @@ export const admin: DocSection = {
       updatedIn: "feat/admin-activity-days",
     },
     {
+      id: "admin-growth-retention",
+      title: {
+        en: "«النمو والاحتفاظ»: new accounts, sign-up methods, self-suspensions, weekly retention cohorts and lifecycle",
+        ar: "«النمو والاحتفاظ»: الحسابات الجديدة وطرق التسجيل والتعطيل الذاتي والاحتفاظ الأسبوعي ودورة الحسابات",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-2, behind the admin flag admin-v2-analytics. A new page under إدارة الحسابات › النمو والاحتفاظ (/growth). For 7, 30 or 90 days, it shows new accounts against the same number of days before (with «جديد» when there were none before, never 0%), new personas by type, how new accounts signed up (phone, email, Google, Apple), and self-suspensions with their reasons and how many came back. A line chart shows new accounts and personas per day. Below that is a weekly retention heat map: rows are signup weeks (Saturday start), and columns W0…W8 give the share of each week's accounts that used the app in week W+n or any later week. A size-weighted average row uses finished weeks only. An admin with users.view can click a cell to see the accounts that came back, or didn't, each linking to the account page. Lifecycle bars show new, returning, resurrecting and dormant accounts per week, with dormant below zero. The numbers come from GET /admin/analytics/growth, /retention and /retention/users, read live from User, Identity, SocialAccount, AccountSuspension and ActivityDay. Counts are per account, and internal accounts (admins, App Store review, QA numbers) are left out. The heat map starts at the first week of the activity history: until there are 8 weeks, it shows the weeks there are and says so. A dashed cell is a week still running, or one that starts before the history began, in which case its number is a floor and carries ≥. DAU / WAU / MAU and stickiness stay on «النشاط اليومي», which this page links to.",
+        ar: "خطة الإدارة العليا P1-2، خلف مفتاح المشرف admin-v2-analytics. صفحة جديدة في إدارة الحسابات › النمو والاحتفاظ (/growth). لمدة 7 أو 30 أو 90 يوماً تعرض الحسابات الجديدة مقارنةً بالعدد نفسه من الأيام قبلها (و«جديد» إذا لم يكن قبلها شيء، لا 0% أبداً)، والملفات الجديدة حسب النوع، وكيف سجّلت الحسابات الجديدة (الهاتف، البريد، Google، Apple)، والتعطيل الذاتي مع أسبابه وكم عاد. ويعرض مخطط خطي الحسابات والملفات الجديدة يومياً. وتحت ذلك خريطة الاحتفاظ الأسبوعي: الصفوف أسابيع التسجيل (تبدأ السبت)، والأعمدة W0…W8 تعطي نسبة حسابات كل أسبوع التي استخدمت التطبيق في الأسبوع W+n أو أي أسبوع بعده. وصف المتوسط موزون بحجم المجموعة ومن الأسابيع المنتهية فقط. والمشرف الذي يملك users.view يضغط على خانة ليرى الحسابات التي عادت أو لم تعد، ولكل منها رابط إلى صفحة الحساب. وتعرض أعمدة دورة الحسابات الجدد والعائدين ومن رجعوا بعد غياب ومن غابوا أسبوعياً، ومن غابوا تحت الصفر. الأرقام من GET /admin/analytics/growth و/retention و/retention/users، تُقرأ مباشرة من User وIdentity وSocialAccount وAccountSuspension وActivityDay. والعد لكل حساب، والحسابات الداخلية (المشرفون، مراجعة App Store، أرقام الاختبار) مستبعدة. وتبدأ الخريطة من أول أسبوع في سجل النشاط: قبل أن يكتمل 8 أسابيع تعرض الأسابيع الموجودة وتقول ذلك. والخانة بخط متقطع أسبوعٌ لم ينتهِ، أو يبدأ قبل بدء السجل فيكون رقمها حداً أدنى وعليه ≥. ويبقى النشطون يومياً وأسبوعياً وشهرياً والالتصاق في «النشاط اليومي»، وتربط الصفحة إليها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no «النمو والاحتفاظ» in the menu, and /growth says «هذه الصفحة غير مفعّلة بعد».",
+          "Needs growth.analytics.view: without it the item is hidden and GET /admin/analytics/growth and /retention answer 403. The accounts list behind a cell needs users.view (403 without it, and the cells aren't clickable).",
+          "Create one account on Beta: «حسابات جديدة» goes up by 1 on today's point, and «طريقة التسجيل» counts it under its method (Google / Apple if it signed up with them, otherwise phone or email; linking Google later doesn't change it).",
+          "An account created at 23:30 Kuwait time counts on that day, not the next. One created on a Friday belongs to the week that started the Saturday before.",
+          "Suspend a test account from the app (تعطيل مؤقت) with two reasons: «مرات التعطيل» goes up by 1 and both reasons by 1. Sign in again: «عادوا» goes up by 1. The «أخرى» text never appears.",
+          "A new admin, review or QA-number account changes no number.",
+          "Heat map: W0 of this week is dashed and can still grow, future cells are empty, and a click on a cell lists exactly as many accounts as it shows, split into «عادوا» and «لم يعودوا», 50 per page.",
+          "Every panel and section has an ⓘ with its definition.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا يظهر «النمو والاحتفاظ» في القائمة، و/growth تقول «هذه الصفحة غير مفعّلة بعد».",
+          "تحتاج growth.analytics.view: بدونها يختفي البند ويعيد GET /admin/analytics/growth و/retention الرمز 403. وقائمة الحسابات خلف الخانة تحتاج users.view (403 بدونها، ولا يمكن الضغط على الخانات).",
+          "أنشئ حساباً واحداً على Beta: تزيد «حسابات جديدة» 1 في نقطة اليوم، وتعدّه «طريقة التسجيل» تحت طريقته (Google / Apple إذا سجّل بهما، وإلا الهاتف أو البريد؛ وربط Google لاحقاً لا يغيّرها).",
+          "الحساب المنشأ الساعة 23:30 بتوقيت الكويت يُعدّ في ذلك اليوم لا الذي بعده. والمنشأ يوم الجمعة يتبع الأسبوع الذي بدأ السبت قبله.",
+          "عطّل حساب اختبار من التطبيق (تعطيل مؤقت) بسببين: تزيد «مرات التعطيل» 1 وكل سبب 1. ثم ادخل مرة أخرى: تزيد «عادوا» 1. ولا يظهر نص «أخرى» أبداً.",
+          "حساب مشرف أو مراجعة أو رقم اختبار جديد لا يغيّر أي رقم.",
+          "الخريطة: W0 لهذا الأسبوع بخط متقطع وقد يزيد، والخانات المستقبلية فارغة، والضغط على خانة يعرض عدد الحسابات نفسه الذي تعرضه، مقسمة إلى «عادوا» و«لم يعودوا»، 50 في الصفحة.",
+          "لكل لوحة وقسم ⓘ بتعريفه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: turn admin-v2-analytics on (TESTERS) for your admin account in مفاتيح الميزات, open النمو والاحتفاظ, and switch 7 أيام / 30 يوماً / 90 يوماً.",
+          "On Buyootna Beta: sign up a new test account with Google, wait a minute, reload: +1 under Google and +1 on today's point.",
+          "Click a heat-map cell, switch «عادوا» / «لم يعودوا», and open an account from the list.",
+          "Automated: admin-growth.service.spec.ts (rules), and verify-growth.db.spec.ts against a throwaway Postgres (VERIFY_GROWTH_DB) with hand-counted numbers, Kuwait midnight and Friday-to-Saturday edges included.",
+        ],
+        ar: [
+          "على admin.dev: شغّل admin-v2-analytics (TESTERS) لحساب المشرف الخاص بك في مفاتيح الميزات، وافتح النمو والاحتفاظ، وبدّل بين 7 أيام / 30 يوماً / 90 يوماً.",
+          "على Buyootna Beta: سجّل حساب اختبار جديداً بـ Google، وانتظر دقيقة وأعد التحميل: +1 تحت Google و+1 في نقطة اليوم.",
+          "اضغط على خانة في الخريطة، وبدّل «عادوا» / «لم يعودوا»، وافتح حساباً من القائمة.",
+          "آلياً: admin-growth.service.spec.ts (القواعد)، وverify-growth.db.spec.ts على قاعدة Postgres مؤقتة (VERIFY_GROWTH_DB) بأرقام محسوبة يدوياً، مع حدود منتصف الليل بتوقيت الكويت والانتقال من الجمعة إلى السبت.",
+        ],
+      },
+      updatedIn: "feat/admin-growth",
+    },
+    {
       id: "admin-two-step-sign-in",
       title: {
         en: "Admin portal: 2-step sign-in with an authenticator app, and an 8-hour portal session",
@@ -1911,6 +1960,188 @@ export const admin: DocSection = {
         ],
       },
       updatedIn: "feat/admin-safe-exports",
+    },
+    {
+      id: "admin-executive-overview-v2",
+      title: {
+        en: "Dashboard v2: needs attention, six cards with a compare period, active users, revenue by product, lifecycle",
+        ar: "لوحة التحكم 2: ما يحتاج انتباهك، وست بطاقات مع المقارنة، والحسابات النشطة، والإيرادات حسب المنتج، ودورة حياة المستخدمين",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P1-1. With the admin-v2-overview flag on for the admin, «لوحة التحكم» opens with: a «يحتاج انتباهك» strip (verification requests waiting, reports waiting over 12 hours, each a link; failed jobs, failed payments and alerts show «قريباً» until P1-6 / P2 add their data); six cards (daily active accounts on average, monthly active, new accounts, live ads, chats started, revenue), each with an ⓘ giving its definition and source, against the same number of days just before («جديد» when there was nothing before, never 0%); active accounts per day with a 7-day mean; revenue by product (ad plans, featured ads, company subscriptions, other) over 12 Kuwait months; and weekly lifecycle (new, returning, resurrecting, dormant; Saturday weeks, provisional D9). Ranges: 7, 28 or 90 complete Kuwait days, comparison on or off. The numbers come from a new nightly rollup (MetricDaily, 03:30 Kuwait and 30 seconds after the API starts) that rebuilds the last 3 days, fills any missing day of the last 400 from the existing tables, and takes the live-ads count once a night. Internal accounts (admins, App Store review, QA numbers) are left out. The queues and registrations below are unchanged; with the flag off the old dashboard shows.",
+        ar: "خطة المشرف العام P1-1. حين يكون العلم admin-v2-overview مفعّلاً للمشرف، تبدأ «لوحة التحكم» بـ: شريط «يحتاج انتباهك» (طلبات التوثيق المنتظرة، والبلاغات المنتظرة أكثر من 12 ساعة، وكل منها رابط؛ وتظهر المهام الفاشلة والمدفوعات الفاشلة والتنبيهات «قريباً» حتى تضيف P1-6 / P2 بياناتها)؛ وست بطاقات (متوسط الحسابات النشطة يومياً، والنشطة شهرياً، والحسابات الجديدة، والإعلانات المنشورة، والمحادثات التي بدأت، والإيرادات)، لكل منها ⓘ بتعريفها ومصدرها، مقارنةً بالعدد نفسه من الأيام قبلها مباشرة («جديد» حين لم يكن هناك شيء قبلها، ولا 0% أبداً)؛ والحسابات النشطة يومياً مع متوسط 7 أيام؛ والإيرادات حسب المنتج (باقات الإعلانات، وتمييز الإعلانات، واشتراكات الشركات، وأخرى) على 12 شهراً بتوقيت الكويت؛ ودورة الحياة أسبوعياً (جدد، وعائدون، ومستعادون، وخاملون؛ الأسبوع من السبت، D9 مؤقت). المدد: 7 أو 28 أو 90 يوماً كاملة بتوقيت الكويت، مع المقارنة أو دونها. والأرقام من تجميع ليلي جديد (MetricDaily، الساعة 3:30 بتوقيت الكويت وبعد تشغيل الخادم بنصف دقيقة) يعيد بناء آخر 3 أيام، ويملأ أي يوم ناقص من آخر 400 من الجداول الموجودة، ويلتقط عدد الإعلانات المنشورة مرة كل ليلة. والحسابات الداخلية (المشرفون، وحسابات مراجعة App Store، وأرقام الاختبار) مستبعدة. والقوائم والتسجيلات أسفلها كما هي؛ ومع إيقاف العلم تظهر اللوحة القديمة.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Every card has its definition and source (ⓘ).",
+          "The compare period is the same number of days just before; turning it off removes the badges.",
+          "Totals match a manual SQL check on dev: revenue equals paid invoices by paidAt in Kuwait days; new accounts equal accounts created in the range.",
+          "With admin-v2-overview off, the dashboard is exactly as before.",
+        ],
+        ar: [
+          "لكل بطاقة تعريفها ومصدرها (ⓘ).",
+          "مدة المقارنة هي العدد نفسه من الأيام قبلها مباشرة؛ وإيقافها يزيل الشارات.",
+          "المجاميع تطابق فحصاً يدوياً بـSQL على dev: الإيرادات = الفواتير المدفوعة حسب تاريخ الدفع بأيام الكويت؛ والحسابات الجديدة = المنشأة في المدة.",
+          "مع إيقاف admin-v2-overview تبقى اللوحة كما كانت تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On dev, create the flag admin-v2-overview (TESTERS, your admin account), open «لوحة التحكم», switch 7 / 28 / 90 days and the comparison.",
+          "Compare the revenue card with «الاشتراكات والفواتير» for the same days, and «طلبات توثيق بانتظار المراجعة» with the verifications page.",
+          "Automated: admin-overview.service.spec, metric-rollup.service.spec; verify-overview.db.spec on a throwaway Postgres (hand-counted numbers, Kuwait midnight, admins out, re-run without duplicates).",
+        ],
+        ar: [
+          "على dev أنشئ العلم admin-v2-overview (TESTERS، حسابك المشرف)، وافتح «لوحة التحكم»، وبدّل بين 7 / 28 / 90 يوماً وبين المقارنة وعدمها.",
+          "قارن بطاقة الإيرادات بصفحة «الاشتراكات والفواتير» للأيام نفسها، و«طلبات توثيق بانتظار المراجعة» بصفحة التوثيق.",
+          "آلياً: admin-overview.service.spec وmetric-rollup.service.spec؛ وverify-overview.db.spec على Postgres مؤقت (أرقام محسوبة يدوياً، ومنتصف الليل بتوقيت الكويت، واستبعاد المشرفين، وإعادة التشغيل دون تكرار).",
+        ],
+      },
+      updatedIn: "feat/admin-overview-v2",
+    },
+    {
+      id: "admin-marketplace",
+      title: {
+        en: "«السوق»: supply and demand from existing data (ads, closings, price drops, favorites, alerts, company requests, places)",
+        ar: "«السوق»: العرض والطلب من البيانات الموجودة (الإعلانات والإغلاقات وخفض الأسعار والمفضلة والتنبيهات وطلبات الشركات والمناطق)",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-3, behind the admin flag admin-v2-analytics (needs growth.analytics.view). A new menu group السوق › العرض والطلب (/marketplace) reads GET /admin/analytics/marketplace for 7, 30 or 90 days, each number against the same number of days before («جديد» when there was none). Supply: ads live now, by type and by category; ads published; closings by reason (sold, rented, exchanged, closed without a deal); median days from publishing to a deal; price drops (raises don't count). It also has a daily chart of published and closed ads, and a chart of ads live at the end of each day, from the nightly snapshot added in P1-1 (no point for today or before the snapshot started). Demand: favorites, new search alerts, active alerts, alert matches, and company offers sent. Searches show «قريباً» because they aren't recorded until P2-2. Company requests: created → got an offer → an offer accepted → finished, with the step-to-step share and the median hours to the first offer. Places: a table per governorate or per area (the 100 busiest) with ads live now, ads published, the views of those ads (a lifetime counter, said in the ⓘ), chats started on ads there and closings. Ads of admin, App Store review and QA-number accounts are left out. The nightly snapshot now also stores the live count by listing type and by governorate, for later trend charts; the dashboard keeps reading only the total.",
+        ar: "خطة الإدارة العليا P1-3، خلف مفتاح المشرف admin-v2-analytics (تحتاج growth.analytics.view). مجموعة جديدة في القائمة: السوق › العرض والطلب (/marketplace)، تقرأ GET /admin/analytics/marketplace لمدة 7 أو 30 أو 90 يوماً، وكل رقم مقارن بالعدد نفسه من الأيام قبلها («جديد» إذا لم يكن قبلها شيء). العرض: المنشور الآن حسب النوع والفئة؛ وما نُشر؛ والإغلاقات حسب السبب (بيع، تأجير، تبديل، بلا صفقة)؛ ووسيط الأيام من النشر إلى الصفقة؛ ومرات خفض السعر (الرفع لا يُعدّ). وفيها مخطط يومي للنشر والإغلاق، ومخطط للمنشور في نهاية كل يوم من اللقطة الليلية التي أضافتها P1-1 (لا نقطة لليوم الحالي ولا قبل بدء اللقطة). الطلب: المفضلة، وتنبيهات البحث الجديدة والمفعّلة والتطابقات، وعروض الشركات. وتظهر عمليات البحث «قريباً» لأنها لا تُسجَّل قبل P2-2. طلبات الشركات: أُنشئ ← وصله عرض ← قُبل عرض ← أُنهي، مع نسبة كل خطوة من التي قبلها ووسيط الساعات حتى أول عرض. المناطق: جدول لكل محافظة أو لكل منطقة (أنشط 100) فيه المنشور الآن وما نُشر ومشاهداته (عدّاد تراكمي، كما يقول ⓘ) والمحادثات على إعلانات فيها والإغلاقات. وإعلانات حسابات المشرفين ومراجعة App Store وأرقام الاختبار مستبعدة. وصارت اللقطة الليلية تحفظ أيضاً عدد المنشور حسب النوع والمحافظة لمخططات لاحقة؛ وتبقى لوحة التحكم تقرأ المجموع فقط.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no السوق group in the menu, and /marketplace says «هذه الصفحة غير مفعّلة بعد». Without growth.analytics.view: hidden, and the API answers 403.",
+          "Publish an ad on Beta: «منشور الآن» +1, «نُشر في المدة» +1, today's point on the chart +1, and its governorate row +1 in both columns.",
+          "Close it as «تم البيع»: «أُغلق بصفقة» +1 and «تم البيع» +1; close another «بلا صفقة»: only the closings total and «أُغلق بلا صفقة» grow.",
+          "Lower an ad's price: «خفض السعر» +1; raise it: no change.",
+          "Favorite an ad and create a search alert: +1 each. «عمليات البحث» shows «قريباً».",
+          "Send a company request, answer it from a company and accept it: the funnel shows 1 → 1 → 1, and the hours to the first offer.",
+          "An ad published at 23:30 Kuwait time counts on that day.",
+          "An admin's own ad, favorite or request changes no number.",
+          "The dashboard's «إعلانات منشورة» card is unchanged by the new split rows in the snapshot.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا تظهر مجموعة السوق، و/marketplace تقول «هذه الصفحة غير مفعّلة بعد». وبدون growth.analytics.view: مخفية، والـ API يعيد 403.",
+          "انشر إعلاناً على Beta: «منشور الآن» +1، و«نُشر في المدة» +1، ونقطة اليوم في المخطط +1، وصف محافظته +1 في العمودين.",
+          "أغلقه «تم البيع»: «أُغلق بصفقة» +1 و«تم البيع» +1؛ وأغلق آخر «بلا صفقة»: يزيد مجموع الإغلاقات و«أُغلق بلا صفقة» فقط.",
+          "اخفض سعر إعلان: «خفض السعر» +1؛ وارفعه: لا تغيير.",
+          "احفظ إعلاناً في المفضلة وأنشئ تنبيه بحث: +1 لكل منهما. و«عمليات البحث» تعرض «قريباً».",
+          "أرسل طلباً لشركة، وردّ عليه من الشركة واقبله: يعرض القمع 1 ← 1 ← 1، والساعات حتى أول عرض.",
+          "الإعلان المنشور الساعة 23:30 بتوقيت الكويت يُعدّ في ذلك اليوم.",
+          "إعلان المشرف أو مفضلته أو طلبه لا يغيّر أي رقم.",
+          "بطاقة «إعلانات منشورة» في لوحة التحكم لا تتغير بسبب صفوف التقسيم الجديدة في اللقطة.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: turn admin-v2-analytics on (TESTERS) for your admin account, open السوق › العرض والطلب, switch 7 / 30 / 90 days and المحافظات / المناطق.",
+          "On Buyootna Beta with a test account: publish, lower the price, favorite, close as sold; reload after each step.",
+          "Automated: admin-marketplace.service.spec.ts (range and math) and verify-marketplace.db.spec.ts on a throwaway Postgres (VERIFY_MARKETPLACE_DB) with hand-counted numbers; metric-rollup.service.spec.ts for the split snapshot.",
+        ],
+        ar: [
+          "على admin.dev: شغّل admin-v2-analytics (TESTERS) لحساب المشرف الخاص بك، وافتح السوق › العرض والطلب، وبدّل 7 / 30 / 90 يوماً والمحافظات / المناطق.",
+          "على Buyootna Beta بحساب اختبار: انشر، واخفض السعر، واحفظ في المفضلة، وأغلق «تم البيع»؛ وأعد التحميل بعد كل خطوة.",
+          "آلياً: admin-marketplace.service.spec.ts (المدة والحساب) وverify-marketplace.db.spec.ts على Postgres مؤقت (VERIFY_MARKETPLACE_DB) بأرقام محسوبة يدوياً؛ وmetric-rollup.service.spec.ts للقطة المقسّمة.",
+        ],
+      },
+      updatedIn: "feat/admin-marketplace",
+    },
+    {
+      id: "admin-report-sla",
+      title: {
+        en: "«البلاغات»: the 24-hour SLA, saved queue views, and emails at 12 h (team) and 20 h (Owner)",
+        ar: "«البلاغات»: مهلة 24 ساعة، وقوائم جاهزة، وبريد عند 12 ساعة (الفريق) و20 ساعة (المالك)",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-4, behind the admin flag admin-v2-trust. On «البلاغات», each report gets a badge next to its date. An open report shows the hours left of its 24, amber from 12 h, red from 20 h, and «متأخر» past 24. A closed one shows how long it took, grey if within 24 h and red if not. Above the table, three panels: open reports by age (under 12 h, 12–20, 20–24, past 24), with how many are unassigned and the oldest; how fast reports were closed in the last 30 days (share within 24 h and the median hours); and the verification queues (companies: median hours to review, waiting and oldest; offices: waiting and oldest). Saved views filter the table to open reports: عاجلة, بلا مسؤول, أقدم من 12 ساعة, تجاوزت 24 ساعة. A job every 15 minutes sends two kinds of email, once per report. A report still unassigned at 12 hours goes in one email to the admins whose role can resolve reports, and a report still open at 20 hours goes in one email to the Owners. Each run sends one digest per kind, listing at most 50 reports, with a link to the matching view. The emails go only to admins the flag is on for: with it OFF nobody is emailed and nothing is marked. New nullable columns Report.slaWarnedAt and Report.slaEscalatedAt record the sending. GET /admin/analytics/trust (reports.view) gives the numbers, and GET /admin/reports takes view=URGENT|UNASSIGNED|OLDER_12H|OVERDUE and returns sla on each row.",
+        ar: "خطة الإدارة العليا P1-4، خلف مفتاح المشرف admin-v2-trust. في «البلاغات» تظهر بجانب تاريخ كل بلاغ شارة. البلاغ المفتوح تظهر عليه الساعات الباقية من 24، كهرمانية من 12 ساعة وحمراء من 20 ساعة، و«متأخر» بعد 24. والمغلق يظهر عليه كم استغرق، رمادية إن كان خلال 24 ساعة وحمراء إن لم يكن. وفوق الجدول ثلاث لوحات: المفتوح الآن حسب العمر (أقل من 12 ساعة، 12–20، 20–24، بعد 24) مع عدد ما بلا مسؤول والأقدم؛ وسرعة الإغلاق في آخر 30 يوماً (نسبة ما أُغلق خلال 24 ساعة والوسيط بالساعات)؛ وقوائم التوثيق (الشركات: وسيط ساعات المراجعة والمنتظر والأقدم؛ والمكاتب: المنتظر والأقدم). وقوائم جاهزة تحصر الجدول في البلاغات المفتوحة: عاجلة، بلا مسؤول، أقدم من 12 ساعة، تجاوزت 24 ساعة. وكل 15 دقيقة تُرسل مهمة نوعين من البريد، مرة لكل بلاغ. البلاغ الذي بقي بلا مسؤول 12 ساعة يُرسل في بريد واحد إلى المشرفين الذين يستطيع دورهم حل البلاغات، والبلاغ الذي بقي مفتوحاً 20 ساعة يُرسل في بريد واحد إلى المالكين. وكل تشغيل يرسل ملخصاً واحداً لكل نوع، فيه 50 بلاغاً على الأكثر ورابط إلى القائمة المناسبة. ولا يصل البريد إلا للمشرفين المفعّل لهم المفتاح: وهو مطفأ لا يُرسل لأحد ولا يُعلَّم شيء. ويسجّل الإرسال عمودان جديدان يقبلان الفراغ: Report.slaWarnedAt وReport.slaEscalatedAt. ويعطي GET /admin/analytics/trust (reports.view) الأرقام، ويقبل GET /admin/reports القيمة view=URGENT|UNASSIGNED|OLDER_12H|OVERDUE ويعيد sla مع كل صف.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-trust off for you: «البلاغات» looks exactly as before.",
+          "With it on: every row has the badge; a report made 13 hours ago shows «باقٍ 11 س» in amber; one made 25 hours ago shows «متأخر 1 س».",
+          "«بلا مسؤول» lists only open reports with no assignee; «تجاوزت 24 ساعة» only open ones older than 24 h; «كل البلاغات» goes back to the usual table.",
+          "On dev, with the flag ON (or TESTERS with you in it): leave a test report unassigned for 12 hours (or backdate its createdAt on the dev database): within 15 minutes one email «بلاغات بلا مسؤول منذ 12 ساعة: 1» reaches the reports team; at 20 hours, «تنبيه للمالك…» reaches the Owner. Neither comes twice for the same report.",
+          "A report assigned before 12 hours gets no 12-hour email; one closed before 20 hours gets no Owner email.",
+          "With the flag OFF: no emails at all, and turning it on sends one digest of what is open then, not one email per report.",
+          "The panels' numbers match a manual count on dev (open by age, within 24 h, verification medians).",
+        ],
+        ar: [
+          "والمفتاح admin-v2-trust مطفأ لك: «البلاغات» كما كانت تماماً.",
+          "ومفعّل: لكل صف شارة؛ البلاغ الذي وصل قبل 13 ساعة يعرض «باقٍ 11 س» بالكهرماني؛ والذي وصل قبل 25 ساعة يعرض «متأخر 1 س».",
+          "«بلا مسؤول» تعرض المفتوحة بلا مسؤول فقط؛ و«تجاوزت 24 ساعة» المفتوحة الأقدم من 24 ساعة فقط؛ و«كل البلاغات» تعيد الجدول المعتاد.",
+          "على dev والمفتاح ON (أو TESTERS وأنت فيه): اترك بلاغ اختبار بلا مسؤول 12 ساعة (أو أرجع createdAt في قاعدة dev): خلال 15 دقيقة يصل لفريق البلاغات بريد واحد «بلاغات بلا مسؤول منذ 12 ساعة: 1»؛ وعند 20 ساعة يصل للمالك «تنبيه للمالك…». ولا يتكرر أي منهما للبلاغ نفسه.",
+          "البلاغ المسند قبل 12 ساعة لا يأتي عنه بريد الـ12 ساعة؛ والمغلق قبل 20 ساعة لا يأتي عنه بريد المالك.",
+          "والمفتاح OFF: لا بريد أبداً، وتفعيله يرسل ملخصاً واحداً بما هو مفتوح حينها، لا بريداً لكل بلاغ.",
+          "أرقام اللوحات تطابق عدّاً يدوياً على dev (المفتوح حسب العمر، وخلال 24 ساعة، ووسيط التوثيق).",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: create the flag admin-v2-trust (TESTERS, your admin account), open «البلاغات», try each saved view.",
+          "File a report from Beta, leave it unassigned; on the dev database set its createdAt 13 hours back; within 15 minutes check your inbox (the dev server only emails MESSAGING_ALLOWLIST).",
+          "Automated: report-sla.spec.ts (states, views, digest, flag, retry) and verify-trust.db.spec.ts on a throwaway Postgres (VERIFY_TRUST_DB) with hand-counted reports and verifications.",
+        ],
+        ar: [
+          "على admin.dev: أنشئ المفتاح admin-v2-trust (TESTERS، حساب المشرف الخاص بك)، وافتح «البلاغات»، وجرّب كل قائمة جاهزة.",
+          "قدّم بلاغاً من Beta واتركه بلا مسؤول؛ وفي قاعدة dev أرجع createdAt له 13 ساعة؛ وخلال 15 دقيقة راجع بريدك (خادم التطوير يراسل MESSAGING_ALLOWLIST فقط).",
+          "آلياً: report-sla.spec.ts (الحالات والقوائم والملخص والمفتاح وإعادة المحاولة) وverify-trust.db.spec.ts على Postgres مؤقت (VERIFY_TRUST_DB) ببلاغات وطلبات توثيق محسوبة يدوياً.",
+        ],
+      },
+      updatedIn: "feat/admin-report-sla",
+    },
+    {
+      id: "admin-revenue",
+      title: {
+        en: "«الإيرادات»: revenue by product, plan and month, discount codes, trials → paid; totals equal «الاشتراكات والفواتير»",
+        ar: "«الإيرادات»: الإيرادات حسب المنتج والباقة والشهر، وأكواد الخصم، ومن التجربة إلى الدفع؛ والمجاميع تطابق «الاشتراكات والفواتير»",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-5, behind the admin flag admin-v2-analytics, under المالية › الإيرادات (permission billing.view). Revenue is the sum of PAID invoices by the Kuwait day they were paid, in KWD with 3 decimals, for 30 days, 90 days or a year, against the same number of days before. The page shows: revenue, paid invoices, paying accounts, average invoice, discount given, and trials → paid (company trials that started in the range, how many bought a plan, and the median days to the first paid plan). Below that: revenue by product (ad packages, featured ads, company plans), a 12-month chart stacked by product, revenue by plan, discount codes used (uses, discount, amount paid), subscriptions now (paid company plans active and ending within 30 days, companies in trial, ad packages with ads left), and all invoices since the start (paid revenue, totals, pending and overdue amounts). By default no account is left out, so the totals match «الاشتراكات والفواتير». «استبعاد الحسابات الداخلية» leaves out admins, App Store review accounts and test numbers from the range numbers only. GET /admin/analytics/revenue?from&to&excludeInternal (billing.view, at most 366 days).",
+        ar: "خطة الإدارة العليا P1-5، خلف مفتاح المشرف admin-v2-analytics، في المالية › الإيرادات (الصلاحية billing.view). الإيرادات هي مجموع الفواتير المدفوعة (PAID) حسب يوم الدفع بتوقيت الكويت، بالدينار بثلاث خانات عشرية، لـ30 يوماً أو 90 يوماً أو سنة، مقارنة بالمدة نفسها قبلها. وتعرض الصفحة: الإيرادات، والفواتير المدفوعة، والملفات التي دفعت، ومتوسط الفاتورة، والخصم الممنوح، ومن التجربة إلى الدفع (الشركات التي بدأت تجربتها في المدة، وكم منها اشترت باقة، ووسيط الأيام حتى أول باقة مدفوعة). وتحتها: الإيرادات حسب المنتج (باقات الإعلانات، تمييز الإعلانات، اشتراكات الشركات)، ورسم لـ12 شهراً مكدّس حسب المنتج، والإيرادات حسب الباقة، وأكواد الخصم المستخدمة (الاستخدام والخصم والمدفوع)، والاشتراكات الآن (اشتراكات الشركات المدفوعة السارية وما ينتهي خلال 30 يوماً، والشركات في التجربة، وباقات الإعلانات التي فيها إعلانات متبقية)، وكل الفواتير منذ البداية (الإيرادات المدفوعة، والمجاميع، والمبالغ قيد الانتظار والمتأخرة). ولا يُستبعد أي حساب افتراضياً، فتطابق المجاميع «الاشتراكات والفواتير». و«استبعاد الحسابات الداخلية» يستبعد المشرفين وحسابات مراجعة App Store وأرقام الاختبار من أرقام المدة فقط. GET /admin/analytics/revenue?from&to&excludeInternal (billing.view، 366 يوماً على الأكثر).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no «الإيرادات» in the menu, and /revenue says it isn't enabled.",
+          "«كل الفواتير منذ البداية» › الإيرادات المدفوعة equals «الإيرادات المدفوعة» on «الاشتراكات والفواتير», and the invoice counts (total, paid, pending, cancelled) match its cards.",
+          "Pick «سنة»: if every paid invoice is within the year, «الإيرادات» equals that same total.",
+          "An invoice paid at 00:30 Kuwait on the 1st counts in the new month, not the old one.",
+          "Products add up to «الإيرادات»; each month's bar adds up to that month's total.",
+          "A purchase with a discount code shows under «أكواد الخصم» with its discount and amount paid.",
+          "A company that started its trial in the range and then bought a plan raises «من التجربة إلى الدفع».",
+          "With «استبعاد الحسابات الداخلية» on, a test account's payment leaves the range numbers but «كل الفواتير منذ البداية» stays the same.",
+          "A support admin (no billing.view) doesn't see the page, and the API answers 403.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا تظهر «الإيرادات» في القائمة، وتقول /revenue إنها غير مفعّلة.",
+          "«كل الفواتير منذ البداية» › الإيرادات المدفوعة تساوي «الإيرادات المدفوعة» في «الاشتراكات والفواتير»، وأعداد الفواتير (الكل، المدفوعة، قيد الانتظار، الملغاة) تطابق بطاقاتها.",
+          "اختر «سنة»: إن كانت كل الفواتير المدفوعة داخل السنة فـ«الإيرادات» تساوي المجموع نفسه.",
+          "الفاتورة المدفوعة الساعة 00:30 بتوقيت الكويت يوم 1 تُحسب في الشهر الجديد لا القديم.",
+          "مجموع المنتجات يساوي «الإيرادات»؛ وكل عمود شهري يساوي مجموع ذلك الشهر.",
+          "الشراء بكود خصم يظهر في «أكواد الخصم» بخصمه والمبلغ المدفوع.",
+          "الشركة التي بدأت تجربتها في المدة ثم اشترت باقة ترفع «من التجربة إلى الدفع».",
+          "ومع «استبعاد الحسابات الداخلية»: دفعة حساب الاختبار تخرج من أرقام المدة لكن «كل الفواتير منذ البداية» لا تتغير.",
+          "مشرف الدعم (بلا billing.view) لا يرى الصفحة، ويرد الـAPI بـ403.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev with the flag on for you: open «الإيرادات» and «الاشتراكات والفواتير» side by side and compare the totals.",
+          "From Beta, buy an ad package with a discount code (sandbox payment), then reload: the invoice shows in the product, plan, month and code numbers.",
+          "Automated: revenue-math.spec.ts (range, months, rounding) and verify-revenue.db.spec.ts on a throwaway Postgres (VERIFY_REVENUE_DB): hand-counted invoices, and the totals compared with AdminBillingListService.getInvoices.",
+        ],
+        ar: [
+          "على admin.dev والمفتاح مفعّل لك: افتح «الإيرادات» و«الاشتراكات والفواتير» جنباً إلى جنب وقارن المجاميع.",
+          "من Beta اشترِ باقة إعلانات بكود خصم (دفع تجريبي)، ثم أعد التحميل: تظهر الفاتورة في أرقام المنتج والباقة والشهر والكود.",
+          "آلياً: revenue-math.spec.ts (المدة والشهور والتقريب) وverify-revenue.db.spec.ts على Postgres مؤقت (VERIFY_REVENUE_DB): فواتير محسوبة يدوياً، والمجاميع مقارنة بـAdminBillingListService.getInvoices.",
+        ],
+      },
+      updatedIn: "feat/admin-revenue",
     },
     {
       id: "admin-system-health",

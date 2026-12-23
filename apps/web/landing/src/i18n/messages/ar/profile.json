@@ -1,0 +1,15 @@
+{
+  "serviceCompany": "شركة خدمات",
+  "office": "مكتب عقاري",
+  "companies": "الشركات",
+  "offices": "المكاتب العقارية",
+  "portfolio": "معرض الأعمال",
+  "officeAds": "إعلانات المكتب ({{count}})",
+  "reviews": "({{count}} تقييم)",
+  "about": "نبذة",
+  "services": "الخدمات",
+  "contact": "تواصل مع {{name}}",
+  "noApp": "ليس لديك التطبيق؟",
+  "getApp": "حمّله من App Store",
+  "hours": "مواعيد العمل"
+}

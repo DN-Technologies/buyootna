@@ -1,15 +1,20 @@
 /* eslint-disable @next/next/no-img-element -- company logos are uploaded to
    storage hosts the image optimizer isn't configured for */
+'use client'
+
 import Image from 'next/image'
-import Link from 'next/link'
 
 import InitialTile from '@/components/ui/InitialTile'
+import { useT, useTerm } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { splitServices } from '@/lib/format'
 import type { Company } from '@/lib/types'
 import AccountAction from '@/components/ui/AccountAction'
 
 /** A service company: logo, services, rating, projects and the quote CTA. */
 export default function CompanyCard({ company }: { company: Company }) {
+  const t = useT()
+  const term = useTerm()
   const services = splitServices(company.category).slice(0, 3)
 
   return (
@@ -18,7 +23,7 @@ export default function CompanyCard({ company }: { company: Company }) {
         {company.logoUrl ? (
           <img
             src={company.logoUrl}
-            alt={`شعار ${company.name}`}
+            alt={t('common.logoOf', { name: company.name })}
             loading="lazy"
             className="h-19 w-19 shrink-0 rounded-sm object-cover"
           />
@@ -39,7 +44,7 @@ export default function CompanyCard({ company }: { company: Company }) {
             {company.isVerified && (
               <Image
                 src="/landing/verified.svg"
-                alt="موثق"
+                alt={t('common.verified')}
                 width={11}
                 height={12}
               />
@@ -53,7 +58,7 @@ export default function CompanyCard({ company }: { company: Company }) {
                   key={service}
                   className="rounded-xl bg-tag px-1.75 py-1 text-sm font-medium text-brand"
                 >
-                  {service}
+                  {term(service)}
                 </li>
               ))}
             </ul>
@@ -65,12 +70,15 @@ export default function CompanyCard({ company }: { company: Company }) {
               {company.rating.toFixed(1)}
             </span>
             <span className="text-[13px] font-medium text-muted">
-              {company.reviewsCount} تقييم
+              {t('cards.reviews', { count: company.reviewsCount })}
             </span>
           </div>
         </div>
 
-        <AccountAction aria-label="أضف إلى المفضلة" className="shrink-0 pt-2.5">
+        <AccountAction
+          aria-label={t('common.addToFavorites')}
+          className="shrink-0 pt-2.5"
+        >
           <Image
             src="/landing/company-heart.svg"
             alt=""
@@ -82,25 +90,27 @@ export default function CompanyCard({ company }: { company: Company }) {
 
       <dl className="mt-auto flex items-stretch justify-between border-t border-line px-2 pt-4 text-center font-medium">
         <div className="flex flex-1 flex-col gap-2">
-          <dt className="text-sm text-ink">منطقة الخدمة</dt>
+          <dt className="text-sm text-ink">{t('cards.serviceArea')}</dt>
           <dd className="truncate text-[13px] text-muted">
-            {company.serviceArea || 'الكويت'}
+            {company.serviceArea
+              ? term(company.serviceArea)
+              : t('common.kuwait')}
           </dd>
         </div>
         <div className="mx-2 w-px bg-line" />
         <div className="flex flex-1 flex-col gap-2">
           <dt className="text-sm text-ink">{company.projectsCount}</dt>
-          <dd className="text-[13px] text-muted">مشاريع مكتملة</dd>
+          <dd className="text-[13px] text-muted">{t('cards.projectsDone')}</dd>
         </div>
       </dl>
 
       <div className="flex items-center gap-2">
         {/* Both need an account */}
         <AccountAction className="flex h-11 flex-1 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white transition hover:bg-brand-dark">
-          طلب عرض سعر
+          {t('common.requestQuote')}
         </AccountAction>
         <AccountAction
-          aria-label="محادثة"
+          aria-label={t('common.chat')}
           className="flex h-11 flex-1 items-center justify-center rounded-full border border-[#E2E8F0] bg-white transition hover:bg-tag"
         >
           <Image

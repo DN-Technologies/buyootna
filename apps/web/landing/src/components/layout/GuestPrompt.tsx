@@ -1,7 +1,10 @@
-import Link from 'next/link'
+'use client'
+
 import type { ReactNode } from 'react'
 
 import SignupLink from '@/components/auth/SignupLink'
+import { useT } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
 import { LOGIN_PATH } from '@/lib/siteLinks'
 
 interface GuestPromptProps {
@@ -15,6 +18,7 @@ interface GuestPromptProps {
  * what it is for, and the way in.
  */
 export default function GuestPrompt({ icon, title, text }: GuestPromptProps) {
+  const t = useT()
   return (
     <div className="mx-auto flex min-h-120 w-full max-w-7xl items-center justify-center px-5 py-16">
       <div className="flex w-full max-w-83.75 flex-col items-center gap-6 text-center">
@@ -29,13 +33,13 @@ export default function GuestPrompt({ icon, title, text }: GuestPromptProps) {
         </div>
         <div className="flex w-full gap-2">
           <SignupLink className="flex h-12 flex-1 items-center justify-center rounded-3xl bg-brand text-sm font-bold text-white transition hover:bg-brand-dark">
-            انشاء حساب
+            {t('common.signUpAlt')}
           </SignupLink>
           <Link
             href={LOGIN_PATH}
             className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-brand text-sm font-bold text-brand transition hover:bg-surface"
           >
-            تسجيل دخول
+            {t('common.signInShort')}
           </Link>
         </div>
       </div>
