@@ -42,6 +42,9 @@ model User {
   settings             UserSettings?
   notifPreferences     NotificationPreferences?
   notifications        Notification[]
+  // Product events and the app installs it signed in on (analytics.prisma)
+  analyticsEvents      AnalyticsEvent[]
+  anonLinks            AnonLink[]
   sessions             Session[]
   suspensions          AccountSuspension[]
   savedLocations       SavedLocation[]

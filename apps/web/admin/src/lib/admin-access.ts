@@ -128,6 +128,7 @@ const PAGE_PERMISSIONS: { prefix: string; exact?: boolean; permission: AdminPerm
   { prefix: '/conversations', permission: 'growth.analytics.view' },
   { prefix: '/logs', permission: 'audit.view' },
   { prefix: '/feature-flags', permission: 'flags.view' },
+  { prefix: '/exports', permission: 'users.export' },
   { prefix: '/system', permission: 'flags.view' },
   { prefix: '/alerts', permission: 'flags.view' },
   { prefix: '/roles', permission: 'team.view' },

@@ -25,6 +25,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  FileDown as ExportsNavIcon,
   MessagesSquare as ConversationsNavIcon,
   HeartPulse as SystemNavIcon,
   BellRing as AlertsNavIcon,
@@ -122,6 +123,12 @@ const navGroups: NavGroup[] = [
         title: 'مفاتيح الميزات',
         href: '/feature-flags',
         icon: FeatureFlagsIcon,
+      },
+      {
+        title: 'ملفات التصدير',
+        href: '/exports',
+        icon: ExportsNavIcon,
+        flag: 'admin-v2-exports',
       },
       {
         title: 'صحة النظام',

@@ -87,6 +87,8 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   ADMIN_TWO_STEP_RESET: 'إعادة ضبط التحقق بخطوتين',
   ADMIN_BACKUP_CODE_USED: 'استخدام رمز احتياطي',
   ADMIN_BACKUP_CODES_RENEWED: 'رموز احتياطية جديدة',
+  EXPORT_REQUESTED: 'طلب ملف تصدير',
+  EXPORT_DOWNLOADED: 'تحميل ملف تصدير',
   ADMIN_ALERT_RULE_CHANGED: 'تعديل قاعدة تنبيه',
   ADMIN_ALERT_ACKNOWLEDGED: 'الاطلاع على تنبيه',
   DISCOUNT_CODE_CREATED: 'إضافة كود خصم',
@@ -98,6 +100,7 @@ export const AUDIT_TARGET_TYPE_LABEL: Record<string, string> = {
   ADMIN: 'مشرف',
   ADMIN_ROLE: 'الأدوار',
   USER_LIST: 'قائمة الحسابات',
+  ADMIN_EXPORT: 'ملف تصدير',
   ADMIN_ALERT_RULE: 'قاعدة تنبيه',
   ADMIN_ALERT_EVENT: 'تنبيه',
 }
