@@ -49,6 +49,29 @@ export interface MetricsSnapshot {
   }[];
 }
 
+// Per route per minute, until flushed to RequestMetricMinute (P1-6)
+const ROUTE_SAMPLES_PER_MINUTE = 200;
+// Never keep more than this many unflushed minutes (the flush job is down)
+const PENDING_MINUTES = 15;
+
+interface RouteMinute {
+  requests: number;
+  clientErrors: number;
+  serverErrors: number;
+  durations: number[];
+}
+
+/** One finished minute of one route; route '' is every route together. */
+export interface MinuteRouteRow {
+  minute: Date;
+  route: string;
+  requests: number;
+  errors4xx: number;
+  errors5xx: number;
+  p50Ms: number | null;
+  p95Ms: number | null;
+}
+
 function percentile(sorted: number[], p: number): number | null {
   if (!sorted.length) return null;
   const value =
@@ -65,6 +88,8 @@ class RequestMetrics {
   private buckets: MinuteBucket[] = [];
   private routes = new Map<string, RouteStats>();
   private routesSince = Date.now();
+  // minute → route → counts, for drainFinishedMinutes()
+  private pending = new Map<number, Map<string, RouteMinute>>();
 
   record(
     route: string,
@@ -111,6 +136,54 @@ class RequestMetrics {
     stats.totalMs += durationMs;
     stats.maxMs = Math.max(stats.maxMs, durationMs);
     this.routes.set(route, stats);
+
+    let byRoute = this.pending.get(minute);
+    if (!byRoute) {
+      byRoute = new Map();
+      this.pending.set(minute, byRoute);
+      for (const key of this.pending.keys())
+        if (key <= minute - PENDING_MINUTES * MINUTE) this.pending.delete(key);
+    }
+    for (const key of [route, '']) {
+      const m = byRoute.get(key) ?? {
+        requests: 0,
+        clientErrors: 0,
+        serverErrors: 0,
+        durations: [],
+      };
+      m.requests++;
+      if (status >= 500) m.serverErrors++;
+      else if (status >= 400) m.clientErrors++;
+      if (m.durations.length < ROUTE_SAMPLES_PER_MINUTE)
+        m.durations.push(durationMs);
+      byRoute.set(key, m);
+    }
+  }
+
+  /**
+   * Every minute that is over, per route plus the '' total, and forgets
+   * them. The minute in progress stays.
+   */
+  drainFinishedMinutes(now = Date.now()): MinuteRouteRow[] {
+    const current = Math.floor(now / MINUTE) * MINUTE;
+    const rows: MinuteRouteRow[] = [];
+    for (const [minute, byRoute] of [...this.pending.entries()]) {
+      if (minute >= current) continue;
+      for (const [route, m] of byRoute) {
+        const sorted = [...m.durations].sort((a, b) => a - b);
+        rows.push({
+          minute: new Date(minute),
+          route,
+          requests: m.requests,
+          errors4xx: m.clientErrors,
+          errors5xx: m.serverErrors,
+          p50Ms: percentile(sorted, 50),
+          p95Ms: percentile(sorted, 95),
+        });
+      }
+      this.pending.delete(minute);
+    }
+    return rows;
   }
 
   snapshot(minutes = 60, now = Date.now()): MetricsSnapshot {
@@ -165,6 +238,7 @@ class RequestMetrics {
     this.buckets = [];
     this.routes.clear();
     this.routesSince = Date.now();
+    this.pending.clear();
   }
 }
 

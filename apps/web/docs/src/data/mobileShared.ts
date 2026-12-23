@@ -1026,6 +1026,45 @@ export const mobileShared: DocSection = {
       updatedIn: "release/ota-back-to-1.7.0",
     },
     {
+      id: "app-1-9-0-english",
+      title: {
+        en: "App 1.9.0: the native build that can run in English",
+        ar: "نسخة 1.9.0: البناء الأصلي الذي يعمل بالإنجليزية",
+      },
+      priority: "P1",
+      story: {
+        en: "Owner: build 1.9.0 for English. The «اللغة» row in settings shows only on runtime 1.9 or later (ENGLISH_MIN_RUNTIME) with the english-language flag on, because 1.8.0's iOS startup forces right-to-left on every launch; 1.9.0's withRtlFlags plugin leaves a saved language alone. app.config.ts version 1.8.0 → 1.9.0 (runtimeVersion follows it, and release-ota.js reads it). Buyootna Beta 1.9.0 is built first for the real-phone test. Once main carries 1.9.0, its OTAs reach 1.9.0 installs only; 1.8.0 users get fixes through hotfix/* until 1.9.0 is in the stores. The production build and store submission each wait for the owner's instruction.",
+        ar: "المالك: بناء 1.9.0 للإنجليزية. يظهر سطر «اللغة» في الإعدادات فقط على النسخة 1.9 فما بعد (ENGLISH_MIN_RUNTIME) والمفتاح english-language مفعّل، لأن تشغيل iOS في 1.8.0 يفرض الاتجاه من اليمين إلى اليسار في كل مرة؛ ومكوّن withRtlFlags في 1.9.0 يترك اللغة المحفوظة كما هي. رقم الإصدار من 1.8.0 إلى 1.9.0. تُبنى Buyootna Beta 1.9.0 أولاً للتجربة على جهاز حقيقي. وبعد أن يحمل main رقم 1.9.0 تصل تحديثاته إلى أجهزة 1.9.0 فقط، ويحصل مستخدمو 1.8.0 على الإصلاحات عبر hotfix/* حتى تصل 1.9.0 إلى المتاجر. وبناء الإنتاج والإرسال للمتجر كل منهما ينتظر تعليمات المالك.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "On Buyootna Beta 1.9.0 with english-language on for you: Settings shows «اللغة» › English.",
+          "Choose English: the app restarts left-to-right in English; force-quit and reopen: still English, no right-to-left flash.",
+          "Switch back to العربية: right-to-left Arabic again, also after a force-quit.",
+          "A fresh install opens in Arabic, right-to-left, from the first screen.",
+          "On a 1.8.0 build the row stays hidden.",
+        ],
+        ar: [
+          "على Buyootna Beta 1.9.0 والمفتاح english-language مفعّل لك: تعرض الإعدادات «اللغة» › English.",
+          "اختر English: يعيد التطبيق التشغيل بالإنجليزية من اليسار إلى اليمين؛ وبعد الإغلاق التام وإعادة الفتح يبقى بالإنجليزية دون وميض.",
+          "عد إلى العربية: من اليمين إلى اليسار مجدداً، وبعد الإغلاق التام أيضاً.",
+          "التثبيت الجديد يفتح بالعربية من اليمين إلى اليسار من أول شاشة.",
+          "على بناء 1.8.0 يبقى السطر مخفياً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Install Buyootna Beta 1.9.0 on an iPhone (TestFlight) and an Android phone (APK); go through the criteria above on both.",
+          "Automated: appConfig.spec.ts snapshot (version 1.9.0) and i18n.spec.ts (englishSupported by runtime).",
+        ],
+        ar: [
+          "ثبّت Buyootna Beta 1.9.0 على آيفون (TestFlight) وأندرويد (APK) وتحقق من المعايير أعلاه على الاثنين.",
+          "آلياً: لقطة appConfig.spec.ts (الإصدار 1.9.0) وi18n.spec.ts (englishSupported حسب النسخة).",
+        ],
+      },
+      updatedIn: "chore/mobile-1.9.0",
+    },
+    {
       id: "chat-avatar-initial-not-grey",
       title: {
         en: "Chats: a user without a photo shows their name's initial, not a grey circle",
