@@ -1,0 +1,9 @@
+# Run output (results, raw responses, reports) and any local image copies:
+# never committed (progress.md §17, E3)
+out/
+data/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic

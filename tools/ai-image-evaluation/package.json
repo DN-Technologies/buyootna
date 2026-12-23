@@ -1,0 +1,22 @@
+{
+  "name": "ai-image-evaluation",
+  "private": true,
+  "type": "module",
+  "description": "Isolated evaluation harness for listing-image verification. Not part of the pnpm workspace; no dependencies. Mock providers only.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "coverage": "node --experimental-strip-types --no-warnings --test --experimental-test-coverage test/*.test.ts",
+    "typecheck": "../../node_modules/.bin/tsc -p tsconfig.json",
+    "eval:mock": "node --experimental-strip-types --no-warnings src/cli.ts --provider mock --manifest fixtures/manifest.jsonl --runs 3 --split all --out out/demo"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3"
+  }
+}
