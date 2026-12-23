@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CompanyFormHeader from '@/features/company/components/CompanyFormHeader';
 import CompanyPlanCard from '@/features/company/components/plans/CompanyPlanCard';
 import { useCompanyPlans } from '@/features/company/hooks/useCompanyPlans';
+import { useTrackPlansViewed } from '@/shared/analytics/useTrackOnce';
 import PlanCardSkeleton from '@/shared/components/skeletons/PlanCardSkeleton';
 import { t } from '@/shared/i18n';
 import { TEXT_DIR } from '@/shared/utils/rtlText';
@@ -50,6 +51,7 @@ function InAppPurchaseNotice({ endsAt }: { endsAt: string | null }) {
 /** الباقات for a company: the subscription plans and the one it is on. */
 export default function CompanyPlansScreen() {
   const router = useRouter();
+  useTrackPlansViewed();
   const {
     plans,
     subscription,

@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Linking } from 'react-native';
 
+import { track } from '@/shared/analytics/analytics';
 import { t } from '@/shared/i18n';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import { showAlert } from '@/shared/utils/alert';
@@ -35,6 +36,7 @@ export function usePropertyContactActions({
   const viewerType = useAuthStore((state) => state.activeIdentity?.type);
 
   const handleWhatsApp = () => {
+    if (property?.id) track('listing_contact_tapped', { propertyId: property.id, channel: 'whatsapp' });
     if (onWhatsAppPress) {
       onWhatsAppPress();
       return;
@@ -53,6 +55,7 @@ export function usePropertyContactActions({
   };
 
   const handleCall = () => {
+    if (property?.id) track('listing_contact_tapped', { propertyId: property.id, channel: 'call' });
     if (onCallPress) {
       onCallPress();
       return;
@@ -69,6 +72,7 @@ export function usePropertyContactActions({
   };
 
   const handleChat = () => {
+    if (property?.id) track('listing_contact_tapped', { propertyId: property.id, channel: 'chat' });
     if (onChatPress) {
       onChatPress();
       return;

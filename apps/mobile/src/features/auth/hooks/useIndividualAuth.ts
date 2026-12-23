@@ -7,6 +7,7 @@ import {
   LoginFormValues,
   SignupFormValues,
 } from '@/features/auth/authSchemas';
+import { track } from '@/shared/analytics/analytics';
 import apiClient from '@/shared/api/api';
 import { ResendOtpResult } from '@/shared/hooks/verification/useOtpResendTimer';
 import { t } from '@/shared/i18n';
@@ -89,6 +90,9 @@ export function useIndividualAuth() {
 
   const onSignup = async (data: SignupFormValues) => {
     if (!requireTermsAccepted()) return;
+    track('signup_started', {
+      method: isPhoneIdentifier(data.identifier.trim()) ? 'phone' : 'email',
+    });
     setIsFormLoading(true);
     try {
       await apiClient.post('/users/register/individual', {

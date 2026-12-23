@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 
 import CheckoutScreen from '@/features/checkout/CheckoutScreen';
+import { useTrackOnce } from '@/shared/analytics/useTrackOnce';
 import type { CheckoutPurpose } from '@/shared/api/payments.service';
 
 /**
@@ -23,6 +24,9 @@ export default function CheckoutRoute() {
       ? params.purpose
       : 'plan';
   const adsCount = Number(params.adsCount);
+  useTrackOnce('checkout_started', {
+    product: params.packageId ? 'package' : purpose,
+  });
 
   return (
     <CheckoutScreen

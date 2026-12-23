@@ -9,12 +9,14 @@ import PlansHeader from '@/features/individual/components/plans/PlansHeader';
 import PlansPromoBanner from '@/features/individual/components/plans/PlansPromoBanner';
 import PlansWalletSection from '@/features/individual/components/plans/PlansWalletSection';
 import { usePlans } from '@/features/individual/hooks/usePlans';
+import { useTrackPlansViewed } from '@/shared/analytics/useTrackOnce';
 import PlanCardSkeleton from '@/shared/components/skeletons/PlanCardSkeleton';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function PlansScreen() {
   const router = useRouter();
+  useTrackPlansViewed();
   const {
     isOffice,
     officePlans,

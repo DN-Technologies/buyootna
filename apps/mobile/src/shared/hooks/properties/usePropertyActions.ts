@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Linking, Share } from 'react-native';
 
+import { track } from '@/shared/analytics/analytics';
 import { normalizeKuwaitPhone } from '@/shared/hooks/providers/useProfileContact';
 import { t } from '@/shared/i18n';
 import { resetToIdentityHome } from '@/shared/navigation/getIdentityHomeRoute';
@@ -51,6 +52,7 @@ export function usePropertyActions({
   const viewerType = useAuthStore((state) => state.activeIdentity?.type);
 
   const handleWhatsapp = () => {
+    if (property?.id) track('listing_contact_tapped', { propertyId: property.id, channel: 'whatsapp' });
     // The ad's own WhatsApp number when the advertiser gave one
     const phone = property?.whatsappNumber || adContactPhone(property);
     if (!phone) {
@@ -69,6 +71,7 @@ export function usePropertyActions({
   };
 
   const handleCall = () => {
+    if (property?.id) track('listing_contact_tapped', { propertyId: property.id, channel: 'call' });
     const phone = adContactPhone(property);
     if (!phone) {
       showAlert(t('common.notice'), t('discover.property.noPhone'));
@@ -84,6 +87,7 @@ export function usePropertyActions({
 
   const handleChat = () => {
     if (!property) return;
+    track('listing_contact_tapped', { propertyId: property.id, channel: 'chat' });
 
     guardAction(() => {
       const hostId = property.host?.id;
@@ -102,6 +106,7 @@ export function usePropertyActions({
 
   const handleShare = async () => {
     if (!property) return;
+    track('listing_shared', { propertyId: property.id });
     const displayTitle = `${getArabicCategoryLabel(property.category)} ${getArabicTypeLabel(property.type)}`;
     try {
       await Share.share({
