@@ -7,6 +7,8 @@ import ProviderProfile, {
   profileMetadata,
   ProfileSection,
 } from '@/components/profile/ProviderProfile'
+import { getI18n } from '@/i18n/server'
+import type { Translate } from '@/i18n/translate'
 import { getCompany } from '@/lib/data'
 import type { CompanyProfile } from '@/lib/types'
 
@@ -14,30 +16,41 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
-const roleOf = (company: CompanyProfile) => company.specialty || 'شركة خدمات'
+const roleOf = (
+  company: CompanyProfile,
+  t: Translate,
+  term: (arabic: string) => string,
+) => (company.specialty ? term(company.specialty) : t('profile.serviceCompany'))
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const company = await getCompany((await params).id)
-  if (!company) return { title: 'الشركة غير موجودة — بيوتنا' }
-  return profileMetadata(company, `/companies/${company.id}`, roleOf(company))
+  const { t, term } = await getI18n()
+  if (!company) return { title: t('meta.companyMissing') }
+  return profileMetadata(
+    company,
+    `/companies/${company.id}`,
+    roleOf(company, t, term),
+    t,
+  )
 }
 
-/** A company's shared profile: its services and معرض الأعمال. */
+/** A company's shared profile: its services and portfolio. */
 export default async function CompanyPage({ params }: PageProps) {
   const company = await getCompany((await params).id)
   if (!company) notFound()
+  const { t, term } = await getI18n()
 
   return (
     <ProviderProfile
       profile={company}
-      role={roleOf(company)}
-      list={{ label: 'الشركات', href: '/companies' }}
+      role={roleOf(company, t, term)}
+      list={{ label: t('profile.companies'), href: '/companies' }}
       appPath={`company/${company.id}`}
     >
       {company.projects.length > 0 && (
-        <ProfileSection title="معرض الأعمال">
+        <ProfileSection title={t('profile.portfolio')}>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {company.projects.map((project) => (
               <li

@@ -10,6 +10,7 @@ import PropertiesMap from '@/components/properties/PropertiesMap'
 import PropertiesToolbar from '@/components/properties/PropertiesToolbar'
 import PropertyFilters from '@/components/properties/PropertyFilters'
 import Pagination from '@/components/ui/Pagination'
+import { getI18n, getT } from '@/i18n/server'
 import { categoriesFor, LISTING_TYPES } from '@/lib/categories'
 import { getProperties } from '@/lib/data'
 import { formatNumber } from '@/lib/format'
@@ -24,9 +25,12 @@ import {
 } from '@/lib/searchParams'
 import type { ListingType } from '@/lib/types'
 
-export const metadata: Metadata = {
-  title: 'العقارات — بيوتنا',
-  description: 'تصفح العقارات المعروضة للبيع والإيجار والبدل في الكويت.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT()
+  return {
+    title: t('meta.properties'),
+    description: t('meta.propertiesText'),
+  }
 }
 
 const PAGE_SIZE = 12
@@ -50,6 +54,7 @@ export default async function PropertiesPage({
   searchParams: Promise<RawSearchParams>
 }) {
   const params = await searchParams
+  const { t, term } = await getI18n()
 
   // Only values the filters offer reach the API; anything else is dropped
   const type = LISTING_TYPES.find((t) => t.id === param(params, 'type'))?.id as
@@ -107,15 +112,17 @@ export default async function PropertiesPage({
     limit: PAGE_SIZE,
   })
 
-  const typeTab = LISTING_TYPES.find((t) => t.id === type)?.tab
-  const heading = typeTab ? `عقارات ${typeTab}` : 'كل العقارات'
+  const heading = type
+    ? t(`listing.headingType.${type}`)
+    : t('listing.headingAll')
+  const price = (value: string) => formatNumber(Number(value))
 
   // One chip per applied filter; its link is this search without it
   const hrefWithout = (changes: Partial<typeof filters>) =>
     hrefWith('/properties', { ...filters, ...display, ...changes })
   const chips: FilterChip[] = [
     ...governorateIds.map((id) => ({
-      label: GOVERNORATES.find((g) => g.id === id)!.label,
+      label: term(GOVERNORATES.find((g) => g.id === id)!.label),
       href: hrefWithout({
         governorateId: without(governorateIds, id),
         // Its areas go with it
@@ -126,17 +133,17 @@ export default async function PropertiesPage({
       }),
     })),
     ...areaIds.map((id) => ({
-      label: areaOptions.find((area) => area.id === id)!.label,
+      label: term(areaOptions.find((area) => area.id === id)!.label),
       href: hrefWithout({ areaId: without(areaIds, id) }),
     })),
     ...categories.map((id) => ({
-      label: categoryOptions.find((c) => c.id === id)!.label,
+      label: term(categoryOptions.find((c) => c.id === id)!.label),
       href: hrefWithout({ category: without(categories, id) }),
     })),
     ...(requestYear
       ? [
           {
-            label: `طلب ${requestYear}`,
+            label: t('listing.chipRequestYear', { year: requestYear }),
             href: hrefWithout({ requestYear: undefined }),
           },
         ]
@@ -144,7 +151,7 @@ export default async function PropertiesPage({
     ...(requiredYear
       ? [
           {
-            label: `المطلوبة ${requiredYear}`,
+            label: t('listing.chipRequiredYear', { year: requiredYear }),
             href: hrefWithout({ requiredYear: undefined }),
           },
         ]
@@ -152,7 +159,7 @@ export default async function PropertiesPage({
     ...(minPrice
       ? [
           {
-            label: `من ${formatNumber(Number(minPrice))} د.ك`,
+            label: t('listing.chipMinPrice', { value: price(minPrice) }),
             href: hrefWithout({ minPrice: undefined }),
           },
         ]
@@ -160,7 +167,7 @@ export default async function PropertiesPage({
     ...(maxPrice
       ? [
           {
-            label: `إلى ${formatNumber(Number(maxPrice))} د.ك`,
+            label: t('listing.chipMaxPrice', { value: price(maxPrice) }),
             href: hrefWithout({ maxPrice: undefined }),
           },
         ]
@@ -169,7 +176,7 @@ export default async function PropertiesPage({
 
   return (
     <>
-      <PageHeader title="العقارات" />
+      <PageHeader title={t('listing.properties')} />
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-5 px-5 pb-24 lg:flex-row">
         <PropertyFilters
           values={{
@@ -196,7 +203,9 @@ export default async function PropertiesPage({
             chips={chips}
             // The listing type stays: it is the page's heading, not a chip
             clearHref={hrefWith('/properties', { type, ...display })}
-            countLabel={`${formatNumber(meta.total)} عقار`}
+            countLabel={t('listing.propertiesCount', {
+              count: formatNumber(meta.total),
+            })}
           />
 
           {view === 'map' ? (
@@ -227,7 +236,7 @@ export default async function PropertiesPage({
               ))}
             </div>
           ) : (
-            <EmptyResults message="لا توجد عقارات مطابقة لبحثك. جرّب تغيير خيارات التصفية." />
+            <EmptyResults message={t('listing.noProperties')} />
           )}
 
           {view !== 'map' && (

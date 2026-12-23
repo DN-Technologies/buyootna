@@ -604,8 +604,8 @@ export const landing: DocSection = {
       },
       priority: "P1",
       story: {
-        en: "Languages plan, phase 6. The Arabic site keeps every address it had (/properties, /properties/<id>, shared links, /.well-known/* for the app links, /property/<id> → /properties/<id>); /ar/... typed in goes back to the plain address. English lives under /en/... with lang=\"en\" and left-to-right layout, and is served only where the server has LANDING_ENGLISH=on, which is the dev server (deploy/dev/docker-compose.yml). Without it (production) /en is a 404 as before and no switch shows. With it, the nav (and the phone menu) shows «English» on Arabic pages and «العربية» on English ones, opening the same page with the same filters; responses carry hreflang alternates (ar, en, x-default). Data labels (governorates, areas, categories, specialties, listing types) show in English; names and descriptions people typed stay as written. The site asks the API in the page's language (X-App-Language). Slice 1: the frame (nav, menus, guest drawer, sign-in prompt, page header, footer, page not found), the home page, the cards and the account-type dialog. The listing, detail, sign-in and account pages are still Arabic under /en until their slices land. A page no address matches now shows the site's own «الصفحة غير موجودة» page (still a 404) instead of Next's plain one.",
-        ar: "خطة اللغات، المرحلة 6. يحتفظ الموقع العربي بكل عناوينه (/properties و/properties/<id> والروابط المشارَكة و/.well-known/* لروابط التطبيق و/property/<id> ← /properties/<id>)؛ وكتابة /ar/... تعيد إلى العنوان العادي. الإنجليزية تحت /en/... بـ lang=\"en\" واتجاه من اليسار لليمين، ولا تُعرض إلا حيث يكون LANDING_ENGLISH=on على الخادم، وهو خادم التطوير (deploy/dev/docker-compose.yml). وبدونه (الإنتاج) يبقى /en صفحة 404 كما كان ولا يظهر زر اللغة. ومعه يعرض شريط التنقل (وقائمة الهاتف) «English» في الصفحات العربية و«العربية» في الإنجليزية، ويفتح الصفحة نفسها بالفلاتر نفسها؛ وتحمل الاستجابات روابط hreflang البديلة (ar وen وx-default). تظهر أسماء البيانات (المحافظات والمناطق والأنواع والتخصصات ونوع الإعلان) بالإنجليزية؛ والأسماء والأوصاف التي كتبها الناس تبقى كما كُتبت. ويطلب الموقع من الـ API بلغة الصفحة (X-App-Language). الشريحة 1: الإطار (شريط التنقل والقوائم وقائمة الضيف ونافذة تسجيل الحساب وترويسة الصفحة والتذييل وصفحة غير موجودة) والصفحة الرئيسية والبطاقات ونافذة نوع الحساب. صفحات القوائم والتفاصيل والدخول والحساب تبقى عربية تحت /en حتى تصل شرائحها. والعنوان الذي لا تطابقه صفحة يعرض الآن صفحة «الصفحة غير موجودة» الخاصة بالموقع (ولا يزال 404) بدل صفحة Next العادية.",
+        en: "Languages plan, phase 6. The Arabic site keeps every address it had (/properties, /properties/<id>, shared links, /.well-known/* for the app links, /property/<id> → /properties/<id>); /ar/... typed in goes back to the plain address. English lives under /en/... with lang=\"en\" and left-to-right layout, and is served only where the server has LANDING_ENGLISH=on, which is the dev server (deploy/dev/docker-compose.yml). Without it (production) /en is a 404 as before and no switch shows. With it, the nav (and the phone menu) shows «English» on Arabic pages and «العربية» on English ones, opening the same page with the same filters; responses carry hreflang alternates (ar, en, x-default). Data labels (governorates, areas, categories, specialties, listing types) show in English; names and descriptions people typed stay as written. The site asks the API in the page's language (X-App-Language). Slice 1: the frame (nav, menus, guest drawer, sign-in prompt, page header, footer, page not found), the home page, the cards and the account-type dialog. Slice 2: /properties (filters, sort, list and map views), /companies, /offices, an ad's page, a company's and an office's page (working hours in English), a shared reel and a public invoice. The sign-in and account pages are still Arabic under /en until slice 3. A page no address matches now shows the site's own «الصفحة غير موجودة» page (still a 404) instead of Next's plain one.",
+        ar: "خطة اللغات، المرحلة 6. يحتفظ الموقع العربي بكل عناوينه (/properties و/properties/<id> والروابط المشارَكة و/.well-known/* لروابط التطبيق و/property/<id> ← /properties/<id>)؛ وكتابة /ar/... تعيد إلى العنوان العادي. الإنجليزية تحت /en/... بـ lang=\"en\" واتجاه من اليسار لليمين، ولا تُعرض إلا حيث يكون LANDING_ENGLISH=on على الخادم، وهو خادم التطوير (deploy/dev/docker-compose.yml). وبدونه (الإنتاج) يبقى /en صفحة 404 كما كان ولا يظهر زر اللغة. ومعه يعرض شريط التنقل (وقائمة الهاتف) «English» في الصفحات العربية و«العربية» في الإنجليزية، ويفتح الصفحة نفسها بالفلاتر نفسها؛ وتحمل الاستجابات روابط hreflang البديلة (ar وen وx-default). تظهر أسماء البيانات (المحافظات والمناطق والأنواع والتخصصات ونوع الإعلان) بالإنجليزية؛ والأسماء والأوصاف التي كتبها الناس تبقى كما كُتبت. ويطلب الموقع من الـ API بلغة الصفحة (X-App-Language). الشريحة 1: الإطار (شريط التنقل والقوائم وقائمة الضيف ونافذة تسجيل الحساب وترويسة الصفحة والتذييل وصفحة غير موجودة) والصفحة الرئيسية والبطاقات ونافذة نوع الحساب. الشريحة 2: /properties (الفلاتر والترتيب وعرض القائمة والخريطة) و/companies و/offices وصفحة الإعلان وصفحة الشركة والمكتب (مواعيد العمل بالإنجليزية) والريلز المشارَك والفاتورة العامة. صفحات الدخول والحساب تبقى عربية تحت /en حتى الشريحة 3. والعنوان الذي لا تطابقه صفحة يعرض الآن صفحة «الصفحة غير موجودة» الخاصة بالموقع (ولا يزال 404) بدل صفحة Next العادية.",
       },
       acceptanceCriteria: {
         en: [
@@ -614,6 +614,7 @@ export const landing: DocSection = {
           "Dev server: /en has lang=\"en\" dir=\"ltr\"; the nav, menus, home sections, cards, footer and dialogs are in English and laid out left to right (menus open from the left, breadcrumb and pager arrows point right, carousels scroll the right way).",
           "Dev server: «English» on an Arabic page opens the same page and filters under /en; «العربية» comes back; links and searches made on an English page stay in English.",
           "Dev server: the search box's governorates, areas, types, specialties and service types show in English and still find the same ads and companies as in Arabic.",
+          "Dev server: /en/properties filters, chips, sort menu, map pins and pin card, an ad's page (title such as «Villa for sale in Riggae», facts, map, advertiser), /en/companies, /en/offices and their profile pages read in English; the Arabic pages read exactly as before.",
         ],
         ar: [
           "الإنتاج (بلا LANDING_ENGLISH): كل صفحة عربية تبدو وتُقرأ كما كانت؛ و/en و/en/properties صفحة 404؛ ولا يظهر زر «English».",
@@ -621,6 +622,7 @@ export const landing: DocSection = {
           "خادم التطوير: /en فيه lang=\"en\" dir=\"ltr\"؛ وشريط التنقل والقوائم وأقسام الرئيسية والبطاقات والتذييل والنوافذ بالإنجليزية ومن اليسار لليمين (القوائم تفتح من اليسار، وأسهم المسار والصفحات تشير لليمين، والشرائح تتحرك بالاتجاه الصحيح).",
           "خادم التطوير: «English» في صفحة عربية يفتح الصفحة والفلاتر نفسها تحت /en؛ و«العربية» تعيد؛ والروابط والبحث من صفحة إنجليزية تبقى بالإنجليزية.",
           "خادم التطوير: محافظات ومناطق وأنواع وتخصصات وأنواع خدمات مربع البحث بالإنجليزية، وتجد الإعلانات والشركات نفسها كما في العربية.",
+          "خادم التطوير: فلاتر /en/properties وشرائحها وقائمة الترتيب ودبابيس الخريطة وبطاقتها، وصفحة الإعلان (عنوان مثل «Villa for sale in Riggae» والتفاصيل والخريطة والمعلن)، و/en/companies و/en/offices وصفحاتها تُقرأ بالإنجليزية؛ والصفحات العربية كما كانت تماماً.",
         ],
       },
       testScenarios: {
@@ -628,14 +630,16 @@ export const landing: DocSection = {
           "On production (or a local build without LANDING_ENGLISH) open /, /properties and an ad, then /en: 404.",
           "On dev.buyootna.com open / and press «English»; go through the home page, open the search panels, pick a governorate and area, search; open the guest drawer and the sign-in prompt; press «العربية».",
           "At phone width open the menu on /en: the links, the actions and «العربية» are in English order.",
+          "On /en/properties pick Exchange, a governorate and a price, change the sort, switch to list and map, open a pin and the ad; open a company and an office page.",
         ],
         ar: [
           "على الإنتاج (أو نسخة محلية بلا LANDING_ENGLISH) افتح / و/properties وإعلاناً، ثم /en: صفحة 404.",
           "على dev.buyootna.com افتح / واضغط «English»؛ تصفّح الرئيسية، وافتح لوحات البحث، واختر محافظة ومنطقة، وابحث؛ وافتح قائمة الضيف ونافذة تسجيل الحساب؛ ثم اضغط «العربية».",
           "بعرض الهاتف افتح القائمة في /en: الروابط والإجراءات و«العربية» بترتيب إنجليزي.",
+          "في /en/properties اختر البدل ومحافظة وسعراً، وغيّر الترتيب، وبدّل إلى القائمة والخريطة، وافتح دبوساً والإعلان؛ وافتح صفحة شركة ومكتب.",
         ],
       },
-      updatedIn: "feat/i18n-landing",
+      updatedIn: "feat/i18n-landing-2",
     },
   ],
 };

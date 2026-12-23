@@ -1,4 +1,19 @@
 {
   "title": "Buyootna — Kuwait's leading platform for property and services",
-  "description": "The Buyootna app lets you find property for sale, rent or exchange in Kuwait, and browse and request maintenance and contracting services from approved companies."
+  "description": "The Buyootna app lets you find property for sale, rent or exchange in Kuwait, and browse and request maintenance and contracting services from approved companies.",
+  "properties": "Properties — Buyootna",
+  "propertiesText": "Browse property for sale, rent and exchange in Kuwait.",
+  "companies": "Service companies — Buyootna",
+  "companiesText": "Discover contracting, finishing, maintenance and property service companies in Kuwait.",
+  "offices": "Real estate offices — Buyootna",
+  "officesText": "Browse approved real estate offices in Kuwait and get in touch.",
+  "titled": "{{title}} — Buyootna",
+  "adMissing": "Ad not found — Buyootna",
+  "companyMissing": "Company not found — Buyootna",
+  "officeMissing": "Office not found — Buyootna",
+  "reelMissing": "Video not found — Buyootna",
+  "reel": "A video from {{name}} — Buyootna",
+  "reelText": "Watch this video from {{name}} on Buyootna",
+  "profileText": "Follow {{name}} ({{role}}) on Buyootna",
+  "invoice": "Invoice — Buyootna"
 }

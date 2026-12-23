@@ -2,9 +2,10 @@
 
 import { Check } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from '@/i18n/navigation'
 import { useState, useTransition, type ReactNode } from 'react'
 
+import { useT, useTerm } from '@/i18n/client'
+import { useRouter } from '@/i18n/navigation'
 import { categoriesFor, LISTING_TYPES } from '@/lib/categories'
 import { AREAS, GOVERNORATES } from '@/lib/locations'
 import { hrefWith } from '@/lib/searchParams'
@@ -29,12 +30,6 @@ interface PropertyFiltersProps {
   view?: string
 }
 
-// The sidebar's wording for the listing types
-const TYPE_LABELS: Record<ListingType, string> = {
-  SALE: 'البيع',
-  RENT: 'الايجار',
-  EXCHANGE: 'البدل',
-}
 
 /** A titled group of options that folds away. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -154,7 +149,7 @@ const toggled = (list: string[], id: string) =>
   list.includes(id) ? list.filter((value) => value !== id) : [...list, id]
 
 /**
- * "التصفية حسب": the listing page's filters. Every change is applied at once
+ * "Filter by": the listing page's filters. Every change is applied at once
  * by moving to the URL that carries it, so the results stay linkable.
  */
 export default function PropertyFilters({
@@ -162,6 +157,8 @@ export default function PropertyFilters({
   sort,
   view,
 }: PropertyFiltersProps) {
+  const t = useT()
+  const term = useTerm()
   const router = useRouter()
   const [pending, startTransition] = useTransition()
   // On small screens the panel starts folded under a button
@@ -204,7 +201,7 @@ export default function PropertyFilters({
 
   return (
     <aside
-      aria-label="التصفية"
+      aria-label={t('listing.filters')}
       className={`w-full shrink-0 rounded-lg border border-line bg-white px-5 py-4 transition lg:w-73.75 ${
         pending ? 'opacity-60' : ''
       }`}
@@ -214,11 +211,11 @@ export default function PropertyFilters({
           type="button"
           aria-expanded={shown}
           onClick={() => setShown((value) => !value)}
-          className="flex-1 text-right text-base leading-[1.2] font-semibold text-ink lg:pointer-events-none"
+          className="flex-1 text-start text-base leading-[1.2] font-semibold text-ink lg:pointer-events-none"
         >
-          التصفية حسب
+          {t('listing.filterBy')}
           {activeCount > 0 && (
-            <span className="mr-2 text-sm font-medium text-muted lg:hidden">
+            <span className="ms-2 text-sm font-medium text-muted lg:hidden">
               ({activeCount})
             </span>
           )}
@@ -230,13 +227,13 @@ export default function PropertyFilters({
           shown ? 'flex' : 'hidden'
         }`}
       >
-        <Section title="النوع">
-          <div role="radiogroup" aria-label="النوع">
+        <Section title={t('listing.type')}>
+          <div role="radiogroup" aria-label={t('listing.type')}>
             {LISTING_TYPES.map((type) => (
               <Option
                 key={type.id}
                 radio
-                label={TYPE_LABELS[type.id]}
+                label={t(`listing.typeLabels.${type.id}`)}
                 checked={values.type === type.id}
                 onToggle={() =>
                   apply({
@@ -249,11 +246,11 @@ export default function PropertyFilters({
           </div>
         </Section>
 
-        <Section title="المحافظة">
+        <Section title={t('home.search.governorate')}>
           {GOVERNORATES.map((governorate) => (
             <Option
               key={governorate.id}
-              label={governorate.label}
+              label={term(governorate.label)}
               checked={values.governorateIds.includes(governorate.id)}
               onToggle={() =>
                 apply({
@@ -268,13 +265,13 @@ export default function PropertyFilters({
           ))}
         </Section>
 
-        <Section title="المنطقة">
+        <Section title={t('home.search.area')}>
           {areaOptions.length > 0 ? (
             <div className="panel-scroll max-h-60 overflow-y-auto">
               {areaOptions.map((area) => (
                 <Option
                   key={area.id}
-                  label={area.label}
+                  label={term(area.label)}
                   checked={values.areaIds.includes(area.id)}
                   onToggle={() =>
                     apply({
@@ -287,16 +284,16 @@ export default function PropertyFilters({
             </div>
           ) : (
             <p className="px-1 py-2 text-sm font-medium text-muted">
-              اختر المحافظة أولاً لعرض مناطقها.
+              {t('home.search.pickGovernorateFirst')}
             </p>
           )}
         </Section>
 
-        <Section title="الفئة">
+        <Section title={t('listing.category')}>
           {categoriesFor(values.type).map((category) => (
             <Option
               key={category.id}
-              label={category.label}
+              label={term(category.label)}
               checked={values.categories.includes(category.id)}
               onToggle={() =>
                 apply({
@@ -309,22 +306,22 @@ export default function PropertyFilters({
         </Section>
 
         {values.type === 'EXCHANGE' && (
-          <Section title="السنة">
+          <Section title={t('listing.year')}>
             <div
               key={`${values.requestYear ?? ''}-${values.requiredYear ?? ''}`}
               className="flex items-center gap-2 pt-1"
             >
               <NumberInput
-                label="سنة الطلب"
-                placeholder="الطلب"
+                label={t('listing.requestYear')}
+                placeholder={t('listing.requestYearShort')}
                 value={values.requestYear ?? ''}
                 onCommit={(year) =>
                   apply({ ...values, requestYear: asYear(year) })
                 }
               />
               <NumberInput
-                label="السنة المطلوبة"
-                placeholder="المطلوبة"
+                label={t('listing.requiredYear')}
+                placeholder={t('listing.requiredYearShort')}
                 value={values.requiredYear ?? ''}
                 onCommit={(year) =>
                   apply({ ...values, requiredYear: asYear(year) })
@@ -334,23 +331,23 @@ export default function PropertyFilters({
           </Section>
         )}
 
-        <Section title="السعر">
+        <Section title={t('home.search.price')}>
           {/* Remount with the URL so a cleared filter empties the boxes */}
           <div
             key={`${values.minPrice ?? ''}-${values.maxPrice ?? ''}`}
             className="flex items-center gap-2 pt-1"
           >
             <NumberInput
-              label="السعر من"
-              placeholder="من"
+              label={t('home.search.priceMinAria')}
+              placeholder={t('listing.from')}
               value={values.minPrice ?? ''}
               onCommit={(minPrice) =>
                 apply({ ...values, minPrice: minPrice || undefined })
               }
             />
             <NumberInput
-              label="السعر إلى"
-              placeholder="إلى"
+              label={t('home.search.priceMaxAria')}
+              placeholder={t('listing.to')}
               value={values.maxPrice ?? ''}
               onCommit={(maxPrice) =>
                 apply({ ...values, maxPrice: maxPrice || undefined })

@@ -10,6 +10,11 @@ import arHome from './ar/home.json'
 import arLayout from './ar/layout.json'
 import arLists from './ar/lists.json'
 import arMeta from './ar/meta.json'
+import arInvoice from './ar/invoice.json'
+import arReel from './ar/reel.json'
+import arProfile from './ar/profile.json'
+import arProperty from './ar/property.json'
+import arListing from './ar/listing.json'
 import enAccountType from './en/accountType.json'
 import enCards from './en/cards.json'
 import enCommon from './en/common.json'
@@ -17,6 +22,11 @@ import enHome from './en/home.json'
 import enLayout from './en/layout.json'
 import enLists from './en/lists.json'
 import enMeta from './en/meta.json'
+import enInvoice from './en/invoice.json'
+import enReel from './en/reel.json'
+import enProfile from './en/profile.json'
+import enProperty from './en/property.json'
+import enListing from './en/listing.json'
 
 const ar = {
   accountType: arAccountType,
@@ -26,6 +36,11 @@ const ar = {
   layout: arLayout,
   lists: arLists,
   meta: arMeta,
+  invoice: arInvoice,
+  reel: arReel,
+  profile: arProfile,
+  property: arProperty,
+  listing: arListing,
 }
 
 export type Messages = typeof ar
@@ -38,6 +53,11 @@ const en: Messages = {
   layout: enLayout,
   lists: enLists,
   meta: enMeta,
+  invoice: enInvoice,
+  reel: enReel,
+  profile: enProfile,
+  property: enProperty,
+  listing: enListing,
 }
 
 export const MESSAGES: Record<Locale, Messages> = { ar, en }

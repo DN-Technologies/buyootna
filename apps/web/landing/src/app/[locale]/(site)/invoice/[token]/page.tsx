@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { getT } from '@/i18n/server'
+import type { Translate } from '@/i18n/translate'
 import { getPublicInvoice, type PublicInvoice } from '@/lib/data'
 import { formatNumber } from '@/lib/format'
 
@@ -11,54 +13,43 @@ interface PageProps {
 }
 
 // Personal: never in search results, never shown as a link preview
-export const metadata: Metadata = {
-  title: 'فاتورة — بيوتنا',
-  robots: { index: false, follow: false, nocache: true },
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT()
+  return {
+    title: t('meta.invoice'),
+    robots: { index: false, follow: false, nocache: true },
+  }
 }
 
-const MONTHS = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
-]
-
 /** "5 مايو 2026", in Kuwait time and English digits (as in the app). */
-function day(iso: string | null): string | null {
+function day(iso: string | null, t: Translate): string | null {
   if (!iso) return null
   const d = new Date(new Date(iso).getTime() + 3 * 3_600_000)
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+  const month = t(`invoice.months.m${d.getUTCMonth() + 1}`)
+  return `${d.getUTCDate()} ${month} ${d.getUTCFullYear()}`
 }
 
 /** "1,300.000 د.ك" — the number first (owner). */
-const money = (value: number) => `${formatNumber(Number(value.toFixed(3)))} د.ك`
+const money = (value: number, t: Translate) =>
+  t('property.money', { value: formatNumber(Number(value.toFixed(3))) })
 
-function warranty(value: string | null): string | null {
+function warranty(value: string | null, t: Translate): string | null {
   const text = value?.trim()
   if (!text) return null
   const n = Number(text)
   if (!Number.isFinite(n)) return text
-  if (n === 1) return 'شهر واحد'
-  if (n === 2) return 'شهران'
-  return n >= 3 && n <= 10 ? `${n} أشهر` : `${n} شهراً`
+  if (n === 1) return t('invoice.warrantyOne')
+  if (n === 2) return t('invoice.warrantyTwo')
+  return t(n >= 3 && n <= 10 ? 'invoice.warrantyFew' : 'invoice.warrantyMany', {
+    n,
+  })
 }
 
-const STATUS: Record<
-  PublicInvoice['paymentStatus'],
-  { label: string; tone: string }
-> = {
-  PAID: { label: 'مدفوعة', tone: 'bg-[#E1EFEC] text-[#15A72B]' },
-  PENDING: { label: 'بانتظار الدفع', tone: 'bg-[#FFF5BA] text-[#B97500]' },
-  OVERDUE: { label: 'متأخرة', tone: 'bg-[#FDECEC] text-[#9C1E28]' },
-  CANCELLED: { label: 'ملغاة', tone: 'bg-[#FDECEC] text-[#9C1E28]' },
+const STATUS_TONES: Record<PublicInvoice['paymentStatus'], string> = {
+  PAID: 'bg-[#E1EFEC] text-[#15A72B]',
+  PENDING: 'bg-[#FFF5BA] text-[#B97500]',
+  OVERDUE: 'bg-[#FDECEC] text-[#9C1E28]',
+  CANCELLED: 'bg-[#FDECEC] text-[#9C1E28]',
 }
 
 function Line({ label, value }: { label: string; value?: string | null }) {
@@ -81,7 +72,11 @@ export default async function PublicInvoicePage({ params }: PageProps) {
   const invoice = await getPublicInvoice((await params).token)
   if (!invoice) notFound()
 
-  const status = STATUS[invoice.paymentStatus]
+  const t = await getT()
+  const status = {
+    label: t(`invoice.status.${invoice.paymentStatus}`),
+    tone: STATUS_TONES[invoice.paymentStatus],
+  }
   const company = invoice.company
 
   return (
@@ -91,7 +86,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
           data-testid="invoice-cancelled"
           className="mb-4 rounded-lg bg-[#FDECEC] py-3 text-center font-bold text-[#9C1E28]"
         >
-          ألغت الشركة هذه الفاتورة
+          {t('invoice.cancelled')}
         </p>
       )}
 
@@ -123,7 +118,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
               </p>
             )}
             <p className="text-xs text-white/70">
-              تم إصدار الفاتورة عبر منصة بيوتنا | Buyootna
+              {t('invoice.issuedVia')}
             </p>
           </div>
           <span
@@ -135,25 +130,25 @@ export default async function PublicInvoicePage({ params }: PageProps) {
 
         <section className="grid gap-x-8 border-b border-line px-6 py-5 md:grid-cols-2">
           <div>
-            <Line label="رقم الفاتورة" value={invoice.invoiceNo} />
-            <Line label="تاريخ الإصدار" value={day(invoice.issueDate)} />
-            <Line label="تاريخ الاستحقاق" value={day(invoice.dueDate)} />
-            <Line label="تاريخ الدفع" value={day(invoice.paidAt)} />
+            <Line label={t('invoice.number')} value={invoice.invoiceNo} />
+            <Line label={t('invoice.issued')} value={day(invoice.issueDate, t)} />
+            <Line label={t('invoice.due')} value={day(invoice.dueDate, t)} />
+            <Line label={t('invoice.paid')} value={day(invoice.paidAt, t)} />
           </div>
           <div>
-            <Line label="اسم العميل" value={invoice.clientName} />
-            <Line label="نوع العميل" value={invoice.clientType} />
-            <Line label="الموقع" value={invoice.clientLocation} />
-            <Line label="رقم العميل" value={invoice.clientNo} />
+            <Line label={t('invoice.client')} value={invoice.clientName} />
+            <Line label={t('invoice.clientType')} value={invoice.clientType} />
+            <Line label={t('invoice.location')} value={invoice.clientLocation} />
+            <Line label={t('invoice.clientNo')} value={invoice.clientNo} />
           </div>
         </section>
 
         <section className="border-b border-line px-6 py-4">
-          <Line label="الخدمة الرئيسية" value={invoice.title} />
-          <Line label="المشروع" value={invoice.project} />
+          <Line label={t('invoice.service')} value={invoice.title} />
+          <Line label={t('invoice.project')} value={invoice.project} />
           <Line
-            label="مدة كفالة الخدمة"
-            value={warranty(invoice.warrantyMonths)}
+            label={t('invoice.warranty')}
+            value={warranty(invoice.warrantyMonths, t)}
           />
         </section>
 
@@ -162,11 +157,13 @@ export default async function PublicInvoicePage({ params }: PageProps) {
             <thead>
               <tr className="bg-surface text-muted">
                 <th className="rounded-s-lg px-3 py-2 text-start font-semibold">
-                  وصف الخدمة
+                  {t('invoice.item')}
                 </th>
-                <th className="px-3 py-2 text-center font-semibold">الكمية</th>
+                <th className="px-3 py-2 text-center font-semibold">
+                  {t('invoice.qty')}
+                </th>
                 <th className="rounded-e-lg px-3 py-2 text-end font-semibold">
-                  المبلغ
+                  {t('invoice.amount')}
                 </th>
               </tr>
             </thead>
@@ -178,7 +175,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
                     {String(item.qty).padStart(2, '0')}
                   </td>
                   <td className="px-3 py-3 text-end font-semibold whitespace-nowrap text-ink">
-                    {money(item.price * item.qty)}
+                    {money(item.price * item.qty, t)}
                   </td>
                 </tr>
               ))}
@@ -187,23 +184,23 @@ export default async function PublicInvoicePage({ params }: PageProps) {
 
           <div className="mt-4 space-y-1 border-t border-line pt-4">
             {invoice.discount > 0 && (
-              <Line label="الخصم" value={money(invoice.discount)} />
+              <Line label={t('invoice.discount')} value={money(invoice.discount, t)} />
             )}
             <div className="flex justify-between py-1.5">
-              <span className="font-bold text-ink">الإجمالي المستحق</span>
+              <span className="font-bold text-ink">{t('invoice.total')}</span>
               <span
                 data-testid="invoice-total"
                 className="text-lg font-bold text-brand"
               >
-                {money(invoice.total)}
+                {money(invoice.total, t)}
               </span>
             </div>
           </div>
         </section>
 
         <footer className="bg-surface px-6 py-4 text-center text-xs text-muted">
-          <p className="font-bold text-brand">بيوتنا | Buyootna</p>
-          <p>منصة تجمع العقار والخدمات والفرص في مكان واحد.</p>
+          <p className="font-bold text-brand">{t('invoice.brand')}</p>
+          <p>{t('invoice.tagline')}</p>
         </footer>
       </article>
 
