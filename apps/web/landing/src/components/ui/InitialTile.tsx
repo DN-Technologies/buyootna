@@ -1,3 +1,7 @@
+'use client'
+
+import { useT } from '@/i18n/client'
+
 // Stand-in for a missing logo: the name's first letter on a coloured tile
 const COLORS = [
   '#065F46',
@@ -17,7 +21,8 @@ export default function InitialTile({
   size: number
   className?: string
 }) {
-  const letter = name.trim().charAt(0) || 'ب'
+  const t = useT()
+  const letter = name.trim().charAt(0) || t('common.initialFallback')
   const color = COLORS[(name.codePointAt(0) ?? 0) % COLORS.length]
   return (
     <div

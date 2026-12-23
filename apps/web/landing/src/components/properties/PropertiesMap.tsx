@@ -7,16 +7,14 @@ import 'leaflet/dist/leaflet.css'
 import type { DivIcon, LayerGroup, Map as LeafletMap } from 'leaflet'
 import { Building2, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import AccountAction from '@/components/ui/AccountAction'
+import { useT, useTerm } from '@/i18n/client'
+import { Link } from '@/i18n/navigation'
+import type { Translate } from '@/i18n/translate'
 import { api } from '@/lib/api'
-import {
-  CATEGORY_LABELS,
-  categoryFields,
-  LISTING_TYPES,
-} from '@/lib/categories'
+import { CATEGORY_LABELS, categoryFields } from '@/lib/categories'
 import { formatNumber } from '@/lib/format'
 import type { ListingType, PropertyDetails } from '@/lib/types'
 
@@ -54,27 +52,20 @@ const HOME_ZOOM = 10
 // Pins closer than this on screen are shown as one numbered circle
 const CLUSTER_PX = 70
 
-const EMPTY_TEXT: Record<string, string> = {
-  SALE: 'لا توجد عقارات للبيع في هذه المنطقة حالياً.',
-  RENT: 'لا توجد عقارات للايجار في هذه المنطقة حالياً.',
-  EXCHANGE: 'لا توجد عقارات للبدل في هذه المنطقة حالياً.',
-  ALL: 'لا توجد عقارات في هذه المنطقة حالياً.',
-}
-
 const EXCHANGE_ARROWS =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>'
 
-/** A price pill on a short stem, or "بدل" under its arrows for an exchange ad. */
-function pinHtml(pin: Pin, selected: boolean): string {
+/** A price pill on a short stem, or "Exchange" under its arrows for an exchange ad. */
+function pinHtml(pin: Pin, selected: boolean, t: Translate): string {
   const pill = selected
     ? 'background:#B98A45;color:#fff'
     : 'background:#fff;color:#111'
   const base = `display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font:600 13px Cairo,sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(33,37,41,.3);${pill}`
   if (pin.type === 'exchange') {
-    return `<div style="display:flex;flex-direction:column;align-items:center;color:#15304D;transform:translate(-50%,-100%)">${EXCHANGE_ARROWS}<span style="${base}">بدل</span></div>`
+    return `<div style="display:flex;flex-direction:column;align-items:center;color:#15304D;transform:translate(-50%,-100%)">${EXCHANGE_ARROWS}<span style="${base}">${t('listing.exchangePin')}</span></div>`
   }
   const dot = selected ? '#B98A45' : '#15304D'
-  return `<div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-6px)"><span style="width:8px;height:8px;border-radius:50%;background:${dot}"></span><span style="width:1.5px;height:8px;background:${dot}"></span><span dir="rtl" style="${base}">${pin.priceLabel ?? 'السعر غير معلن'}</span></div>`
+  return `<div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-6px)"><span style="width:8px;height:8px;border-radius:50%;background:${dot}"></span><span style="width:1.5px;height:8px;background:${dot}"></span><span dir="auto" style="${base}">${pin.priceLabel ?? t('cards.noPrice')}</span></div>`
 }
 
 const clusterHtml = (count: number) =>
@@ -88,24 +79,27 @@ function PinCard({
   property: PropertyDetails
   onClose: () => void
 }) {
-  const category = CATEGORY_LABELS[property.category] ?? 'عقار'
-  const deal = LISTING_TYPES.find((type) => type.id === property.type)?.tab
+  const t = useT()
+  const term = useTerm()
+  const category = term(
+    CATEGORY_LABELS[property.category] ?? t('property.genericCategory'),
+  )
+  const title = ['SALE', 'RENT', 'EXCHANGE'].includes(property.type)
+    ? t(`cards.dealTitle.${property.type}`, { category })
+    : category
   const counts = categoryFields(property.category)
 
   return (
     <div className="flex flex-col items-center gap-1.5">
       <button
         type="button"
-        aria-label="إغلاق"
+        aria-label={t('common.close')}
         onClick={onClose}
         className="flex h-6 w-6 items-center justify-center rounded-full bg-ink/80 text-sm leading-none text-white"
       >
         ×
       </button>
-      <div
-        dir="rtl"
-        className="flex w-85.75 max-w-[calc(100vw-56px)] overflow-hidden rounded-md bg-white shadow-[0_4px_12px_rgba(33,37,41,0.25)]"
-      >
+      <div className="flex w-85.75 max-w-[calc(100vw-56px)] overflow-hidden rounded-md bg-white shadow-[0_4px_12px_rgba(33,37,41,0.25)]">
         <Link
           href={`/properties/${property.id}`}
           className="relative w-29.25 shrink-0 bg-tag"
@@ -118,8 +112,8 @@ function PinCard({
             />
           )}
           {property.isFeatured && (
-            <span className="absolute top-2 right-2 flex h-5 items-center rounded-tl-[10px] rounded-tr-sm rounded-bl-[10px] bg-linear-to-l from-[#FF8D28] to-[#FACC15] px-2.5 text-xs text-ink">
-              مميز
+            <span className="absolute top-2 start-2 flex h-5 items-center rounded-se-[10px] rounded-ss-sm rounded-ee-[10px] bg-linear-to-l ltr:bg-linear-to-r from-[#FF8D28] to-[#FACC15] px-2.5 text-xs text-ink">
+              {t('cards.featured')}
             </span>
           )}
         </Link>
@@ -131,13 +125,20 @@ function PinCard({
                   <span className="text-xl leading-none font-semibold">
                     {formatNumber(property.price)}
                   </span>
-                  <span className="text-xs font-semibold">د.ك</span>
+                  <span className="text-xs font-semibold">
+                    {t('common.kwd')}
+                  </span>
                 </>
               ) : (
-                <span className="text-sm font-semibold">السعر غير معلن</span>
+                <span className="text-sm font-semibold">
+                  {t('cards.noPrice')}
+                </span>
               )}
             </p>
-            <AccountAction aria-label="أضف إلى المفضلة" className="shrink-0">
+            <AccountAction
+              aria-label={t('common.addToFavorites')}
+              className="shrink-0"
+            >
               <Image
                 src="/landing/detail-heart.svg"
                 alt=""
@@ -154,16 +155,18 @@ function PinCard({
               href={`/properties/${property.id}`}
               className="font-semibold hover:text-brand"
             >
-              {[category, deal].filter(Boolean).join(' ')}
+              {title}
             </Link>
             {!!property.areaSize && (
-              <span>• {formatNumber(property.areaSize)} م</span>
+              <span>
+                • {formatNumber(property.areaSize)} {t('listing.sqmShort')}
+              </span>
             )}
             {counts.rooms && !!property.beds && (
-              <span className="flex items-center gap-1 border-r border-line pr-2">
+              <span className="flex items-center gap-1 border-s border-line ps-2">
                 <Image
                   src="/landing/detail-bed.svg"
-                  alt="غرف"
+                  alt={t('listing.rooms')}
                   width={14}
                   height={14}
                   className="-scale-y-100"
@@ -172,10 +175,10 @@ function PinCard({
               </span>
             )}
             {counts.baths && !!property.baths && (
-              <span className="flex items-center gap-1 border-r border-line pr-2">
+              <span className="flex items-center gap-1 border-s border-line ps-2">
                 <Image
                   src="/landing/detail-bath.svg"
-                  alt="حمام"
+                  alt={t('listing.bath')}
                   width={14}
                   height={14}
                   className="-scale-y-100"
@@ -191,7 +194,7 @@ function PinCard({
               width={14}
               height={14}
             />
-            <span className="truncate">{property.location}</span>
+            <span className="truncate">{term(property.location)}</span>
           </p>
         </div>
       </div>
@@ -212,6 +215,7 @@ export default function PropertiesMap({
   // Back to the list
   closeHref: string
 }) {
+  const t = useT()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<LeafletMap | null>(null)
   const layer = useRef<LayerGroup | null>(null)
@@ -274,7 +278,7 @@ export default function PropertiesMap({
       if (group.length === 1) {
         const pin = group[0]
         L.marker([pin.lat, pin.lng], {
-          icon: icon(pinHtml(pin, pin.id === selectedId.current)),
+          icon: icon(pinHtml(pin, pin.id === selectedId.current, t)),
           keyboard: false,
         })
           .on('click', () => {
@@ -296,7 +300,7 @@ export default function PropertiesMap({
         )
         .addTo(layer.current)
     }
-  }, [choose])
+  }, [choose, t])
 
   /** Loads the pins inside the visible area. */
   const load = useCallback(async () => {
@@ -424,8 +428,8 @@ export default function PropertiesMap({
       <Link
         href={closeHref}
         scroll={false}
-        aria-label="إغلاق الخريطة"
-        className="absolute top-5 left-6 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-[0_1px_3px_rgba(33,37,41,0.3)]"
+        aria-label={t('listing.closeMap')}
+        className="absolute top-5 end-6 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-[0_1px_3px_rgba(33,37,41,0.3)]"
       >
         <Image src="/landing/modal-close.svg" alt="" width={24} height={24} />
       </Link>
@@ -433,19 +437,19 @@ export default function PropertiesMap({
       {empty && (
         <p
           role="status"
-          className="absolute top-6 right-6 z-10 flex max-w-[calc(100%-112px)] items-center gap-2 rounded-xl bg-surface px-4 py-3 text-[15px] font-medium text-ink shadow-[0_1px_3px_rgba(33,37,41,0.25)]"
+          className="absolute top-6 start-6 z-10 flex max-w-[calc(100%-112px)] items-center gap-2 rounded-xl bg-surface px-4 py-3 text-[15px] font-medium text-ink shadow-[0_1px_3px_rgba(33,37,41,0.25)]"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white">
             <Building2 className="h-4 w-4 text-brand" strokeWidth={1.5} />
           </span>
-          {EMPTY_TEXT[filters.type ?? 'ALL']}
+          {t(`listing.mapEmpty.${filters.type ?? 'ALL'}`)}
         </p>
       )}
 
-      <div className="absolute right-6 bottom-8 z-10 flex flex-col gap-2">
+      <div className="absolute start-6 bottom-8 z-10 flex flex-col gap-2">
         <button
           type="button"
-          aria-label="تكبير"
+          aria-label={t('listing.zoomIn')}
           onClick={() => map.current?.zoomIn()}
           className={zoomButton}
         >
@@ -453,7 +457,7 @@ export default function PropertiesMap({
         </button>
         <button
           type="button"
-          aria-label="تصغير"
+          aria-label={t('listing.zoomOut')}
           onClick={() => map.current?.zoomOut()}
           className={zoomButton}
         >

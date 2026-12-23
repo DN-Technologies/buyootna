@@ -90,7 +90,11 @@ const config: ExpoConfig = {
   // 1.8.0 (2026-12-04, Apple restored the developer account): story video
   // compression (bitrateControl) and reel links open the app. OTAs from main
   // now reach 1.8.0 binaries only; 1.7.0 installs keep their last OTA.
-  version: '1.8.0',
+  // 1.9.0 (2026-12-23): English. The iOS RTL plugin (withRtlFlags) stops
+  // forcing RTL once a language is saved, and the «اللغة» row needs runtime
+  // 1.9 or later (ENGLISH_MIN_RUNTIME). Once main is on 1.9.0, its OTAs
+  // reach 1.9.0 binaries only; 1.8.0 fixes go through hotfix/* until then.
+  version: '1.9.0',
   orientation: 'portrait',
   // Beta: the same logo over an orange «BETA» band, so testers never mix
   // it up with the real app (built from the production icons by

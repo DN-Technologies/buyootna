@@ -21,6 +21,7 @@ import {
   TYPE_FILTER_TO_BACKEND,
 } from '@/lib/report-labels'
 import { formatRelativeArabicTime } from '@/lib/admin-dashboard'
+import { REPORT_VIEWS, type ReportView } from '@/lib/admin-reports'
 import {
   ReportItem,
   ReportStats,
@@ -91,6 +92,7 @@ function toReportItem(row: AdminReportRow): ReportItem {
     createdAt: formatRelativeArabicTime(row.createdAt),
     priority: MAIN_PRIORITY_LABEL[row.priority],
     description: row.description || undefined,
+    sla: row.sla,
     ...reportedContent(row),
   }
 }
@@ -128,6 +130,11 @@ export function useReportsPage() {
   const [typeFilter, setTypeFilter] = useState<TypeFilterOption>('الكل')
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilterOption>('الكل')
   const [dateFilter, setDateFilter] = useState<DateFilterOption>('الكل')
+  // Saved queue view; the SLA emails link here with ?view=
+  const [view, setViewState] = useState<ReportView>(() => {
+    const v = searchParams.get('view')
+    return v && REPORT_VIEWS.includes(v as ReportView) ? (v as ReportView) : 'ALL'
+  })
 
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [currentPage, setCurrentPage] = useState(1)
@@ -163,6 +170,7 @@ export function useReportsPage() {
         targetType: typeMapping?.targetType,
         targetRole: typeMapping?.targetRole,
         dateFilter: dateFilter !== 'الكل' ? DATE_LABEL_TO_BACKEND[dateFilter] : undefined,
+        view: view !== 'ALL' ? view : undefined,
         page: currentPage,
         limit: 10,
       })
@@ -179,6 +187,7 @@ export function useReportsPage() {
     typeFilter,
     priorityFilter,
     dateFilter,
+    view,
     currentPage,
   ])
 
@@ -205,6 +214,10 @@ export function useReportsPage() {
 
   const handleSetSearchQuery = (query: string) => {
     setSearchQuery(query)
+    setCurrentPage(1)
+  }
+  const setView = (next: ReportView) => {
+    setViewState(next)
     setCurrentPage(1)
   }
   const handleSetStatusFilter = (status: StatusFilterOption) => {
@@ -364,6 +377,8 @@ export function useReportsPage() {
     setPriorityFilter: handleSetPriorityFilter,
     dateFilter,
     setDateFilter: handleSetDateFilter,
+    view,
+    setView,
     selectedIds,
     toggleSelectAll,
     toggleSelectRow,

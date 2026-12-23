@@ -2,6 +2,8 @@
 
 import { useEffect, type ReactNode } from 'react'
 
+import { useT } from '@/i18n/client'
+
 interface ModalProps {
   open: boolean
   // Omit to make the dialog one the visitor must answer
@@ -19,6 +21,7 @@ export default function Modal({
   className = '',
   children,
 }: ModalProps) {
+  const t = useT()
   useEffect(() => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -39,7 +42,7 @@ export default function Modal({
     <div className="fixed inset-0 z-60 flex items-center justify-center overflow-y-auto p-5">
       <button
         type="button"
-        aria-label="إغلاق"
+        aria-label={t('common.close')}
         tabIndex={-1}
         onClick={onClose}
         className="fixed inset-0 cursor-default bg-black/40"

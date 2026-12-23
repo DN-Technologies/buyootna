@@ -1,7 +1,8 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import SignupLink from '@/components/auth/SignupLink'
+import { Link } from '@/i18n/navigation'
+import { getT } from '@/i18n/server'
 import {
   CONTACT,
   LOGIN_PATH,
@@ -12,29 +13,29 @@ import {
 
 const COLUMNS = [
   {
-    title: 'استكشف',
+    title: 'layout.footer.explore',
     links: [
-      { label: 'الاعلانات العقارية', href: '/properties' },
-      { label: 'الشركات', href: '/companies' },
-      { label: 'المكاتب العقارية', href: '/offices' },
+      { label: 'layout.footer.propertyAds', href: '/properties' },
+      { label: 'layout.footer.companies', href: '/companies' },
+      { label: 'layout.footer.offices', href: '/offices' },
     ],
   },
   {
-    title: 'الحساب',
+    title: 'layout.footer.account',
     links: [
-      { label: 'تسجيل الدخول', href: LOGIN_PATH },
-      { label: 'إنشاء حساب', href: SIGNUP_PATH },
-      { label: 'المفضلة', href: '/favorites' },
+      { label: 'common.signIn', href: LOGIN_PATH },
+      { label: 'common.signUp', href: SIGNUP_PATH },
+      { label: 'layout.footer.favorites', href: '/favorites' },
     ],
   },
   {
-    title: 'المساعدة',
+    title: 'layout.footer.help',
     links: [
-      { label: 'سياسة الخصوصية', href: '/privacy' },
-      { label: 'الشروط والأحكام', href: '/terms' },
-      { label: 'سياسة الاسترجاع والاسترداد', href: '/refund-policy' },
-      { label: 'عن بيوتنا', href: '/about' },
-      { label: 'تواصل معنا', href: '/contact' },
+      { label: 'layout.drawer.privacy', href: '/privacy' },
+      { label: 'layout.drawer.terms', href: '/terms' },
+      { label: 'layout.drawer.refund', href: '/refund-policy' },
+      { label: 'layout.drawer.about', href: '/about' },
+      { label: 'layout.drawer.contact', href: '/contact' },
     ],
   },
 ]
@@ -57,7 +58,8 @@ const CONTACT_ROWS = [
   },
 ]
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const t = await getT()
   return (
     <footer>
       <div className="border-t border-white/10 bg-brand pt-16 pb-16 lg:pt-22.5 lg:pb-20.5">
@@ -65,16 +67,18 @@ export default function SiteFooter() {
           <div className="flex flex-col gap-5 lg:w-[320px] lg:shrink-0">
             <Image
               src="/landing/footer-logo.png"
-              alt="بيوتنا"
+              alt={t('common.brand')}
               width={82}
               height={56}
             />
             <p className="max-w-75.75 text-base font-medium leading-[1.3] text-white">
-              وكالة رقمية متكاملة متخصصة في بناء تجارب رقمية استثنائية تحقق
-              أهداف عملك وتتجاوز توقعاتك.
+              {t('layout.footer.about')}
             </p>
             <div className="flex items-center gap-3">
-              <a href={SOCIAL_LINKS.facebook} aria-label="فيسبوك">
+              <a
+                href={SOCIAL_LINKS.facebook}
+                aria-label={t('layout.footer.facebook')}
+              >
                 <Image
                   src="/landing/social-facebook.svg"
                   alt=""
@@ -84,7 +88,7 @@ export default function SiteFooter() {
               </a>
               <a
                 href={SOCIAL_LINKS.instagram}
-                aria-label="انستغرام"
+                aria-label={t('layout.footer.instagram')}
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D293D]"
               >
                 <Image
@@ -96,7 +100,7 @@ export default function SiteFooter() {
               </a>
               <a
                 href={SOCIAL_LINKS.x}
-                aria-label="إكس"
+                aria-label={t('layout.footer.x')}
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D293D]"
               >
                 <Image
@@ -113,21 +117,21 @@ export default function SiteFooter() {
             {COLUMNS.map((column) => (
               <div key={column.title} className="flex flex-col gap-3">
                 <h3 className="text-base font-bold text-white/90">
-                  {column.title}
+                  {t(column.title)}
                 </h3>
                 <ul className="flex flex-col gap-2.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       {link.href === SIGNUP_PATH ? (
                         <SignupLink className="block py-1 text-sm font-medium text-white/45 transition hover:text-white">
-                          {link.label}
+                          {t(link.label)}
                         </SignupLink>
                       ) : (
                         <Link
                           href={link.href}
                           className="block py-1 text-sm font-medium text-white/45 transition hover:text-white"
                         >
-                          {link.label}
+                          {t(link.label)}
                         </Link>
                       )}
                     </li>
@@ -137,7 +141,9 @@ export default function SiteFooter() {
             ))}
 
             <div className="flex flex-col gap-3">
-              <h3 className="text-base font-bold text-white/90">التواصل</h3>
+              <h3 className="text-base font-bold text-white/90">
+                {t('layout.footer.contactTitle')}
+              </h3>
               <ul className="flex flex-col gap-2.5">
                 {CONTACT_ROWS.map((row) => (
                   <li key={row.icon}>
@@ -160,9 +166,7 @@ export default function SiteFooter() {
 
       <div className="bg-white">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-5 py-4 sm:flex-row sm:justify-between">
-          <p className="text-sm text-muted">
-            © 2026 دار النخبة. جميع الحقوق محفوظة.
-          </p>
+          <p className="text-sm text-muted">{t('layout.footer.copyright')}</p>
           <div dir="ltr" className="flex items-center gap-3">
             <a
               href={STORE_LINKS.appStore}

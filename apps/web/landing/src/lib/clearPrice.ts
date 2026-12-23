@@ -30,5 +30,5 @@ export function qualifiesPrice(text?: string | null): boolean {
   return false
 }
 
-export const PRICE_QUALIFIER_MESSAGE =
-  'وفق قرار وزارة التجارة (ديسمبر 2024) يجب أن يكون السعر واضحاً ومحدداً، ولا يجوز إضافة كلمات مثل «حد» أو «سوم» أو «مراجعة» إليه. احذفها من تفاصيل الإعلان.'
+// The message key for that rule (Ministry of Commerce, December 2024)
+export const PRICE_QUALIFIER_MESSAGE = 'forms.priceQualifier'

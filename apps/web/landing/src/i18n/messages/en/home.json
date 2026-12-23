@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "title": "Your property future starts here",
+    "text": "Discover the properties, services and opportunities that suit your needs, with auctions and deals, all in one place."
+  },
+  "search": {
+    "kind": "Search for",
+    "properties": "Properties",
+    "services": "Services",
+    "listingType": "Ad type",
+    "providerType": "Provider type",
+    "companies": "Companies",
+    "offices": "Real estate offices",
+    "governorate": "Governorate",
+    "area": "Area",
+    "pickGovernorateFirst": "Choose a governorate first to see its areas.",
+    "category": "Type",
+    "price": "Price",
+    "specialty": "Specialty",
+    "serviceType": "Service type",
+    "submit": "Search",
+    "priceFrom": "From {{value}}",
+    "priceTo": "Up to {{value}}",
+    "clearAll": "Clear all",
+    "priceMinAria": "Price from",
+    "priceMaxAria": "Price to",
+    "priceMin": "Price (KWD) from",
+    "priceMax": "Price (KWD) to"
+  },
+  "nextSteps": {
+    "title": "Take your next step",
+    "text": "Post your ad, get alerts made for you, or ask for a quote that fits your needs, all easily through Buyootna.",
+    "adTitle": "Post your ad",
+    "adText": "Show your property to people looking for the right deal to buy, rent or exchange, and manage your ad with ease.",
+    "adAction": "Post your ad",
+    "alertTitle": "Create an alert",
+    "alertText": "Tell us what you're looking for and we'll help you follow the properties that match, so you reach the right opportunities.",
+    "alertAction": "Create an alert",
+    "quoteTitle": "Ask for a quote",
+    "quoteText": "Send your request to specialist companies and get the right offers for the service you need.",
+    "quoteAction": "Request a quote"
+  },
+  "explore": "Explore properties",
+  "latest": "Latest properties",
+  "listWithUs": {
+    "title": "List your property or service on Buyootna now",
+    "text": "Turn what you offer into new opportunities: show your property or service to an interested audience looking for the value you bring.",
+    "advertise": "Advertise your property",
+    "offerService": "Offer your service",
+    "photoAlt": "A modern house at sunset"
+  },
+  "companies": {
+    "title": "Discover service companies",
+    "empty": "No companies in this category yet"
+  },
+  "offices": "Real estate offices",
+  "app": {
+    "title": "Property made easier on the Buyootna app",
+    "text": "Download the Buyootna app for a faster, easier way to search for property, discover services, and follow your properties and customer messages wherever you are.",
+    "availableOn": "Get it on",
+    "availableOnApple": "Download on the",
+    "googlePlayAria": "Get it on Google Play",
+    "appStoreAria": "Download on the App Store"
+  },
+  "join": {
+    "title": "Join Buyootna and get started",
+    "text": "Create your free account for an easier way to discover properties, services, deals and auctions, and be part of a platform that brings all your property needs together in one place.",
+    "start": "Get started now"
+  }
+}
