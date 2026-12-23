@@ -86,7 +86,8 @@ describe('StoriesService: upload slots', () => {
     it("replaces the profile's older pending slot under the profile's lock", async () => {
       await service.createUpload(AUTHOR, dto, NOW);
       expect(prisma.story.updateMany).toHaveBeenCalledWith({
-        where: { identityId: AUTHOR, status: 'PENDING' },
+        // The owner's own pending upload (F1: a member's are their own)
+        where: { identityId: AUTHOR, status: 'PENDING', createdByUserId: null },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: NOW },
       });
       // lockKeys: SELECT pg_advisory_xact_lock(hashtext('story:<id>'))

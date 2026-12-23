@@ -81,6 +81,7 @@ model Identity {
   campaigns            Campaign[]                @relation("Campaigns")
   campaignViews        CampaignViewer[]          @relation("CampaignViewers")
   storyCollections     StoryCollection[]         @relation("StoryCollections")
+  teamMembers          BusinessMember[]          @relation("TeamOfBusiness")
   storyAudiences       StoryAudienceMember[]     @relation("StoryAudienceMemberships")
   storyEvents          StoryEvent[]              @relation("StoryEventActor")
   storyPollVotes       StoryPollVote[]           @relation("StoryPollVotes")

@@ -47,6 +47,8 @@ export default function SettingsScreen() {
   const settings = useUserSettings();
   // Business Stories D1: a customer's shares of their saved searches
   const storiesOn = useFeatureFlag('business-stories');
+  // Business Stories F1: the teams this account is in (invites too)
+  const teamOn = useFeatureFlag('bstories-team');
   const isCustomer = useAuthStore((state) => state.activeIdentity?.type === 'INDIVIDUAL');
   const handleDeleteAccount = useDeleteAccount();
   const languageChoice = useLanguageChoice();
@@ -102,6 +104,13 @@ export default function SettingsScreen() {
                   title={PREFS_TEXT.settingsRow}
                   onPress={() => router.push('/preference-shares' as never)}
                 />
+                {teamOn && (
+                  <MenuItem
+                    icon={ShowIcon}
+                    title={t('storyTeam.settingsRow')}
+                    onPress={() => router.push('/stories/memberships' as never)}
+                  />
+                )}
               </SettingsSection>
             )}
             <SupportSection

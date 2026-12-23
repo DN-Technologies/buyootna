@@ -89,6 +89,8 @@ export class StoriesPublishing {
     collection?: {
       create: (tx: Prisma.TransactionClient) => Promise<string>;
     },
+    // F1: a team member's upload; each person has their own pending one
+    byUserId?: string,
   ): Promise<StoryUploadSlotDto[]> {
     await assertCanPublish(this.prisma, identityId);
     // Cheap early answer; repeated under the lock below
@@ -113,7 +115,11 @@ export class StoriesPublishing {
       await lockKeys(tx, storyLockKey(identityId));
       await assertWithinLimits(tx, identityId, now, dtos.length);
       await tx.story.updateMany({
-        where: { identityId, status: 'PENDING' },
+        where: {
+          identityId,
+          status: 'PENDING',
+          createdByUserId: byUserId ?? null,
+        },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
       });
       const collectionId = collection ? await collection.create(tx) : null;
@@ -131,6 +137,7 @@ export class StoriesPublishing {
             posterSizeBytes: slot.poster?.sizeBytes ?? null,
             expiresAt: publishBefore,
             ...(collectionId ? { collectionId } : {}),
+            ...(byUserId ? { createdByUserId: byUserId } : {}),
             ...(target ?? {}),
           },
         });

@@ -1244,5 +1244,54 @@ export const businessStories: DocSection = {
       },
       updatedIn: "feat/bstories-f5-collections",
     },
+    {
+      id: "business-stories-team",
+      title: {
+        en: "F1 team stories: a business's owner lets other accounts post stories for it, checked on every request",
+        ar: "F1 فريق العمل: صاحب النشاط يسمح لحسابات أخرى بنشر قصص باسمه، بتحقق في كل طلب",
+      },
+      priority: "P2",
+      story: {
+        en: "Behind `business-stories` and its sub-flag `bstories-team` (off in production), both needed for the owner and the member. In the story studio, «فريق العمل» lets a company or office invite a Buyootna account by phone as «مدير» (posts photo stories as the business, deletes the ones they posted) or «محرر» (F2 adds drafts for review), change a role and remove someone. The invited person gets a notice and finds it in Settings › «فرق العمل التي أنا فيها», where they accept or decline, post for the business (manager) and leave. Members never get the business's account: they can't see its clients, chats, leads, campaigns, payments or settings, and their stories are always for everyone. Security review: docs/business-stories/f1-security-review.md.",
+        ar: "خلف `business-stories` ومفتاحه الفرعي `bstories-team` (مُطفأ في الإنتاج)، ويلزمان لصاحب النشاط وللعضو. في استوديو القصص، «فريق العمل» يتيح للشركة أو المكتب دعوة حساب في بيوتنا برقم الهاتف «مديراً» (ينشر قصصاً مصوّرة باسم النشاط ويحذف ما نشره) أو «محرراً» (يضيف F2 المسودات للمراجعة)، وتغيير الدور وإزالة العضو. يصل المدعوَّ إشعار ويجد الدعوة في الإعدادات › «فرق العمل التي أنا فيها»، فيقبل أو يرفض، وينشر باسم النشاط (المدير)، ويغادر. لا يحصل العضو على حساب النشاط: لا يرى عملاءه ولا محادثاته ولا العملاء المحتملين ولا الحملات ولا المدفوعات ولا الإعدادات، وقصصه دائماً للجميع. المراجعة الأمنية: docs/business-stories/f1-security-review.md.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Either flag off (for the caller): every `/business-stories/team` and `/business-stories/memberships` route is 404; the studio has no «فريق العمل» and Settings no «فرق العمل». Nothing else changes.",
+          "Only the owner, on its company or office persona, manages the team (403 otherwise); a member never acts on another business's members (404).",
+          "An invite gives the same answer whether or not the number has an account; a pending invite shows «+965 •••• 88», not a name. Own number 400; 10 members at most; 10 invites an hour (429).",
+          "A member acts only while ACTIVE, the owner's account is neither disabled nor blocked and both flags are on for the owner: otherwise 404. Removal or leaving takes effect on the next request.",
+          "A manager uploads and publishes photo stories for the business through the same checks as the owner (approved, subscription, limits, content filter, file check); publishes and deletes only their own uploads (404 otherwise); never chooses an audience. An editor can't upload yet (403).",
+          "Each person's pending upload is their own: the owner's upload and members' uploads don't replace each other.",
+          "Every invite, accept, decline, role change, removal and leave is logged with who did it; team stories record who uploaded and who published; the owner sees each member's published count.",
+        ],
+        ar: [
+          "أي من المفتاحين مُطفأ (للطالب): كل مسارات `/business-stories/team` و`/business-stories/memberships` تعيد 404؛ ولا «فريق العمل» في الاستوديو ولا «فرق العمل» في الإعدادات. ولا يتغير شيء آخر.",
+          "صاحب النشاط وحده، على شخصية الشركة أو المكتب، يدير الفريق (403 لغيره)؛ ولا يتصرف عضو في أعضاء نشاط آخر (404).",
+          "الدعوة تعطي الجواب نفسه سواء كان للرقم حساب أم لا؛ والدعوة المعلّقة تعرض «+965 •••• 88» لا الاسم. رقمك نفسه 400؛ و10 أعضاء على الأكثر؛ و10 دعوات في الساعة (429).",
+          "لا يتصرف العضو إلا وهو نشط، وحساب صاحب النشاط غير معطّل ولا محظور، والمفتاحان مفعّلان لصاحب النشاط: وإلا 404. والإزالة أو المغادرة تسري من الطلب التالي.",
+          "المدير يرفع وينشر قصصاً مصوّرة باسم النشاط بالفحوص نفسها التي لصاحبه (الاعتماد والاشتراك والحدود وفلتر المحتوى وفحص الملف)؛ وينشر ويحذف ما رفعه هو فقط (404 لغيره)؛ ولا يختار جمهوراً. والمحرر لا يرفع بعد (403).",
+          "الرفع المعلّق لكل شخص خاص به: رفع صاحب النشاط ورفع الأعضاء لا يحل أحدها محل الآخر.",
+          "كل دعوة وقبول ورفض وتغيير دور وإزالة ومغادرة تُسجَّل مع من قام بها؛ وقصص الفريق تحفظ من رفعها ومن نشرها؛ ويرى صاحب النشاط عدد ما نشره كل عضو.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Automated: business-stories/tests/team.spec.ts (role matrix, removal, invites), stories.upload.spec.ts and the i18n coverage spec (API); team.spec.tsx and notificationRoute (app).",
+          "Beta, both flags on for an office and a second account: office › studio › «فريق العمل» › phone of the second account, «مدير» › «إرسال الدعوة»: «إذا كان للرقم حساب في بيوتنا فستصله الدعوة»; the list shows the masked number «دعوة بانتظار القبول». Send to a number with no account: the same message, nothing in the list.",
+          "Second account: the notice opens «فرق العمل» › «قبول» › «نشر قصة باسمه» › photo, caption › «نشر»: «نُشرت قصتك باسم «…»»; the office's ring shows it; the office's team list shows the name and «نشر قصة واحدة».",
+          "Owner changes the role to «محرر»: the second account no longer has «نشر قصة باسمه». Owner removes them: their next publish fails and the team disappears from their list; the story they posted stays.",
+          "Turn `bstories-team` off for the office only: the second account's posting for it fails (404).",
+        ],
+        ar: [
+          "آلياً: business-stories/tests/team.spec.ts (مصفوفة الأدوار والإزالة والدعوات) وstories.upload.spec.ts واختبار تغطية الترجمة في الخادم؛ وteam.spec.tsx وnotificationRoute في التطبيق.",
+          "في Beta والمفتاحان مفعّلان لمكتب ولحساب ثانٍ: المكتب › الاستوديو › «فريق العمل» › رقم الحساب الثاني، «مدير» › «إرسال الدعوة»: «إذا كان للرقم حساب في بيوتنا فستصله الدعوة»؛ وتظهر في القائمة بالرقم المخفي «دعوة بانتظار القبول». أرسل لرقم بلا حساب: الرسالة نفسها ولا شيء في القائمة.",
+          "الحساب الثاني: الإشعار يفتح «فرق العمل» › «قبول» › «نشر قصة باسمه» › صورة ونص › «نشر»: «نُشرت قصتك باسم «…»»؛ وتظهر في دائرة المكتب؛ وقائمة فريق المكتب فيها الاسم و«نشر قصة واحدة».",
+          "صاحب النشاط يغيّر الدور إلى «محرر»: لا «نشر قصة باسمه» للحساب الثاني. ثم يزيله: يفشل نشره التالي ويختفي الفريق من قائمته؛ وتبقى القصة التي نشرها.",
+          "أطفئ `bstories-team` للمكتب وحده: يفشل نشر الحساب الثاني باسمه (404).",
+        ],
+      },
+      updatedIn: "feat/bstories-f1-team",
+    },
   ],
 };

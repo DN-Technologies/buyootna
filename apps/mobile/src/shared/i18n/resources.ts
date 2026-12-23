@@ -40,6 +40,7 @@ import arSharedUi from './ar/sharedUi.json';
 import arStories from './ar/stories.json';
 import arStoryCampaigns from './ar/storyCampaigns.json';
 import arStoryCollections from './ar/storyCollections.json';
+import arStoryTeam from './ar/storyTeam.json';
 import arTabs from './ar/tabs.json';
 import arTime from './ar/time.json';
 import arWorkingHours from './ar/workingHours.json';
@@ -83,6 +84,7 @@ import enSharedUi from './en/sharedUi.json';
 import enStories from './en/stories.json';
 import enStoryCampaigns from './en/storyCampaigns.json';
 import enStoryCollections from './en/storyCollections.json';
+import enStoryTeam from './en/storyTeam.json';
 import enTabs from './en/tabs.json';
 import enTime from './en/time.json';
 import enWorkingHours from './en/workingHours.json';
@@ -96,6 +98,7 @@ export const ar = {
   stories: arStories,
   storyCampaigns: arStoryCampaigns,
   storyCollections: arStoryCollections,
+  storyTeam: arStoryTeam,
   sharedUi: arSharedUi,
   clients: arClients,
   serviceInvoices: arServiceInvoices,
@@ -142,6 +145,7 @@ export const en = {
   stories: enStories,
   storyCampaigns: enStoryCampaigns,
   storyCollections: enStoryCollections,
+  storyTeam: enStoryTeam,
   sharedUi: enSharedUi,
   clients: enClients,
   serviceInvoices: enServiceInvoices,

@@ -398,3 +398,53 @@ model StoryCollection {
 
   @@index([businessIdentityId, publishedAt])
 }
+
+// Business Stories F1 «فريق العمل» (docs/business-stories/f1-security-review.md).
+// The owner is the account that owns the business persona; members are
+// other accounts, never given the business's identity in a token: they act
+// only through business-stories/team/:businessId/…, checked per request.
+enum BusinessRole {
+  MANAGER
+  EDITOR
+}
+
+enum MemberStatus {
+  INVITED
+  ACTIVE
+  REMOVED
+}
+
+model BusinessMember {
+  id                 String                @id @default(uuid())
+  businessIdentityId String
+  business           Identity              @relation("TeamOfBusiness", fields: [businessIdentityId], references: [id], onDelete: Cascade)
+  userId             String
+  user               User                  @relation("TeamMember", fields: [userId], references: [id], onDelete: Cascade)
+  role               BusinessRole
+  status             MemberStatus          @default(INVITED)
+  // Shown on a pending invite instead of the person's name (masked)
+  invitedPhone       String
+  invitedByUserId    String
+  joinedAt           DateTime?
+  events             BusinessMemberEvent[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@unique([businessIdentityId, userId])
+  @@index([userId, status])
+}
+
+// The audit log: who did what to a membership, and when
+model BusinessMemberEvent {
+  id                 String         @id @default(uuid())
+  memberId           String
+  member             BusinessMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  businessIdentityId String
+  actorUserId        String
+  // INVITED, ACCEPTED, DECLINED, ROLE_CHANGED, REMOVED, LEFT
+  action             String
+  role               BusinessRole?
+  createdAt          DateTime       @default(now())
+
+  @@index([businessIdentityId, createdAt])
+}

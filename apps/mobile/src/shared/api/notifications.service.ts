@@ -37,7 +37,9 @@ export type NotificationType =
   // the body); opens a new story
   | 'STORY_SCHEDULE_FAILED'
   // Business Stories E3: its campaign started or ended on its own; opens it
-  | 'CAMPAIGN_UPDATE';
+  | 'CAMPAIGN_UPDATE'
+  // Business Stories F1: an invite to a business's «فريق العمل»
+  | 'TEAM_INVITE';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {

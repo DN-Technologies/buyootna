@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
@@ -57,6 +58,8 @@ export default function StoryStudio() {
   const pickerSheet = useRef<BottomSheetModal>(null);
   // Business Stories F3 «مجدولة» (flag on only)
   const scheduleOn = useFeatureFlag('business-stories');
+  // Business Stories F1 «فريق العمل»
+  const teamOn = useFeatureFlag('bstories-team');
   const scheduled = useScheduledStories(scheduleOn);
   // Business Stories E1 «الحملات» (flag on only)
   const campaigns = useCampaigns(scheduleOn);
@@ -186,6 +189,21 @@ export default function StoryStudio() {
         {scheduleOn && collections.isSuccess && (
           <StudioSection title={t('storyCollections.section')} hint={t('storyCollections.sectionHint')}>
             <StudioCollectionsRow collections={collections.data} />
+          </StudioSection>
+        )}
+
+        {scheduleOn && teamOn && (
+          <StudioSection title={t('storyTeam.studioRow')} hint={t('storyTeam.studioHint')}>
+            <TouchableOpacity
+              testID="studio-team"
+              accessibilityRole="button"
+              activeOpacity={0.8}
+              onPress={() => router.push('/stories/team' as never)}
+              className="h-10 flex-row items-center justify-center gap-2 rounded-full border border-[#15304D]"
+            >
+              <Feather name="users" size={16} color="#15304D" />
+              <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('storyTeam.title')}</Text>
+            </TouchableOpacity>
           </StudioSection>
         )}
 

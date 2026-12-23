@@ -247,4 +247,6 @@ enum StoryReviewState { NONE IN_REVIEW APPROVED REJECTED CHANGES_REQUESTED }
 model StoryReview { id String @id @default(uuid()); storyId String; byUserId String; action String; reason String?; createdAt DateTime @default(now()); @@index([storyId, createdAt]) }
 ```
 
+Built in F1 (migration `20261224100000_story_team`, security review `f1-security-review.md`): `BusinessRole { MANAGER EDITOR }` (the owner is the account owning the persona, not a row), `MemberStatus { INVITED ACTIVE REMOVED }`, `BusinessMember` as above plus `invitedPhone` (masked), `joinedAt?`, relations to the business (`Identity`, Cascade) and the member (`User`, Cascade), `@@index([userId, status])`; `BusinessMemberEvent { id, memberId (Cascade), businessIdentityId, actorUserId, action, role?, createdAt; @@index([businessIdentityId, createdAt]) }` (the audit log); `Story.createdByUserId String?` and `Story.publishedByUserId String?` (plain ids, empty for the owner's own stories) with `@@index([identityId, createdByUserId, status])`; `NotificationType.TEAM_INVITE`. F2 adds the review state.
+
 The shapes above are the plan; each feature's PR finalises its own part (names, indexes, `onDelete`) and updates this file.

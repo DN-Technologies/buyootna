@@ -13,6 +13,10 @@ import { BusinessStoriesGuard } from './business-stories.guard';
 import { CampaignStatsService } from './campaigns/campaign-stats';
 import { CollectionsController } from './collections/collections.controller';
 import { CollectionsService } from './collections/collections.service';
+import { MembershipsController, TeamController } from './team/team.controller';
+import { TeamStoriesService } from './team/team-stories.service';
+import { TeamGuard } from './team/team.guard';
+import { TeamService } from './team/team.service';
 import { CampaignSchedulerService } from './campaigns/campaign-scheduler.service';
 import { CampaignsController } from './campaigns/campaigns.controller';
 import { CampaignsService } from './campaigns/campaigns.service';
@@ -74,6 +78,8 @@ import { ViewingsService } from './viewings/viewings.service';
     ClientListsController,
     CampaignsController,
     CollectionsController,
+    TeamController,
+    MembershipsController,
     AudiencePreviewController,
     InterestController,
     LeadsController,
@@ -96,6 +102,9 @@ import { ViewingsService } from './viewings/viewings.service';
     CampaignSchedulerService,
     CampaignStatsService,
     CollectionsService,
+    TeamService,
+    TeamStoriesService,
+    TeamGuard,
     AudiencePreviewService,
     InterestService,
     InterestNotifier,
