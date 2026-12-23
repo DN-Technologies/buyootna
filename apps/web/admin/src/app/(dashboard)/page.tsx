@@ -19,6 +19,8 @@ import RequestEditModal, {
 } from '@/components/dashboard/RequestEditModal'
 import VerificationSuccessToast from '@/components/dashboard/VerificationSuccessToast'
 import { useDashboardPage } from './useDashboardPage'
+import { useAdminAccess } from '@/components/access/AdminAccessContext'
+import ExecutiveOverview from '@/components/overview/ExecutiveOverview'
 import { getStoredUser } from '@/lib/auth'
 import {
   AdminDashboardResponse,
@@ -101,6 +103,10 @@ const EMPTY_DASHBOARD: AdminDashboardResponse = {
 
 export default function DashboardPage() {
   const { data, loading, error, reload } = useDashboardPage()
+  // «لوحة التحكم» v2 (super-admin P1-1): its overview takes the place of the
+  // header, cards and charts; the queues and registrations below stay
+  const { flag } = useAdminAccess()
+  const overviewV2 = flag('admin-v2-overview')
 
   // Real numbers only: zeros until the first account, nothing on an error
   const activeData: AdminDashboardResponse = data ?? EMPTY_DASHBOARD
@@ -292,6 +298,10 @@ export default function DashboardPage() {
         autoHideDuration={6000}
       />
 
+      {overviewV2 ? (
+        <ExecutiveOverview adminName={adminName ?? undefined} />
+      ) : (
+      <>
       <PageHeader
         breadcrumbs={['الرئيسية']}
         title={adminName ? `مرحبا ${adminName} !` : 'مرحبا !'}
@@ -338,6 +348,8 @@ export default function DashboardPage() {
           office={activeData.usersByType.office}
         />
       </div>
+      </>
+      )}
 
       {/* Data Cards Row 1: Reports + Recent Registrations */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">

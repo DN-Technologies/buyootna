@@ -3156,5 +3156,145 @@ export const api: DocSection = {
       },
       updatedIn: "feat/i18n-admin-english",
     },
+    {
+      id: "api-wallet-plans-in-app-language",
+      title: {
+        en: "Wallet, package history, publish options and invoices in the app's language",
+        ar: "الرصيد وسجل الباقات وخيارات النشر والفواتير بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads its ad credits in English. «Account balance» (GET /plans/wallet, the package history): plan names («Gold package»), «Expires 23 January 2027» / «Expired 23 January 2027», badges. Publishing an ad (the publish options): «Welcome free ad», «1 free ad left», «Gold package», «2 ads left in this package · valid until 23 January 2027». Invoices (GET /invoices): the plan names saved in Arabic on each invoice («تمييز الإعلان», «اشتراك الشركات», «الذهبية») come back in English; a name with no English (an admin's new plan) stays as saved. An admin's English plan name (Plan.nameEn) wins. Arabic and older apps get exactly the old text.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي رصيد إعلاناته بالإنجليزية. «رصيد الحساب» (GET /plans/wallet وسجل الباقات): أسماء الباقات («Gold package»)، و«Expires 23 January 2027» / «Expired 23 January 2027»، والشارات. وعند نشر إعلان (خيارات النشر): «Welcome free ad»، «1 free ad left»، «Gold package»، «2 ads left in this package · valid until 23 January 2027». والفواتير (GET /invoices): أسماء الباقات المحفوظة بالعربية في كل فاتورة («تمييز الإعلان»، «اشتراك الشركات»، «الذهبية») تعود بالإنجليزية؛ والاسم الذي لا ترجمة له (باقة جديدة أضافها المشرف) يبقى كما حُفظ. ويتقدّم الاسم الإنجليزي الذي يضعه المشرف (Plan.nameEn). والتطبيقات العربية والقديمة تتلقى النص القديم نفسه.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, «Account balance» and its history show English plan names and dates.",
+          "In English, publishing an ad lists the free ad and each package in English.",
+          "In English, the invoices list shows «Featured ad», «Company subscription» and English plan names.",
+          "Arabic apps show every one of these exactly as before.",
+        ],
+        ar: [
+          "بالإنجليزية يُظهر «رصيد الحساب» وسجله أسماء الباقات والتواريخ بالإنجليزية.",
+          "بالإنجليزية تظهر خيارات نشر الإعلان (المجاني وكل باقة) بالإنجليزية.",
+          "بالإنجليزية تُظهر قائمة الفواتير «Featured ad» و«Company subscription» وأسماء الباقات بالإنجليزية.",
+          "التطبيقات العربية تُظهر كل ذلك كما كان تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: as an individual with a bought package, open «Account balance», start publishing an ad, and open «Invoices», in English then in Arabic.",
+          "Automated: plans.service.spec («wallet language») and invoices.controller.language.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: بحساب فرد اشترى باقة، افتح «رصيد الحساب»، وابدأ نشر إعلان، وافتح «الفواتير»، بالإنجليزية ثم بالعربية.",
+          "آلياً: plans.service.spec («wallet language») وinvoices.controller.language.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-wallet-plans",
+    },
+    {
+      id: "api-faq-in-app-language",
+      title: {
+        en: "Frequently asked questions in the app's language",
+        ar: "الأسئلة الشائعة بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. An English app reads «Frequently asked questions» (GET /faq) in English: each saved question and answer is matched on its Arabic text in src/i18n faq.json. A question added later with no English yet (there's no admin FAQ screen today) stays as saved. Arabic and older apps are unchanged. No schema change.",
+        ar: "المرحلة 5. يقرأ التطبيق الإنجليزي «الأسئلة الشائعة» (GET /faq) بالإنجليزية: يُطابَق كل سؤال وجواب محفوظ بنصه العربي في src/i18n faq.json. والسؤال الذي يُضاف لاحقاً بلا ترجمة (لا توجد شاشة أسئلة في لوحة المشرف اليوم) يبقى كما حُفظ. والتطبيقات العربية والقديمة دون تغيير. بلا تغيير في قاعدة البيانات.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English, the FAQ screen shows the five questions and answers in English.",
+          "In Arabic, it shows them exactly as before.",
+        ],
+        ar: [
+          "بالإنجليزية تُظهر شاشة الأسئلة الشائعة الأسئلة الخمسة وأجوبتها بالإنجليزية.",
+          "وبالعربية تُظهرها كما كانت تماماً.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, english-language on TESTERS: open «Frequently asked questions» in English, then in Arabic.",
+          "Automated: faq.service.spec (reads the seed's texts and checks each has English).",
+        ],
+        ar: [
+          "نسخة Beta، وenglish-language على TESTERS: افتح «الأسئلة الشائعة» بالإنجليزية ثم بالعربية.",
+          "آلياً: faq.service.spec (يقرأ نصوص البذرة ويتحقق أن لكلٍّ منها ترجمة).",
+        ],
+      },
+      updatedIn: "feat/i18n-faq",
+    },
+    {
+      id: "api-code-emails-in-app-language",
+      title: {
+        en: "Verification-code emails in the app's language",
+        ar: "رسائل رموز التحقق بالبريد بلغة التطبيق",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5. The four code emails (sign-up verification, password reset, temporary account deactivation, adding an email) were English for everyone. They now follow the language of the app that asked for the code: Arabic and right to left by default (Arabic apps, older apps, the website), English and left to right for English apps. They also give the real validity (OTP_EXPIRY_MINUTES, 3 minutes by default; the old text always said 5), escape the user's name, and drop the old «Verify Now» button, which linked nowhere. Subjects were already in the app's language.",
+        ar: "المرحلة 5. كانت رسائل الرموز الأربع (تأكيد التسجيل، إعادة تعيين كلمة المرور، تعطيل الحساب مؤقتاً، إضافة بريد) بالإنجليزية للجميع. صارت تتبع لغة التطبيق الذي طلب الرمز: بالعربية ومن اليمين إلى اليسار افتراضياً (التطبيقات العربية والقديمة والموقع)، وبالإنجليزية ومن اليسار إلى اليمين للتطبيقات الإنجليزية. وتذكر المدة الحقيقية لصلاحية الرمز (OTP_EXPIRY_MINUTES، 3 دقائق افتراضياً؛ كان النص القديم يقول 5 دائماً)، وتحمي اسم المستخدم من الوسوم، وتحذف زر «Verify Now» القديم الذي لم يكن يفتح شيئاً. وعناوين الرسائل كانت بلغة التطبيق من قبل.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Signing up with email from an Arabic app sends an Arabic, right-to-left email with the code and «الرمز صالح لمدة 3 دقائق.».",
+          "The same from an English app sends it in English, left to right, with no Arabic.",
+          "Password reset, deactivation and adding an email behave the same way.",
+        ],
+        ar: [
+          "التسجيل بالبريد من تطبيق عربي يرسل رسالة عربية من اليمين إلى اليسار فيها الرمز و«الرمز صالح لمدة 3 دقائق.».",
+          "والأمر نفسه من تطبيق إنجليزي يرسلها بالإنجليزية من اليسار إلى اليمين بلا عربية.",
+          "وإعادة تعيين كلمة المرور والتعطيل وإضافة بريد تعمل بالطريقة نفسها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Dev server: request each code from the Beta app in Arabic and in English to an address in MESSAGING_ALLOWLIST, and open the emails.",
+          "Automated: otp-email.template.spec (both languages for all four, no Arabic in English, the name escaped).",
+        ],
+        ar: [
+          "خادم التطوير: اطلب كل رمز من تطبيق Beta بالعربية ثم بالإنجليزية إلى بريد ضمن MESSAGING_ALLOWLIST، وافتح الرسائل.",
+          "آلياً: otp-email.template.spec (اللغتان للرسائل الأربع، ولا عربية في الإنجليزية، والاسم محمي).",
+        ],
+      },
+      updatedIn: "feat/i18n-otp-email",
+    },
+    {
+      id: "api-messages-in-app-language-business-stories",
+      title: {
+        en: "API messages in the app's language: business stories",
+        ar: "رسائل الواجهة البرمجية بلغة التطبيق: قصص الأعمال",
+      },
+      priority: "P2",
+      story: {
+        en: "Phase 5, business stories. An English app (X-App-Language: en) gets the business-story errors and checks in English: audiences, client lists and segments, polls, questions and answers, scheduling (including why a scheduled story couldn't be published), viewings, investment and price-drop stories, and early access. Their pushes are sent in each device's language too: someone interested, new questions, an answer, shared preferences and an expired ad with an active story. Texts that become a chat message (a details request, a private answer) stay in Arabic as before. features/business-stories is now in the coverage check, so a new message there needs its English.",
+        ar: "المرحلة 5، قصص الأعمال. يتلقى التطبيق الإنجليزي (X-App-Language: en) أخطاء قصص الأعمال ورسائل التحقق فيها بالإنجليزية: الجماهير وقوائم العملاء والشرائح، والاستطلاعات، والأسئلة والأجوبة، والجدولة (ومنها سبب تعذر نشر قصة مجدولة)، والمعاينات، وقصص الاستثمار وتخفيض السعر، والوصول المبكر. وتصل إشعاراتها بلغة كل جهاز كذلك: مهتم جديد، وأسئلة جديدة، وجواب، ومشاركة التفضيلات، وإعلان منتهٍ له قصة نشطة. والنصوص التي تصير رسالة محادثة (طلب تفاصيل، جواب خاص) تبقى بالعربية كما كانت. وصار features/business-stories ضمن فحص التغطية، فكل رسالة جديدة فيه تحتاج ترجمتها الإنجليزية.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "In English: scheduling a story 2 minutes ahead says «Choose a time at least 5 minutes from now»; a poll with one option says «Add at least two options».",
+          "A business whose app is in English gets «New question» when a client asks on its story.",
+          "In Arabic every message reads as before.",
+        ],
+        ar: [
+          "بالإنجليزية: جدولة قصة بعد دقيقتين تقول «Choose a time at least 5 minutes from now»؛ واستطلاع بخيار واحد يقول «Add at least two options».",
+          "النشاط التجاري الذي تطبيقه بالإنجليزية يتلقى «New question» حين يسأل عميل على قصته.",
+          "بالعربية كل رسالة كما كانت.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Beta build, business-stories and english-language on TESTERS: as a company in English, schedule a story too soon, make a one-option poll and create two lists with the same name; from a second account ask a question on its story.",
+          "Automated: api-text.coverage.spec (features/business-stories), api-text.spec.",
+        ],
+        ar: [
+          "نسخة Beta، وbusiness-stories وenglish-language على TESTERS: بحساب شركة بالإنجليزية جدول قصة في وقت قريب جداً، وأنشئ استطلاعاً بخيار واحد، وقائمتين بالاسم نفسه؛ ومن حساب ثانٍ اسأل على قصتها.",
+          "آلياً: api-text.coverage.spec (features/business-stories) وapi-text.spec.",
+        ],
+      },
+      updatedIn: "feat/i18n-api-stories",
+    },
   ],
 };

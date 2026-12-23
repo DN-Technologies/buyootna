@@ -8,6 +8,8 @@ import PageHeader from '@/components/layout/PageHeader'
 import { StartChatButton } from '@/components/property/AdvertiserCard'
 import InitialTile from '@/components/ui/InitialTile'
 import ShareButton from '@/components/ui/ShareButton'
+import { getI18n } from '@/i18n/server'
+import type { Translate } from '@/i18n/translate'
 import { appLink, SITE_URL, STORE_LINKS } from '@/lib/siteLinks'
 import type { CompanyProfile, OfficeProfile } from '@/lib/types'
 import { summarizeWeek } from '@/lib/workingHours'
@@ -17,11 +19,12 @@ export function profileMetadata(
   profile: CompanyProfile | OfficeProfile,
   path: string,
   role: string,
+  t: Translate,
 ): Metadata {
-  const title = `${profile.name} — بيوتنا`
+  const title = t('meta.titled', { title: profile.name })
   const description =
     profile.bio?.trim().slice(0, 160) ||
-    `تابع ${profile.name} (${role}) على بيوتنا`
+    t('meta.profileText', { name: profile.name, role })
   // Without its own picture, the link still previews with Buyootna's logo
   const image =
     profile.logoUrl ?? profile.coverUrl ?? `${SITE_URL}/landing/logo-full.png`
@@ -60,7 +63,7 @@ export function ProfileSection({
 
 interface ProviderProfileProps {
   profile: CompanyProfile | OfficeProfile
-  // Under the name: a company's specialty, or «مكتب عقاري»
+  // Under the name: a company's specialty, or "Real estate office"
   role: string
   // The list this profile belongs to
   list: { label: string; href: string }
@@ -75,14 +78,15 @@ interface ProviderProfileProps {
  * someone without the app: who they are, what they do, how to reach them,
  * and a way into the app.
  */
-export default function ProviderProfile({
+export default async function ProviderProfile({
   profile,
   role,
   list,
   appPath,
   children,
 }: ProviderProfileProps) {
-  const hours = summarizeWeek(profile.workingHours)
+  const { locale, t, term } = await getI18n()
+  const hours = summarizeWeek(profile.workingHours, locale)
   const licenseNumber = 'licenseNumber' in profile && profile.licenseNumber
   const place = [profile.latitude, profile.longitude]
   const hasPlace = place.every((value) => value !== null)
@@ -108,7 +112,7 @@ export default function ProviderProfile({
               {profile.logoUrl ? (
                 <img
                   src={profile.logoUrl}
-                  alt={`شعار ${profile.name}`}
+                  alt={t('common.logoOf', { name: profile.name })}
                   className="h-20 w-20 rounded-lg object-cover md:h-24 md:w-24"
                 />
               ) : (
@@ -125,7 +129,7 @@ export default function ProviderProfile({
                 {profile.isVerified && (
                   <Image
                     src="/landing/detail-verified.svg"
-                    alt="موثّق"
+                    alt={t('property.verified')}
                     width={18}
                     height={18}
                     className="shrink-0"
@@ -145,7 +149,7 @@ export default function ProviderProfile({
                     <span className="text-ink">
                       {profile.rating.toFixed(1)}
                     </span>
-                    ({profile.reviewsCount} تقييم)
+                    {t('profile.reviews', { count: profile.reviewsCount })}
                   </span>
                 )}
                 {profile.location && (
@@ -163,10 +167,10 @@ export default function ProviderProfile({
                         rel="noopener noreferrer"
                         className="underline-offset-4 hover:underline"
                       >
-                        {profile.location}
+                        {term(profile.location)}
                       </a>
                     ) : (
-                      profile.location
+                      term(profile.location)
                     )}
                   </span>
                 )}
@@ -190,14 +194,14 @@ export default function ProviderProfile({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className="order-2 flex min-w-0 flex-1 flex-col gap-6 lg:order-1">
             {profile.bio && (
-              <ProfileSection title="نبذة">
+              <ProfileSection title={t('profile.about')}>
                 <p className="rounded-lg border border-line bg-white p-5 text-base leading-relaxed font-medium whitespace-pre-line text-ink">
                   {profile.bio}
                 </p>
               </ProfileSection>
             )}
             {profile.services.length > 0 && (
-              <ProfileSection title="الخدمات">
+              <ProfileSection title={t('profile.services')}>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {profile.services.map((service) => (
                     <li
@@ -220,7 +224,7 @@ export default function ProviderProfile({
 
           <aside className="order-1 flex w-full shrink-0 flex-col gap-4 rounded-lg bg-tag px-5 pt-4 pb-6 lg:sticky lg:top-6 lg:order-2 lg:w-90">
             <h2 className="flex h-10 items-center text-base font-bold text-ink">
-              تواصل مع {profile.name}
+              {t('profile.contact', { name: profile.name })}
             </h2>
             <div className="flex flex-col gap-2">
               <a
@@ -228,15 +232,15 @@ export default function ProviderProfile({
                 href={appLink(appPath)}
                 className="flex h-12 w-full items-center justify-center rounded-3xl border border-brand bg-white text-sm font-bold text-brand transition hover:bg-surface"
               >
-                فتح في التطبيق
+                {t('property.openInApp')}
               </a>
               <p className="py-1 text-center text-sm font-medium text-muted">
-                ليس لديك التطبيق؟{' '}
+                {t('profile.noApp')}{' '}
                 <a
                   href={STORE_LINKS.appStore}
                   className="font-bold text-brand underline underline-offset-4"
                 >
-                  حمّله من App Store
+                  {t('profile.getApp')}
                 </a>
               </p>
               <StartChatButton />
@@ -251,13 +255,15 @@ export default function ProviderProfile({
                     width={16}
                     height={16}
                   />
-                  اتصال
+                  {t('property.call')}
                 </a>
               )}
             </div>
             {hours.length > 0 && (
               <div className="flex flex-col gap-2 border-t border-line pt-4">
-                <h3 className="text-sm font-bold text-ink">مواعيد العمل</h3>
+                <h3 className="text-sm font-bold text-ink">
+                  {t('profile.hours')}
+                </h3>
                 <dl className="flex flex-col gap-1.5 text-sm font-medium">
                   {hours.map((line) => (
                     <div key={line.days} className="flex justify-between gap-4">
@@ -276,7 +282,7 @@ export default function ProviderProfile({
                   width={14.5}
                   height={16}
                 />
-                رقم الرخصة <span dir="ltr">{licenseNumber}</span>
+                {t('property.license')} <span dir="ltr">{licenseNumber}</span>
               </p>
             )}
           </aside>

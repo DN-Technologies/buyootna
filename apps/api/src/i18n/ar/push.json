@@ -41,5 +41,22 @@
   },
   "viewing": {
     "reminderTitle": "تذكير بموعد المعاينة"
+  },
+  "stories": {
+    "interestTitle": "مهتم بقصتك",
+    "interestOne": "{{name}} مهتم بقصتك",
+    "interestManyTitle": "مهتمون بقصصك",
+    "interestMany": "{{count}} مهتمين جدد بقصصك",
+    "expiredListingTitle": "انتهى إعلان له قصة نشطة",
+    "expiredListingBody": "انتهت مدة إعلانك وما زالت قصته نشطة. أعد نشر الإعلان أو احذف القصة.",
+    "preferencesTitle": "شارك عميل تفضيلاته معك",
+    "preferencesShared": "{{name}} شارك معك عمليات البحث المحفوظة لديه",
+    "preferencesSharedNew": "{{name}} شارك معك عمليات البحث المحفوظة لديه. اطلع عليها وقرر إضافته إلى قائمة العملاء",
+    "questionTitle": "سؤال جديد",
+    "questionBody": "وصلك سؤال على قصتك",
+    "questionsTitle": "أسئلة جديدة",
+    "questionsBody": "{{count}} أسئلة جديدة على قصصك",
+    "answeredTitle": "تمت الإجابة على سؤالك",
+    "answeredBody": "أجاب {{business}} على سؤالك في قصته"
   }
 }

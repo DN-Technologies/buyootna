@@ -2,7 +2,7 @@
 
 import { Eye } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import {
   useId,
   useRef,
@@ -10,6 +10,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react'
+import { useStartAlign, useT } from '@/i18n/client'
 
 const INPUT_BOX =
   'flex w-full items-center gap-2 rounded-lg border bg-white px-3 transition focus-within:border-brand'
@@ -85,17 +86,19 @@ export function TextField({
 
 /** A password box with the show / hide eye. */
 export function PasswordField(props: Omit<TextFieldProps, 'type' | 'icon'>) {
+  const t = useT()
+  const startAlign = useStartAlign()
   const [shown, setShown] = useState(false)
   return (
     <TextField
       {...props}
       type={shown ? 'text' : 'password'}
       dir="ltr"
-      style={{ textAlign: 'right' }}
+      style={{ textAlign: startAlign }}
       icon={
         <button
           type="button"
-          aria-label={shown ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
+          aria-label={shown ? t('auth.hidePassword') : t('auth.showPassword')}
           aria-pressed={shown}
           onClick={() => setShown((value) => !value)}
           className="flex h-4.5 w-4.5 shrink-0 items-center justify-center"
@@ -189,13 +192,14 @@ export function FileDrop({
   file: File | null
   onPick: (file: File | null) => void
 }) {
+  const t = useT()
   const input = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
 
   const pick = (picked: File | undefined) => {
     if (!picked) return
     if (picked.size > 10 * 1024 * 1024) {
-      setError('حجم الملف يتجاوز 10 ميجا.')
+      setError(t('auth.fileTooBig'))
       return
     }
     setError('')
@@ -230,12 +234,14 @@ export function FileDrop({
             </span>
           ) : (
             <span className="text-sm tracking-[-0.408px] text-ink">
-              <span className="font-bold text-brand">اضغط هنا</span>{' '}
+              <span className="font-bold text-brand">
+                {t('auth.clickHere')}
+              </span>{' '}
               <span className="font-medium">{action}</span>
             </span>
           )}
           <span className="text-xs leading-[1.2] font-medium text-muted">
-            الصيغ المدعومة: SVG, JPG, PNG (بحد أقصى 10 ميجا لكل ملف)
+            {t('auth.fileFormats')}
           </span>
         </button>
         <input
@@ -251,7 +257,7 @@ export function FileDrop({
             onClick={() => onPick(null)}
             className="self-start text-xs font-bold text-brand"
           >
-            إزالة الملف
+            {t('auth.removeFile')}
           </button>
         )}
         {error && (
@@ -280,6 +286,7 @@ export function PrimaryButton({
   onClick?: () => void
   className?: string
 }) {
+  const t = useT()
   return (
     <button
       type={type}
@@ -288,7 +295,7 @@ export function PrimaryButton({
       aria-busy={loading}
       className={`flex h-12 items-center justify-center rounded-3xl bg-brand px-4.5 text-sm font-bold text-white transition hover:bg-brand-dark disabled:bg-[#A0A0A0] ${className}`}
     >
-      {loading ? 'جارٍ التنفيذ…' : children}
+      {loading ? t('auth.working') : children}
     </button>
   )
 }
@@ -314,6 +321,7 @@ export function BackLink({
   href?: string
   onClick?: () => void
 }) {
+  const t = useT()
   const className =
     'flex h-10 items-center gap-2 self-start text-base font-medium text-ink'
   const content = (
@@ -325,7 +333,7 @@ export function BackLink({
         height={20}
         className="-scale-x-100"
       />
-      العودة
+      {t('auth.back')}
     </>
   )
   return href ? (
@@ -341,8 +349,14 @@ export function BackLink({
 
 /** The brand mark that heads every auth step. */
 export function AuthMark() {
+  const t = useT()
   return (
-    <Image src="/landing/logo-mark.png" alt="بيوتنا" width={37} height={37} />
+    <Image
+      src="/landing/logo-mark.png"
+      alt={t('common.brand')}
+      width={37}
+      height={37}
+    />
   )
 }
 

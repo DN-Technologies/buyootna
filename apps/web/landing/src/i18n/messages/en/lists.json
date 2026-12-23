@@ -1,0 +1,17 @@
+{
+  "sorts": {
+    "DEFAULT": "All",
+    "NEWEST": "Newest first",
+    "OLDEST": "Oldest first",
+    "PRICE_ASC": "Price (low to high)",
+    "PRICE_DESC": "Price (high to low)"
+  },
+  "accountTypes": {
+    "individual": "Individual",
+    "individualText": "For people who want to post an ad to sell, rent or exchange their own property.",
+    "office": "Real estate office",
+    "officeText": "For real estate offices that offer property services and advice.",
+    "company": "Company",
+    "companyText": "For real estate and engineering offices or contractors offering sales, marketing or design services."
+  }
+}

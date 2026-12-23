@@ -2,9 +2,11 @@ import Image from 'next/image'
 
 import SearchFilter from '@/components/home/SearchFilter'
 import SiteNav from '@/components/layout/SiteNav'
+import { getT } from '@/i18n/server'
 
 /** The opening screen: backdrop, the floating nav, headline and the search. */
-export default function Hero() {
+export default async function Hero() {
+  const t = await getT()
   return (
     // Above the sections that follow, so the search panels can hang over them
     <div className="relative z-10 bg-[#F9F9F9]">
@@ -37,11 +39,10 @@ export default function Hero() {
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-10 px-5 pt-14 pb-16 md:gap-12 md:pt-25 md:pb-39">
           <div className="flex flex-col items-center gap-4 text-center">
             <h1 className="text-[34px] leading-[1.4] font-extrabold tracking-[-1.2px] text-ink md:text-[48px] md:leading-normal lg:text-[60px] lg:whitespace-nowrap">
-              مستقبلك العقاري يبدأ من هنا
+              {t('home.hero.title')}
             </h1>
             <p className="max-w-195.25 text-base leading-[1.6] font-medium text-[#363636] md:text-[22px] md:leading-normal">
-              اكتشف العقارات والخدمات والفرص العقارية التي تناسب احتياجاتك مع
-              المزادات والصفقات في مكان واحد.
+              {t('home.hero.text')}
             </p>
           </div>
 
