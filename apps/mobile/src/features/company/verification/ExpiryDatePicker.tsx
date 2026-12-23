@@ -9,6 +9,8 @@ interface Props {
   initial?: Date | null;
   onChange: (date: Date) => void;
   onClose: () => void;
+  // The iPhone wheel's heading; «تاريخ الانتهاء» by default
+  title?: string;
 }
 
 /**
@@ -17,7 +19,7 @@ interface Props {
  * scrolled. iOS: the wheel keeps the picked date and «تم» closes it.
  * Android: the system dialog closes itself (a cancel changes nothing).
  */
-export default function ExpiryDatePicker({ initial, onChange, onClose }: Props) {
+export default function ExpiryDatePicker({ initial, onChange, onClose, title }: Props) {
   const today = new Date();
   const [date, setDate] = useState<Date>(
     initial && initial >= today ? initial : today,
@@ -55,7 +57,7 @@ export default function ExpiryDatePicker({ initial, onChange, onClose }: Props) 
           className="w-full items-center rounded-t-[16px] bg-white px-4 pb-8 pt-3"
         >
           <Text className="mb-1 font-cairo-semibold text-[16px] text-[#111111]">
-            {t('companyApp.verify.expiry')}
+            {title ?? t('companyApp.verify.expiry')}
           </Text>
           <DateTimePicker
             value={date}

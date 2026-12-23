@@ -6,7 +6,9 @@ import type { PrismaService } from '../../core/prisma/prisma.service';
  * The one rule for who may see a story (Business Stories A1,
  * docs/business-stories/architecture.md §3): a story for everyone, or one
  * whose author is the viewing profile, or one the viewing profile was
- * resolved into when it was published (StoryAudienceMember).
+ * resolved into when it was published (StoryAudienceMember). A story of a
+ * paused campaign (Business Stories E3, `campaignPausedAt`) is its
+ * author's only until the campaign resumes.
  *
  * Every read path a viewer can reach uses it: the feed, rings, an author's
  * stories, recording views, reports, chat replies, Pulse and highlights.
@@ -19,9 +21,14 @@ export function storyVisibleWhere(
 ): Prisma.StoryWhereInput {
   return {
     OR: [
-      { audience: 'EVERYONE' },
       { identityId: viewerIdentityId },
-      { audienceMembers: { some: { viewerIdentityId } } },
+      {
+        campaignPausedAt: null,
+        OR: [
+          { audience: 'EVERYONE' },
+          { audienceMembers: { some: { viewerIdentityId } } },
+        ],
+      },
     ],
   };
 }
@@ -32,19 +39,28 @@ export function storyVisibleSql(
   s: Prisma.Sql = Prisma.raw('s'),
 ): Prisma.Sql {
   return Prisma.sql`(
-    ${s}.audience = 'EVERYONE'
-    OR ${s}."identityId" = ${viewerIdentityId}
-    OR EXISTS (
-      SELECT 1 FROM "StoryAudienceMember" m
-      WHERE m."storyId" = ${s}.id
-        AND m."viewerIdentityId" = ${viewerIdentityId}
+    ${s}."identityId" = ${viewerIdentityId}
+    OR (
+      ${s}."campaignPausedAt" IS NULL
+      AND (
+        ${s}.audience = 'EVERYONE'
+        OR EXISTS (
+          SELECT 1 FROM "StoryAudienceMember" m
+          WHERE m."storyId" = ${s}.id
+            AND m."viewerIdentityId" = ${viewerIdentityId}
+        )
+      )
     )
   )`;
 }
 
-/** Highlights are public on the profile: only stories for everyone. */
+/**
+ * Highlights are public on the profile: only stories for everyone, and not
+ * while their campaign is paused (E3).
+ */
 export const PUBLIC_STORY_WHERE = {
   audience: 'EVERYONE',
+  campaignPausedAt: null,
 } satisfies Prisma.StoryWhereInput;
 
 export type PrivateAudience = 'ALL_CLIENTS' | 'SELECTED';

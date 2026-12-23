@@ -62,6 +62,8 @@ export interface ComposerPreviewProps {
   schedule?: ComposerChipsProps['schedule'];
   earlyAccess?: ComposerChipsProps['earlyAccess'];
   investment?: ComposerChipsProps['investment'];
+  // Business Stories E1 «ضمن حملة» (flag on only)
+  campaign?: ComposerChipsProps['campaign'];
 }
 
 /**
@@ -101,6 +103,7 @@ export default function ComposerPreview({
   schedule,
   earlyAccess,
   investment,
+  campaign,
 }: ComposerPreviewProps) {
   const insets = useSafeAreaInsets();
   const [seekTo, setSeekTo] = useState<number | null>(null);
@@ -169,6 +172,7 @@ export default function ComposerPreview({
           schedule={schedule}
           earlyAccess={earlyAccess}
           investment={investment}
+          campaign={campaign}
         />
         <ComposerBottomBar
           busy={busy}

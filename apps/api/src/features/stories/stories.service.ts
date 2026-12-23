@@ -74,6 +74,11 @@ export class StoriesService {
     return this.publishing.createUpload(identityId, dto, now);
   }
 
+  /** Several upload slots at once, for a collection (Business Stories F5). */
+  createSlots(...args: Parameters<StoriesPublishing['createSlots']>) {
+    return this.publishing.createSlots(...args);
+  }
+
   publish(
     id: string,
     identityId: string,

@@ -144,8 +144,8 @@ export class StoriesController {
     @Body() dto: PublishStoryDto,
   ) {
     // A private audience (A1), a poll (B2), questions (C3), a price drop
-    // (B5), early access (B7) and investment figures (B8) are Business
-    // Stories features: refused
+    // (B5), early access (B7), investment figures (B8) and a campaign (E1)
+    // are Business Stories features: refused
     // while the flag is off for this account
     if (
       (dto.audience && dto.audience.mode !== 'EVERYONE') ||
@@ -153,7 +153,8 @@ export class StoriesController {
       dto.questionsEnabled ||
       dto.priceDrop ||
       dto.earlyAccessHours ||
-      dto.investment
+      dto.investment ||
+      dto.campaignId
     ) {
       if (
         !(await this.flags.isEnabled(BUSINESS_STORIES_FLAG, reqUser.userId))

@@ -28,6 +28,8 @@ const window = {
 function setup() {
   const prisma = {
     $transaction: jest.fn(),
+    // E2: campaign engagement and lead attribution
+    $executeRaw: jest.fn().mockResolvedValue(0),
     story: {
       findFirst: jest.fn().mockResolvedValue({
         identityId: 'biz',

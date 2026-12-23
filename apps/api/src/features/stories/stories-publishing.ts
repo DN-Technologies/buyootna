@@ -10,6 +10,7 @@ import {
   addPublicCopy,
   assertEarlyAccess,
 } from '../business-stories/early-access/early-access';
+import { campaignFor } from '../business-stories/campaigns/campaign.rules';
 import { investmentOf } from '../business-stories/investment/investment.rules';
 import { requirePriceDrop } from '../business-stories/listings/price-drop.rules';
 import {
@@ -69,83 +70,112 @@ export class StoriesPublishing {
     dto: CreateStoryUploadDto,
     now: Date,
   ): Promise<StoryUploadSlotDto> {
+    const [slot] = await this.createSlots(identityId, [dto], now);
+    return slot;
+  }
+
+  /**
+   * One upload slot per file (one for a story; several for a collection,
+   * F5, with `collection` making its draft under the same lock). They
+   * replace the profile's older pending slots, so a profile has at most
+   * one pending story or one pending collection; all of them must fit the
+   * limits. `collection.create` runs in the transaction first and returns
+   * the collection id the new stories are tagged with.
+   */
+  async createSlots(
+    identityId: string,
+    dtos: CreateStoryUploadDto[],
+    now: Date,
+    collection?: {
+      create: (tx: Prisma.TransactionClient) => Promise<string>;
+    },
+  ): Promise<StoryUploadSlotDto[]> {
     await assertCanPublish(this.prisma, identityId);
     // Cheap early answer; repeated under the lock below
-    await assertWithinLimits(this.prisma, identityId, now);
+    await assertWithinLimits(this.prisma, identityId, now, dtos.length);
 
-    const storyId = randomUUID();
-    const mediaKey = this.media.mediaKeyFor(
-      identityId,
-      storyId,
-      dto.contentType,
-    );
-    const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
-    const posterKey = poster
-      ? this.media.posterKeyFor(identityId, storyId)
-      : null;
     const publishBefore = new Date(now.getTime() + STORY_UPLOAD_WINDOW_MS);
     // The stories bucket (UAE) when configured; the row remembers it
     const target = this.media.uploadTarget();
+    const slots = dtos.map((dto) => {
+      const storyId = randomUUID();
+      const poster = dto.mediaType === 'VIDEO' ? dto.poster : undefined;
+      return {
+        dto,
+        storyId,
+        poster,
+        mediaKey: this.media.mediaKeyFor(identityId, storyId, dto.contentType),
+        posterKey: poster ? this.media.posterKeyFor(identityId, storyId) : null,
+      };
+    });
 
     await this.prisma.$transaction(async (tx) => {
       await lockKeys(tx, storyLockKey(identityId));
-      await assertWithinLimits(tx, identityId, now);
+      await assertWithinLimits(tx, identityId, now, dtos.length);
       await tx.story.updateMany({
         where: { identityId, status: 'PENDING' },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
       });
-      await tx.story.create({
-        data: {
-          id: storyId,
-          identityId,
-          status: 'PENDING',
-          mediaType: dto.mediaType,
-          mediaKey,
-          mediaContentType: dto.contentType,
-          mediaSizeBytes: dto.sizeBytes,
-          posterKey,
-          posterSizeBytes: poster?.sizeBytes ?? null,
-          expiresAt: publishBefore,
-          ...(target ?? {}),
-        },
-      });
+      const collectionId = collection ? await collection.create(tx) : null;
+      for (const slot of slots) {
+        await tx.story.create({
+          data: {
+            id: slot.storyId,
+            identityId,
+            status: 'PENDING',
+            mediaType: slot.dto.mediaType,
+            mediaKey: slot.mediaKey,
+            mediaContentType: slot.dto.contentType,
+            mediaSizeBytes: slot.dto.sizeBytes,
+            posterKey: slot.posterKey,
+            posterSizeBytes: slot.poster?.sizeBytes ?? null,
+            expiresAt: publishBefore,
+            ...(collectionId ? { collectionId } : {}),
+            ...(target ?? {}),
+          },
+        });
+      }
     });
 
-    const [put, posterPut] = await Promise.all([
-      this.media.presignUpload(
-        storyId,
-        mediaKey,
-        dto.contentType,
-        dto.sizeBytes,
-        target,
-      ),
-      poster && posterKey
-        ? this.media.presignUpload(
+    return Promise.all(
+      slots.map(async ({ dto, storyId, poster, mediaKey, posterKey }) => {
+        const [put, posterPut] = await Promise.all([
+          this.media.presignUpload(
             storyId,
-            posterKey,
-            poster.contentType,
-            poster.sizeBytes,
+            mediaKey,
+            dto.contentType,
+            dto.sizeBytes,
             target,
-          )
-        : Promise.resolve(null),
-    ]);
-    return {
-      storyId,
-      uploadUrlExpiresAt: new Date(
-        now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
-      ).toISOString(),
-      publishBefore: publishBefore.toISOString(),
-      media: { method: 'PUT', url: put.url, headers: put.headers },
-      ...(posterPut
-        ? {
-            poster: {
-              method: 'PUT' as const,
-              url: posterPut.url,
-              headers: posterPut.headers,
-            },
-          }
-        : {}),
-    };
+          ),
+          poster && posterKey
+            ? this.media.presignUpload(
+                storyId,
+                posterKey,
+                poster.contentType,
+                poster.sizeBytes,
+                target,
+              )
+            : Promise.resolve(null),
+        ]);
+        return {
+          storyId,
+          uploadUrlExpiresAt: new Date(
+            now.getTime() + STORY_PUT_TTL_SECONDS * 1000,
+          ).toISOString(),
+          publishBefore: publishBefore.toISOString(),
+          media: { method: 'PUT' as const, url: put.url, headers: put.headers },
+          ...(posterPut
+            ? {
+                poster: {
+                  method: 'PUT' as const,
+                  url: posterPut.url,
+                  headers: posterPut.headers,
+                },
+              }
+            : {}),
+        };
+      }),
+    );
   }
 
   /**
@@ -209,6 +239,9 @@ export class StoriesPublishing {
       : null;
     // B8: the price is the ad's own; only the rent is the author's
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // E1: one of its own campaigns, not archived
+    const campaignId =
+      (await campaignFor(this.prisma, dto.campaignId, identityId))?.id ?? null;
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // A private story's people, checked before reading S3 (an empty
@@ -233,6 +266,7 @@ export class StoriesPublishing {
         questionsEnabled: dto.questionsEnabled,
         drop,
         investment,
+        campaignId,
         audience,
         now,
       });
@@ -399,6 +433,8 @@ export async function activateStory(
     questionsEnabled?: boolean;
     drop: { oldPrice: number; newPrice: number } | null;
     investment?: { annualRent: number } | null;
+    // E1: the campaign it is part of (a scheduled story already has it)
+    campaignId?: string | null;
     audience: ResolvedAudience | null;
     now: Date;
   },
@@ -420,12 +456,20 @@ export async function activateStory(
       caption: p.caption?.trim() || null,
       propertyId: p.propertyId ?? null,
       ...(p.questionsEnabled ? { questionsEnabled: true } : {}),
+      ...(p.campaignId ? { campaignId: p.campaignId } : {}),
       ...(audience
         ? { audience: audience.audience, audienceSpec: audience.spec }
         : {}),
     },
   });
   if (result.count === 0) return 0;
+  // E3: its campaign was paused meanwhile: held with the rest of it
+  if (p.campaignId) {
+    await tx.story.updateMany({
+      where: { id, campaign: { status: 'PAUSED' } },
+      data: { campaignPausedAt: now },
+    });
+  }
   if (p.poll) {
     await tx.storyPoll.create({
       data: {
