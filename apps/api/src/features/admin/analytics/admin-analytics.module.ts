@@ -4,6 +4,8 @@ import { AdminActivityService } from './admin-activity.service';
 import { AdminOverviewController } from './overview/admin-overview.controller';
 import { AdminOverviewService } from './overview/admin-overview.service';
 import { MetricRollupService } from './overview/metric-rollup.service';
+import { AdminMarketplaceController } from './marketplace/admin-marketplace.controller';
+import { AdminMarketplaceService } from './marketplace/admin-marketplace.service';
 import { AdminGrowthController } from './growth/admin-growth.controller';
 import { AdminGrowthService } from './growth/admin-growth.service';
 
@@ -14,12 +16,14 @@ import { AdminGrowthService } from './growth/admin-growth.service';
   controllers: [
     AdminActivityController,
     AdminOverviewController,
+    AdminMarketplaceController,
     AdminGrowthController,
   ],
   providers: [
     AdminActivityService,
     AdminOverviewService,
     MetricRollupService,
+    AdminMarketplaceService,
     AdminGrowthService,
   ],
 })

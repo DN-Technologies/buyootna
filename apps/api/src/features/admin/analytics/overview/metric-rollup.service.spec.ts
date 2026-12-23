@@ -1,4 +1,5 @@
 import { MetricRollupService } from './metric-rollup.service';
+import { listingsLiveRows } from './overview-metrics';
 
 /** The job's choices (which days, one run at a time); its SQL is checked in verify-overview.spec.ts. */
 describe('MetricRollupService', () => {
@@ -91,16 +92,43 @@ describe('MetricRollupService', () => {
   it('takes the live-ads snapshot for yesterday once, and never rewrites one', async () => {
     const fresh = setup([], false);
     await fresh.service.run(NOW);
-    expect(fresh.prisma.metricDaily.create).toHaveBeenCalledWith({
-      data: {
-        metric: 'listings.live',
-        day: new Date('2026-12-21T00:00:00Z'),
-        value: 0,
-      },
-    });
+    const snapshots = (s: ReturnType<typeof setup>) =>
+      s.prisma.metricDaily.createMany.mock.calls
+        .map(([arg]: [{ data: { metric: string }[] }]) => arg.data)
+        .filter((rows: { metric: string }[]) =>
+          rows.some((r) => r.metric === 'listings.live'),
+        );
+    // No ads: just the total, 0
+    expect(snapshots(fresh)).toEqual([
+      [
+        {
+          metric: 'listings.live',
+          day: new Date('2026-12-21T00:00:00Z'),
+          dimKey: '',
+          dimValue: '',
+          value: 0,
+        },
+      ],
+    ]);
     const kept = setup([], true);
     await kept.service.run(NOW);
-    expect(kept.prisma.metricDaily.create).not.toHaveBeenCalled();
+    expect(snapshots(kept)).toEqual([]);
+  });
+
+  it('splits the snapshot by type and governorate, with the total first', () => {
+    expect(
+      listingsLiveRows([
+        { type: 'SALE', governorate: 'g1', value: 3 },
+        { type: 'RENT', governorate: 'g1', value: 2 },
+        { type: 'SALE', governorate: null, value: 1 },
+      ]),
+    ).toEqual([
+      { dimKey: '', dimValue: '', value: 6 },
+      { dimKey: 'type', dimValue: 'SALE', value: 4 },
+      { dimKey: 'type', dimValue: 'RENT', value: 2 },
+      { dimKey: 'governorate', dimValue: 'g1', value: 5 },
+      { dimKey: 'governorate', dimValue: 'none', value: 1 },
+    ]);
   });
 
   it('runs one rollup at a time', async () => {

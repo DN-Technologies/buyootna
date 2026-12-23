@@ -20,6 +20,7 @@ import {
 import {
   Activity as ActivityNavIcon,
   History as LogsNavIcon,
+  Store as MarketplaceNavIcon,
   TrendingUp as GrowthNavIcon,
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
@@ -65,6 +66,17 @@ const navGroups: NavGroup[] = [
         title: 'النمو والاحتفاظ',
         href: '/growth',
         icon: GrowthNavIcon,
+        flag: 'admin-v2-analytics',
+      },
+    ],
+  },
+  {
+    label: 'السوق',
+    items: [
+      {
+        title: 'العرض والطلب',
+        href: '/marketplace',
+        icon: MarketplaceNavIcon,
         flag: 'admin-v2-analytics',
       },
     ],

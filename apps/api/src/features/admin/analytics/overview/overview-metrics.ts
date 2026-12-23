@@ -62,3 +62,34 @@ export function weekStartOf(day: string): string {
   d.setUTCDate(d.getUTCDate() - back);
   return d.toISOString().slice(0, 10);
 }
+
+/**
+ * The live-ads snapshot rows: the total (no dimension), then the same
+ * split by listing type and by governorate ('none' when it has none).
+ */
+export function listingsLiveRows(
+  groups: { type: string; governorate: string | null; value: number }[],
+): { dimKey: string; dimValue: string; value: number }[] {
+  const byType = new Map<string, number>();
+  const byGovernorate = new Map<string, number>();
+  let total = 0;
+  for (const g of groups) {
+    total += g.value;
+    byType.set(g.type, (byType.get(g.type) ?? 0) + g.value);
+    const gov = g.governorate ?? 'none';
+    byGovernorate.set(gov, (byGovernorate.get(gov) ?? 0) + g.value);
+  }
+  return [
+    { dimKey: '', dimValue: '', value: total },
+    ...[...byType].map(([dimValue, value]) => ({
+      dimKey: 'type',
+      dimValue,
+      value,
+    })),
+    ...[...byGovernorate].map(([dimValue, value]) => ({
+      dimKey: 'governorate',
+      dimValue,
+      value,
+    })),
+  ];
+}
