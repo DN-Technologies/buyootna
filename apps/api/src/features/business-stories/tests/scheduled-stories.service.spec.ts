@@ -91,6 +91,9 @@ function setup() {
       findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }),
       findFirst: jest.fn().mockResolvedValue({ id: 'p1' }),
     },
+    campaign: {
+      findFirst: jest.fn().mockResolvedValue({ id: 'cmp1', status: 'DRAFT' }),
+    },
   };
   const stories = {
     verifyUploadedMedia: jest
@@ -234,6 +237,44 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
       listingActive: true,
       investment: { annualRent: 12000 },
     });
+  });
+
+  it('«ضمن حملة»: kept on the story now, not in its options (E1)', async () => {
+    const { prisma, tx, service } = setup();
+    await service.schedule(
+      biz,
+      STORY,
+      { publishAt: IN_1H, campaignId: 'cmp1' },
+      NOW,
+    );
+    expect(prisma.campaign.findFirst).toHaveBeenCalledWith({
+      where: { id: 'cmp1', businessIdentityId: 'biz' },
+      select: { id: true, status: true },
+    });
+    expect(
+      callArg<{ data: Record<string, unknown> }>(tx.story.updateMany).data,
+    ).toMatchObject({ status: 'SCHEDULED', campaignId: 'cmp1' });
+    expect(
+      callArg<{ data: { options: object } }>(tx.storySchedule.create).data
+        .options,
+    ).toEqual({});
+  });
+
+  it('an archived campaign: refused before anything is read from S3 (E1)', async () => {
+    const { prisma, stories, service } = setup();
+    prisma.campaign.findFirst.mockResolvedValue({
+      id: 'cmp1',
+      status: 'ARCHIVED',
+    });
+    await expect(
+      service.schedule(
+        biz,
+        STORY,
+        { publishAt: IN_1H, campaignId: 'cmp1' },
+        NOW,
+      ),
+    ).rejects.toThrow(BadRequestException);
+    expect(stories.verifyUploadedMedia).not.toHaveBeenCalled();
   });
 
   it('figures on an ad that is not a live sale ad: refused now (B8)', async () => {

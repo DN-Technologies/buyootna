@@ -96,6 +96,10 @@ jest.mock('@/shared/api/listingMatches.service', () => ({
 jest.mock('@/shared/api/storyListings.service', () => ({
   storyListingsService: { priceDrop: jest.fn() },
 }));
+const mockCampaigns = { list: jest.fn() };
+jest.mock('@/shared/api/campaigns.service', () => ({
+  campaignsService: { list: (...a: unknown[]) => mockCampaigns.list(...a) },
+}));
 
 let mockIsBusiness = true;
 jest.mock('@/shared/hooks/auth/useIdentity', () => ({
@@ -592,6 +596,80 @@ describe('StoryComposer', () => {
       });
       await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
       expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toEqual({ propertyId: 'p2' });
+    });
+  });
+
+  // Business Stories E1 «ضمن حملة»
+  describe('campaigns', () => {
+    const campaign = (over: Record<string, unknown> = {}) => ({
+      id: 'cmp1',
+      name: 'عروض الشتاء',
+      description: null,
+      status: 'DRAFT',
+      audience: { mode: 'ALL_CLIENTS' },
+      startsAt: null,
+      endsAt: null,
+      listings: [],
+      storyCount: 0,
+      createdAt: '2026-12-20T10:00:00.000Z',
+      updatedAt: '2026-12-20T10:00:00.000Z',
+      ...over,
+    });
+    beforeEach(() => {
+      mockStoriesOn = true;
+      mockCampaigns.list.mockResolvedValue([
+        campaign(),
+        campaign({ id: 'old', name: 'حملة قديمة', status: 'ARCHIVED' }),
+      ]);
+    });
+    afterEach(() => {
+      mockStoriesOn = false;
+      mockParams = {};
+      useStoryUploadStore.getState().discard();
+    });
+
+    it('picked in the sheet: the story goes into it and starts with its audience', async () => {
+      const screen = await renderComposer();
+      await pick(screen);
+      await waitFor(() => expect(screen.getByText('ضمن حملة: —')).toBeTruthy());
+      // An archived one isn't offered
+      expect(screen.queryByText('حملة قديمة')).toBeNull();
+      await act(async () => {
+        await fireEvent.press(screen.getByText('عروض الشتاء'));
+      });
+      expect(screen.getByText('ضمن حملة: عروض الشتاء')).toBeTruthy();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect((storiesService.publish as jest.Mock).mock.calls[0][1]).toMatchObject({
+        campaignId: 'cmp1',
+        audience: expect.objectContaining({ mode: 'ALL_CLIENTS' }),
+      });
+    });
+
+    it('opened from a campaign: already in it; ✕ takes it out', async () => {
+      mockParams = { campaignId: 'cmp1' };
+      const screen = await renderComposer();
+      await pick(screen);
+      await waitFor(() => expect(screen.getByText('ضمن حملة: عروض الشتاء')).toBeTruthy());
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-campaign-clear'));
+      });
+      expect(screen.getByText('ضمن حملة: —')).toBeTruthy();
+      await act(async () => {
+        await fireEvent.press(screen.getByTestId('composer-publish'));
+      });
+      await waitFor(() => expect(storiesService.publish).toHaveBeenCalled());
+      expect((storiesService.publish as jest.Mock).mock.calls[0][1]).not.toHaveProperty('campaignId');
+    });
+
+    it('no campaign yet: no chip', async () => {
+      mockCampaigns.list.mockResolvedValue([]);
+      const screen = await renderComposer();
+      await pick(screen);
+      await waitFor(() => expect(mockCampaigns.list).toHaveBeenCalled());
+      expect(screen.queryByTestId('composer-campaign-chip')).toBeNull();
     });
   });
 

@@ -22,6 +22,7 @@ import {
   resolveStoryAudience,
 } from '../audience/story-audience.resolver';
 import { assertEarlyAccess } from '../early-access/early-access';
+import { campaignFor } from '../campaigns/campaign.rules';
 import { investmentOf } from '../investment/investment.rules';
 import { requirePriceDrop } from '../listings/price-drop.rules';
 import {
@@ -150,6 +151,12 @@ export class ScheduledStoriesService {
       await requirePriceDrop(this.prisma, dto.propertyId, identityId, now);
     }
     const investment = await investmentOf(this.prisma, dto, identityId);
+    // E1: kept on the story now; it goes live in the campaign
+    const campaignId = await campaignFor(
+      this.prisma,
+      dto.campaignId,
+      identityId,
+    );
     assertMatchForListing(dto.audience, dto.propertyId);
     assertEarlyAccess(dto.earlyAccessHours, dto.audience);
     // Only to refuse an empty or foreign choice now; not kept: the people
@@ -196,6 +203,7 @@ export class ScheduledStoriesService {
           height: check.height,
           durationMs: check.durationMs,
           caption: dto.caption?.trim() || null,
+          ...(campaignId ? { campaignId } : {}),
         },
       });
       if (result.count === 0) return 0;

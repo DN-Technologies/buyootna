@@ -108,7 +108,8 @@ Legend: ☐ to do · ◐ in progress · ☑ done (merged into `dev`, on Beta)
 - ☐ Template table + built-ins · ☐ gallery · ☐ auto-fill from listing · ☐ save custom · ☐ tests · ☐ QA · ☐ owner: template list
 
 ### 23 · E1 Campaigns
-- ☐ Campaign CRUD · ☐ story → campaign · ☐ screens · ☐ tests · ☐ QA
+- ☑ Campaign CRUD (DRAFT only) · ☑ story → campaign (`Story.campaignId`, publish, schedule, B7 copy) · ☑ studio row + list + editor with «القصص» · ☑ «ضمن حملة» chip (starts from the campaign's audience) · ☑ tests · ☑ QA (decisions 91–95)
+- Not in E1: status changes (E3), «الأداء» (E2), collections (F5), opening a campaign's story from its screen
 
 ### 24 · E3 Campaign management
 - ☐ State machine + cron · ☐ pause hides stories · ☐ actions UI · ☐ tests · ☐ QA

@@ -1,0 +1,15 @@
+{
+  "notFound": "Campaign not found",
+  "archived": "This campaign is archived, choose another one",
+  "tooMany": "You can create up to {{max}} campaigns",
+  "listing": "One of the chosen listings isn't available, choose from your active listings",
+  "dates": "The campaign's end date must be after its start",
+  "nameRequired": "Enter the campaign's name",
+  "nameTooLong": "The campaign name is too long ({{max}} characters at most)",
+  "descriptionTooLong": "The campaign description is too long ({{max}} characters at most)",
+  "tooManyListings": "{{max}} listings at most in a campaign",
+  "invalidListing": "Invalid listing",
+  "invalidStart": "Invalid campaign start date",
+  "invalidEnd": "Invalid campaign end date",
+  "invalidCampaign": "Invalid campaign"
+}

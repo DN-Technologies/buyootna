@@ -113,6 +113,16 @@ describe('StoriesController', () => {
     expect(stories.publish).not.toHaveBeenCalled();
   });
 
+  it('a campaign needs the business-stories flag for the account (E1)', async () => {
+    flags.isEnabled.mockResolvedValue(false);
+    await expect(
+      controller.publish(reqUser, 'story-1', {
+        campaignId: '44444444-4444-4444-8444-444444444444',
+      }),
+    ).rejects.toThrow(BadRequestException);
+    expect(stories.publish).not.toHaveBeenCalled();
+  });
+
   it('a story for everyone never asks for the flag', async () => {
     await controller.publish(reqUser, 'story-1', {
       audience: { mode: 'EVERYONE' },
