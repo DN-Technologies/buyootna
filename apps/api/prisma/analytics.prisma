@@ -33,3 +33,56 @@ model ActivityDay {
   @@index([day])
   @@index([userId, day])
 }
+
+// Product events the app sends in batches (plan P2-1, D4): what the server
+// can't see, e.g. a screen opened or a contact button tapped. The names and
+// properties are fixed by src/features/analytics/events/analytics-catalogue.ts;
+// no free text, phone, email or message is ever stored here.
+//
+// PARTITIONED by month on "day" (raw SQL in the migration; one partition
+// per Kuwait month, made ahead by AnalyticsPartitionsService). Retention: 13
+// months; older partitions are dropped whole. An account's events go with
+// the account (ON DELETE CASCADE); events sent before sign-in keep only the
+// random anonId.
+model AnalyticsEvent {
+  // The app's own id for the event; a retried batch is ignored
+  eventId      String
+  // Kuwait day; the server's when the phone's clock is more than 24 h off
+  day          DateTime      @db.Date
+  name         String
+  occurredAt   DateTime
+  receivedAt   DateTime      @default(now())
+  // A random id the app makes on first launch (not a device id)
+  anonId       String
+  userId       String?
+  identityId   String?
+  identityType IdentityType?
+  // New when the app opens or after 30 minutes in the background
+  sessionId    String?
+  platform     String?
+  appVersion   String?
+  runtime      String?
+  props        Json          @default("{}")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, day])
+  @@index([day, name])
+  @@index([identityId, day])
+  @@index([userId, day])
+  @@index([anonId])
+}
+
+// The first account an anonymous app install signed in to (plan D3). Never
+// re-pointed: a phone used by two accounts keeps its earlier anonymous
+// events with the first one. Goes with the account; deleted after 13 months
+// like the events it joins.
+model AnonLink {
+  anonId   String   @id
+  userId   String
+  linkedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

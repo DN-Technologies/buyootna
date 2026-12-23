@@ -2873,6 +2873,49 @@ export const api: DocSection = {
       updatedIn: "feat/admin-activity-days",
     },
     {
+      id: "api-analytics-events",
+      title: {
+        en: "Product events from the app: POST /analytics/events into a monthly-partitioned table (behind analytics-events)",
+        ar: "أحداث الاستخدام من التطبيق: POST /analytics/events إلى جدول مقسّم شهرياً (خلف analytics-events)",
+      },
+      priority: "P2",
+      story: {
+        en: "Super Admin plan P2-1, API side. The app will send what the server can't see (a screen opened, a contact button tapped, a share, plans and checkout viewed, a notification opened) in batches of up to 50 to POST /analytics/events, signed in or not. Each event is checked against a fixed catalogue (analytics-catalogue.ts): an unknown name, or a property that isn't allowed, is reported back and the rest are kept. There is no free text: every property is a boolean, a fixed choice, an id, a bounded number or a short code (a route pattern, a notification type), so no message, search term, name, phone or email can be stored. Each event carries the app's eventId, so a retried batch stores nothing twice. The day is the Kuwait day of the event, or of the server when the phone's clock is more than 24 hours off. The install's random anonId is linked to the first account that signs in on it (AnonLink), never re-pointed. While the analytics-events flag is off for the caller, nothing is stored and the answer says enabled: false. More than 30 batches a minute from one caller gets 429. Storage: the new table AnalyticsEvent is partitioned by month (Postgres native partitioning, a raw-SQL migration Prisma doesn't see: db push and migrate diff show no drift); analytics-partitions makes this month's and the next two months' partitions at start-up and daily at 03:10 Kuwait, rescuing any rows that landed in the default partition. Retention: raw events 13 months (old partitions dropped whole), install links 13 months; an account's events and links go with the account. No admin page yet: reports come with P2-3; the app side comes in its own PR.",
+        ar: "خطة الإدارة العليا P2-1، جهة الـ API. سيرسل التطبيق ما لا يراه الخادم (فتح شاشة، الضغط على زر تواصل، مشاركة، عرض الباقات والدفع، فتح إشعار) في دفعات حتى 50 إلى POST /analytics/events، مسجّل الدخول أو لا. يُفحص كل حدث مقابل قائمة ثابتة (analytics-catalogue.ts): الاسم غير المعروف أو الخاصية غير المسموحة تُعاد في الرد ويُحفظ الباقي. لا نص حر: كل خاصية قيمة منطقية أو اختيار ثابت أو معرّف أو رقم محدود أو رمز قصير (نمط مسار، نوع إشعار)، فلا يمكن حفظ رسالة أو كلمة بحث أو اسم أو هاتف أو بريد. لكل حدث eventId من التطبيق، فإعادة إرسال الدفعة لا تحفظ شيئاً مرتين. اليوم هو يوم الكويت للحدث، أو للخادم إن كانت ساعة الهاتف مختلفة أكثر من 24 ساعة. ويُربط anonId العشوائي للتثبيت بأول حساب يدخل عليه (AnonLink) ولا يُغيَّر بعدها. وما دام المفتاح analytics-events مطفأً للمرسل لا يُحفظ شيء ويقول الرد enabled: false. وأكثر من 30 دفعة في الدقيقة من مرسل واحد يعيد 429. التخزين: الجدول الجديد AnalyticsEvent مقسّم حسب الشهر (تقسيم Postgres الأصلي، ترحيل SQL لا يراه Prisma: db push وmigrate diff لا يظهران أي فرق)؛ وanalytics-partitions تنشئ أقسام هذا الشهر والشهرين التاليين عند التشغيل ويومياً الساعة 03:10 بتوقيت الكويت، وتنقل أي صفوف وصلت إلى القسم الافتراضي. الاحتفاظ: الأحداث 13 شهراً (تُحذف الأقسام القديمة كاملة)، وروابط التثبيت 13 شهراً؛ وأحداث الحساب وروابطه تُحذف مع الحساب. لا صفحة إدارة بعد: التقارير مع P2-3، وجهة التطبيق في طلب دمج خاص.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With analytics-events off for the caller: 200 with enabled: false and no row stored.",
+          "With it on: a batch with one good and one unknown event stores one row and reports the other (unknown_event); sending the same batch again stores nothing new.",
+          "A property with free text (a name, a phone, an email, a sentence) is refused (bad_prop).",
+          "More than 50 events in a batch, or an anonId that isn't a UUID, is 400; a 31st batch in a minute is 429.",
+          "An event at 22:00 UTC on 31 December lands on 1 January (Kuwait) in the January partition.",
+          "Deleting an account deletes its events and install links; its anonymous events stay with no account.",
+          "After the API starts, the partitions for this month and the next two exist; `prisma db push` on a dev database reports «already in sync» and keeps them.",
+        ],
+        ar: [
+          "والمفتاح analytics-events مطفأ للمرسل: 200 مع enabled: false ولا يُحفظ أي صف.",
+          "ومفعّلاً: دفعة فيها حدث صحيح وآخر غير معروف تحفظ صفاً واحداً وتعيد الآخر (unknown_event)؛ وإرسال الدفعة نفسها مرة أخرى لا يحفظ شيئاً جديداً.",
+          "الخاصية التي فيها نص حر (اسم، هاتف، بريد، جملة) مرفوضة (bad_prop).",
+          "أكثر من 50 حدثاً في الدفعة، أو anonId ليس UUID، يعيد 400؛ والدفعة الـ31 في الدقيقة تعيد 429.",
+          "حدث الساعة 22:00 UTC يوم 31 ديسمبر يقع في 1 يناير (الكويت) في قسم يناير.",
+          "حذف الحساب يحذف أحداثه وروابط تثبيته؛ وأحداثه المجهولة تبقى بلا حساب.",
+          "بعد تشغيل الـ API توجد أقسام هذا الشهر والشهرين التاليين؛ و`prisma db push` على قاعدة تطوير يقول «already in sync» ويبقيها.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On the dev server with the flag on for a tester: curl POST /analytics/events with a tester token and a batch of two events, then check the rows (psql) and the AnonLink; repeat the curl and see no new rows.",
+          "Automated: analytics-catalogue.spec.ts (allowed and refused properties, no free text, partition month maths, the app's copy of the names once it exists) and verify-analytics-events.db.spec.ts on a throwaway Postgres (VERIFY_ANALYTICS_DB): partitions, retries, rejections, flag off, first-account link, clock skew, account deletion, the rate limit, and making, rescuing and dropping partitions.",
+        ],
+        ar: [
+          "على خادم التطوير والمفتاح مفعّل لمختبر: أرسل POST /analytics/events برمز مختبر ودفعة من حدثين، ثم تحقق من الصفوف (psql) ومن AnonLink؛ وكرر الطلب ولاحظ أنه لا صفوف جديدة.",
+          "آلياً: analytics-catalogue.spec.ts (الخصائص المسموحة والمرفوضة، ولا نص حر، وحساب أشهر الأقسام، ونسخة التطبيق من الأسماء حين توجد) وverify-analytics-events.db.spec.ts على Postgres مؤقت (VERIFY_ANALYTICS_DB): الأقسام، وإعادة الإرسال، والرفض، والمفتاح المطفأ، والربط بأول حساب، واختلاف الساعة، وحذف الحساب، وحد الطلبات، وإنشاء الأقسام ونقلها وحذفها.",
+        ],
+      },
+      updatedIn: "feat/analytics-events-api",
+    },
+    {
       id: "api-reserved-names",
       title: {
         en: "Names reserved for Buyootna («بيوتنا», \"Buyootna\", «دعم بيوتنا», «إدارة بيوتنا»)",
