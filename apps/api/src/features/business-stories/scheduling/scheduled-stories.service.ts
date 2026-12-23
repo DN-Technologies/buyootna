@@ -1,3 +1,4 @@
+import { assertReviewGate } from '../../stories/stories-publishing';
 import { ConflictException, Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 
@@ -113,6 +114,7 @@ export class ScheduledStoriesService {
         mediaSizeBytes: true,
         expiresAt: true,
         failureReason: true,
+        reviewState: true,
       },
     });
     if (
@@ -123,6 +125,8 @@ export class ScheduledStoriesService {
       throw storyNotFound();
     }
     if (story.status === 'SCHEDULED') return this.item(id, now);
+    // F2: an editor's draft goes out only by its approval
+    assertReviewGate(story.reviewState);
     if (story.status === 'ACTIVE') throw storyStateChanged();
     if (story.status === 'FAILED') {
       throw invalidMedia(story.failureReason, story.mediaType);
@@ -196,7 +200,12 @@ export class ScheduledStoriesService {
       }
       const result = await tx.story.updateMany({
         // Still pending and still inside its upload window
-        where: { id, status: 'PENDING', expiresAt: { gt: now } },
+        where: {
+          id,
+          status: 'PENDING',
+          expiresAt: { gt: now },
+          OR: [{ reviewState: null }, { reviewState: 'APPROVED' }],
+        },
         data: {
           status: 'SCHEDULED',
           publishAt,

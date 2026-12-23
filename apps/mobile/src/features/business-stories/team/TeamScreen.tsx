@@ -115,6 +115,15 @@ export default function TeamScreen() {
             {t('storyTeam.intro')}
           </Text>
 
+          <TouchableOpacity
+            testID="team-reviews"
+            accessibilityRole="button"
+            onPress={() => router.push('/stories/reviews' as never)}
+            className="h-10 items-center justify-center rounded-full border border-[#15304D] bg-white"
+          >
+            <Text className="font-cairo-semibold text-[13px] text-[#15304D]">{t('storyReview.open')}</Text>
+          </TouchableOpacity>
+
           <View className="gap-2 rounded-md border border-[#ECECEC] bg-white p-3">
             <Text style={TEXT_DIR} className="font-cairo-semibold text-[14px] text-[#111111]">
               {t('storyTeam.invite')}
@@ -132,7 +141,7 @@ export default function TeamScreen() {
             />
             <RolePicker value={role} onChange={setRole} testID="team-invite-role" />
             <Text style={TEXT_DIR} className="font-cairo text-[11px] text-[#6B6A6A]">
-              {role === 'MANAGER' ? t('storyTeam.managerHint') : t('storyTeam.editorHint')}
+              {role === 'MANAGER' ? t('storyTeam.managerHint') : t('storyReview.editorRoleHint')}
             </Text>
             <TouchableOpacity
               testID="team-invite"

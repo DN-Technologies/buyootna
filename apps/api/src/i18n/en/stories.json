@@ -158,5 +158,14 @@
     "inviteNotFound": "Invite not found",
     "invalidRole": "Invalid role",
     "inviteTitle": "A team invite"
+  },
+  "review": {
+    "notDraft": "This story can't be sent for review now",
+    "notInReview": "This story isn't waiting for review",
+    "tooMany": "The business has 10 stories waiting for review; wait until they're reviewed",
+    "ownDraft": "You can't review a story you prepared",
+    "liveStory": "An editor deletes only their drafts",
+    "reason": "Write the reason (at least 3 characters)",
+    "gate": "The story is waiting for review"
   }
 }

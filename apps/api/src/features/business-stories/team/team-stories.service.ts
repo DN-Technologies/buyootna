@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import type { StoryReviewState } from '@prisma/client';
 
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import type { RequestUser } from '../../auth/strategies/jwt.strategy';
@@ -10,15 +15,20 @@ import type {
 } from '../../stories/dto/story-response.dto';
 import { StoriesService } from '../../stories/stories.service';
 import type { TeamPublishDto } from './dto/team.dto';
+import { type ReviewHistoryItem, ReviewService } from './review.service';
+import { REVIEW_TEXT } from './team.rules';
 import { TeamService } from './team.service';
 
 export interface TeamStoryView {
   id: string;
-  status: 'PENDING' | 'ACTIVE' | 'SCHEDULED';
+  status: 'PENDING' | 'ACTIVE' | 'SCHEDULED' | 'FAILED';
   mediaType: 'IMAGE' | 'VIDEO';
   caption: string | null;
   publishedAt: string | null;
   expiresAt: string;
+  // F2: an editor's draft, with its review steps (reasons included)
+  reviewState: StoryReviewState | null;
+  history: ReviewHistoryItem[];
 }
 
 const DAY_MS = 24 * 3600_000;
@@ -37,6 +47,7 @@ export class TeamStoriesService {
     private readonly prisma: PrismaService,
     private readonly stories: StoriesService,
     private readonly team: TeamService,
+    private readonly reviews: ReviewService,
   ) {}
 
   async upload(
@@ -89,8 +100,12 @@ export class TeamStoriesService {
     storyId: string,
     now = new Date(),
   ): Promise<void> {
-    await this.team.actor(user, businessId, 'deleteOwn');
-    await this.ownUpload(user, businessId, storyId);
+    const actor = await this.team.actor(user, businessId, 'deleteOwn');
+    const status = await this.ownUpload(user, businessId, storyId);
+    // F2: an editor deletes a draft of theirs, never a live story
+    if (actor.role === 'EDITOR' && status !== 'PENDING') {
+      throw new ForbiddenException(REVIEW_TEXT.liveStory);
+    }
     await this.stories.remove(storyId, businessId, now);
   }
 
@@ -105,9 +120,17 @@ export class TeamStoriesService {
       where: {
         identityId: businessId,
         createdByUserId: user.userId,
-        status: { in: ['ACTIVE', 'SCHEDULED'] },
-        expiresAt: { gt: now },
-        createdAt: { gt: new Date(now.getTime() - 2 * DAY_MS) },
+        createdAt: { gt: new Date(now.getTime() - 4 * DAY_MS) },
+        OR: [
+          { status: { in: ['ACTIVE', 'SCHEDULED'] }, expiresAt: { gt: now } },
+          // F2: drafts in review or sent back, and recent rejections
+          {
+            status: 'PENDING',
+            reviewState: { not: null },
+            expiresAt: { gt: now },
+          },
+          { status: 'FAILED', reviewState: 'REJECTED' },
+        ],
       },
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: 50,
@@ -118,8 +141,13 @@ export class TeamStoriesService {
         caption: true,
         publishedAt: true,
         expiresAt: true,
+        reviewState: true,
       },
     });
+    const history = await this.reviews.history(
+      rows.filter((r) => r.reviewState).map((r) => r.id),
+      user.userId,
+    );
     return rows.map((r) => ({
       id: r.id,
       status: r.status as TeamStoryView['status'],
@@ -127,6 +155,8 @@ export class TeamStoriesService {
       caption: r.caption,
       publishedAt: r.publishedAt?.toISOString() ?? null,
       expiresAt: r.expiresAt.toISOString(),
+      reviewState: r.reviewState,
+      history: history.get(r.id) ?? [],
     }));
   }
 
@@ -142,8 +172,9 @@ export class TeamStoriesService {
         identityId: businessId,
         createdByUserId: user.userId,
       },
-      select: { id: true },
+      select: { status: true },
     });
     if (!story) throw new NotFoundException();
+    return story.status;
   }
 }

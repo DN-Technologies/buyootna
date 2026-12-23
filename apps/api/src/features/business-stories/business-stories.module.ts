@@ -14,6 +14,7 @@ import { CampaignStatsService } from './campaigns/campaign-stats';
 import { CollectionsController } from './collections/collections.controller';
 import { CollectionsService } from './collections/collections.service';
 import { MembershipsController, TeamController } from './team/team.controller';
+import { ReviewService } from './team/review.service';
 import { TeamStoriesService } from './team/team-stories.service';
 import { TeamGuard } from './team/team.guard';
 import { TeamService } from './team/team.service';
@@ -104,6 +105,7 @@ import { ViewingsService } from './viewings/viewings.service';
     CollectionsService,
     TeamService,
     TeamStoriesService,
+    ReviewService,
     TeamGuard,
     AudiencePreviewService,
     InterestService,

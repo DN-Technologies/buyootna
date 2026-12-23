@@ -26,6 +26,42 @@ export interface Team {
   events: TeamEvent[];
 }
 
+export type ReviewState = 'IN_REVIEW' | 'APPROVED' | 'REJECTED' | 'CHANGES_REQUESTED';
+
+export interface ReviewStep {
+  action: 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'CHANGES_REQUESTED';
+  reason: string | null;
+  byMe: boolean;
+  createdAt: string;
+}
+
+/** F2: an editor's draft waiting for review. */
+export interface ReviewItem {
+  id: string;
+  mediaType: 'IMAGE' | 'VIDEO';
+  mediaUrl: string;
+  posterUrl: string | null;
+  caption: string | null;
+  propertyId: string | null;
+  byName: string | null;
+  submittedAt: string;
+  history: ReviewStep[];
+}
+
+/** A member's own story for a business (F2: drafts with their review). */
+export interface TeamStory {
+  id: string;
+  status: 'PENDING' | 'ACTIVE' | 'SCHEDULED' | 'FAILED';
+  mediaType: 'IMAGE' | 'VIDEO';
+  caption: string | null;
+  publishedAt: string | null;
+  expiresAt: string;
+  reviewState: ReviewState | null;
+  history: ReviewStep[];
+}
+
+export type ReviewDecision = 'approve' | 'reject' | 'changes';
+
 export interface Membership {
   id: string;
   status: 'INVITED' | 'ACTIVE';
@@ -55,6 +91,28 @@ export const teamService = {
   // A manager posting for the business
   upload: async (businessId: string, body: StoryUploadRequest) =>
     (await apiClient.post<StoryUploadSlot>(`${TEAM}/${businessId}/uploads`, body)).data,
+  mine: async (businessId: string) => (await apiClient.get<TeamStory[]>(`${TEAM}/${businessId}/stories`)).data,
+  removeStory: async (businessId: string, storyId: string) => {
+    await apiClient.delete(`${TEAM}/${businessId}/stories/${storyId}`);
+  },
+  // F2: an editor sends a draft for review
+  submit: async (businessId: string, storyId: string, caption?: string) =>
+    (
+      await apiClient.post<{ id: string; reviewState: ReviewState }>(
+        `${TEAM}/${businessId}/stories/${storyId}/submit`,
+        caption ? { caption } : {},
+      )
+    ).data,
+  // F2: the owner's queue (no businessId) or a manager's
+  reviews: async (businessId?: string) =>
+    (await apiClient.get<ReviewItem[]>(businessId ? `${TEAM}/${businessId}/reviews` : `${TEAM}/reviews`)).data,
+  decide: async (storyId: string, decision: ReviewDecision, reason?: string, businessId?: string) =>
+    (
+      await apiClient.post<{ id: string; reviewState: ReviewState }>(
+        `${TEAM}/${businessId ? `${businessId}/` : ''}reviews/${storyId}/${decision}`,
+        decision === 'approve' ? {} : { reason },
+      )
+    ).data,
   publish: async (businessId: string, storyId: string, caption?: string) =>
     (
       await apiClient.post<{ id: string }>(

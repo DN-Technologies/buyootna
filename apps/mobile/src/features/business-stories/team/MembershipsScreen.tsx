@@ -14,6 +14,7 @@ import { showAlert } from '@/shared/utils/alert';
 import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 import { INPUT_ALIGN, TEXT_DIR } from '@/shared/utils/rtlText';
 
+import TeamDrafts, { TEAM_DRAFTS_KEY } from './TeamDrafts';
 import { postTeamStory } from './teamPost';
 import { MEMBERSHIPS_KEY, useMemberships } from './useTeam';
 
@@ -44,8 +45,12 @@ function Pill({ label, onPress, testID, tone = 'primary', disabled }: {
   );
 }
 
-/** A manager's photo story for the business: pick, caption, publish. */
-function PostForBusiness({ membership }: { membership: Membership }) {
+/**
+ * A photo story for the business: a manager publishes it; F2: an editor
+ * sends it for review.
+ */
+function PostForBusiness({ membership, onSent }: { membership: Membership; onSent?: () => void }) {
+  const forReview = membership.role === 'EDITOR';
   const [asset, setAsset] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const [caption, setCaption] = useState('');
   const [busy, setBusy] = useState(false);
@@ -63,10 +68,12 @@ function PostForBusiness({ membership }: { membership: Membership }) {
     if (!asset) return;
     setBusy(true);
     try {
-      await postTeamStory({ businessId: membership.business.id, asset, caption });
+      await postTeamStory({ businessId: membership.business.id, asset, caption, forReview });
       setAsset(null);
       setCaption('');
-      showAlert(t('storyTeam.postedTitle'), t('storyTeam.postedBody', { business: membership.business.name }));
+      onSent?.();
+      if (forReview) showAlert(t('storyReview.sentTitle'), t('storyReview.sentBody'));
+      else showAlert(t('storyTeam.postedTitle'), t('storyTeam.postedBody', { business: membership.business.name }));
     } catch (error) {
       showAlert(t('storyTeam.postFailed'), getApiErrorMessage(error, t('storyTeam.retry')));
     } finally {
@@ -96,20 +103,26 @@ function PostForBusiness({ membership }: { membership: Membership }) {
           testID={`membership-pick-${membership.id}`}
           tone="outline"
           disabled={busy}
-          label={asset ? t('storyTeam.changePhoto') : t('storyTeam.post')}
+          label={asset ? t('storyTeam.changePhoto') : forReview ? t('storyReview.prepare') : t('storyTeam.post')}
           onPress={() => void pick()}
         />
         {asset ? (
           <Pill
             testID={`membership-publish-${membership.id}`}
             disabled={busy}
-            label={busy ? t('storyTeam.publishing') : t('storyTeam.publish')}
+            label={
+              busy
+                ? t('storyTeam.publishing')
+                : forReview
+                  ? t('storyReview.send')
+                  : t('storyTeam.publish')
+            }
             onPress={() => void publish()}
           />
         ) : null}
       </View>
       <Text style={TEXT_DIR} className="font-cairo text-[11px] text-[#6B6A6A]">
-        {t('storyTeam.everyone')}
+        {forReview ? t('storyReview.editorHint') : t('storyTeam.everyone')}
       </Text>
     </View>
   );
@@ -198,12 +211,19 @@ export default function MembershipsScreen() {
                 </View>
               ) : (
                 <>
-                  {m.role === 'MANAGER' ? (
-                    <PostForBusiness membership={m} />
+                  <PostForBusiness
+                    membership={m}
+                    onSent={() => void qc.invalidateQueries({ queryKey: [TEAM_DRAFTS_KEY, m.business.id] })}
+                  />
+                  {m.role === 'EDITOR' ? (
+                    <TeamDrafts businessId={m.business.id} />
                   ) : (
-                    <Text style={TEXT_DIR} className="font-cairo text-[12px] text-[#6B6A6A]">
-                      {t('storyTeam.editorWaiting')}
-                    </Text>
+                    <Pill
+                      testID={`membership-reviews-${m.id}`}
+                      tone="outline"
+                      label={t('storyReview.open')}
+                      onPress={() => router.push(`/stories/reviews?businessId=${m.business.id}` as never)}
+                    />
                   )}
                   <Pill testID={`membership-leave-${m.id}`} tone="danger" label={t('storyTeam.leave')} onPress={() => leave(m)} />
                 </>

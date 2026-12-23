@@ -118,6 +118,9 @@ model Story {
   // membership). Empty for the owner's own stories
   createdByUserId   String?
   publishedByUserId String?
+  // Business Stories F2: an editor's draft (empty for everything else)
+  reviewState       StoryReviewState?
+  reviewedByUserId  String?
 
   // Feed + cleanup
   @@index([status, expiresAt])
@@ -129,6 +132,7 @@ model Story {
   @@index([campaignId])
   @@index([collectionId])
   @@index([identityId, createdByUserId, status])
+  @@index([identityId, reviewState])
 }
 
 // One view per viewer profile and story; the first one is kept

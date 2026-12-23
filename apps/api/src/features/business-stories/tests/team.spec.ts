@@ -1,103 +1,17 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 
-import type { PrismaService } from '../../../core/prisma/prisma.service';
-import type { PushService } from '../../../core/push/push.service';
-import type { RequestUser } from '../../auth/strategies/jwt.strategy';
-import type { FeatureFlagsService } from '../../feature-flags/feature-flags.service';
-import type { NotificationsService } from '../../notifications/notifications.service';
-import type { StoriesService } from '../../stories/stories.service';
 import { callArg } from '../../stories/tests/test-utils';
-import { TeamStoriesService } from '../team/team-stories.service';
 import { localPhone, maskedPhone, ROLE_CAN } from '../team/team.rules';
-import { TeamService } from '../team/team.service';
-
-const BIZ = '11111111-1111-4111-8111-111111111111';
-const MEMBER_ID = '22222222-2222-4222-8222-222222222222';
-const STORY = '33333333-3333-4333-8333-333333333333';
-const NOW = new Date('2026-12-24T10:00:00.000Z');
-
-const user = (over: Partial<RequestUser> = {}): RequestUser =>
-  ({
-    userId: 'u-member',
-    identityId: 'member-individual',
-    identityType: 'INDIVIDUAL',
-    ...over,
-  }) as RequestUser;
-const owner = user({
-  userId: 'u-owner',
-  identityId: BIZ,
-  identityType: 'OFFICE',
-});
-
-const membership = (over: Record<string, unknown> = {}) => ({
-  id: MEMBER_ID,
-  role: 'MANAGER',
-  status: 'ACTIVE',
-  business: {
-    type: 'OFFICE',
-    userId: 'u-owner',
-    user: { isDisabled: false, isBlocked: false },
-  },
-  ...over,
-});
-
-function setup() {
-  const prisma = {
-    $transaction: jest.fn(),
-    businessMember: {
-      findUnique: jest.fn().mockResolvedValue(membership()),
-      findFirst: jest.fn(),
-      findMany: jest.fn().mockResolvedValue([]),
-      count: jest.fn().mockResolvedValue(0),
-      create: jest.fn().mockResolvedValue({ id: MEMBER_ID }),
-      update: jest.fn().mockResolvedValue({ id: MEMBER_ID }),
-      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
-    },
-    businessMemberEvent: {
-      count: jest.fn().mockResolvedValue(0),
-      create: jest.fn(),
-      findMany: jest.fn().mockResolvedValue([]),
-    },
-    user: { findFirst: jest.fn() },
-    identity: {
-      findUnique: jest.fn().mockResolvedValue({
-        officeData: { name: 'مكتب النخبة', logoUrl: null },
-      }),
-    },
-    session: { findMany: jest.fn().mockResolvedValue([{ pushToken: 'tok' }]) },
-    story: {
-      findFirst: jest.fn().mockResolvedValue({ id: STORY }),
-      findMany: jest.fn().mockResolvedValue([]),
-      updateMany: jest.fn(),
-      groupBy: jest.fn().mockResolvedValue([]),
-    },
-  };
-  prisma.$transaction.mockImplementation((arg: unknown) =>
-    typeof arg === 'function'
-      ? (arg as (tx: typeof prisma) => unknown)(prisma)
-      : Promise.all(arg as unknown[]),
-  );
-  const flags = { isEnabled: jest.fn().mockResolvedValue(true) };
-  const notifications = { create: jest.fn() };
-  const push = { sendToTokens: jest.fn() };
-  const team = new TeamService(
-    prisma as unknown as PrismaService,
-    flags as unknown as FeatureFlagsService,
-    notifications as unknown as NotificationsService,
-    push as unknown as PushService,
-  );
-  const stories = {
-    createSlots: jest.fn().mockResolvedValue([{ storyId: STORY }]),
-    publish: jest.fn().mockResolvedValue({ id: STORY }),
-    remove: jest.fn(),
-  };
-  const teamStories = new TeamStoriesService(
-    prisma as unknown as PrismaService,
-    stories as unknown as StoriesService,
-    team,
-  );
-  return { prisma, flags, notifications, push, team, stories, teamStories };
-}
+import {
+  BIZ,
+  MEMBER_ID,
+  membership,
+  NOW,
+  owner,
+  setup,
+  STORY,
+  user,
+} from './team.harness';
 
 describe('F1: who acts for a business (the check on every team request)', () => {
   it('an active manager of an approved-able business with both flags: allowed', async () => {
@@ -164,21 +78,27 @@ describe('F1: who acts for a business (the check on every team request)', () => 
     );
   });
 
-  it('the role matrix: an editor may only list (F2 adds drafts)', async () => {
+  it('the role matrix: an editor drafts and sends for review, never publishes or reviews', async () => {
     expect(ROLE_CAN).toEqual({
-      MANAGER: ['upload', 'publish', 'deleteOwn', 'listOwn'],
-      EDITOR: ['listOwn'],
+      MANAGER: ['upload', 'publish', 'deleteOwn', 'listOwn', 'review'],
+      EDITOR: ['upload', 'submit', 'deleteOwn', 'listOwn'],
     });
     const { team, prisma } = setup();
     prisma.businessMember.findUnique.mockResolvedValue(
       membership({ role: 'EDITOR' }),
     );
-    for (const action of ['upload', 'publish', 'deleteOwn'] as const) {
+    for (const action of ['publish', 'review'] as const) {
       await expect(team.actor(user(), BIZ, action)).rejects.toThrow(
         ForbiddenException,
       );
     }
-    await expect(team.actor(user(), BIZ, 'listOwn')).resolves.toBeDefined();
+    for (const action of ['upload', 'submit', 'listOwn'] as const) {
+      await expect(team.actor(user(), BIZ, action)).resolves.toBeDefined();
+    }
+    prisma.businessMember.findUnique.mockResolvedValue(membership());
+    await expect(team.actor(user(), BIZ, 'submit')).rejects.toThrow(
+      ForbiddenException,
+    );
   });
 
   it('looked up by the business named in the path and the signed-in account only', async () => {

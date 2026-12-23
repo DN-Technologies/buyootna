@@ -448,3 +448,28 @@ model BusinessMemberEvent {
 
   @@index([businessIdentityId, createdAt])
 }
+
+// Business Stories F2: an editor's story is checked before it goes out.
+// IN_REVIEW → APPROVED (published) | REJECTED (its files go) |
+// CHANGES_REQUESTED (the editor sends it again)
+enum StoryReviewState {
+  IN_REVIEW
+  APPROVED
+  REJECTED
+  CHANGES_REQUESTED
+}
+
+// The review history (plain story id: it outlives the story's row)
+model StoryReview {
+  id                 String   @id @default(uuid())
+  storyId            String
+  businessIdentityId String
+  byUserId           String
+  // SUBMITTED, APPROVED, REJECTED, CHANGES_REQUESTED
+  action             String
+  reason             String?  @db.VarChar(300)
+  createdAt          DateTime @default(now())
+
+  @@index([storyId, createdAt])
+  @@index([businessIdentityId, createdAt])
+}

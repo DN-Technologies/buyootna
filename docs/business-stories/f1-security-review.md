@@ -31,8 +31,8 @@ acting on that persona. A member is an ACTIVE `BusinessMember` row
 | Invite, change a role, remove a member | ✅ | ❌ | ❌ | ❌ |
 | See the members list and the activity log | ✅ | ❌ | ❌ | ❌ |
 | Accept / decline an invite, leave | — | own only | own only | ❌ |
-| Upload a story for the business | ✅ (as today) | ✅ | ❌ in F1 (F2 adds drafts for review) | ❌ |
-| Publish a story as the business | ✅ (as today) | ✅ own uploads | ❌ (F2: after a manager's approval) | ❌ |
+| Upload a story for the business | ✅ (as today) | ✅ | ✅ F2: a draft for review | ❌ |
+| Publish a story as the business | ✅ (as today) | ✅ own uploads | ❌ (F2: only by an approval) | ❌ |
 | Delete a story | ✅ any (as today) | ✅ the ones they made | ❌ | ❌ |
 | Leads, clients, client lists, audiences, chat, campaigns, analytics, invoices, settings, ads | ✅ (as today) | ❌ | ❌ | ❌ |
 
@@ -120,3 +120,31 @@ cached and no token carries membership.
 - Removal ends access on the next request; a disabled owner ends access.
 - Invite answers are identical for a number with and without an account.
 - A member's publish never touches another member's upload.
+
+## 9. F2 «مراجعة القصص» (approvals)
+
+- **Who:** an editor sends their own uploaded draft for review; the owner
+  (on its persona) or an active manager approves, rejects or sends it back,
+  each with the F1 check on every request. Nobody reviews a draft they
+  prepared themselves.
+- **No draft goes live without its approval.** `publish` (and scheduling)
+  refuse a story whose review state is IN_REVIEW, CHANGES_REQUESTED or
+  REJECTED (409 «القصة بانتظار المراجعة»), the owner's own endpoints
+  included. Only an approval publishes a draft in review, and the approval
+  (`reviewState = APPROVED`, who approved, and a `StoryReview` row) is
+  written in the same transaction as the story going live, under the same
+  re-checks as any publish (limits, subscription, own listing, content
+  filter, the file on S3).
+- **What a reviewer sees:** the draft's picture through a short-lived
+  signed link, its text, the editor's name and the review history. Nothing
+  of the editor's account beyond their name.
+- **Storage:** a draft in review or sent back keeps its files for 72 hours
+  (its `expiresAt`), then the existing cleanup removes it; a rejected one's
+  files are deleted at once. At most 10 drafts waiting per business. A
+  draft isn't replaced by the editor's next upload.
+- **Reasons** for rejecting or asking for changes are 3–300 characters,
+  through the content filter, and shown to the editor.
+- **Audit:** `StoryReview` (SUBMITTED, APPROVED, REJECTED,
+  CHANGES_REQUESTED; who, when, reason) keeps a plain story id, so the
+  history outlives the story row.
+

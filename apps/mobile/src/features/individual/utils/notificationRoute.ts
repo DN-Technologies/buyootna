@@ -25,6 +25,8 @@ export const opensAsPersona = (type: NotificationType) =>
   type === 'PREFERENCES_SHARED' ||
   type === 'STORY_SCHEDULE_FAILED' ||
   type === 'CAMPAIGN_UPDATE' ||
+  // F2: a draft waiting for the owner, opened as the business
+  type === 'STORY_REVIEW_REQUEST' ||
   type in VERIFICATION_PAGE;
 
 /**
@@ -78,7 +80,9 @@ export function getNotificationRoute(
     notification.type === 'PREFERENCES_SHARED' ||
     notification.type === 'STORY_SCHEDULE_FAILED' ||
     notification.type === 'CAMPAIGN_UPDATE' ||
-    notification.type === 'TEAM_INVITE'
+    notification.type === 'TEAM_INVITE' ||
+    notification.type === 'STORY_REVIEW_REQUEST' ||
+    notification.type === 'STORY_REVIEW_RESULT'
   ) {
     const route = notification.data?.route;
     return typeof route === 'string' && route.startsWith('/') ? route : null;

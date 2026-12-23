@@ -17,13 +17,44 @@ export const TEAM_LIMITS = {
   events: 50,
 } as const;
 
-export type TeamAction = 'upload' | 'publish' | 'deleteOwn' | 'listOwn';
+export type TeamAction =
+  'upload' | 'publish' | 'deleteOwn' | 'listOwn' | 'submit' | 'review';
 
-/** What each role may do for the business (F2 adds editors' drafts). */
+/**
+ * What each role may do for the business. F2: an editor uploads drafts and
+ * sends them for review (and deletes a draft of theirs, never a live
+ * story); a manager also reviews the editors' drafts.
+ */
 export const ROLE_CAN: Record<BusinessRole, TeamAction[]> = {
-  MANAGER: ['upload', 'publish', 'deleteOwn', 'listOwn'],
-  EDITOR: ['listOwn'],
+  MANAGER: ['upload', 'publish', 'deleteOwn', 'listOwn', 'review'],
+  EDITOR: ['upload', 'submit', 'deleteOwn', 'listOwn'],
 };
+
+/** Business Stories F2 «مراجعة القصص». */
+export const REVIEW_LIMITS = {
+  // A draft in review (or sent back) keeps its files this long
+  windowMs: 72 * 3600_000,
+  // Drafts waiting (in review or sent back) per business
+  maxWaiting: 10,
+  reasonMin: 3,
+  reasonMax: 300,
+  history: 20,
+} as const;
+
+export const REVIEW_TEXT = {
+  notDraft: 'هذه القصة لا يمكن إرسالها للمراجعة الآن',
+  notInReview: 'هذه القصة ليست بانتظار المراجعة',
+  tooMany: 'لدى النشاط 10 قصص بانتظار المراجعة، انتظر حتى تُراجع',
+  ownDraft: 'لا يمكنك مراجعة قصة جهزتها بنفسك',
+  liveStory: 'المحرر يحذف مسوداته فقط',
+  reason: 'اكتب السبب (3 أحرف على الأقل)',
+  requestTitle: 'قصة بانتظار مراجعتك',
+  requestBody: 'قصة جديدة من فريقك بانتظار المراجعة',
+  approvedBody: 'وافق فريقك على قصتك ونُشرت',
+  approvedTitle: 'نُشرت قصتك',
+  rejectedTitle: 'رُفضت قصتك',
+  changesTitle: 'مطلوب تعديل على قصتك',
+} as const;
 
 export const TEAM_TEXT = {
   notFound: 'غير موجود',

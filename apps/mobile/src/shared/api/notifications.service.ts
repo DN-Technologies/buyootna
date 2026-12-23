@@ -39,7 +39,10 @@ export type NotificationType =
   // Business Stories E3: its campaign started or ended on its own; opens it
   | 'CAMPAIGN_UPDATE'
   // Business Stories F1: an invite to a business's «فريق العمل»
-  | 'TEAM_INVITE';
+  | 'TEAM_INVITE'
+  // F2: a draft to review / a draft's review
+  | 'STORY_REVIEW_REQUEST'
+  | 'STORY_REVIEW_RESULT';
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {

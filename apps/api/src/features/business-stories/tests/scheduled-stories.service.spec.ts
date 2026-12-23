@@ -188,7 +188,13 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
     // Resolved to refuse a bad choice, but no members are written now
     expect(resolve).toHaveBeenCalledWith(expect.anything(), 'biz', audience);
     expect(tx.story.updateMany).toHaveBeenCalledWith({
-      where: { id: STORY, status: 'PENDING', expiresAt: { gt: NOW } },
+      where: {
+        id: STORY,
+        status: 'PENDING',
+        expiresAt: { gt: NOW },
+        // F2: never an editor's draft without its approval
+        OR: [{ reviewState: null }, { reviewState: 'APPROVED' }],
+      },
       data: expect.objectContaining({
         status: 'SCHEDULED',
         publishAt: new Date(IN_1H),
@@ -393,6 +399,17 @@ describe('ScheduledStoriesService.schedule (F3)', () => {
     await expect(
       service.schedule(biz, STORY, { publishAt: IN_1H }, NOW),
     ).resolves.toMatchObject({ id: STORY, status: 'SCHEDULED' });
+    expect(tx.story.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("F2: an editor's draft can't be scheduled (only its approval publishes it)", async () => {
+    const { prisma, tx, service } = setup();
+    prisma.story.findUnique.mockResolvedValueOnce(
+      pending({ reviewState: 'IN_REVIEW' }),
+    );
+    await expect(
+      service.schedule(biz, STORY, { publishAt: IN_1H }, NOW),
+    ).rejects.toThrow('بانتظار المراجعة');
     expect(tx.story.updateMany).not.toHaveBeenCalled();
   });
 

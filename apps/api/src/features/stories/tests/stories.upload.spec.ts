@@ -87,7 +87,13 @@ describe('StoriesService: upload slots', () => {
       await service.createUpload(AUTHOR, dto, NOW);
       expect(prisma.story.updateMany).toHaveBeenCalledWith({
         // The owner's own pending upload (F1: a member's are their own)
-        where: { identityId: AUTHOR, status: 'PENDING', createdByUserId: null },
+        where: {
+          identityId: AUTHOR,
+          status: 'PENDING',
+          createdByUserId: null,
+          // F2: never an editor's draft in review
+          reviewState: null,
+        },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: NOW },
       });
       // lockKeys: SELECT pg_advisory_xact_lock(hashtext('story:<id>'))

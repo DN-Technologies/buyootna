@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 
-import type { Prisma } from '@prisma/client';
+import { ConflictException } from '@nestjs/common';
+import type { Prisma, StoryReviewState } from '@prisma/client';
 
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { StorageService } from '../../core/storage/storage.service';
@@ -119,6 +120,8 @@ export class StoriesPublishing {
           identityId,
           status: 'PENDING',
           createdByUserId: byUserId ?? null,
+          // F2: a draft sent for review isn't a pending upload to replace
+          reviewState: null,
         },
         data: { status: 'FAILED', failureReason: 'replaced', expiresAt: now },
       });
@@ -197,6 +200,9 @@ export class StoriesPublishing {
     identityId: string,
     dto: PublishStoryDto,
     now: Date,
+    // Business Stories F2: an editor's draft goes out only this way, with
+    // its approval written in the same transaction
+    review?: { byUserId: string },
   ): Promise<AuthorStoryDto> {
     const story = await this.prisma.story.findUnique({
       where: { id },
@@ -214,6 +220,7 @@ export class StoriesPublishing {
         mediaSizeBytes: true,
         expiresAt: true,
         failureReason: true,
+        reviewState: true,
       },
     });
     if (
@@ -227,6 +234,7 @@ export class StoriesPublishing {
     if (story.status === 'FAILED') {
       throw invalidMedia(story.failureReason, story.mediaType);
     }
+    assertReviewGate(story.reviewState, review);
     if (story.expiresAt <= now) throw uploadExpired();
     assertCleanContent(
       dto.caption,
@@ -264,9 +272,25 @@ export class StoriesPublishing {
       await assertWithinLimits(tx, identityId, now);
       const activated = await activateStory(tx, {
         id,
-        // Still pending and still inside its upload window
-        from: { status: 'PENDING', expiresAt: { gt: now } },
+        // Still pending and still inside its upload window; F2: a draft
+        // only by its approval, anything else only if not a draft
+        from: {
+          status: 'PENDING',
+          expiresAt: { gt: now },
+          ...(review
+            ? { reviewState: 'IN_REVIEW' }
+            : { OR: [{ reviewState: null }, { reviewState: 'APPROVED' }] }),
+        },
         media: check,
+        ...(review
+          ? {
+              extra: {
+                reviewState: 'APPROVED',
+                reviewedByUserId: review.byUserId,
+                publishedByUserId: review.byUserId,
+              },
+            }
+          : {}),
         caption: dto.caption,
         propertyId: dto.propertyId,
         poll: dto.poll,
@@ -284,6 +308,16 @@ export class StoriesPublishing {
           hours: dto.earlyAccessHours,
           choices: { ...dto, investment },
           now,
+        });
+      }
+      if (activated && review) {
+        await tx.storyReview.create({
+          data: {
+            storyId: id,
+            businessIdentityId: identityId,
+            byUserId: review.byUserId,
+            action: 'APPROVED',
+          },
         });
       }
       return activated;
@@ -444,6 +478,8 @@ export async function activateStory(
     campaignId?: string | null;
     audience: ResolvedAudience | null;
     now: Date;
+    // Business Stories F2: the approval, written with the activation
+    extra?: Prisma.StoryUpdateManyMutationInput;
   },
 ): Promise<number> {
   const { id, now, audience, drop } = p;
@@ -467,6 +503,7 @@ export async function activateStory(
       ...(audience
         ? { audience: audience.audience, audienceSpec: audience.spec }
         : {}),
+      ...(p.extra ?? {}),
     },
   });
   if (result.count === 0) return 0;
@@ -504,4 +541,24 @@ export async function activateStory(
     });
   }
   return result.count;
+}
+
+// Business Stories F2
+export const REVIEW_GATE_TEXT = 'القصة بانتظار المراجعة';
+
+/**
+ * Business Stories F2: an editor's draft (IN_REVIEW, CHANGES_REQUESTED,
+ * REJECTED) is never published or scheduled except by its approval; an
+ * approval only publishes a draft in review.
+ */
+export function assertReviewGate(
+  state: StoryReviewState | null,
+  review?: { byUserId: string },
+): void {
+  if (review ? state === 'IN_REVIEW' : !state || state === 'APPROVED') return;
+  throw new ConflictException({
+    statusCode: 409,
+    message: REVIEW_GATE_TEXT,
+    code: 'STORY_IN_REVIEW',
+  });
 }

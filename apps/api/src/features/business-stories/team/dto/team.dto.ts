@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsIn, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  IsIn,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
 import { STORY_CAPTION_MAX } from '../../../stories/stories.constants';
 
@@ -34,4 +41,13 @@ export class TeamPublishDto {
   @IsOptional()
   @IsUUID('4', { message: 'إعلان غير صالح' })
   propertyId?: string;
+}
+
+/** F2: the reason for sending a draft back or rejecting it. */
+export class ReviewReasonDto {
+  @ApiProperty({ minLength: 3, maxLength: 300 })
+  @IsString()
+  @MinLength(3, { message: 'اكتب السبب (3 أحرف على الأقل)' })
+  @MaxLength(300)
+  reason!: string;
 }

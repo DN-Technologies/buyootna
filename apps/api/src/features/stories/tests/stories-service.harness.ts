@@ -65,6 +65,8 @@ export function setupStoriesService() {
     // lockKeys runs SELECT pg_advisory_xact_lock(...) through this
     $executeRaw: jest.fn(),
     identity: { findUnique: jest.fn(), findFirst: jest.fn() },
+    // Business Stories F2: an approval's record
+    storyReview: { create: jest.fn() },
     story: {
       count: jest.fn(),
       create: jest.fn(),

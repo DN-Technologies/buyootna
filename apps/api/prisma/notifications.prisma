@@ -38,6 +38,10 @@ enum NotificationType {
   CAMPAIGN_UPDATE
   // Business Stories F1: an invite to a business's «فريق العمل»; opens it
   TEAM_INVITE
+  // Business Stories F2: a draft waits for review (owner, managers) / was
+  // reviewed (its editor)
+  STORY_REVIEW_REQUEST
+  STORY_REVIEW_RESULT
   // An office's live ads that end within days («اقتراب انتهاء الإعلان»)
   AD_EXPIRING
 }
