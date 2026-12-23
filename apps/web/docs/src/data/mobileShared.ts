@@ -6523,6 +6523,8 @@ export const mobileShared: DocSection = {
       },
       acceptanceCriteria: {
         en: [
+          "After the admin's decision (push + notice in the app's language, opening the provider home): «طلب تعديل» lists each field's reason (a general note reads «ملاحظة من فريق بيوتنا»), «رفض» shows the reason, «اعتماد» shows «تم تفعيل حسابك» with «موثّق» and what it means (not a criminal record check).",
+          "Approved with an expired civil ID: no «موثّق», and «انتهت صلاحية بطاقتك المدنية».",
           "Flag off: no «مقدم خدمة فردي» card on «اختر نوع حسابك للبدء» or «إضافة هوية جديدة».",
           "Flag on: the card opens the phone sign-up labelled «مقدم خدمة فردي»; after the code, the provider steps open (not the success sheet).",
           "The progress reads «خطوة 7/1» to «خطوة 7/7».",
@@ -6536,6 +6538,8 @@ export const mobileShared: DocSection = {
           "An older app build (before this change) with a PROVIDER persona on the account doesn't crash: it treats it as an unknown profile.",
         ],
         ar: [
+          "بعد قرار الإدارة (إشعار فوري وإشعار بلغة التطبيق يفتحان رئيسية مقدم الخدمة): «طلب تعديل» يعرض سبب كل حقل (والملاحظة العامة بعنوان «ملاحظة من فريق بيوتنا»)، و«رفض» يعرض السبب، و«اعتماد» يعرض «تم تفعيل حسابك» مع «موثّق» ومعناها (ليس فحص سجل جنائي).",
+          "معتمد وبطاقته المدنية منتهية: لا تظهر «موثّق» وتظهر «انتهت صلاحية بطاقتك المدنية».",
           "مع إغلاق المفتاح: لا توجد بطاقة «مقدم خدمة فردي» في «اختر نوع حسابك للبدء» ولا في «إضافة هوية جديدة».",
           "مع تشغيله: البطاقة تفتح التسجيل بالهاتف بعنوان «مقدم خدمة فردي»، وبعد الرمز تفتح خطوات مقدم الخدمة (لا نافذة النجاح).",
           "التقدم يقرأ من «خطوة 7/1» إلى «خطوة 7/7».",
@@ -6563,7 +6567,7 @@ export const mobileShared: DocSection = {
           "آلياً: features/providers/__tests__ (steps وProviderSignupScreen وProviderHomeScreen) و(auth)/__tests__/selection.spec.tsx وadd-identity.spec.tsx.",
         ],
       },
-      updatedIn: "feat/providers-signup",
+      updatedIn: "feat/providers-verification",
     },
     {
       id: "mobile-reserved-names",

@@ -14,6 +14,7 @@ export type AdminPermission =
   | 'users.notes'
   | 'verifications.view'
   | 'verifications.decide'
+  | 'verifications.id_images'
   | 'reports.view'
   | 'reports.resolve'
   | 'reports.enforce'
@@ -118,6 +119,7 @@ const PAGE_PERMISSIONS: { prefix: string; exact?: boolean; permission: AdminPerm
   { prefix: '/activity', permission: 'growth.analytics.view' },
   { prefix: '/users', permission: 'users.view' },
   { prefix: '/verifications', permission: 'verifications.view' },
+  { prefix: '/providers-review', permission: 'verifications.view' },
   { prefix: '/billing', permission: 'billing.view' },
   { prefix: '/plans', permission: 'plans.view' },
   { prefix: '/discount-codes', permission: 'discounts.view' },

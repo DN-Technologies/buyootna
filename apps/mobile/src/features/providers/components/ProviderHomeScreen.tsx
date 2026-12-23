@@ -183,7 +183,37 @@ export default function ProviderHomeScreen() {
           <Card testID="provider-home-approved">
             <Badge icon="check-circle" tone="#00A447" />
             <Title text={t('providers.home.activeTitle')} />
+            {profile?.badge === 'VERIFIED' && (
+              <View
+                testID="provider-badge-verified"
+                className="mb-3 flex-row items-center rounded-full bg-[#E6F6ED] px-3 py-1"
+                style={{ gap: 4 }}
+              >
+                <Feather name="shield" size={14} color="#00A447" />
+                <Text className="font-cairo-semibold text-[13px] text-[#00A447]">
+                  {t('providers.home.verified')}
+                </Text>
+              </View>
+            )}
             <Body text={t('providers.home.activeBody')} />
+            {profile?.badge === 'VERIFIED' && (
+              <Text
+                className="mt-3 text-center font-cairo-medium text-[12px] leading-[18px] text-[#6B6A6A]"
+                style={RTL}
+              >
+                {t('providers.home.verifiedHint')}
+              </Text>
+            )}
+            {profile?.badge === 'EXPIRED' && (
+              <View testID="provider-badge-expired" className="mt-4 w-full rounded-lg bg-[#FFF4E5] p-3">
+                <Text className="font-cairo-semibold text-[13px] text-[#111111]" style={RTL}>
+                  {t('providers.home.expiredTitle')}
+                </Text>
+                <Text className="font-cairo-medium text-[13px] leading-[20px] text-[#6B6A6A]" style={RTL}>
+                  {t('providers.home.expiredBody')}
+                </Text>
+              </View>
+            )}
           </Card>
         );
       case 'DRAFT':

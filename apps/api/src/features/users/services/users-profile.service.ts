@@ -26,6 +26,7 @@ import {
   assertVerifiedFieldsUnchanged,
 } from '../../identities/persona-rules';
 import { PLACEHOLDER_AVATAR } from '../../../core/utils/avatar';
+import { withProviderIdImagesDeleted } from '../../providers/provider-id-images';
 
 // Last 8 digits: "+96599998888", "96599998888" and "99998888" are one number
 function localPhone(phone?: string | null): string {
@@ -385,9 +386,13 @@ export class UsersProfileService {
   }
 
   async deleteAccount(userId: string) {
-    await this.prisma.user.delete({
-      where: { id: userId },
-    });
+    // A provider's civil ID images go with the account
+    await withProviderIdImagesDeleted(
+      this.prisma,
+      this.storageService,
+      { identity: { userId } },
+      () => this.prisma.user.delete({ where: { id: userId } }),
+    );
     return { success: true, message: 'تم حذف الحساب بنجاح' };
   }
 

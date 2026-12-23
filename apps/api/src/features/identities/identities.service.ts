@@ -29,6 +29,7 @@ import {
 import { ABOUT_MAX_LENGTH } from '../../common/utils/location.util';
 import { parseWorkingHours } from '../../common/utils/working-hours.util';
 import { TERMS_VERSION } from '../auth/dto/terms-acceptance.dto';
+import { withProviderIdImagesDeleted } from '../providers/provider-id-images';
 
 type ProviderType = Extract<IdentityType, 'COMPANY' | 'OFFICE'>;
 
@@ -684,10 +685,14 @@ export class IdentitiesService {
       }
     }
 
-    // Delete the identity (cascade will delete profile data)
-    await this.prisma.identity.delete({
-      where: { id: identityId },
-    });
+    // Delete the identity (cascade will delete profile data; a provider's
+    // civil ID images are deleted from storage after it)
+    await withProviderIdImagesDeleted(
+      this.prisma,
+      this.storageService,
+      { identityId },
+      () => this.prisma.identity.delete({ where: { id: identityId } }),
+    );
 
     return { message: 'تم حذف الهوية بنجاح' };
   }

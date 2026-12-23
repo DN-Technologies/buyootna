@@ -9,6 +9,43 @@ export const admin: DocSection = {
   },
   stories: [
     {
+      id: "admin-providers-review",
+      title: {
+        en: "«مراجعة مقدمي الخدمة»: approving individual service providers and their civil ID",
+        ar: "«مراجعة مقدمي الخدمة»: اعتماد مقدمي الخدمة الأفراد وبطاقتهم المدنية",
+      },
+      priority: "P0",
+      story: {
+        en: "Behind the individual-providers flag: the menu item «مراجعة مقدمي الخدمة» (under إدارة الحسابات) shows only while the flag is on for the admin and they have verifications.view. Tabs by status with counts (بانتظار المراجعة, مطلوب تعديل, معتمد, مرفوض, الكل), search by name, phone or civil ID. «مراجعة» opens a side panel: the profile (name, date of birth, phone, trades and services, areas, experience, bio, portfolio), and each ID check (civil ID number, expiry, declaration, decision, the last reasons). The three photos are not loaded until «عرض» is pressed on each, and need the permission «عرض صور البطاقة المدنية لمقدمي الخدمة» (Owner only); each press is one entry in سجل العمليات, and the link lasts a minute. Photos deleted after 90 days say so. With verifications.decide: «اعتماد» (confirms first), «طلب تعديل» (a reason per field; naming an ID field asks for new photos) and «رفض» (reason required). The API's message shows when a decision is refused (e.g. expired civil ID).",
+        ar: "خلف مفتاح individual-providers: عنصر القائمة «مراجعة مقدمي الخدمة» (تحت إدارة الحسابات) يظهر فقط مع تشغيل المفتاح للمشرف وامتلاكه verifications.view. تبويبات حسب الحالة مع العدد (بانتظار المراجعة، مطلوب تعديل، معتمد، مرفوض، الكل)، وبحث بالاسم أو الهاتف أو الرقم المدني. «مراجعة» تفتح لوحة جانبية: الملف (الاسم وتاريخ الميلاد والهاتف والتخصصات والخدمات والمناطق والخبرة والنبذة ومعرض الأعمال)، وكل تحقق هوية (الرقم المدني وتاريخ الانتهاء والإقرار والقرار وآخر الأسباب). لا تُحمَّل الصور الثلاث حتى يُضغط «عرض» على كل منها، وتحتاج صلاحية «عرض صور البطاقة المدنية لمقدمي الخدمة» (للمالك فقط)؛ وكل ضغطة قيد في سجل العمليات، والرابط صالح دقيقة. والصور المحذوفة بعد 90 يوماً يُذكر ذلك مكانها. ومع verifications.decide: «اعتماد» (بتأكيد)، و«طلب تعديل» (سبب لكل حقل، وذكر حقل هوية يطلب صوراً جديدة)، و«رفض» (السبب مطلوب). وتظهر رسالة الواجهة البرمجية إن رُفض القرار (مثل بطاقة منتهية).",
+      },
+      acceptanceCriteria: {
+        en: [
+          "Flag off for the admin: no menu item, and the page's requests answer 404.",
+          "An admin without verifications.id_images sees the checks' data and a note instead of «عرض».",
+          "Opening one photo adds exactly one «عرض صورة بطاقة مدنية لمقدم خدمة» entry in سجل العمليات.",
+          "After «اعتماد» the row moves to «معتمد» with «موثّق»; after «رفض» to «مرفوض».",
+          "«إرسال طلب التعديل» stays disabled until one reason is written.",
+        ],
+        ar: [
+          "مع إغلاق المفتاح للمشرف: لا يظهر عنصر القائمة، وطلبات الصفحة تعيد 404.",
+          "المشرف بلا verifications.id_images يرى بيانات التحقق وملاحظة بدل «عرض».",
+          "فتح صورة واحدة يضيف قيداً واحداً بالضبط «عرض صورة بطاقة مدنية لمقدم خدمة» في سجل العمليات.",
+          "بعد «اعتماد» ينتقل الصف إلى «معتمد» مع «موثّق»، وبعد «رفض» إلى «مرفوض».",
+          "يبقى «إرسال طلب التعديل» معطلاً حتى يُكتب سبب واحد.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "Dev server, flag on TESTERS with the admin and a provider tester: send an application from Buyootna Beta, open it in the portal, view the selfie, ask for a new selfie, resend from the app, approve; check the notices on the phone and the entries in سجل العمليات.",
+        ],
+        ar: [
+          "خادم التطوير، المفتاح على TESTERS مع المشرف ومختبر مقدم خدمة: أرسل طلباً من بيوتنا بيتا، وافتحه في اللوحة، واعرض السلفي، واطلب سلفي جديداً، وأعد الإرسال من التطبيق، ثم اعتمد؛ وتحقق من الإشعارات على الهاتف ومن قيود سجل العمليات.",
+        ],
+      },
+      updatedIn: "feat/providers-verification",
+    },
+    {
       id: "admin-team-roles",
       title: {
         en: "«فريق الإدارة والأدوار»: admins and their roles; only an Owner assigns; the menu shows what a role can open",

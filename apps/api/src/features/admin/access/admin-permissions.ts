@@ -75,6 +75,15 @@ export const ADMIN_PERMISSIONS = [
     label: 'قبول التوثيق ورفضه',
     sensitive: false,
   },
+  // Civil ID front/back and selfie of individual providers (plan
+  // individual-providers, step 3). Not `.view`, so «مشاهدة فقط» doesn't get
+  // it; every image opened is audited
+  {
+    key: 'verifications.id_images',
+    area: 'verifications',
+    label: 'عرض صور البطاقة المدنية لمقدمي الخدمة',
+    sensitive: true,
+  },
 
   {
     key: 'reports.view',
@@ -216,7 +225,20 @@ export function permissionsOf(
   return ADMIN_PERMISSION_KEYS.filter((k) => granted.has(k));
 }
 
-const views = ADMIN_PERMISSION_KEYS.filter((k) => k.endsWith('.view'));
+/**
+ * Keys added after the roles were seeded (20261222100000_admin_roles_audit):
+ * no seeded role but the Owner holds them (the Owner holds every key in
+ * code, whatever its row lists). Another role gets one only by a migration
+ * that adds it to that role's row, and an entry here saying which.
+ */
+export const KEYS_ADDED_AFTER_SEED: readonly AdminPermission[] = [
+  'verifications.id_images',
+];
+
+const seeded = ADMIN_PERMISSION_KEYS.filter(
+  (k) => !KEYS_ADDED_AFTER_SEED.includes(k),
+);
+const views = seeded.filter((k) => k.endsWith('.view'));
 
 /**
  * The starting roles (plan C3), seeded by the migration
@@ -234,13 +256,13 @@ export const ADMIN_ROLE_SEEDS: readonly {
     key: OWNER_ROLE_KEY,
     name: 'المالك',
     description: 'كل الصلاحيات، ومنها إسناد الأدوار',
-    permissions: ADMIN_PERMISSION_KEYS,
+    permissions: seeded,
   },
   {
     key: 'admin',
     name: 'مدير عام',
     description: 'يدير المنصة كلها، دون الفريق والأدوار',
-    permissions: ADMIN_PERMISSION_KEYS.filter((k) => !k.startsWith('team.')),
+    permissions: seeded.filter((k) => !k.startsWith('team.')),
   },
   {
     key: 'moderator',

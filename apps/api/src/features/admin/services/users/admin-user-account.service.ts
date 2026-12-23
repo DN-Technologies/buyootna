@@ -18,12 +18,15 @@ import {
 import { AdminCreateIndividualDto } from '../../dto/admin-create-individual.dto';
 import { AdminAuditLogService } from '../audit/admin-audit-log.service';
 
+import { StorageService } from '../../../../core/storage/storage.service';
+import { withProviderIdImagesDeleted } from '../../../providers/provider-id-images';
 /** The account itself: delete it, change its status, add an individual. */
 @Injectable()
 export class AdminUserAccountService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly auditLog: AdminAuditLogService,
+    private readonly storage: StorageService,
   ) {}
 
   async deleteUser(id: string, adminUserId?: string) {
@@ -36,7 +39,18 @@ export class AdminUserAccountService {
     }
     // The entry and the delete commit together: no delete without a record.
     // The audit log keeps plain ids, so the entry outlives the account.
-    await this.prisma.$transaction(async (tx) => {
+    // A provider's civil ID images are deleted from storage after it
+    await withProviderIdImagesDeleted(
+      this.prisma,
+      this.storage,
+      { identity: { userId: id } },
+      () => this.deleteAudited(id, user.createdAt, adminUserId),
+    );
+    return { message: 'تم حذف المستخدم بنجاح' };
+  }
+
+  private deleteAudited(id: string, createdAt: Date, adminUserId?: string) {
+    return this.prisma.$transaction(async (tx) => {
       await tx.user.delete({ where: { id } });
       await this.auditLog.record(
         {
@@ -47,12 +61,11 @@ export class AdminUserAccountService {
           targetUserId: id,
           // No name, email or phone: the log is kept for years and can't
           // be edited, and the account was deleted
-          metadata: { accountCreatedAt: user.createdAt.toISOString() },
+          metadata: { accountCreatedAt: createdAt.toISOString() },
         },
         tx,
       );
     });
-    return { message: 'تم حذف المستخدم بنجاح' };
   }
 
   async updateUserStatus(

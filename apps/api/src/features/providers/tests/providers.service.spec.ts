@@ -72,6 +72,8 @@ function setup(data: Record<string, unknown> = {}) {
     uploadFile: jest.fn().mockResolvedValue('https://x/a.png'),
     deleteKey: jest.fn(),
     deleteFile: jest.fn(),
+    // The bucket policy keeps provider-id-checks/ private
+    isPubliclyReadable: jest.fn().mockResolvedValue(false),
   };
   const service = new ProvidersService(prisma as never, storage as never);
   return { service, prisma, storage };
@@ -216,6 +218,20 @@ describe('ProvidersService', () => {
         civilIdNumber: '288052012345',
         status: 'DRAFT',
       });
+    });
+
+    it('refuses and deletes the photos when the bucket would let anyone read them', async () => {
+      const { service, prisma, storage } = setup();
+      storage.isPubliclyReadable.mockResolvedValue(true);
+      await expect(
+        service.saveIdentityCheck(provider, checkDto, {
+          front: [file()],
+          back: [file()],
+          selfie: [file()],
+        }),
+      ).rejects.toThrow('تعذر حفظ صور الهوية بشكل آمن');
+      expect(storage.deleteKey).toHaveBeenCalledTimes(3);
+      expect(prisma.providerIdentityCheck.create).not.toHaveBeenCalled();
     });
 
     it('needs the declaration, all three photos, real images and a valid ID', async () => {

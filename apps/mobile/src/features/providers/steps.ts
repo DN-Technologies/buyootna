@@ -96,6 +96,8 @@ export const FIELD_LABELS: Record<string, string> = {
   front: t('providers.fieldLabels.front'),
   back: t('providers.fieldLabels.back'),
   selfie: t('providers.fieldLabels.selfie'),
+  // The admin's general remark
+  note: t('providers.fieldLabels.note'),
 };
 
 export interface ReviewIssue {

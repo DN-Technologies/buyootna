@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import {
   IdentityType,
@@ -32,7 +33,12 @@ import {
   ProviderIdentityCheckDto,
   UpdateProviderDto,
 } from './providers.dto';
+import { providerBadge } from './provider-badge';
 import { isTradeId, PROVIDER_TRADES, serviceIdsOf } from './trades';
+
+/** The ID images' prefix is readable by anyone: they aren't kept or shown. */
+export const PRIVATE_STORAGE_MISSING =
+  'تعذر حفظ صور الهوية بشكل آمن الآن، حاول لاحقاً';
 
 /** A photo for the profile, the portfolio or the ID check. */
 export const PROVIDER_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
@@ -111,6 +117,8 @@ export class ProvidersService {
     const check = await this.latestCheck(identityId);
     return {
       ...data,
+      // «موثّق»: approved and the civil ID still valid (EXPIRED once it ends)
+      badge: providerBadge(data.status, check),
       identityCheck: check
         ? {
             id: check.id,
@@ -118,6 +126,7 @@ export class ProvidersService {
             issues: check.issues,
             submittedAt: check.submittedAt,
             reviewedAt: check.reviewedAt,
+            civilIdExpiry: check.civilIdExpiry,
             // The photos are never sent back, only whether they are there
             hasImages: !!(check.frontKey && check.backKey && check.selfieKey),
           }
@@ -284,6 +293,12 @@ export class ProvidersService {
     } catch (error) {
       await Promise.all(keys.map((k) => this.storage.deleteKey(k)));
       throw error;
+    }
+    // The bucket is public except for the prefixes its policy lists: civil
+    // ID images are never kept where anyone could read them
+    if (await this.storage.isPubliclyReadable(keys[0])) {
+      await Promise.all(keys.map((k) => this.storage.deleteKey(k)));
+      throw new ServiceUnavailableException(PRIVATE_STORAGE_MISSING);
     }
 
     const previous = await this.latestCheck(user.identityId);

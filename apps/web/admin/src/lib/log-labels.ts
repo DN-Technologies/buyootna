@@ -89,6 +89,11 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
   ADMIN_BACKUP_CODES_RENEWED: 'رموز احتياطية جديدة',
   DISCOUNT_CODE_CREATED: 'إضافة كود خصم',
   DISCOUNT_CODE_UPDATED: 'تعديل كود خصم',
+  PROVIDER_APPROVED: 'اعتماد مقدم خدمة',
+  PROVIDER_CHANGES_REQUESTED: 'طلب تعديل من مقدم خدمة',
+  PROVIDER_REJECTED: 'رفض مقدم خدمة',
+  PROVIDER_ID_IMAGE_VIEWED: 'عرض صورة بطاقة مدنية لمقدم خدمة',
+  PROVIDER_ID_IMAGES_DELETED: 'حذف صور البطاقة المدنية (بعد 90 يوماً)',
 }
 
 export const AUDIT_TARGET_TYPE_LABEL: Record<string, string> = {
@@ -96,4 +101,6 @@ export const AUDIT_TARGET_TYPE_LABEL: Record<string, string> = {
   ADMIN: 'مشرف',
   ADMIN_ROLE: 'الأدوار',
   USER_LIST: 'قائمة الحسابات',
+  PROVIDER: 'مقدم خدمة',
+  PROVIDER_ID_CHECK: 'تحقق هوية مقدم خدمة',
 }

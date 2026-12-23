@@ -23,6 +23,7 @@ import {
   TicketPercent as DiscountCodesIcon,
   ToggleRight as FeatureFlagsIcon,
   UsersRound as TeamNavIcon,
+  Wrench as ProvidersNavIcon,
 } from 'lucide-react'
 
 interface NavItem {
@@ -60,6 +61,12 @@ const navGroups: NavGroup[] = [
         icon: OfficesIcon,
       },
       { title: 'الشركات', href: '/users?type=company', icon: CompaniesIcon },
+      {
+        title: 'مراجعة مقدمي الخدمة',
+        href: '/providers-review',
+        icon: ProvidersNavIcon,
+        flag: 'individual-providers',
+      },
     ],
   },
   {

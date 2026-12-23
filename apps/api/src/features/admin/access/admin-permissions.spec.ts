@@ -69,6 +69,25 @@ describe('admin permissions', () => {
     );
   });
 
+  it("providers' civil ID images: the Owner only, sensitive, not a view key", () => {
+    expect(
+      ADMIN_ROLE_SEEDS.filter((r) =>
+        r.permissions.includes('verifications.id_images'),
+      ),
+    ).toEqual([]);
+    expect(permissionsOf([{ key: 'owner', permissions: [] }])).toContain(
+      'verifications.id_images',
+    );
+    for (const key of ['admin', 'verification', 'view_only']) {
+      const role = ADMIN_ROLE_SEEDS.find((r) => r.key === key)!;
+      expect(permissionsOf([role])).not.toContain('verifications.id_images');
+    }
+    expect(
+      ADMIN_PERMISSIONS.find((p) => p.key === 'verifications.id_images')
+        ?.sensitive,
+    ).toBe(true);
+  });
+
   it('the migration seeds the nine roles with exactly the keys in code', () => {
     const sql = readFileSync(
       join(
