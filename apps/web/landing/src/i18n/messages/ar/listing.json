@@ -57,5 +57,7 @@
   "offices": "المكاتب العقارية",
   "officesCount": "{{count}} مكتب",
   "searchOffice": "ابحث باسم المكتب",
-  "noOffices": "لا توجد مكاتب مطابقة لبحثك."
+  "noOffices": "لا توجد مكاتب مطابقة لبحثك.",
+  "governorate": "المحافظة",
+  "area": "المنطقة"
 }

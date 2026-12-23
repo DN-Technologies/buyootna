@@ -17,11 +17,17 @@ import {
   TextBlock,
 } from '@/components/forms/controls'
 import MapPickerField, { type Coords } from '@/components/forms/MapPickerField'
-import { createQuoteRequest, QUOTE_REQUEST_TYPES, uploadImages } from '@/lib/account'
+import {
+  createQuoteRequest,
+  QUOTE_REQUEST_TYPES,
+  uploadImages,
+} from '@/lib/account'
 import { errorMessage } from '@/lib/auth'
 import { COMPANY_CATEGORIES } from '@/lib/categories'
+import { useT } from '@/i18n/client'
 
-const asChoices = (names: string[]) => names.map((name) => ({ id: name, label: name }))
+const asChoices = (names: string[]) =>
+  names.map((name) => ({ id: name, label: name }))
 const digits = (text: string) => text.replace(/[^\d]/g, '')
 
 type Errors = Partial<Record<'specialty' | 'address' | 'description', string>>
@@ -31,6 +37,7 @@ type Errors = Partial<Record<'specialty' | 'address' | 'description', string>>
  * and photos or plans. Matching companies answer with offers.
  */
 export default function QuoteForm() {
+  const t = useT()
   const router = useRouter()
   const [specialty, setSpecialty] = useState('')
   const [requestType, setRequestType] = useState('')
@@ -47,9 +54,10 @@ export default function QuoteForm() {
 
   const submit = async () => {
     const found: Errors = {}
-    if (!specialty) found.specialty = 'يرجى اختيار مجال التخصص'
-    if (!address.trim()) found.address = 'يرجى كتابة العنوان'
-    if (!description.trim()) found.description = 'يرجى كتابة وصف الطلب'
+    if (!specialty) found.specialty = t('forms.quote.specialtyRequired')
+    if (!address.trim()) found.address = t('forms.quote.addressRequired')
+    if (!description.trim())
+      found.description = t('forms.quote.descriptionRequired')
     setErrors(found)
     if (Object.keys(found).length > 0) return
 
@@ -61,7 +69,11 @@ export default function QuoteForm() {
         title: specialty,
         category: specialty,
         offerType: requestType || undefined,
-        priceRange: priceFrom || priceTo ? `${priceFrom || 0} - ${priceTo || 0} د.ك` : undefined,
+        // Stored as the app writes it
+        priceRange:
+          priceFrom || priceTo
+            ? `${priceFrom || 0} - ${priceTo || 0} د.ك` // i18n-ok: saved data
+            : undefined,
         location: address.trim(),
         latitude: coords?.lat,
         longitude: coords?.lng,
@@ -70,7 +82,7 @@ export default function QuoteForm() {
       })
       setDone(true)
     } catch (err) {
-      setError(errorMessage(err, 'حدث خطأ أثناء إرسال الطلب. يرجى المحاولة لاحقاً'))
+      setError(errorMessage(err, t('forms.quote.failed')))
     } finally {
       setLoading(false)
     }
@@ -82,8 +94,8 @@ export default function QuoteForm() {
         <FormCard>
           <Row>
             <SelectField
-              label="التخصص"
-              placeholder="اختر نوع الخدمة أو اسم الشركة.."
+              label={t('forms.quote.specialty')}
+              placeholder={t('forms.quote.specialtyPlaceholder')}
               required
               options={asChoices(COMPANY_CATEGORIES)}
               value={specialty}
@@ -94,8 +106,8 @@ export default function QuoteForm() {
               }}
             />
             <SelectField
-              label="نوع الخدمة"
-              placeholder="حدد الخدمة التي ترغب بها"
+              label={t('forms.quote.serviceType')}
+              placeholder={t('forms.quote.serviceTypePlaceholder')}
               options={asChoices(QUOTE_REQUEST_TYPES)}
               value={requestType}
               onChange={setRequestType}
@@ -104,22 +116,22 @@ export default function QuoteForm() {
 
           <div className="flex flex-col gap-3">
             <span className="flex items-center gap-1.5 text-sm font-medium tracking-[-0.408px] text-ink">
-              نطاق السعر
-              <Hint text="حدد الميزانية المطلوبة لتظهر للشركات" />
+              {t('forms.quote.priceRange')}
+              <Hint text={t('forms.quote.priceHint')} />
             </span>
             <Row>
               <TextField
                 label=""
-                aria-label="السعر من"
-                placeholder="من"
+                aria-label={t('forms.quote.priceFrom')}
+                placeholder={t('forms.quote.from')}
                 inputMode="numeric"
                 value={priceFrom}
                 onChange={(event) => setPriceFrom(digits(event.target.value))}
               />
               <TextField
                 label=""
-                aria-label="السعر إلى"
-                placeholder="الى"
+                aria-label={t('forms.quote.priceTo')}
+                placeholder={t('forms.quote.to')}
                 inputMode="numeric"
                 value={priceTo}
                 onChange={(event) => setPriceTo(digits(event.target.value))}
@@ -129,8 +141,8 @@ export default function QuoteForm() {
 
           <Row>
             <TextField
-              label="العنوان"
-              placeholder="مثال: حولي - السالمية، قطعة 4"
+              label={t('forms.quote.address')}
+              placeholder={t('forms.quote.addressPlaceholder')}
               required
               value={address}
               error={errors.address}
@@ -140,16 +152,16 @@ export default function QuoteForm() {
               }}
             />
             <MapPickerField
-              label="الموقع على الخريطة"
-              placeholder="حدد عنوانك على الخريطة"
+              label={t('forms.ad.mapLocation')}
+              placeholder={t('forms.quote.mapPlaceholder')}
               value={coords}
               onChange={setCoords}
             />
           </Row>
 
           <TextBlock
-            label="وصف"
-            placeholder="اشرح تفاصيل الخدمة المطلوبة..."
+            label={t('forms.quote.description')}
+            placeholder={t('forms.quote.descriptionPlaceholder')}
             required
             value={description}
             error={errors.description}
@@ -161,9 +173,9 @@ export default function QuoteForm() {
 
           <Field label="">
             <ImagesField
-              label="مرفقات"
-              action="لرفع الصور"
-              hint="أضف صورة أو مخطط بنيان لتظهر للشركات"
+              label={t('forms.quote.attachments')}
+              action={t('forms.quote.toUpload')}
+              hint={t('forms.quote.attachmentsHint')}
               files={files}
               onChange={setFiles}
             />
@@ -173,21 +185,34 @@ export default function QuoteForm() {
       </div>
 
       <FormFooter>
-        <button type="button" onClick={submit} disabled={loading} className={SOLID_BUTTON}>
-          {loading ? 'جارٍ الإرسال…' : 'ارسال الطلب'}
+        <button
+          type="button"
+          onClick={submit}
+          disabled={loading}
+          className={SOLID_BUTTON}
+        >
+          {loading ? t('forms.quote.sending') : t('forms.quote.send')}
         </button>
-        <button type="button" onClick={() => router.back()} disabled={loading} className={OUTLINE_BUTTON}>
-          إلغاء
+        <button
+          type="button"
+          onClick={() => router.back()}
+          disabled={loading}
+          className={OUTLINE_BUTTON}
+        >
+          {t('common.cancel')}
         </button>
       </FormFooter>
 
       <SuccessDialog
         open={done}
-        title="تم إرسال طلبك بنجاح"
-        text="تم إرسال طلبك إلى الشركات المناسبة، وستتلقى عروض الأسعار قريباً."
-        action="متابعة العروض"
+        title={t('forms.quote.done')}
+        text={t('forms.quote.doneText')}
+        action={t('forms.quote.followQuotes')}
         onAction={() => router.push('/activity')}
-        secondary={{ label: 'العودة للرئيسية', onAction: () => router.push('/') }}
+        secondary={{
+          label: t('forms.backHome'),
+          onAction: () => router.push('/'),
+        }}
       />
     </>
   )

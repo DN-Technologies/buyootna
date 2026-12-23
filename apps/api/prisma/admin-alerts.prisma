@@ -1,0 +1,42 @@
+// «التنبيهات», the admin Alert Centre (super-admin plan P2-6). Not the
+// users' property alerts in alerts.prisma. The rules themselves live in
+// code (features/admin/alerts/alert-rules.ts); a row here only changes a
+// rule's on/off or threshold. Resolved events are deleted after 180 days.
+
+// An admin's change to one rule; no row = the rule's defaults
+model AdminAlertRule {
+  // The rule's key in code, e.g. reports_overdue
+  key         String   @id
+  enabled     Boolean  @default(true)
+  // null = the rule's default threshold
+  threshold   Float?
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+}
+
+// One time a rule fired: open from firedAt until the condition clears
+// (resolvedAt). One open event per rule and subject.
+model AdminAlertEvent {
+  id         String    @id @default(uuid())
+  ruleKey    String
+  // What it is about when a rule can fire for several things (a job's
+  // name); '' otherwise
+  subject    String    @default("")
+  firedAt    DateTime  @default(now())
+  // The last evaluation that still saw it
+  lastSeenAt DateTime  @default(now())
+  resolvedAt DateTime?
+  // The measured value: reports, failures in a row, 5xx %, sign-ups
+  value      Float?
+  // Small facts for the email and the page (report numbers, the last
+  // error); never personal data
+  detail     Json?
+  // When the Owners were emailed; null = not yet (retried next run)
+  notifiedAt DateTime?
+  ackById    String?
+  ackAt      DateTime?
+
+  @@index([ruleKey, subject, resolvedAt])
+  @@index([firedAt])
+  @@index([resolvedAt])
+}

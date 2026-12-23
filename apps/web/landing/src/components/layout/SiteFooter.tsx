@@ -75,7 +75,10 @@ export default async function SiteFooter() {
               {t('layout.footer.about')}
             </p>
             <div className="flex items-center gap-3">
-              <a href={SOCIAL_LINKS.facebook} aria-label={t('layout.footer.facebook')}>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                aria-label={t('layout.footer.facebook')}
+              >
                 <Image
                   src="/landing/social-facebook.svg"
                   alt=""
@@ -138,7 +141,9 @@ export default async function SiteFooter() {
             ))}
 
             <div className="flex flex-col gap-3">
-              <h3 className="text-base font-bold text-white/90">{t('layout.footer.contactTitle')}</h3>
+              <h3 className="text-base font-bold text-white/90">
+                {t('layout.footer.contactTitle')}
+              </h3>
               <ul className="flex flex-col gap-2.5">
                 {CONTACT_ROWS.map((row) => (
                   <li key={row.icon}>
@@ -161,9 +166,7 @@ export default async function SiteFooter() {
 
       <div className="bg-white">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-5 py-4 sm:flex-row sm:justify-between">
-          <p className="text-sm text-muted">
-            {t('layout.footer.copyright')}
-          </p>
+          <p className="text-sm text-muted">{t('layout.footer.copyright')}</p>
           <div dir="ltr" className="flex items-center gap-3">
             <a
               href={STORE_LINKS.appStore}

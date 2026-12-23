@@ -26,7 +26,7 @@ export default function Carousel({ children, label }: CarouselProps) {
     if (!element) return
     const distance = element.clientWidth * 0.9
     element.scrollBy({
-      left: direction === 'next' === rtl ? -distance : distance,
+      left: (direction === 'next') === rtl ? -distance : distance,
       behavior: 'smooth',
     })
   }

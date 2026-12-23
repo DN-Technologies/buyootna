@@ -22,7 +22,12 @@ export async function generateMetadata({
   const office = await getOffice((await params).id)
   const t = await getT()
   if (!office) return { title: t('meta.officeMissing') }
-  return profileMetadata(office, `/offices/${office.id}`, t('profile.office'), t)
+  return profileMetadata(
+    office,
+    `/offices/${office.id}`,
+    t('profile.office'),
+    t,
+  )
 }
 
 /** An office's shared profile: its services and its live ads. */

@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 
 import BusinessSignup from '@/components/auth/BusinessSignup'
 import IndividualSignup from '@/components/auth/IndividualSignup'
+import { getT } from '@/i18n/server'
 import { isAccountType } from '@/lib/accountTypes'
 import { param, type RawSearchParams } from '@/lib/searchParams'
 
-export const metadata: Metadata = {
-  title: 'تسجيل جديد — بيوتنا',
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT())('meta.signup') }
 }
 
 /** `?type=` picks the form: an individual's, or a company's / office's. */

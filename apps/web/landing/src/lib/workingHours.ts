@@ -11,10 +11,21 @@ export interface WorkingDay {
 
 const DAY_NAMES: Record<Locale, string[]> = {
   ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
-  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  en: [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+  ],
 }
 
-const WORDS: Record<Locale, { am: string; pm: string; closed: string; and: string }> = {
+const WORDS: Record<
+  Locale,
+  { am: string; pm: string; closed: string; and: string }
+> = {
   ar: { am: 'ص', pm: 'م', closed: 'مغلق', and: '، ' },
   en: { am: 'AM', pm: 'PM', closed: 'Closed', and: ', ' },
 }

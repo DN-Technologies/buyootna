@@ -5,7 +5,11 @@ import { getT } from '@/i18n/server'
 import type { Office } from '@/lib/types'
 
 /** "Real estate offices": two rows of four offices. */
-export default async function OfficesSection({ offices }: { offices: Office[] }) {
+export default async function OfficesSection({
+  offices,
+}: {
+  offices: Office[]
+}) {
   if (offices.length === 0) return null
   const t = await getT()
 

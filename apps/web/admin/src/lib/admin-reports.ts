@@ -39,7 +39,21 @@ export interface AdminReportRow {
   } | null
   createdAt: string
   resolvedAt: string | null
+  // Against the 24-hour promise (API report-sla.rules)
+  sla?: ReportSla
 }
+
+export type ReportSlaState = 'ok' | 'warning' | 'late' | 'overdue' | 'met' | 'missed'
+
+export interface ReportSla {
+  dueAt: string
+  hours: number
+  state: ReportSlaState
+}
+
+// Saved queue views (open reports only)
+export const REPORT_VIEWS = ['ALL', 'URGENT', 'UNASSIGNED', 'OLDER_12H', 'OVERDUE'] as const
+export type ReportView = (typeof REPORT_VIEWS)[number]
 
 export interface AdminReportsFilters {
   search?: string
@@ -48,6 +62,7 @@ export interface AdminReportsFilters {
   targetType?: 'ALL' | BackendReportTargetType
   targetRole?: 'ALL' | BackendUserRole
   dateFilter?: 'ALL' | 'TODAY' | 'WEEK' | 'MONTH'
+  view?: ReportView
   page?: number
   limit?: number
 }
@@ -190,5 +205,42 @@ export async function fetchAssignableAdmins(): Promise<AdminModerator[]> {
  */
 export async function enforceReport(id: string): Promise<AdminReportRow> {
   const res = await api.post(`/admin/reports/${id}/enforce`)
+  return res.data
+}
+
+// GET /admin/analytics/trust (apps/api features/admin/analytics/trust)
+export interface AdminTrust {
+  from: string
+  to: string
+  previousFrom: string
+  previousTo: string
+  slaHours: number
+  reports: {
+    created: { current: number; previous: number; changePct: number | null }
+    closed: { current: number; previous: number }
+    medianHoursToClose: { current: number | null; previous: number | null }
+    withinSla: { current: number | null; previous: number | null }
+    byKind: Record<'user' | 'property' | 'review' | 'story' | 'reel' | 'reel_comment', number>
+    open: {
+      total: number
+      unassigned: number
+      byAge: { under12: number; from12: number; from20: number; over24: number }
+      oldestHours: number | null
+    }
+  }
+  verifications: {
+    company: {
+      submitted: { current: number; previous: number }
+      reviewed: { current: number; previous: number }
+      medianHoursToReview: { current: number | null; previous: number | null }
+      pending: number
+      oldestPendingHours: number | null
+    }
+    office: { pending: number; oldestPendingHours: number | null }
+  }
+}
+
+export async function fetchAdminTrust(params: { from?: string; to?: string } = {}): Promise<AdminTrust> {
+  const res = await api.get<AdminTrust>('/admin/analytics/trust', { params })
   return res.data
 }

@@ -59,6 +59,9 @@ import { DocsPortalModule } from './features/docs-portal/docs-portal.module';
 import { TestingPortalModule } from './features/testing-portal/testing-portal.module';
 import { PulseModule } from './features/pulse/pulse.module';
 import { HealthModule } from './core/health/health.module';
+import { JobsModule } from './core/jobs/jobs.module';
+import { AdminSystemModule } from './features/admin/system/admin-system.module';
+import { AdminAlertsModule } from './features/admin/alerts/admin-alerts.module';
 import { FeatureFlagsModule } from './features/feature-flags/feature-flags.module';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 
@@ -67,6 +70,8 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     // Sentry (src/instrument.ts); inert without SENTRY_DSN
     SentryModule.forRoot(),
     ScheduleModule.forRoot(),
+    // Records every @Cron run (JobRun) for «صحة النظام»
+    JobsModule,
     I18nModule.forRoot({
       fallbackLanguage: 'ar',
       loaderOptions: {
@@ -134,6 +139,8 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
     DocsPortalModule,
     TestingPortalModule,
     PulseModule,
+    AdminSystemModule,
+    AdminAlertsModule,
   ],
   controllers: [AppController],
   providers: [

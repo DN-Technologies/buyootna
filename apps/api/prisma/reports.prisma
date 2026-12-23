@@ -69,6 +69,12 @@ model Report {
   assignedAdminId String?
   assignedAdmin   User?   @relation("ReportAssignedAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
 
+  // SLA emails (super-admin plan P1-4), each sent once: the reports team
+  // when it was still unassigned at 12 hours, the Owners when it was still
+  // open at 20 hours. Null: not sent (yet)
+  slaWarnedAt    DateTime?
+  slaEscalatedAt DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

@@ -183,7 +183,16 @@ most screens are still Arabic only and the choice is behind the
   `X-App-Language`.
 - **`scripts/check-i18n.mjs`** runs before `next build`: same keys and
   `{{params}}` in ar and en, none empty, every key the code names exists,
-  and no Arabic left in the files listed in `FINISHED`.
+  and no Arabic left in the files listed in `FINISHED`. A line that must
+  keep Arabic (a value saved as the app writes it, a data label shown
+  through `term()`) carries an `i18n-ok:` comment saying why.
+- **Form choices**: `SelectField`, `RadioRow` and `MultiSelectField`
+  (`components/forms/controls.tsx`) show each option through `term()`,
+  so their `label`s stay Arabic data and the saved value is unchanged.
+- **Legal pages** (`/terms`, `/privacy`, `/refund-policy`): there is no
+  English text until a legal review. `LegalDocument` keeps the Arabic
+  text (`lang="ar" dir="rtl"`) and, under `/en`, puts an English note
+  above it.
 
 ## Deeper reference
 

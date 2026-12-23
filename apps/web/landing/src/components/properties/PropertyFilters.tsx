@@ -30,7 +30,6 @@ interface PropertyFiltersProps {
   view?: string
 }
 
-
 /** A titled group of options that folds away. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(true)

@@ -180,7 +180,11 @@ export function AccountMenu({ name }: { name: string }) {
         onClick={() => setOpen((value) => !value)}
         className="flex h-10 w-10 items-center justify-center"
       >
-        <InitialTile name={name || t('common.initialFallback')} size={36} className="rounded-full" />
+        <InitialTile
+          name={name || t('common.initialFallback')}
+          size={36}
+          className="rounded-full"
+        />
       </button>
       {open && (
         <div

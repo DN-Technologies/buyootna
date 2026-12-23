@@ -1,6 +1,12 @@
 'use client'
 
-import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from 'react'
 
 import { DEFAULT_LOCALE, ENGLISH_COOKIE, type Locale } from './config'
 import { term } from './terms'
@@ -15,7 +21,9 @@ export function LocaleProvider({
   locale: Locale
   children: React.ReactNode
 }) {
-  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>
+  return (
+    <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>
+  )
 }
 
 export function useLocale(): Locale {
@@ -33,7 +41,11 @@ const readEnglishCookie = () =>
  */
 export function useEnglishOn(): boolean {
   const locale = useLocale()
-  const cookie = useSyncExternalStore(noSubscription, readEnglishCookie, () => false)
+  const cookie = useSyncExternalStore(
+    noSubscription,
+    readEnglishCookie,
+    () => false,
+  )
   return locale === 'en' || cookie
 }
 
@@ -47,4 +59,12 @@ export function useT() {
 export function useTerm() {
   const locale = useLocale()
   return useCallback((arabic: string) => term(locale, arabic), [locale])
+}
+
+/**
+ * Where text starts on this page, for a left-to-right field (a phone, an
+ * email) that should still line up with the page: right in Arabic.
+ */
+export function useStartAlign(): 'right' | 'left' {
+  return useLocale() === 'ar' ? 'right' : 'left'
 }

@@ -8,10 +8,14 @@ import {
   ReportReviewDrawer,
   ConfirmResolveModal,
   useReportsPage,
+  ReportsSlaPanel,
 } from '@/components/reports'
+import { useAdminAccess } from '@/components/access/AdminAccessContext'
 import { ToastSuccessRosetteIcon } from '@/components/icons/AdminIcons'
 
 export default function ReportsPage() {
+  // The 24-hour SLA (super-admin plan P1-4)
+  const trust = useAdminAccess().flag('admin-v2-trust')
   const {
     reports,
     searchQuery,
@@ -24,6 +28,8 @@ export default function ReportsPage() {
     setPriorityFilter,
     dateFilter,
     setDateFilter,
+    view,
+    setView,
     selectedIds,
     toggleSelectAll,
     toggleSelectRow,
@@ -95,6 +101,8 @@ export default function ReportsPage() {
       {/* Page Header (Breadcrumbs, Title, 3 Stat Cards) */}
       <ReportsHeader stats={stats} />
 
+      {trust && <ReportsSlaPanel view={view} onViewChange={setView} />}
+
       {/* Toolbar (Search pill, filters popover, bulk actions) */}
       <ReportsToolbar
         searchQuery={searchQuery}
@@ -122,6 +130,7 @@ export default function ReportsPage() {
         pagination={pagination}
         onPageChange={setCurrentPage}
         loading={loading}
+        showSla={trust}
       />
     </div>
   )

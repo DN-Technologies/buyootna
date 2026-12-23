@@ -13,11 +13,7 @@ import StickySummary from '@/components/property/StickySummary'
 import ViewCounter from '@/components/property/ViewCounter'
 import { getI18n } from '@/i18n/server'
 import type { Translate } from '@/i18n/translate'
-import {
-  CATEGORY_LABELS,
-  categoryFields,
-  landUseLabel,
-} from '@/lib/categories'
+import { CATEGORY_LABELS, categoryFields, landUseLabel } from '@/lib/categories'
 import { getProperty } from '@/lib/data'
 import { formatNumber, timeAgo } from '@/lib/format'
 import { AREAS } from '@/lib/locations'
@@ -200,7 +196,10 @@ export default async function PropertyPage({ params }: PageProps) {
       label: t('property.cultivated'),
       value: yesNo(property.isCultivated),
     },
-    counts.farm && { label: t('property.built'), value: yesNo(property.isBuilt) },
+    counts.farm && {
+      label: t('property.built'),
+      value: yesNo(property.isBuilt),
+    },
   ].filter((item): item is { label: string; value: string } => !!item)
 
   // Title, price and the line of facts under them; `compact` is the copy

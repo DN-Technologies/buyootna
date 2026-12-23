@@ -1,0 +1,55 @@
+{
+  "about": {
+    "title": "About Buyootna",
+    "intro": "Buyootna is your trusted, smart real estate platform, built to change and simplify the way people look for property. We are more than a property directory: we are the safest and fastest link between people looking for a property, owners and licensed offices.",
+    "vision": "Our vision is to be the first choice and the most efficient, trusted platform in the real estate market, through a smooth digital experience built on innovation and transparency.",
+    "mission": "We help people and businesses make smart, successful property decisions, and make buying, selling and renting take fewer steps, to the highest standards of visual and technical safety.",
+    "madeBy": "The app was created and developed by Dar Al Nokhba",
+    "darAlNokhba": "Dar Al Nokhba",
+    "dar1": "Dar Al Nokhba for Advertising and Marketing was founded as a leading Kuwaiti technology company that designs and builds complete digital systems.",
+    "dar2": "It is the company and the driving force behind some of the best-known products and smart solutions in the local market, such as the \"Buyootna\" real estate platform, the \"Lebsy\" fashion platform and the \"Qatya\" financial services app.",
+    "dar3": "The company aims to lead digital innovation in Kuwait with solutions made for each sector on its own (Vertical Solutions), built on quality design and a deep understanding of local users' culture and needs, to build long-term strategic partnerships that keep growing and keep up with the market, flexibly and professionally."
+  },
+  "activity": {
+    "title": "My activity",
+    "guestTitle": "Start your property journey",
+    "guestText": "Create an account to manage your ads, alerts and quotes"
+  },
+  "chats": {
+    "title": "Chats",
+    "guestTitle": "Start chatting now",
+    "guestText": "Create an account to talk to real estate offices and clients easily and keep up with your messages."
+  },
+  "favorites": {
+    "title": "Favorites",
+    "guestTitle": "Save your favorite properties",
+    "guestText": "Create an account to find and view your saved properties any time"
+  },
+  "contact": {
+    "support": "Support number",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "title": "Contact us",
+    "intro": "Don't hesitate to contact us, whether you have a suggestion to improve our services, a complaint you'd like to discuss or a problem that needs solving.",
+    "info": "Contact details"
+  },
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "refund": "Refund policy",
+    "arabicOnly": "This policy is available in Arabic only for now. The English version will be published once it has been legally reviewed; until then the Arabic text below applies."
+  },
+  "newAd": {
+    "preview": "Ad preview",
+    "title": "Add an ad",
+    "guestText": "Create an account to publish your ad and reach people interested in your property."
+  },
+  "newAlert": {
+    "title": "Add an alert",
+    "guestText": "Create an account to add alerts and follow the properties you care about."
+  },
+  "newQuote": {
+    "title": "Request a quote",
+    "guestText": "Create an account to ask service companies for quotes."
+  }
+}

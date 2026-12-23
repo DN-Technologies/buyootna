@@ -57,5 +57,7 @@
   "offices": "Real estate offices",
   "officesCount": "{{count}} offices",
   "searchOffice": "Search by office name",
-  "noOffices": "No offices match your search."
+  "noOffices": "No offices match your search.",
+  "governorate": "Governorate",
+  "area": "Area"
 }
