@@ -115,6 +115,26 @@ most screens are still Arabic only and the choice is behind the
   translated, never data. In a folder listed in
   `api-text.coverage.spec.ts`, a new Arabic message without its entry fails
   the API tests.
+- **Pushes and the notifications list** follow each device: the app's
+  `PATCH /devices/current/push-token` (on every start, so after a language
+  switch too) saves `Session.language`, and `PushService` sends an English
+  device the push's title and body through the same lookup. Stored
+  notifications stay Arabic; `GET /notifications` answers an English app in
+  English. Push texts live in `src/i18n/*/push.json`. Chat pushes (a name and
+  what was typed) are not translated.
+- **Emails and the code SMS**: the request's language is also in the
+  request context (`currentRequestLanguage()`, core/observability), so an
+  OTP subject, the code SMS (`smsCodeBody`, and Twilio Verify's `locale`) and
+  the new-device email follow the app that asked. What an admin's action
+  sends (the verification emails) uses the recipient's language instead:
+  `userLanguage()` (core/i18n), from their last-used device. Templates keep
+  their Arabic and wrap it in `textIn(lng)`; `emailLayout()` turns them left
+  to right. Texts: `src/i18n/*/email.json`, `sms.json`.
+- **Plans** (`GET /plans`, `/company-plans`, `/company-subscriptions/me`
+  and history) go through `planInLanguage()` (core/i18n): an admin's
+  `Plan.nameEn` when set, else the lookup (`plans.json`) for names, feature
+  lines and badges. Feature lines come from the admin editor's fixed
+  patterns, so a new pattern needs its English in `plans.json`.
 - **Never translate what is stored or sent**: service specialties and request
   types are saved as Arabic strings. Translate on display only.
 - **Display names for data**: `serviceName()` (`shared/data/serviceCatalog.ts`),
@@ -129,6 +149,50 @@ most screens are still Arabic only and the choice is behind the
 - **Logic never reads the words shown**: decide by a type, an id or the API's
   enum (a notification's `type`, the map tab's `MapPinType`, a card's
   `category`), not by Arabic text that will be English in English.
+
+## Languages (landing)
+
+`apps/web/landing` has its own small i18n (no package): `src/i18n/`.
+
+- **URLs**: pages live under `app/[locale]/`. `src/proxy.ts` serves the
+  Arabic URLs as they always were (`/properties` → `/ar/properties`
+  internally), sends a typed `/ar/...` back to the plain URL, and serves
+  `/en/...` only when the server has `LANDING_ENGLISH=on` (set in
+  `deploy/dev/docker-compose.yml` only; production stays Arabic-only and
+  `/en` is a 404). `/.well-known/*` stays outside `[locale]`, and
+  next.config's `/property/:id` redirect runs before the proxy.
+- **Text**: named English keys, `t('home.hero.title')`; the first part is
+  the file in `src/i18n/messages/{ar,en}/`, listed in `messages/index.ts`.
+  Server components: `getT()` / `getI18n()` (`i18n/server.ts`, from
+  `next/root-params`); client components: `useT()`, `useLocale()`
+  (`i18n/client.tsx`). `{{name}}` values; a missing English falls back to
+  the Arabic.
+- **Data labels** (areas, categories, specialties, listing types) go
+  through `term()` / `useTerm()`: `src/i18n/terms/en.json`, built by
+  `scripts/sync-terms.mjs` from the mobile app's lists plus
+  `terms/extra.en.json`. What is sent to the API stays Arabic.
+- **Links**: `Link`, `useRouter`, `usePathname` from `@/i18n/navigation`
+  keep the visitor in their language; never `next/link` directly.
+- **Direction**: logical classes (`start-0`, `ps-4`, `text-start`,
+  `border-s`); icons that point "back" or "forward" flip with
+  `ltr:-scale-x-100`.
+- **The switch** (`LanguageSwitch`) shows only while English is on: the
+  proxy sets the `landing_en` cookie, so static pages need no per-request
+  render. The proxy also adds hreflang `Link` headers.
+- **API**: `lib/api.ts` (browser) and `lib/data.ts` (server) send
+  `X-App-Language`.
+- **`scripts/check-i18n.mjs`** runs before `next build`: same keys and
+  `{{params}}` in ar and en, none empty, every key the code names exists,
+  and no Arabic left in the files listed in `FINISHED`. A line that must
+  keep Arabic (a value saved as the app writes it, a data label shown
+  through `term()`) carries an `i18n-ok:` comment saying why.
+- **Form choices**: `SelectField`, `RadioRow` and `MultiSelectField`
+  (`components/forms/controls.tsx`) show each option through `term()`,
+  so their `label`s stay Arabic data and the saved value is unchanged.
+- **Legal pages** (`/terms`, `/privacy`, `/refund-policy`): there is no
+  English text until a legal review. `LegalDocument` keeps the Arabic
+  text (`lang="ar" dir="rtl"`) and, under `/en`, puts an English note
+  above it.
 
 ## Deeper reference
 

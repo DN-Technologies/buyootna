@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { apiText } from '../i18n/api-text';
 import { PrismaService } from '../prisma/prisma.service';
 import { BadgeService } from './badge.service';
 
@@ -38,10 +39,30 @@ export class PushService {
 
   async sendToTokens(tokens: string[], message: PushMessage): Promise<void> {
     const unique = [...new Set(tokens.filter(Boolean))];
-    const badges = await this.badgesFor(unique);
+    const english = new Set<string>();
+    const badges = await this.badgesFor(unique, english);
     for (let i = 0; i < unique.length; i += BATCH_SIZE) {
-      await this.sendBatch(unique.slice(i, i + BATCH_SIZE), message, badges);
+      await this.sendBatch(
+        unique.slice(i, i + BATCH_SIZE),
+        message,
+        badges,
+        english,
+      );
     }
+  }
+
+  /**
+   * The push in English for a device whose app is in English
+   * (Session.language): the API's own Arabic texts are looked up in
+   * src/i18n (core/i18n/api-text.ts); names and typed text stay as they are.
+   */
+  private inEnglish(message: PushMessage): PushMessage {
+    const text = apiText();
+    return {
+      ...message,
+      title: text.toEnglish(message.title),
+      body: text.toEnglish(message.body),
+    };
   }
 
   /**
@@ -49,16 +70,26 @@ export class PushService {
    * hasn't read (counted after the notification being pushed was saved).
    * Best effort: a device without a count just keeps its current number.
    */
-  private async badgesFor(tokens: string[]): Promise<Map<string, number>> {
+  private async badgesFor(
+    tokens: string[],
+    // Filled with the tokens of devices whose app is in English
+    english: Set<string> = new Set(),
+  ): Promise<Map<string, number>> {
     const result = new Map<string, number>();
     try {
       const sessions = await this.prisma.session.findMany({
         where: { pushToken: { in: tokens }, isActive: true },
-        select: { pushToken: true, userId: true, activeIdentityId: true },
+        select: {
+          pushToken: true,
+          userId: true,
+          activeIdentityId: true,
+          language: true,
+        },
       });
       const counts = new Map<string, number>();
       for (const s of sessions) {
         if (!s.pushToken) continue;
+        if (s.language === 'en') english.add(s.pushToken);
         const key = `${s.userId}:${s.activeIdentityId ?? ''}`;
         if (!counts.has(key)) {
           const { count } = await this.badges.countFor(
@@ -79,7 +110,9 @@ export class PushService {
     tokens: string[],
     message: PushMessage,
     badges: Map<string, number> = new Map(),
+    english: Set<string> = new Set(),
   ) {
+    const translated = english.size ? this.inEnglish(message) : message;
     try {
       const response = await fetch(EXPO_PUSH_URL, {
         method: 'POST',
@@ -93,8 +126,8 @@ export class PushService {
         body: JSON.stringify(
           tokens.map((to) => ({
             to,
-            title: message.title,
-            body: message.body,
+            title: english.has(to) ? translated.title : message.title,
+            body: english.has(to) ? translated.body : message.body,
             data: message.data ?? {},
             sound: message.sound ?? 'default',
             ...(badges.has(to) ? { badge: badges.get(to) } : {}),

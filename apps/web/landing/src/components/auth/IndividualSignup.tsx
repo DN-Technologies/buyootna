@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { useState } from 'react'
 
 import AuthTabs from '@/components/auth/AuthTabs'
@@ -22,6 +22,7 @@ import {
   registerIndividual,
   verifySignupCode,
 } from '@/lib/auth'
+import { useStartAlign, useT } from '@/i18n/client'
 
 type Errors = Partial<Record<'name' | 'identifier' | 'password', string>>
 
@@ -30,6 +31,8 @@ type Errors = Partial<Record<'name' | 'identifier' | 'password', string>>
  * code sent to that phone or email, then the welcome dialog.
  */
 export default function IndividualSignup() {
+  const t = useT()
+  const startAlign = useStartAlign()
   const router = useRouter()
   const [step, setStep] = useState<'form' | 'code'>('form')
   const [name, setName] = useState('')
@@ -47,13 +50,13 @@ export default function IndividualSignup() {
   const validate = (): Errors => {
     const found: Errors = {}
     const trimmed = name.trim()
-    if (trimmed.length < 2) found.name = 'الاسم يجب أن يكون حرفين على الأقل'
-    else if (trimmed.length > 32) found.name = 'الاسم يجب ألا يتجاوز 32 حرفاً'
+    if (trimmed.length < 2) found.name = t('auth.individual.nameMin')
+    else if (trimmed.length > 32) found.name = t('auth.individual.nameMax')
     if (!isEmail(cleaned) && !isPhone(cleaned)) {
-      found.identifier = 'أدخل بريد إلكتروني أو رقم هاتف صحيح'
+      found.identifier = t('auth.invalidIdentifier')
     }
     if (password.length < 6) {
-      found.password = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'
+      found.password = t('auth.passwordMin6')
     }
     return found
   }
@@ -70,7 +73,7 @@ export default function IndividualSignup() {
       await registerIndividual({ name, identifier, password })
       setStep('code')
     } catch (err) {
-      setError(errorMessage(err, 'تعذر إنشاء الحساب. حاول مجدداً.'))
+      setError(errorMessage(err, t('auth.signupFailed')))
     } finally {
       setLoading(false)
     }
@@ -90,9 +93,9 @@ export default function IndividualSignup() {
         />
         <SuccessDialog
           open={done}
-          title="تم إنشاء حسابك بنجاح!"
-          text="أهلاً بك في بيوتنا، ابدأ الآن باستكشاف العقارات والخدمات والفرص القريبة منك."
-          action="ابدأ الاستكشاف"
+          title={t('auth.created')}
+          text={t('auth.individual.welcome')}
+          action={t('auth.startExploring')}
           onAction={() => router.push('/')}
         />
       </>
@@ -109,8 +112,8 @@ export default function IndividualSignup() {
       <form onSubmit={submit} noValidate className="flex w-full flex-col gap-8">
         <div className="flex flex-col gap-6">
           <TextField
-            label="الاسم"
-            placeholder="علي سالم"
+            label={t('auth.individual.name')}
+            placeholder={t('auth.individual.namePlaceholder')}
             autoComplete="name"
             required
             value={name}
@@ -118,11 +121,11 @@ export default function IndividualSignup() {
             onChange={(event) => setName(event.target.value)}
           />
           <TextField
-            label="رقم الهاتف أو البريد الالكتروني"
+            label={t('auth.phoneOrEmail')}
             placeholder="alisalem@gmail.com"
             autoComplete="username"
             dir="ltr"
-            style={{ textAlign: 'right' }}
+            style={{ textAlign: startAlign }}
             required
             value={identifier}
             error={errors.identifier}
@@ -130,7 +133,7 @@ export default function IndividualSignup() {
           />
           <div className="flex flex-col gap-1.5">
             <PasswordField
-              label="كلمة المرور"
+              label={t('auth.password')}
               placeholder="**************"
               autoComplete="new-password"
               required
@@ -139,7 +142,7 @@ export default function IndividualSignup() {
               onChange={(event) => setPassword(event.target.value)}
             />
             <Checkbox
-              label="تذكرني"
+              label={t('auth.rememberMe')}
               checked={remember}
               onChange={setRemember}
             />
@@ -147,7 +150,7 @@ export default function IndividualSignup() {
         </div>
 
         <FormError message={error} />
-        <PrimaryButton loading={loading}>إنشاء حساب</PrimaryButton>
+        <PrimaryButton loading={loading}>{t('common.signUp')}</PrimaryButton>
       </form>
     </>
   )

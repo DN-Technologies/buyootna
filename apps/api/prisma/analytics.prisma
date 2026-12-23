@@ -33,3 +33,26 @@ model ActivityDay {
   @@index([day])
   @@index([userId, day])
 }
+
+// Nightly rollups for the admin's overview (plan: super-admin, P1-1, D2 #4):
+// one number per metric per Kuwait day, optionally split by a dimension
+// («revenue» by product). Written by MetricRollupService at 03:30 Kuwait for
+// the last 3 days and any day missing in the last 400 (flows rebuilt from
+// the business tables); a snapshot («listings.live») is taken once for the
+// day that just ended and never rewritten. Dashboards read these, never the
+// raw tables. Kept forever (small).
+model MetricDaily {
+  // e.g. accounts.new, activity.dau, activity.mau, listings.live,
+  // conversations.started, revenue
+  metric     String
+  // The Kuwait calendar day
+  day        DateTime @db.Date
+  // A split, e.g. dimKey «product», dimValue «plan»; '' for the total
+  dimKey     String   @default("")
+  dimValue   String   @default("")
+  value      Float
+  computedAt DateTime @default(now())
+
+  @@id([metric, day, dimKey, dimValue])
+  @@index([day])
+}

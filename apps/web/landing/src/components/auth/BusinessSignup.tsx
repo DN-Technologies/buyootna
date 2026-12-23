@@ -2,7 +2,7 @@
 
 import { ChevronDown, MapPin } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { useCallback, useRef, useState } from 'react'
 
 import { AccountTypeOption } from '@/components/auth/AccountTypeDialog'
@@ -18,6 +18,7 @@ import {
   TextField,
 } from '@/components/auth/fields'
 import SuccessDialog from '@/components/auth/SuccessDialog'
+import { useStartAlign, useT, useTerm } from '@/i18n/client'
 import { ACCOUNT_TYPES } from '@/lib/accountTypes'
 import {
   cleanIdentifier,
@@ -35,6 +36,7 @@ type Kind = 'company' | 'office'
 type Errors = Partial<Record<keyof BusinessForm | 'confirm', string>>
 
 // The words that differ between a company's form and an office's
+// Message keys for each kind
 const WORDING: Record<
   Kind,
   {
@@ -47,20 +49,20 @@ const WORDING: Record<
   }
 > = {
   company: {
-    title: 'شركة',
-    name: 'اسم الشركة',
-    namePlaceholder: 'مثال: البنيان للمقاولات',
-    hq: 'أين يقع مقر الشركة ؟',
-    logo: 'لوجو الشركة',
-    about: 'نبذة عن الشركة',
+    title: 'auth.business.companyTitle',
+    name: 'auth.business.companyName',
+    namePlaceholder: 'auth.business.companyNamePlaceholder',
+    hq: 'auth.business.companyHq',
+    logo: 'auth.business.companyLogo',
+    about: 'auth.business.companyAbout',
   },
   office: {
-    title: 'مكتب العقاري',
-    name: 'اسم المكتب',
-    namePlaceholder: 'مثال: مكتب المنار للعقارات',
-    hq: 'أين يقع مقر المكتب ؟',
-    logo: 'لوجو المكتب',
-    about: 'نبذة عن المكتب',
+    title: 'auth.business.officeTitle',
+    name: 'auth.business.officeName',
+    namePlaceholder: 'auth.business.officeNamePlaceholder',
+    hq: 'auth.business.officeHq',
+    logo: 'auth.business.officeLogo',
+    about: 'auth.business.officeAbout',
   },
 }
 
@@ -80,10 +82,11 @@ const EMPTY: BusinessForm = {
   license: null,
 }
 
-const AREA_SEPARATOR = '، '
+const AREA_SEPARATOR = '، ' // i18n-ok: saved as the app writes it
 
 /** The chip showing the account type, opening the switch between the two. */
 function KindSwitcher({ kind }: { kind: Kind }) {
+  const t = useT()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const container = useRef<HTMLDivElement>(null)
@@ -102,7 +105,7 @@ function KindSwitcher({ kind }: { kind: Kind }) {
         className="flex h-9.5 items-center gap-1.5 rounded-xl bg-surface px-4 text-base leading-[1.2] font-semibold text-ink"
       >
         <Image src={current.icon} alt="" width={22} height={22} />
-        {current.label}
+        {t(`lists.accountTypes.${current.id}`)}
         <ChevronDown
           className={`h-4 w-4 text-muted transition ${open ? 'rotate-180' : ''}`}
           strokeWidth={1.5}
@@ -111,7 +114,7 @@ function KindSwitcher({ kind }: { kind: Kind }) {
       {open && (
         <div
           role="radiogroup"
-          aria-label="نوع الحساب"
+          aria-label={t('accountType.group')}
           className="absolute top-full left-0 z-20 mt-2 flex w-85 max-w-[calc(100vw-40px)] flex-col gap-3 rounded-[10px] border border-line bg-white p-6 shadow-[0_0_6px_2px_rgba(206,206,206,0.25)]"
         >
           {ACCOUNT_TYPES.filter((type) => type.id !== 'individual').map(
@@ -145,6 +148,8 @@ function AreasSelect({
   error?: string
   onChange: (value: string) => void
 }) {
+  const t = useT()
+  const term = useTerm()
   const [open, setOpen] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
@@ -160,7 +165,7 @@ function AreasSelect({
     )
 
   return (
-    <Field label="مناطق تقديم الخدمة" required error={error}>
+    <Field label={t('auth.business.serviceAreas')} required error={error}>
       <div ref={container} className="relative">
         <button
           type="button"
@@ -174,7 +179,7 @@ function AreasSelect({
           <span
             className={`min-w-0 flex-1 truncate ${value ? 'text-ink' : 'text-[#979797]'}`}
           >
-            {value || 'اختر نطاقات الخدمة'}
+            {value ? term(value) : t('auth.business.pickServiceAreas')}
           </span>
           <ChevronDown
             className="h-4.5 w-4.5 shrink-0 text-ink"
@@ -202,7 +207,7 @@ function AreasSelect({
                       : 'font-medium text-ink hover:bg-surface'
                   }`}
                 >
-                  {governorate.label}
+                  {term(governorate.label)}
                   {selected && <span aria-hidden>✓</span>}
                 </button>
               )
@@ -219,6 +224,8 @@ function AreasSelect({
  * reach them, then their licence. It ends signed in, awaiting approval.
  */
 export default function BusinessSignup({ kind }: { kind: Kind }) {
+  const t = useT()
+  const startAlign = useStartAlign()
   const router = useRouter()
   const words = WORDING[kind]
   const [step, setStep] = useState<1 | 2>(1)
@@ -237,24 +244,28 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
       set(key, event.target.value as never)
       // A corrected field stops showing its error
-      if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }))
+      if (errors[key])
+        setErrors((current) => ({ ...current, [key]: undefined }))
     },
   })
 
   const validateFirst = (): Errors => {
     const found: Errors = {}
-    if (form.name.trim().length < 2) found.name = 'الاسم مطلوب'
-    if (!isEmail(form.email.trim())) found.email = 'البريد الإلكتروني غير صالح'
+    if (form.name.trim().length < 2)
+      found.name = t('auth.business.nameRequired')
+    if (!isEmail(form.email.trim()))
+      found.email = t('auth.business.invalidEmail')
     if (form.phone && !isPhone(cleanIdentifier(form.phone))) {
-      found.phone = 'رقم الهاتف غير صحيح'
+      found.phone = t('auth.business.invalidPhone')
     }
     if (form.password.length < 8) {
-      found.password = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'
+      found.password = t('auth.passwordMin8')
     }
-    if (confirm !== form.password) found.confirm = 'كلمتا المرور غير متطابقتين'
-    if (!form.hqLocation.trim()) found.hqLocation = 'المقر الرئيسي مطلوب'
+    if (confirm !== form.password) found.confirm = t('auth.passwordMismatch')
+    if (!form.hqLocation.trim())
+      found.hqLocation = t('auth.business.hqRequired')
     if (kind === 'company' && !form.serviceAreas) {
-      found.serviceAreas = 'اختر منطقة واحدة على الأقل'
+      found.serviceAreas = t('auth.business.pickOneArea')
     }
     return found
   }
@@ -269,7 +280,7 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!form.licenseNumber.trim()) {
-      setErrors({ licenseNumber: 'رقم الرخصة مطلوب' })
+      setErrors({ licenseNumber: t('auth.business.licenseRequired') })
       return
     }
     setErrors({})
@@ -279,7 +290,7 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
       await registerBusiness(kind, form)
       setDone(true)
     } catch (err) {
-      setError(errorMessage(err, 'تعذر إنشاء الحساب. حاول مجدداً.'))
+      setError(errorMessage(err, t('auth.signupFailed')))
     } finally {
       setLoading(false)
     }
@@ -291,14 +302,14 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
         <BackLink href="/" />
         <div className="flex items-center justify-between gap-5">
           <h1 className="text-lg leading-[1.2] font-bold text-ink">
-            {words.title}
+            {t(words.title)}
           </h1>
           <KindSwitcher kind={kind} />
         </div>
         <AuthTabs active="signup" />
         <div className="flex flex-col gap-1.25">
           <p className="text-sm leading-[1.2] font-medium text-muted">
-            خطوة {step} من 2
+            {t('auth.business.step', { step })}
           </p>
           <div
             role="progressbar"
@@ -318,40 +329,40 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
         <form onSubmit={next} noValidate className="flex w-full flex-col gap-8">
           <div className="flex flex-col gap-5">
             <TextField
-              label={words.name}
-              placeholder={words.namePlaceholder}
+              label={t(words.name)}
+              placeholder={t(words.namePlaceholder)}
               autoComplete="organization"
               required
               {...text('name')}
             />
             <TextField
-              label="البريد الإلكتروني"
+              label={t('auth.business.email')}
               type="email"
               placeholder="alisalem@gmail.com"
               autoComplete="email"
               dir="ltr"
-              style={{ textAlign: 'right' }}
+              style={{ textAlign: startAlign }}
               required
               {...text('email')}
             />
             <TextField
-              label="رقم الهاتف"
+              label={t('auth.business.phone')}
               inputMode="tel"
               placeholder="55123456"
               autoComplete="tel"
               dir="ltr"
-              style={{ textAlign: 'right' }}
+              style={{ textAlign: startAlign }}
               {...text('phone')}
             />
             <PasswordField
-              label="كلمة المرور"
+              label={t('auth.password')}
               placeholder="**************"
               autoComplete="new-password"
               required
               {...text('password')}
             />
             <PasswordField
-              label="تأكيد كلمة المرور"
+              label={t('auth.confirmPassword')}
               placeholder="**************"
               autoComplete="new-password"
               required
@@ -360,13 +371,13 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
               onChange={(event) => setConfirm(event.target.value)}
             />
             <TextField
-              label="الخدمات"
-              placeholder="تصميم داخلي،تنفيذ،صيانة،إشراف"
+              label={t('auth.business.services')}
+              placeholder={t('auth.business.servicesPlaceholder')}
               {...text('services')}
             />
             <TextField
-              label="المقر الرئيسي"
-              placeholder={words.hq}
+              label={t('auth.business.hq')}
+              placeholder={t(words.hq)}
               required
               icon={
                 <MapPin
@@ -384,13 +395,13 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
               />
             )}
             <FileDrop
-              label={words.logo}
-              action="لرفع ملفك"
+              label={t(words.logo)}
+              action={t('auth.business.toUploadFile')}
               file={form.logo}
               onPick={(file) => set('logo', file)}
             />
           </div>
-          <PrimaryButton>التالي</PrimaryButton>
+          <PrimaryButton>{t('common.next')}</PrimaryButton>
         </form>
       ) : (
         <form
@@ -400,33 +411,33 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
         >
           <div className="flex flex-col gap-5">
             <TextArea
-              label={words.about}
-              placeholder="نبذة تعريفية..."
+              label={t(words.about)}
+              placeholder={t('auth.business.aboutPlaceholder')}
               value={form.about}
               onChange={(value) => set('about', value)}
             />
             <TextField
-              label="نشاط الرخصة"
-              placeholder="تشطيبات،بناء،ديكور،كهرباء"
+              label={t('auth.business.licenseActivity')}
+              placeholder={t('auth.business.licenseActivityPlaceholder')}
               {...text('licenseActivity')}
             />
             <TextField
-              label="رقم الرخصة"
-              placeholder="ادخل رقم الرخصة"
+              label={t('property.license')}
+              placeholder={t('auth.business.licensePlaceholder')}
               dir="ltr"
-              style={{ textAlign: 'right' }}
+              style={{ textAlign: startAlign }}
               required
               {...text('licenseNumber')}
             />
             <TextField
-              label="تاريخ انتهاء الرخصة"
+              label={t('auth.business.licenseExpiry')}
               type="date"
               {...text('licenseExpiry')}
             />
             <FileDrop
-              label="صورة الرخصة"
-              action="لرفع صورة"
-              note="صورة الرخصة تؤهلك لتوثيق حسابك"
+              label={t('auth.business.licensePhoto')}
+              action={t('auth.business.toUploadPhoto')}
+              note={t('auth.business.licenseNote')}
               file={form.license}
               onPick={(file) => set('license', file)}
             />
@@ -435,14 +446,14 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
           <FormError message={error} />
           <div className="flex items-center gap-2">
             <PrimaryButton loading={loading} className="flex-1">
-              إنشاء حساب
+              {t('common.signUp')}
             </PrimaryButton>
             <button
               type="button"
               onClick={() => setStep(1)}
               className="flex h-12 w-25 items-center justify-center rounded-3xl text-sm font-bold text-ink"
             >
-              السابق
+              {t('common.previous')}
             </button>
           </div>
         </form>
@@ -450,13 +461,13 @@ export default function BusinessSignup({ kind }: { kind: Kind }) {
 
       <SuccessDialog
         open={done}
-        title="تم إنشاء حسابك بنجاح!"
+        title={t('auth.created')}
         text={
           kind === 'company'
-            ? 'أهلاً بك في بيوتنا. حساب شركتك مفعّل، ويمكنك البدء الآن.'
-            : 'أهلاً بك في بيوتنا. حسابك الآن قيد المراجعة، وسنبلغك فور اعتماده.'
+            ? t('auth.business.companyReady')
+            : t('auth.business.officeInReview')
         }
-        action="ابدأ الاستكشاف"
+        action={t('auth.startExploring')}
         onAction={() => router.push('/')}
       />
     </>

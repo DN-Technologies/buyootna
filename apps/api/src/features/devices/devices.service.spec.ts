@@ -104,6 +104,18 @@ describe('DevicesService Unit Tests', () => {
       expect(result).toEqual({ success: true });
     });
 
+    // Its pushes are sent in it (PushService)
+    it("saves the device's app language with the token", async () => {
+      mockPrismaService.session.updateMany.mockResolvedValue({ count: 1 });
+
+      await service.setPushToken('user-1', 'session-1', token, 'en');
+
+      expect(mockPrismaService.session.updateMany).toHaveBeenLastCalledWith({
+        where: { id: 'session-1', userId: 'user-1' },
+        data: { pushToken: token, language: 'en' },
+      });
+    });
+
     it('clears the token when null is sent', async () => {
       mockPrismaService.session.updateMany.mockResolvedValue({ count: 1 });
 

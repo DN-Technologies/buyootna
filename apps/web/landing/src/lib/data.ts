@@ -9,6 +9,7 @@ import type {
   PropertyDetails,
   PublicReel,
 } from './types'
+import { getLocale } from '@/i18n/server'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.buyootna.cloud'
 // The public lists change slowly; a few minutes of caching keeps the site fast
@@ -20,6 +21,11 @@ const EMPTY_META = {
   limit: 0,
   totalPages: 0,
   hasNextPage: false,
+}
+
+/** The page's language, which the API answers in (Arabic by default). */
+async function languageHeaders(): Promise<Record<string, string>> {
+  return { 'X-App-Language': await getLocale() }
 }
 
 type Query = Record<string, string | number | undefined | null>
@@ -42,6 +48,7 @@ function toQueryString(query: Query): string {
 async function getPage<T>(path: string, query: Query): Promise<Page<T>> {
   try {
     const response = await fetch(`${API_URL}${path}${toQueryString(query)}`, {
+      headers: await languageHeaders(),
       next: { revalidate: REVALIDATE_SECONDS },
     })
     if (!response.ok) return { data: [], meta: EMPTY_META }
@@ -104,6 +111,7 @@ export const getOffices = (query: OfficeQuery = {}) =>
 export async function getReel(id: string): Promise<PublicReel | null> {
   try {
     const response = await fetch(`${API_URL}/reels/${encodeURIComponent(id)}`, {
+      headers: await languageHeaders(),
       next: { revalidate: 60 },
     })
     if (!response.ok) return null
@@ -121,7 +129,7 @@ export async function getProperty(id: string): Promise<PropertyDetails | null> {
   try {
     const response = await fetch(
       `${API_URL}/properties/${encodeURIComponent(id)}`,
-      { next: { revalidate: 60 } },
+      { headers: await languageHeaders(), next: { revalidate: 60 } },
     )
     if (!response.ok) return null
     const property = (await response.json()) as PropertyDetails
@@ -143,7 +151,7 @@ async function getProfile<T extends { isListed: boolean }>(
   try {
     const response = await fetch(
       `${API_URL}/users/${kind}/${encodeURIComponent(id)}`,
-      { next: { revalidate: 60 } },
+      { headers: await languageHeaders(), next: { revalidate: 60 } },
     )
     if (!response.ok) return null
     const profile = (await response.json()) as T
@@ -192,7 +200,7 @@ export async function getPublicInvoice(
   try {
     const response = await fetch(
       `${API_URL}/public/invoices/${encodeURIComponent(token)}`,
-      { cache: 'no-store' },
+      { headers: await languageHeaders(), cache: 'no-store' },
     )
     if (!response.ok) return null
     return (await response.json()) as PublicInvoice

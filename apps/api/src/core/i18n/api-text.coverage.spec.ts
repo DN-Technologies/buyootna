@@ -8,7 +8,7 @@ import { loadLanguage } from './api-text';
  * In a finished folder, every Arabic message the API throws or answers with
  * is in src/i18n/ar (so an English app gets it in English). A message is the
  * text in `new …Exception(…)`, a `message:` property, a `…MESSAGE` /
- * `…Message` constant or an `invalid(…)` detail; values in it are matched
+ * `…Message` / `…_ERRORS` / `…_TEXT` constant or an `invalid(…)` detail; values in it are matched
  * as {{…}}. Data (types, places), API docs and push, email and SMS text are
  * not messages and are left alone. A message that must stay Arabic takes
  * `// i18n-ok: <why>` on its line or the line above.
@@ -38,6 +38,21 @@ const FINISHED = [
   'features/reviews',
   'features/saved-locations',
   'features/search',
+  // 5c
+  'features/company',
+  'features/company-clients',
+  'features/company-subscriptions',
+  'features/notifications',
+  'features/office',
+  'features/payments',
+  'features/plans',
+  'features/providers',
+  'features/service-invoices',
+  // 5d
+  'features/chat',
+  'features/stories',
+  // Business stories (new messages there need their English too)
+  'features/business-stories',
 ];
 
 const SRC = path.join(__dirname, '..', '..');
@@ -80,9 +95,10 @@ function isMessage(node: ts.Node): boolean {
   for (let at: ts.Node | undefined = node.parent; at; at = at.parent) {
     if (ts.isNewExpression(at))
       return /Exception$/.test(at.expression.getText());
-    if (ts.isPropertyAssignment(at)) return at.name.getText() === 'message';
+    if (ts.isPropertyAssignment(at) && at.name.getText() === 'message')
+      return true;
     if (ts.isVariableDeclaration(at))
-      return /(MESSAGE|Message)$/.test(at.name.getText());
+      return /(MESSAGE|Message|_ERRORS|_TEXT)$/.test(at.name.getText());
     if (ts.isCallExpression(at)) return at.expression.getText() === 'invalid';
     if (ts.isStatement(at) || ts.isDecorator(at)) return false;
   }

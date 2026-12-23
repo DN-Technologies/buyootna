@@ -1,8 +1,13 @@
+import type { AppLanguage } from '../../i18n/app-language';
+import { emailLayout, textIn } from '../email-language';
+
 export interface IdentityVerificationDecisionTemplateParams {
   userName: string;
   identityLabel: string; // 'الشركة' | 'المكتب'
   approved: boolean;
   reason?: string;
+  // The recipient's app language; Arabic when not given
+  lng?: AppLanguage;
 }
 
 export function identityVerificationDecisionTemplate({
@@ -10,13 +15,18 @@ export function identityVerificationDecisionTemplate({
   identityLabel,
   approved,
   reason,
+  lng = 'ar',
 }: IdentityVerificationDecisionTemplateParams): string {
-  const title = approved ? 'تمت الموافقة على هويتك' : 'تم رفض هويتك';
-  const body = approved
-    ? `تمت الموافقة على طلب هوية ${identityLabel} الخاص بك، ويمكنك الآن استخدامه بالكامل.`
-    : `للأسف تم رفض طلب هوية ${identityLabel} الخاص بك. يرجى مراجعة بياناتك والمحاولة مرة أخرى أو التواصل مع الدعم.`;
+  const tx = textIn(lng);
+  const title = tx(approved ? 'تمت الموافقة على هويتك' : 'تم رفض هويتك');
+  const body = tx(
+    approved
+      ? `تمت الموافقة على طلب هوية ${identityLabel} الخاص بك، ويمكنك الآن استخدامه بالكامل.`
+      : `للأسف تم رفض طلب هوية ${identityLabel} الخاص بك. يرجى مراجعة بياناتك والمحاولة مرة أخرى أو التواصل مع الدعم.`,
+  );
 
-  return `<!doctype html>
+  return emailLayout(
+    `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -73,15 +83,17 @@ export function identityVerificationDecisionTemplate({
         <h2 class="title">${title}</h2>
       </div>
       <div class="content">
-        مرحباً <strong>${userName}</strong>،<br>
+        ${tx(`مرحباً ${`<strong>${userName}</strong>`}،`)}<br>
         ${body}
       </div>
-      ${reason ? `<div class="reason-box"><strong>السبب:</strong> ${reason}</div>` : ''}
+      ${reason ? `<div class="reason-box"><strong>${tx('السبب:')}</strong> ${reason}</div>` : ''}
       <div class="footer">
-        <p>© ${new Date().getFullYear()} منصة بيوتنا. جميع الحقوق محفوظة.</p>
+        <p>© ${new Date().getFullYear()} ${tx('منصة بيوتنا. جميع الحقوق محفوظة.')}</p>
       </div>
     </div>
   </div>
 </body>
-</html>`;
+</html>`,
+    lng,
+  );
 }

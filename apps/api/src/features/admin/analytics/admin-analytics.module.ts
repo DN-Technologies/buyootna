@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { AdminActivityController } from './admin-activity.controller';
 import { AdminActivityService } from './admin-activity.service';
+import { AdminOverviewController } from './overview/admin-overview.controller';
+import { AdminOverviewService } from './overview/admin-overview.service';
+import { MetricRollupService } from './overview/metric-rollup.service';
 import { AdminGrowthController } from './growth/admin-growth.controller';
 import { AdminGrowthService } from './growth/admin-growth.service';
 
@@ -8,7 +11,16 @@ import { AdminGrowthService } from './growth/admin-growth.service';
 // admin/analytics/). Every controller here uses AdminApi(), so it gets the
 // admin guard (and the permission guard once that is added inside it).
 @Module({
-  controllers: [AdminActivityController, AdminGrowthController],
-  providers: [AdminActivityService, AdminGrowthService],
+  controllers: [
+    AdminActivityController,
+    AdminOverviewController,
+    AdminGrowthController,
+  ],
+  providers: [
+    AdminActivityService,
+    AdminOverviewService,
+    MetricRollupService,
+    AdminGrowthService,
+  ],
 })
 export class AdminAnalyticsModule {}
