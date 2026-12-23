@@ -31,16 +31,17 @@ Tick each box when it is done.
 - [x] Decide how listing packages, "feature this ad" and company subscriptions are sold on iOS
       (Apple In-App Purchase, or Tap with a written justification) — **keep Tap, justify**
 - [x] ~~If In-App Purchase: create the products in App Store Connect and add them to the app~~ (not needed)
-- [ ] If Tap: write the justification for the reply
+- [x] If Tap: write the justification for the reply (`app-store-review-reply.md` §6)
 
 ## 2. Demo accounts (production)
-- [ ] Individual: email + password
-- [ ] Company: approved, with an active subscription, a few listings and a story
-- [ ] Office: approved, with a few listings
-- [ ] Each one logs in on a phone with the store build
+- [x] Individual: email + password (appreview.individual@buyootna.cloud)
+- [x] Company: approved, with an active subscription, a few listings and a story
+      (appreview.company@buyootna.cloud — trial to 2027-01-18, 1 listing, 1 story)
+- [x] Office: approved, with a few listings (appreview.office@buyootna.cloud — 2 listings)
+- [ ] Each one logs in on a phone with the store build (API login checked for all three)
 
 ## 3. Confirm the facts in the reply
-- [ ] Map provider (Mapbox only, or also Apple / Google maps)
+- [x] Map provider (Mapbox only, or also Apple / Google maps) — **Mapbox only**
 - [ ] Available in every region, or Kuwait only
 - [ ] Company commercial registration / licence to attach (if any)
 
