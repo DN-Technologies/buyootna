@@ -1821,6 +1821,55 @@ export const admin: DocSection = {
       updatedIn: "feat/admin-activity-days",
     },
     {
+      id: "admin-growth-retention",
+      title: {
+        en: "«النمو والاحتفاظ»: new accounts, sign-up methods, self-suspensions, weekly retention cohorts and lifecycle",
+        ar: "«النمو والاحتفاظ»: الحسابات الجديدة وطرق التسجيل والتعطيل الذاتي والاحتفاظ الأسبوعي ودورة الحسابات",
+      },
+      priority: "P1",
+      story: {
+        en: "Super Admin plan P1-2, behind the admin flag admin-v2-analytics. A new page under إدارة الحسابات › النمو والاحتفاظ (/growth). For 7, 30 or 90 days, it shows new accounts against the same number of days before (with «جديد» when there were none before, never 0%), new personas by type, how new accounts signed up (phone, email, Google, Apple), and self-suspensions with their reasons and how many came back. A line chart shows new accounts and personas per day. Below that is a weekly retention heat map: rows are signup weeks (Saturday start), and columns W0…W8 give the share of each week's accounts that used the app in week W+n or any later week. A size-weighted average row uses finished weeks only. An admin with users.view can click a cell to see the accounts that came back, or didn't, each linking to the account page. Lifecycle bars show new, returning, resurrecting and dormant accounts per week, with dormant below zero. The numbers come from GET /admin/analytics/growth, /retention and /retention/users, read live from User, Identity, SocialAccount, AccountSuspension and ActivityDay. Counts are per account, and internal accounts (admins, App Store review, QA numbers) are left out. The heat map starts at the first week of the activity history: until there are 8 weeks, it shows the weeks there are and says so. A dashed cell is a week still running, or one that starts before the history began, in which case its number is a floor and carries ≥. DAU / WAU / MAU and stickiness stay on «النشاط اليومي», which this page links to.",
+        ar: "خطة الإدارة العليا P1-2، خلف مفتاح المشرف admin-v2-analytics. صفحة جديدة في إدارة الحسابات › النمو والاحتفاظ (/growth). لمدة 7 أو 30 أو 90 يوماً تعرض الحسابات الجديدة مقارنةً بالعدد نفسه من الأيام قبلها (و«جديد» إذا لم يكن قبلها شيء، لا 0% أبداً)، والملفات الجديدة حسب النوع، وكيف سجّلت الحسابات الجديدة (الهاتف، البريد، Google، Apple)، والتعطيل الذاتي مع أسبابه وكم عاد. ويعرض مخطط خطي الحسابات والملفات الجديدة يومياً. وتحت ذلك خريطة الاحتفاظ الأسبوعي: الصفوف أسابيع التسجيل (تبدأ السبت)، والأعمدة W0…W8 تعطي نسبة حسابات كل أسبوع التي استخدمت التطبيق في الأسبوع W+n أو أي أسبوع بعده. وصف المتوسط موزون بحجم المجموعة ومن الأسابيع المنتهية فقط. والمشرف الذي يملك users.view يضغط على خانة ليرى الحسابات التي عادت أو لم تعد، ولكل منها رابط إلى صفحة الحساب. وتعرض أعمدة دورة الحسابات الجدد والعائدين ومن رجعوا بعد غياب ومن غابوا أسبوعياً، ومن غابوا تحت الصفر. الأرقام من GET /admin/analytics/growth و/retention و/retention/users، تُقرأ مباشرة من User وIdentity وSocialAccount وAccountSuspension وActivityDay. والعد لكل حساب، والحسابات الداخلية (المشرفون، مراجعة App Store، أرقام الاختبار) مستبعدة. وتبدأ الخريطة من أول أسبوع في سجل النشاط: قبل أن يكتمل 8 أسابيع تعرض الأسابيع الموجودة وتقول ذلك. والخانة بخط متقطع أسبوعٌ لم ينتهِ، أو يبدأ قبل بدء السجل فيكون رقمها حداً أدنى وعليه ≥. ويبقى النشطون يومياً وأسبوعياً وشهرياً والالتصاق في «النشاط اليومي»، وتربط الصفحة إليها.",
+      },
+      acceptanceCriteria: {
+        en: [
+          "With admin-v2-analytics off for you: no «النمو والاحتفاظ» in the menu, and /growth says «هذه الصفحة غير مفعّلة بعد».",
+          "Needs growth.analytics.view: without it the item is hidden and GET /admin/analytics/growth and /retention answer 403. The accounts list behind a cell needs users.view (403 without it, and the cells aren't clickable).",
+          "Create one account on Beta: «حسابات جديدة» goes up by 1 on today's point, and «طريقة التسجيل» counts it under its method (Google / Apple if it signed up with them, otherwise phone or email; linking Google later doesn't change it).",
+          "An account created at 23:30 Kuwait time counts on that day, not the next. One created on a Friday belongs to the week that started the Saturday before.",
+          "Suspend a test account from the app (تعطيل مؤقت) with two reasons: «مرات التعطيل» goes up by 1 and both reasons by 1. Sign in again: «عادوا» goes up by 1. The «أخرى» text never appears.",
+          "A new admin, review or QA-number account changes no number.",
+          "Heat map: W0 of this week is dashed and can still grow, future cells are empty, and a click on a cell lists exactly as many accounts as it shows, split into «عادوا» and «لم يعودوا», 50 per page.",
+          "Every panel and section has an ⓘ with its definition.",
+        ],
+        ar: [
+          "والمفتاح admin-v2-analytics مطفأ لك: لا يظهر «النمو والاحتفاظ» في القائمة، و/growth تقول «هذه الصفحة غير مفعّلة بعد».",
+          "تحتاج growth.analytics.view: بدونها يختفي البند ويعيد GET /admin/analytics/growth و/retention الرمز 403. وقائمة الحسابات خلف الخانة تحتاج users.view (403 بدونها، ولا يمكن الضغط على الخانات).",
+          "أنشئ حساباً واحداً على Beta: تزيد «حسابات جديدة» 1 في نقطة اليوم، وتعدّه «طريقة التسجيل» تحت طريقته (Google / Apple إذا سجّل بهما، وإلا الهاتف أو البريد؛ وربط Google لاحقاً لا يغيّرها).",
+          "الحساب المنشأ الساعة 23:30 بتوقيت الكويت يُعدّ في ذلك اليوم لا الذي بعده. والمنشأ يوم الجمعة يتبع الأسبوع الذي بدأ السبت قبله.",
+          "عطّل حساب اختبار من التطبيق (تعطيل مؤقت) بسببين: تزيد «مرات التعطيل» 1 وكل سبب 1. ثم ادخل مرة أخرى: تزيد «عادوا» 1. ولا يظهر نص «أخرى» أبداً.",
+          "حساب مشرف أو مراجعة أو رقم اختبار جديد لا يغيّر أي رقم.",
+          "الخريطة: W0 لهذا الأسبوع بخط متقطع وقد يزيد، والخانات المستقبلية فارغة، والضغط على خانة يعرض عدد الحسابات نفسه الذي تعرضه، مقسمة إلى «عادوا» و«لم يعودوا»، 50 في الصفحة.",
+          "لكل لوحة وقسم ⓘ بتعريفه.",
+        ],
+      },
+      testScenarios: {
+        en: [
+          "On admin.dev: turn admin-v2-analytics on (TESTERS) for your admin account in مفاتيح الميزات, open النمو والاحتفاظ, and switch 7 أيام / 30 يوماً / 90 يوماً.",
+          "On Buyootna Beta: sign up a new test account with Google, wait a minute, reload: +1 under Google and +1 on today's point.",
+          "Click a heat-map cell, switch «عادوا» / «لم يعودوا», and open an account from the list.",
+          "Automated: admin-growth.service.spec.ts (rules), and verify-growth.db.spec.ts against a throwaway Postgres (VERIFY_GROWTH_DB) with hand-counted numbers, Kuwait midnight and Friday-to-Saturday edges included.",
+        ],
+        ar: [
+          "على admin.dev: شغّل admin-v2-analytics (TESTERS) لحساب المشرف الخاص بك في مفاتيح الميزات، وافتح النمو والاحتفاظ، وبدّل بين 7 أيام / 30 يوماً / 90 يوماً.",
+          "على Buyootna Beta: سجّل حساب اختبار جديداً بـ Google، وانتظر دقيقة وأعد التحميل: +1 تحت Google و+1 في نقطة اليوم.",
+          "اضغط على خانة في الخريطة، وبدّل «عادوا» / «لم يعودوا»، وافتح حساباً من القائمة.",
+          "آلياً: admin-growth.service.spec.ts (القواعد)، وverify-growth.db.spec.ts على قاعدة Postgres مؤقتة (VERIFY_GROWTH_DB) بأرقام محسوبة يدوياً، مع حدود منتصف الليل بتوقيت الكويت والانتقال من الجمعة إلى السبت.",
+        ],
+      },
+      updatedIn: "feat/admin-growth",
+    },
+    {
       id: "admin-two-step-sign-in",
       title: {
         en: "Admin portal: 2-step sign-in with an authenticator app, and an 8-hour portal session",
