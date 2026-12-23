@@ -209,11 +209,13 @@ after the risk was explained, and break the rules above on purpose:
    («buyootna-production»), the separate DANGER password, a 10-second
    countdown, and a `pg_dump` to S3 first — no backup, no wipe. The backup
    must be private: the bucket policy makes every prefix public except the
-   ones in its `NotResource` list (`chat/`, `stories/`, `backups/`), so the
-   wipe checks the uploaded backup can't be read anonymously, and if it
-   can, deletes it and stops. A wrong DANGER password is a 403 (5 per IP
-   per 15 minutes) and is audited. Seeding only runs on a database with no
-   users, and never creates the admin account.
+   ones in its `NotResource` list (`chat/`, `stories/`, `backups/`,
+   `exports/`), so the wipe checks the uploaded backup can't be read
+   anonymously, and if it can, deletes it and stops. Admin export files
+   (`exports/`, «ملفات التصدير») get the same check after each upload: a
+   file anyone could read is deleted and the export fails. A wrong DANGER
+   password is a 403 (5 per IP per 15 minutes) and is audited. Seeding only
+   runs on a database with no users, and never creates the admin account.
 
 Don't widen either (e.g. persist codes, skip the backup) without the owner.
 If the portal password may have leaked, rotate it at once

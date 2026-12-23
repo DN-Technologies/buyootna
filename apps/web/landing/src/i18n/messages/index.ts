@@ -10,6 +10,9 @@ import arHome from './ar/home.json'
 import arLayout from './ar/layout.json'
 import arLists from './ar/lists.json'
 import arMeta from './ar/meta.json'
+import arForms from './ar/forms.json'
+import arPages from './ar/pages.json'
+import arAuth from './ar/auth.json'
 import arInvoice from './ar/invoice.json'
 import arReel from './ar/reel.json'
 import arProfile from './ar/profile.json'
@@ -22,6 +25,9 @@ import enHome from './en/home.json'
 import enLayout from './en/layout.json'
 import enLists from './en/lists.json'
 import enMeta from './en/meta.json'
+import enForms from './en/forms.json'
+import enPages from './en/pages.json'
+import enAuth from './en/auth.json'
 import enInvoice from './en/invoice.json'
 import enReel from './en/reel.json'
 import enProfile from './en/profile.json'
@@ -36,6 +42,9 @@ const ar = {
   layout: arLayout,
   lists: arLists,
   meta: arMeta,
+  forms: arForms,
+  pages: arPages,
+  auth: arAuth,
   invoice: arInvoice,
   reel: arReel,
   profile: arProfile,
@@ -53,6 +62,9 @@ const en: Messages = {
   layout: enLayout,
   lists: enLists,
   meta: enMeta,
+  forms: enForms,
+  pages: enPages,
+  auth: enAuth,
   invoice: enInvoice,
   reel: enReel,
   profile: enProfile,

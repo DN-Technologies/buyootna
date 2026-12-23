@@ -4,7 +4,7 @@ import { AdminUsersFilterDto } from '../../dto/admin-users-filter.dto';
 import { csvCell, EXPORT_MAX_ROWS } from './csv-cell';
 
 /** The fields of the admin's users list that go into the CSV. */
-interface ExportUserRow {
+export interface ExportUserRow {
   id: string;
   name?: string | null;
   email?: string | null;
@@ -14,6 +14,34 @@ interface ExportUserRow {
   adsCount?: number | null;
   accountStatus?: string | null;
   registrationDate?: string | null;
+}
+
+/** The users CSV's columns, shared with the background export (P2-7). */
+export const USERS_CSV_HEADERS = [
+  'معرف الفرد',
+  'الاسم',
+  'البريد الإلكتروني',
+  'رقم الهاتف',
+  'نوع الحساب',
+  'الاشتراك',
+  'عدد الإعلانات',
+  'الحالة',
+  'تاريخ التسجيل',
+];
+
+/** One account as a CSV line's cells (each formula-safe and quoted). */
+export function usersCsvRow(user: ExportUserRow): string[] {
+  return [
+    csvCell(user.id),
+    csvCell(user.name),
+    csvCell(user.email),
+    csvCell(user.phone),
+    csvCell(user.accountType),
+    csvCell(user.subscriptionPlan),
+    csvCell(user.adsCount ?? 0),
+    csvCell(user.accountStatus),
+    csvCell(user.registrationDate),
+  ];
 }
 
 interface ExportUsersPage {
@@ -62,31 +90,9 @@ export class AdminExportService {
       });
     }
 
-    const headers = [
-      'معرف الفرد',
-      'الاسم',
-      'البريد الإلكتروني',
-      'رقم الهاتف',
-      'نوع الحساب',
-      'الاشتراك',
-      'عدد الإعلانات',
-      'الحالة',
-      'تاريخ التسجيل',
-    ];
-
+    const headers = USERS_CSV_HEADERS;
     const escapeCsv = csvCell;
-
-    const rows = res.data.map((user) => [
-      escapeCsv(user.id),
-      escapeCsv(user.name),
-      escapeCsv(user.email),
-      escapeCsv(user.phone),
-      escapeCsv(user.accountType),
-      escapeCsv(user.subscriptionPlan),
-      escapeCsv(user.adsCount ?? 0),
-      escapeCsv(user.accountStatus),
-      escapeCsv(user.registrationDate),
-    ]);
+    const rows = res.data.map(usersCsvRow);
 
     // UTF-8 BOM (\uFEFF) ensures Arabic text renders properly in Excel
     const csvContent =

@@ -15,5 +15,40 @@
   "reel": "A video from {{name}} — Buyootna",
   "reelText": "Watch this video from {{name}} on Buyootna",
   "profileText": "Follow {{name}} ({{role}}) on Buyootna",
-  "invoice": "Invoice — Buyootna"
+  "invoice": "Invoice — Buyootna",
+  "signup": "Sign up — Buyootna",
+  "about": {
+    "title": "About Buyootna — Buyootna",
+    "description": "Buyootna is your trusted real estate platform in Kuwait, built by Dar Al Nokhba."
+  },
+  "activity": {
+    "title": "My activity — Buyootna",
+    "description": "Manage your ads, alerts and quotes on Buyootna."
+  },
+  "chats": {
+    "title": "Chats — Buyootna",
+    "description": "Talk to real estate offices and advertisers on Buyootna."
+  },
+  "favorites": {
+    "title": "Favorites — Buyootna",
+    "description": "Save the properties you like and come back to them any time."
+  },
+  "contact": {
+    "title": "Contact us — Buyootna",
+    "description": "Reach the Buyootna team by phone, WhatsApp or email."
+  },
+  "terms": {
+    "title": "Terms of use — Buyootna",
+    "description": "The terms and conditions for using the Buyootna app and website."
+  },
+  "privacy": {
+    "title": "Privacy policy — Buyootna",
+    "description": "How the Buyootna app collects, uses and protects your data."
+  },
+  "refund": {
+    "title": "Refund policy — Buyootna",
+    "description": "When a payment on Buyootna can be refunded, how to ask for a refund and how the money is returned."
+  },
+  "newAlert": "Add an alert — Buyootna",
+  "newQuote": "Request a quote — Buyootna"
 }

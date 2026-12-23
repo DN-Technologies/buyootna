@@ -52,7 +52,6 @@ const HOME_ZOOM = 10
 // Pins closer than this on screen are shown as one numbered circle
 const CLUSTER_PX = 70
 
-
 const EXCHANGE_ARROWS =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>'
 
@@ -100,9 +99,7 @@ function PinCard({
       >
         ×
       </button>
-      <div
-        className="flex w-85.75 max-w-[calc(100vw-56px)] overflow-hidden rounded-md bg-white shadow-[0_4px_12px_rgba(33,37,41,0.25)]"
-      >
+      <div className="flex w-85.75 max-w-[calc(100vw-56px)] overflow-hidden rounded-md bg-white shadow-[0_4px_12px_rgba(33,37,41,0.25)]">
         <Link
           href={`/properties/${property.id}`}
           className="relative w-29.25 shrink-0 bg-tag"

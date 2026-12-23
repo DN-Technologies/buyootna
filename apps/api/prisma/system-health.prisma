@@ -1,0 +1,42 @@
+// «صحة النظام» (super-admin plan P1-6). Both tables are written by the API
+// itself and pruned after 30 days by SystemRetentionService.
+
+enum JobRunStatus {
+  RUNNING
+  OK
+  FAILED
+}
+
+// One run of one @Cron job, written by the wrapper in core/jobs: a RUNNING
+// row when it starts, then OK or FAILED with the time it took
+model JobRun {
+  id           String       @id @default(uuid())
+  // Class.method, e.g. ExpiredListingsService.expire
+  job          String
+  startedAt    DateTime
+  finishedAt   DateTime?
+  durationMs   Int?
+  status       JobRunStatus @default(RUNNING)
+  // When the job returns a number (rows it changed)
+  rowsAffected Int?
+  // First 2000 characters of the error message
+  error        String?
+
+  @@index([job, startedAt])
+  @@index([startedAt])
+}
+
+// Requests per route per minute, flushed from the in-memory request metrics
+// once the minute is over. route '' is every route together.
+model RequestMetricMinute {
+  minute    DateTime
+  route     String
+  requests  Int
+  errors4xx Int
+  errors5xx Int
+  p50Ms     Int?
+  p95Ms     Int?
+
+  @@id([minute, route])
+  @@index([minute])
+}

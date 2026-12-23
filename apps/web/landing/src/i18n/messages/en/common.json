@@ -32,5 +32,7 @@
   "language": {
     "switchLabel": "العربية",
     "switchAria": "الموقع بالعربية"
-  }
+  },
+  "yes": "Yes",
+  "no": "No"
 }

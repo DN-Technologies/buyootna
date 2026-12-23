@@ -47,11 +47,13 @@ import { formatNumber } from '@/lib/format'
 import { AREAS, GOVERNORATES } from '@/lib/locations'
 import { useSession } from '@/lib/session'
 import type { ListingType } from '@/lib/types'
+import { useStartAlign, useT, useTerm } from '@/i18n/client'
 
 const TYPES: { id: ListingType; label: string }[] = [
-  { id: 'SALE', label: 'بيع' },
-  { id: 'RENT', label: 'إيجار' },
-  { id: 'EXCHANGE', label: 'بدل' },
+  // Shown through term()
+  { id: 'SALE', label: 'بيع' }, // i18n-ok: data label
+  { id: 'RENT', label: 'إيجار' }, // i18n-ok: data label
+  { id: 'EXCHANGE', label: 'بدل' }, // i18n-ok: data label
 ]
 
 // What a new ad can be listed as; an exchange is only ever land or a house
@@ -170,6 +172,9 @@ export default function AdForm({
 }: {
   onStep: (step: 'form' | 'preview') => void
 }) {
+  const t = useT()
+  const term = useTerm()
+  const startAlign = useStartAlign()
   const router = useRouter()
   const session = useSession()
   const [form, setForm] = useState<Form>(EMPTY)
@@ -239,22 +244,27 @@ export default function AdForm({
 
   const validate = (): Errors => {
     const found: Errors = {}
-    if (!form.governorateId) found.governorateId = 'المحافظة مطلوبة'
-    if (!form.areaId) found.areaId = 'المنطقة مطلوبة'
-    if (!form.coords) found.coords = 'حدد الموقع على الخريطة'
-    if (!form.category) found.category = 'فئة العقار مطلوبة'
-    if (!Number(form.areaSize)) found.areaSize = 'المساحة مطلوبة'
+    if (!form.governorateId)
+      found.governorateId = t('forms.ad.governorateRequired')
+    if (!form.areaId) found.areaId = t('forms.ad.areaRequired')
+    if (!form.coords) found.coords = t('forms.ad.setOnMap')
+    if (!form.category) found.category = t('forms.ad.categoryRequired')
+    if (!Number(form.areaSize)) found.areaSize = t('forms.ad.sizeRequired')
     if (exchange) {
-      if (!isYear(form.requestYear)) found.requestYear = 'أدخل سنة صحيحة'
-      if (!isYear(form.requiredYear)) found.requiredYear = 'أدخل سنة صحيحة'
+      if (!isYear(form.requestYear)) found.requestYear = t('forms.ad.validYear')
+      if (!isYear(form.requiredYear))
+        found.requiredYear = t('forms.ad.validYear')
     }
     if (showPrice && !Number(form.price)) {
-      found.price = priceRequired ? 'السعر مطلوب' : 'أدخل السعر أو أوقف عرضه'
+      found.price = priceRequired
+        ? t('forms.ad.priceRequired')
+        : t('forms.ad.priceOrHide')
     }
-    if (!isPhone(form.phone)) found.phone = 'رقم الهاتف غير صحيح'
-    if (!form.description.trim()) found.description = 'تفاصيل الإعلان مطلوبة'
+    if (!isPhone(form.phone)) found.phone = t('auth.business.invalidPhone')
+    if (!form.description.trim())
+      found.description = t('forms.ad.detailsRequired')
     else if (qualifiesPrice(form.description))
-      found.description = PRICE_QUALIFIER_MESSAGE
+      found.description = t(PRICE_QUALIFIER_MESSAGE)
     return found
   }
 
@@ -329,7 +339,7 @@ export default function AdForm({
   const preview = () => {
     const found = validate()
     setErrors(found)
-    setError(Object.keys(found).length ? 'أكمل الحقول المطلوبة أولاً.' : '')
+    setError(Object.keys(found).length ? t('forms.fillRequired') : '')
     if (Object.keys(found).length === 0) goTo('preview')
   }
 
@@ -338,12 +348,12 @@ export default function AdForm({
     const found = validate()
     if (Object.keys(found).length > 0) {
       setErrors(found)
-      setError('أكمل الحقول المطلوبة أولاً.')
+      setError(t('forms.fillRequired'))
       if (step === 'preview') goTo('form')
       return
     }
     if (!isDraft && individual && !form.isOwner) {
-      setError('أكّد أنك مالك العقار قبل النشر.')
+      setError(t('forms.ad.confirmOwner'))
       return
     }
     if (!isDraft && options !== null && options.length === 0) {
@@ -356,7 +366,7 @@ export default function AdForm({
       const images = await uploadImages(form.photos)
       const ad = await createAd(payload(isDraft, images))
       if (isDraft) {
-        setToast('تم حفظ الاعلان كمسودة بنجاح.')
+        setToast(t('forms.ad.savedDraft'))
         setForm({ ...EMPTY, slotId: form.slotId })
         goTo('form')
       } else {
@@ -364,7 +374,7 @@ export default function AdForm({
       }
     } catch (err) {
       if (isOutOfAds(err)) setOutOfAds(true)
-      else setError(errorMessage(err, 'تعذر حفظ الإعلان. حاول مجدداً.'))
+      else setError(errorMessage(err, t('forms.ad.saveFailed')))
       // A failed publish may be retried with the same key; a refused one starts fresh
       if (isOutOfAds(err)) setSubmissionKey(crypto.randomUUID())
     } finally {
@@ -407,7 +417,7 @@ export default function AdForm({
               <p className="flex items-center gap-3 rounded-lg bg-tag px-4 py-3">
                 <span className="flex flex-col gap-0.5">
                   <span className="text-sm font-bold text-ink">
-                    لديك إعلان مجاني
+                    {t('forms.ad.haveFree')}
                   </span>
                   <span className="text-xs font-medium text-muted">
                     {free.subtitle}
@@ -416,20 +426,20 @@ export default function AdForm({
               </p>
             )}
 
-            <FormCard title="نوع الإعلان">
+            <FormCard title={t('forms.ad.type')}>
               <RadioRow
-                label="نوع الإعلان"
+                label={t('forms.ad.type')}
                 options={TYPES}
                 value={form.type}
                 onChange={changeType}
               />
             </FormCard>
 
-            <FormCard title="معلومات العقار">
+            <FormCard title={t('forms.ad.info')}>
               <Row>
                 <SelectField
-                  label="المحافظة"
-                  placeholder="اختر المحافظة"
+                  label={t('listing.governorate')}
+                  placeholder={t('forms.pickGovernorate')}
                   required
                   options={GOVERNORATES}
                   value={form.governorateId}
@@ -447,19 +457,19 @@ export default function AdForm({
                   }}
                 />
                 <SelectField
-                  label="المنطقة"
-                  placeholder="اختر المنطقة"
+                  label={t('listing.area')}
+                  placeholder={t('forms.pickArea')}
                   required
                   options={areaOptions}
                   value={form.areaId}
                   error={errors.areaId}
-                  emptyText="اختر المحافظة أولاً."
+                  emptyText={t('forms.pickGovernorateFirst')}
                   onChange={(id) => set('areaId', id)}
                 />
               </Row>
               <MapPickerField
-                label="الموقع على الخريطة"
-                placeholder="حدد الموقع على الخريطة"
+                label={t('forms.ad.mapLocation')}
+                placeholder={t('forms.ad.setOnMap')}
                 required
                 value={form.coords}
                 error={errors.coords}
@@ -467,8 +477,8 @@ export default function AdForm({
               />
               <Row>
                 <SelectField
-                  label="فئة العقار"
-                  placeholder="اختر نوع عقارك"
+                  label={t('forms.ad.category')}
+                  placeholder={t('forms.ad.pickCategory')}
                   required
                   options={categoriesOf(form.type)}
                   value={form.category}
@@ -476,8 +486,8 @@ export default function AdForm({
                   onChange={(id) => set('category', id)}
                 />
                 <TextField
-                  label="المساحة"
-                  placeholder="300 م2"
+                  label={t('forms.ad.size')}
+                  placeholder={t('forms.ad.sizePlaceholder')}
                   required
                   {...number('areaSize')}
                 />
@@ -485,13 +495,13 @@ export default function AdForm({
               {exchange ? (
                 <Row>
                   <TextField
-                    label="سنة الطلب"
+                    label={t('forms.ad.requestYear')}
                     placeholder="2020"
                     required
                     {...number('requestYear')}
                   />
                   <TextField
-                    label="السنة المطلوبة"
+                    label={t('forms.ad.requiredYear')}
                     placeholder="2023"
                     required
                     {...number('requiredYear')}
@@ -501,13 +511,13 @@ export default function AdForm({
                 <Row>
                   {fields.propertyAge && (
                     <TextField
-                      label="عمر العقار"
-                      placeholder="بالسنين"
+                      label={t('forms.ad.age')}
+                      placeholder={t('forms.ad.inYears')}
                       {...number('propertyAge')}
                     />
                   )}
                   <TextField
-                    label="الرقم الآلي للعقار"
+                    label={t('forms.ad.automatedNumber')}
                     placeholder="76895409"
                     inputMode="numeric"
                     value={form.automatedNumber}
@@ -526,28 +536,28 @@ export default function AdForm({
                 <div className="grid gap-5 sm:grid-cols-3">
                   {fields.rooms && (
                     <Stepper
-                      label="عدد الغرف"
+                      label={t('forms.ad.rooms')}
                       value={form.beds}
                       onChange={(value) => set('beds', value)}
                     />
                   )}
                   {fields.baths && (
                     <Stepper
-                      label="عدد الحمامات"
+                      label={t('forms.ad.baths')}
                       value={form.baths}
                       onChange={(value) => set('baths', value)}
                     />
                   )}
                   {fields.floors && (
                     <Stepper
-                      label="عدد الأدوار"
+                      label={t('forms.ad.floors')}
                       value={form.floors}
                       onChange={(value) => set('floors', value)}
                     />
                   )}
                   {fields.floorNumber && (
                     <Stepper
-                      label="رقم الدور"
+                      label={t('forms.ad.floorNumber')}
                       max={60}
                       value={form.floorNumber}
                       onChange={(value) => set('floorNumber', value)}
@@ -555,7 +565,7 @@ export default function AdForm({
                   )}
                   {fields.apartments && (
                     <Stepper
-                      label="عدد الشقق"
+                      label={t('forms.ad.apartments')}
                       max={200}
                       value={form.apartmentsCount}
                       onChange={(value) => set('apartmentsCount', value)}
@@ -563,7 +573,7 @@ export default function AdForm({
                   )}
                   {fields.units && (
                     <Stepper
-                      label="عدد الوحدات أو المحلات"
+                      label={t('forms.ad.units')}
                       max={500}
                       value={form.unitsCount}
                       onChange={(value) => set('unitsCount', value)}
@@ -574,8 +584,8 @@ export default function AdForm({
               {fields.apartments && (
                 <Row>
                   <SelectField
-                    label="حالة التأجير"
-                    placeholder="اختر حالة التأجير"
+                    label={t('forms.ad.rentalStatus')}
+                    placeholder={t('forms.ad.pickRentalStatus')}
                     options={RENTAL_STATUSES.map((label) => ({
                       id: label,
                       label,
@@ -585,8 +595,8 @@ export default function AdForm({
                   />
                   {buildingIncome && (
                     <TextField
-                      label="مدخول العقار"
-                      placeholder="بالدينار الكويتي"
+                      label={t('forms.ad.income')}
+                      placeholder={t('forms.inKwd')}
                       {...number('income')}
                     />
                   )}
@@ -595,8 +605,8 @@ export default function AdForm({
               {fields.landUse && (
                 <Row>
                   <SelectField
-                    label="نوع التخصيص"
-                    placeholder="سكني، استثماري، تجاري، حرفي"
+                    label={t('forms.ad.landUse')}
+                    placeholder={t('forms.ad.landUsePlaceholder')}
                     options={LAND_USES}
                     value={form.landUse}
                     onChange={(value) => set('landUse', value)}
@@ -604,8 +614,8 @@ export default function AdForm({
                   {/* An exchange ad asks for حالة التخصيص with its details */}
                   {!exchange && (
                     <TextField
-                      label="حالة التخصيص"
-                      placeholder="مثال: مخصصة، تحت التخصيص"
+                      label={t('forms.ad.allocation')}
+                      placeholder={t('forms.ad.allocationPlaceholder')}
                       value={form.allocationStatus}
                       onChange={(event) =>
                         set('allocationStatus', event.target.value)
@@ -616,88 +626,95 @@ export default function AdForm({
               )}
               {fields.units && (
                 <TextField
-                  label="الدخل الشهري"
-                  placeholder="بالدينار الكويتي"
+                  label={t('forms.ad.monthlyIncome')}
+                  placeholder={t('forms.inKwd')}
                   {...number('monthlyIncome')}
                 />
               )}
               {fields.farm && (
                 <div className="flex flex-col gap-3">
                   <Toggle
-                    label="مزروعة"
+                    label={t('forms.ad.cultivated')}
                     checked={form.isCultivated}
                     onChange={(checked) => set('isCultivated', checked)}
                   />
                   <Toggle
-                    label="مبنية"
+                    label={t('forms.ad.built')}
                     checked={form.isBuilt}
                     onChange={(checked) => set('isBuilt', checked)}
                   />
                 </div>
               )}
               <MultiSelectField
-                label="المزايا"
-                placeholder="ما يميز عقارك"
+                label={t('forms.ad.features')}
+                placeholder={t('forms.ad.featuresPlaceholder')}
                 options={featureOptions}
                 value={form.features}
                 onChange={(ids) => set('features', ids)}
               />
             </FormCard>
 
-            <FormCard title="السعر والتفاصيل">
+            <FormCard title={t('forms.ad.priceAndDetails')}>
               <div className="flex flex-col gap-3">
                 {priceRequired ? (
                   <TextField
-                    label={form.type === 'RENT' ? 'الإيجار الشهري' : 'السعر'}
-                    placeholder="بالدينار الكويتي"
+                    label={
+                      form.type === 'RENT'
+                        ? t('forms.ad.monthlyRent')
+                        : t('forms.ad.price')
+                    }
+                    placeholder={t('forms.inKwd')}
                     required
                     {...number('price')}
                   />
                 ) : (
                   <>
                     <Toggle
-                      label={form.type === 'RENT' ? 'الإيجار الشهري' : 'السعر'}
+                      label={
+                        form.type === 'RENT'
+                          ? t('forms.ad.monthlyRent')
+                          : t('forms.ad.price')
+                      }
                       checked={form.showPrice}
                       onChange={(checked) => set('showPrice', checked)}
                     />
                     {form.showPrice && (
                       <TextField
                         label=""
-                        aria-label="السعر"
-                        placeholder="بالدينار الكويتي"
+                        aria-label={t('forms.ad.price')}
+                        placeholder={t('forms.inKwd')}
                         {...number('price')}
                       />
                     )}
                   </>
                 )}
                 <p className="text-xs leading-normal font-medium text-muted">
-                  السعر يجب أن يكون واضحاً ومحدداً، دون كلمات مثل «حد» أو «سوم»
-                  أو «مراجعة».
+                  {t('forms.ad.priceRule')}
                 </p>
               </div>
               {form.type === 'SALE' && (
                 <div className="flex flex-col gap-3">
                   <Toggle
-                    label="مدخول العقار"
+                    label={t('forms.ad.income')}
                     checked={form.showIncome}
                     onChange={(checked) => set('showIncome', checked)}
                   />
                   {form.showIncome && (
                     <TextField
                       label=""
-                      aria-label="مدخول العقار"
-                      placeholder="بالدينار الكويتي"
+                      aria-label={t('forms.ad.income')}
+                      placeholder={t('forms.inKwd')}
                       {...number('income')}
                     />
                   )}
                 </div>
               )}
               <TextField
-                label="رقم الهاتف"
+                label={t('auth.business.phone')}
                 placeholder="99994496"
                 inputMode="tel"
                 dir="ltr"
-                style={{ textAlign: 'right' }}
+                style={{ textAlign: startAlign }}
                 required
                 value={form.phone}
                 error={errors.phone}
@@ -711,14 +728,14 @@ export default function AdForm({
               {form.type === 'RENT' && (
                 <>
                   <TextBlock
-                    label="المصاريف الاضافية"
-                    placeholder="اكتب المصاريف الاضافية ان وجدت"
+                    label={t('forms.ad.expenses')}
+                    placeholder={t('forms.ad.expensesPlaceholder')}
                     value={form.additionalExpenses}
                     onChange={(value) => set('additionalExpenses', value)}
                   />
                   <TextBlock
-                    label="شروط الايجار"
-                    placeholder="اكتب شروط الايجار ان وجدت"
+                    label={t('forms.ad.rentTerms')}
+                    placeholder={t('forms.ad.rentTermsPlaceholder')}
                     value={form.rentConditions}
                     onChange={(value) => set('rentConditions', value)}
                   />
@@ -726,15 +743,15 @@ export default function AdForm({
               )}
               {exchange && (
                 <TextBlock
-                  label="حالة التخصيص"
-                  placeholder="اكتب حالة التخصيص"
+                  label={t('forms.ad.allocation')}
+                  placeholder={t('forms.ad.allocationWrite')}
                   value={form.allocationStatus}
                   onChange={(value) => set('allocationStatus', value)}
                 />
               )}
               <TextBlock
-                label="تفاصيل الاعلان"
-                placeholder="اكتب وصفاً عن العقار وأهم ما يميزه"
+                label={t('forms.ad.details')}
+                placeholder={t('forms.ad.detailsPlaceholder')}
                 required
                 value={form.description}
                 error={errors.description}
@@ -744,11 +761,11 @@ export default function AdForm({
               {options && options.length > 0 && (
                 <div className="flex flex-col gap-3">
                   <span className="text-sm font-medium tracking-[-0.408px] text-ink">
-                    اختر نوع اعلانك
+                    {t('forms.ad.pickSlot')}
                   </span>
                   <div
                     role="radiogroup"
-                    aria-label="نوع اعلانك"
+                    aria-label={t('forms.ad.slot')}
                     className="grid gap-3 sm:grid-cols-2"
                   >
                     {options.map((option) => {
@@ -761,9 +778,9 @@ export default function AdForm({
                           role="radio"
                           aria-checked={selected}
                           onClick={() => set('slotId', option.slotId)}
-                          className={`flex min-h-12 flex-col justify-center gap-0.5 rounded-lg px-4 py-2 text-right ${
+                          className={`flex min-h-12 flex-col justify-center gap-0.5 rounded-lg px-4 py-2 text-start ${
                             paid
-                              ? 'bg-linear-to-l from-[#FF8D28] to-[#FACC15]'
+                              ? 'bg-linear-to-l from-[#FF8D28] to-[#FACC15] ltr:bg-linear-to-r'
                               : 'bg-tag'
                           } ${selected ? 'ring-2 ring-brand ring-offset-2' : ''}`}
                         >
@@ -781,10 +798,10 @@ export default function AdForm({
               )}
             </FormCard>
 
-            <FormCard title="الصور">
+            <FormCard title={t('forms.ad.photos')}>
               <ImagesField
-                label="صور العقار"
-                action="لرفع صورة"
+                label={t('forms.ad.propertyPhotos')}
+                action={t('auth.business.toUploadPhoto')}
                 files={form.photos}
                 onChange={(files) => set('photos', files)}
               />
@@ -793,79 +810,111 @@ export default function AdForm({
         ) : (
           <FormCard>
             <p className="text-sm font-medium text-ink">
-              هذه معاينة لكيف سيظهر إعلانك للمستخدمين
+              {t('forms.ad.previewNote')}
             </p>
             <Fact
-              label="نوع الاعلان"
-              value={TYPES.find((type) => type.id === form.type)?.label}
+              label={t('forms.ad.adType')}
+              value={term(
+                TYPES.find((type) => type.id === form.type)?.label ?? '',
+              )}
             />
             <div className="grid gap-5 sm:grid-cols-2">
-              <Fact label="فئة العقار" value={CATEGORY_LABELS[form.category]} />
               <Fact
-                label="المساحة"
-                value={`${formatNumber(Number(form.areaSize))} م2`}
+                label={t('forms.ad.category')}
+                value={term(CATEGORY_LABELS[form.category] ?? '')}
+              />
+              <Fact
+                label={t('forms.ad.size')}
+                value={t('forms.ad.sizeValue', {
+                  size: formatNumber(Number(form.areaSize)),
+                })}
               />
               {exchange ? (
                 <>
-                  <Fact label="سنة الطلب" value={form.requestYear} />
-                  <Fact label="السنة المطلوبة" value={form.requiredYear} />
+                  <Fact
+                    label={t('forms.ad.requestYear')}
+                    value={form.requestYear}
+                  />
+                  <Fact
+                    label={t('forms.ad.requiredYear')}
+                    value={form.requiredYear}
+                  />
                 </>
               ) : (
                 <>
                   {fields.propertyAge && (
                     <Fact
-                      label="عمر العقار"
-                      value={form.propertyAge && `${form.propertyAge} سنة`}
+                      label={t('forms.ad.age')}
+                      value={
+                        form.propertyAge &&
+                        t('forms.ad.ageValue', { age: form.propertyAge })
+                      }
                     />
                   )}
                   <Fact
-                    label="الرقم الآلي للعقار"
+                    label={t('forms.ad.automatedNumber')}
                     value={form.automatedNumber}
                   />
                 </>
               )}
-              {fields.rooms && <Fact label="عدد الغرف" value={form.beds} />}
-              {fields.baths && <Fact label="عدد الحمامات" value={form.baths} />}
+              {fields.rooms && (
+                <Fact label={t('forms.ad.rooms')} value={form.beds} />
+              )}
+              {fields.baths && (
+                <Fact label={t('forms.ad.baths')} value={form.baths} />
+              )}
               {fields.floors && (
-                <Fact label="عدد الأدوار" value={form.floors} />
+                <Fact label={t('forms.ad.floors')} value={form.floors} />
               )}
               {fields.floorNumber && (
                 <Fact
-                  label="رقم الدور"
-                  value={form.floorNumber === 0 ? 'الأرضي' : form.floorNumber}
+                  label={t('forms.ad.floorNumber')}
+                  value={
+                    form.floorNumber === 0
+                      ? t('forms.ad.ground')
+                      : form.floorNumber
+                  }
                 />
               )}
               {fields.apartments && (
                 <>
                   <Fact
-                    label="عدد الشقق"
+                    label={t('forms.ad.apartments')}
                     value={form.apartmentsCount || null}
                   />
-                  <Fact label="حالة التأجير" value={form.rentalStatus} />
+                  <Fact
+                    label={t('forms.ad.rentalStatus')}
+                    value={term(form.rentalStatus)}
+                  />
                 </>
               )}
               {fields.landUse && (
                 <>
                   <Fact
-                    label="نوع التخصيص"
-                    value={landUseLabel(form.landUse)}
+                    label={t('forms.ad.landUse')}
+                    value={term(landUseLabel(form.landUse) ?? '')}
                   />
                   {!exchange && (
-                    <Fact label="حالة التخصيص" value={form.allocationStatus} />
+                    <Fact
+                      label={t('forms.ad.allocation')}
+                      value={form.allocationStatus}
+                    />
                   )}
                 </>
               )}
               {fields.units && (
                 <>
                   <Fact
-                    label="عدد الوحدات أو المحلات"
+                    label={t('forms.ad.units')}
                     value={form.unitsCount || null}
                   />
                   <Fact
-                    label="الدخل الشهري"
+                    label={t('forms.ad.monthlyIncome')}
                     value={
                       form.monthlyIncome &&
-                      `${formatNumber(Number(form.monthlyIncome))} د.ك`
+                      t('property.money', {
+                        value: formatNumber(Number(form.monthlyIncome)),
+                      })
                     }
                   />
                 </>
@@ -873,61 +922,77 @@ export default function AdForm({
               {fields.farm && (
                 <>
                   <Fact
-                    label="مزروعة"
-                    value={form.isCultivated ? 'نعم' : 'لا'}
+                    label={t('forms.ad.cultivated')}
+                    value={form.isCultivated ? t('common.yes') : t('common.no')}
                   />
-                  <Fact label="مبنية" value={form.isBuilt ? 'نعم' : 'لا'} />
+                  <Fact
+                    label={t('forms.ad.built')}
+                    value={form.isBuilt ? t('common.yes') : t('common.no')}
+                  />
                 </>
               )}
               <Fact
-                label={form.type === 'RENT' ? 'الإيجار الشهري' : 'السعر'}
+                label={
+                  form.type === 'RENT'
+                    ? t('forms.ad.monthlyRent')
+                    : t('forms.ad.price')
+                }
                 value={
                   showPrice
-                    ? `${formatNumber(Number(form.price))} د.ك`
-                    : 'غير معلن'
+                    ? t('property.money', {
+                        value: formatNumber(Number(form.price)),
+                      })
+                    : t('forms.ad.notShown')
                 }
               />
               {((form.type === 'SALE' && form.showIncome) ||
                 buildingIncome) && (
                 <Fact
-                  label="مدخول العقار"
+                  label={t('forms.ad.income')}
                   value={
-                    form.income && `${formatNumber(Number(form.income))} د.ك`
+                    form.income &&
+                    t('property.money', {
+                      value: formatNumber(Number(form.income)),
+                    })
                   }
                 />
               )}
               <Fact
-                label="المزايا"
-                value={featureOptions
-                  .filter((feature) => form.features.includes(feature.id))
-                  .map((feature) => feature.label)
-                  .join('، ')}
+                label={t('forms.ad.features')}
+                value={term(
+                  featureOptions
+                    .filter((feature) => form.features.includes(feature.id))
+                    .map((feature) => feature.label)
+                    .join('، '), // i18n-ok: Arabic comma, term() makes it ", "
+                )}
               />
-              <Fact label="رقم الهاتف" value={form.phone} />
+              <Fact label={t('auth.business.phone')} value={form.phone} />
             </div>
-            <Fact label="الموقع" value={location} />
+            <Fact label={t('forms.ad.location')} value={term(location)} />
             <Fact
-              label="المصاريف الاضافية"
+              label={t('forms.ad.expenses')}
               value={form.type === 'RENT' ? form.additionalExpenses : ''}
             />
             <Fact
-              label="شروط الايجار"
+              label={t('forms.ad.rentTerms')}
               value={form.type === 'RENT' ? form.rentConditions : ''}
             />
             <Fact
-              label="حالة التخصيص"
+              label={t('forms.ad.allocation')}
               value={exchange ? form.allocationStatus : ''}
             />
-            <Fact label="تفاصيل الاعلان" value={form.description} />
+            <Fact label={t('forms.ad.details')} value={form.description} />
             <Fact
-              label="نوع الاعلان"
+              label={t('forms.ad.adType')}
               value={
                 options?.find((option) => option.slotId === form.slotId)?.title
               }
             />
             {photoUrls.length > 0 && (
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-muted">الصور</span>
+                <span className="text-sm font-medium text-muted">
+                  {t('forms.ad.photos')}
+                </span>
                 <div className="flex flex-wrap gap-3">
                   {photoUrls.map((url) => (
                     // eslint-disable-next-line @next/next/no-img-element -- a local preview
@@ -956,11 +1021,10 @@ export default function AdForm({
                 />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-sm font-bold text-ink">
-                    أنا مالك العقار
+                    {t('forms.ad.iAmOwner')}
                   </span>
                   <span className="text-xs leading-normal font-medium text-muted">
-                    أقرّ بأنني مالك هذا العقار وأن السعر المعلن واضح ومحدد، وفق
-                    قرار وزارة التجارة.
+                    {t('forms.ad.ownerText')}
                   </span>
                 </span>
               </label>
@@ -979,7 +1043,7 @@ export default function AdForm({
               disabled={busy !== null}
               className={SOLID_BUTTON}
             >
-              معاينة ونشر
+              {t('forms.ad.previewPublish')}
             </button>
           ) : (
             <button
@@ -988,7 +1052,9 @@ export default function AdForm({
               disabled={busy !== null}
               className={SOLID_BUTTON}
             >
-              {busy === 'publish' ? 'جارٍ النشر…' : 'نشر الاعلان'}
+              {busy === 'publish'
+                ? t('forms.ad.publishing')
+                : t('forms.ad.publish')}
             </button>
           )}
           <button
@@ -997,7 +1063,7 @@ export default function AdForm({
             disabled={busy !== null}
             className={OUTLINE_BUTTON}
           >
-            {busy === 'draft' ? 'جارٍ الحفظ…' : 'حفظ كمسودة'}
+            {busy === 'draft' ? t('forms.saving') : t('forms.ad.saveDraft')}
           </button>
         </div>
         <button
@@ -1006,7 +1072,7 @@ export default function AdForm({
           disabled={busy !== null}
           className={OUTLINE_BUTTON}
         >
-          {step === 'preview' ? 'تعديل' : 'إلغاء'}
+          {step === 'preview' ? t('forms.ad.edit') : t('common.cancel')}
         </button>
       </FormFooter>
 
@@ -1014,12 +1080,12 @@ export default function AdForm({
 
       <SuccessDialog
         open={publishedId !== null}
-        title="تم إضافة الاعلان بنجاح!"
-        text="يمكن للمستخدمين الآن مشاهدة إعلانك والتواصل معك مباشرة."
-        action="عرض الإعلان"
+        title={t('forms.ad.added')}
+        text={t('forms.ad.addedText')}
+        action={t('forms.ad.viewAd')}
         onAction={() => router.push(`/properties/${publishedId}`)}
         secondary={{
-          label: 'العودة للرئيسية',
+          label: t('forms.backHome'),
           onAction: () => router.push('/'),
         }}
       />
@@ -1041,11 +1107,10 @@ export default function AdForm({
           </span>
           <div className="flex flex-col gap-3">
             <h2 id="out-of-ads-title" className="text-lg font-bold text-ink">
-              لقد استهلكت جميع إعلاناتك المجانية
+              {t('forms.ad.outTitle')}
             </h2>
             <p className="text-[15px] leading-normal font-medium text-muted">
-              لتتمكن من نشر عقار جديد والوصول إلى آلاف المشترين يومياً، يرجى
-              ترقية حسابك وشراء باقات اعلانات مميزة من تطبيق بيوتنا.
+              {t('forms.ad.outText')}
             </p>
           </div>
           <div className="flex w-full gap-3">
@@ -1054,14 +1119,14 @@ export default function AdForm({
               onClick={() => router.push('/#app')}
               className="flex h-12 flex-1 items-center justify-center rounded-3xl bg-brand text-sm font-bold text-white transition hover:bg-brand-dark"
             >
-              استعرض الباقات
+              {t('forms.ad.seePackages')}
             </button>
             <button
               type="button"
               onClick={() => setOutOfAds(false)}
               className="flex h-12 flex-1 items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white text-sm font-bold text-ink"
             >
-              إلغاء
+              {t('common.cancel')}
             </button>
           </div>
         </div>

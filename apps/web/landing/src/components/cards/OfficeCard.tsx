@@ -60,7 +60,10 @@ export default function OfficeCard({ office }: { office: Office }) {
           )}
         </div>
 
-        <AccountAction aria-label={t('common.addToFavorites')} className="shrink-0">
+        <AccountAction
+          aria-label={t('common.addToFavorites')}
+          className="shrink-0"
+        >
           <Image
             src="/landing/company-heart.svg"
             alt=""
