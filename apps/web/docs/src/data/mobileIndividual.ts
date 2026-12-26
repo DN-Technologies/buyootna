@@ -1522,6 +1522,7 @@ export const mobileIndividual: DocSection = {
           'تحميل and مشاركة open the share sheet with a PDF of that invoice; the header icon exports the visible list.',
           'حذف asks first; after confirming the invoice disappears and stays gone after reopening the screen. تراجع keeps it.',
           "A card shows 'بانتظار الدفع' until the company marks it paid, then 'تم الدفع في'.",
+          "Tapping an invoice notification (in الإشعارات or a push) opens that invoice's details, as the profile it was sent to; one deleted from the list says 'الفاتورة غير موجودة'.",
         ],
         ar: [
           'تظهر فقط الفواتير الموجهة للهوية المسجّل بها الدخول.',
@@ -1530,6 +1531,7 @@ export const mobileIndividual: DocSection = {
           'تحميل ومشاركة يفتحان نافذة المشاركة بملف PDF للفاتورة؛ وأيقونة الأعلى تصدّر القائمة الظاهرة.',
           'حذف يسأل أولاً؛ وبعد التأكيد تختفي الفاتورة وتبقى مختفية بعد إعادة فتح الشاشة. وتراجع يبقيها.',
           "البطاقة تعرض 'بانتظار الدفع' حتى تؤكد الشركة الدفع، ثم 'تم الدفع في'.",
+          "الضغط على إشعار فاتورة (في الإشعارات أو إشعار الهاتف) يفتح تفاصيل تلك الفاتورة بالملف الشخصي الذي أُرسلت إليه؛ والمحذوفة من القائمة تعرض 'الفاتورة غير موجودة'.",
         ],
       },
       testScenarios: {
@@ -1538,15 +1540,17 @@ export const mobileIndividual: DocSection = {
           "As the company mark it paid — the individual's card shows 'تم الدفع في' with today's date.",
           'Search by part of the company name and by the invoice number; switch to الأقدم أولاً.',
           "Open the details, tap تحميل and save to Files; tap مشاركة and send it; delete it and confirm it's gone.",
+          'Have a company issue you an invoice, open الإشعارات and tap its notification: تفاصيل الفاتورة opens on that invoice. Close it, go back and tap it again: it opens again.',
         ],
         ar: [
           "كفرد أرسل طلباً لشركة اختبار؛ وكشركة اقبله وأصدر فاتورة باختيار ذلك العميل. عد كفرد: يصل إشعار وتظهر الفاتورة في فواتير الخدمات مع 'بانتظار الدفع'.",
           "كشركة أكّد الدفع — تعرض بطاقة الفرد 'تم الدفع في' بتاريخ اليوم.",
           'ابحث بجزء من اسم الشركة وبرقم الفاتورة؛ وبدّل إلى الأقدم أولاً.',
           'افتح التفاصيل واضغط تحميل واحفظ في الملفات؛ واضغط مشاركة وأرسلها؛ ثم احذفها وتأكد أنها اختفت.',
+          'اجعل شركة تصدر لك فاتورة، ثم افتح الإشعارات واضغط إشعارها: تفتح تفاصيل الفاتورة نفسها. أغلقها وارجع واضغط الإشعار مرة أخرى: تفتح من جديد.',
         ],
       },
-      updatedIn: 'feat/service-invoices',
+      updatedIn: 'hotfix/invoice-notification-opens',
     },
     {
       id: 'mobile-activity-open-ad',

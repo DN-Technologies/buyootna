@@ -19,7 +19,10 @@ const VERIFICATION_PAGE: Partial<
 
 /** Notices opened as the persona they're for (see openAsPersona). */
 export const opensAsPersona = (type: NotificationType) =>
-  type === 'REQUEST_RECEIVED' || type === 'AD_EXPIRING' || type in VERIFICATION_PAGE;
+  type === 'REQUEST_RECEIVED' ||
+  type === 'AD_EXPIRING' ||
+  type === 'SERVICE_INVOICE' ||
+  type in VERIFICATION_PAGE;
 
 /**
  * Screen a notification opens when tapped, or null if it only marks read.
@@ -56,6 +59,14 @@ export function getNotificationRoute(
   // A comment on the company's or office's reel: that reel
   if (notification.type === 'REEL_COMMENT' && notification.data?.reelId) {
     return `/reels?startId=${notification.data.reelId}`;
+  }
+  // A company issued, confirmed or cancelled an invoice: its details, over
+  // «فواتير الخدمات» (opened as the persona it was addressed to)
+  if (notification.type === 'SERVICE_INVOICE') {
+    const invoiceId = notification.data?.invoiceId;
+    return invoiceId
+      ? `/service-invoices?invoiceId=${invoiceId}`
+      : '/service-invoices';
   }
   // The office's ads about to end: «عقارات المكتب»
   if (notification.type === 'AD_EXPIRING') {

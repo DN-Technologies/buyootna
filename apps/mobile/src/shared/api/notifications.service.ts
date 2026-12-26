@@ -19,6 +19,8 @@ export type NotificationType =
   | 'NEW_DEVICE_LOGIN'
   // A company answered the user's quote request
   | 'REQUEST_REPLY'
+  // A company issued, confirmed or cancelled the user's service invoice
+  | 'SERVICE_INVOICE'
   // A client sent the company/office (identityId) a quote request
   | 'REQUEST_RECEIVED'
   // Someone commented on the company's/office's reel
@@ -30,6 +32,8 @@ export type NotificationType =
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {
+  // SERVICE_INVOICE: the invoice it's about
+  invoiceId?: string;
   propertyId?: string;
   // NEW_DEVICE_LOGIN: the session that just signed in
   sessionId?: string;
