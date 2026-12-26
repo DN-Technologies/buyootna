@@ -12,6 +12,7 @@ import ServiceInvoicesScreen from '../ServiceInvoicesScreen';
 jest.mock('@/shared/api/serviceInvoices.service', () => ({
   serviceInvoicesService: {
     list: jest.fn(),
+    get: jest.fn(),
     listIssued: jest.fn(),
     remove: jest.fn(),
     markPaid: jest.fn(),
@@ -26,9 +27,16 @@ jest.mock('@/shared/utils/serviceInvoicePdf', () => ({
 }));
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: mockPush, back: jest.fn() }),
-}));
+const mockSetParams = jest.fn();
+jest.mock('expo-router', () => {
+  // One router for every render, as the real hook gives
+  const router = {
+    push: (...args: unknown[]) => mockPush(...args),
+    back: jest.fn(),
+    setParams: (...args: unknown[]) => mockSetParams(...args),
+  };
+  return { useRouter: () => router };
+});
 
 const mockPresent = jest.fn();
 jest.mock('@gorhom/bottom-sheet', () => {
@@ -74,13 +82,13 @@ const invoice = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-const renderScreen = (mode: 'client' | 'company') => {
+const renderScreen = (mode: 'client' | 'company', invoiceId?: string) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
   return render(
     <QueryClientProvider client={client}>
-      <ServiceInvoicesScreen mode={mode} />
+      <ServiceInvoicesScreen mode={mode} invoiceId={invoiceId} />
     </QueryClientProvider>,
   );
 };
@@ -163,6 +171,35 @@ describe('ServiceInvoicesScreen', () => {
     await waitFor(() =>
       expect(serviceInvoicesService.remove).toHaveBeenCalledWith('inv-1'),
     );
+  });
+
+  it("opens the notification's invoice, even when the list doesn't have it", async () => {
+    (serviceInvoicesService.list as jest.Mock).mockResolvedValue([]);
+    (serviceInvoicesService.get as jest.Mock).mockResolvedValue(
+      invoice({ id: 'inv-9', title: 'صيانة تكييف' }),
+    );
+    const { findByText } = await renderScreen('client', 'inv-9');
+
+    expect(await findByText('صيانة تكييف')).toBeTruthy();
+    expect(serviceInvoicesService.get).toHaveBeenCalledWith('inv-9');
+    expect(mockPresent).toHaveBeenCalledTimes(1);
+    // Cleared, so the same notification opens it again
+    expect(mockSetParams).toHaveBeenCalledWith({ invoiceId: undefined });
+  });
+
+  it("says why when the notification's invoice can't be opened", async () => {
+    const { useAlertStore } = require('@/shared/store/useAlertStore');
+    const alert = jest.spyOn(useAlertStore.getState(), 'showAlert');
+    (serviceInvoicesService.list as jest.Mock).mockResolvedValue([]);
+    (serviceInvoicesService.get as jest.Mock).mockRejectedValue({
+      response: { status: 404, data: { message: 'الفاتورة غير موجودة' } },
+    });
+    await renderScreen('client', 'gone');
+
+    await waitFor(() => expect(alert).toHaveBeenCalled());
+    expect(alert.mock.calls[0][1]).toBe('الفاتورة غير موجودة');
+    expect(mockPresent).not.toHaveBeenCalled();
+    alert.mockRestore();
   });
 
   it('the company sees its issued invoices, can mark one paid and start a new one', async () => {

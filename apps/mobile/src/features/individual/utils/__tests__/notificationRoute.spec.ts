@@ -30,6 +30,18 @@ describe('getNotificationRoute', () => {
     expect(opensAsPersona('AD_EXPIRING')).toBe(true);
   });
 
+  it('opens the invoice a company sent, as the persona it is for', () => {
+    expect(
+      getNotificationRoute(
+        notification({ type: 'SERVICE_INVOICE', data: { invoiceId: 'inv-1' } }),
+      ),
+    ).toBe('/service-invoices?invoiceId=inv-1');
+    expect(
+      getNotificationRoute(notification({ type: 'SERVICE_INVOICE', data: null })),
+    ).toBe('/service-invoices');
+    expect(opensAsPersona('SERVICE_INVOICE')).toBe(true);
+  });
+
   it('opens nothing for an alert match without link data (older rows)', () => {
     expect(getNotificationRoute(notification({ data: null }))).toBeNull();
   });
