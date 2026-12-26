@@ -13,10 +13,15 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-import type { ServiceInvoice } from '@/shared/api/serviceInvoices.service';
+import {
+  type ServiceInvoice,
+  serviceInvoicesService,
+} from '@/shared/api/serviceInvoices.service';
 import ConnectionErrorModal from '@/shared/components/feedback/ConnectionErrorModal';
 import ListRowSkeleton from '@/shared/components/skeletons/ListRowSkeleton';
 import { t } from '@/shared/i18n';
+import { showAlert } from '@/shared/utils/alert';
+import { getApiErrorMessage } from '@/shared/utils/getApiErrorMessage';
 
 import DeleteInvoiceSheet from './components/DeleteInvoiceSheet';
 import InvoiceDetailsSheet from './components/InvoiceDetailsSheet';
@@ -33,7 +38,14 @@ import type { InvoicesMode } from './types';
  * to them and can remove one from their record; the company sees what it
  * issued, marks invoices paid and starts a new one.
  */
-export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) {
+export default function ServiceInvoicesScreen({
+  mode,
+  invoiceId,
+}: {
+  mode: InvoicesMode;
+  // Client only: opens this invoice's details (from its notification)
+  invoiceId?: string;
+}) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const list = useServiceInvoices(mode);
@@ -50,6 +62,30 @@ export default function ServiceInvoicesScreen({ mode }: { mode: InvoicesMode }) 
   useEffect(() => {
     if (list.isError) setErrorDismissed(false);
   }, [list.isError]);
+
+  // Fetched by id: the list may be cached from before it was issued
+  useEffect(() => {
+    if (!invoiceId) return;
+    let stale = false;
+    serviceInvoicesService
+      .get(invoiceId)
+      .then((invoice) => {
+        if (stale) return;
+        setSelected(invoice);
+        detailsSheetRef.current?.present();
+      })
+      .catch((e) => {
+        if (stale) return;
+        showAlert(t('common.error'), getApiErrorMessage(e, t('serviceInvoices.openFailed')));
+      })
+      .finally(() => {
+        // Used once, so tapping the same notification again reopens it
+        if (!stale) router.setParams({ invoiceId: undefined });
+      });
+    return () => {
+      stale = true;
+    };
+  }, [invoiceId, router]);
 
   const openDetails = (invoice: ServiceInvoice) => {
     setSelected(invoice);

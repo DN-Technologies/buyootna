@@ -62,7 +62,9 @@ export class InvoiceNotifierService {
           body,
           data: {
             type: 'SERVICE_INVOICE',
-            route: '/service-invoices',
+            // Opens this invoice, as the persona it's addressed to
+            route: `/service-invoices?invoiceId=${invoice.id}`,
+            identityId: invoice.clientIdentityId,
             invoiceId: invoice.id,
           },
         },

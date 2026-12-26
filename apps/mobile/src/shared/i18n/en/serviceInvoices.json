@@ -11,6 +11,7 @@
   "markPaidFailed": "Couldn't confirm the payment",
   "delete": "Delete the invoice",
   "deleteFailed": "Couldn't delete the invoice",
+  "openFailed": "Couldn't open the invoice",
   "searchPlaceholder": "Search by name or invoice number...",
   "noMatches": "No matching results",
   "empty": "No service invoices yet",

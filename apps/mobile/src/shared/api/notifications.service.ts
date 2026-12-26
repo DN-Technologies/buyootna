@@ -39,6 +39,8 @@ export type NotificationType =
 
 // What a notification points at, e.g. the matched listing for ALERT_MATCH
 export interface NotificationData {
+  // SERVICE_INVOICE: the invoice it's about
+  invoiceId?: string;
   propertyId?: string;
   // NEW_DEVICE_LOGIN: the session that just signed in
   sessionId?: string;

@@ -24,6 +24,7 @@ export const opensAsPersona = (type: NotificationType) =>
   type === 'STORY_LISTING_CLOSED' ||
   type === 'PREFERENCES_SHARED' ||
   type === 'STORY_SCHEDULE_FAILED' ||
+  type === 'SERVICE_INVOICE' ||
   type in VERIFICATION_PAGE;
 
 /**
@@ -61,6 +62,14 @@ export function getNotificationRoute(
   // A comment on the company's or office's reel: that reel
   if (notification.type === 'REEL_COMMENT' && notification.data?.reelId) {
     return `/reels?startId=${notification.data.reelId}`;
+  }
+  // A company issued, confirmed or cancelled an invoice: its details, over
+  // «فواتير الخدمات» (opened as the persona it was addressed to)
+  if (notification.type === 'SERVICE_INVOICE') {
+    const invoiceId = notification.data?.invoiceId;
+    return invoiceId
+      ? `/service-invoices?invoiceId=${invoiceId}`
+      : '/service-invoices';
   }
   // The office's ads about to end: «عقارات المكتب»
   if (notification.type === 'AD_EXPIRING') {
